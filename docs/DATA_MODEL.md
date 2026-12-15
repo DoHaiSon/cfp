@@ -48,13 +48,24 @@ so the raw records can be rebuilt when the adapter improves.
 
 ### What EDAS RSS gives
 
-Each item has a title (`ACICST 2027`), a link with the conference id, a
-description and a date. From the description the adapter reads the full name,
-the place, the dates as text and, when written, the paper deadline. EDAS does
-not give the homepage, topics, publisher, tracks or notification and
-camera-ready dates, so those stay empty and are filled by other sources or by
-the review queue. Listings titled `Non-IEEE ...` are kept and the prefix is
-dropped from the acronym.
+The feed is RSS 1.0 (RDF). Each item has a title (`ACICST 2027`), a link with
+the conference id, the conference home page as `rdf:about` and a description
+written from a fixed template:
+
+- `<name> takes place in <place> <dates>.` The place can be `unknown`, which
+  becomes `null`. Dates come as `December 20-22, 2026` or `31 May - 4 June 2027`.
+- `Papers can be registered until <date>.` becomes one `submission` deadline
+  on the main track.
+- `The track registrations close between <date> and <date>.` becomes two
+  `submission` deadlines, on the tracks `earliest track` and `latest track`,
+  because the feed does not say which track closes when.
+- `The conference home page is at <url>` becomes `homepage`.
+
+EDAS gives no time zone, topics, publisher, notification or camera-ready
+dates, so those stay empty and are filled by other sources or the review
+queue. Deadlines without a time are read as 23:59 AoE and marked as assumed.
+Listings titled `Non-IEEE ...` are kept and the prefix is dropped from the
+acronym. A leading edition number (`20th IEEE MCSoC-2027`) is dropped too.
 
 EDAS and EasyChair are treated as official sources (dates `confirmed`),
 WikiCFP as an aggregator (dates `tentative`). This is set in

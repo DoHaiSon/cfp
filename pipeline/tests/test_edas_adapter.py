@@ -1,0 +1,67 @@
+"""Tests of the EDAS RSS adapter on descriptions copied from the real feed."""
+
+from pipeline.adapters import edas_rss
+
+
+def test_titles_give_acronym_and_year():
+    cases = {
+        "ISPR'2026": ("ISPR", 2026, False),
+        "ICCA 26": ("ICCA", 2026, False),
+        "ICAIB2027": ("ICAIB", 2027, False),
+        "2027 9th ISRITI": ("ISRITI", 2027, False),
+        "IDEAHCI-27": ("IDEAHCI", 2027, False),
+        "20th IEEE MCSoC-2027": ("IEEE MCSoC", 2027, False),
+        "Non-IEEE IWSC'27": ("IWSC", 2027, True),
+        "EuCAP 2027 - Test": ("EuCAP 2027 - Test", 2027, False),
+    }
+    for title, expected in cases.items():
+        assert edas_rss.parse_title(title) == expected, title
+
+
+def test_single_deadline_and_home_page():
+    parsed = edas_rss.parse_description(
+        "The 6th International Conference on Intelligent Systems and Pattern Recognition 2026 "
+        "takes place in Istambul December 20-22, 2026. Papers can be registered until "
+        "December 20, 2026. The conference home page is at https://ispr2026.sciencesconf.org/")
+    assert parsed["location"] == "Istambul"
+    assert parsed["when"] == "December 20-22, 2026"
+    assert parsed["homepage"] == "https://ispr2026.sciencesconf.org/"
+    assert [(m["type"], m["track"], m["at"]) for m in parsed["milestones"]] == [
+        ("submission", "main", "December 20, 2026")]
+
+
+def test_track_deadlines_and_day_first_dates():
+    parsed = edas_rss.parse_description(
+        "2027 IEEE International Conference on Blockchain and Cryptocurrency (ICBC) takes place "
+        "in Toronto 31 May - 4 June 2027. The track registrations close between December 15, "
+        "2026 and March 8, 2027. The conference home page is at https://icbc2027.ieee-icbc.org/")
+    assert parsed["location"] == "Toronto"
+    assert parsed["when"] == "31 May - 4 June 2027"
+    assert [(m["track"], m["at"]) for m in parsed["milestones"]] == [
+        ("earliest track", "December 15, 2026"), ("latest track", "March 8, 2027")]
+
+
+def test_unknown_place_is_null():
+    parsed = edas_rss.parse_description(
+        "ICAIB takes place in unknown January 2, 2027. Papers can be registered until "
+        "December 29, 2026. The conference home page is at https://example.org/a")
+    assert parsed["location"] is None
+    assert parsed["when"] == "January 2, 2027"
+
+
+def test_rss_1_0_document():
+    xml = (
+        '<?xml version="1.0"?><rdf:RDF xmlns:rdf="https://www.w3.org/1999/02/22-rdf-syntax-ns#" '
+        'xmlns="https://purl.org/rss/1.0/"><channel rdf:about="https://edas.info"><title>x</title></channel>'
+        '<item rdf:about="https://acicst.example/"><title>ACICST 2027</title>'
+        '<link>https://edas.info/newPaper.php?c=36063</link>'
+        '<description>Arab Conference takes place in Muscat April 5-7, 2027. Papers can be '
+        'registered until January 31, 2027. The conference home page is at https://acicst.example/</description>'
+        '</item></rdf:RDF>')
+    records = edas_rss.convert(xml, "2026-12-15T00:00:00Z")
+    assert len(records) == 1
+    record = records[0]
+    assert record["source_id"] == "36063"
+    assert (record["acronym"], record["year"]) == ("ACICST", 2027)
+    assert record["homepage"] == "https://acicst.example/"
+    assert record["milestones"][0]["type"] == "submission"

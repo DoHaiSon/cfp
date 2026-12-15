@@ -34,17 +34,28 @@ SCHEMA_ID = "cfp.raw/1"
 
 MONTH = r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
 DATE_TEXT = rf"{MONTH}\.?\s+\d{{1,2}}(?:\s*[-–]\s*(?:{MONTH}\.?\s+)?\d{{1,2}})?(?:,?\s*\d{{4}})?"
-TAKES_PLACE_RE = re.compile(
-    rf"^(?P<name>.*?)\s+takes place\s+(?:in|at)\s+(?P<place>.+?)\s+(?:from\s+|on\s+)?(?P<when>{DATE_TEXT})\b(?P<rest>.*)$",
-    re.I | re.S,
+# Dates as EDAS writes them after the place: "December 20-22, 2026",
+# "June 30 - July 2, 2027", "28-30 July 2027" or "31 May - 4 June 2027".
+WHEN_TEXT = (
+    rf"(?:{MONTH}\.?\s+\d{{1,2}}(?:\s*[-–]\s*(?:{MONTH}\.?\s+)?\d{{1,2}})?(?:,?\s*\d{{4}})?"
+    rf"|\d{{1,2}}(?:\s*[-–]\s*\d{{1,2}})?\s+{MONTH}\.?(?:\s*[-–]\s*\d{{1,2}}\s+{MONTH}\.?)?,?\s+\d{{4}})"
 )
-TAKES_PLACE_NO_DATE_RE = re.compile(r"^(?P<name>.*?)\s+takes place\s+(?:in|at)\s+(?P<place>[^.]+)\.?(?P<rest>.*)$", re.I | re.S)
+TAKES_PLACE_RE = re.compile(r"^(?P<name>.*?)\s+takes place\s+(?:in|at)\s+(?P<rest>.*)$", re.I | re.S)
+PLACE_WHEN_RE = re.compile(rf"^(?P<place>.*?)[\s,]*(?:\bfrom\s+|\bon\s+)?(?P<when>{WHEN_TEXT})\s*\.?\s*$", re.I | re.S)
+# Sentences that follow the first one in every EDAS description.
+SENTENCE_STARTS = r"(?:Papers can be registered|The track registrations|The conference home page|Submissions? (?:are|is) due)"
+REGISTER_RE = re.compile(rf"Papers can be registered until\s+(?P<date>{DATE_TEXT})", re.I)
+TRACKS_RE = re.compile(rf"track registrations close between\s+(?P<first>{DATE_TEXT})\s+and\s+(?P<last>{DATE_TEXT})", re.I)
+HOMEPAGE_RE = re.compile(r"home page is at\s+(?P<url>https?://\S+?)(?:[.,;)]?\s|[.,;)]?$)", re.I)
 DEADLINE_RE = re.compile(
     rf"(?P<label>[A-Za-z][A-Za-z -]{{2,40}}?)\s+(?:is|are)\s+due\s+(?:on\s+|by\s+)?(?P<date>{DATE_TEXT}(?:\s+\d{{1,2}}:\d{{2}})?(?:\s*\(?[A-Za-z]{{2,5}}(?:[+-]\d{{1,2}})?\)?)?)",
     re.I,
 )
-TITLE_RE = re.compile(r"^(?P<prefix>Non-IEEE\s+)?(?P<acronym>.+?)\s*(?:['’](?P<yy>\d\d)|[\s-]?(?P<yyyy>(?:19|20)\d\d))?\s*$")
-
+TITLE_RE = re.compile(
+    r"^(?P<prefix>Non-IEEE\s+)?(?:(?P<lead>(?:19|20)\d\d)[\s-]+)?(?P<acronym>.+?)"
+    r"(?:[\s'’-]*(?P<yyyy>(?:19|20)\d\d)|(?<=[A-Za-z\s'’-])['’\s-]?(?P<yy>[2-4]\d))?\s*$"
+)
+UNKNOWN_PLACES = {"unknown", "tbd", "tba", "n/a"}
 
 def text_of(item, tag):
     """Text of a child element, unescaped and stripped.
@@ -88,53 +99,93 @@ def parse_title(title):
     if not match:
         return title.strip(), None, False
     acronym = match.group("acronym").strip(" -")
+    # "20th IEEE MCSoC-2027": the edition number is not part of the acronym.
+    acronym = re.sub(r"^\d{1,3}(?:st|nd|rd|th)\s+", "", acronym, flags=re.I) or acronym
     year = None
     if match.group("yyyy"):
         year = int(match.group("yyyy"))
+    elif match.group("lead"):
+        year = int(match.group("lead"))
     elif match.group("yy"):
         year = 2000 + int(match.group("yy"))
+    else:
+        inside = re.search(r"(?<!\d)((?:19|20)\d\d)(?!\d)", title)
+        if inside:
+            year = int(inside.group(1))
     return acronym, year, bool(match.group("prefix"))
 
 
+def deadline(milestone_type, label, at, track="main"):
+    """Build one raw milestone.
+
+    Parameters
+    ----------
+    milestone_type
+        Milestone type from the data model, such as ``submission``.
+    label
+        Words for the deadline as EDAS gives them.
+    at
+        Date text.
+    track
+        Track the deadline belongs to.
+
+    Returns
+    -------
+    A raw milestone dict.
+    """
+    return {"type": milestone_type, "label": label, "track": track, "at": at.strip(),
+            "timezone": None, "status": None, "previous": []}
+
+
 def parse_description(description):
-    """Read name, place, dates and deadlines from an item description.
+    """Read name, place, dates, deadlines and home page from a description.
 
     Parameters
     ----------
     description
-        Description text, usually ``<name> takes place in <place> <dates>.``
-        and sometimes followed by sentences about deadlines.
+        Description text. EDAS writes ``<name> takes place in <place> <dates>.``
+        then ``Papers can be registered until <date>.`` or ``The track
+        registrations close between <date> and <date>.``, then ``The
+        conference home page is at <url>``.
 
     Returns
     -------
-    A dict with ``name``, ``location``, ``when`` and ``milestones``. Missing
-    parts are ``None`` or empty.
+    A dict with ``name``, ``location``, ``when``, ``homepage`` and
+    ``milestones``. Missing parts are ``None`` or empty.
     """
-    result = {"name": None, "location": None, "when": None, "milestones": []}
+    result = {"name": None, "location": None, "when": None, "homepage": None, "milestones": []}
     if not description:
         return result
-    text = description.strip()
-    match = TAKES_PLACE_RE.match(text) or TAKES_PLACE_NO_DATE_RE.match(text)
-    rest = text
+    text = re.sub(r"\s+", " ", description).strip()
+    parts = re.split(rf"\.?\s+(?={SENTENCE_STARTS})", text, maxsplit=1)
+    first_sentence = parts[0]
+    rest = parts[1] if len(parts) > 1 else ""
+    match = TAKES_PLACE_RE.match(first_sentence)
     if match:
         result["name"] = match.group("name").strip(" .") or None
-        result["location"] = match.group("place").strip(" .,") or None
-        result["when"] = (match.groupdict().get("when") or "").strip() or None
-        rest = match.group("rest") or ""
+        place_when = match.group("rest").strip()
+        timed = PLACE_WHEN_RE.match(place_when)
+        if timed:
+            place = timed.group("place").strip(" .,")
+            result["when"] = timed.group("when").strip(" .") or None
+        else:
+            place = place_when.strip(" .,")
+        result["location"] = None if place.lower() in UNKNOWN_PLACES else (place or None)
     else:
-        result["name"] = text.split(".")[0].strip() or None
-    for deadline in DEADLINE_RE.finditer(rest):
-        result["milestones"].append({
-            "type": None,
-            "label": deadline.group("label").strip(),
-            "track": "main",
-            "at": deadline.group("date").strip(),
-            "timezone": None,
-            "status": None,
-            "previous": [],
-        })
+        result["name"] = first_sentence.strip(" .") or None
+    registered = REGISTER_RE.search(rest)
+    if registered:
+        result["milestones"].append(deadline("submission", "Papers can be registered until", registered.group("date")))
+    tracks = TRACKS_RE.search(rest)
+    if tracks:
+        result["milestones"].append(deadline("submission", "First track registration closes", tracks.group("first"), "earliest track"))
+        result["milestones"].append(deadline("submission", "Last track registration closes", tracks.group("last"), "latest track"))
+    for other in DEADLINE_RE.finditer(rest):
+        result["milestones"].append(deadline(None, other.group("label").strip(), other.group("date")))
+    homepage = HOMEPAGE_RE.search(rest + " ")
+    if homepage:
+        result["homepage"] = homepage.group("url")
     return result
-
 
 def year_hint(when, published):
     """Add a year to a date range that has none, from the item's own data.
@@ -183,8 +234,9 @@ def convert(xml_text, fetched_at):
     records = []
     for item in root.iter("item"):
         original = {child.tag: (child.text or "").strip() for child in item}
-        if not original.get("link") and item.get("{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about"):
-            original["about"] = item.get("{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about")
+        about = next((value for key, value in item.attrib.items() if key.rsplit("}", 1)[-1] == "about"), None)
+        if about:
+            original["about"] = about
         title = text_of(item, "title")
         link = text_of(item, "link")
         description = text_of(item, "description")
@@ -213,7 +265,7 @@ def convert(xml_text, fetched_at):
             hint = year or year_hint(when, published)
             when = f"{when}, {hint}" if hint else when
         kind = None
-        if parsed["name"] and re.search(r"\bworkshops?\b", parsed["name"], re.I):
+        if re.search(r"workshops?\b", f"{parsed['name'] or ''} {title or ''}", re.I):
             kind = "workshop"
         records.append({
             "schema": SCHEMA_ID,
@@ -233,7 +285,7 @@ def convert(xml_text, fetched_at):
             "start": None,
             "end": None,
             "when": when,
-            "homepage": None,
+            "homepage": parsed["homepage"] or original.get("about"),
             "milestones": parsed["milestones"],
             "topics": [],
             "publisher": None,

@@ -12,15 +12,18 @@ Done:
   queue, quality report, coverage check.
 - `Normalize data` workflow: tests, normalization, commit of outputs, the
   "Data review queue" issue, then the site build.
-- Tests: `python -m pytest pipeline/tests` (51 tests on sample raw data with
+- Real EDAS feed of 2026-12-15 (233 listings, downloaded by hand) in
+  `data/raw/edas/rss/`. After merging it gives 231 editions (the plan counted
+  228 on an older feed). The regression test checks this number.
+- Tests: `python -m pytest pipeline/tests` (57 tests on sample raw data with
   the real cases of plan 4.9: EDAS ICCA listed twice, EasyChair slug variants,
   "Istambul", "unknown", Vienna, journal, 2037 deadline; outputs checked
   against the JSON Schemas).
 
 Open:
-- The EDAS regression test (228 events) runs once the workflow has stored a
-  real feed file. The feed changes over time, so the count is recorded per
-  snapshot.
+- EDAS refuses some GitHub runners (403 on every page, other runners get 200
+  with the same request), so the daily fetch does not always succeed. To be
+  looked at again later.
 - Real ranking tables (ICORE2026, CORE2023 and older) are not in
   `data/raw/rankings/` yet.
 - GeoNames `cities15000` is downloaded in CI. Local runs use the seed table in

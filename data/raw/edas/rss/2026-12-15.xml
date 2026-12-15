@@ -1,0 +1,1412 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="https://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns="https://purl.org/rss/1.0/">
+<channel rdf:about="https://edas.info">
+<title>Conferences accepting submissions</title>
+<link>https://edas.info</link>
+<description>Lists EDAS-managed conferences that are currently
+accepting submissions.</description>
+<items>
+  <rdf:Seq>
+<rdf:li resource="https://edas.info/newPaper.php?c=35643" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35014" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35059" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35996" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35476" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35580" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35878" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35600" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35747" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36049" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35654" />
+<rdf:li resource="https://edas.info/newPaper.php?c=34745" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35057" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35592" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35066" />
+<rdf:li resource="https://edas.info/newPaper.php?c=34444" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36005" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35680" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35561" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35593" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36038" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35417" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35367" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35493" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35591" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35625" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35700" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35788" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35840" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35773" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35462" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35214" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35435" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35982" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35656" />
+<rdf:li resource="https://edas.info/newPaper.php?c=34445" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35642" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35763" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36063" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35483" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35915" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35237" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35729" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35713" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35125" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35177" />
+<rdf:li resource="https://edas.info/newPaper.php?c=32599" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35875" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36007" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35653" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35933" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35857" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35861" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35863" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35883" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35880" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35745" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35762" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35832" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35835" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35612" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35706" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35997" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35699" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35163" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35865" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35769" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35652" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35808" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36008" />
+<rdf:li resource="https://edas.info/newPaper.php?c=34662" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35491" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35705" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35772" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35767" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35724" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35995" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35582" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35678" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35636" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35167" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36032" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35687" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35807" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35855" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35663" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35834" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35939" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35969" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35275" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35564" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35733" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36031" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36030" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35935" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35979" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36010" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35936" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35886" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35932" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35859" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35940" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35881" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36062" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35756" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35780" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35389" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35766" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35837" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35885" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35836" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36014" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36043" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35784" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35722" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36004" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35589" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35782" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35868" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35981" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35764" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35970" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35934" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35751" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35752" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35644" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36034" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35973" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35974" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35723" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36039" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35669" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36035" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35601" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35681" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35682" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35874" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35776" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35864" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36002" />
+<rdf:li resource="https://edas.info/newPaper.php?c=34831" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36012" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36047" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36057" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36058" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36061" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35867" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35976" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35833" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35695" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36051" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35697" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36001" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36013" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35977" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35383" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35980" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36023" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35884" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35937" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36019" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36056" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35968" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35809" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36037" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35975" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35471" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35871" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35978" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35712" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35998" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36003" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35877" />
+<rdf:li resource="https://edas.info/newPaper.php?c=34945" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36046" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36033" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35447" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36009" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35856" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36068" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35451" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35853" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35854" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36050" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35876" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35841" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35931" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36053" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35938" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35614" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35999" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36021" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35783" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35879" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35941" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36052" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36064" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36065" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35873" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36029" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35882" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35708" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35753" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36028" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35694" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36011" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36059" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36060" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36055" />
+<rdf:li resource="https://edas.info/newPaper.php?c=34482" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36020" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36045" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35085" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36048" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35967" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36006" />
+<rdf:li resource="https://edas.info/newPaper.php?c=33233" />
+<rdf:li resource="https://edas.info/newPaper.php?c=29622" />
+<rdf:li resource="https://edas.info/newPaper.php?c=36036" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35770" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35684" />
+<rdf:li resource="https://edas.info/newPaper.php?c=34095" />
+<rdf:li resource="https://edas.info/newPaper.php?c=26939" />
+<rdf:li resource="https://edas.info/newPaper.php?c=32497" />
+<rdf:li resource="https://edas.info/newPaper.php?c=32511" />
+<rdf:li resource="https://edas.info/newPaper.php?c=32548" />
+<rdf:li resource="https://edas.info/newPaper.php?c=32549" />
+<rdf:li resource="https://edas.info/newPaper.php?c=32550" />
+<rdf:li resource="https://edas.info/newPaper.php?c=32551" />
+<rdf:li resource="https://edas.info/newPaper.php?c=32552" />
+<rdf:li resource="https://edas.info/newPaper.php?c=32553" />
+<rdf:li resource="https://edas.info/newPaper.php?c=32658" />
+<rdf:li resource="https://edas.info/newPaper.php?c=35701" />
+</rdf:Seq>
+  </items>
+</channel>
+<item rdf:about="https://ispr2026.sciencesconf.org/">
+<title>ISPR&#039;2026</title>
+<link>https://edas.info/newPaper.php?c=35643</link>
+<description>The 6th International Conference on Intelligent Systems and Pattern Recognition 2026 takes place in Istambul December 20-22, 2026. Papers can be registered until December 20, 2026. The conference home page is at https://ispr2026.sciencesconf.org/</description>
+</item>
+<item rdf:about="https://icca-conf.info/">
+<title>IEEE-ICCA 2026</title>
+<link>https://edas.info/newPaper.php?c=35014</link>
+<description>2026 International Conference on Computer and Applications (ICCA) takes place in CAIRO December 21-25, 2026. The track registrations close between December 16, 2026 and December 17, 2026. The conference home page is at https://icca-conf.info/</description>
+</item>
+<item rdf:about="https://icca-conf.info">
+<title>ICCA 2026</title>
+<link>https://edas.info/newPaper.php?c=35059</link>
+<description>2026 International Conference on Computer and Applications - EIGHT EDITION takes place in Egypt, Cairo December 21-25, 2026. Papers can be registered until December 31, 2037. The conference home page is at https://icca-conf.info</description>
+</item>
+<item rdf:about="https://icca-conference.org/">
+<title>ICCAWORKSHOP&#039;26</title>
+<link>https://edas.info/newPaper.php?c=35996</link>
+<description>ICCAWORKSHOP 2026 takes place in Cairo December 21-22, 2026. Papers can be registered until December 21, 2026. The conference home page is at https://icca-conference.org/</description>
+</item>
+<item rdf:about="https://icca-conf.info/international-conference-1">
+<title>ICCA 26</title>
+<link>https://edas.info/newPaper.php?c=35476</link>
+<description>International Conference on Computer and Applications 26 takes place in Cairo December 27-30, 2026. Papers can be registered until December 17, 2026. The conference home page is at https://icca-conf.info/international-conference-1</description>
+</item>
+<item rdf:about="https://sites.google.com/ub.edu.sa/apply/%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A">
+<title>ICAIB2027</title>
+<link>https://edas.info/newPaper.php?c=35580</link>
+<description>ICAIB - International Conference on Artificial Intelligence - University of Bisha2027 takes place in unknown January 2, 2027. Papers can be registered until December 29, 2026. The conference home page is at https://sites.google.com/ub.edu.sa/apply/%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A</description>
+</item>
+<item rdf:about="http://staff.elka.pw.edu.pl/~jmisiure/sdm2/MockUpConferenceInfo.html">
+<title>2027-SDM2-ISE-26z</title>
+<link>https://edas.info/newPaper.php?c=35878</link>
+<description>2027-26z Seminar for MSc students at ISE FEiT WUT - A MockUp Conference for group SDM2-ISE in 26z semester takes place in Warsaw 23-24 January 2027. Papers can be registered until December 21, 2026. The conference home page is at http://staff.elka.pw.edu.pl/~jmisiure/sdm2/MockUpConferenceInfo.html</description>
+</item>
+<item rdf:about="https://www.interconf-etltc.net/">
+<title>ETLTC2027</title>
+<link>https://edas.info/newPaper.php?c=35600</link>
+<description>ETLTC Winter Conference Series 2027 takes place in Aizuwakamatsu January 25-31, 2027. Papers can be registered until December 23, 2026. The conference home page is at https://www.interconf-etltc.net/</description>
+</item>
+<item rdf:about="https://iclamp27.asu.edu.bh/">
+<title>ICLAMP2027</title>
+<link>https://edas.info/newPaper.php?c=35747</link>
+<description>The 2027 International Conference on the Leadership and Management of Projects in the Digital Age takes place in Manama 27-29 January 2027. Papers can be registered until December 31, 2026. The conference home page is at https://iclamp27.asu.edu.bh/</description>
+</item>
+<item rdf:about="https://dhcd.maryland.gov/infrastructure/internet-access/infrastructure-buildout">
+<title>BEAD-MD-CP2027</title>
+<link>https://edas.info/newPaper.php?c=36049</link>
+<description>BEAD Supplemental Deployment Challenge Process for Maryland takes place in Annapolis January 26, 2027. Papers can be registered until January 29, 2027. The conference home page is at https://dhcd.maryland.gov/infrastructure/internet-access/infrastructure-buildout</description>
+</item>
+<item rdf:about="https://isriti.utdi.ac.id/">
+<title>2027 9th ISRITI</title>
+<link>https://edas.info/newPaper.php?c=35654</link>
+<description>2027 9th International Seminar on Research of Information Technology and Intelligent Systems (ISRITI) takes place in Yogyakarta 30 January 2027. Papers can be registered until December 20, 2026. The conference home page is at https://isriti.utdi.ac.id/</description>
+</item>
+<item rdf:about="https://ideahci.org/">
+<title>IDEAHCI-27</title>
+<link>https://edas.info/newPaper.php?c=34745</link>
+<description>2027 International Conference of Design, AI Generative, UIUX and Human Computer Interaction (IDEA HCI) takes place in RA Suites Simatupang February 1, 2027. The track registrations close between August 8, 2026 and December 31, 2026. The conference home page is at https://ideahci.org/</description>
+</item>
+<item rdf:about="https://impact.telkomuniversity.ac.id/">
+<title>ICIMPACT 2027</title>
+<link>https://edas.info/newPaper.php?c=35057</link>
+<description>2027 International Conference on Intelligent Multimedia, Physical-AI, and Cyber-Technologies (ICIMPACT) takes place in Bandung 3-5 February 2027. Papers can be registered until December 31, 2026. The conference home page is at https://impact.telkomuniversity.ac.id/</description>
+</item>
+<item rdf:about="https://icetisi.unas.ac.id/">
+<title>ICETISI 2027</title>
+<link>https://edas.info/newPaper.php?c=35592</link>
+<description>2027 2nd International Conference on Emerging Trends in Information Systems and Informatics (ICETISI) takes place in Jakarta February 8-9, 2027. Papers can be registered until December 15, 2026. The conference home page is at https://icetisi.unas.ac.id/</description>
+</item>
+<item rdf:about="https://icaiic.org/">
+<title>ICAIIC 2027</title>
+<link>https://edas.info/newPaper.php?c=35066</link>
+<description>2027 International Conference on Artificial Intelligence in Information and Communication (ICAIIC) takes place in Nakanoshima Center Osaka University, Osaka February 22-27, 2027. Papers can be registered until December 17, 2026. The conference home page is at https://icaiic.org/</description>
+</item>
+<item rdf:about="https://ietbhec.com">
+<title>IETBHEC&#039;27</title>
+<link>https://edas.info/newPaper.php?c=34444</link>
+<description>5th International Engineering, Technology, Business and Health Education Conference-2027 takes place in Da Nang 25-28 February 2027. Papers can be registered until December 15, 2026. The conference home page is at https://ietbhec.com</description>
+</item>
+<item rdf:about="https://icefea.org">
+<title>ICEFEA&#039;27</title>
+<link>https://edas.info/newPaper.php?c=36005</link>
+<description>10th EFEA joint international conference on Ethical Functioning Ecosystem &amp; Aesthetic takes place in Changi Cove ,351 Cranwell Road February 25-28, 2027. Papers can be registered until January 23, 2027. The conference home page is at https://icefea.org</description>
+</item>
+<item rdf:about="https://vcc2027.ieee-vcc.org/">
+<title>IEEE VCC 2027</title>
+<link>https://edas.info/newPaper.php?c=35680</link>
+<description>2027 IEEE Virtual Conference on Communications (VCC) takes place in virtual 1-4 March 2027. Papers can be registered until December 31, 2037. The conference home page is at https://vcc2027.ieee-vcc.org/</description>
+</item>
+<item rdf:about="http://csnt.in">
+<title>CSNT 2027</title>
+<link>https://edas.info/newPaper.php?c=35561</link>
+<description>2027 IEEE 16th International Conference on Communication Systems and Network Technologies (CSNT) takes place in Khajuraho, Gwalior March 12-14, 2027. Papers can be registered until December 16, 2026. The conference home page is at http://csnt.in</description>
+</item>
+<item rdf:about="https://ewh.ieee.org/conf/stem/">
+<title>ISEC&#039;27</title>
+<link>https://edas.info/newPaper.php?c=35593</link>
+<description>2027 IEEE Integrated STEM Education Conference (ISEC) takes place in Baltimore March 13, 2027. Papers can be registered until March 14, 2027. The conference home page is at https://ewh.ieee.org/conf/stem/</description>
+</item>
+<item rdf:about="https://sdiai.iem.edu.in/">
+<title>ICEDTFSDIA 2027</title>
+<link>https://edas.info/newPaper.php?c=36038</link>
+<description>2027 Empowering Dreams and Transforming the Future through Skill Development, Innovation and AI-Driven Solutions takes place in University of Kashmir, Srinagar, J&amp;K, India March 15-17, 2027. Papers can be registered until January 31, 2027. The conference home page is at https://sdiai.iem.edu.in/</description>
+</item>
+<item rdf:about="https://scc2027.uni-bremen.de/">
+<title>SCC2027</title>
+<link>https://edas.info/newPaper.php?c=35417</link>
+<description>2027 15th International ITG Conference on Systems, Communications, and Coding (SCC) takes place in Bremen 15-18 March 2027. The track registrations close between October 26, 2026 and January 18, 2027. The conference home page is at https://scc2027.uni-bremen.de/</description>
+</item>
+<item rdf:about="https://www.icin-conference.org/">
+<title>ICIN 2027</title>
+<link>https://edas.info/newPaper.php?c=35367</link>
+<description>2027 30th Conference on Innovation in Clouds, Internet and Networks (ICIN) takes place in Pisa March 15-20, 2027. The track registrations close between November 23, 2026 and January 8, 2027. The conference home page is at https://www.icin-conference.org/</description>
+</item>
+<item rdf:about="https://nursingresearchconference.com/">
+<title>Nursing 2027</title>
+<link>https://edas.info/newPaper.php?c=35493</link>
+<description>7th Edition of Singapore Nursing Research Conference 2027 takes place in Village Hotel Changi 1 Netheravon Rd (Singapore) March 15-19, 2027. Papers can be registered until March 1, 2027. The conference home page is at https://nursingresearchconference.com/</description>
+</item>
+<item rdf:about="https://ophthalmology.magnusconferences.com/">
+<title>IOC 2027</title>
+<link>https://edas.info/newPaper.php?c=35591</link>
+<description>5th Edition of International Ophthalmology Conference (IOC 2027) takes place in Singapore March 15-18, 2027. Papers can be registered until March 5, 2027. The conference home page is at https://ophthalmology.magnusconferences.com/</description>
+</item>
+<item rdf:about="https://magnusconferences.com/dental/">
+<title>Dental 2027</title>
+<link>https://edas.info/newPaper.php?c=35625</link>
+<description>12th Edition of International Conference on Dental Innovations and Technologies (Dental 2027) takes place in Singapore March 15-18, 2027. Papers can be registered until March 5, 2027. The conference home page is at https://magnusconferences.com/dental/</description>
+</item>
+<item rdf:about="http://www2.iee.or.jp/~diic/samcon/">
+<title>Test SAMCON 2027</title>
+<link>https://edas.info/newPaper.php?c=35700</link>
+<description>Test The 13th IEEJ International Workshop on Sensing, Actuation, Motion Control, and Optimization 2027 takes place in Takayama March 16-18, 2027. The track registrations close between November 17, 2026 and January 30, 2027. The conference home page is at http://www2.iee.or.jp/~diic/samcon/</description>
+</item>
+<item rdf:about="http://www2.iee.or.jp/~diic/samcon/">
+<title>SAMCON 2027</title>
+<link>https://edas.info/newPaper.php?c=35788</link>
+<description>The 13th IEEJ International Workshop on Sensing, Actuation, Motion Control, and Optimization 2027 takes place in Takayama March 16-18, 2027. The track registrations close between December 13, 2026 and February 5, 2027. The conference home page is at http://www2.iee.or.jp/~diic/samcon/</description>
+</item>
+<item rdf:about="https://matac-conf.uowasit.edu.iq">
+<title>FSC-AGRI 2027</title>
+<link>https://edas.info/newPaper.php?c=35840</link>
+<description>The First Scientific Conference of the College of Agriculture University of Wasit 2027 takes place in Kut March 17-19, 2027. Papers can be registered until March 10, 2027. The conference home page is at https://matac-conf.uowasit.edu.iq</description>
+</item>
+<item rdf:about="https://wistp2027.roc.cnam.fr">
+<title>WISTP 2027</title>
+<link>https://edas.info/newPaper.php?c=35773</link>
+<description>15th International Conference on Information Security Theory and Practice (WISTP 2027) takes place in Djerba March 19-21, 2027. Papers can be registered until December 24, 2026. The conference home page is at https://wistp2027.roc.cnam.fr</description>
+</item>
+<item rdf:about="http://www.ssd-multiconf.org">
+<title>SSD&#039;27</title>
+<link>https://edas.info/newPaper.php?c=35462</link>
+<description>2027 IEEE 24th International Multi-Conference on Systems, Signals &amp; Devices (SSD) takes place in Tunis March 22-26, 2027. Papers can be registered until December 16, 2026. The conference home page is at http://www.ssd-multiconf.org</description>
+</item>
+<item rdf:about="https://icasc27.uoalhuda.edu.iq">
+<title>ICASC&#039;27</title>
+<link>https://edas.info/newPaper.php?c=35214</link>
+<description>First International Conference on Applied Sciences and Computing 27 takes place in Ramadi 23-26 March 2027. Papers can be registered until December 31, 2026. The conference home page is at https://icasc27.uoalhuda.edu.iq</description>
+</item>
+<item rdf:about="https://voyager.ce.fit.ac.jp/conf/aina/2027/">
+<title>AINA-2027</title>
+<link>https://edas.info/newPaper.php?c=35435</link>
+<description>The 41-st International Conference on Advanced Information Networking and Applications 2027 takes place in Tirana 24-27 March 2027. Papers can be registered until December 26, 2026. The conference home page is at https://voyager.ce.fit.ac.jp/conf/aina/2027/</description>
+</item>
+<item rdf:about="https://www.ieee-imacs.org/">
+<title>IMACS2027</title>
+<link>https://edas.info/newPaper.php?c=35982</link>
+<description>2027 International Conference on Intelligent Mobility, AI and Connected Systems (IMACS) takes place in Dubai, UAE March 24-27, 2027. Papers can be registered until January 1, 2027. The conference home page is at https://www.ieee-imacs.org/</description>
+</item>
+<item rdf:about="https://2027.icct-pacific.org/">
+<title>ICCT-Pacific 2027</title>
+<link>https://edas.info/newPaper.php?c=35656</link>
+<description>2027 IEEE 3rd International Conference on Consumer Technology (ICCT-Pacific) takes place in Okayama March 27-29, 2027. Papers can be registered until December 21, 2026. The conference home page is at https://2027.icct-pacific.org/</description>
+</item>
+<item rdf:about="http://www.eaaop8.com/">
+<title>EAAOP-8 2027</title>
+<link>https://edas.info/newPaper.php?c=34445</link>
+<description>8th International Conference on Environmental Applications of Advanced Oxidation Processes (EAAOP-8) 2027 takes place in Abu Dhabi March 31 - April 2, 2027. Papers can be registered until December 15, 2026. The conference home page is at http://www.eaaop8.com/</description>
+</item>
+<item rdf:about="https://attend.ieee.org/geca/">
+<title>GECA 2027</title>
+<link>https://edas.info/newPaper.php?c=35642</link>
+<description>2027 Conference on Gulf Coast - Energy, Communications &amp; Automation (GECA) takes place in Beaumont April 2, 2027. Papers can be registered until December 16, 2026. The conference home page is at https://attend.ieee.org/geca/</description>
+</item>
+<item rdf:about="https://sume.edu.ps/ieeescme2025">
+<title>2027 SCME</title>
+<link>https://edas.info/newPaper.php?c=35763</link>
+<description>2027 International Conference on Smart Learning Courses (SCME) takes place in Hebron 4-6 April 2027. The track registrations close between November 18, 2026 and January 20, 2027. The conference home page is at https://sume.edu.ps/ieeescme2025</description>
+</item>
+<item rdf:about="https://demo.arabict.info/">
+<title>ACICST 2027</title>
+<link>https://edas.info/newPaper.php?c=36063</link>
+<description>2027 8th Arab Conference on Information, Communication, and Satellite Technologies takes place in Muscat 5-7 April 2027. Papers can be registered until January 31, 2027. The conference home page is at https://demo.arabict.info/</description>
+</item>
+<item rdf:about="https://conference.brin.go.id/icseea-2027">
+<title>ICSEEA 2027</title>
+<link>https://edas.info/newPaper.php?c=35483</link>
+<description>International Conference on Sustainable Energy Engineering and Applications 2027 takes place in Bali April 6-7, 2027. Papers can be registered until December 21, 2026. The conference home page is at https://conference.brin.go.id/icseea-2027</description>
+</item>
+<item rdf:about="https://aimco-2026.uoanbar.edu.iq/">
+<title>AIMCO-MED-2027</title>
+<link>https://edas.info/newPaper.php?c=35915</link>
+<description>The Anbar International Medical Conference 2027 takes place in Ramadi April 10-11, 2027. Papers can be registered until January 30, 2027. The conference home page is at https://aimco-2026.uoanbar.edu.iq/</description>
+</item>
+<item rdf:about="https://www.upnm.edu.my">
+<title>AORORA &#039;27</title>
+<link>https://edas.info/newPaper.php?c=35237</link>
+<description>2027 International Conference On Artificial Intelligence, Operation Research, and Maritime Applications takes place in Kuala Lumpur April 12-14, 2027. Papers can be registered until December 31, 2026. The conference home page is at https://www.upnm.edu.my</description>
+</item>
+<item rdf:about="https://ieeesyscon.org/">
+<title>IEEE SysCon 2027</title>
+<link>https://edas.info/newPaper.php?c=35729</link>
+<description>2027 IEEE International Systems Conference (SysCon) takes place in Vancouver 12-15 April 2027. The track registrations close between October 12, 2026 and December 23, 2026. The conference home page is at https://ieeesyscon.org/</description>
+</item>
+<item rdf:about="https://iavvc.org/2027">
+<title>IAVVC 2027</title>
+<link>https://edas.info/newPaper.php?c=35713</link>
+<description>2027 IEEE International Automated Vehicle Validation Conference (IAVVC) takes place in London April 13-15, 2027. The track registrations close between November 16, 2026 and February 16, 2027. The conference home page is at https://iavvc.org/2027</description>
+</item>
+<item rdf:about="https://icsintexa.uniba-bpn.ac.id/">
+<title>2027 icsinteXa</title>
+<link>https://edas.info/newPaper.php?c=35125</link>
+<description>The 2027 International Conference on Smart Innovation, Intelligent Networks, Technological Excellence, and Automation (icsinteXa) takes place in Balikpapan 14-15 April 2027. Papers can be registered until December 30, 2026. The conference home page is at https://icsintexa.uniba-bpn.ac.id/</description>
+</item>
+<item rdf:about="https://iccsp.apec.edu.in/">
+<title>ICCSP 2027</title>
+<link>https://edas.info/newPaper.php?c=35177</link>
+<description>2027 13th International Conference on Communication and Signal Processing (ICCSP) takes place in Melmaruvathur 15-17 April 2027. Papers can be registered until December 31, 2026. The conference home page is at https://iccsp.apec.edu.in/</description>
+</item>
+<item rdf:about="https://www.academicedgepress.co.uk/IESTI-2026">
+<title>IESTI 2027</title>
+<link>https://edas.info/newPaper.php?c=32599</link>
+<description>The 3rd International Conference on Engineering, Science, Technology, and Innovation (IESTI 2027) takes place in virtual April 15-18, 2027. Papers can be registered until April 1, 2027. The conference home page is at https://www.academicedgepress.co.uk/IESTI-2026</description>
+</item>
+<item rdf:about="https://2027.apdit.org/">
+<title>APDIT&#039;2027</title>
+<link>https://edas.info/newPaper.php?c=35875</link>
+<description>2027 Asia Pacific Workshop on Data Science and Information Theory (APDIT) takes place in Shenzhen 16-20 April 2027. Papers can be registered until January 1, 2027. The conference home page is at https://2027.apdit.org/</description>
+</item>
+<item rdf:about="https://sotvia.org">
+<title>SOTVIA 27</title>
+<link>https://edas.info/newPaper.php?c=36007</link>
+<description>5th Software &amp; Technologies, Visual Informatics &amp; Applications 2027 takes place in Cairo April 17-18, 2027. Papers can be registered until February 28, 2027. The conference home page is at https://sotvia.org</description>
+</item>
+<item rdf:about="https://www.eucap2027.org">
+<title>EuCAP 2027 - Test</title>
+<link>https://edas.info/newPaper.php?c=35653</link>
+<description>Test Conference - 2027 21st European Conference on Antennas and Propagation (EuCAP) takes place in Düsseldorf 17-25 April 2027. Papers can be registered until March 30, 2027. The conference home page is at https://www.eucap2027.org</description>
+</item>
+<item rdf:about="https://ieee-sustech.org">
+<title>SusTech 2027</title>
+<link>https://edas.info/newPaper.php?c=35933</link>
+<description>2027 IEEE Conference on Technologies for Sustainability (SusTech) takes place in Portland 17-21 April 2027. The track registrations close between November 27, 2026 and March 2, 2027. The conference home page is at https://ieee-sustech.org</description>
+</item>
+<item rdf:about="https://www.mtc.edu.eg/mtcwebsite">
+<title>IEEC 2027</title>
+<link>https://edas.info/newPaper.php?c=35857</link>
+<description>2027 ICEENG International Conference for Innovations in Electronics, EM-Waves, and Communications (IEEC) takes place in Cairo 19-22 April 2027. Papers can be registered until January 16, 2027. The conference home page is at https://www.mtc.edu.eg/mtcwebsite</description>
+</item>
+<item rdf:about="https://www.mtc.edu.eg/mtcwebsite/Conference.aspx#ICEENG">
+<title>IPCS-2027</title>
+<link>https://edas.info/newPaper.php?c=35861</link>
+<description>2027 ICEENG International Conference for Innovations in Power and Control Systems (IPCS) takes place in Cairo 19-22 April 2027. The track registrations close between January 15, 2027 and February 15, 2027. The conference home page is at https://www.mtc.edu.eg/mtcwebsite/Conference.aspx#ICEENG</description>
+</item>
+<item rdf:about="https://www.mtc.edu.eg/mtcwebsite/Conference.aspx#ICEENG">
+<title>IICC-2027</title>
+<link>https://edas.info/newPaper.php?c=35863</link>
+<description>2027 ICEENG International Conference for Innovations in Intelligent Computing and Cybersecurity (IICC) takes place in Cairo 19-22 April 2027. Papers can be registered until January 15, 2027. The conference home page is at https://www.mtc.edu.eg/mtcwebsite/Conference.aspx#ICEENG</description>
+</item>
+<item rdf:about="https://wiopt2027.github.io/">
+<title>WiOpt&#039;27</title>
+<link>https://edas.info/newPaper.php?c=35883</link>
+<description>2027 25th International Symposium on Modeling and Optimization in Mobile, Ad Hoc, and Wireless Networks (WiOpt) takes place in Sophia-Antipolis April 19-24, 2027. The track registrations close between January 12, 2027 and March 16, 2027. The conference home page is at https://wiopt2027.github.io/</description>
+</item>
+<item rdf:about="https://www.ieeewamicon.org/">
+<title>WAMICON 2027</title>
+<link>https://edas.info/newPaper.php?c=35880</link>
+<description>2027 IEEE Wireless and Microwave Technology Conference (WAMICON) takes place in Cocoa Beach April 19-20, 2027. Papers can be registered until February 5, 2027. The conference home page is at https://www.ieeewamicon.org/</description>
+</item>
+<item rdf:about="https://www.ajcc-conf.net">
+<title>AJCC2027</title>
+<link>https://edas.info/newPaper.php?c=35745</link>
+<description>The 2027 Asia Joint Conference on Computing and Electrical Technologies takes place in Beijing 20-24 April 2027. The track registrations close between October 31, 2026 and December 31, 2026. The conference home page is at https://www.ajcc-conf.net</description>
+</item>
+<item rdf:about="https://sicb.zuj.edu.jo">
+<title>SICB2027</title>
+<link>https://edas.info/newPaper.php?c=35762</link>
+<description>The 20th Scientific Annual International Conference for Business takes place in Amman April 20-22, 2027. Papers can be registered until February 2, 2027. The conference home page is at https://sicb.zuj.edu.jo</description>
+</item>
+<item rdf:about="http://cicn.in">
+<title>CICN 2027</title>
+<link>https://edas.info/newPaper.php?c=35832</link>
+<description>2027 IEEE 19th International Conference on Computational Intelligence and Communication Networks (CICN) takes place in Manila April 23-26, 2027. Papers can be registered until March 5, 2027. The conference home page is at http://cicn.in</description>
+</item>
+<item rdf:about="https://iciset.uyr.ac.id/">
+<title>2027 ICISET</title>
+<link>https://edas.info/newPaper.php?c=35835</link>
+<description>2027 International Conference on Intelligent Systems, Engineering and Sustainable Technologies (ICISET) takes place in Aston Inn Hotel, Rembang 24 April 2027. Papers can be registered until December 20, 2026. The conference home page is at https://iciset.uyr.ac.id/</description>
+</item>
+<item rdf:about="https://irceas.aliraqia.edu.iq/">
+<title>IRCEAS&#039;27</title>
+<link>https://edas.info/newPaper.php?c=35612</link>
+<description>2nd International Research Conference on Engineering and Applied Sciences 2027 takes place in Babylon Rotana Hotel, Baghdad, Iraq April 26-27, 2027. Papers can be registered until January 9, 2027. The conference home page is at https://irceas.aliraqia.edu.iq/</description>
+</item>
+<item rdf:about="https://sensorapps.org/">
+<title>SAS 2027</title>
+<link>https://edas.info/newPaper.php?c=35706</link>
+<description>2027 IEEE Sensors Applications Symposium (SAS) takes place in Ho Chi Minh City April 26-29, 2027. The track registrations close between November 16, 2026 and January 31, 2027. The conference home page is at https://sensorapps.org/</description>
+</item>
+<item rdf:about="https://radioelektronika.uniza.sk">
+<title>RADIOELEKTRONIKA&#039;27</title>
+<link>https://edas.info/newPaper.php?c=35997</link>
+<description>2027 37th International Conference Radioelektronika (RADIOELEKTRONIKA) takes place in Rajecké Teplice 28-30 April 2027. Papers can be registered until January 24, 2027. The conference home page is at https://radioelektronika.uniza.sk</description>
+</item>
+<item rdf:about="https://iemtronics.org/">
+<title>IEMTRONICS 2027</title>
+<link>https://edas.info/newPaper.php?c=35699</link>
+<description>International IOT, Electronics and Mechatronics Conference 2027 takes place in Queen Marys University April 28-30, 2027. Papers can be registered until January 10, 2027. The conference home page is at https://iemtronics.org/</description>
+</item>
+<item rdf:about="https://radarconf2027.org">
+<title>RadarConf&#039;27</title>
+<link>https://edas.info/newPaper.php?c=35163</link>
+<description>2027 IEEE Radar Conference (RadarConf&#039;27) takes place in Bangalore May 1-6, 2027. The track registrations close between November 30, 2026 and January 1, 2027. The conference home page is at https://radarconf2027.org</description>
+</item>
+<item rdf:about="https://icpea2027.uitm.edu.my/">
+<title>ICPEA 2027</title>
+<link>https://edas.info/newPaper.php?c=35865</link>
+<description>2027 IEEE 7th International Conference in Power Engineering Applications (ICPEA) takes place in Kuala Lumpur 2-3 May 2027. Papers can be registered until January 1, 2027. The conference home page is at https://icpea2027.uitm.edu.my/</description>
+</item>
+<item rdf:about="https://iemcoms.iem.edu.in/">
+<title>IEMCOMS 2027</title>
+<link>https://edas.info/newPaper.php?c=35769</link>
+<description>International Conference on IoT, Electromagnetics, Communication and Sensing 2027 takes place in The Photovoltaic Institute May 3-5, 2027. Papers can be registered until January 15, 2027. The conference home page is at https://iemcoms.iem.edu.in/</description>
+</item>
+<item rdf:about="https://icca-conf.info/icaiset27">
+<title>ICAISET&#039;27</title>
+<link>https://edas.info/newPaper.php?c=35652</link>
+<description>2027 International Conference on Artificial Intelligence, Systems, and Emerging Technologies (ICAISET) takes place in CAIRO May 3-7, 2027. Papers can be registered until January 11, 2027. The conference home page is at https://icca-conf.info/icaiset27</description>
+</item>
+<item rdf:about="http://eirtm.smartsociety.org/">
+<title>EIRTM 2027</title>
+<link>https://edas.info/newPaper.php?c=35808</link>
+<description>European Congress on Interdisciplinary Research in Technology 2027 takes place in Paris May 3-6, 2027. Papers can be registered until December 27, 2026. The conference home page is at http://eirtm.smartsociety.org/</description>
+</item>
+<item rdf:about="https://conferences.tiu.edu.iq/ic-hart/">
+<title>IC-HART27</title>
+<link>https://edas.info/newPaper.php?c=36008</link>
+<description>1st International Conference on Health and Applied Robust Technologies 2027 takes place in Erbil May 4-6, 2027. Papers can be registered until February 1, 2027. The conference home page is at https://conferences.tiu.edu.iq/ic-hart/</description>
+</item>
+<item rdf:about="https://www.hs-wismar.de/en/iiphdw/iiphdw-2027/">
+<title>IIPhDW&#039;27</title>
+<link>https://edas.info/newPaper.php?c=34662</link>
+<description>2027 International Interdisciplinary PhD Workshop (IIPhDW) takes place in Wismar 5-7 May 2027. Papers can be registered until December 23, 2026. The conference home page is at https://www.hs-wismar.de/en/iiphdw/iiphdw-2027/</description>
+</item>
+<item rdf:about="http://www.ieee-secon.org">
+<title>SECON 2027</title>
+<link>https://edas.info/newPaper.php?c=35491</link>
+<description>2027 23rd Annual IEEE International Conference on Sensing, Communication, and Networking (SECON) takes place in Lisbon 5-7 May 2027. The track registrations close between July 10, 2026 and December 23, 2026. The conference home page is at http://www.ieee-secon.org</description>
+</item>
+<item rdf:about="https://ieeesea.net/">
+<title>IEEE SEA 2027</title>
+<link>https://edas.info/newPaper.php?c=35705</link>
+<description>2027 IEEE International Conference on Smart Engineering and Advanced Technologies takes place in Aqaba 5-8 May 2027. Papers can be registered until January 16, 2027. The conference home page is at https://ieeesea.net/</description>
+</item>
+<item rdf:about="https://ict2027casablanca.org/">
+<title>ICT&#039;2027</title>
+<link>https://edas.info/newPaper.php?c=35772</link>
+<description>International Conference on Telecommunications 2027 (ICT&#039;2027) takes place in The Venue, Eglise Sacré Cœur Casablanca May 5-7, 2027. Papers can be registered until February 1, 2027. The conference home page is at https://ict2027casablanca.org/</description>
+</item>
+<item rdf:about="https://www.fredonia.edu/academics/colleges-schools/school-business/iba-conference">
+<title>IBAC 2027</title>
+<link>https://edas.info/newPaper.php?c=35767</link>
+<description>4th International Business Analytics Conference (IBAC) 2027 takes place in Fredonia, NY May 6-7, 2027. Papers can be registered until January 15, 2027. The conference home page is at https://www.fredonia.edu/academics/colleges-schools/school-business/iba-conference</description>
+</item>
+<item rdf:about="https://mcsoc-forum.org/2027/">
+<title>20th IEEE MCSoC-2027</title>
+<link>https://edas.info/newPaper.php?c=35724</link>
+<description>20th IEEE International Symposium on Embedded Multicore/Manycore SoCs (MCSoC-2027) takes place in Tokyo May 10-13, 2027. Papers can be registered until December 31, 2026. The conference home page is at https://mcsoc-forum.org/2027/</description>
+</item>
+<item rdf:about="https://ieee-vnc.org/">
+<title>2027 IEEE VNC</title>
+<link>https://edas.info/newPaper.php?c=35995</link>
+<description>2027 IEEE Vehicular Networking Conference (VNC) takes place in Fukuoka 10-12 May 2027. Papers can be registered until January 10, 2027. The conference home page is at https://ieee-vnc.org/</description>
+</item>
+<item rdf:about="https://iwat2027.physics.auth.gr/">
+<title>iWAT2027</title>
+<link>https://edas.info/newPaper.php?c=35582</link>
+<description>2027 International Workshop on Antenna Technology (iWAT) takes place in Thessaloniki May 10-14, 2027. Papers can be registered until December 31, 2026. The conference home page is at https://iwat2027.physics.auth.gr/</description>
+</item>
+<item rdf:about="https://www.uop.edu.jo/En/ICCIAA2027/Pages/default.aspx">
+<title>ICCIAA 2027</title>
+<link>https://edas.info/newPaper.php?c=35678</link>
+<description>2027 3rd International Conference on Computational Intelligence Approaches and Applications (ICCIAA) takes place in Amman May 11-13, 2027. Papers can be registered until January 15, 2027. The conference home page is at https://www.uop.edu.jo/En/ICCIAA2027/Pages/default.aspx</description>
+</item>
+<item rdf:about="https://icdamt.org">
+<title>ECTI DAMT and NCON 2027</title>
+<link>https://edas.info/newPaper.php?c=35636</link>
+<description>2027 Joint International Conference on Digital Arts, Media and Technology with ECTI Northern Section Conference on Electrical, Electronics, Computer and Telecommunication Engineering takes place in Hokkaido 12-16 May 2027. Papers can be registered until January 4, 2027. The conference home page is at https://icdamt.org</description>
+</item>
+<item rdf:about="https://tensymp27.ieee.lk/">
+<title>TENSYMP 2027</title>
+<link>https://edas.info/newPaper.php?c=35167</link>
+<description>2027 IEEE Region 10 Symposium (TENSYMP) takes place in Faculty of Engineering, University of Peradeniya May 12-14, 2027. The track registrations close between September 1, 2026 and January 13, 2027. The conference home page is at https://tensymp27.ieee.lk/</description>
+</item>
+<item rdf:about="http://www.mobilkomtagung.de/">
+<title>MKT&#039;27</title>
+<link>https://edas.info/newPaper.php?c=36032</link>
+<description>31. VDE-ITG-Fachtagung Mobilkommunikation takes place in Osnabrueck 12-13 May 2027. Papers can be registered until March 13, 2027. The conference home page is at http://www.mobilkomtagung.de/</description>
+</item>
+<item rdf:about="https://ai4im.ieee-ims.org/">
+<title>AI4IM 2027</title>
+<link>https://edas.info/newPaper.php?c=35687</link>
+<description>2027 IEEE International Symposium on Artificial Intelligence for Instrumentation and Measurement (AI4IM) takes place in Xian 13-15 May 2027. The track registrations close between January 9, 2027 and March 2, 2027. The conference home page is at https://ai4im.ieee-ims.org/</description>
+</item>
+<item rdf:about="https://icbir.tni.ac.th/">
+<title>ICBIR2027</title>
+<link>https://edas.info/newPaper.php?c=35807</link>
+<description>2027 12th International Conference on Business and Industrial Research (ICBIR) takes place in Bangkok May 13-14, 2027. Papers can be registered until January 11, 2027. The conference home page is at https://icbir.tni.ac.th/</description>
+</item>
+<item rdf:about="https://apemc2027.org/">
+<title>APEMC 2027</title>
+<link>https://edas.info/newPaper.php?c=35855</link>
+<description>2027 Asia-Pacific International Symposium and Exhibition on Electromagnetic Compatibility (APEMC) takes place in Jeju May 17-20, 2027. Papers can be registered until December 19, 2026. The conference home page is at https://apemc2027.org/</description>
+</item>
+<item rdf:about="https://i2mtc.ieee-ims.org/">
+<title>I2MTC 2027</title>
+<link>https://edas.info/newPaper.php?c=35663</link>
+<description>2027 IEEE International Instrumentation and Measurement Technology Conference (I2MTC) takes place in Chongqing May 17-21, 2027. The track registrations close between November 2, 2026 and December 19, 2026. The conference home page is at https://i2mtc.ieee-ims.org/</description>
+</item>
+<item rdf:about="https://dyspan2027.ieee-dyspan.org">
+<title>IEEE DySPAN 2027</title>
+<link>https://edas.info/newPaper.php?c=35834</link>
+<description>2027 IEEE International Symposium on Spectrum Innovation (DySPAN) takes place in Ottawa 16-20 May 2027. The track registrations close between December 22, 2026 and January 16, 2027. The conference home page is at https://dyspan2027.ieee-dyspan.org</description>
+</item>
+<item rdf:about="https://www.uvu.edu/scet/i-etc/">
+<title>IETC 2027</title>
+<link>https://edas.info/newPaper.php?c=35939</link>
+<description>2027 Intermountain Engineering, Technology and Computing (IETC) takes place in Logan May 17-18, 2027. Papers can be registered until February 6, 2027. The conference home page is at https://www.uvu.edu/scet/i-etc/</description>
+</item>
+<item rdf:about="https://ismict2027.org/">
+<title>ISMICT 2027</title>
+<link>https://edas.info/newPaper.php?c=35969</link>
+<description>2027 21st International Symposium on Medical Information and Communication Technology (ISMICT) takes place in Oulu 18-20 May 2027. Papers can be registered until February 18, 2027. The conference home page is at https://ismict2027.org/</description>
+</item>
+<item rdf:about="https://ondm2027.cttc.es/">
+<title>ONDM 2027</title>
+<link>https://edas.info/newPaper.php?c=35275</link>
+<description>2027 International Conference on Optical Network Design and Modelling (ONDM) takes place in Castelldefels (Barcelona) 18-21 May 2027. The track registrations close between January 18, 2027 and March 1, 2027. The conference home page is at https://ondm2027.cttc.es/</description>
+</item>
+<item rdf:about="https://www.showsbee.com/fairs/103972-IEEE-IMBioC-2027.html">
+<title>2027 IMBioC</title>
+<link>https://edas.info/newPaper.php?c=35564</link>
+<description>2027 IEEE International Microwave Biomedical Conference (IMBioC) takes place in Chicago May 19-21, 2027. The track registrations close between January 26, 2027 and December 31, 2037. The conference home page is at https://www.showsbee.com/fairs/103972-IEEE-IMBioC-2027.html</description>
+</item>
+<item rdf:about="https://rfat.szu.edu.cn/rfat2027/index.htm">
+<title>IEEE RFAT 2027</title>
+<link>https://edas.info/newPaper.php?c=35733</link>
+<description>2027 IEEE International Conference on Radio Frequency and Antenna Technologies takes place in Istanbul May 21-25, 2027. Papers can be registered until January 1, 2027. The conference home page is at https://rfat.szu.edu.cn/rfat2027/index.htm</description>
+</item>
+<item rdf:about="https://www.wocc.org/wocc2027/">
+<title>WOCC 2027</title>
+<link>https://edas.info/newPaper.php?c=36031</link>
+<description>2027 36th Wireless and Optical Communications Conference (WOCC) takes place in Kunming May 21-24, 2027. Papers can be registered until January 10, 2027. The conference home page is at https://www.wocc.org/wocc2027/</description>
+</item>
+<item rdf:about="https://ecti-con2027.org/">
+<title>ECTI-CON 2027</title>
+<link>https://edas.info/newPaper.php?c=36030</link>
+<description>2027 24th International Conference on Electrical Engineering/Electronics, Computer, Telecommunications, and Information Technology (ECTI-CON) takes place in Bangkok May 24-27, 2027. Papers can be registered until February 1, 2027. The conference home page is at https://ecti-con2027.org/</description>
+</item>
+<item rdf:about="https://ew2027.european-wireless.org/">
+<title>EW 2027</title>
+<link>https://edas.info/newPaper.php?c=35935</link>
+<description>European Wireless 2027 takes place in Dresden May 24-27, 2027. Papers can be registered until February 1, 2027. The conference home page is at https://ew2027.european-wireless.org/</description>
+</item>
+<item rdf:about="https://convegni.aeit.it/HVDC2027">
+<title>2027 AEIT HVDC</title>
+<link>https://edas.info/newPaper.php?c=35979</link>
+<description>2027 AEIT HVDC International Conference (AEIT HVDC) takes place in Roma May 26-27, 2027. Papers can be registered until March 15, 2027. The conference home page is at https://convegni.aeit.it/HVDC2027</description>
+</item>
+<item rdf:about="http://www.gozinc.org/">
+<title>ZINC 2027</title>
+<link>https://edas.info/newPaper.php?c=36010</link>
+<description>2027 IEEE Zooming Innovation in Consumer Technologies International Conference (ZINC) takes place in Novi Sad 26-27 May 2027. Papers can be registered until January 20, 2027. The conference home page is at http://www.gozinc.org/</description>
+</item>
+<item rdf:about="https://www.smartagrisusy.eu/">
+<title>SmartAgri&amp;SuSY 2027</title>
+<link>https://edas.info/newPaper.php?c=35936</link>
+<description>2027 International Congress on Smart Agriculture and Sustainable Systems Engineering (SmartAgri&amp;SuSY) takes place in Imperia 30 May - 2 June 2027. Papers can be registered until March 31, 2027. The conference home page is at https://www.smartagrisusy.eu/</description>
+</item>
+<item rdf:about="https://www.comsoc.org/conferences-events/ieee-international-conference-communications-2027">
+<title>IEEE ICC 2027 Workshops</title>
+<link>https://edas.info/newPaper.php?c=35886</link>
+<description>IEEE ICC 2027 Workshops takes place in Washington 29 May - 3 June 2027. Papers can be registered until January 18, 2027. The conference home page is at https://www.comsoc.org/conferences-events/ieee-international-conference-communications-2027</description>
+</item>
+<item rdf:about="http://www.icce-tw.org">
+<title>2027 ICCE-Taiwan</title>
+<link>https://edas.info/newPaper.php?c=35932</link>
+<description>2027 IEEE International Conference on Consumer Electronics - Taiwan (ICCE-Taiwan) takes place in Penghu May 31 - June 3, 2027. Papers can be registered until January 29, 2027. The conference home page is at http://www.icce-tw.org</description>
+</item>
+<item rdf:about="https://icbc2027.ieee-icbc.org/">
+<title>IEEE ICBC&#039;27</title>
+<link>https://edas.info/newPaper.php?c=35859</link>
+<description>2027 IEEE International Conference on Blockchain and Cryptocurrency (ICBC) takes place in Toronto 31 May - 4 June 2027. The track registrations close between December 15, 2026 and March 8, 2027. The conference home page is at https://icbc2027.ieee-icbc.org/</description>
+</item>
+<item rdf:about="http://www.conf-irm.org">
+<title>Conf-IRM 2027</title>
+<link>https://edas.info/newPaper.php?c=35940</link>
+<description>2027 International Conference on Information Resources Management takes place in Bogota 31 May - 2 June 2027. Papers can be registered until January 11, 2027. The conference home page is at http://www.conf-irm.org</description>
+</item>
+<item rdf:about="https://2027.cogsima.org">
+<title>CogSIMA 2027</title>
+<link>https://edas.info/newPaper.php?c=35881</link>
+<description>2027 IEEE Conference on Cognitive and Computational Aspects of Situation Management (CogSIMA) takes place in Veszprém June 1-4, 2027. The track registrations close between October 25, 2026 and December 22, 2026. The conference home page is at https://2027.cogsima.org</description>
+</item>
+<item rdf:about="https://www.biosmart-conference.org/">
+<title>BioSMART 2027</title>
+<link>https://edas.info/newPaper.php?c=36062</link>
+<description>2027 8th International Conference on Bio-engineering for Smart Technologies (BioSMART) takes place in Reykjavik June 2-4, 2027. Papers can be registered until March 31, 2027. The conference home page is at https://www.biosmart-conference.org/</description>
+</item>
+<item rdf:about="https://www.precede2027.com/">
+<title>PRECEDE 2027</title>
+<link>https://edas.info/newPaper.php?c=35756</link>
+<description>2027 IEEE International Conference on Predictive Control of Electrical Drives and Power Electronics (PRECEDE) takes place in Beijing June 3-6, 2027. Papers can be registered until January 16, 2027. The conference home page is at https://www.precede2027.com/</description>
+</item>
+<item rdf:about="https://blackseacom2026.ieee-blackseacom.org/">
+<title>BlackSeaCom 2027</title>
+<link>https://edas.info/newPaper.php?c=35780</link>
+<description>2027 IEEE International Black Seas Conference on Communications and Networking (BlackSeaCom) takes place in Sofia 7-11 June 2027. Papers can be registered until December 31, 2037. The conference home page is at https://blackseacom2026.ieee-blackseacom.org/</description>
+</item>
+<item rdf:about="https://conference.brin.go.id/icramet2027/">
+<title>ICRAMET 2027</title>
+<link>https://edas.info/newPaper.php?c=35389</link>
+<description>2027 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET) takes place in Bandung 9-10 June 2027. Papers can be registered until February 1, 2027. The conference home page is at https://conference.brin.go.id/icramet2027/</description>
+</item>
+<item rdf:about="https://memea.ieee-ims.org/2027">
+<title>MeMeA 2027</title>
+<link>https://edas.info/newPaper.php?c=35766</link>
+<description>2027 IEEE International Symposium on Medical Measurements and Applications (MeMeA) takes place in Rome 10-13 June 2027. The track registrations close between December 14, 2026 and January 25, 2027. The conference home page is at https://memea.ieee-ims.org/2027</description>
+</item>
+<item rdf:about="http://ist.ieee-ims.org/2027">
+<title>IST 2027</title>
+<link>https://edas.info/newPaper.php?c=35837</link>
+<description>2027 IEEE International Conference on Imaging Systems and Techniques (IST) takes place in Haizhou 11-14 June 2027. Papers can be registered until January 16, 2027. The conference home page is at http://ist.ieee-ims.org/2027</description>
+</item>
+<item rdf:about="https://networking.ifip.org/2027">
+<title>IFIP Networking 2027</title>
+<link>https://edas.info/newPaper.php?c=35885</link>
+<description>2027 IFIP Networking Conference (IFIP Networking) takes place in Dublin 13-17 June 2027. The track registrations close between January 22, 2027 and March 31, 2027. The conference home page is at https://networking.ifip.org/2027</description>
+</item>
+<item rdf:about="https://splitech.org/">
+<title>SpliTech 2027</title>
+<link>https://edas.info/newPaper.php?c=35836</link>
+<description>2027 12th International Conference on Smart and Sustainable Technologies (SpliTech) takes place in Split and Bol (island of Brac) 14-17 June 2027. Papers can be registered until February 18, 2027. The conference home page is at https://splitech.org/</description>
+</item>
+<item rdf:about="https://icmlcn2027.ieee-icmlcn.org/">
+<title>2027 ICMLCN</title>
+<link>https://edas.info/newPaper.php?c=36014</link>
+<description>2027 IEEE International Conference on Machine Learning for Communication and Networking (ICMLCN) takes place in Paris June 14-16, 2027. Papers can be registered until December 31, 2026. The conference home page is at https://icmlcn2027.ieee-icmlcn.org/</description>
+</item>
+<item rdf:about="https://hpsr2027.ieee-hpsr.org/">
+<title>IEEE HPSR 2027 - IPSC</title>
+<link>https://edas.info/newPaper.php?c=36043</link>
+<description>2027 IEEE High-Performance Switching and Routing (HPSR): Workshop on intergalactic postal stamp collecting takes place in Paris 14-19 June 2027. Papers can be registered until December 18, 2026. The conference home page is at https://hpsr2027.ieee-hpsr.org/</description>
+</item>
+<item rdf:about="https://2027.ieee-rfid.org/">
+<title>IEEE RFID 2027</title>
+<link>https://edas.info/newPaper.php?c=35784</link>
+<description>2027 IEEE International Conference on RFID and Trade Show takes place in Memphis June 14-17, 2027. The track registrations close between December 22, 2026 and December 31, 2037. The conference home page is at https://2027.ieee-rfid.org/</description>
+</item>
+<item rdf:about="https://hpsr2027.ieee-hpsr.org/">
+<title>IEEE HPSR 2027</title>
+<link>https://edas.info/newPaper.php?c=35722</link>
+<description>2027 IEEE High-Performance Switching and Routing (HPSR) takes place in Paris 15-18 June 2027. Papers can be registered until December 18, 2026. The conference home page is at https://hpsr2027.ieee-hpsr.org/</description>
+</item>
+<item rdf:about="http://www.balkancom.info/2027/">
+<title>BalkanCom&#039;27</title>
+<link>https://edas.info/newPaper.php?c=36004</link>
+<description>2027 10th International Balkan Conference on Communications and Networking (Balkancom) takes place in Pristina 15-19 June 2027. The track registrations close between February 15, 2027 and April 15, 2027. The conference home page is at http://www.balkancom.info/2027/</description>
+</item>
+<item rdf:about="https://jcsse2027.mfu.ac.th/">
+<title>JCSSE2027</title>
+<link>https://edas.info/newPaper.php?c=35589</link>
+<description>2027 24th International Joint Conference on Computer Science and Software Engineering (JCSSE) takes place in Chiang Rai 16-18 June 2027. The track registrations close between November 27, 2026 and January 22, 2027. The conference home page is at https://jcsse2027.mfu.ac.th/</description>
+</item>
+<item rdf:about="http://www.ukm.my/iconspace/">
+<title>IconSpace2027</title>
+<link>https://edas.info/newPaper.php?c=35782</link>
+<description>2027 10th International Conference on Space Science and Communication (IconSpace) takes place in Selangor June 16-18, 2027. Papers can be registered until February 15, 2027. The conference home page is at http://www.ukm.my/iconspace/</description>
+</item>
+<item rdf:about="https://dcoss.org/">
+<title>IEEE DCOSS-IoT 2027</title>
+<link>https://edas.info/newPaper.php?c=35868</link>
+<description>The 23rd International Conference on Distributed Computing in Smart Systems and the Internet of Things takes place in Montreal 20-23 June 2027. The track registrations close between January 27, 2027 and April 22, 2027. The conference home page is at https://dcoss.org/</description>
+</item>
+<item rdf:about="https://ieee-iscc.computer.org/2026">
+<title>IEEE ISCC 2027</title>
+<link>https://edas.info/newPaper.php?c=35981</link>
+<description>2027 IEEE Symposium on Computers and Communications (ISCC) takes place in Argostoli June 22-25, 2027. Papers can be registered until February 2, 2027. The conference home page is at https://ieee-iscc.computer.org/2026</description>
+</item>
+<item rdf:about="https://www.vdma-services.eu/eventmanagement">
+<title>THERMPROCESS FORUM 2027</title>
+<link>https://edas.info/newPaper.php?c=35764</link>
+<description>THERMPROCESS FORUM 2027 takes place in Düsseldorf June 22-23, 2027. Papers can be registered until January 13, 2027. The conference home page is at https://www.vdma-services.eu/eventmanagement</description>
+</item>
+<item rdf:about="https://democon-conference.org/2027">
+<title>DEMOcon 2027</title>
+<link>https://edas.info/newPaper.php?c=35970</link>
+<description>2027 IEEE International Conference on Digital Education, MOOCs and Artificial Intelligence takes place in Montevideo June 22-24, 2027. Papers can be registered until December 16, 2026. The conference home page is at https://democon-conference.org/2027</description>
+</item>
+<item rdf:about="https://timesicon2027.atdi.or.th">
+<title>TIMES-iCON2027</title>
+<link>https://edas.info/newPaper.php?c=35934</link>
+<description>2027 7th Technology Innovation Management and Engineering Science International Conference (TIMES-iCON) takes place in Bangkok 23-25 June 2027. Papers can be registered until April 2, 2027. The conference home page is at https://timesicon2027.atdi.or.th</description>
+</item>
+<item rdf:about="https://ebrc-uk.org/">
+<title>EBRC 2027</title>
+<link>https://edas.info/newPaper.php?c=35751</link>
+<description>European Business Research Conference 2027 takes place in Sheffield Hallam University June 23-25, 2027. Papers can be registered until March 31, 2027. The conference home page is at https://ebrc-uk.org/</description>
+</item>
+<item rdf:about="https://2027.ieee-isit.org/">
+<title>ISIT&#039;27</title>
+<link>https://edas.info/newPaper.php?c=35752</link>
+<description>2027 IEEE International Symposium on Information Theory (ISIT) takes place in Sorrento 26 June - 3 July 2027. Papers can be registered until January 10, 2027. The conference home page is at https://2027.ieee-isit.org/</description>
+</item>
+<item rdf:about="https://netsoft2027.ieee-netsoft.org/">
+<title>NetSoft 2027</title>
+<link>https://edas.info/newPaper.php?c=35644</link>
+<description>2027 IEEE 13th International Conference on Network Softwarization (NetSoft) takes place in Seoul 28 June - 2 July 2027. The track registrations close between January 15, 2027 and March 31, 2027. The conference home page is at https://netsoft2027.ieee-netsoft.org/</description>
+</item>
+<item rdf:about="http://www.ieee-cpere.org/">
+<title>CPERE 2027</title>
+<link>https://edas.info/newPaper.php?c=36034</link>
+<description>2027 IEEE Conference on Power Electronics and Renewable Energy (CPERE) takes place in Alamein 28 June - 1 July 2027. Papers can be registered until February 1, 2027. The conference home page is at http://www.ieee-cpere.org/</description>
+</item>
+<item rdf:about="http://iaict.org/">
+<title>IAICT 2027</title>
+<link>https://edas.info/newPaper.php?c=35973</link>
+<description>2027 IEEE International Conference on Industry 4.0, Artificial Intelligence, and Communications Technology (IAICT) takes place in Bali 1-3 July 2027. Papers can be registered until March 3, 2027. The conference home page is at http://iaict.org/</description>
+</item>
+<item rdf:about="http://icsigsys.info/">
+<title>ICSigSys 2027</title>
+<link>https://edas.info/newPaper.php?c=35974</link>
+<description>2027 IEEE International Conference on Signals and Systems (ICSigSys) takes place in Bali 1-3 July 2027. Papers can be registered until March 10, 2027. The conference home page is at http://icsigsys.info/</description>
+</item>
+<item rdf:about="https://www.ieeespace.org/">
+<title>SPACE 2027</title>
+<link>https://edas.info/newPaper.php?c=35723</link>
+<description>2027 IEEE Space, Aerospace and Defence Conference (SPACE) takes place in Singapore July 5-7, 2027. Papers can be registered until February 1, 2027. The conference home page is at https://www.ieeespace.org/</description>
+</item>
+<item rdf:about="https://qomex2027.itec.aau.at/">
+<title>QoMEX 2027</title>
+<link>https://edas.info/newPaper.php?c=36039</link>
+<description>2027 19th International Conference on Quality of Multimedia Experience (QoMEX) takes place in Shanghai 5-9 July 2027. Papers can be registered until February 13, 2027. The conference home page is at https://qomex2027.itec.aau.at/</description>
+</item>
+<item rdf:about="https://www.ieee-meditcom.org">
+<title>IEEE MeditCom 2027</title>
+<link>https://edas.info/newPaper.php?c=35669</link>
+<description>2027 IEEE International Mediterranean Conference on Communications and Networking (MeditCom) takes place in Tunis 5-8 July 2027. Papers can be registered until May 7, 2027. The conference home page is at https://www.ieee-meditcom.org</description>
+</item>
+<item rdf:about="http://icufn.org">
+<title>ICUFN2027</title>
+<link>https://edas.info/newPaper.php?c=36035</link>
+<description>2027 Eighteenth International Conference on Ubiquitous and Future Networks (ICUFN) takes place in Madrid 6-9 July 2027. Papers can be registered until June 28, 2027. The conference home page is at http://icufn.org</description>
+</item>
+<item rdf:about="https://icmwia.org/">
+<title>ICMWIA 2027</title>
+<link>https://edas.info/newPaper.php?c=35601</link>
+<description>2027 International Conference on Medical Microwave Imaging Applications (ICMWIA) takes place in Lisbon 6-8 July 2027. Papers can be registered until February 12, 2027. The conference home page is at https://icmwia.org/</description>
+</item>
+<item rdf:about="https://voyager.ce.fit.ac.jp/conf/cisis/2027/">
+<title>CISIS-2027</title>
+<link>https://edas.info/newPaper.php?c=35681</link>
+<description>The 21-st International Conference on Complex, Intelligent, and Software Intensive Systems 2027 takes place in Kitakyushu July 7-9, 2027. Papers can be registered until March 11, 2027. The conference home page is at https://voyager.ce.fit.ac.jp/conf/cisis/2027/</description>
+</item>
+<item rdf:about="https://voyager.ce.fit.ac.jp/conf/imis/2027/">
+<title>IMIS-2027</title>
+<link>https://edas.info/newPaper.php?c=35682</link>
+<description>The 21-st International Conference on Innovative Mobile and Internet Services in Ubiquitous Computing 2027 takes place in Kitakyushu July 7-9, 2027. Papers can be registered until March 11, 2027. The conference home page is at https://voyager.ce.fit.ac.jp/conf/imis/2027/</description>
+</item>
+<item rdf:about="http://nemo-ieee.org">
+<title>NEMO 2027</title>
+<link>https://edas.info/newPaper.php?c=35874</link>
+<description>2027 IEEE MTT-S International Conference on Numerical Electromagnetic and Multiphysics Modeling and Optimization (NEMO) takes place in Torino 7-9 July 2027. Papers can be registered until February 21, 2027. The conference home page is at http://nemo-ieee.org</description>
+</item>
+<item rdf:about="https://infinitys-ic.org/">
+<title>INFINITYS 2027</title>
+<link>https://edas.info/newPaper.php?c=35776</link>
+<description>2027 IEEE International Conference on Instrumentation, Networks, Future Sustainability, Information Theory, Transportation, and Systems (INFINITYS 2027) takes place in Solo, Central Java July 7-10, 2027. The track registrations close between May 29, 2027 and August 8, 2027. The conference home page is at https://infinitys-ic.org/</description>
+</item>
+<item rdf:about="https://siml.ums.ac.id/2027/">
+<title>SIML 2027</title>
+<link>https://edas.info/newPaper.php?c=35864</link>
+<description>2027 International Conference on Smart Computing, IoT, and Machine Learning (SIML) takes place in Bali International Muhammadiyah University (Hybrid) July 8-10, 2027. Papers can be registered until January 11, 2027. The conference home page is at https://siml.ums.ac.id/2027/</description>
+</item>
+<item rdf:about="https://iaaa2027.fptu.vn/">
+<title>IAAA&#039;2027</title>
+<link>https://edas.info/newPaper.php?c=36002</link>
+<description>The Third International Conference on Intelligent Aerial Access and Applications 2027 takes place in Danang July 10-12, 2027. Papers can be registered until March 2, 2027. The conference home page is at https://iaaa2027.fptu.vn/</description>
+</item>
+<item rdf:about="https://2027.emcsipi.org">
+<title>EMC&amp;SIPI-2027</title>
+<link>https://edas.info/newPaper.php?c=34831</link>
+<description>2027 IEEE International Symposium on Electromagnetic Compatibility, Signal &amp; Power Integrity (EMC+SIPI) takes place in Portland July 12-16, 2027. The track registrations close between October 19, 2026 and May 8, 2027. The conference home page is at https://2027.emcsipi.org</description>
+</item>
+<item rdf:about="https://ami.gov.vn/eier2027/">
+<title>EIER 2027</title>
+<link>https://edas.info/newPaper.php?c=36012</link>
+<description>2027 International Conference on Energy, Infrastructure and Environmental Research takes place in Vung tau, Ho Chi Minh City July 14-18, 2027. Papers can be registered until March 16, 2027. The conference home page is at https://ami.gov.vn/eier2027/</description>
+</item>
+<item rdf:about="https://airosip.umy.ac.id">
+<title>AIRoSIP 2027</title>
+<link>https://edas.info/newPaper.php?c=36047</link>
+<description>2027 International Conference on Artificial Intelligence Robotics, Signal and Image Processing (AIRoSIP) takes place in Yogyakarta 15 July 2027. Papers can be registered until May 25, 2027. The conference home page is at https://airosip.umy.ac.id</description>
+</item>
+<item rdf:about="https://bioxplore.umy.ac.id/">
+<title>BIOXPLORE 2027</title>
+<link>https://edas.info/newPaper.php?c=36057</link>
+<description>2027 Conference on Bioinformatics, Biomedical Engineering, and Biotechnology Exploring New Frontiers in Healthcare (BIOXPLORE) takes place in Yogyakarta 15 July 2027. Papers can be registered until July 25, 2027. The conference home page is at https://bioxplore.umy.ac.id/</description>
+</item>
+<item rdf:about="https://icitcom.umy.ac.id">
+<title>ICITCOM 2027</title>
+<link>https://edas.info/newPaper.php?c=36058</link>
+<description>2027 International Conference on Information Technology and Computing (ICITCOM) takes place in Yogyakarta 15 July 2027. Papers can be registered until May 28, 2027. The conference home page is at https://icitcom.umy.ac.id</description>
+</item>
+<item rdf:about="http://icaitb.id">
+<title>ICA&#039;27</title>
+<link>https://edas.info/newPaper.php?c=36061</link>
+<description>2027 10th International Conference on Instrumentation, Control, and Automation (ICA) takes place in Surabaya July 21-23, 2027. Papers can be registered until April 14, 2027. The conference home page is at http://icaitb.id</description>
+</item>
+<item rdf:about="https://elib.its.ac.id/conf/isitia/main/">
+<title>ISITIA 2027</title>
+<link>https://edas.info/newPaper.php?c=35867</link>
+<description>2027 International Seminar on Intelligent Technology and Its Applications (ISITIA) takes place in Surabaya 21-24 July 2027. Papers can be registered until March 16, 2027. The conference home page is at https://elib.its.ac.id/conf/isitia/main/</description>
+</item>
+<item rdf:about="https://www.almcollege.ac.uk/international-conference-on-data-analytics-for-sustainability-and-engineering-technology-daset-2026/">
+<title>DASET&#039;27</title>
+<link>https://edas.info/newPaper.php?c=35976</link>
+<description>2027 2nd International Conference of Data Analytics for Sustainability and Engineering Technology (DASET) takes place in Dundee, Scotland July 23-24, 2027. Papers can be registered until June 1, 2027. The conference home page is at https://www.almcollege.ac.uk/international-conference-on-data-analytics-for-sustainability-and-engineering-technology-daset-2026/</description>
+</item>
+<item rdf:about="https://icera.stmikelrahma.ac.id">
+<title>2027 6th ICERA</title>
+<link>https://edas.info/newPaper.php?c=35833</link>
+<description>2027 6th International Conference on Electronics Representation and Algorithm (ICERA) takes place in Malang 24 July 2027. Papers can be registered until April 30, 2027. The conference home page is at https://icera.stmikelrahma.ac.id</description>
+</item>
+<item rdf:about="https://ieeecec.org/2027">
+<title>CEC 2027</title>
+<link>https://edas.info/newPaper.php?c=35695</link>
+<description>2027 IEEE Congress on Evolutionary Computation (CEC) takes place in Edinburgh July 25-28, 2027. The track registrations close between November 30, 2026 and March 1, 2027. The conference home page is at https://ieeecec.org/2027</description>
+</item>
+<item rdf:about="https://icesa2027.isst.org.cn">
+<title>ICESA2027</title>
+<link>https://edas.info/newPaper.php?c=36051</link>
+<description>International Conference &amp; Exhibition on Sensors and Their Applications 2027 takes place in Kuala Lumpur 25-29 July 2027. Papers can be registered until March 15, 2027. The conference home page is at https://icesa2027.isst.org.cn</description>
+</item>
+<item rdf:about="https://www.sbmo.org.br/lawofs/">
+<title>LAWOFS &amp; ISOPS 2027</title>
+<link>https://edas.info/newPaper.php?c=35697</link>
+<description>2027 - 4th Latin American Workshop on Optical Fiber Sensors (LAWOFS) &amp; 3rd International Symposium on Optical and Photonic Sensors (ISOPS) takes place in Curitiba 25-28 July 2027. Papers can be registered until March 2, 2027. The conference home page is at https://www.sbmo.org.br/lawofs/</description>
+</item>
+<item rdf:about="https://itc-egypt-adc.org/">
+<title>ITC-Egypt 2027</title>
+<link>https://edas.info/newPaper.php?c=36001</link>
+<description>2027 International Telecommunications Conference (ITC-Egypt) takes place in New Capital July 26-30, 2027. Papers can be registered until March 16, 2027. The conference home page is at https://itc-egypt-adc.org/</description>
+</item>
+<item rdf:about="https://icsima.ieeemy-ims.org/27/">
+<title>ICSIMA 2027</title>
+<link>https://edas.info/newPaper.php?c=36013</link>
+<description>2027 IEEE 13th International Conference on Smart Instrumentation, Measurement and Applications (ICSIMA) takes place in Kuala Lumpur 27-28 July 2027. Papers can be registered until April 27, 2027. The conference home page is at https://icsima.ieeemy-ims.org/27/</description>
+</item>
+<item rdf:about="https://icoict.telkomuniversity.ac.id/">
+<title>2027 15th ICoICT</title>
+<link>https://edas.info/newPaper.php?c=35977</link>
+<description>2027 15th International Conference on Information and Communication Technology (ICoICT) takes place in Bali 28-30 July 2027. Papers can be registered until April 15, 2027. The conference home page is at https://icoict.telkomuniversity.ac.id/</description>
+</item>
+<item rdf:about="https://technova-grace.umy.ac.id">
+<title>TECHNOVA-GRACE 2027</title>
+<link>https://edas.info/newPaper.php?c=35383</link>
+<description>2027 Graduate Conference on Technology, Computing, and Advanced Engineering (TECHNOVA-GRACE) takes place in virtual 4-6 August 2027. Papers can be registered until December 31, 2026. The conference home page is at https://technova-grace.umy.ac.id</description>
+</item>
+<item rdf:about="https://conf-imns.org/2027/">
+<title>IMNS&#039;27</title>
+<link>https://edas.info/newPaper.php?c=35980</link>
+<description>2027 International Conference on Intelligent Multimedia, Networking, and Security (IMNS) takes place in New York 4-6 August 2027. Papers can be registered until April 11, 2027. The conference home page is at https://conf-imns.org/2027/</description>
+</item>
+<item rdf:about="https://incosst.polteksci.ac.id/">
+<title>IncoSST 2027</title>
+<link>https://edas.info/newPaper.php?c=36023</link>
+<description>2027 International Conference on Smart Science and Technology (IncoSST) takes place in Cirebon 7 August 2027. Papers can be registered until January 31, 2027. The conference home page is at https://incosst.polteksci.ac.id/</description>
+</item>
+<item rdf:about="https://sites.google.com/view/maestro-2027/">
+<title>MAESTRO 2027</title>
+<link>https://edas.info/newPaper.php?c=35884</link>
+<description>2nd International Conference on Microwave, Antenna and Engineering System Technologies Research Outlook 2027 takes place in virtual 10-11 August 2027. Papers can be registered until March 2, 2027. The conference home page is at https://sites.google.com/view/maestro-2027/</description>
+</item>
+<item rdf:about="https://imws-amp.av.it.pt/">
+<title>IMWS-AMP 2027</title>
+<link>https://edas.info/newPaper.php?c=35937</link>
+<description>2027 IEEE MTT-S International Microwave Workshop Series on Advanced Materials and Processes for RF and THz Applications (IMWS-AMP) takes place in Viana do Castelo 10-14 August 2027. The track registrations close between January 31, 2027 and March 28, 2027. The conference home page is at https://imws-amp.av.it.pt/</description>
+</item>
+<item rdf:about="https://cosite.usk.ac.id/">
+<title>COSITE 2027</title>
+<link>https://edas.info/newPaper.php?c=36019</link>
+<description>2027 5th International Conference on Computer System, Information Technology, and Electrical Engineering (COSITE) takes place in Banda Aceh August 11-13, 2027. Papers can be registered until April 30, 2027. The conference home page is at https://cosite.usk.ac.id/</description>
+</item>
+<item rdf:about="https://goxworkshop.com/2027">
+<title>GOX 2027</title>
+<link>https://edas.info/newPaper.php?c=36056</link>
+<description>The 9th U.S. Gallium Oxide Workshop 2027 takes place in Dayton August 16-18, 2027. The track registrations close between April 17, 2027 and May 17, 2027. The conference home page is at https://goxworkshop.com/2027</description>
+</item>
+<item rdf:about="https://icmic-conf.org/">
+<title>ICMIC&#039;27</title>
+<link>https://edas.info/newPaper.php?c=35968</link>
+<description>2027 International Conference on Mobile, Military, Maritime IT Convergence (ICMIC) takes place in Sydney August 18-20, 2027. The track registrations close between April 11, 2027 and April 13, 2027. The conference home page is at https://icmic-conf.org/</description>
+</item>
+<item rdf:about="http://smartnets.ieee.tn/">
+<title>SmartNets 2027</title>
+<link>https://edas.info/newPaper.php?c=35809</link>
+<description>2027 International Conference on Smart Applications, Communications and Networking (SmartNets) takes place in Beijing August 18-21, 2027. Papers can be registered until March 21, 2027. The conference home page is at http://smartnets.ieee.tn/</description>
+</item>
+<item rdf:about="https://fke.utm.my/ece2027/">
+<title>ECE2027</title>
+<link>https://edas.info/newPaper.php?c=36037</link>
+<description>3rd International Conference on Electronic and Computer Engineering (ECE2027) takes place in Johor Bahru August 18-20, 2027. Papers can be registered until March 15, 2027. The conference home page is at https://fke.utm.my/ece2027/</description>
+</item>
+<item rdf:about="https://www.servicessociety.org/">
+<title>SCF 2027</title>
+<link>https://edas.info/newPaper.php?c=35975</link>
+<description>2027 Smart Computing Frontier takes place in Hanoi August 21-26, 2027. Papers can be registered until June 7, 2027. The conference home page is at https://www.servicessociety.org/</description>
+</item>
+<item rdf:about="https://2027.istc-conf.org/">
+<title>ISTC&#039;27</title>
+<link>https://edas.info/newPaper.php?c=35471</link>
+<description>2027 15th International Symposium on Topics in Coding (ISTC) takes place in Lausanne 23-27 August 2027. Papers can be registered until December 31, 2037. The conference home page is at https://2027.istc-conf.org/</description>
+</item>
+<item rdf:about="https://iicser.org/icr27/">
+<title>ICR27</title>
+<link>https://edas.info/newPaper.php?c=35871</link>
+<description>2027 Sixth International Conference on Innovations in Computing Research takes place in Barcelona August 23-25, 2027. Papers can be registered until February 10, 2027. The conference home page is at https://iicser.org/icr27/</description>
+</item>
+<item rdf:about="https://icsecs.umpsa.edu.my/">
+<title>ICSECS&#039;27</title>
+<link>https://edas.info/newPaper.php?c=35978</link>
+<description>2027 IEEE 10th International Conference on Software Engineering &amp; Computer Systems (ICSECS) takes place in Kuantan August 24-28, 2027. Papers can be registered until June 20, 2027. The conference home page is at https://icsecs.umpsa.edu.my/</description>
+</item>
+<item rdf:about="https://www.peds-ieee.org">
+<title>IEEE PEDS 2027</title>
+<link>https://edas.info/newPaper.php?c=35712</link>
+<description>2027 IEEE 16th International Conference on Power Electronic Devices and Systems (PEDS) takes place in Singapore August 25-27, 2027. The track registrations close between March 31, 2027 and May 1, 2027. The conference home page is at https://www.peds-ieee.org</description>
+</item>
+<item rdf:about="https://imfuture.net">
+<title>IMFUTURE 2027</title>
+<link>https://edas.info/newPaper.php?c=35998</link>
+<description>International Symposium on Future Technologies &amp; Research 2027 takes place in Palembang August 25-27, 2027. Papers can be registered until June 15, 2027. The conference home page is at https://imfuture.net</description>
+</item>
+<item rdf:about="https://eidt.ou.edu.vn/">
+<title>EIDT&#039;27</title>
+<link>https://edas.info/newPaper.php?c=36003</link>
+<description>Third International Conference on Explainable Intelligence in Digital Twins 2027 takes place in Dong Nai August 25-28, 2027. Papers can be registered until March 15, 2027. The conference home page is at https://eidt.ou.edu.vn/</description>
+</item>
+<item rdf:about="https://mercon.uom.lk/">
+<title>MERCon 2027</title>
+<link>https://edas.info/newPaper.php?c=35877</link>
+<description>2027 Moratuwa Engineering Research Conference (MERCon) takes place in Moratuwa 26-27 August 2027. Papers can be registered until April 25, 2027. The conference home page is at https://mercon.uom.lk/</description>
+</item>
+<item rdf:about="https://iconiq2027.apskin.org/">
+<title>ICONIQ 2027</title>
+<link>https://edas.info/newPaper.php?c=34945</link>
+<description>2027 IEEE International Conference on Innovation and Quality in Engineering and Technology (ICONIQ) takes place in Bali August 27-29, 2027. Papers can be registered until March 12, 2027. The conference home page is at https://iconiq2027.apskin.org/</description>
+</item>
+<item rdf:about="https://www.arengforum.org/">
+<title>SSCET&#039;27</title>
+<link>https://edas.info/newPaper.php?c=36046</link>
+<description>2027 Southeast Symposium on Contemporary Engineering Topics (SSCET) takes place in Ruston August 26-27, 2027. Papers can be registered until May 2, 2027. The conference home page is at https://www.arengforum.org/</description>
+</item>
+<item rdf:about="https://eecsi.org/">
+<title>EECSI 2027</title>
+<link>https://edas.info/newPaper.php?c=36033</link>
+<description>2027 14th International Conference on Electrical Engineering, Computer Science and Informatics (EECSI) takes place in Semarang 28-30 August 2027. Papers can be registered until April 15, 2027. The conference home page is at https://eecsi.org/</description>
+</item>
+<item rdf:about="https://imeko2027.org/">
+<title>IMEKO 2027</title>
+<link>https://edas.info/newPaper.php?c=35447</link>
+<description>IMEKO 2027 - XXV IMEKO World Congress takes place in Rimini August 30 - September 5, 2027. Papers can be registered until January 15, 2027. The conference home page is at https://imeko2027.org/</description>
+</item>
+<item rdf:about="https://ieeeieacon.org">
+<title>IEACon 2027</title>
+<link>https://edas.info/newPaper.php?c=36009</link>
+<description>2027 IEEE Industrial Electronics and Applications Conference (IEACon) takes place in George Town Penang Island 6-7 September 2027. Papers can be registered until April 2, 2027. The conference home page is at https://ieeeieacon.org</description>
+</item>
+<item rdf:about="http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=178562&amp;copyownerid=177328">
+<title>ICFTSS2027</title>
+<link>https://edas.info/newPaper.php?c=35856</link>
+<description>2027 International Conference on Future Technologies for Smart Society (ICFTSS) takes place in Putrajaya 6-8 September 2027. Papers can be registered until May 1, 2027. The conference home page is at http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=178562&amp;copyownerid=177328</description>
+</item>
+<item rdf:about="https://foan.info">
+<title>FOAN2027</title>
+<link>https://edas.info/newPaper.php?c=36068</link>
+<description>2027 International Workshop on Fiber Optics in Access Networks (FOAN) takes place in Riga September 7-9, 2027. Papers can be registered until July 30, 2027. The conference home page is at https://foan.info</description>
+</item>
+<item rdf:about="https://pimrc2026.ieee-pimrc.org/">
+<title>IEEE PIMRC 2027</title>
+<link>https://edas.info/newPaper.php?c=35451</link>
+<description>2027 IEEE 38th International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC) takes place in Lisbon 7-12 September 2027. Papers can be registered until March 12, 2027. The conference home page is at https://pimrc2026.ieee-pimrc.org/</description>
+</item>
+<item rdf:about="https://voyager.ce.fit.ac.jp/conf/nbis/2027/">
+<title>NBiS-2027</title>
+<link>https://edas.info/newPaper.php?c=35853</link>
+<description>The 30-th International Conference on Network-Based Information Systems 2027 takes place in Timișoara September 8-11, 2027. Papers can be registered until May 16, 2027. The conference home page is at https://voyager.ce.fit.ac.jp/conf/nbis/2027/</description>
+</item>
+<item rdf:about="https://voyager.ce.fit.ac.jp/conf/incos/2027/">
+<title>INCoS-2027</title>
+<link>https://edas.info/newPaper.php?c=35854</link>
+<description>The 19-th International Conference on Intelligent Networking and Collaborative Systems 2027 takes place in Timișoara 8-11 September 2027. Papers can be registered until May 16, 2027. The conference home page is at https://voyager.ce.fit.ac.jp/conf/incos/2027/</description>
+</item>
+<item rdf:about="https://astra.eventat.com.sa/">
+<title>IEEE ASTRA 2027</title>
+<link>https://edas.info/newPaper.php?c=36050</link>
+<description>2027 International Conference on Aerospace Systems, Technologies &amp; Research Advancements (ASTRA) takes place in Dhahran September 14-17, 2027. Papers can be registered until May 15, 2027. The conference home page is at https://astra.eventat.com.sa/</description>
+</item>
+<item rdf:about="https://iceeie.um.ac.id/">
+<title>ICEEIE 2027</title>
+<link>https://edas.info/newPaper.php?c=35876</link>
+<description>2027 10th International Conference On Electrical, Electronics And Information Engineering (ICEEIE) takes place in Batu September 16-18, 2027. Papers can be registered until June 2, 2027. The conference home page is at https://iceeie.um.ac.id/</description>
+</item>
+<item rdf:about="https://2027.ieee-rfid-ta.org/">
+<title>IEEE RFID-TA 2027</title>
+<link>https://edas.info/newPaper.php?c=35841</link>
+<description>17th IEEE International Conference on RFID Technology and Applications takes place in Kuala Lumpur September 20-23, 2027. Papers can be registered until May 1, 2027. The conference home page is at https://2027.ieee-rfid-ta.org/</description>
+</item>
+<item rdf:about="https://2027.ieee-wisee.org/">
+<title>WiSEE2027</title>
+<link>https://edas.info/newPaper.php?c=35931</link>
+<description>2027 IEEE 15th International Conference on Wireless for Space and Extreme Environments (WiSEE) takes place in Kuala Lumpur September 20-24, 2027. Papers can be registered until May 1, 2027. The conference home page is at https://2027.ieee-wisee.org/</description>
+</item>
+<item rdf:about="https://www.psc2027.org/">
+<title>PSC 2027</title>
+<link>https://edas.info/newPaper.php?c=36053</link>
+<description>2027 International Conference on Photonics in Switching and Computing takes place in Montreal September 20-22, 2027. Papers can be registered until February 1, 2027. The conference home page is at https://www.psc2027.org/</description>
+</item>
+<item rdf:about="https://icodsa.commdis.org">
+<title>ICoDSA 2027</title>
+<link>https://edas.info/newPaper.php?c=35938</link>
+<description>2027 International Conference on Data Science and Its Applications (ICoDSA) takes place in Bali 21-22 September 2027. Papers can be registered until August 1, 2027. The conference home page is at https://icodsa.commdis.org</description>
+</item>
+<item rdf:about="https://www.icmu.org/">
+<title>ICMU2027</title>
+<link>https://edas.info/newPaper.php?c=35614</link>
+<description>2027 Sixteenth International Conference on Mobile Computing and Ubiquitous Networking (ICMU) takes place in National Taiwan University September 22-24, 2027. Papers can be registered until April 26, 2027. The conference home page is at https://www.icmu.org/</description>
+</item>
+<item rdf:about="https://apnoms.org/2027">
+<title>APNOMS 2027</title>
+<link>https://edas.info/newPaper.php?c=35999</link>
+<description>The 27th Asia-Pacific Network Operations and Management Symposium (APNOMS 2027) takes place in International Convention Center Jeju (ICC Jeju), Jeju September 29 - October 2, 2027. Papers can be registered until May 1, 2027. The conference home page is at https://apnoms.org/2027</description>
+</item>
+<item rdf:about="https://elib.its.ac.id/conf/icts/public/">
+<title>ICTS 2027</title>
+<link>https://edas.info/newPaper.php?c=36021</link>
+<description>The 16th International Conference on Information and Communication Technology and Systems (ICTS 2027) takes place in Lombok September 29 - October 1, 2027. Papers can be registered until July 17, 2027. The conference home page is at https://elib.its.ac.id/conf/icts/public/</description>
+</item>
+<item rdf:about="https://www.vde.com/antriebssysteme-review">
+<title>VDE Antriebssysteme 2027</title>
+<link>https://edas.info/newPaper.php?c=35783</link>
+<description>VDE Fachtagung Elektromechanische Antriebssysteme 2027 takes place in Wien 5-7 October 2027. The track registrations close between March 14, 2027 and May 25, 2027. The conference home page is at https://www.vde.com/antriebssysteme-review</description>
+</item>
+<item rdf:about="https://www.ieee-congress.org/cist27/">
+<title>CiSt&#039;27</title>
+<link>https://edas.info/newPaper.php?c=35879</link>
+<description>2027 IEEE 9th Congress on Information Science and Technology takes place in Tetouan October 9-15, 2027. Papers can be registered until April 25, 2027. The conference home page is at https://www.ieee-congress.org/cist27/</description>
+</item>
+<item rdf:about="http://www.isncc-conf.org">
+<title>ISNCC-2027</title>
+<link>https://edas.info/newPaper.php?c=35941</link>
+<description>2027 International Symposium on Networks, Computers and Communications (ISNCC) takes place in Arlington October 12-14, 2027. Papers can be registered until May 23, 2027. The conference home page is at http://www.isncc-conf.org</description>
+</item>
+<item rdf:about="http://iccteie.eng.unila.ac.id">
+<title>4th ICCTEIE&#039;27</title>
+<link>https://edas.info/newPaper.php?c=36052</link>
+<description>2027 International Conference on Converging Technology in Electrical and Information Engineering (ICCTEIE) takes place in Bandar Lampung October 13-14, 2027. Papers can be registered until August 12, 2027. The conference home page is at http://iccteie.eng.unila.ac.id</description>
+</item>
+<item rdf:about="http://siet.ub.ac.id/">
+<title>SIET 2027</title>
+<link>https://edas.info/newPaper.php?c=36064</link>
+<description>2027 International Conference on Sustainable Information Engineering and Technology (SIET) takes place in Yogyakarta 13-15 October 2027. Papers can be registered until March 30, 2027. The conference home page is at http://siet.ub.ac.id/</description>
+</item>
+<item rdf:about="https://icomit.ub.ac.id/">
+<title>ICOMIT 2027</title>
+<link>https://edas.info/newPaper.php?c=36065</link>
+<description>2027 International Conference on Multidisciplinary Applications of Information Technology takes place in Malang 14-16 October 2027. Papers can be registered until June 30, 2027. The conference home page is at https://icomit.ub.ac.id/</description>
+</item>
+<item rdf:about="https://ccci.udg.edu/2027/">
+<title>CCCI 2027</title>
+<link>https://edas.info/newPaper.php?c=35873</link>
+<description>2027 International Conference on Communications, Computing, Cybersecurity, and Informatics (CCCI) takes place in Hangzhou October 15-18, 2027. Papers can be registered until July 11, 2027. The conference home page is at https://ccci.udg.edu/2027/</description>
+</item>
+<item rdf:about="https://chemeng.ugm.ac.id/RSCE-2027/">
+<title>RSCE 2027</title>
+<link>https://edas.info/newPaper.php?c=36029</link>
+<description>The 31st Regional Symposium on Chemical Engineering (RSCE) 2027 takes place in Yogyakarta October 20-21, 2027. Papers can be registered until March 31, 2027. The conference home page is at https://chemeng.ugm.ac.id/RSCE-2027/</description>
+</item>
+<item rdf:about="https://attend.ieee.org/concapan-2027/">
+<title>CONCAPAN 2027</title>
+<link>https://edas.info/newPaper.php?c=35882</link>
+<description>2027 IEEE 45th Central America and Panama Convention (CONCAPAN XLV) takes place in Panama October 19-23, 2027. Papers can be registered until June 1, 2027. The conference home page is at https://attend.ieee.org/concapan-2027/</description>
+</item>
+<item rdf:about="https://sgc2026.ieee-smartgridcomm.org">
+<title>IEEE SmartGridComm27</title>
+<link>https://edas.info/newPaper.php?c=35708</link>
+<description>2027 IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids (SmartGridComm) takes place in Tokyo 25-29 October 2027. Papers can be registered until May 4, 2027. The conference home page is at https://sgc2026.ieee-smartgridcomm.org</description>
+</item>
+<item rdf:about="https://healthcom2026.ieee-healthcom.org/">
+<title>IEEE Healthcom 27</title>
+<link>https://edas.info/newPaper.php?c=35753</link>
+<description>2027 IEEE International Conference on E-health Networking, Application &amp; Services (Healthcom) takes place in London 1-3 November 2027. Papers can be registered until December 31, 2037. The conference home page is at https://healthcom2026.ieee-healthcom.org/</description>
+</item>
+<item rdf:about="https://wincom-conf.org/WINCOM_2027/">
+<title>WINCOM2027</title>
+<link>https://edas.info/newPaper.php?c=36028</link>
+<description>2027 The 14th International Conference on Wireless Networks and Mobile Communications (WINCOM27) takes place in Télécom SudParis, Paris, France November 3-5, 2027. Papers can be registered until June 1, 2027. The conference home page is at https://wincom-conf.org/WINCOM_2027/</description>
+</item>
+<item rdf:about="https://www.events.sbmo.org.br/imoc2027">
+<title>IMOC 2027</title>
+<link>https://edas.info/newPaper.php?c=35694</link>
+<description>2027 SBMO/IEEE MTT-S International Microwave and Optoelectronics Conference (IMOC) takes place in Belem 2-8 November 2027. Papers can be registered until December 31, 2037. The conference home page is at https://www.events.sbmo.org.br/imoc2027</description>
+</item>
+<item rdf:about="https://icitconf.org/index.html">
+<title>ICITconf&#039;2027</title>
+<link>https://edas.info/newPaper.php?c=36011</link>
+<description>The 6th International Conference on Intelligence of Things 2027 takes place in Hanoi November 4-6, 2027. Papers can be registered until May 2, 2027. The conference home page is at https://icitconf.org/index.html</description>
+</item>
+<item rdf:about="https://icapsi.apsi-ptma.org/">
+<title>ICAPSI 2027</title>
+<link>https://edas.info/newPaper.php?c=36059</link>
+<description>The 1st International Conference on Automation, Processing, Systems, and Informatics - ICAPSI 2027 takes place in Yogyakarta November 5-6, 2027. Papers can be registered until May 21, 2027. The conference home page is at https://icapsi.apsi-ptma.org/</description>
+</item>
+<item rdf:about="https://ieee-etecom.org/">
+<title>ETECOM 2027</title>
+<link>https://edas.info/newPaper.php?c=36060</link>
+<description>2027 International Conference on Emerging Trends in Engineering and Computing (ETECOM) takes place in Muscat November 14-17, 2027. Papers can be registered until June 15, 2027. The conference home page is at https://ieee-etecom.org/</description>
+</item>
+<item rdf:about="https://me.ieee-isgt.org/">
+<title>ISGT-ME 2027</title>
+<link>https://edas.info/newPaper.php?c=36055</link>
+<description>2027 IEEE PES Conference on Innovative Smart Grid Technologies - Middle East (ISGT Middle East) takes place in Dubai November 21-24, 2027. Papers can be registered until April 15, 2027. The conference home page is at https://me.ieee-isgt.org/</description>
+</item>
+<item rdf:about="https://aectconferences.org/">
+<title>AECT2027</title>
+<link>https://edas.info/newPaper.php?c=34482</link>
+<description>International Conference on Emergent Computing Technologies 2027 takes place in Madinah November 22-24, 2027. Papers can be registered until December 21, 2027. The conference home page is at https://aectconferences.org/</description>
+</item>
+<item rdf:about="https://icdsg.org/2027/">
+<title>ICDSG 2027</title>
+<link>https://edas.info/newPaper.php?c=36020</link>
+<description>2027 3rd International Conference on Data Science and Geoinformatics (ICDSG) takes place in Denpasar, Bali November 24-26, 2027. Papers can be registered until August 5, 2027. The conference home page is at https://icdsg.org/2027/</description>
+</item>
+<item rdf:about="https://link.springer.com/journal/42979">
+<title>SNCSJ</title>
+<link>https://edas.info/newPaper.php?c=36045</link>
+<description>SN Computer Science Journal by SPRINGER SPECIAL ISSUES takes place in unknown December 3, 2027. Papers can be registered until November 3, 2027. The conference home page is at https://link.springer.com/journal/42979</description>
+</item>
+<item rdf:about="http://www.icoiact.org/">
+<title>2027 9th ICOIACT</title>
+<link>https://edas.info/newPaper.php?c=35085</link>
+<description>2027 9th International Conference on Information and Communications Technology (ICOIACT) takes place in Tokyo 7-8 December 2027. Papers can be registered until September 1, 2027. The conference home page is at http://www.icoiact.org/</description>
+</item>
+<item rdf:about="https://rfm2027.apmttemc.org/">
+<title>RFM 2027</title>
+<link>https://edas.info/newPaper.php?c=36048</link>
+<description>2027 IEEE International RF and Microwave Conference (RFM) takes place in Johor 14-17 December 2027. Papers can be registered until July 21, 2027. The conference home page is at https://rfm2027.apmttemc.org/</description>
+</item>
+<item rdf:about="https://icon-tine.umm.ac.id/">
+<title>6th ICon-TINE 2027</title>
+<link>https://edas.info/newPaper.php?c=35967</link>
+<description>6th International Conference on Technology, Informatics, and Engineering 2027 takes place in Malang December 15-17, 2027. Papers can be registered until July 11, 2027. The conference home page is at https://icon-tine.umm.ac.id/</description>
+</item>
+<item rdf:about="http://simc-conf.org">
+<title>SIMC&#039;27</title>
+<link>https://edas.info/newPaper.php?c=36006</link>
+<description>Second International Conference on Semantic Intelligence in Massive Computing 2027 takes place in Ho Chi Minh City December 21-24, 2027. Papers can be registered until July 1, 2027. The conference home page is at http://simc-conf.org</description>
+</item>
+<item rdf:about="https://edas.info">
+<title>TESTALICE 2027</title>
+<link>https://edas.info/newPaper.php?c=33233</link>
+<description>Test Alice 2027 takes place in unknown December 27-29, 2027. Papers can be registered until November 28, 2027. The conference home page is at https://edas.info</description>
+</item>
+<item rdf:about="https://jmcer.org/">
+<title>JMCER</title>
+<link>https://edas.info/newPaper.php?c=29622</link>
+<description>Journal of Modern Computing and Engineering Research takes place in unknown 31 December 2027. Papers can be registered until December 31, 2027. The conference home page is at https://jmcer.org/</description>
+</item>
+<item rdf:about="https://informatika.ukdc.ac.id/?page_id=1742">
+<title>ICDISS&#039;28</title>
+<link>https://edas.info/newPaper.php?c=36036</link>
+<description>2028 International Conference on Digital Intelligence and Sustainable Systems (ICDISS) takes place in Surabaya 8-9 January 2028. Papers can be registered until May 8, 2027. The conference home page is at https://informatika.ukdc.ac.id/?page_id=1742</description>
+</item>
+<item rdf:about="https://www.jomac.it/">
+<title>JoMaC</title>
+<link>https://edas.info/newPaper.php?c=35770</link>
+<description>International Journal of Mechainics and Control takes place in unknown March 30, 2028. Papers can be registered until November 30, 2027. The conference home page is at https://www.jomac.it/</description>
+</item>
+<item rdf:about="https://wcnc2027.ieee-wcnc.org/">
+<title>WCNC 2028</title>
+<link>https://edas.info/newPaper.php?c=35684</link>
+<description>2028 IEEE Wireless Communications and Networking Conference (WCNC) takes place in Bengaluru April 3-7, 2028. Papers can be registered until December 31, 2037. The conference home page is at https://wcnc2027.ieee-wcnc.org/</description>
+</item>
+<item rdf:about="http://www.aset.hct.ac.ae/">
+<title>2028 Test</title>
+<link>https://edas.info/newPaper.php?c=34095</link>
+<description>2028 Test Conference - do not submit your paper here. This is only for test purposes takes place in Abu Dhabi June 2-7, 2028. Papers can be registered until December 31, 2037. The conference home page is at http://www.aset.hct.ac.ae/</description>
+</item>
+<item rdf:about="https://journal.uob.edu.bh/handle/123456789/12">
+<title>IJCDS</title>
+<link>https://edas.info/newPaper.php?c=26939</link>
+<description>Inter Journal of Computing and Digital Systems takes place in Bahrain December 29, 2028. The track registrations close between September 28, 2022 and December 31, 2037. The conference home page is at https://journal.uob.edu.bh/handle/123456789/12</description>
+</item>
+<item rdf:about="https://www.academicedgepress.co.uk/JRR">
+<title>The JRR</title>
+<link>https://edas.info/newPaper.php?c=32497</link>
+<description>Journal of Robotics Research (JRR) takes place in unknown January 31, 2029. The track registrations close between December 31, 2027 and December 31, 2028. The conference home page is at https://www.academicedgepress.co.uk/JRR</description>
+</item>
+<item rdf:about="https://www.academicedgepress.co.uk/JMLDL">
+<title>The JMLDL</title>
+<link>https://edas.info/newPaper.php?c=32511</link>
+<description>Journal of Machine Learning and Deep learning (JMLDL) takes place in unknown January 31, 2029. Papers can be registered until December 31, 2028. The conference home page is at https://www.academicedgepress.co.uk/JMLDL</description>
+</item>
+<item rdf:about="https://www.academicedgepress.co.uk/JICS">
+<title>The JICS</title>
+<link>https://edas.info/newPaper.php?c=32548</link>
+<description>Journal of Information and Cyber Security (JICS) takes place in unknown January 31, 2029. Papers can be registered until December 31, 2028. The conference home page is at https://www.academicedgepress.co.uk/JICS</description>
+</item>
+<item rdf:about="https://www.academicedgepress.co.uk/JMM">
+<title>The JMM</title>
+<link>https://edas.info/newPaper.php?c=32549</link>
+<description>Journal of Mechanics and Materials (JMM) takes place in unknown January 31, 2029. Papers can be registered until January 1, 2029. The conference home page is at https://www.academicedgepress.co.uk/JMM</description>
+</item>
+<item rdf:about="https://www.academicedgepress.co.uk/JEER">
+<title>The JEER</title>
+<link>https://edas.info/newPaper.php?c=32550</link>
+<description>Journal of Electrical and Electronics Research (JEER) takes place in unknown January 31, 2029. Papers can be registered until January 1, 2029. The conference home page is at https://www.academicedgepress.co.uk/JEER</description>
+</item>
+<item rdf:about="https://www.academicedgepress.co.uk/JCCER">
+<title>The JCCER</title>
+<link>https://edas.info/newPaper.php?c=32551</link>
+<description>Journal of Civil and Construction Engineering Research (JCCER) takes place in unknown January 31, 2029. Papers can be registered until January 1, 2029. The conference home page is at https://www.academicedgepress.co.uk/JCCER</description>
+</item>
+<item rdf:about="https://www.academicedgepress.co.uk/JPCM">
+<title>The JPCM</title>
+<link>https://edas.info/newPaper.php?c=32552</link>
+<description>Journal of Physico-Chemical Material (JPCM) takes place in unknown January 31, 2029. Papers can be registered until January 1, 2029. The conference home page is at https://www.academicedgepress.co.uk/JPCM</description>
+</item>
+<item rdf:about="https://www.academicedgepress.co.uk/JCSER">
+<title>The JCSER</title>
+<link>https://edas.info/newPaper.php?c=32553</link>
+<description>Journal of Computer Science and Engineering Research (JCSER) takes place in unknown January 31, 2029. Papers can be registered until January 1, 2029. The conference home page is at https://www.academicedgepress.co.uk/JCSER</description>
+</item>
+<item rdf:about="https://www.academicedgepress.co.uk/JBSIR">
+<title>The JBSIR</title>
+<link>https://edas.info/newPaper.php?c=32658</link>
+<description>Journal of Bioscience and Information Research (JBSIR) takes place in unknown January 31, 2029. Papers can be registered until January 1, 2029. The conference home page is at https://www.academicedgepress.co.uk/JBSIR</description>
+</item>
+<item rdf:about="https://www.ipsj.or.jp/dp/">
+<title>TDPTEST</title>
+<link>https://edas.info/newPaper.php?c=35701</link>
+<description>Transactions on Digital Practice takes place in unknown 18 August 2030. Papers can be registered until December 31, 2037. The conference home page is at https://www.ipsj.or.jp/dp/</description>
+</item>
+</rdf:RDF>
