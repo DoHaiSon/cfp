@@ -1,0 +1,84 @@
+{
+  "tables": {
+    "CORE2008": {
+      "fetched_at": "2026-12-15T15:08:33Z",
+      "portal_count": 933,
+      "portal_count_from": "19 pages read",
+      "rows": 933,
+      "sha256": "5b70060995a67127ac4b4a0ca083a29f0c2757c51fd2fd601737e02aa27953b0",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=&by=all&source=CORE2008&sort=atitle&page=1&do=Export"
+    },
+    "CORE2013": {
+      "fetched_at": "2026-12-15T15:07:53Z",
+      "portal_count": 1615,
+      "portal_count_from": "33 pages read",
+      "rows": 1615,
+      "sha256": "40e945fa651bdcf4b21866cf8747ad579579b35947b2d34c6c69e436523d1d00",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=&by=all&source=CORE2013&sort=atitle&page=1&do=Export"
+    },
+    "CORE2014": {
+      "fetched_at": "2026-12-15T15:06:43Z",
+      "portal_count": 1628,
+      "portal_count_from": "33 pages read",
+      "rows": 1628,
+      "sha256": "ba21a429a494878917c6f3d7f902d6194a605087447cc6f734da747658875e0d",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=&by=all&source=CORE2014&sort=atitle&page=1&do=Export"
+    },
+    "CORE2017": {
+      "fetched_at": "2026-12-15T15:05:33Z",
+      "portal_count": 1592,
+      "portal_count_from": "32 pages read",
+      "rows": 1592,
+      "sha256": "c58db15066c0de076c71c86950b383782e6e6c61832af7ef48f07dac4d8016a1",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=&by=all&source=CORE2017&sort=atitle&page=1&do=Export"
+    },
+    "CORE2018": {
+      "fetched_at": "2026-12-15T15:04:24Z",
+      "portal_count": 1625,
+      "portal_count_from": "33 pages read",
+      "rows": 1625,
+      "sha256": "aa4f3c077f0ec957c7bd12cef14f4fc784392d4e4bf9a95ccc42e4f2533e105e",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=&by=all&source=CORE2018&sort=atitle&page=1&do=Export"
+    },
+    "CORE2020": {
+      "fetched_at": "2026-12-15T15:03:16Z",
+      "portal_count": 882,
+      "portal_count_from": "18 pages read",
+      "rows": 882,
+      "sha256": "c592e8078d3b8c5d5fc55a6598427d7309dbae57aa1be273b72a839a707179dd",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=&by=all&source=CORE2020&sort=atitle&page=1&do=Export"
+    },
+    "CORE2021": {
+      "fetched_at": "2026-12-15T15:02:38Z",
+      "portal_count": 955,
+      "portal_count_from": "20 pages read",
+      "rows": 955,
+      "sha256": "6d3774c3a47e9d50c00782b0545d36edd3709beeb0fa549ad57c3dbd5ac022b6",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=&by=all&source=CORE2021&sort=atitle&page=1&do=Export"
+    },
+    "CORE2023": {
+      "fetched_at": "2026-12-15T15:01:57Z",
+      "portal_count": 956,
+      "portal_count_from": "20 pages read",
+      "rows": 956,
+      "sha256": "b5fd8c478d27282537642e35894cf720888cf7b32c1122b5a182bfdf0b8dcdcf",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=&by=all&source=CORE2023&sort=atitle&page=1&do=Export"
+    },
+    "ERA2010": {
+      "fetched_at": "2026-12-15T15:09:57Z",
+      "portal_count": 1917,
+      "portal_count_from": "39 pages read",
+      "rows": 1917,
+      "sha256": "c79639b7a66c8794c48def5e231b34fa06a04a7000b29cfea2bbec162a80477e",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=&by=all&source=ERA2010&sort=atitle&page=1&do=Export"
+    },
+    "ICORE2026": {
+      "fetched_at": "2026-12-15T15:01:06Z",
+      "portal_count": 987,
+      "portal_count_from": "20 pages read",
+      "rows": 987,
+      "sha256": "757faf33cc31fd29a7c56fddf8a149cebd68e798afcc15fa55bb580c6cd4b2d6",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=&by=all&source=ICORE2026&sort=atitle&page=1&do=Export"
+    }
+  }
+}
