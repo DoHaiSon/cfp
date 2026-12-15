@@ -1,0 +1,11 @@
+# Settings for the topic fallbacks of pipeline/normalize/topics.py.
+#
+# Source labels without a mapping and the category tags of a WikiCFP
+# listing are added by the organizers of a call, who often tick every
+# popular category: civil engineering and supply chain calls are filed under
+# telecommunications or machine learning. Such tags give a topic only to an
+# edition with no stronger signal, and only when its name has one of these
+# words, which show that the event is in a field the taxonomy covers.
+tag_anchors: [computer, computers, computing, computation, computational, informatics, information, digital, data,
+              intelligent, intelligence, smart, cyber, electrical, electronic, electronics, software, network,
+              networks, internet, telecommunication, telecommunications, infocomm, ict]

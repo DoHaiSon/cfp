@@ -122,6 +122,14 @@ plan section 3.1: `series_id`, `name`, `kind`, `parent_id`, `country`,
   ranking row matched to the series), `source_topic` (labels of the sources,
   through `data/taxonomy/source_topic_map.yaml`), `keyword_rule` (keywords
   in the name), `inherited` (previous edition of the series) or `none`.
+  An edition that none of these gives a topic falls back, in order, to the
+  nearest other edition of the series (`inherited`), keywords and the
+  broader `fallback_keywords` over the name, the sources' text about the
+  event and its unmapped labels (`keyword_rule`), the conference a workshop
+  is held at (`inherited`) and the WikiCFP listing tags (`source_topic`).
+  Unmapped labels and listing tags count only when the name has a word of
+  `data/taxonomy/topic_fallback.yaml`, since organizers often tick every
+  category. A fallback never changes an edition a stronger rule already set.
 
 ### `editions/<id>.json`
 

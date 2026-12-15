@@ -8,7 +8,7 @@ from .text import fold
 class Taxonomy:
     """Topic ids, labels and keyword rules loaded from ``topics.yaml``."""
 
-    def __init__(self, topics, source_map=None, for_map=None):
+    def __init__(self, topics, source_map=None, for_map=None, fallback=None):
         """Build the keyword patterns.
 
         Parameters
@@ -26,22 +26,41 @@ class Taxonomy:
             Dict with ``codes`` (Field of Research code to a dict with
             ``allowed`` and ``fallback``) and ``cross_cutting`` (topic ids),
             read from ``for_topic_map.yaml``.
+        fallback
+            Dict with ``tag_anchors``, read from ``topic_fallback.yaml``:
+            words of an edition name that show the event is in a field the
+            taxonomy covers, so that weak source tags may be trusted (see
+            :func:`assign_topics`).
+
+        Each topic may also have ``fallback_keywords``: broader words that
+        are matched, together with ``keywords``, only for an edition that no
+        stronger signal gives a topic.
         """
         self.topics = topics
         self.ids = [topic["id"] for topic in topics]
         self.patterns = []
+        self.fallback_patterns = []
         for topic in topics:
-            words = [fold(word) for word in topic.get("keywords", []) if word]
-            if not words:
-                continue
-            pattern = r"\b(?:" + "|".join(re.escape(word) for word in sorted(words, key=len, reverse=True)) + r")\b"
             excluded = [fold(phrase) for phrase in topic.get("exclude", []) if phrase]
-            self.patterns.append((topic["id"], re.compile(pattern), excluded))
+            words = [fold(word) for word in topic.get("keywords", []) if word]
+            if words:
+                self.patterns.append((topic["id"], self._pattern(words), excluded))
+            words += [fold(word) for word in topic.get("fallback_keywords", []) if word]
+            if words:
+                self.fallback_patterns.append((topic["id"], self._pattern(words), excluded))
+        anchors = [fold(word) for word in (fallback or {}).get("tag_anchors", []) if word]
+        self.anchor_pattern = self._pattern(anchors) if anchors else None
         self.source_map = {fold(label): self._entry(value) for label, value in (source_map or {}).items()}
         for_map = for_map or {}
         self.for_codes = {str(code).strip().upper(): self._entry(value)
                           for code, value in (for_map.get("codes") or {}).items()}
         self.cross_cutting = set(self._ids(for_map.get("cross_cutting")))
+
+    @staticmethod
+    def _pattern(words):
+        """Regular expression matching any of the words as a whole word."""
+        return re.compile(r"\b(?:" + "|".join(re.escape(word) for word in sorted(set(words), key=len, reverse=True))
+                          + r")\b")
 
     def _ids(self, value):
         """Known topic ids of a list, a single id or ``all``."""
@@ -162,11 +181,34 @@ class Taxonomy:
         -------
         Topic ids in taxonomy order.
         """
-        text = fold(name)
+        return self._match(name, self.patterns)
+
+    def from_text(self, text):
+        """Topic ids whose keywords or fallback keywords appear in a text.
+
+        Parameters
+        ----------
+        text
+            Name of the event and any other text about it.
+
+        Returns
+        -------
+        Topic ids in taxonomy order.
+        """
+        return self._match(text, self.fallback_patterns)
+
+    def anchored(self, name):
+        """Whether a name has one of the ``tag_anchors`` words."""
+        return bool(self.anchor_pattern and self.anchor_pattern.search(fold(name)))
+
+    @staticmethod
+    def _match(text, patterns):
+        """Topic ids of the patterns found in a folded text."""
+        text = fold(text)
         if not text:
             return []
         found = []
-        for topic, pattern, excluded in self.patterns:
+        for topic, pattern, excluded in patterns:
             checked = text
             for phrase in excluded:
                 checked = checked.replace(phrase, " ")
@@ -174,8 +216,8 @@ class Taxonomy:
                 found.append(topic)
         return found
 
-
-def assign_topics(name, source_labels, taxonomy, previous=None, override=None, for_codes=None):
+def assign_topics(name, source_labels, taxonomy, previous=None, override=None, for_codes=None, about=None,
+                  listed=None, related=None, parent=None):
     """Topics for one edition, following the order of section 4.4.
 
     The order is: reviewer override, Field of Research codes of the series'
@@ -185,6 +227,18 @@ def assign_topics(name, source_labels, taxonomy, previous=None, override=None, f
     graphics), while CORE gives each conference its own field. A code names
     a field, not a topic, so the name and the source labels pick topics
     inside the field (see ``data/taxonomy/for_topic_map.yaml``).
+
+    An edition that none of these gives a topic falls back, in order, to:
+    the nearest other edition of the series (``related``); keyword rules,
+    with the broader ``fallback_keywords``, over the name, the text the
+    sources give about the event and the source labels that have no mapping;
+    the conference a workshop is held at (``parent``); and the category tags
+    of the source listings the edition was found in. Source labels without a
+    mapping and listing tags are often added by organizers to every call they
+    post (WikiCFP files civil engineering calls under telecommunications), so
+    they count only when the name has one of the ``tag_anchors`` words of
+    ``topic_fallback.yaml``. A fallback never changes an edition that a
+    stronger signal already gives a topic.
 
     Parameters
     ----------
@@ -201,35 +255,62 @@ def assign_topics(name, source_labels, taxonomy, previous=None, override=None, f
     for_codes
         Field of Research codes of the ranking row matched to the series, or
         ``None``.
+    about
+        Other text the sources give about the event, or ``None``.
+    listed
+        Category tags of the source listings, or ``None``.
+    related
+        Topic ids of the nearest other edition of the series that has topics
+        from a stronger signal, or ``None``.
+    parent
+        Topic ids of the edition of the conference a workshop is held at, or
+        ``None``.
 
     Returns
     -------
     A dict with ``value`` (list of ids), ``status``, ``method``
     (``override``, ``ranking_for``, ``source_topic``, ``keyword_rule``,
-    ``inherited`` or ``none``), ``reason`` and ``unmapped`` (source labels
-    without a mapping).
+    ``inherited`` or ``none``), ``reason``, ``unmapped`` (source labels
+    without a mapping) and ``fallback`` (true when the value comes from a
+    fallback, so that it may change once ``related`` or ``parent`` is known).
     """
+    def result(value, method, weak=False):
+        return {"value": list(value), "status": "resolved", "method": method, "reason": None, "unmapped": unmapped,
+                "fallback": weak}
+
     if override is not None:
-        ids = [topic for topic in override if topic in taxonomy.ids]
-        return {"value": ids, "status": "resolved", "method": "override", "reason": None, "unmapped": []}
+        unmapped = []
+        return result([topic for topic in override if topic in taxonomy.ids], "override")
     by_name = taxonomy.from_name(name)
     found, firm, unmapped = taxonomy.source_topics(source_labels, by_name)
     if for_codes:
         by_code = taxonomy.from_codes(for_codes, set(by_name) | firm, by_name)
         if by_code:
-            return {"value": by_code, "status": "resolved", "method": "ranking_for", "reason": None, "unmapped": unmapped}
+            return result(by_code, "ranking_for")
     if found:
-        return {"value": taxonomy.ordered(found), "status": "resolved", "method": "source_topic", "reason": None,
-                "unmapped": unmapped}
+        return result(taxonomy.ordered(found), "source_topic")
     if by_name:
-        return {"value": by_name, "status": "resolved", "method": "keyword_rule", "reason": None, "unmapped": unmapped}
+        return result(by_name, "keyword_rule")
     if previous:
-        return {"value": list(previous), "status": "resolved", "method": "inherited", "reason": None, "unmapped": unmapped}
+        return result(previous, "inherited")
+    if related:
+        return result(related, "inherited", True)
+    anchored = taxonomy.anchored(name)
+    text = " ; ".join([name or "", about or ""] + (list(unmapped) if anchored else []))
+    by_text = taxonomy.from_text(text)
+    if by_text:
+        return result(by_text, "keyword_rule", True)
+    if parent:
+        return result(parent, "inherited", True)
+    if listed and anchored:
+        by_tag = taxonomy.from_source(listed, by_text)[0]
+        if by_tag:
+            return result(by_tag, "source_topic", True)
     reason = "no topic keyword in the name"
     if unmapped:
         reason += ". Source topics without a mapping: " + ", ".join(unmapped[:5])
-    return {"value": [], "status": "unknown", "method": "none", "reason": reason, "unmapped": unmapped}
-
+    return {"value": [], "status": "unknown", "method": "none", "reason": reason, "unmapped": unmapped,
+            "fallback": True}
 
 def ranking_codes(per_table, tables, sources, acronym_norm):
     """Field of Research codes of the ranking row matched to a series.

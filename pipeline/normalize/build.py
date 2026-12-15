@@ -230,6 +230,14 @@ def utc_now():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+
+def set_topics(edition, result, codes):
+    """Store a topic result of :func:`topics.assign_topics` on an edition."""
+    edition["topics"] = {"value": result["value"], "status": result["status"], "method": result["method"]}
+    edition["topics_reason"] = result["reason"]
+    edition["topics_unmapped"] = result["unmapped"]
+    edition["topics_for"] = codes
+
 def run(root, generated_at=None, geonames=None, write=True):
     """Normalize all raw data under ``root`` and write the outputs.
 
@@ -259,7 +267,8 @@ def run(root, generated_at=None, geonames=None, write=True):
     sources_info = load_yaml(taxonomy_dir / "sources.yaml", {})
     topic_list = load_yaml(taxonomy_dir / "topics.yaml", [])
     taxonomy = Taxonomy(topic_list, load_yaml(taxonomy_dir / "source_topic_map.yaml", {}),
-                        load_yaml(taxonomy_dir / "for_topic_map.yaml", {}))
+                        load_yaml(taxonomy_dir / "for_topic_map.yaml", {}),
+                        load_yaml(taxonomy_dir / "topic_fallback.yaml", {}))
     aliases = load_yaml(taxonomy_dir / "country_aliases.yaml", {})
     blocked = load_yaml(taxonomy_dir / "blocked_domains.yaml", []) or []
     flag_rules = load_yaml(taxonomy_dir / "flag_rules.yaml", {})
@@ -446,19 +455,40 @@ def run(root, generated_at=None, geonames=None, write=True):
 
     # Topics come after the ranking join: the Field of Research codes of the
     # matched ranking row are the first automatic signal (section 4.4).
+    # Editions left without a topic from a strong signal are done again once
+    # every edition has its strong topics, so that they can take the topics
+    # of another edition of the series or of the conference they are held at.
+    topic_inputs = {}
+    strong_topics = {}
     for series_id, members in by_series.items():
         codes = ranking_codes(ranks.get(series_id, {}), tables, ranking_sources, members[-1]["acronym_norm"])
         previous_topics = None
         for edition in members:
-            labels = sorted({label for candidate in edition["cluster"] for label in candidate["topics_raw"]})
+            cluster = edition["cluster"]
+            labels = sorted({label for candidate in cluster for label in candidate["topics_raw"]})
+            listed = sorted({tag for candidate in cluster for tag in candidate.get("listed_raw") or []})
+            about = " ; ".join(dict.fromkeys(candidate["about_raw"] for candidate in cluster
+                                             if candidate.get("about_raw")))
+            topic_inputs[edition["id"]] = (labels, about, listed, previous_topics, codes)
             result = assign_topics(edition["name"], labels, taxonomy, previous_topics, edition["fix"].get("topics"),
-                                   codes["codes"] if codes else None)
-            edition["topics"] = {"value": result["value"], "status": result["status"], "method": result["method"]}
-            edition["topics_reason"] = result["reason"]
-            edition["topics_unmapped"] = result["unmapped"]
-            edition["topics_for"] = codes
-            if result["value"]:
+                                   codes["codes"] if codes else None, about, listed)
+            set_topics(edition, result, codes)
+            if result["value"] and not result["fallback"]:
                 previous_topics = result["value"]
+                strong_topics[edition["id"]] = result["value"]
+    by_id = {edition["id"]: edition for edition in editions}
+    weak = [edition for edition in editions if edition["id"] not in strong_topics]
+    weak.sort(key=lambda edition: (edition["parent_id"] is not None, edition["id"]))
+    for edition in weak:
+        labels, about, listed, previous_topics, codes = topic_inputs[edition["id"]]
+        others = [other for other in by_series[edition["series_id"]] if other["id"] in strong_topics]
+        others.sort(key=lambda other: (abs((other["year"] or 0) - (edition["year"] or 0)), -(other["year"] or 0)))
+        related = strong_topics[others[0]["id"]] if others else None
+        parent = by_id.get(edition["parent_id"]) if edition["parent_id"] != edition["id"] else None
+        parent_topics = parent["topics"]["value"] if parent else None
+        result = assign_topics(edition["name"], labels, taxonomy, previous_topics, edition["fix"].get("topics"),
+                               codes["codes"] if codes else None, about, listed, related, parent_topics)
+        set_topics(edition, result, codes)
 
     for series in series_list:
         unsure = [(table_id, result) for table_id, result in ranks.get(series["id"], {}).items()
