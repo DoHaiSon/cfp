@@ -1,7 +1,7 @@
 /**
  * Sorting for the table view. Pure functions, no DOM.
  */
-import { RANK_LEVELS, countryKey, rankIn } from "./filters.js";
+import { RANK_LEVELS, UNKNOWN, UNRANKED, countryKey, rankBucket, rankFamily, rankIn } from "./filters.js";
 import { isWorkshop, milestonesOf, nextSubmission } from "./model.js";
 
 /** Columns of the table, in order. */
@@ -60,8 +60,14 @@ export function sortValue(edition, column, context) {
     }
     case "rank": {
       const rank = rankIn(edition, context.rankSource, context.rankings);
-      const at = RANK_LEVELS.indexOf(rank);
-      return at < 0 ? (rank ? RANK_LEVELS.length : null) : at;
+      const family = rankFamily(context.rankSource, context.rankings);
+      const bucket = rankBucket(rank, family);
+      if (bucket === UNKNOWN) return null;
+      // Keys are text, so letter levels, other scales (A1, B2 …) and
+      // unranked compare in one order.
+      const at = RANK_LEVELS.indexOf(bucket);
+      if (at >= 0) return `0${at}`;
+      return bucket === UNRANKED ? "9" : `1${bucket}`;
     }
     case "extended":
       return extensionsOf(edition);
