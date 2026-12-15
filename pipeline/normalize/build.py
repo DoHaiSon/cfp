@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 
 from . import country as country_mod
-from . import dedupe, history, overrides as overrides_mod, ranking, review
+from . import dedupe, event_dates, history, overrides as overrides_mod, ranking, review
 from .extract import extract
 from .flags import compute_flags
 from .text import fold, host_of, is_shared_host, normalize_acronym
@@ -277,6 +277,12 @@ def run(root, generated_at=None, geonames=None, write=True):
                 candidate[field] = ref_fix[field]
         if "acronym" in ref_fix:
             candidate["acronym_norm"] = normalize_acronym(ref_fix["acronym"])
+        if "start" in ref_fix or "end" in ref_fix:
+            candidate["start"] = candidate["start"] or candidate["end"]
+            candidate["end"] = candidate["end"] or candidate["start"]
+            if event_dates.check(candidate["start"], candidate["end"], None)[0] is None:
+                candidate["end"] = candidate["start"]
+            candidate["date_options"] = [{"start": candidate["start"], "end": candidate["end"], "origin": "override"}]
         if "homepage" in ref_fix:
             candidate["host"] = host_of(ref_fix["homepage"])
         candidates.append(candidate)
@@ -316,8 +322,8 @@ def run(root, generated_at=None, geonames=None, write=True):
         refs = sorted({candidate["ref"] for candidate in cluster})
         fix = overrides_mod.edition_override(overrides, edition_id, refs)
         name = fix.get("name") or pick(cluster, "name")
-        start = fix.get("start") or pick(cluster, "start")
-        end = fix.get("end") or pick(cluster, "end") or start
+        dates_choice = event_dates.choose(cluster, head["year"], fix)
+        start, end = dates_choice["start"], dates_choice["end"]
         homepage = fix.get("homepage") or pick_homepage(cluster)
         editions.append({
             "id": edition_id, "series_id": fix.get("series_id") or series_id,
@@ -325,6 +331,7 @@ def run(root, generated_at=None, geonames=None, write=True):
             "name": name, "start": start, "end": end, "homepage": homepage,
             "location": pick(cluster, "location"), "country_hint": pick(cluster, "country_hint"),
             "cluster": cluster, "refs": refs, "fix": fix,
+            "event_dates_dropped": dates_choice["dropped"], "dates_provenance": dates_choice["provenance"],
         })
 
     by_series = {}
@@ -484,6 +491,14 @@ def run(root, generated_at=None, geonames=None, write=True):
                 f"- edition: {edition['id']}\n  topics: []   # ids from data/taxonomy/topics.yaml",
                 edition_id=edition["id"], refs=edition["refs"], name=edition["name"],
                 unmapped=edition["topics_unmapped"]))
+        if edition["event_dates_dropped"]:
+            rejected = edition["dates_provenance"]["rejected"]
+            readings = "; ".join(f"{entry['ref']} {entry['start']}..{entry['end']} ({entry['reason']})" for entry in rejected)
+            queue.append(review.item(
+                "event_dates_dropped", edition["id"],
+                f"{edition['id']}: no plausible event dates for {edition['year']} ({readings})",
+                f"- edition: {edition['id']}\n  start:   # YYYY-MM-DD\n  end: ",
+                edition_id=edition["id"], refs=edition["refs"], rejected=rejected))
         if edition["publisher"]["status"] == "ambiguous":
             queue.append(review.item(
                 "publisher_ambiguous", edition["id"],
@@ -571,6 +586,7 @@ def run(root, generated_at=None, geonames=None, write=True):
                 "country": {"reason": edition.get("country_reason"), "candidates": edition.get("country_candidates"),
                             "corrected_city": edition.get("corrected_city")},
                 "topics": {"reason": edition["topics_reason"], "unmapped_source_topics": edition["topics_unmapped"]},
+                "dates": edition["dates_provenance"],
             },
             "review": open_items,
             "topic_labels": {topic: topic_by_id[topic]["en"] for topic in edition["topics"]["value"] if topic in topic_by_id},

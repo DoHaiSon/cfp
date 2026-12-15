@@ -264,13 +264,15 @@ def parse_range(text):
         right_numbers = [int(w) for w in right_words if w.isdigit()]
         right_year = next((n for n in right_numbers if n > 1900), None)
         right_day = next((n for n in right_numbers if 1 <= n <= 31), None)
-        left_words = re.sub(r"[,.]", " ", left).split()
-        left_month = next((MONTHS[w.lower()] for w in left_words if w.lower() in MONTHS), None)
-        if right_year and right_day and left_month:
-            end = _safe_date(right_year, left_month, right_day)
+        # The end day belongs to the month written just before it, so
+        # "May 31 and June 2-4, 2026" ends in June, not May.
+        left_months = [MONTHS[w.lower()] for w in re.sub(r"[,.]", " ", left).split() if w.lower() in MONTHS]
+        if right_year and right_day and left_months:
+            end = _safe_date(right_year, left_months[-1], right_day)
     if end and start is None:
         left_words = re.sub(r"[,.]", " ", left).split()
-        left_month = next((MONTHS[w.lower()] for w in left_words if w.lower() in MONTHS), None)
+        left_months = [MONTHS[w.lower()] for w in left_words if w.lower() in MONTHS]
+        left_month = left_months[0] if left_months else None
         left_day = next((int(w) for w in left_words if w.isdigit() and int(w) <= 31), None)
         right_words = re.sub(r"[,.]", " ", right).split()
         right_month = next((MONTHS[w.lower()] for w in right_words if w.lower() in MONTHS), None)
@@ -278,8 +280,8 @@ def parse_range(text):
             start = _safe_date(end.year, left_month, left_day)
         elif left_day:
             start = _safe_date(end.year, end.month, left_day)
-        if end and right_month is None and left_month:
-            end = _safe_date(end.year, left_month, end.day)
+        if end and right_month is None and left_months:
+            end = _safe_date(end.year, left_months[-1], end.day)
         if start and end and start > end:
             start = _safe_date(end.year - 1, start.month, start.day)
     if start is None and end is None:

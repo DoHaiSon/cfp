@@ -109,6 +109,11 @@ plan section 3.1: `series_id`, `name`, `kind`, `parent_id`, `country`,
   reason (`unranked: merged`); `TBR` for `TBR`, `NEW` and `unranked: NEW`;
   `Journal Published`; `Multiconference` (also `Multi-conference`). Labels of
   other schemes, such as Qualis `A1` or CORE 2008 `L`, are kept as written.
+- `flags` marks suspicious editions without hiding data: `journal`,
+  `test_or_mockup`, `placeholder_deadline`, `deadline_after_event`,
+  `event_dates_dropped` (every event date the sources gave was implausible
+  for the edition year, so `start` and `end` are `null`) and
+  `untrusted_domain`.
 
 ### `editions/<id>.json`
 
@@ -127,7 +132,12 @@ Loaded when the detail panel opens. Everything in the index entry plus:
 - `rankings`: rank per ranking table with `match` and the matched title.
 - `proceedings`: URLs of earlier years of the series.
 - `provenance`: why a value is unknown or ambiguous (country candidates,
-  corrected city spelling, unmapped source topics).
+  corrected city spelling, unmapped source topics). `provenance.dates` says
+  where `start`/`end` came from: `ref` and `origin` (`fields`, `text` or
+  `override`) of the reading used, its `fit` (`in_year`, `edge_of_year` or
+  `override`), `lone` (the source gave one date and no end), and
+  `rejected`, every implausible reading with its `ref`, dates and `reason`
+  (`end_before_start`, `too_long`, `wrong_year`, `unreadable`).
 - `review`: ids of open review queue entries for this edition.
 
 ### `rankings.json` and `topics.json`
@@ -150,7 +160,8 @@ Vietnamese labels from `data/taxonomy/topics.yaml`. Country names come from
 ## 4. Review files
 
 - `data/review/queue.json`: every `unknown`, `ambiguous` and
-  `possible_duplicate` value, plus records that could not be parsed. Each
+  `possible_duplicate` value, editions whose event dates were all dropped
+  (`event_dates_dropped`), plus records that could not be parsed. Each
   entry has a stable `id`, `kind`, `summary`, `override_yaml` (a block to
   paste into `data/overrides/`), suggestions and `new` (not in the last run).
 - `data/review/quality.md`: the metrics of plan section 4.8.
@@ -194,6 +205,17 @@ YAML lists in `data/overrides/*.yaml`, applied before every automatic rule:
   and Networking Conference) is not given to a workshop with the same acronym.
 - `kind` defaults to `conference` with method `default` when nothing says
   workshop.
+- Event dates are checked against the edition year before use
+  (`pipeline/normalize/event_dates.py`). A reading is kept when its end is
+  not before its start, it lasts at most 31 days (`MAX_EVENT_DAYS`) and it
+  starts in the edition year. A start in December of the year before or
+  January of the year after is accepted only for a full range (not a lone
+  date with no end) and only when no reading starts inside the year. A full
+  range is preferred to a lone date. Each record offers its date fields
+  first, then its free-text range, and records are tried in the usual order
+  (official first, then the newest snapshot). When nothing is plausible, `start` and `end` are `null`,
+  the edition gets the `event_dates_dropped` flag and a review queue entry.
+  An override's `start`/`end` always wins.
 - No `predicted` milestones are generated yet.
 - Ranking CSVs in `pipeline/tests/fixtures` are test data only. Real tables go
   in `data/raw/rankings/<id>.csv`.
