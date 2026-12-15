@@ -115,3 +115,26 @@ export function rankSources(rankings) {
   const sources = (rankings && Array.isArray(rankings.sources) ? rankings.sources : []).filter((source) => source.loaded !== false);
   return sources.slice().sort((a, b) => (b.family === "CORE") - (a.family === "CORE") || (b.year || 0) - (a.year || 0));
 }
+
+/**
+ * Load the list of known conferences from the ranking tables, once.
+ *
+ * Parameters
+ * ----------
+ * fetchImpl
+ *     ``fetch`` or a stand in for tests.
+ *
+ * Returns
+ * -------
+ * A promise of a list of ``{ acronym, name, rank, source }``. A missing or
+ * broken file gives an empty list, since search works without it.
+ */
+let catalogPromise = null;
+export function loadCatalog(fetchImpl = fetch) {
+  if (!catalogPromise) {
+    catalogPromise = loadJson("./catalog.json", fetchImpl)
+      .then((rows) => (Array.isArray(rows) ? rows : []))
+      .catch(() => []);
+  }
+  return catalogPromise;
+}
