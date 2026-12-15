@@ -13,6 +13,9 @@ import yaml
 # its URLs. Matching on the host alone says nothing about whether two records
 # describe the same event. The list is a taxonomy rule, not code.
 SHARED_HOSTS_FILE = Path(__file__).resolve().parents[2] / "data" / "taxonomy" / "shared_hosts.yaml"
+# Indexing and publisher tags that organisers append to an acronym or a name
+# ("ICTC--SCI", "MERE--EI", "(Scopus)"). The list is a taxonomy rule, not code.
+INDEX_TAGS_FILE = Path(__file__).resolve().parents[2] / "data" / "taxonomy" / "index_tags.yaml"
 
 YEAR_RE = re.compile(r"(?<!\d)(19[5-9]\d|20\d\d)(?!\d)")
 SHORT_YEAR_RE = re.compile(r"['’](\d\d)\b")
@@ -74,7 +77,8 @@ def normalize_acronym(acronym):
     The year, a short year such as ``'26``, punctuation and spaces are removed
     and the result is upper-cased, so ``"IEEE ICC'26"``, ``"ICC 2026"`` and
     ``"icc-2026"`` all become ``"ICC"`` once a leading ``IEEE`` or ``ACM`` is
-    dropped.
+    dropped. Indexing tags (:func:`strip_index_tags`) are taken off first,
+    so ``"ICTC--SCI"`` is ``"ICTC"``.
 
     Parameters
     ----------
@@ -87,12 +91,123 @@ def normalize_acronym(acronym):
     """
     if not acronym:
         return ""
-    text = strip_accents(acronym).upper()
+    text = strip_accents(strip_index_tags(acronym, "acronym")).upper()
     text = YEAR_RE.sub(" ", text)
     text = SHORT_YEAR_RE.sub(" ", text)
     text = re.sub(r"^(IEEE|ACM|IFIP|IAPR|ISCA)[\s/-]+(?=\w)", "", text.strip())
     text = re.sub(r"[^A-Z0-9*+&]", "", text)
     return text
+
+
+def _phrase_pattern(phrase, any_case):
+    """Regex for one tag phrase: its words apart by spaces or a dash."""
+    words = [re.escape(word) for word in re.split(r"[\s-]+", phrase.strip()) if word]
+    body = r"[\s-]*".join(words)
+    return f"(?i:{body})" if any_case else body
+
+
+def _alternation(phrases, any_case):
+    """Regex matching any of ``phrases``, longest first, as whole words."""
+    forms = set()
+    for phrase in phrases:
+        phrase = str(phrase).strip()
+        if phrase:
+            forms.add(phrase)
+            if not any_case:
+                forms.add(phrase.upper())
+    ordered = sorted(forms, key=lambda form: (-len(form), form))
+    return r"(?<![A-Za-z0-9])(?:" + "|".join(_phrase_pattern(form, any_case) for form in ordered) + r")(?![A-Za-z0-9])"
+
+
+@lru_cache(maxsize=None)
+def index_tag_rules(path=INDEX_TAGS_FILE):
+    """Compiled patterns of ``index_tags.yaml``, read once.
+
+    Parameters
+    ----------
+    path
+        YAML file, see ``data/taxonomy/index_tags.yaml``.
+
+    Returns
+    -------
+    A dict of compiled patterns: ``acronym_end`` and ``name_end`` match the
+    tags at the end of an acronym or a name, before an optional year, with
+    the tags in the group ``tags``; ``acronym_start`` matches index tags at
+    the start of an acronym; ``publisher`` matches one publisher word.
+    """
+    with open(path, encoding="utf-8") as handle:
+        data = yaml.safe_load(handle) or {}
+    indexing = _alternation(data.get("indexing") or [], False)
+    publishers = _alternation(data.get("publishers") or [], False)
+    qualifier = _alternation(data.get("qualifiers") or [], True)
+    filler = _alternation(data.get("fillers") or [], True)
+
+    def chain(tag):
+        item = rf"(?:{qualifier}\s+)?{tag}(?:\s+{qualifier})?"
+        joiner = r"(?:\s*(?:[/,&+;|]|-{1,2}|\band\b)\s*|\s+)"
+        return rf"{item}(?:{joiner}{item})*(?:{joiner}{filler})?"
+
+    any_tag = chain(f"(?:{indexing}|{publishers})")
+    # Brackets need an index name: "RADAR (IET)" names the organiser.
+    bracketed = rf"\s*[(\[](?=[^)\]]*?{indexing})\s*{any_tag}\s*[)\]]"
+    year = r"(?P<year>\s*(?:(?:19|20)\d\d|['’]\d\d))?\s*$"
+    acronym_sep = r"(?:\s*(?:-{1,2}|[–—_/:|,])\s*|\s+)"
+    name_sep = r"\s*(?:-{1,2}|[–—/:|,])\s*"
+    return {
+        "acronym_end": re.compile(rf"(?P<tags>(?:{acronym_sep}{any_tag}|{bracketed})+){year}"),
+        "name_end": re.compile(rf"(?P<tags>(?:{name_sep}{any_tag}|{bracketed})+){year}"),
+        "acronym_start": re.compile(rf"^\s*(?P<tags>{chain(indexing)})\s*(?:-{{1,2}}|[–—:|])\s*(?=[A-Za-z0-9])"),
+        "name_start": re.compile(rf"^\s*(?P<tags>{any_tag})\s*--\s*(?=[A-Za-z0-9])"),
+        "publisher": re.compile(publishers),
+    }
+
+
+def strip_index_tags(text, kind="name", keep=None):
+    """Text without the indexing or publisher tags an organiser appended.
+
+    ``"ICTC--SCI"`` gives ``"ICTC"``, ``"MERE--EI 2027"`` gives
+    ``"MERE 2027"``, ``"Ei/Scopus-CDIVP"`` gives ``"CDIVP"`` and
+    ``"... Conference (ICTC 2027)--SCI"`` gives ``"... Conference (ICTC
+    2027)"``. The tags are listed in ``data/taxonomy/index_tags.yaml``.
+
+    Parameters
+    ----------
+    text
+        Acronym or full name as written by the source.
+    kind
+        ``"acronym"`` or ``"name"``. In a name a tag needs punctuation or
+        brackets before it, and at its start a double dash after it.
+    keep
+        The event's own acronym: a tag equal to it is no tag (``"Electronic
+        Imaging (EI)"``).
+
+    Returns
+    -------
+    The text without the tags, or the input when nothing would be left but
+    publisher words and fewer than two letters or digits.
+    """
+    if not text or not isinstance(text, str):
+        return text
+    rules = index_tag_rules()
+    keep_norm = re.sub(r"[^A-Z0-9]", "", YEAR_RE.sub(" ", strip_accents(keep or "").upper()))
+
+    def enough(rest):
+        rest = rules["publisher"].sub(" ", rest)
+        return len(re.findall(r"[A-Za-z0-9]", rest)) >= 2
+
+    result = text
+    end = rules["acronym_end" if kind == "acronym" else "name_end"]
+    match = end.search(result)
+    if match and match.start() > 0:
+        tags = re.sub(r"[^A-Z0-9]", "", strip_accents(match.group("tags")).upper())
+        rest = result[:match.start()]
+        if enough(rest) and not (keep_norm and tags == keep_norm):
+            year = (match.group("year") or "").strip()
+            result = (rest.rstrip() + (" " + year if year else "")).strip()
+    match = rules["acronym_start" if kind == "acronym" else "name_start"].match(result)
+    if match and enough(result[match.end():]):
+        result = result[match.end():].strip()
+    return result
 
 
 def slugify(text):

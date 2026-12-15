@@ -877,6 +877,12 @@ def run(root, generated_at=None, geonames=None, write=True):
             "review": open_items,
             "topic_labels": {topic: topic_by_id[topic]["en"] for topic in edition["topics"]["value"] if topic in topic_by_id},
         })
+        # Raw acronym and name of each record that carried indexing tags
+        # ("ICTC--SCI"), which the edition shows without them.
+        tags_removed = {candidate["ref"]: {"ref": candidate["ref"], **candidate["index_tags_removed"]}
+                        for candidate in edition["cluster"] if candidate.get("index_tags_removed")}
+        if tags_removed:
+            detail["provenance"]["index_tags_removed"] = [tags_removed[ref] for ref in sorted(tags_removed)]
         joined_tracks = tracks_of(edition["cluster"])
         if joined_tracks:
             detail["provenance"]["tracks_of"] = joined_tracks

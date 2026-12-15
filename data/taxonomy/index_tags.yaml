@@ -1,0 +1,70 @@
+# Indexing and publisher tags that some organisers append to an event's
+# acronym or name on listing sites, read by pipeline/normalize/text.py
+# (strip_index_tags). They say where the proceedings are indexed or who
+# publishes them, not which event it is:
+#
+#   "ICTC--SCI"            -> "ICTC"
+#   "MERE--EI 2027"        -> "MERE 2027"
+#   "Ei/Scopus-CDIVP"      -> "CDIVP"
+#   "... (ICTC 2027)--SCI" -> "... (ICTC 2027)"
+#   "... Systems (Scopus)" -> "... Systems"
+#   "... Networks (Springer, Scopus, ISI, Ei, more)" -> "... Networks"
+#
+# A tag is taken off only when punctuation or a space (in a name: punctuation
+# or brackets) sets it apart, so "SCIS", "EICS" or "AgentEvalSci" stay as
+# they are, and only when at least two letters or digits other than
+# publisher words are left, so "IEEE ISI" and "EI" stay too. A tag in
+# brackets that is the event's own acronym ("Electronic Imaging (EI)") is
+# kept. The raw acronym and name stay in the source record and in the
+# edition's provenance (index_tags_removed).
+#
+# Tags match as written here or in upper case ("Scopus", "SCOPUS"), so "Sci"
+# (science) is no SCI. Qualifiers and fillers match in any case.
+
+# Index names: taken off the end of an acronym or a name, and off the start
+# of an acronym when a dash or colon follows ("Ei/Scopus-CDIVP").
+indexing:
+  - EI
+  - Ei
+  - EI Compendex
+  - Ei Compendex
+  - Compendex
+  - SCI
+  - SCIE
+  - ESCI
+  - Scopus
+  - CPCI
+  - CPCI-S
+  - ISTP
+  - ISI
+  - Web of Science
+  - WoS
+
+# Publishers: taken off the end only ("ICTC--IEEE"), and in brackets only
+# beside an index name ("(Springer, Scopus)"): "RADAR (IET)" names the
+# organiser. At the start they are part of how the event is known ("IEEE
+# ICC", "ACM MM", "SPIE EI"), and they never count as what is left of an
+# acronym.
+publishers:
+  - IEEE
+  - ACM
+  - Springer
+  - IET
+  - IOP
+  - SPIE
+  - EAI
+
+# Words that may stand before or after a tag: "Scopus indexed",
+# "indexed by EI".
+qualifiers:
+  - indexed by
+  - indexed in
+  - indexed
+  - indexing
+  - index
+
+# Words that may end a list of tags: "(Springer, Scopus, ISI, Ei, more)".
+fillers:
+  - and more
+  - more
+  - etc
