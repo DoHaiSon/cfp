@@ -44,6 +44,8 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # data/raw/easychair is missing until the first page is converted.
+          mkdir -p data/raw/easychair
           git add -A data/raw/easychair data/inbox/easychair
           if git diff --cached --quiet; then echo "No change"; echo "committed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "data: EasyChair pages saved by hand $(date -u +%F)"
