@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T20:12:29Z",
+  "generated_at": "2026-12-15T20:25:31Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -2911,7 +2911,7 @@
         "4th ACM/IEEE International Conference on AI-powered Software",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [openreview:ACM.org/AIware/2027/Conference, wikicfp:194261]\n# or, when they are different events:\n- different: [openreview:ACM.org/AIware/2027/Conference, wikicfp:194261]",
       "refs": [
         "openreview:ACM.org/AIware/2027/Conference",
@@ -2943,7 +2943,7 @@
         "Asian Symposium on Programming Languages and Systems",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:aplas26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:aplas26, wikicfp:188879]",
       "refs": [
         "ccfddl:aplas26",
@@ -2959,7 +2959,7 @@
         "Asia-Pacific Software Engineering Conference",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:apsec26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:apsec26, wikicfp:188879]",
       "refs": [
         "ccfddl:apsec26",
@@ -2975,7 +2975,7 @@
         "International Conference on Automated Software Engineering",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:ase26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:ase26, wikicfp:188879]",
       "refs": [
         "ccfddl:ase26",
@@ -2991,7 +2991,7 @@
         "International Symposium on Automated Technology for Verification and Analysis",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:atva26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:atva26, wikicfp:188879]",
       "refs": [
         "ccfddl:atva26",
@@ -3583,7 +3583,7 @@
         "International Conference on Compiler Construction",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:cc27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:cc27, wikicfp:194261]",
       "refs": [
         "ccfddl:cc27",
@@ -4511,7 +4511,7 @@
         "International Conference on Evaluation and Assessment in Software Engineering",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:ease26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:ease26, wikicfp:188879]",
       "refs": [
         "ccfddl:ease26",
@@ -4543,7 +4543,7 @@
         "International Conference on Evaluation and Assessment in Software Engineering",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:ease27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:ease27, wikicfp:194261]",
       "refs": [
         "ccfddl:ease27",
@@ -5103,7 +5103,7 @@
         "International Symposium on Empirical Software Engineering and Measurement",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:esem26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:esem26, wikicfp:188879]",
       "refs": [
         "ccfddl:esem26",
@@ -5119,7 +5119,7 @@
         "International Symposium on Formal Methods",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:fm26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:fm26, wikicfp:188879]",
       "refs": [
         "ccfddl:fm26",
@@ -5135,7 +5135,7 @@
         "ACM International Conference on the Foundations of Software Engineering",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:fse26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:fse26, wikicfp:188879]",
       "refs": [
         "ccfddl:fse26",
@@ -5151,7 +5151,7 @@
         "ACM International Conference on the Foundations of Software Engineering",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:fse27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:fse27, wikicfp:194261]",
       "refs": [
         "ccfddl:fse27",
@@ -5311,7 +5311,7 @@
         "IEEE International Symposium on High-Performance Computer Architecture",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:hpca27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:hpca27, wikicfp:194261]",
       "refs": [
         "ccfddl:hpca27",
@@ -5391,7 +5391,7 @@
         "13th International Conference on Computational Social Science",
         "27th International Conference on Computational Science"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [openreview:IC2S2.org/2027/Conference, wikicfp:203964]\n# or, when they are different events:\n- different: [openreview:IC2S2.org/2027/Conference, wikicfp:203964]",
       "refs": [
         "openreview:IC2S2.org/2027/Conference",
@@ -6527,7 +6527,7 @@
         "IEEE International Conference on Program Comprehension",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icpc26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:icpc26, wikicfp:188879]",
       "refs": [
         "ccfddl:icpc26",
@@ -6559,7 +6559,7 @@
         "IEEE International Conference on Program Comprehension",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icpc27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:icpc27, wikicfp:194261]",
       "refs": [
         "ccfddl:icpc27",
@@ -6895,7 +6895,7 @@
         "International Conference on Software Engineering",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icse26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:icse26, wikicfp:188879]",
       "refs": [
         "ccfddl:icse26",
@@ -6943,7 +6943,7 @@
         "International Conference on Software Engineering",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icse27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:icse27, wikicfp:194261]",
       "refs": [
         "ccfddl:icse27",
@@ -7039,7 +7039,7 @@
         "International Conference on Cooperative and Human Aspects of Software Engineering",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icse-chase26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:icse-chase26, wikicfp:188879]",
       "refs": [
         "ccfddl:icse-chase26",
@@ -7071,7 +7071,7 @@
         "International Conference on Cooperative and Human Aspects of Software Engineering",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icse-chase27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:icse-chase27, wikicfp:194261]",
       "refs": [
         "ccfddl:icse-chase27",
@@ -7151,7 +7151,7 @@
         "International Conference on Software Maintenance and Evolution",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icsme26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:icsme26, wikicfp:188879]",
       "refs": [
         "ccfddl:icsme26",
@@ -7183,7 +7183,7 @@
         "International Conference on Software Maintenance and Evolution",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icsme27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:icsme27, wikicfp:194261]",
       "refs": [
         "ccfddl:icsme27",
@@ -7263,7 +7263,7 @@
         "IEEE International Conference on Software Testing, Verification and Validation",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icst2026, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:icst2026, wikicfp:188879]",
       "refs": [
         "ccfddl:icst2026",
@@ -7295,7 +7295,7 @@
         "IEEE International Conference on Software Testing, Verification and Validation",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icst2027, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:icst2027, wikicfp:194261]",
       "refs": [
         "ccfddl:icst2027",
@@ -7455,7 +7455,7 @@
         "The International Symposium on Code Generation and Optimization",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:cgo2026, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:cgo2026, wikicfp:188879]",
       "refs": [
         "ccfddl:cgo2026",
@@ -7503,7 +7503,7 @@
         "The International Symposium on Code Generation and Optimization",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:cgo2027, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:cgo2027, wikicfp:194261]",
       "refs": [
         "ccfddl:cgo2027",
@@ -8239,7 +8239,7 @@
         "International Symposium on Software Reliability Engineering",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:issre27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:issre27, wikicfp:194261]",
       "refs": [
         "ccfddl:issre27",
@@ -8319,7 +8319,7 @@
         "ACM SIGSOFT International Symposium on Software Testing and Analysis",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:issta26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:issta26, wikicfp:188879]",
       "refs": [
         "ccfddl:issta26",
@@ -8351,7 +8351,7 @@
         "ACM SIGSOFT International Symposium on Software Testing and Analysis",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:issta27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:issta27, wikicfp:194261]",
       "refs": [
         "ccfddl:issta27",
@@ -8463,7 +8463,7 @@
         "Asia-Pacific Symposium on Internetware",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:internetware26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:internetware26, wikicfp:188879]",
       "refs": [
         "ccfddl:internetware26",
@@ -8703,7 +8703,7 @@
         "International Conference on Model Driven Engineering Languages and Systems",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:models26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:models26, wikicfp:188879]",
       "refs": [
         "ccfddl:models26",
@@ -8735,7 +8735,7 @@
         "International Conference on Model Driven Engineering Languages and Systems",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:models27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:models27, wikicfp:194261]",
       "refs": [
         "ccfddl:models27",
@@ -9167,7 +9167,7 @@
         "Conference on Object-Oriented Programming Systems, Languages, and Applications",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:oopsla26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:oopsla26, wikicfp:188879]",
       "refs": [
         "ccfddl:oopsla26",
@@ -9183,7 +9183,7 @@
         "IEEE International Requirements Engineering Conference",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:re26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:re26, wikicfp:188879]",
       "refs": [
         "ccfddl:re26",
@@ -9215,7 +9215,7 @@
         "IEEE International Requirements Engineering Conference",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:re27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:re27, wikicfp:194261]",
       "refs": [
         "ccfddl:re27",
@@ -9503,7 +9503,7 @@
         "IEEE International Conference on Software Analysis, Evolution and Reengineering",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:saner2026, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:saner2026, wikicfp:188879]",
       "refs": [
         "ccfddl:saner2026",
@@ -9599,7 +9599,7 @@
         "International Static Analysis Symposium",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:sas26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:sas26, wikicfp:188879]",
       "refs": [
         "ccfddl:sas26",
@@ -9615,7 +9615,7 @@
         "IEEE International Working Conference on Source Code Analysis and Manipulation",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:scam26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:scam26, wikicfp:188879]",
       "refs": [
         "ccfddl:scam26",
@@ -9663,7 +9663,7 @@
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:seams-2027, wikicfp:194261]\n# or, when they are different events:\n- different: [official:seams-2027, wikicfp:194261]",
       "refs": [
         "official:seams-2027",
@@ -10111,7 +10111,7 @@
         "International Conference on Verification, Model Checking, and Abstract Interpretation",
         "23rd IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:vmcai26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:vmcai26, wikicfp:188879]",
       "refs": [
         "ccfddl:vmcai26",
@@ -10143,7 +10143,7 @@
         "International Conference on Verification, Model Checking, and Abstract Interpretation",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:vmcai27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:vmcai27, wikicfp:194261]",
       "refs": [
         "ccfddl:vmcai27",
@@ -10223,7 +10223,7 @@
         "International Conference on Verification, Model Checking, and Abstract Interpretation",
         "24th IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:vmcai-2027, wikicfp:194261]\n# or, when they are different events:\n- different: [official:vmcai-2027, wikicfp:194261]",
       "refs": [
         "official:vmcai-2027",
@@ -14959,7 +14959,7 @@
       "id": "69d81a344ab3",
       "kind": "source_topic_unmapped",
       "label": "B5G",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"B5G\": []",
       "summary": "Source topic \"B5G\" has no mapping (1 editions)"
     },
@@ -14981,7 +14981,7 @@
       "id": "06c238b72150",
       "kind": "source_topic_unmapped",
       "label": "CCAM",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"CCAM\": []",
       "summary": "Source topic \"CCAM\" has no mapping (1 editions)"
     },
@@ -15069,7 +15069,7 @@
       "id": "e53164bb56b9",
       "kind": "source_topic_unmapped",
       "label": "V2X",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"V2X\": []",
       "summary": "Source topic \"V2X\" has no mapping (1 editions)"
     },
@@ -15399,7 +15399,7 @@
       "id": "8265c5ad4b29",
       "kind": "source_topic_unmapped",
       "label": "audio processing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"audio processing\": []",
       "summary": "Source topic \"audio processing\" has no mapping (1 editions)"
     },
@@ -15634,7 +15634,7 @@
       "id": "9e96e340c270",
       "kind": "source_topic_unmapped",
       "label": "business",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"business\": []",
       "summary": "Source topic \"business\" has no mapping (1 editions)"
     },
@@ -15656,7 +15656,7 @@
       "id": "a3c34cea1083",
       "kind": "source_topic_unmapped",
       "label": "cellular networks",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cellular networks\": []",
       "summary": "Source topic \"cellular networks\" has no mapping (1 editions)"
     },
@@ -15794,7 +15794,7 @@
       "id": "80b67bae9c90",
       "kind": "source_topic_unmapped",
       "label": "communiction systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"communiction systems\": []",
       "summary": "Source topic \"communiction systems\" has no mapping (1 editions)"
     },
@@ -15816,7 +15816,7 @@
       "id": "4aa2dc505f77",
       "kind": "source_topic_unmapped",
       "label": "complex systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"complex systems\": []",
       "summary": "Source topic \"complex systems\" has no mapping (1 editions)"
     },
@@ -15930,7 +15930,7 @@
       "id": "ffef079ae37e",
       "kind": "source_topic_unmapped",
       "label": "computational science",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computational science\": []",
       "summary": "Source topic \"computational science\" has no mapping (2 editions)"
     },
@@ -16080,7 +16080,7 @@
       "id": "58ad5d7f704d",
       "kind": "source_topic_unmapped",
       "label": "computer systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computer systems\": []",
       "summary": "Source topic \"computer systems\" has no mapping (2 editions)"
     },
@@ -16402,7 +16402,7 @@
       "id": "17bd2ee7af50",
       "kind": "source_topic_unmapped",
       "label": "data processing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"data processing\": []",
       "summary": "Source topic \"data processing\" has no mapping (1 editions)"
     },
@@ -16650,7 +16650,7 @@
       "id": "892952cd92ae",
       "kind": "source_topic_unmapped",
       "label": "distrbuted computing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"distrbuted computing\": []",
       "summary": "Source topic \"distrbuted computing\" has no mapping (1 editions)"
     },
@@ -17122,7 +17122,7 @@
       "id": "00082694feac",
       "kind": "source_topic_unmapped",
       "label": "functional programming",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"functional programming\": []",
       "summary": "Source topic \"functional programming\" has no mapping (1 editions)"
     },
@@ -17133,7 +17133,7 @@
       "id": "9192946a6f02",
       "kind": "source_topic_unmapped",
       "label": "functional-logic programming",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"functional-logic programming\": []",
       "summary": "Source topic \"functional-logic programming\" has no mapping (1 editions)"
     },
@@ -17328,7 +17328,7 @@
       "id": "594bf50e01ba",
       "kind": "source_topic_unmapped",
       "label": "heterogeneous networking",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"heterogeneous networking\": []",
       "summary": "Source topic \"heterogeneous networking\" has no mapping (1 editions)"
     },
@@ -17400,7 +17400,7 @@
       "id": "a706f6a1171f",
       "kind": "source_topic_unmapped",
       "label": "ict security",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ict security\": []",
       "summary": "Source topic \"ict security\" has no mapping (1 editions)"
     },
@@ -17468,7 +17468,7 @@
       "id": "4df25eee44a6",
       "kind": "source_topic_unmapped",
       "label": "industry 4,0",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"industry 4,0\": []",
       "summary": "Source topic \"industry 4,0\" has no mapping (1 editions)"
     },
@@ -17623,7 +17623,7 @@
       "id": "d197e6047c8e",
       "kind": "source_topic_unmapped",
       "label": "information technologies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information technologies\": []",
       "summary": "Source topic \"information technologies\" has no mapping (1 editions)"
     },
@@ -17676,7 +17676,7 @@
       "id": "43eb0637d5b6",
       "kind": "source_topic_unmapped",
       "label": "infrastructures",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"infrastructures\": []",
       "summary": "Source topic \"infrastructures\" has no mapping (1 editions)"
     },
@@ -17687,7 +17687,7 @@
       "id": "811e06e0a591",
       "kind": "source_topic_unmapped",
       "label": "innovations",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"innovations\": []",
       "summary": "Source topic \"innovations\" has no mapping (1 editions)"
     },
@@ -17698,7 +17698,7 @@
       "id": "834de6646b1b",
       "kind": "source_topic_unmapped",
       "label": "innovative frontiers",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"innovative frontiers\": []",
       "summary": "Source topic \"innovative frontiers\" has no mapping (1 editions)"
     },
@@ -18070,7 +18070,7 @@
       "id": "4c825a433330",
       "kind": "source_topic_unmapped",
       "label": "logic programming",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"logic programming\": []",
       "summary": "Source topic \"logic programming\" has no mapping (1 editions)"
     },
@@ -18661,7 +18661,7 @@
       "id": "da5cbe5262a6",
       "kind": "source_topic_unmapped",
       "label": "nanocommunications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"nanocommunications\": []",
       "summary": "Source topic \"nanocommunications\" has no mapping (1 editions)"
     },
@@ -18672,7 +18672,7 @@
       "id": "2426d954f0de",
       "kind": "source_topic_unmapped",
       "label": "nanonetworking",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"nanonetworking\": []",
       "summary": "Source topic \"nanonetworking\" has no mapping (1 editions)"
     },
@@ -18716,7 +18716,7 @@
       "id": "f00e6962ec52",
       "kind": "source_topic_unmapped",
       "label": "network function virtualizatio",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"network function virtualizatio\": []",
       "summary": "Source topic \"network function virtualizatio\" has no mapping (1 editions)"
     },
@@ -18891,7 +18891,7 @@
       "id": "4041f4369606",
       "kind": "source_topic_unmapped",
       "label": "non-terrestrial networks",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"non-terrestrial networks\": []",
       "summary": "Source topic \"non-terrestrial networks\" has no mapping (1 editions)"
     },
@@ -18902,7 +18902,7 @@
       "id": "824e00b7cf7f",
       "kind": "source_topic_unmapped",
       "label": "nondestructive testing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"nondestructive testing\": []",
       "summary": "Source topic \"nondestructive testing\" has no mapping (1 editions)"
     },
@@ -19228,7 +19228,7 @@
       "id": "49d1304184e9",
       "kind": "source_topic_unmapped",
       "label": "quality of experience",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"quality of experience\": []",
       "summary": "Source topic \"quality of experience\" has no mapping (1 editions)"
     },
@@ -19385,7 +19385,7 @@
       "id": "d01747f4e664",
       "kind": "source_topic_unmapped",
       "label": "research",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"research\": []",
       "summary": "Source topic \"research\" has no mapping (1 editions)"
     },
@@ -19479,7 +19479,7 @@
       "id": "da292b85161b",
       "kind": "source_topic_unmapped",
       "label": "satellite communications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"satellite communications\": []",
       "summary": "Source topic \"satellite communications\" has no mapping (1 editions)"
     },
@@ -19775,7 +19775,7 @@
       "id": "93950883022f",
       "kind": "source_topic_unmapped",
       "label": "smart services",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"smart services\": []",
       "summary": "Source topic \"smart services\" has no mapping (1 editions)"
     },
@@ -19908,7 +19908,7 @@
       "id": "4d660a98964c",
       "kind": "source_topic_unmapped",
       "label": "speech processing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"speech processing\": []",
       "summary": "Source topic \"speech processing\" has no mapping (1 editions)"
     },
@@ -20039,7 +20039,7 @@
       "id": "7034bbb341ac",
       "kind": "source_topic_unmapped",
       "label": "teaching and learning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"teaching and learning\": []",
       "summary": "Source topic \"teaching and learning\" has no mapping (1 editions)"
     },
@@ -20169,7 +20169,7 @@
       "id": "50be975d108d",
       "kind": "source_topic_unmapped",
       "label": "transport",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"transport\": []",
       "summary": "Source topic \"transport\" has no mapping (1 editions)"
     },
@@ -20341,7 +20341,7 @@
       "id": "30f27fa898db",
       "kind": "source_topic_unmapped",
       "label": "water",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"water\": []",
       "summary": "Source topic \"water\" has no mapping (1 editions)"
     },
@@ -20399,7 +20399,7 @@
       "id": "2ab986cc66b5",
       "kind": "source_topic_unmapped",
       "label": "wireless internet",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"wireless internet\": []",
       "summary": "Source topic \"wireless internet\" has no mapping (1 editions)"
     },
