@@ -177,6 +177,7 @@
           "test_or_mockup",
           "placeholder_deadline",
           "deadline_after_event",
+          "event_dates_dropped",
           "untrusted_domain"
         ]
       }

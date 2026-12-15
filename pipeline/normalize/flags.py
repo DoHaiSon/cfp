@@ -42,7 +42,9 @@ def compute_flags(edition, milestones, blocked_domains, extra_test_patterns=()):
     Parameters
     ----------
     edition
-        Edition dict with ``name``, ``acronym``, ``end`` and ``homepage``.
+        Edition dict with ``name``, ``acronym``, ``end``, ``homepage`` and
+        ``event_dates_dropped`` (true when every event date the sources gave
+        was implausible, see ``event_dates.py``).
     milestones
         All milestones of the edition, with ISO ``at`` values.
     blocked_domains
@@ -54,8 +56,8 @@ def compute_flags(edition, milestones, blocked_domains, extra_test_patterns=()):
     Returns
     -------
     A sorted list among ``journal``, ``test_or_mockup``,
-    ``placeholder_deadline``, ``deadline_after_event`` and
-    ``untrusted_domain``.
+    ``placeholder_deadline``, ``deadline_after_event``,
+    ``event_dates_dropped`` and ``untrusted_domain``.
     """
     flags = set()
     text = " ".join(part for part in (edition.get("name"), edition.get("acronym")) if part)
@@ -72,6 +74,8 @@ def compute_flags(edition, milestones, blocked_domains, extra_test_patterns=()):
             flags.add("placeholder_deadline")
         if end and milestone["type"] in DEADLINE_TYPES and day > end:
             flags.add("deadline_after_event")
+    if edition.get("event_dates_dropped"):
+        flags.add("event_dates_dropped")
     if blocked_host(edition.get("homepage"), blocked_domains):
         flags.add("untrusted_domain")
     return sorted(flags)

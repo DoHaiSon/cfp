@@ -228,17 +228,36 @@ def extract(raw, source_info):
         name = re.sub(r"^\s*" + re.escape(str(acronym)) + r"\s*[:\-–]\s*", "", str(name)).strip()
     start_raw = first(raw, "start", "start_date", "begin", "from")
     end_raw = first(raw, "end", "end_date", "to", "until")
-    start = dates.parse_date(start_raw) if start_raw else None
-    end = dates.parse_date(end_raw) if end_raw else None
+    field_start = dates.parse_date(start_raw) if start_raw else None
+    field_end = dates.parse_date(end_raw) if end_raw else None
     when = first(raw, "when", "event_dates", "conference_dates", "date_range")
-    if (start is None or end is None) and when:
-        range_start, range_end = dates.parse_range(when)
-        start = start or range_start
-        end = end or range_end
+    text_start, text_end = dates.parse_range(when) if when else (None, None)
+    start = field_start or text_start
+    end = field_end or text_end
     if start and end is None:
         end = start
     if end and start is None:
         start = end
+    # Every reading of the event dates this record offers, best first: the
+    # separate date fields, then the free-text range. The normalizer checks
+    # each against the edition year and ranks the plausible ones
+    # (event_dates.py), so a source whose fields carry a wrong year can
+    # still be used through its text.
+    date_options = []
+    for origin, option_start, option_end in (("fields", field_start, field_end), ("text", text_start, text_end)):
+        # A lone date (no end, or a text with one date) may be any day
+        # around the event, such as the day a submission site opened.
+        lone = option_start is None or option_end is None or (origin == "text" and option_start == option_end)
+        option_start = option_start or option_end
+        option_end = option_end or option_start
+        if option_start is None:
+            continue
+        option = {"start": option_start.isoformat(), "end": option_end.isoformat(), "origin": origin, "lone": lone}
+        same = [item for item in date_options if (item["start"], item["end"]) == (option["start"], option["end"])]
+        if same:
+            same[0]["lone"] = same[0]["lone"] and lone
+        else:
+            date_options.append(option)
     year = first(raw, "year")
     try:
         year = int(year) if year not in (None, "") else None
@@ -279,6 +298,7 @@ def extract(raw, source_info):
         "country_hint": str(country).strip() if country else None,
         "start": start.isoformat() if start else None,
         "end": end.isoformat() if end else None,
+        "date_options": date_options,
         "homepage": str(homepage).strip() if homepage else None,
         "host": host_of(homepage),
         "milestones": read_milestones(raw, official),
