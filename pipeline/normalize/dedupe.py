@@ -5,7 +5,7 @@ from datetime import date
 
 from rapidfuzz import fuzz, process
 
-from .text import fold, host_stem, is_shared_host, series_words, short_hash, slugify
+from .text import fold, host_stem, is_shared_host, normalize_acronym, series_words, short_hash, slugify
 
 NAME_MATCH = 90
 SERIES_NAME_MATCH = 80
@@ -120,8 +120,11 @@ def track_only(item):
 
     Returns
     -------
-    ``True`` when the record names a track other than ``main``.
+    ``True`` when the record names a track other than ``main`` or is a
+    track of another venue (``track_of``, see :func:`attach_tracks`).
     """
+    if item.get("track_of"):
+        return True
     return str(item.get("track_raw") or "main").strip().lower() != "main"
 
 
@@ -396,6 +399,143 @@ def merge_across_sources(groups, same_pairs=(), different_pairs=()):
             continue
         still_possible.append(entry)
     return clusters, still_possible
+
+
+def _acronym_key(acronym_norm):
+    """Letters and digits of a normalized acronym, to compare spellings."""
+    return re.sub(r"[^A-Z0-9]", "", str(acronym_norm or "").upper())
+
+
+def _parent_signals(track, item, parent_key):
+    """Signals that a record describes the event a track record belongs to.
+
+    These are the signals of :func:`signals`, except that the acronym counts
+    when one spelling holds the other: the track record names the event as
+    its venue id does (``CVPath-Vision4Neuro``), another record may add the
+    host (``CVPath+Vision4Neuro@WACV``).
+
+    Parameters
+    ----------
+    track
+        Candidate record with ``track_of``.
+    item
+        Candidate record of another cluster.
+    parent_key
+        :func:`_acronym_key` of the parent's acronym.
+
+    Returns
+    -------
+    A list of signal names.
+    """
+    found = [signal for signal in signals(track, item) if signal != "acronym_year"]
+    other = _acronym_key(item["acronym_norm"])
+    if parent_key and other and track["year"] == item["year"] and (parent_key in other or other in parent_key):
+        found.insert(0, "acronym_year")
+    return found
+
+
+def attach_tracks(clusters, different_pairs=()):
+    """Join the records of track venues to the edition of their event.
+
+    An OpenReview venue named after an event with a suffix is a track of that
+    event; when the event's own record was not read in the same run, the
+    adapter keeps the track's record under the event's acronym and names the
+    event's venue id in ``extra.track_of`` (see
+    :func:`pipeline.normalize.extract.track_of`). The event may still be in
+    the build: its OpenReview record from another snapshot, or a record from
+    another source. Such a record is found, best first, by
+
+    1. ``venue_id``: an OpenReview record of the parent venue itself;
+    2. ``acronym_year``: records whose acronym is the parent's, in its year;
+    3. ``signals``: records that share the acronym (one spelling holding the
+       other) and the year, and at least one more of the host, start date
+       and name signals of :func:`merge_across_sources`.
+
+    The cluster of the track record then joins that of the parent; when no
+    cluster or more than one fits, the track record stays its own edition.
+    A pair a reviewer marked as different editions is never joined.
+
+    Parameters
+    ----------
+    clusters
+        Output of :func:`merge_across_sources`.
+    different_pairs
+        Pairs of source refs that a reviewer marked as different editions.
+
+    Returns
+    -------
+    The clusters, with each track record's cluster merged into its parent's.
+    Each record with ``track_of`` gets ``track_attach``: a dict with
+    ``ref``, ``track_of``, ``tracks`` (its track names), ``method`` (one of
+    the three above, ``same_cluster`` when the parent was already in its
+    cluster, ``none`` or ``ambiguous``) and ``parent_refs``.
+    """
+    from pipeline.adapters.openreview import parse_venue_id
+
+    blocked = {frozenset(pair) for pair in different_pairs}
+    finder = UnionFind(len(clusters))
+    venues = {}
+    for index, cluster in enumerate(clusters):
+        for item in cluster:
+            if item.get("venue_id") and not item.get("track_of"):
+                venues.setdefault(item["venue_id"], set()).add(index)
+
+    def own(index):
+        return [item for item in clusters[index] if not item.get("track_of")]
+
+    def fits(track, other, parent_venue, parent_key, year):
+        """How the records of cluster ``other`` show the parent, or ``None``."""
+        items = own(other)
+        if other in venues.get(parent_venue, set()):
+            return "venue_id"
+        if any(_acronym_key(item["acronym_norm"]) == parent_key and item["year"] == year for item in items):
+            return "acronym_year"
+        for item in items:
+            if item["year"] != year:
+                continue
+            shared = _parent_signals(track, item, parent_key)
+            if len(shared) >= 2 and shared[0] == "acronym_year":
+                return "signals"
+        return None
+
+    order = ("venue_id", "acronym_year", "signals")
+    for index, cluster in enumerate(clusters):
+        refs = {item["ref"] for item in cluster}
+        for track in cluster:
+            parent_venue = track.get("track_of")
+            if not parent_venue:
+                continue
+            parsed = parse_venue_id(parent_venue)
+            year = parsed["year"] or track["year"]
+            parent_key = _acronym_key(normalize_acronym(parsed["acronym"]) if parsed["acronym"] else "")
+            parent_key = parent_key or _acronym_key(track["acronym_norm"])
+            tracks = sorted({milestone["track"] for milestone in track["milestones"]})
+            entry = {"ref": track["ref"], "track_of": parent_venue, "tracks": tracks, "method": "none",
+                     "parent_refs": []}
+            track["track_attach"] = entry
+            if fits(track, index, parent_venue, parent_key, year):
+                entry["method"] = "same_cluster"
+                entry["parent_refs"] = sorted({item["ref"] for item in own(index)})
+                continue
+            found = {}
+            for other in range(len(clusters)):
+                if other == index or any(frozenset((ref, item["ref"])) in blocked
+                                         for ref in refs for item in clusters[other]):
+                    continue
+                method = fits(track, other, parent_venue, parent_key, year)
+                if method:
+                    found.setdefault(method, []).append(other)
+            best = next((method for method in order if method in found), None)
+            if best is None:
+                continue
+            if len(found[best]) > 1:
+                entry["method"] = "ambiguous"
+                continue
+            target = found[best][0]
+            finder.union(target, index)
+            entry["method"] = best
+            entry["parent_refs"] = sorted({item["ref"] for item in own(target)})
+    return [[item for index in members for item in clusters[index]] for members in finder.groups()]
 
 
 def same_series_name(left, right, acronym_norm=""):

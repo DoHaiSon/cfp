@@ -356,6 +356,28 @@ def retype_commitments(grouped, cluster):
     return result, entries
 
 
+def tracks_of(cluster):
+    """Provenance of the track records joined to an edition.
+
+    Parameters
+    ----------
+    cluster
+        Candidate records of the edition.
+
+    Returns
+    -------
+    One ``track_attach`` dict (see :func:`dedupe.attach_tracks`) per source
+    ref with ``track_of``, sorted by ref: the parent venue it names, its
+    track names, how the parent was found (``none`` when the edition is the
+    track record's own) and the refs of the parent's records.
+    """
+    entries = {}
+    for candidate in sorted(cluster, key=lambda item: item["fetched_at"]):
+        if candidate.get("track_attach"):
+            entries[candidate["ref"]] = candidate["track_attach"]
+    return [entries[ref] for ref in sorted(entries)]
+
+
 def drop_placeholders(items, base_year):
     """Split milestone observations into real dates and placeholders.
 
@@ -475,6 +497,7 @@ def run(root, generated_at=None, geonames=None, write=True):
 
     groups = dedupe.merge_within_source(parsed)
     clusters, possible = dedupe.merge_across_sources(groups, overrides["same"], overrides["different"])
+    clusters = dedupe.attach_tracks(clusters, overrides["different"])
     tables = ranking.load_tables(data / "raw" / "rankings", ranking_sources)
     series_ids = dedupe.assign_series(clusters, tables, ranking_sources)
     edition_ids = dedupe.assign_edition_ids(series_ids, clusters)
@@ -833,6 +856,9 @@ def run(root, generated_at=None, geonames=None, write=True):
             "review": open_items,
             "topic_labels": {topic: topic_by_id[topic]["en"] for topic in edition["topics"]["value"] if topic in topic_by_id},
         })
+        joined_tracks = tracks_of(edition["cluster"])
+        if joined_tracks:
+            detail["provenance"]["tracks_of"] = joined_tracks
         details[edition["id"]] = detail
 
     rankings_out = {

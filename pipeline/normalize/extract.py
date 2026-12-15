@@ -225,6 +225,39 @@ def record_track(raw, source, source_id):
     return "main"
 
 
+def track_of(raw):
+    """Parent event and track name of a record that is a track of another venue.
+
+    The OpenReview adapter writes ``extra.track_of``, the venue id of the
+    event (``thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro``), on the
+    record of a venue named after it with a suffix
+    (``.../CVPath-Vision4Neuro-Short-Papers-And-Abstracts``) when the event's
+    own record was not read in the same run. The track name is the suffix in
+    lower-case words, as the adapter names it.
+
+    Parameters
+    ----------
+    raw
+        Raw record.
+
+    Returns
+    -------
+    A tuple ``(parent, track)``: the parent's venue id, or ``None`` when the
+    record is not a track of another venue, and the track name, or ``None``
+    when the record's own venue id does not extend the parent's.
+    """
+    extra = raw.get("extra") if isinstance(raw.get("extra"), dict) else {}
+    parent = extra.get("track_of")
+    if not isinstance(parent, str) or not parent.strip():
+        return None, None
+    parent = parent.strip()
+    venue_id = str(extra.get("venue_id") or raw.get("source_id") or "")
+    track = None
+    if venue_id.startswith(parent) and len(venue_id) > len(parent):
+        track = re.sub(r"[\s_-]+", " ", venue_id[len(parent):]).strip().lower() or None
+    return parent, track
+
+
 def read_milestones(raw, official):
     """Collect deadlines from a raw record, one per track and type.
 
@@ -501,6 +534,13 @@ def extract(raw, source_info):
     official = bool(source_info.get("official", False))
     extra = raw.get("extra") if isinstance(raw.get("extra"), dict) else {}
     every_milestone = read_all_milestones(raw, official)
+    parent_venue, own_track = track_of(raw)
+    if parent_venue and own_track:
+        # A date the record gives for its own call belongs to its track, never
+        # to the main papers of the event it is a track of.
+        for milestone in every_milestone:
+            if milestone["track"] == "main":
+                milestone["track"] = own_track
     return {
         "ref": f"{source}:{source_id}",
         "source": source,
@@ -528,6 +568,8 @@ def extract(raw, source_info):
         "kind_raw": first(raw, "kind", "event_type", "type"),
         "track_raw": record_track(raw, source, source_id),
         "parent_raw": first(raw, "parent", "colocated_with", "co_located_with", "in_conjunction_with"),
+        "track_of": parent_venue,
+        "venue_id": str(extra.get("venue_id") or source_id) if source == "openreview" else None,
         "proceedings": proceedings,
         "official": official,
         "listing_only": extra.get("partial") is True,
