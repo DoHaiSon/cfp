@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 
 from . import country as country_mod
-from . import dedupe, event_dates, history, overrides as overrides_mod, ranking, review
+from . import dedupe, event_dates, history, order as order_mod, overrides as overrides_mod, ranking, review
 from .dates import to_utc
 from .extract import extract
 from .flags import compute_flags, edition_base_year, is_placeholder
@@ -589,6 +589,7 @@ def run(root, generated_at=None, geonames=None, write=True):
         live = history.live_dates(edition["cluster"])
         dropped = []
         outranked = []
+        picks = {}
         for (track, milestone_type), items in sorted(grouped.items()):
             key = f"{track}/{milestone_type}"
             items, placeholders = drop_placeholders(items, base_year)
@@ -612,24 +613,41 @@ def run(root, generated_at=None, geonames=None, write=True):
             if changes:
                 edition_state[key] = changes
             current = line["current"]
-            extended = sum(1 for change in changes if change["kind"] == "extended")
-            seen_sources = {}
-            for observation in items:
-                seen_sources[observation["source"]] = {"source": observation["source"], "url": observation["url"],
-                                                       "fetched_at": observation["observed_at"]}
-            milestone = {
-                "type": milestone_type, "track": track, "at": current["at"],
-                "status": current["status"] if current["at"] else "tbd",
-                "extended_count": extended, "time_assumed": current["time_assumed"],
-                "zone_assumed": current["zone_assumed"], "label": current.get("raw_type"),
-                "history": changes, "sources": sorted(seen_sources.values(), key=lambda entry: entry["source"]),
-            }
-            tracks.setdefault(track, []).append(milestone)
-            all_milestones.append(milestone)
-            for item in line["outranked"]:
-                outranked.append({"track": track, "type": milestone_type, "at": item["at"], "chosen": current["at"],
-                                  "reason": "listing_only", "ref": item["ref"], "source": item["source"],
-                                  "previous": list(item["previous"])})
+            picks.setdefault(track, {})[milestone_type] = {
+                "current": current, "items": items, "changes": changes, "outranked": line["outranked"],
+                "extended": order_mod.is_extension(changes, current["at"])}
+        start_day, end_day = order_mod.day_of(edition["start"]), order_mod.day_of(edition["end"])
+        for track, track_picks in picks.items():
+            settled = order_mod.settle(track_picks, start_day, end_day)
+            for milestone_type, chosen in track_picks.items():
+                current, changes, items = chosen["current"], chosen["changes"], chosen["items"]
+                change = settled.get(milestone_type)
+                if change:
+                    dropped.append(order_mod.dropped_entry(track, milestone_type, change, items))
+                    if change["new"] is None:
+                        continue
+                    # The left-out date was never the milestone's value
+                    # under this rule, like an outranked listing date.
+                    changes = history.drop_outranked(changes, [current["at"]])
+                    current = change["new"]
+                extended = sum(1 for entry in changes if entry["kind"] == "extended")
+                seen_sources = {}
+                for observation in items:
+                    seen_sources[observation["source"]] = {"source": observation["source"], "url": observation["url"],
+                                                           "fetched_at": observation["observed_at"]}
+                milestone = {
+                    "type": milestone_type, "track": track, "at": current["at"],
+                    "status": current["status"] if current["at"] else "tbd",
+                    "extended_count": extended, "time_assumed": current["time_assumed"],
+                    "zone_assumed": current["zone_assumed"], "label": current.get("raw_type"),
+                    "history": changes, "sources": sorted(seen_sources.values(), key=lambda entry: entry["source"]),
+                }
+                tracks.setdefault(track, []).append(milestone)
+                all_milestones.append(milestone)
+                for item in chosen["outranked"]:
+                    outranked.append({"track": track, "type": milestone_type, "at": item["at"],
+                                      "chosen": current["at"], "reason": "listing_only", "ref": item["ref"],
+                                      "source": item["source"], "previous": list(item["previous"])})
         if edition_state:
             new_state[edition["id"]] = edition_state
         order = {name: index for index, name in enumerate(("abstract", "submission", "rebuttal", "notification",
@@ -750,15 +768,16 @@ def run(root, generated_at=None, geonames=None, write=True):
                 f"{edition['id']}: no plausible event dates for {edition['year']} ({readings})",
                 f"- edition: {edition['id']}\n  start:   # YYYY-MM-DD\n  end: ",
                 edition_id=edition["id"], refs=edition["refs"], rejected=rejected))
-        if edition["milestones_dropped"]:
+        placeholders = [entry for entry in edition["milestones_dropped"] if entry["reason"] == "placeholder"]
+        if placeholders:
             readings = "; ".join(f"{entry['track']} {entry['type']} {entry['at']} ({', '.join(entry['refs'])})"
-                                 for entry in edition["milestones_dropped"])
+                                 for entry in placeholders)
             queue.append(review.item(
                 "milestone_dropped", edition["id"],
                 f"{edition['id']}: placeholder milestone dates dropped ({readings})",
                 "# nothing to override: the source shows a far-future placeholder date;\n"
                 "# the milestone comes back once the source gives a real date",
-                edition_id=edition["id"], refs=edition["refs"], dropped=edition["milestones_dropped"]))
+                edition_id=edition["id"], refs=edition["refs"], dropped=placeholders))
         if edition["publisher"]["status"] == "ambiguous":
             queue.append(review.item(
                 "publisher_ambiguous", edition["id"],
