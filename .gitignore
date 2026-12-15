@@ -10,3 +10,4 @@ __pycache__/
 data/cache/
 web/public/data/
 web/public/ics/
+web/public/catalog.json
