@@ -1,0 +1,36 @@
+name: Diagnose EDAS access
+
+# One-off check of how EDAS answers requests from GitHub's runners.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Runner public address
+        run: curl -sS --max-time 20 https://api.ipify.org; echo
+      - name: Requests
+        run: |
+          probe() {
+            label="$1"; shift
+            echo "::group::$label"
+            code=$(curl -sS --max-time 30 -o /dev/null -D - -w 'STATUS %{http_code}\n' "$@")
+            echo "$code"
+            echo "::endgroup::"
+            echo "$label => $(echo "$code" | grep '^STATUS' | cut -d' ' -f2)" >> /tmp/summary.txt
+          }
+          probe "1 plain curl, feed" https://edas.info/rssConferences.php
+          probe "2 feed reader headers, feed" \
+            -A "cfp-tracker/1.0 (+https://github.com/${GITHUB_REPOSITORY})" \
+            -H "Accept: application/rss+xml, application/xml;q=0.9, */*;q=0.8" \
+            -H "Accept-Language: en-US,en;q=0.9" https://edas.info/rssConferences.php
+          probe "3 plain curl HEAD, EDAS home page" -I https://edas.info/
+          probe "4 plain curl HEAD, control site" -I https://www.ietf.org/
+          echo "### Results" >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/- /' /tmp/summary.txt >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/summary.txt
