@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T18:54:12Z",
+  "generated_at": "2026-12-15T18:57:32Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -2069,7 +2069,7 @@
       "edition_id": "dsa-2025",
       "id": "af0f1c49739c",
       "kind": "milestone_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "# nothing to override: the source shows a far-future placeholder date;\n# the milestone comes back once the source gives a real date",
       "refs": [
         "wikicfp:185139"
