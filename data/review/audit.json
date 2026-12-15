@@ -1,10 +1,10 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-15T18:46:30Z",
+ "data_generated_at": "2026-12-15T18:48:47Z",
  "year": 2026,
  "editions": 2272,
  "errors": 0,
- "errors_hidden_or_flagged": 36,
+ "errors_hidden_or_flagged": 21,
  "warnings": 130,
  "max_errors": 0,
  "failed": false,
@@ -33,7 +33,7 @@
   "deadline_after_end": {
    "severity": "error",
    "description": "Abstract or submission deadline after the event ended",
-   "count": 36,
+   "count": 21,
    "open": 0,
    "items": [
     {
@@ -51,39 +51,6 @@
      "track": "main",
      "type": "submission",
      "at": "2026-12-31T23:59:00+00:00"
-    },
-    {
-     "id": "aect-2027",
-     "flagged": "deadline_after_event",
-     "end": "2027-11-24",
-     "track": "main",
-     "type": "submission",
-     "at": "2027-12-21T23:59:00-12:00"
-    },
-    {
-     "id": "beadmdcp-2027",
-     "flagged": "deadline_after_event",
-     "end": "2027-01-26",
-     "track": "main",
-     "type": "submission",
-     "at": "2027-01-29T23:59:00-12:00"
-    },
-    {
-     "id": "bioxplore-2027",
-     "flagged": "deadline_after_event",
-     "end": "2027-07-15",
-     "track": "main",
-     "type": "submission",
-     "at": "2027-07-25T23:59:00-12:00"
-    },
-    {
-     "id": "blackseacom-2027",
-     "hidden": true,
-     "flagged": "deadline_after_event",
-     "end": "2027-06-11",
-     "track": "main",
-     "type": "submission",
-     "at": "2037-12-31T23:59:00-12:00"
     },
     {
      "id": "clugevas-2026",
@@ -127,15 +94,6 @@
      "at": "2027-11-06T22:59:00+00:00"
     },
     {
-     "id": "healthcom-2027",
-     "hidden": true,
-     "flagged": "deadline_after_event",
-     "end": "2027-11-03",
-     "track": "main",
-     "type": "submission",
-     "at": "2037-12-31T23:59:00-12:00"
-    },
-    {
      "id": "icassp-2025",
      "flagged": "deadline_after_event",
      "end": "2025-04-11",
@@ -150,33 +108,6 @@
      "track": "main",
      "type": "submission",
      "at": "2027-07-25T23:59:00-12:00"
-    },
-    {
-     "id": "ijcds-2028",
-     "hidden": true,
-     "flagged": "deadline_after_event",
-     "end": "2028-12-29",
-     "track": "latest track",
-     "type": "submission",
-     "at": "2037-12-31T23:59:00-12:00"
-    },
-    {
-     "id": "imbioc-2027",
-     "hidden": true,
-     "flagged": "deadline_after_event",
-     "end": "2027-05-21",
-     "track": "latest track",
-     "type": "submission",
-     "at": "2037-12-31T23:59:00-12:00"
-    },
-    {
-     "id": "imoc-2027",
-     "hidden": true,
-     "flagged": "deadline_after_event",
-     "end": "2027-11-08",
-     "track": "main",
-     "type": "submission",
-     "at": "2037-12-31T23:59:00-12:00"
     },
     {
      "id": "imps-2026",
@@ -201,23 +132,6 @@
      "track": "main",
      "type": "submission",
      "at": "2027-08-05T23:59:00-12:00"
-    },
-    {
-     "id": "isec-2027",
-     "flagged": "deadline_after_event",
-     "end": "2027-03-13",
-     "track": "main",
-     "type": "submission",
-     "at": "2027-03-14T23:59:00-12:00"
-    },
-    {
-     "id": "istc-2027",
-     "hidden": true,
-     "flagged": "deadline_after_event",
-     "end": "2027-08-27",
-     "track": "main",
-     "type": "submission",
-     "at": "2037-12-31T23:59:00-12:00"
     },
     {
      "id": "ita-2026",
@@ -284,57 +198,12 @@
      "at": "2026-10-30T14:00:00+00:00"
     },
     {
-     "id": "rfid-2027",
-     "hidden": true,
-     "flagged": "deadline_after_event",
-     "end": "2027-06-17",
-     "track": "latest track",
-     "type": "submission",
-     "at": "2037-12-31T23:59:00-12:00"
-    },
-    {
      "id": "ssci-2027",
      "flagged": "deadline_after_event",
      "end": "2027-02-17",
      "track": "main",
      "type": "submission",
      "at": "2027-09-10T23:59:00-12:00"
-    },
-    {
-     "id": "tdptest-2030",
-     "hidden": true,
-     "flagged": "deadline_after_event",
-     "end": "2030-08-18",
-     "track": "main",
-     "type": "submission",
-     "at": "2037-12-31T23:59:00-12:00"
-    },
-    {
-     "id": "test-2028",
-     "hidden": true,
-     "flagged": "deadline_after_event",
-     "end": "2028-06-07",
-     "track": "main",
-     "type": "submission",
-     "at": "2037-12-31T23:59:00-12:00"
-    },
-    {
-     "id": "vcc-2027",
-     "hidden": true,
-     "flagged": "deadline_after_event",
-     "end": "2027-03-04",
-     "track": "main",
-     "type": "submission",
-     "at": "2037-12-31T23:59:00-12:00"
-    },
-    {
-     "id": "wcnc-2028",
-     "hidden": true,
-     "flagged": "deadline_after_event",
-     "end": "2028-04-07",
-     "track": "main",
-     "type": "submission",
-     "at": "2037-12-31T23:59:00-12:00"
     }
    ]
   },
