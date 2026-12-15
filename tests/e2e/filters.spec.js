@@ -82,6 +82,10 @@ test("choosing a conference with the keyboard opens its details", async ({ page 
   await search.fill("ICASSP");
   const first = conferenceRows(page).first();
   await expect(first).toBeVisible();
+  // The list of known conferences loads when the field gets focus, and its
+  // arrival draws the panel again, which drops the row chosen with the
+  // arrow keys. Wait for it before using the keys.
+  await expect(page.locator("#search-panel .sr-loading")).toHaveCount(0);
   await search.press("ArrowDown");
   await expect(first).toHaveAttribute("aria-selected", "true");
   const id = await first.getAttribute("id");

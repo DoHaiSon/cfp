@@ -88,7 +88,7 @@ test.describe("narrow screen", () => {
     await expect(page.locator("#search-panel")).toBeVisible();
     await expectNamedButtons(page, "search sheet");
     await page.getByRole("button", { name: "Cancel" }).click();
-    await page.locator(".agenda-row").first().click();
+    await page.locator("#agenda .agenda-row").first().click();
     await expect(page.locator("#detail")).toBeVisible();
     await expectNamedButtons(page, "detail sheet");
   });

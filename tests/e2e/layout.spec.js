@@ -68,7 +68,7 @@ test.describe("phone", () => {
     await expect(grid.locator('[data-day="2027-03-01"]')).toHaveAttribute("aria-selected", "true");
     await expect(grid.locator(".mg-bar").first()).toBeVisible();
     await expect(page.locator("#agenda-title")).toHaveText("Monday, March 1");
-    await expect(page.locator(".agenda-row").first()).toBeVisible();
+    await expect(page.locator("#agenda .agenda-row").first()).toBeVisible();
     expect(await scrollsSideways(page)).toBe(false);
   });
 
@@ -78,13 +78,13 @@ test.describe("phone", () => {
     await grid.locator('[data-day="2027-03-09"]').tap();
     await expect(page.locator("#agenda-title")).toHaveText("Tuesday, March 9");
     await expect(grid.locator('[data-day="2027-03-09"]')).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator(".agenda-row")).toHaveCount(4);
+    await expect(page.locator("#agenda .agenda-row")).toHaveCount(4);
     await expect(page).toHaveURL(/date=2027-03-09/);
 
     await grid.locator('[data-day="2027-03-03"]').tap();
     await expect(page.locator("#agenda-title")).toHaveText("Wednesday, March 3");
-    await expect(page.locator(".agenda-row")).toHaveCount(0);
-    await expect(page.locator(".agenda-empty")).toBeVisible();
+    await expect(page.locator("#agenda .agenda-row")).toHaveCount(0);
+    await expect(page.locator("#agenda .agenda-empty")).toBeVisible();
   });
 
   test("a swipe to the left shows the next month", async ({ page }) => {
@@ -104,7 +104,7 @@ test.describe("phone", () => {
   test("an agenda row opens the details as a bottom sheet that closes", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
     await page.locator('#phone-grid [data-day="2027-03-09"]').tap();
-    const row = page.locator(".agenda-row").first();
+    const row = page.locator("#agenda .agenda-row").first();
     const detail = page.locator("#detail");
 
     await row.click();
