@@ -1,0 +1,118 @@
+# Hosts that serve many unrelated events, read by pipeline/normalize/text.py.
+#
+# Two records whose homepages are on one of these hosts are not on "the same
+# site" just because the host is the same: conf.researchr.org serves ICSE at
+# /home/icse-2027 and CHASE at /home/chase-2027. The event site of a URL
+# (text.site_of) is its host plus the part of the path that names the event:
+#
+# host        Host name without a leading "www.".
+# subdomains  true when every subdomain of the host is shared too.
+# events      Regular expressions matched at the start of the lower-case
+#             path, with "?" and the query appended when there is one
+#             ("/home/icse-2027", "/cfp/servlet/event.showcfp?eventid=1").
+#             The groups of the first that matches name the event; a URL that
+#             none matches names no event and so is no site at all (a
+#             submission system's front page, a short link).
+#
+# any_host holds the patterns tried on every other host: a page there that
+# none matches belongs to the host's own event. Researchr-powered sites
+# (popl27.sigplan.org, 2027.splashcon.org) serve their co-located events at
+# /home/<event> and /track/<event> beside the main event at the root.
+
+any_host:
+  events:
+    - '^/(?:home|track)/([^/?#]+)'
+
+hosts:
+  # Conference platforms: the event is in the path.
+  - host: conf.researchr.org
+    events:
+      - '^/[^/?#]+/([^/?#]+)'
+  - host: sites.google.com
+    events:
+      - '^/(?:view|site)/([^/?#]+)'
+      - '^/a/([^/?#]+/[^/?#]+)'
+      - '^/([^/?#]*\.[^/?#]+/[^/?#]+)'
+  - host: usenix.org
+    events:
+      - '^/conference/([^/?#]+)'
+  - host: iaria.org
+    events:
+      - '^/(conferences\d{4}/[^/?#.]+)'
+  - host: aischolar.com
+    events:
+      - '^/conference/([^/?#]+)'
+  - host: airccse.org
+    events:
+      - '^/journal/([^/?#]+)'
+  - host: wireilla.com
+    events:
+      - '^/([^/?#]+)'
+  - host: emergingtechnet.org
+    events:
+      - '^/([^/?#]+)'
+  - host: attend.ieee.org
+    events:
+      - '^/([^/?#]+)'
+  - host: conferences.computer.org
+    events:
+      - '^/([^/?#]+)'
+  - host: services.conferences.computer.org
+    events:
+      - '^/\d{4}/([^/?#]+)'
+  - host: conferences.sigcomm.org
+    events:
+      - '^/([^/?#]+)'
+  - host: sigmobile.org
+    events:
+      - '^/([^/?#]+)'
+  - host: sigops.org
+    events:
+      - '^/s/conferences/([^/?#]+)'
+  - host: siam.org
+    events:
+      - '^/conferences-events/[^/?#]+/([^/?#]+)'
+  - host: signalprocessingsociety.org
+    events:
+      - '^/event-names/([^/?#]+)'
+  - host: comsoc.org
+    events:
+      - '^/conferences-events/([^/?#]+)'
+  - host: voyager.ce.fit.ac.jp
+    events:
+      - '^/conf/([^/?#]+)'
+  - host: evostar.org
+    events:
+      - '^/\d{4}/([^/?#]+)'
+  - host: dtrsociety.org
+    events:
+      - '^/([^/?#]+)'
+  - host: cyprusconferences.org
+    events:
+      - '^/([^/?#]+)'
+  - host: mdpi.com
+    events:
+      - '^/journal/([^/?#]+/special_issues/[^/?#]+)'
+  # Submission systems, aggregators, link shorteners and generic hosting:
+  # their pages never stand for one event's site.
+  - host: easychair.org
+    subdomains: true
+  - host: edas.info
+    subdomains: true
+  - host: openreview.net
+  - host: cmt3.research.microsoft.com
+  - host: conftool.net
+  - host: conftool.org
+  - host: linklings.net
+  - host: wikicfp.com
+  - host: researchgate.net
+  - host: conference-service.com
+  - host: ais.cn
+  - host: github.io
+  - host: conferences.ieee.org
+  - host: ieee.org
+  - host: acm.org
+  - host: springer.com
+  # Challenge platform: one page per challenge, many challenges per event.
+  - host: synapse.org
+    subdomains: true

@@ -1,0 +1,30 @@
+# Words that sources add to an event's acronym without naming another event,
+# read by pipeline/normalize/dedupe.py (same_acronym).
+#
+# Records with different normalized acronyms are merged only when they name
+# the same event: ICSE and ICSE-CHASE (CHASE, held with ICSE) are two events
+# even on one site with one notification date. Two acronyms name the same
+# event when they are equal once these words are taken off their start
+# (prefixes) or end (suffixes): "ACM MM" and "MM", "SIGKDD" and "KDD",
+# "EAI SecureComm" and "SecureComm", "MERE--EI" and "MERE". Other pairs need
+# a whole-name match or a ranking-table title (see dedupe.signals).
+#
+# Words are compared on normalized acronyms (upper case, letters and digits).
+# A word is taken off only when at least two characters are left.
+
+prefixes:
+  - ACM
+  - IEEE
+  - IFIP
+  - IAPR
+  - ISCA
+  - SIG
+  - EAI
+  - SPIE
+  - SPRINGER
+  - USENIX
+
+suffixes:
+  - EI
+  - SCI
+  - ESCI

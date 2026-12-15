@@ -8,7 +8,7 @@ them, and only needs code here when its records are unusual.
 import re
 
 from . import dates
-from .text import find_year, host_of, normalize_acronym
+from .text import find_year, host_of, normalize_acronym, site_of
 
 MILESTONE_TYPES = (
     "abstract", "submission", "notification", "rebuttal", "camera_ready",
@@ -559,6 +559,7 @@ def extract(raw, source_info):
         "date_options": date_options,
         "homepage": str(homepage).strip() if homepage else None,
         "host": host_of(homepage),
+        "site": site_of(homepage),
         "milestones": one_per_type(every_milestone),
         "commitment_dates": sorted({item["at"] for item in every_milestone if item["commitment"] and item["at"]}),
         "topics_raw": [str(topic) for topic in topics],

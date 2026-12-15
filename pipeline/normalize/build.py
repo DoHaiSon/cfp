@@ -13,7 +13,7 @@ from . import dedupe, event_dates, history, order as order_mod, overrides as ove
 from .dates import to_utc
 from .extract import extract
 from .flags import compute_flags, edition_base_year, is_placeholder
-from .text import fold, host_of, is_shared_host, normalize_acronym
+from .text import fold, host_of, normalize_acronym, site_of
 from .topics import Taxonomy, assign_topics, ranking_codes
 from .tracks import TrackRules, fold_abstract_tracks, headline_track, natural_key, track_key  # noqa: F401
 
@@ -135,7 +135,7 @@ def pick_homepage(cluster):
     """
     ordered = dedupe.display_order(cluster)
     for candidate in ordered:
-        if candidate.get("homepage") and not is_shared_host(host_of(candidate["homepage"])):
+        if candidate.get("homepage") and site_of(candidate["homepage"]):
             return candidate["homepage"]
     return pick(cluster, "homepage")
 
@@ -477,6 +477,7 @@ def run(root, generated_at=None, geonames=None, write=True):
             candidate["date_options"] = [{"start": candidate["start"], "end": candidate["end"], "origin": "override"}]
         if "homepage" in ref_fix:
             candidate["host"] = host_of(ref_fix["homepage"])
+            candidate["site"] = site_of(ref_fix["homepage"])
         candidates.append(candidate)
 
     queue = []
@@ -495,10 +496,11 @@ def run(root, generated_at=None, geonames=None, write=True):
             refs=[ref], raw={key: candidate["raw"].get(key) for key in ("title", "name", "acronym", "year", "location", "when")},
             reason="the record has no " + " or ".join(missing)))
 
-    groups = dedupe.merge_within_source(parsed)
-    clusters, possible = dedupe.merge_across_sources(groups, overrides["same"], overrides["different"])
-    clusters = dedupe.attach_tracks(clusters, overrides["different"])
     tables = ranking.load_tables(data / "raw" / "rankings", ranking_sources)
+    groups = dedupe.merge_within_source(parsed)
+    clusters, possible = dedupe.merge_across_sources(groups, overrides["same"], overrides["different"],
+                                                     dedupe.ranking_titles(tables))
+    clusters = dedupe.attach_tracks(clusters, overrides["different"])
     series_ids = dedupe.assign_series(clusters, tables, ranking_sources)
     edition_ids = dedupe.assign_edition_ids(series_ids, clusters)
 
