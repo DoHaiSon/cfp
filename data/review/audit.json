@@ -1,8 +1,8 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-15T22:32:30Z",
+ "data_generated_at": "2026-12-15T22:38:21Z",
  "year": 2026,
- "editions": 2395,
+ "editions": 2403,
  "errors": 0,
  "errors_hidden_or_flagged": 8,
  "warnings": 116,
@@ -154,8 +154,8 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 90,
-   "open": 86,
+   "count": 91,
+   "open": 87,
    "items": [
     {
      "id": "act-2027",
@@ -514,6 +514,10 @@
      "status": "unknown"
     },
     {
+     "id": "woot-2027",
+     "status": "unknown"
+    },
+    {
      "id": "ysda-2026",
      "status": "unknown"
     },
@@ -526,8 +530,8 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 26,
-   "open": 26,
+   "count": 25,
+   "open": 25,
    "items": [
     {
      "id": "aiih-2027",
@@ -550,24 +554,19 @@
      "status": "ambiguous"
     },
     {
-     "id": "fasal-2027",
-     "location": "UMass Amherst",
-     "status": "unknown"
-    },
-    {
      "id": "fc-2026",
      "location": "St. Kitts",
-     "status": "unknown"
-    },
-    {
-     "id": "fods-2027",
-     "location": "University of Konstanz",
      "status": "unknown"
     },
     {
      "id": "icact-2024",
      "location": "Phoenix PyeongChang",
      "status": "unknown"
+    },
+    {
+     "id": "icdar-2027",
+     "location": "Shivakumara Palaiahnakote, UK",
+     "status": "ambiguous"
     },
     {
      "id": "icicip-2027",
