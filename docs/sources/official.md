@@ -60,8 +60,12 @@ two links of the same host whose text or address says "important dates",
   as one line, so a date and its label in two cells stay together.
 - Outside such a block, only `Label: date` lines are read, and only when no
   block was found.
-- A date is kept only with a recognised label on the same row, or on the next
-  or previous line when its own row has no words: submission (paper,
+- A date is kept only with a recognised label on the same row, or on a
+  neighbouring line when its own row has no words. When the block opens with
+  a label line ("Full Paper Submission", then "15 December, 2026"), labels
+  stand above their dates and the previous line is tried first; when it
+  opens with a date, the next line is. A date range alone on its line next to
+  "Conference", "Conference Event" or "Event" gives the event dates: submission (paper,
   manuscript, full paper, hạn nộp, toàn văn), abstract, notification
   (acceptance, decision, thông báo kết quả), camera-ready (final version, bản
   in, bản cuối), registration (early bird, author registration, đăng ký).

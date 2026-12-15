@@ -139,7 +139,8 @@ CONFERENCE_LABEL_RE = re.compile(
     r"|thời\s+gian\s+(?:tổ\s+chức|diễn\s+ra)(?:\s+hội\s+(?:nghị|thảo))?)\W*$",
     re.I,
 )
-CONFERENCE_SHORT_RE = re.compile(r"^\W*(?:conference|main\s+conference|hội\s+nghị|hội\s+thảo)\W*$", re.I)
+CONFERENCE_SHORT_RE = re.compile(
+    r"^\W*(?:conference|main\s+conference|conference\s+event|event|hội\s+nghị|hội\s+thảo)\W*$", re.I)
 VENUE_RE = re.compile(
     r"^\W*(?:conference\s+)?(?:venue|location|place|địa\s+điểm(?:\s+tổ\s+chức)?)s?\b\s*[:：]?\s*(?P<rest>.*)$",
     re.I,
@@ -884,12 +885,25 @@ def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
             if SECTION_RE.match(lines[index]["text"]) and len(lines[index]["text"]) <= 60:
                 break
             block.append(lines[index])
+        # A date alone on its line takes the label of a neighbouring line.
+        # Which side comes first follows the block: when it opens with a
+        # label ("Full Paper Submission", then "15 December, 2026"), labels
+        # stand before their dates, so the previous line is tried first.
+        first = next((line for line in block if line["text"].strip(BULLETS + " .")), None)
+        labels_first = bool(first) and not find_dates(first) and not _when_candidate(first["text"], year)
+        sides = (-1, 1) if labels_first else (1, -1)
         for position, line in enumerate(block):
             found = find_dates(line)
             when = _when_candidate(line["text"], year)
             if not found and not when:
                 continue
             label = label_of(line["text"], found)
+            if when and not re.search(r"[^\W\d_]{3,}", label_of(line["text"].replace(when, " "), [])):
+                near = [block[position + side]["text"].strip(BULLETS + " .") for side in sides
+                        if 0 <= position + side < len(block) and not find_dates(block[position + side])]
+                if near and (CONFERENCE_LABEL_RE.match(near[0]) or CONFERENCE_SHORT_RE.match(near[0])):
+                    when_labelled.append(when)
+                    continue
             if when and (CONFERENCE_LABEL_RE.match(label_of(line["text"].replace(when, " "), []))
                          or CONFERENCE_SHORT_RE.match(label_of(line["text"].replace(when, " "), []))):
                 when_labelled.append(when)
@@ -901,7 +915,7 @@ def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
                 continue
             track, mtype, label = read_label(label, line["text"], acronym)
             if mtype is None and not re.search(r"[^\W\d_]{3,}", label):
-                for neighbour in (position + 1, position - 1):
+                for neighbour in (position + sides[0], position + sides[1]):
                     if 0 <= neighbour < len(block) and not find_dates(block[neighbour]):
                         candidate = block[neighbour]["text"].strip(BULLETS + " .")
                         if len(candidate) <= 80:
