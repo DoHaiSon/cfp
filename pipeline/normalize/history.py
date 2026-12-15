@@ -6,6 +6,12 @@ A change counts as an extension only when the same source moved the same
 deadline later. A change that comes from a different source is recorded as a
 source change, because two sites disagreeing is not an extension.
 
+A date read only from a source's listing page (``listing_only``, the
+adapter's ``extra.partial``), not from the event's own page on that source,
+is the least sure reading. It loses to any source that gave the date from a
+fuller record (a curated list, the event's page, the submission system), and
+its value is kept as an outranked reading instead of in the history.
+
 History from earlier runs is kept in ``data/state/history.json`` so old raw
 files can be removed without losing it.
 """
@@ -29,9 +35,10 @@ def observations(cluster):
     Returns
     -------
     A dict from ``(track, type)`` to a list of observation dicts with
-    ``observed_at``, ``at``, ``source``, ``ref``, ``official``, ``status``,
-    ``time_assumed``, ``zone_assumed``, ``url``, ``previous`` and
-    ``alternatives`` (other dates the same record gave for the milestone).
+    ``observed_at``, ``at``, ``source``, ``ref``, ``official``,
+    ``listing_only``, ``status``, ``time_assumed``, ``zone_assumed``,
+    ``url``, ``previous`` and ``alternatives`` (other dates the same record
+    gave for the milestone).
     """
     grouped = {}
     for candidate in cluster:
@@ -43,6 +50,7 @@ def observations(cluster):
                 "source": candidate["source"],
                 "ref": candidate["ref"],
                 "official": candidate["official"],
+                "listing_only": bool(candidate.get("listing_only")),
                 "status": milestone["status"],
                 "time_assumed": milestone["time_assumed"],
                 "zone_assumed": milestone["zone_assumed"],
@@ -88,7 +96,11 @@ def timeline(items, milestone_type):
     -------
     A dict with ``current`` (the chosen observation), ``history`` (list of
     change dicts with ``old``, ``new``, ``detected_at``, ``source`` and
-    ``kind``) and ``extended_count``.
+    ``kind``), ``extended_count`` and ``outranked``: the latest
+    listing-only observation of each source whose date lost to a fuller
+    record (see :func:`confidence`), with its date not given by any fuller
+    record. Changes to such a date, and source changes away from it, are
+    left out of ``history``.
     """
     history = []
     latest_by_source = {}
@@ -99,18 +111,76 @@ def timeline(items, milestone_type):
                 history.append({"old": old, "new": item["at"], "detected_at": item["observed_at"],
                                 "source": item["source"], "kind": _kind(old, item["at"], milestone_type, True),
                                 "reported_by_source": True})
-        latest_by_source[item["source"]] = item
-        # A record that gave several dates for the milestone (see
-        # extract.one_per_type) yields to one that gave a single date.
-        best = max(latest_by_source.values(),
-                   key=lambda entry: (entry["official"], not entry.get("alternatives"), entry["observed_at"]))
+        # A source's listing page and its event pages are two readings, so
+        # the event page is not hidden by a newer listing row.
+        latest_by_source[(item["source"], bool(item.get("listing_only")))] = item
+        best = max(latest_by_source.values(), key=confidence)
         if chosen is not None and best["at"] != chosen["at"] and best["at"] and chosen["at"]:
-            same_source = best["source"] == chosen["source"]
+            same_source = (best["source"], bool(best.get("listing_only"))) == (
+                chosen["source"], bool(chosen.get("listing_only")))
             history.append({"old": chosen["at"], "new": best["at"], "detected_at": best["observed_at"],
                             "source": best["source"], "kind": _kind(chosen["at"], best["at"], milestone_type, same_source)})
         chosen = best
+    outranked = []
+    if chosen is not None and not chosen.get("listing_only"):
+        fuller = {to_utc(entry["at"]) for entry in latest_by_source.values()
+                  if not entry.get("listing_only") and entry["at"]}
+        outranked = [entry for entry in latest_by_source.values()
+                     if entry.get("listing_only") and entry["at"] and to_utc(entry["at"]) not in fuller]
+        outranked.sort(key=lambda entry: (entry["source"], entry["at"]))
+    history = drop_outranked(history, [entry["at"] for entry in outranked])
     extended = sum(1 for entry in history if entry["kind"] == "extended")
-    return {"current": chosen, "history": history, "extended_count": extended}
+    return {"current": chosen, "history": history, "extended_count": extended, "outranked": outranked}
+
+
+def confidence(item):
+    """Sort key of an observation, most trusted last.
+
+    A date read from a listing page alone loses to every other reading.
+    Then the official source wins, then a record that gave a single date
+    for the milestone over one that gave several (see
+    :func:`~pipeline.normalize.extract.one_per_type`), then the newest.
+
+    Parameters
+    ----------
+    item
+        Observation from :func:`observations`.
+
+    Returns
+    -------
+    A tuple.
+    """
+    return (not item.get("listing_only"), item["official"], not item.get("alternatives"), item["observed_at"])
+
+
+def drop_outranked(changes, outranked):
+    """Leave out changes that only show an outranked listing date.
+
+    Parameters
+    ----------
+    changes
+        Change dicts, computed or stored.
+    outranked
+        Dates of :func:`timeline`'s ``outranked`` observations.
+
+    Returns
+    -------
+    The changes without those whose new date is outranked, and without
+    source changes away from an outranked date: that date was never the
+    milestone's value under the current rule.
+    """
+    moments = {to_utc(at) for at in outranked if at}
+    moments.discard(None)
+    if not moments:
+        return list(changes)
+    kept = []
+    for change in changes:
+        if to_utc(change.get("new")) in moments:
+            continue
+        if change.get("kind") == "source_change" and to_utc(change.get("old")) in moments:
+            continue
+        kept.append(change)
+    return kept
 
 
 def live_dates(cluster):

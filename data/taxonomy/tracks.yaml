@@ -1,0 +1,103 @@
+# Classes of track names, read by pipeline/normalize/tracks.py.
+#
+# Track names are compared by their key (pipeline/normalize/build.py
+# track_key): lower case, words only, without the word "track" and a plural
+# "s", so "Research Track" is "research" and "Tutorials" is "tutorial".
+#
+# The class of a track decides which track's milestones the index (and so
+# the calendar) shows for an edition, and whether an abstracts track holds
+# the abstract deadline of the main papers. Classes, checked in this order:
+#
+# main       The event's own paper track. "main" is always in this class.
+# cycle      A round of the main paper track: a key matching one of the
+#            patterns, whose "prefix" group is empty or a main name
+#            ("cycle 2", "conference round 1", "research track cycle 2").
+#            A round of another track ("applied data science track
+#            cycle 1") takes the class of its prefix.
+# abstracts  A call for abstracts. Its deadline is the main papers'
+#            abstract deadline when it comes before their submission
+#            deadline, or when the edition has no other submission deadline.
+# secondary  Programmes beside the main papers: tutorials, workshops,
+#            demos, doctoral consortia, industry and the like. Their
+#            deadlines are never shown as the edition's deadline.
+# other      Every other name (EDAS "earliest track", OpenReview venue
+#            parts such as "lps"). Shown only when the edition has no main
+#            or cycle track.
+
+main:
+  - main
+  - conference
+  - main conference
+  - research
+  - research paper
+  - full paper
+  - regular paper
+  - technical paper
+  - long paper
+  - paper
+  - main paper
+
+cycle:
+  - '^(?:(?P<prefix>.+?) )?(?:cycle|round|phase) (?P<number>\d+)$'
+  - '^(?:(?P<prefix>.+?) )?(?P<number>first|second|third|fourth|fifth|sixth) (?:cycle|round|phase)$'
+
+abstracts:
+  - abstract
+  - abstract only
+  - conference abstract
+  - extended abstract
+  - abstract submission
+
+# Regular expressions searched in the key.
+secondary:
+  - '\btutorials?\b'
+  - '\bworkshops?\b'
+  - '\bpdw\b'
+  - '\bdemos?\b'
+  - '\bdemonstrations?\b'
+  - '\bdoctoral\b'
+  - '\bphd\b'
+  - '\bconsortium\b'
+  - '\bindustry\b'
+  - '\bindustrial\b'
+  - '\bposters?\b'
+  - '\bstudents?\b'
+  - '\bsrw\b'
+  - '\bchallenges?\b'
+  - '\bcompetitions?\b'
+  - '\bhackathons?\b'
+  - '\bpanels?\b'
+  - '\bproposals?\b'
+  - '\bart\b'
+  - '\bgallery\b'
+  - '\btalks?\b'
+  - '\bvolunteers?\b'
+  - '\brising star'
+  - '\bspotlight\b'
+  - '\bjournal\b'
+  - '\bshort paper'
+  - '\blate breaking\b'
+  - '\bwork in progress\b'
+  - '\bwip\b'
+  - '\bposition paper'
+  - '\breproducibility\b'
+  - '\bartifacts?\b'
+  - '\bae\b'
+  - '\bawards?\b'
+  - '\bfestival\b'
+  - '\bcourses?\b'
+  - '\bbridge\b'
+  - '\bdatasets?\b'
+  - '\bbenchmarks?\b'
+  - '\bblogposts?\b'
+  - '\bresources?\b'
+  - '\bspecial sessions?\b'
+  - '\bemerging technolog'
+  - '\bimmersive\b'
+  - '\bfrontiers\b'
+  - '\bappy hour\b'
+  - '\breal time live\b'
+  - '\bcommunity\b'
+  - '\bfindings\b'
+  - '\bmentoring\b'
+  - '\bsponsors?\b'
