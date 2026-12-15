@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T20:28:44Z",
+  "generated_at": "2026-12-15T20:31:34Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -131,6 +131,23 @@
         "US"
       ],
       "summary": "wcncai4securenets-2027: country ambiguous for \"Panama City\" (Panama City exists in several countries)"
+    },
+    {
+      "edition_id": "wimlneurips-2026",
+      "id": "43f161e6f31b",
+      "kind": "country_ambiguous",
+      "location": "Sydney, Paris, Atlanta",
+      "new": true,
+      "override_yaml": "- edition: wimlneurips-2026\n  country:   # AU, FR, US\n  city: Sydney",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/WiML"
+      ],
+      "suggestions": [
+        "AU",
+        "FR",
+        "US"
+      ],
+      "summary": "wimlneurips-2026: country ambiguous for \"Sydney, Paris, Atlanta\" (the location names cities in more than one country)"
     },
     {
       "edition_id": "advancingsustainablefutures-2026",
@@ -289,6 +306,19 @@
       "summary": "ecc-2027: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "efficientreasoning-2026",
+      "id": "1220a8dae0f6",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: efficientreasoning-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "openreview:colmweb.org/COLM/2026/Workshop/Efficient_Reasoning"
+      ],
+      "suggestions": [],
+      "summary": "efficientreasoning-2026: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "eurad-2027",
       "id": "40506b1e5717",
       "kind": "country_unknown",
@@ -343,6 +373,19 @@
         "IO"
       ],
       "summary": "fods-2027: country unknown for \"University of Konstanz\" (no country or known city in the location (homepage domain suggests IO, not used alone))"
+    },
+    {
+      "edition_id": "gebnlp-2026",
+      "id": "1ca48db1d06f",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: gebnlp-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "openreview:aclweb.org/AACL-IJCNLP/2026/Workshop/GeBNLP_Direct_Submission"
+      ],
+      "suggestions": [],
+      "summary": "gebnlp-2026: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "hiij-2026",
@@ -1133,6 +1176,32 @@
       "summary": "phystat-2027: country unknown for \"Stanford University\" (no country or known city in the location)"
     },
     {
+      "edition_id": "pnu-2026",
+      "id": "6c25a64ff24d",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: pnu-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "openreview:pusan.ac.kr/PNU/2026/Foundation_Models"
+      ],
+      "suggestions": [],
+      "summary": "pnu-2026: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "poleval-2027",
+      "id": "f9525ef59310",
+      "kind": "country_unknown",
+      "location": "TBA",
+      "new": true,
+      "override_yaml": "- edition: poleval-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "openreview:POLEVAL.pl/2026/Workshop"
+      ],
+      "suggestions": [],
+      "summary": "poleval-2027: country unknown for \"TBA\" (no location given)"
+    },
+    {
       "edition_id": "prcvip-2026",
       "id": "69c03a9a6819",
       "kind": "country_unknown",
@@ -1213,6 +1282,21 @@
       "summary": "sipij-2026: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "socalnlp-2026",
+      "id": "ffeec70dead8",
+      "kind": "country_unknown",
+      "location": "USC",
+      "new": true,
+      "override_yaml": "- edition: socalnlp-2026\n  country:   # IO\n  city: USC",
+      "refs": [
+        "openreview:SoCalNLP/2026/Symposium"
+      ],
+      "suggestions": [
+        "IO"
+      ],
+      "summary": "socalnlp-2026: country unknown for \"USC\" (no country or known city in the location (homepage domain suggests IO, not used alone))"
+    },
+    {
       "edition_id": "spawc-2027",
       "id": "839794bb1846",
       "kind": "country_unknown",
@@ -1239,6 +1323,19 @@
         "FR"
       ],
       "summary": "sss-2026: country unknown for \"The 28th International Symposium on Stab\" (no country or known city in the location (homepage domain suggests FR, not used alone))"
+    },
+    {
+      "edition_id": "tau-2026",
+      "id": "a01fb36039e9",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: tau-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "openreview:tau.ac.il/TAU/2026/Horvathfest"
+      ],
+      "suggestions": [],
+      "summary": "tau-2026: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "testalice-2027",
@@ -1306,70 +1403,6 @@
       "summary": "xgimpactonitandsystems-2022: country unknown for \"IT Professional Magazine\" (no country or known city in the location)"
     },
     {
-      "edition_id": "aaai-8120-2027",
-      "id": "70c14674b7f2",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: aaai-8120-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "official:aaai-8120-2027",
-        "openreview:AAAI.org/2027/Bridge/StreamingCL"
-      ],
-      "rejected": [
-        {
-          "end": "2026-11-06",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:AAAI.org/2027/Bridge/StreamingCL",
-          "start": "2026-11-06"
-        }
-      ],
-      "summary": "aaai-8120-2027: no plausible event dates for 2027 (openreview:AAAI.org/2027/Bridge/StreamingCL 2026-11-06..2026-11-06 (wrong_year))"
-    },
-    {
-      "edition_id": "ai4x-2027",
-      "id": "6e99f0dc3ad2",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: ai4x-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:AI4X.cc/2027/Conference"
-      ],
-      "rejected": [
-        {
-          "end": "2026-09-08",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:AI4X.cc/2027/Conference",
-          "start": "2026-09-08"
-        }
-      ],
-      "summary": "ai4x-2027: no plausible event dates for 2027 (openreview:AI4X.cc/2027/Conference 2026-09-08..2026-09-08 (wrong_year))"
-    },
-    {
-      "edition_id": "aics-2027",
-      "id": "2261fbbf823d",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: aics-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:AAAI.org/2027/Workshop/AICS"
-      ],
-      "rejected": [
-        {
-          "end": "2026-10-12",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:AAAI.org/2027/Workshop/AICS",
-          "start": "2026-10-12"
-        }
-      ],
-      "summary": "aics-2027: no plausible event dates for 2027 (openreview:AAAI.org/2027/Workshop/AICS 2026-10-12..2026-10-12 (wrong_year))"
-    },
-    {
       "edition_id": "apexai-2027",
       "id": "76bcbf2e0c32",
       "kind": "event_dates_dropped",
@@ -1389,27 +1422,6 @@
         }
       ],
       "summary": "apexai-2027: no plausible event dates for 2027 (openreview:HiPEAC.net/2027/Workshop/APEX-AI 2026-12-19..2026-12-19 (wrong_year))"
-    },
-    {
-      "edition_id": "bcb-2027",
-      "id": "bc588056f295",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: bcb-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:ACM.org/BCB/2027/Conference"
-      ],
-      "rejected": [
-        {
-          "end": "2026-11-16",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:ACM.org/BCB/2027/Conference",
-          "start": "2026-11-16"
-        }
-      ],
-      "summary": "bcb-2027: no plausible event dates for 2027 (openreview:ACM.org/BCB/2027/Conference 2026-11-16..2026-11-16 (wrong_year))"
     },
     {
       "edition_id": "calipose-2027",
@@ -1433,154 +1445,6 @@
       "summary": "calipose-2027: no plausible event dates for 2027 (openreview:thecvf.com/WACV/2027/Workshop/CALIPOSE 2026-12-04..2026-12-04 (wrong_year))"
     },
     {
-      "edition_id": "codemates-2027",
-      "id": "c686bb722e95",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: codemates-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:ACM.org/TheWebConf/2027/Workshop/CodeMates"
-      ],
-      "rejected": [
-        {
-          "end": "2026-11-01",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:ACM.org/TheWebConf/2027/Workshop/CodeMates",
-          "start": "2026-11-01"
-        }
-      ],
-      "summary": "codemates-2027: no plausible event dates for 2027 (openreview:ACM.org/TheWebConf/2027/Workshop/CodeMates 2026-11-01..2026-11-01 (wrong_year))"
-    },
-    {
-      "edition_id": "crv-2027",
-      "id": "10cc7d231e4a",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: crv-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:computerrobotvision.org/CRV/2027/Conference"
-      ],
-      "rejected": [
-        {
-          "end": "2026-11-20",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:computerrobotvision.org/CRV/2027/Conference",
-          "start": "2026-11-20"
-        }
-      ],
-      "summary": "crv-2027: no plausible event dates for 2027 (openreview:computerrobotvision.org/CRV/2027/Conference 2026-11-20..2026-11-20 (wrong_year))"
-    },
-    {
-      "edition_id": "cvpathvision4neuroatwacv-2027",
-      "id": "db92edf2ef38",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: cvpathvision4neuroatwacv-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro"
-      ],
-      "rejected": [
-        {
-          "end": "2026-01-04",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro",
-          "start": "2026-01-04"
-        }
-      ],
-      "summary": "cvpathvision4neuroatwacv-2027: no plausible event dates for 2027 (openreview:thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro 2026-01-04..2026-01-04 (wrong_year))"
-    },
-    {
-      "edition_id": "dai-708a-2027",
-      "id": "c0b4959b0e21",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: dai-708a-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:AAAI.org/2027/Workshop/DAI"
-      ],
-      "rejected": [
-        {
-          "end": "2026-10-09",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:AAAI.org/2027/Workshop/DAI",
-          "start": "2026-10-09"
-        }
-      ],
-      "summary": "dai-708a-2027: no plausible event dates for 2027 (openreview:AAAI.org/2027/Workshop/DAI 2026-10-09..2026-10-09 (wrong_year))"
-    },
-    {
-      "edition_id": "distributedmorphology-2026",
-      "id": "82c1ac4750c7",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: distributedmorphology-2026\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:Word-Formation/2026/Workshop/Distributed_Morphology"
-      ],
-      "rejected": [
-        {
-          "end": "2027-06-15",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:Word-Formation/2026/Workshop/Distributed_Morphology",
-          "start": "2027-06-15"
-        }
-      ],
-      "summary": "distributedmorphology-2026: no plausible event dates for 2026 (openreview:Word-Formation/2026/Workshop/Distributed_Morphology 2027-06-15..2027-06-15 (wrong_year))"
-    },
-    {
-      "edition_id": "eacl-37e4-2027",
-      "id": "b2f47f2343a3",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: eacl-37e4-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "official:eacl-37e4-2027",
-        "openreview:eacl.org/EACL/2027/INFW"
-      ],
-      "rejected": [
-        {
-          "end": "2026-11-09",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:eacl.org/EACL/2027/INFW",
-          "start": "2026-11-09"
-        }
-      ],
-      "summary": "eacl-37e4-2027: no plausible event dates for 2027 (openreview:eacl.org/EACL/2027/INFW 2026-11-09..2026-11-09 (wrong_year))"
-    },
-    {
-      "edition_id": "flores-2027",
-      "id": "70058681b031",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: flores-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:coling-iccl.org/COLING/2027/Workshop/FLoRes"
-      ],
-      "rejected": [
-        {
-          "end": "2026-11-29",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:coling-iccl.org/COLING/2027/Workshop/FLoRes",
-          "start": "2026-11-29"
-        }
-      ],
-      "summary": "flores-2027: no plausible event dates for 2027 (openreview:coling-iccl.org/COLING/2027/Workshop/FLoRes 2026-11-29..2026-11-29 (wrong_year))"
-    },
-    {
       "edition_id": "gai-2027",
       "id": "3a8b6f466f24",
       "kind": "event_dates_dropped",
@@ -1600,132 +1464,6 @@
         }
       ],
       "summary": "gai-2027: no plausible event dates for 2027 (wikicfp:204813 2027-07-05..2027-09-07 (too_long))"
-    },
-    {
-      "edition_id": "humancentricagms-2027",
-      "id": "b1f97b744441",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: humancentricagms-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:AAAI.org/2027/Workshop/Human-Centric_AgMS"
-      ],
-      "rejected": [
-        {
-          "end": "2026-10-13",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:AAAI.org/2027/Workshop/Human-Centric_AgMS",
-          "start": "2026-10-13"
-        }
-      ],
-      "summary": "humancentricagms-2027: no plausible event dates for 2027 (openreview:AAAI.org/2027/Workshop/Human-Centric_AgMS 2026-10-13..2026-10-13 (wrong_year))"
-    },
-    {
-      "edition_id": "ieee-2027",
-      "id": "37dc27348b7a",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: ieee-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:IEEE.org/CISA/2027/Conference"
-      ],
-      "rejected": [
-        {
-          "end": "2026-10-13",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:IEEE.org/CISA/2027/Conference",
-          "start": "2026-10-13"
-        }
-      ],
-      "summary": "ieee-2027: no plausible event dates for 2027 (openreview:IEEE.org/CISA/2027/Conference 2026-10-13..2026-10-13 (wrong_year))"
-    },
-    {
-      "edition_id": "iicair-2027",
-      "id": "7f820065cb47",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: iicair-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:ACM.org/IIC-AIR/2027/Conference"
-      ],
-      "rejected": [
-        {
-          "end": "2026-07-14",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:ACM.org/IIC-AIR/2027/Conference",
-          "start": "2026-07-14"
-        }
-      ],
-      "summary": "iicair-2027: no plausible event dates for 2027 (openreview:ACM.org/IIC-AIR/2027/Conference 2026-07-14..2026-07-14 (wrong_year))"
-    },
-    {
-      "edition_id": "medwm-2027",
-      "id": "c0afed4d6605",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: medwm-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:AAAI.org/2027/Workshop/MEDWM"
-      ],
-      "rejected": [
-        {
-          "end": "2026-10-15",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:AAAI.org/2027/Workshop/MEDWM",
-          "start": "2026-10-15"
-        }
-      ],
-      "summary": "medwm-2027: no plausible event dates for 2027 (openreview:AAAI.org/2027/Workshop/MEDWM 2026-10-15..2026-10-15 (wrong_year))"
-    },
-    {
-      "edition_id": "mellm-2027",
-      "id": "9a8fb37976c2",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: mellm-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:coling-iccl.org/COLING/2027/Workshop/MeLLM"
-      ],
-      "rejected": [
-        {
-          "end": "2026-11-29",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:coling-iccl.org/COLING/2027/Workshop/MeLLM",
-          "start": "2026-11-29"
-        }
-      ],
-      "summary": "mellm-2027: no plausible event dates for 2027 (openreview:coling-iccl.org/COLING/2027/Workshop/MeLLM 2026-11-29..2026-11-29 (wrong_year))"
-    },
-    {
-      "edition_id": "spelll-2026",
-      "id": "85a52fc5f7e7",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: spelll-2026\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:SPELLL.org/2026/Tutorial"
-      ],
-      "rejected": [
-        {
-          "end": "2027-05-31",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:SPELLL.org/2026/Tutorial",
-          "start": "2027-05-31"
-        }
-      ],
-      "summary": "spelll-2026: no plausible event dates for 2026 (openreview:SPELLL.org/2026/Tutorial 2027-05-31..2027-05-31 (wrong_year))"
     },
     {
       "edition_id": "spiecsitc-2027",
@@ -1749,67 +1487,25 @@
       "summary": "spiecsitc-2027: no plausible event dates for 2027 (wikicfp:127474 2027-04-28..2026-04-30 (end_before_start))"
     },
     {
-      "edition_id": "stab-2027",
-      "id": "ca831c87573d",
+      "edition_id": "tau-2026",
+      "id": "4b63458a1d1a",
       "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: stab-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "new": true,
+      "override_yaml": "- edition: tau-2026\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
-        "openreview:slads.scichina.com/STAB/2027/Conference"
+        "openreview:tau.ac.il/TAU/2026/Horvathfest"
       ],
       "rejected": [
         {
-          "end": "2026-10-25",
+          "end": "2027-01-01",
           "lone": true,
           "origin": "fields",
           "reason": "wrong_year",
-          "ref": "openreview:slads.scichina.com/STAB/2027/Conference",
-          "start": "2026-10-25"
+          "ref": "openreview:tau.ac.il/TAU/2026/Horvathfest",
+          "start": "2027-01-01"
         }
       ],
-      "summary": "stab-2027: no plausible event dates for 2027 (openreview:slads.scichina.com/STAB/2027/Conference 2026-10-25..2026-10-25 (wrong_year))"
-    },
-    {
-      "edition_id": "wassa-2027",
-      "id": "45cbf5cc09c9",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: wassa-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:coling-iccl.org/COLING/2027/Workshop/WASSA"
-      ],
-      "rejected": [
-        {
-          "end": "2026-11-20",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:coling-iccl.org/COLING/2027/Workshop/WASSA",
-          "start": "2026-11-20"
-        }
-      ],
-      "summary": "wassa-2027: no plausible event dates for 2027 (openreview:coling-iccl.org/COLING/2027/Workshop/WASSA 2026-11-20..2026-11-20 (wrong_year))"
-    },
-    {
-      "edition_id": "wikiworkshop-2027",
-      "id": "81129ef473f4",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: wikiworkshop-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "openreview:wikimedia.org/Wiki_Workshop/2027/Research_Track"
-      ],
-      "rejected": [
-        {
-          "end": "2026-12-14",
-          "lone": true,
-          "origin": "fields",
-          "reason": "wrong_year",
-          "ref": "openreview:wikimedia.org/Wiki_Workshop/2027/Research_Track",
-          "start": "2026-12-14"
-        }
-      ],
-      "summary": "wikiworkshop-2027: no plausible event dates for 2027 (openreview:wikimedia.org/Wiki_Workshop/2027/Research_Track 2026-12-14..2026-12-14 (wrong_year))"
+      "summary": "tau-2026: no plausible event dates for 2026 (openreview:tau.ac.il/TAU/2026/Horvathfest 2027-01-01..2027-01-01 (wrong_year))"
     },
     {
       "edition_id": "xgimpactonitandsystems-2022",
@@ -1991,22 +1687,6 @@
       ],
       "signal": "acronym_year",
       "summary": "AAAI (official:aaai-8120-2027) and AAAI (openreview:AAAI.org/2027/Bridge/ClimateSignal) share only the acronym_year signal"
-    },
-    {
-      "id": "9bb4f68dc8c9",
-      "kind": "possible_duplicate",
-      "names": [
-        "2nd Streaming Continual Learning AAAI Bridge 2027",
-        "Thirty-Ninth Annual Conference on Innovative Applications of Artificial Intelligence (IAAI-27)"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:aaai-8120-2027, openreview:AAAI.org/2027/Innovative_Applications_of_AI]\n# or, when they are different events:\n- different: [official:aaai-8120-2027, openreview:AAAI.org/2027/Innovative_Applications_of_AI]",
-      "refs": [
-        "official:aaai-8120-2027",
-        "openreview:AAAI.org/2027/Innovative_Applications_of_AI"
-      ],
-      "signal": "acronym_year",
-      "summary": "AAAI (official:aaai-8120-2027) and AAAI (openreview:AAAI.org/2027/Innovative_Applications_of_AI) share only the acronym_year signal"
     },
     {
       "id": "640ef74bcd16",
@@ -4615,6 +4295,38 @@
       ],
       "signal": "host",
       "summary": "EASE (ccfddl:ease27) and VMCAI (official:vmcai-2027) share only the host signal"
+    },
+    {
+      "id": "fed7de78abb6",
+      "kind": "possible_duplicate",
+      "names": [
+        "European Conference on Computer Vision",
+        "SHOW3D Challenge at Observing and Acting as Dexterous Hands"
+      ],
+      "new": true,
+      "override_yaml": "- same: [aideadlines:eccv26, openreview:thecvf.com/ECCV/2026/Challenge/SHOW3D]\n# or, when they are different events:\n- different: [aideadlines:eccv26, openreview:thecvf.com/ECCV/2026/Challenge/SHOW3D]",
+      "refs": [
+        "aideadlines:eccv26",
+        "openreview:thecvf.com/ECCV/2026/Challenge/SHOW3D"
+      ],
+      "signal": "acronym_year",
+      "summary": "ECCV (aideadlines:eccv26) and ECCV (openreview:thecvf.com/ECCV/2026/Challenge/SHOW3D) share only the acronym_year signal"
+    },
+    {
+      "id": "454b9af1a420",
+      "kind": "possible_duplicate",
+      "names": [
+        "European Conference on Computer Vision",
+        "SHOW3D Challenge at Observing and Acting as Dexterous Hands"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:eccv26, openreview:thecvf.com/ECCV/2026/Challenge/SHOW3D]\n# or, when they are different events:\n- different: [ccfddl:eccv26, openreview:thecvf.com/ECCV/2026/Challenge/SHOW3D]",
+      "refs": [
+        "ccfddl:eccv26",
+        "openreview:thecvf.com/ECCV/2026/Challenge/SHOW3D"
+      ],
+      "signal": "acronym_year",
+      "summary": "ECCV (ccfddl:eccv26) and ECCV (openreview:thecvf.com/ECCV/2026/Challenge/SHOW3D) share only the acronym_year signal"
     },
     {
       "id": "5f475baac0b7",
@@ -11929,6 +11641,138 @@
       "summary": "ECC (ecc) in CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: several rows share the acronym and no title is close enough"
     },
     {
+      "id": "0b16302b6ac7",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: eccv-20c7\n  ranking:\n    ICORE2026: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    CORE2023: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    CORE2021: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    CORE2020: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    CORE2018: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    CORE2017: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    CORE2014: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    CORE2013: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    CORE2008: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    ERA2010: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none",
+      "ranking_sources": [
+        "ICORE2026",
+        "CORE2023",
+        "CORE2021",
+        "CORE2020",
+        "CORE2018",
+        "CORE2017",
+        "CORE2014",
+        "CORE2013",
+        "CORE2008",
+        "ERA2010"
+      ],
+      "series_id": "eccv-20c7",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A*",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "ICORE2026"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A*",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "CORE2023"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A*",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "CORE2021"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "CORE2020"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "CORE2018"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "CORE2017"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "CORE2014"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "CORE2013"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "CORE2008"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "ECCV (eccv-20c7) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
+    },
+    {
       "id": "2cae55b1aa9f",
       "kind": "rank_ambiguous",
       "new": false,
@@ -13471,6 +13315,78 @@
       "summary": "IMC (imc) in ERA2010: two rows are almost equally close"
     },
     {
+      "id": "8915f866ba30",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: ims\n  ranking:\n    CORE2018: {acronym: \"IMS\", title: \"International Conference on Advanced Information Management\"}\n    # or: none\n    CORE2017: {acronym: \"IMS\", title: \"International Conference on Advanced Information Management\"}\n    # or: none\n    CORE2014: {acronym: \"IMS\", title: \"International Conference on Advanced Information Management\"}\n    # or: none\n    CORE2013: {acronym: \"IMS\", title: \"International Conference on Advanced Information Management\"}\n    # or: none\n    ERA2010: {acronym: \"IMS\", title: \"International Conference on Advanced Information Management\"}\n    # or: none",
+      "ranking_sources": [
+        "CORE2018",
+        "CORE2017",
+        "CORE2014",
+        "CORE2013",
+        "ERA2010"
+      ],
+      "series_id": "ims",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "IMS",
+              "rank": "C",
+              "score": 42.27642276422764,
+              "title": "International Conference on Advanced Information Management"
+            }
+          ],
+          "ranking_source": "CORE2018"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "IMS",
+              "rank": "C",
+              "score": 42.27642276422764,
+              "title": "International Conference on Advanced Information Management"
+            }
+          ],
+          "ranking_source": "CORE2017"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "IMS",
+              "rank": "C",
+              "score": 42.27642276422764,
+              "title": "International Conference on Advanced Information Management"
+            }
+          ],
+          "ranking_source": "CORE2014"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "IMS",
+              "rank": "C",
+              "score": 42.27642276422764,
+              "title": "International Conference on Advanced Information Management"
+            }
+          ],
+          "ranking_source": "CORE2013"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "IMS",
+              "rank": "C",
+              "score": 42.27642276422764,
+              "title": "International Conference on Advanced Information Management"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "IMS (ims) in CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different"
+    },
+    {
       "id": "7cf67b13e4a1",
       "kind": "rank_ambiguous",
       "new": false,
@@ -14849,6 +14765,30 @@
         }
       ],
       "summary": "TIME (time) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
+    },
+    {
+      "id": "61f1e384cfa3",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: wasp\n  ranking:\n    ERA2010: {acronym: \"WASP\", title: \"Workshop on Application Specific Processors\"}\n    # or: none",
+      "ranking_sources": [
+        "ERA2010"
+      ],
+      "series_id": "wasp",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "WASP",
+              "rank": "C",
+              "score": 54.86725663716814,
+              "title": "Workshop on Application Specific Processors"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "WASP (wasp) in ERA2010: the acronym matches but the titles are very different"
     },
     {
       "editions": [
@@ -18333,11 +18273,11 @@
     {
       "editions": [
         "tcs-2027",
-        "cvpathvision4neuroshortpapersandabstracts-2027",
         "icbea-2027",
         "spieicmip-2027",
         "bioimaging-2027",
         "ipor-2026",
+        "cvpath-vision4neurowacv-2027",
         "icbipei-2027"
       ],
       "id": "97ac519e23ef",
@@ -20325,7 +20265,7 @@
     },
     {
       "editions": [
-        "svc-2027"
+        "svc-378b-2027"
       ],
       "id": "4de1c007423c",
       "kind": "source_topic_unmapped",
@@ -20440,6 +20380,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "agentevalsci-2026",
+      "id": "75546d2ba1ab",
+      "kind": "topics_unknown",
+      "name": "Agent Evaluation Science Symposium 2026",
+      "new": true,
+      "override_yaml": "- edition: agentevalsci-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:evalscience.org/AgentEvalSci/2026/Symposium"
+      ],
+      "summary": "agentevalsci-2026: no topic for \"Agent Evaluation Science Symposium 2026\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "ai4x-2027",
       "id": "e96acf598076",
       "kind": "topics_unknown",
@@ -20477,6 +20430,46 @@
         "openreview:Anéla/2027/Conference"
       ],
       "summary": "anela-2027: no topic for \"Anéla conference 2027\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "arabicnlp-c531-2026",
+      "id": "4dffebb1c5c6",
+      "kind": "topics_unknown",
+      "name": "Daleel 2026: Arabic Argumentative Discourse Mining Shared Task",
+      "new": true,
+      "override_yaml": "- edition: arabicnlp-c531-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:SIGARAB.org/ArabicNLP/2026/Daleel_Shared_Task"
+      ],
+      "summary": "arabicnlp-c531-2026: no topic for \"Daleel 2026: Arabic Argumentative Discourse Mining Shared Task\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "arrsi-2026",
+      "id": "4c4a545d723c",
+      "kind": "topics_unknown",
+      "name": "First Workshop on Autonomous Research and Recursive Self-Improvement (ARRSI 2026)",
+      "new": true,
+      "override_yaml": "- edition: arrsi-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:aclweb.org/AACL-IJCNLP/2026/Workshop/ARRSI"
+      ],
+      "summary": "arrsi-2026: no topic for \"First Workshop on Autonomous Research and Recursive Self-Improvement (ARRSI 2026)\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "automl-2026",
+      "id": "072ce1d2b4cd",
+      "kind": "topics_unknown",
+      "name": "AutoML 2026 ABCD Track",
+      "new": true,
+      "override_yaml": "- edition: automl-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:automl.cc/AutoML/2026/ABCD_Track",
+        "openreview:automl.cc/AutoML/2026/Methods_Track"
+      ],
+      "summary": "automl-2026: no topic for \"AutoML 2026 ABCD Track\"",
       "unmapped": []
     },
     {
@@ -20627,6 +20620,19 @@
         "openreview:ECA/2027/Conference"
       ],
       "summary": "eca-2027: no topic for \"European Conference on Argumentation 2027\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "eccv-20c7-2026",
+      "id": "6a3308b3d1fa",
+      "kind": "topics_unknown",
+      "name": "SHOW3D Challenge at Observing and Acting as Dexterous Hands",
+      "new": true,
+      "override_yaml": "- edition: eccv-20c7-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:thecvf.com/ECCV/2026/Challenge/SHOW3D"
+      ],
+      "summary": "eccv-20c7-2026: no topic for \"SHOW3D Challenge at Observing and Acting as Dexterous Hands\"",
       "unmapped": []
     },
     {
@@ -20888,6 +20894,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "ihm-2026",
+      "id": "319fd00f374a",
+      "kind": "topics_unknown",
+      "name": "Travaux en cours de la 37ème conférence internationale francophone sur l'Interaction Humain-Machine",
+      "new": true,
+      "override_yaml": "- edition: ihm-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:afihm.org/IHM/2026/TeC"
+      ],
+      "summary": "ihm-2026: no topic for \"Travaux en cours de la 37ème conférence internationale francophone sur l'Interaction Humain-Machine\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "imeko-2027",
       "id": "607f8c0329ef",
       "kind": "topics_unknown",
@@ -20914,16 +20933,16 @@
       "unmapped": []
     },
     {
-      "edition_id": "imps-2026",
-      "id": "6ba6f01b9b70",
+      "edition_id": "imps-2027",
+      "id": "c93ff1fea59f",
       "kind": "topics_unknown",
       "name": "Proceedings of the 91st Annual Meeting of the Psychometric Society, Seoul, South Korea, 2026",
-      "new": false,
-      "override_yaml": "- edition: imps-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "new": true,
+      "override_yaml": "- edition: imps-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:Psychometric_Society.org/IMPS/2026/Proceedings"
       ],
-      "summary": "imps-2026: no topic for \"Proceedings of the 91st Annual Meeting of the Psychometric Society, Seoul, South Korea, 2026\"",
+      "summary": "imps-2027: no topic for \"Proceedings of the 91st Annual Meeting of the Psychometric Society, Seoul, South Korea, 2026\"",
       "unmapped": []
     },
     {
@@ -20984,6 +21003,32 @@
       "unmapped": []
     },
     {
+      "edition_id": "multilll-2026",
+      "id": "251a5db11a75",
+      "kind": "topics_unknown",
+      "name": "AACL-IJCNLP 2026 Workshop Multi-LLL",
+      "new": true,
+      "override_yaml": "- edition: multilll-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:aclweb.org/AACL-IJCNLP/2026/Workshop/Multi-LLL"
+      ],
+      "summary": "multilll-2026: no topic for \"AACL-IJCNLP 2026 Workshop Multi-LLL\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "norsk-2026",
+      "id": "18f3e869f93f",
+      "kind": "topics_unknown",
+      "name": "Norsk Språkteknologikonferanse 2026 – NorSK 1",
+      "new": true,
+      "override_yaml": "- edition: norsk-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:NorSK/2026/Conference"
+      ],
+      "summary": "norsk-2026: no topic for \"Norsk Språkteknologikonferanse 2026 – NorSK 1\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "pac-2027",
       "id": "9baf2e76db95",
       "kind": "topics_unknown",
@@ -20994,6 +21039,19 @@
         "openreview:populararts.org/PAC/2027/Conference"
       ],
       "summary": "pac-2027: no topic for \"Popular Arts Conference 2027\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "poleval-2027",
+      "id": "04ae450b0307",
+      "kind": "topics_unknown",
+      "name": "PolEval 2026 Workshop",
+      "new": true,
+      "override_yaml": "- edition: poleval-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:POLEVAL.pl/2026/Workshop"
+      ],
+      "summary": "poleval-2027: no topic for \"PolEval 2026 Workshop\"",
       "unmapped": []
     },
     {
@@ -21166,6 +21224,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "sois-2026",
+      "id": "e5d59210b8c0",
+      "kind": "topics_unknown",
+      "name": "Summer of Independent Scholarship, Ronin Institute",
+      "new": true,
+      "override_yaml": "- edition: sois-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:ronin-institute.org/SOIS/2026"
+      ],
+      "summary": "sois-2026: no topic for \"Summer of Independent Scholarship, Ronin Institute\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "spp-2027",
       "id": "c368f4181c55",
       "kind": "topics_unknown",
@@ -21192,6 +21263,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "sspp-2026",
+      "id": "24c83cb64f10",
+      "kind": "topics_unknown",
+      "name": "Smiles School Projects Proceedings 2026",
+      "new": true,
+      "override_yaml": "- edition: sspp-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:smiles.skoltech.ru/SSPP/2026"
+      ],
+      "summary": "sspp-2026: no topic for \"Smiles School Projects Proceedings 2026\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "sub-2027",
       "id": "fa236dc5dcd4",
       "kind": "topics_unknown",
@@ -21202,6 +21286,19 @@
         "openreview:SuB/2027/Conference"
       ],
       "summary": "sub-2027: no topic for \"Sinn und Bedeutung 32\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "sumac-2026",
+      "id": "f47e338b3cf9",
+      "kind": "topics_unknown",
+      "name": "The 8th workshop on analySis, Understanding and proMotion of heritAge Contents",
+      "new": true,
+      "override_yaml": "- edition: sumac-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:acmmm.org/ACMMM/2026/Workshop/SUMAC"
+      ],
+      "summary": "sumac-2026: no topic for \"The 8th workshop on analySis, Understanding and proMotion of heritAge Contents\"",
       "unmapped": []
     },
     {
@@ -21228,6 +21325,32 @@
         "openreview:SyntaxFest/2027/Conference"
       ],
       "summary": "syntaxfest-2027: no topic for \"SyntaxFest 2027\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "taasp-2026",
+      "id": "6bcbaa5dda9d",
+      "kind": "topics_unknown",
+      "name": "Ninth Workshop on Trends and Applications of Answer Set Programming",
+      "new": true,
+      "override_yaml": "- edition: taasp-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:TAASP.at/2026/Workshop"
+      ],
+      "summary": "taasp-2026: no topic for \"Ninth Workshop on Trends and Applications of Answer Set Programming\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "tau-2026",
+      "id": "219ca6318670",
+      "kind": "topics_unknown",
+      "name": "Papers in honor of Julia Horvath",
+      "new": true,
+      "override_yaml": "- edition: tau-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:tau.ac.il/TAU/2026/Horvathfest"
+      ],
+      "summary": "tau-2026: no topic for \"Papers in honor of Julia Horvath\"",
       "unmapped": []
     },
     {
@@ -21323,6 +21446,59 @@
       "unmapped": []
     },
     {
+      "edition_id": "ucberkeley-2026",
+      "id": "c8000944ba76",
+      "kind": "topics_unknown",
+      "name": "New Directions in Analyzing Text as Data 2026",
+      "new": true,
+      "override_yaml": "- edition: ucberkeley-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:berkeley.edu/UC_Berkeley/2026/TADA"
+      ],
+      "summary": "ucberkeley-2026: no topic for \"New Directions in Analyzing Text as Data 2026\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "ufms-2026",
+      "id": "d6871261fd5a",
+      "kind": "topics_unknown",
+      "name": "Workshop de Pesquisa da Pós-Graduação da FACOM 2026",
+      "new": true,
+      "override_yaml": "- edition: ufms-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:ufms.br/UFMS/2026/WOP-FACOM"
+      ],
+      "summary": "ufms-2026: no topic for \"Workshop de Pesquisa da Pós-Graduação da FACOM 2026\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "unicornsummit-2026",
+      "id": "e3aa2ffdb6e8",
+      "kind": "topics_unknown",
+      "name": "Unicorn Summit - South America",
+      "new": true,
+      "override_yaml": "- edition: unicornsummit-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:unicornsummit.net/Unicorn_Summit/2026/South_America"
+      ],
+      "summary": "unicornsummit-2026: no topic for \"Unicorn Summit - South America\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "wat-2026",
+      "id": "a2deafb66cbf",
+      "kind": "topics_unknown",
+      "name": "The 13th Workshop on Asian Translation",
+      "new": true,
+      "override_yaml": "- edition: wat-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:aclweb.org/AACL-IJCNLP/2026/Workshop/WAT_Research_Paper",
+        "openreview:aclweb.org/AACL-IJCNLP/2026/Workshop/WAT_System_Description_Papers"
+      ],
+      "summary": "wat-2026: no topic for \"The 13th Workshop on Asian Translation\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "wcmnm-2027",
       "id": "bf0b1e9b0243",
       "kind": "topics_unknown",
@@ -21333,6 +21509,19 @@
         "openreview:WCMNM/2027/Conference"
       ],
       "summary": "wcmnm-2027: no topic for \"9th World Congress on Micro and Nano Manufacturing\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "ysda-2026",
+      "id": "bcf6a134721e",
+      "kind": "topics_unknown",
+      "name": "AI4Science YSDA 2026",
+      "new": true,
+      "override_yaml": "- edition: ysda-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:dataschool.yandex.com/YSDA/2026/AI4Science"
+      ],
+      "summary": "ysda-2026: no topic for \"AI4Science YSDA 2026\"",
       "unmapped": []
     },
     {

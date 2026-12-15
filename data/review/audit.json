@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-15T20:28:44Z",
+ "data_generated_at": "2026-12-15T20:31:34Z",
  "year": 2026,
- "editions": 2217,
+ "editions": 2362,
  "errors": 0,
- "errors_hidden_or_flagged": 16,
- "warnings": 97,
+ "errors_hidden_or_flagged": 8,
+ "warnings": 117,
  "max_errors": 0,
  "failed": false,
  "checks": {
@@ -33,17 +33,9 @@
   "deadline_after_end": {
    "severity": "error",
    "description": "Abstract or submission deadline after the event ended",
-   "count": 16,
+   "count": 8,
    "open": 0,
    "items": [
-    {
-     "id": "a2netops-ad68-2026",
-     "flagged": "deadline_after_event",
-     "end": "2026-12-11",
-     "track": "main",
-     "type": "submission",
-     "at": "2026-12-22T03:59:00+00:00"
-    },
     {
      "id": "advancingsustainablefutures-2026",
      "flagged": "deadline_after_event",
@@ -53,36 +45,12 @@
      "at": "2026-12-31T23:59:00+00:00"
     },
     {
-     "id": "clugevas-2026",
+     "id": "fmv-2026",
      "flagged": "deadline_after_event",
-     "end": "2026-11-18",
+     "end": "2026-07-20",
      "track": "main",
      "type": "submission",
-     "at": "2026-12-20T21:59:00+00:00"
-    },
-    {
-     "id": "daseai-2026",
-     "flagged": "deadline_after_event",
-     "end": "2026-10-01",
-     "track": "main",
-     "type": "submission",
-     "at": "2026-12-20T11:00:00+00:00"
-    },
-    {
-     "id": "eccv-2026",
-     "flagged": "deadline_after_event",
-     "end": "2026-09-12",
-     "track": "challenge show3d",
-     "type": "submission",
-     "at": "2026-09-18T15:00:00+00:00"
-    },
-    {
-     "id": "gac-2027",
-     "flagged": "deadline_after_event",
-     "end": "2027-06-29",
-     "track": "main",
-     "type": "submission",
-     "at": "2027-11-06T22:59:00+00:00"
+     "at": "2026-09-08T00:01:00+00:00"
     },
     {
      "id": "icassp-2025",
@@ -93,14 +61,6 @@
      "at": "2025-09-18T08:59:59+02:00"
     },
     {
-     "id": "imps-2026",
-     "flagged": "deadline_after_event",
-     "end": "2026-07-21",
-     "track": "proceedings",
-     "type": "submission",
-     "at": "2027-01-08T23:59:00+00:00"
-    },
-    {
      "id": "infinitys-2027",
      "flagged": "deadline_after_event",
      "end": "2027-07-10",
@@ -109,60 +69,36 @@
      "at": "2027-08-08T23:59:00-12:00"
     },
     {
-     "id": "miccai-1369-2026",
+     "id": "lc4spelll-2026",
      "flagged": "deadline_after_event",
-     "end": "2026-07-02",
-     "track": "challenge synthoct",
-     "type": "submission",
-     "at": "2026-07-19T03:59:00+00:00"
-    },
-    {
-     "id": "miccai-242a-2026",
-     "flagged": "deadline_after_event",
-     "end": "2026-05-21",
-     "track": "challenge brats-path",
-     "type": "submission",
-     "at": "2026-07-30T23:59:00+00:00"
-    },
-    {
-     "id": "miccai-4095-2026",
-     "flagged": "deadline_after_event",
-     "end": "2026-05-01",
-     "track": "challenge brats-goat",
-     "type": "submission",
-     "at": "2026-07-30T21:59:00+00:00"
-    },
-    {
-     "id": "miccai-5ba7-2026",
-     "flagged": "deadline_after_event",
-     "end": "2026-05-20",
-     "track": "challenge brats-inpainting",
-     "type": "submission",
-     "at": "2026-07-31T09:59:00+00:00"
-    },
-    {
-     "id": "mplrfm-2026",
-     "flagged": "deadline_after_event",
-     "end": "2026-07-17",
+     "end": "2026-07-18",
      "track": "main",
      "type": "submission",
-     "at": "2026-09-06T12:00:00+00:00"
+     "at": "2026-08-30T23:59:00+00:00"
     },
     {
-     "id": "paiec-2026",
+     "id": "musiml-2026",
      "flagged": "deadline_after_event",
-     "end": "2026-09-15",
-     "track": "main",
+     "end": "2026-12-05",
+     "track": "ccis proceedings",
      "type": "submission",
-     "at": "2026-11-07T11:59:00+00:00"
+     "at": "2026-12-07T15:59:00+00:00"
     },
     {
-     "id": "physworldaiposter-2026",
+     "id": "plurvallmdirectsubmission-2026",
      "flagged": "deadline_after_event",
-     "end": "2026-10-01",
+     "end": "2026-04-15",
      "track": "main",
      "type": "submission",
-     "at": "2026-10-30T14:00:00+00:00"
+     "at": "2026-09-16T11:59:00+00:00"
+    },
+    {
+     "id": "pnu-2026",
+     "flagged": "deadline_after_event",
+     "end": "2026-11-02",
+     "track": "foundation models",
+     "type": "submission",
+     "at": "2026-11-16T14:59:00+00:00"
     }
    ]
   },
@@ -204,14 +140,9 @@
   "milestone_order": {
    "severity": "warning",
    "description": "Milestones of one track in an impossible order",
-   "count": 3,
-   "open": 3,
+   "count": 2,
+   "open": 2,
    "items": [
-    {
-     "id": "cvpathvision4neuroshortpapersandabstracts-2027",
-     "track": "main",
-     "problem": "notification before submission"
-    },
     {
      "id": "etltc-2027",
      "track": "main",
@@ -234,11 +165,15 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 69,
-   "open": 65,
+   "count": 88,
+   "open": 84,
    "items": [
     {
      "id": "act-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "agentevalsci-2026",
      "status": "unknown"
     },
     {
@@ -251,6 +186,18 @@
     },
     {
      "id": "anela-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "arabicnlp-c531-2026",
+     "status": "unknown"
+    },
+    {
+     "id": "arrsi-2026",
+     "status": "unknown"
+    },
+    {
+     "id": "automl-2026",
      "status": "unknown"
     },
     {
@@ -295,6 +242,10 @@
     },
     {
      "id": "eca-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "eccv-20c7-2026",
      "status": "unknown"
     },
     {
@@ -375,6 +326,10 @@
      "status": "unknown"
     },
     {
+     "id": "ihm-2026",
+     "status": "unknown"
+    },
+    {
      "id": "imeko-2027",
      "status": "unknown"
     },
@@ -383,7 +338,7 @@
      "status": "unknown"
     },
     {
-     "id": "imps-2026",
+     "id": "imps-2027",
      "status": "unknown"
     },
     {
@@ -403,7 +358,19 @@
      "status": "unknown"
     },
     {
+     "id": "multilll-2026",
+     "status": "unknown"
+    },
+    {
+     "id": "norsk-2026",
+     "status": "unknown"
+    },
+    {
      "id": "pac-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "poleval-2027",
      "status": "unknown"
     },
     {
@@ -460,6 +427,10 @@
      "status": "unknown"
     },
     {
+     "id": "sois-2026",
+     "status": "unknown"
+    },
+    {
      "id": "spp-2027",
      "status": "unknown"
     },
@@ -468,7 +439,15 @@
      "status": "unknown"
     },
     {
+     "id": "sspp-2026",
+     "status": "unknown"
+    },
+    {
      "id": "sub-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "sumac-2026",
      "status": "unknown"
     },
     {
@@ -477,6 +456,14 @@
     },
     {
      "id": "syntaxfest-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "taasp-2026",
+     "status": "unknown"
+    },
+    {
+     "id": "tau-2026",
      "status": "unknown"
     },
     {
@@ -510,7 +497,27 @@
      "status": "unknown"
     },
     {
+     "id": "ucberkeley-2026",
+     "status": "unknown"
+    },
+    {
+     "id": "ufms-2026",
+     "status": "unknown"
+    },
+    {
+     "id": "unicornsummit-2026",
+     "status": "unknown"
+    },
+    {
+     "id": "wat-2026",
+     "status": "unknown"
+    },
+    {
      "id": "wcmnm-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "ysda-2026",
      "status": "unknown"
     },
     {
@@ -522,8 +529,8 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 25,
-   "open": 25,
+   "count": 27,
+   "open": 27,
    "items": [
     {
      "id": "aiih-2027",
@@ -631,6 +638,11 @@
      "status": "unknown"
     },
     {
+     "id": "socalnlp-2026",
+     "location": "USC",
+     "status": "unknown"
+    },
+    {
      "id": "sss-2026",
      "location": "The 28th International Symposium on Stab",
      "status": "unknown"
@@ -643,6 +655,11 @@
     {
      "id": "wcncai4securenets-2027",
      "location": "Panama City",
+     "status": "ambiguous"
+    },
+    {
+     "id": "wimlneurips-2026",
+     "location": "Sydney, Paris, Atlanta",
      "status": "ambiguous"
     },
     {
