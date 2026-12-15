@@ -21,12 +21,12 @@
    "total": 9
   },
   {
-   "between": 3,
+   "between": 2,
    "covered": 5,
    "field": "computer-vision",
    "label": "Computer vision",
-   "missing": 0,
-   "share": 1.0,
+   "missing": 1,
+   "share": 0.875,
    "stale": 0,
    "total": 8
   },
@@ -61,8 +61,8 @@
    "total": 3
   },
   {
-   "between": 6,
-   "covered": 11,
+   "between": 5,
+   "covered": 12,
    "field": "security",
    "label": "Security, privacy and cryptography",
    "missing": 1,
@@ -111,12 +111,12 @@
    "total": 15
   },
   {
-   "between": 0,
+   "between": 1,
    "covered": 1,
    "field": "information-theory",
    "label": "Information theory",
-   "missing": 6,
-   "share": 0.143,
+   "missing": 5,
+   "share": 0.286,
    "stale": 0,
    "total": 7
   },
@@ -152,41 +152,41 @@
   },
   {
    "between": 2,
-   "covered": 11,
+   "covered": 12,
    "field": "theory",
    "label": "Theory and algorithms",
-   "missing": 2,
-   "share": 0.812,
+   "missing": 1,
+   "share": 0.875,
    "stale": 1,
    "total": 16
   },
   {
-   "between": 0,
+   "between": 1,
    "covered": 7,
    "field": "programming-languages",
    "label": "Programming languages",
-   "missing": 2,
-   "share": 0.778,
+   "missing": 1,
+   "share": 0.889,
    "stale": 0,
    "total": 9
   },
   {
-   "between": 3,
+   "between": 4,
    "covered": 14,
    "field": "software-engineering",
    "label": "Software engineering",
-   "missing": 1,
-   "share": 0.944,
+   "missing": 0,
+   "share": 1.0,
    "stale": 0,
    "total": 18
   },
   {
-   "between": 4,
+   "between": 5,
    "covered": 8,
    "field": "architecture-eda",
    "label": "Architecture and EDA",
-   "missing": 1,
-   "share": 0.923,
+   "missing": 0,
+   "share": 1.0,
    "stale": 0,
    "total": 13
   },
@@ -221,22 +221,22 @@
    "total": 7
   },
   {
-   "between": 0,
+   "between": 2,
    "covered": 3,
    "field": "education",
    "label": "Computing education",
-   "missing": 3,
-   "share": 0.5,
+   "missing": 1,
+   "share": 0.833,
    "stale": 0,
    "total": 6
   },
   {
    "between": 1,
-   "covered": 3,
+   "covered": 4,
    "field": "applied-computing",
    "label": "Applied computing",
-   "missing": 2,
-   "share": 0.667,
+   "missing": 1,
+   "share": 0.833,
    "stale": 0,
    "total": 6
   },
@@ -500,7 +500,8 @@
    "address": "https://eurosp{year}.ieee-security.org/",
    "editions": [
     "euros-p-2025",
-    "euros-p-2026"
+    "euros-p-2026",
+    "euros-p-2027"
    ],
    "field": "security",
    "kind": "conference",
@@ -508,8 +509,10 @@
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "euros-p-2027"
+   ]
   },
   {
    "acronym": "CSF",
@@ -877,7 +880,6 @@
    "acronym": "SPAWC",
    "address": "https://signalprocessingsociety.org/event-names/spawc",
    "editions": [
-    "spawc-2026",
     "spawc-2027"
    ],
    "field": "signal-processing",
@@ -1162,7 +1164,6 @@
    "acronym": "MLSP",
    "address": "https://signalprocessingsociety.org/event-names/mlsp",
    "editions": [
-    "mlsp-2026",
     "mlsp-2027"
    ],
    "field": "signal-processing",
@@ -1355,14 +1356,16 @@
   {
    "acronym": "ITA",
    "address": "https://ita.ucsd.edu/workshop/{year}",
-   "editions": [],
+   "editions": [
+    "ita-2026"
+   ],
    "field": "information-theory",
    "kind": "workshop",
    "name": "Information Theory and Applications Workshop",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
+   "status": "between",
    "upcoming": []
   },
   {
@@ -2666,15 +2669,20 @@
   {
    "acronym": "ITCS",
    "address": "https://itcs-conf.org/",
-   "editions": [],
+   "editions": [
+    "itcs-2026",
+    "itcs-2027"
+   ],
    "field": "theory",
    "kind": "conference",
    "name": "Innovations in Theoretical Computer Science",
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "itcs-2027"
+   ]
   },
   {
    "acronym": "SoCG",
@@ -3420,14 +3428,16 @@
   {
    "acronym": "ICER",
    "address": "https://{year}.icer.acm.org/",
-   "editions": [],
+   "editions": [
+    "icer-2026"
+   ],
    "field": "education",
    "kind": "conference",
    "name": "ACM Conference on International Computing Education Research",
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "missing",
+   "status": "between",
    "upcoming": []
   },
   {
@@ -3480,21 +3490,22 @@
   {
    "acronym": "AIED",
    "address": null,
-   "editions": [],
+   "editions": [
+    "aied-2026"
+   ],
    "field": "education",
    "kind": "conference",
    "name": "International Conference on Artificial Intelligence in Education",
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "missing",
+   "status": "between",
    "upcoming": []
   },
   {
    "acronym": "LAK",
    "address": "https://www.solaresearch.org/events/lak/lak{yy}/",
    "editions": [
-    "lak-2026",
     "lak-2027"
    ],
    "field": "education",
@@ -3591,7 +3602,6 @@
    "acronym": "STACS",
    "address": "https://stacs.irif.fr/",
    "editions": [
-    "stacs-2026",
     "stacs-2027"
    ],
    "field": "theory",
@@ -3638,28 +3648,35 @@
   {
    "acronym": "FLOPS",
    "address": "https://conf.researchr.org/home/flops-{year}",
-   "editions": [],
+   "editions": [
+    "flops-2026"
+   ],
    "field": "programming-languages",
    "kind": "conference",
    "name": "International Symposium on Functional and Logic Programming",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
+   "status": "between",
    "upcoming": []
   },
   {
    "acronym": "ICSA",
    "address": "https://conf.researchr.org/home/icsa-{year}",
-   "editions": [],
+   "editions": [
+    "icsa-2026",
+    "icsa-2027"
+   ],
    "field": "software-engineering",
    "kind": "conference",
    "name": "IEEE International Conference on Software Architecture",
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "icsa-2027"
+   ]
   },
   {
    "acronym": "SEAMS",
@@ -3698,29 +3715,29 @@
   {
    "acronym": "ISLPED",
    "address": "https://islped.org/{year}/",
-   "editions": [],
+   "editions": [
+    "islped-2026"
+   ],
    "field": "architecture-eda",
    "kind": "conference",
    "name": "ACM/IEEE International Symposium on Low Power Electronics and Design",
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "missing",
+   "status": "between",
    "upcoming": []
   },
   {
    "acronym": "IVCNZ",
    "address": null,
-   "editions": [
-    "ivcnz-2026"
-   ],
+   "editions": [],
    "field": "computer-vision",
    "kind": "conference",
    "name": "Image and Vision Computing New Zealand",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "between",
+   "status": "missing",
    "upcoming": []
   },
   {
@@ -3746,7 +3763,6 @@
    "acronym": "UMAP",
    "address": "https://www.um.org/umap{year}/",
    "editions": [
-    "umap-2026",
     "umap-2027"
    ],
    "field": "hci",
@@ -3776,15 +3792,20 @@
   {
    "acronym": "ICCS",
    "address": "https://iccs-meeting.org/",
-   "editions": [],
+   "editions": [
+    "iccs-2026",
+    "iccs-2027"
+   ],
    "field": "applied-computing",
    "kind": "conference",
    "name": "International Conference on Computational Science",
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "iccs-2027"
+   ]
   },
   {
    "acronym": "ASSETS",
@@ -4457,8 +4478,7 @@
    "address": null,
    "editions": [
     "saner-2025",
-    "saner-2026",
-    "saner-2027"
+    "saner-2026"
    ],
    "field": "software-engineering",
    "kind": "conference",
@@ -4466,10 +4486,8 @@
    "name_mismatch": false,
    "rank": "A",
    "source": "ICORE2026",
-   "status": "covered",
-   "upcoming": [
-    "saner-2027"
-   ]
+   "status": "between",
+   "upcoming": []
   },
   {
    "acronym": "SAT",
@@ -4581,5 +4599,5 @@
    ]
   }
  ],
- "share": 0.839
+ "share": 0.867
 }
