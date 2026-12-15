@@ -1,0 +1,188 @@
+name	country	population	alternate_names
+Vienna	AT	1897000	Wien|Vienne
+Vienna	US	16500	
+Paris	FR	2138000	
+Paris	US	24900	
+London	GB	8961000	
+London	CA	422300	
+Istanbul	TR	15460000	İstanbul|Constantinople
+Toronto	CA	2794000	
+Montreal	CA	1762000	Montréal
+Vancouver	CA	662000	
+Ottawa	CA	1017000	
+Quebec City	CA	549000	Québec
+Hanoi	VN	8053000	Ha Noi|Hà Nội
+Ho Chi Minh City	VN	8993000	Saigon|Sài Gòn|Thành phố Hồ Chí Minh
+Da Nang	VN	1134000	Đà Nẵng|Danang
+Hue	VN	652000	Huế
+Nha Trang	VN	535000	
+Perth	AU	2085000	
+Perth	GB	47400	
+Sydney	AU	5312000	
+Sydney	CA	31600	
+Melbourne	AU	5078000	
+Melbourne	US	84700	
+Brisbane	AU	2560000	
+Adelaide	AU	1376000	
+Canberra	AU	431000	
+Auckland	NZ	1657000	
+Wellington	NZ	215000	
+Singapore	SG	5686000	
+Kuala Lumpur	MY	1982000	
+Penang	MY	708000	George Town
+Bangkok	TH	10539000	
+Phuket	TH	79300	
+Chiang Mai	TH	131000	
+Jakarta	ID	10562000	
+Bali	ID	4317000	Denpasar
+Bandung	ID	2575000	
+Manila	PH	1846000	
+Tokyo	JP	13960000	
+Kyoto	JP	1475000	
+Osaka	JP	2691000	
+Yokohama	JP	3748000	
+Seoul	KR	9776000	
+Busan	KR	3429000	
+Jeju	KR	486000	Jeju City
+Beijing	CN	21540000	Peking
+Shanghai	CN	24280000	
+Shenzhen	CN	12590000	
+Guangzhou	CN	14900000	
+Hangzhou	CN	10360000	
+Chengdu	CN	16330000	
+Wuhan	CN	11080000	
+Nanjing	CN	9310000	
+Xi'an	CN	12950000	Xian
+Hong Kong	HK	7482000	
+Macau	MO	682000	Macao
+Taipei	TW	2646000	
+Mumbai	IN	12440000	Bombay
+New Delhi	IN	257800	Delhi
+Bangalore	IN	8443000	Bengaluru
+Chennai	IN	7088000	Madras
+Hyderabad	IN	6810000	
+Hyderabad	PK	1733000	
+Kolkata	IN	4497000	Calcutta
+Pune	IN	3124000	
+Dubai	AE	3331000	
+Abu Dhabi	AE	1483000	
+Doha	QA	956000	
+Riyadh	SA	7677000	
+Jeddah	SA	3976000	
+Tehran	IR	8694000	
+Cairo	EG	9540000	
+Alexandria	EG	5200000	
+Alexandria	US	159400	
+Tunis	TN	1056000	
+Marrakesh	MA	928800	Marrakech
+Casablanca	MA	3359000	
+Cape Town	ZA	4618000	
+Johannesburg	ZA	5635000	
+Nairobi	KE	4397000	
+Lagos	NG	8048000	
+Berlin	DE	3645000	
+Munich	DE	1472000	München
+Hamburg	DE	1841000	
+Frankfurt	DE	753000	Frankfurt am Main
+Dresden	DE	556000	
+Madrid	ES	3223000	
+Barcelona	ES	1620000	
+Barcelona	VE	424800	
+Valencia	ES	791400	
+Valencia	VE	1484000	
+Seville	ES	688700	Sevilla
+Granada	ES	232200	
+Lisbon	PT	505500	Lisboa
+Porto	PT	237600	Oporto
+Rome	IT	2873000	Roma
+Milan	IT	1352000	Milano
+Florence	IT	382300	Firenze
+Naples	IT	959200	Napoli
+Venice	IT	261900	Venezia
+Turin	IT	870900	Torino
+Athens	GR	664000	Athina
+Athens	US	127300	
+Thessaloniki	GR	325000	
+Amsterdam	NL	872700	
+Rotterdam	NL	651400	
+Brussels	BE	1209000	Bruxelles
+Ghent	BE	262200	Gent
+Zurich	CH	415400	Zürich
+Geneva	CH	203900	Genève
+Lausanne	CH	139100	
+Copenhagen	DK	644400	København
+Stockholm	SE	975900	
+Gothenburg	SE	579300	Göteborg
+Oslo	NO	697000	
+Helsinki	FI	656200	
+Dublin	IE	554600	
+Dublin	US	49300	
+Edinburgh	GB	488100	
+Glasgow	GB	635600	
+Manchester	GB	553200	
+Manchester	US	115600	
+Birmingham	GB	1149000	
+Birmingham	US	200700	
+Cambridge	GB	145700	
+Cambridge	US	118400	
+Oxford	GB	154600	
+Prague	CZ	1309000	Praha
+Warsaw	PL	1790000	Warszawa
+Krakow	PL	779100	Kraków|Cracow
+Budapest	HU	1752000	
+Bucharest	RO	1883000	București
+Sofia	BG	1242000	
+Belgrade	RS	1374000	Beograd
+Zagreb	HR	806300	
+Ljubljana	SI	295500	
+Tallinn	EE	437600	
+Riga	LV	632600	
+Vilnius	LT	588400	
+Moscow	RU	12506000	Moskva
+Saint Petersburg	RU	5384000	St. Petersburg|St Petersburg
+New York	US	8804000	New York City|NYC
+Los Angeles	US	3898000	
+San Francisco	US	873900	
+San Diego	US	1386000	
+San Jose	US	1013000	
+San Jose	CR	352400	
+Seattle	US	737000	
+Boston	US	675600	
+Chicago	US	2746000	
+Washington	US	689500	Washington D.C.|Washington DC
+Atlanta	US	498700	
+Austin	US	961900	
+Houston	US	2304000	
+Dallas	US	1304000	
+Denver	US	715500	
+Phoenix	US	1608000	
+Las Vegas	US	641900	
+Orlando	US	307600	
+Miami	US	442200	
+New Orleans	US	383900	
+Honolulu	US	350900	
+Pittsburgh	US	302900	
+Philadelphia	US	1604000	
+Baltimore	US	585700	
+Salt Lake City	US	200100	
+Portland	US	652500	
+Minneapolis	US	429900	
+Mexico City	MX	9209000	Ciudad de México
+Cancun	MX	888800	Cancún
+Guadalajara	MX	1385000	
+Guadalajara	ES	87500	
+Bogota	CO	7743000	Bogotá
+Medellin	CO	2569000	Medellín
+Lima	PE	9752000	
+Lima	US	35600	
+Santiago	CL	5614000	
+Santiago	DO	691300	Santiago de los Caballeros
+Buenos Aires	AR	3076000	
+Cordoba	AR	1391000	Córdoba
+Cordoba	ES	325700	Córdoba
+Sao Paulo	BR	12330000	São Paulo
+Rio de Janeiro	BR	6748000	
+Florianopolis	BR	508800	Florianópolis
+Montevideo	UY	1319000	
+Kingston	JM	666000	
+Kingston	CA	132500	

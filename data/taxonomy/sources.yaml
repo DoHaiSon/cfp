@@ -1,0 +1,18 @@
+# Known raw data sources.
+# official: true when the source is the event's own page or its submission
+# system, which makes its dates "confirmed". Aggregators give "tentative".
+edas:
+  label: EDAS
+  official: true
+easychair:
+  label: EasyChair
+  official: true
+wikicfp:
+  label: WikiCFP
+  official: false
+official:
+  label: Official website
+  official: true
+sample:
+  label: Sample data
+  official: false

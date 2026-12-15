@@ -5,7 +5,7 @@ from datetime import date
 
 from rapidfuzz import fuzz, process
 
-from .text import fold, is_shared_host, normalize_acronym, short_hash, slugify
+from .text import fold, is_shared_host, short_hash, slugify
 
 NAME_MATCH = 90
 SERIES_NAME_MATCH = 80
@@ -356,17 +356,3 @@ def assign_edition_ids(series_ids, clusters):
         ids.append(edition_id)
     return ids
 
-
-def normalized_acronym(text):
-    """Re-export of :func:`text.normalize_acronym` for callers of this module.
-
-    Parameters
-    ----------
-    text
-        Acronym.
-
-    Returns
-    -------
-    The normalized acronym.
-    """
-    return normalize_acronym(text)

@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dohaison.github.io/cfp/schemas/raw_record.schema.json",
+  "title": "CFP Tracker raw record (cfp.raw/1)",
+  "description": "One line of data/raw/<source>/<YYYY-MM-DD>.jsonl. Only source, source_id and fetched_at are required. Every other field is null or missing when the source does not give it. original keeps the source's own fields untouched.",
+  "type": "object",
+  "required": [
+    "source",
+    "source_id",
+    "fetched_at"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema": {
+      "const": "cfp.raw/1"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fetched_at": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "acronym": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "year": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "parent": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "location": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "city": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "country": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "start": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "end": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "when": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "homepage": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "milestones": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "track": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timezone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "confirmed",
+              "tentative",
+              "predicted",
+              "tbd",
+              null
+            ]
+          },
+          "previous": {
+            "type": [
+              "string",
+              "array",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "topics": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "publisher": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sponsors": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "proceedings": {
+      "type": [
+        "string",
+        "array",
+        "null"
+      ]
+    },
+    "extra": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "original": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

@@ -14,7 +14,9 @@ class Taxonomy:
         Parameters
         ----------
         topics
-            List of dicts with ``id``, ``en``, ``vi`` and ``keywords``.
+            List of dicts with ``id``, ``en``, ``vi``, ``keywords`` and an
+            optional ``exclude`` list of phrases removed before matching, so
+            that ``neural networks`` does not count as networking.
         source_map
             Dict from a source's topic label to a list of topic ids, read from
             ``source_topic_map.yaml``. Labels are compared folded.
@@ -27,7 +29,8 @@ class Taxonomy:
             if not words:
                 continue
             pattern = r"\b(?:" + "|".join(re.escape(word) for word in sorted(words, key=len, reverse=True)) + r")\b"
-            self.patterns.append((topic["id"], re.compile(pattern)))
+            excluded = [fold(phrase) for phrase in topic.get("exclude", []) if phrase]
+            self.patterns.append((topic["id"], re.compile(pattern), excluded))
         self.source_map = {}
         for label, ids in (source_map or {}).items():
             ids = [ids] if isinstance(ids, str) else list(ids or [])
@@ -73,7 +76,14 @@ class Taxonomy:
         text = fold(name)
         if not text:
             return []
-        return [topic for topic, pattern in self.patterns if pattern.search(text)]
+        found = []
+        for topic, pattern, excluded in self.patterns:
+            checked = text
+            for phrase in excluded:
+                checked = checked.replace(phrase, " ")
+            if pattern.search(checked):
+                found.append(topic)
+        return found
 
 
 def assign_topics(name, source_labels, taxonomy, previous=None, override=None):

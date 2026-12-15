@@ -1,0 +1,50 @@
+# Fixed topic list (section 4.4). Ids never change once published.
+# keywords are matched as whole words in the folded full name of an event.
+- {id: artificial-intelligence, en: Artificial intelligence, vi: Trí tuệ nhân tạo, keywords: [artificial intelligence, ai, intelligent systems, intelligent agents, multi-agent, multiagent, knowledge representation, reasoning, planning and scheduling]}
+- {id: machine-learning, en: Machine learning, vi: Học máy, keywords: [machine learning, deep learning, neural networks, neural information processing, learning representations, reinforcement learning, federated learning, representation learning, statistical learning]}
+- {id: computer-vision, en: Computer vision, vi: Thị giác máy tính, keywords: [computer vision, pattern recognition, visual computing, image understanding, video understanding, object recognition]}
+- {id: nlp, en: Natural language processing, vi: Xử lý ngôn ngữ tự nhiên, keywords: [natural language, computational linguistics, language processing, language technologies, machine translation, text mining, nlp, large language models]}
+- {id: speech, en: Speech and audio, vi: Tiếng nói và âm thanh, keywords: [speech, spoken language, audio, acoustics, music information]}
+- {id: signal-processing, en: Signal processing, vi: Xử lý tín hiệu, keywords: [signal processing, signals, statistical signal, array processing, sensor array]}
+- {id: image-processing, en: Image and video processing, vi: Xử lý ảnh và video, keywords: [image processing, video processing, imaging, image analysis, visual communications]}
+- {id: robotics, en: Robotics, vi: Robot, keywords: [robotics, robots, robotic, robot, mechatronics, manipulators]}
+- {id: control, en: Control and automation, vi: Điều khiển và tự động hóa, keywords: [control, automation, automatic control, control systems, decision and control, cybernetics], exclude: [access control, quality control]}
+- {id: communications, en: Communications, vi: Truyền thông, keywords: [communications, communication, telecommunications, telecommunication, optical communications, satellite communications, information and communication]}
+- {id: wireless, en: Wireless and mobile, vi: Không dây và di động, keywords: [wireless, mobile computing, mobile networks, cellular, 5g, 6g, vehicular technology, radio, spectrum]}
+- {id: networking, en: Computer networks, vi: Mạng máy tính, keywords: [networking, networks, network, internet, sdn, network management, computer networks], exclude: [neural network, neural networks, social network, social networks, bayesian network]}
+- {id: iot, en: Internet of Things, vi: Internet vạn vật, keywords: [internet of things, iot, cyber-physical, cyber physical, smart cities, smart city, sensor networks, edge computing]}
+- {id: security, en: Security, vi: An ninh mạng và bảo mật, keywords: [security, cybersecurity, cyber security, secure, intrusion, malware, forensics, trust]}
+- {id: cryptography, en: Cryptography, vi: Mật mã học, keywords: [cryptography, cryptology, cryptographic, cryptographers]}
+- {id: privacy, en: Privacy, vi: Quyền riêng tư, keywords: [privacy, privacy enhancing, data protection]}
+- {id: software-engineering, en: Software engineering, vi: Kỹ thuật phần mềm, keywords: [software engineering, software, software maintenance, software testing, requirements engineering, model driven, devops]}
+- {id: programming-languages, en: Programming languages, vi: Ngôn ngữ lập trình, keywords: [programming languages, programming language, compilers, compiler construction, functional programming, program analysis]}
+- {id: formal-methods, en: Formal methods and verification, vi: Phương pháp hình thức và kiểm chứng, keywords: [formal methods, verification, model checking, automated deduction, theorem proving, logic in computer science]}
+- {id: databases, en: Databases and data management, vi: Cơ sở dữ liệu, keywords: [databases, database, data management, data engineering, very large data bases]}
+- {id: data-mining, en: Data mining and big data, vi: Khai phá dữ liệu và dữ liệu lớn, keywords: [data mining, knowledge discovery, big data, data science, data analytics, analytics]}
+- {id: information-retrieval, en: Information retrieval and web, vi: Truy hồi thông tin và web, keywords: [information retrieval, search, recommender systems, web search, world wide web, web conference, semantic web, web]}
+- {id: hci, en: Human-computer interaction, vi: Tương tác người máy, keywords: [human-computer interaction, human computer interaction, human factors in computing, user interface, user interfaces, interaction design, ubiquitous computing, pervasive computing, accessibility]}
+- {id: graphics, en: Computer graphics and visualization, vi: Đồ họa máy tính và trực quan hóa, keywords: [graphics, visualization, rendering, animation, virtual reality, augmented reality, mixed reality, geometry processing]}
+- {id: multimedia, en: Multimedia, vi: Đa phương tiện, keywords: [multimedia, multimedia and expo, media computing]}
+- {id: distributed-systems, en: Distributed and parallel systems, vi: Hệ phân tán và song song, keywords: [distributed computing, distributed systems, parallel processing, parallel and distributed, parallel computing, peer-to-peer, middleware]}
+- {id: cloud, en: Cloud computing, vi: Điện toán đám mây, keywords: [cloud computing, cloud, fog computing, serverless, services computing, web services]}
+- {id: hpc, en: High-performance computing, vi: Tính toán hiệu năng cao, keywords: [high performance computing, high-performance computing, supercomputing, hpc]}
+- {id: computer-architecture, en: Computer architecture, vi: Kiến trúc máy tính, keywords: [computer architecture, microarchitecture, architectural support, computer design, memory systems]}
+- {id: embedded-systems, en: Embedded and real-time systems, vi: Hệ thống nhúng và thời gian thực, keywords: [embedded systems, embedded, real-time systems, real-time, real time, operating systems]}
+- {id: vlsi-circuits, en: Circuits and VLSI, vi: Mạch và VLSI, keywords: [vlsi, circuits, circuits and systems, integrated circuits, electronic design, design automation, solid-state, semiconductor, microelectronics, electronics]}
+- {id: power-energy, en: Power and energy, vi: Năng lượng và điện lực, keywords: [power systems, power electronics, energy, renewable energy, smart grid, electric power, power engineering, electrical machines, sustainable energy]}
+- {id: theory, en: Theory of computing, vi: Lý thuyết tính toán, keywords: [theory of computing, theoretical computer science, foundations of computer science, computational complexity, automata, combinatorics]}
+- {id: algorithms, en: Algorithms, vi: Thuật toán, keywords: [algorithms, algorithm engineering, discrete algorithms, data structures]}
+- {id: optimization, en: Optimization and operations research, vi: Tối ưu và vận trù học, keywords: [optimization, operations research, evolutionary computation, genetic and evolutionary, metaheuristics, swarm intelligence, computational intelligence]}
+- {id: information-theory, en: Information theory and coding, vi: Lý thuyết thông tin và mã hóa, keywords: [information theory, coding theory, channel coding]}
+- {id: bioinformatics, en: Bioinformatics and computational biology, vi: Tin sinh học, keywords: [bioinformatics, computational biology, genomics, systems biology, biomedical informatics]}
+- {id: health, en: Health and biomedical engineering, vi: Y tế và kỹ thuật y sinh, keywords: [health, healthcare, medical, biomedical, medicine, e-health, ehealth, biomedical engineering, clinical]}
+- {id: education, en: Education and learning technologies, vi: Giáo dục và công nghệ học tập, keywords: [education, educational, learning technologies, e-learning, teaching, engineering education, computer science education]}
+- {id: quantum, en: Quantum computing, vi: Điện toán lượng tử, keywords: [quantum computing, quantum, quantum information]}
+- {id: blockchain, en: Blockchain, vi: Chuỗi khối, keywords: [blockchain, distributed ledger, cryptocurrency, smart contracts]}
+- {id: transportation, en: Transportation and vehicles, vi: Giao thông và phương tiện, keywords: [intelligent transportation, transportation, vehicular, vehicles, autonomous driving, automotive, railway]}
+- {id: antennas-electromagnetics, en: Antennas, microwaves and electromagnetics, vi: Anten, vi ba và điện từ, keywords: [antennas, antenna, propagation, microwave, microwaves, electromagnetics, electromagnetic, millimeter wave, terahertz, radar]}
+- {id: remote-sensing, en: Remote sensing and geoscience, vi: Viễn thám và địa khoa học, keywords: [remote sensing, geoscience, earth observation, geographic information, gis, geoinformatics]}
+- {id: aerospace, en: Aerospace and space systems, vi: Hàng không vũ trụ, keywords: [aerospace, avionics, space, satellite, unmanned aircraft, uav, drones, aeronautics]}
+- {id: photonics, en: Photonics and optics, vi: Quang tử và quang học, keywords: [photonics, optics, optical, lasers, optoelectronics]}
+- {id: business-informatics, en: Business and information systems, vi: Hệ thống thông tin và kinh doanh, keywords: [information systems, e-commerce, electronic commerce, business process, enterprise, management information, e-government, digital transformation]}
+- {id: computational-science, en: Computational science and simulation, vi: Khoa học tính toán và mô phỏng, keywords: [computational science, simulation, modeling and simulation, scientific computing, numerical]}

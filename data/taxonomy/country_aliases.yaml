@@ -1,0 +1,70 @@
+# Extra spellings of country names, mapped to ISO 3166-1 alpha-2 codes.
+USA: US
+U.S.A.: US
+U.S.: US
+US: US
+United States: US
+United States of America: US
+America: US
+UK: GB
+U.K.: GB
+United Kingdom: GB
+Great Britain: GB
+England: GB
+Scotland: GB
+Wales: GB
+Northern Ireland: GB
+Viet Nam: VN
+Vietnam: VN
+South Korea: KR
+Korea: KR
+Republic of Korea: KR
+Korea, Republic of: KR
+North Korea: KP
+Russia: RU
+Russian Federation: RU
+Czech Republic: CZ
+Czechia: CZ
+Turkey: TR
+Türkiye: TR
+Turkiye: TR
+Iran: IR
+UAE: AE
+U.A.E.: AE
+United Arab Emirates: AE
+Holland: NL
+The Netherlands: NL
+Netherlands: NL
+Taiwan: TW
+Hong Kong: HK
+Hong Kong SAR: HK
+Macau: MO
+Macao: MO
+Laos: LA
+Syria: SY
+Bolivia: BO
+Venezuela: VE
+Tanzania: TZ
+Moldova: MD
+Palestine: PS
+Vatican: VA
+Ivory Coast: CI
+Côte d'Ivoire: CI
+Cote d'Ivoire: CI
+Brunei: BN
+Cape Verde: CV
+Swaziland: SZ
+Eswatini: SZ
+Macedonia: MK
+North Macedonia: MK
+Bosnia: BA
+Bosnia and Herzegovina: BA
+Kosovo: XK
+P.R. China: CN
+PR China: CN
+P. R. China: CN
+People's Republic of China: CN
+China: CN
+Mainland China: CN
+KSA: SA
+Saudi Arabia: SA

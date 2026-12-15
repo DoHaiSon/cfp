@@ -33,8 +33,8 @@ TYPE_WORDS = (
     ("camera_ready", ("camera", "final version", "final paper", "final manuscript")),
     ("notification", ("notification", "acceptance", "decision")),
     ("rebuttal", ("rebuttal", "author response")),
-    ("registration", ("registration deadline", "author registration", "early registration", "registration")),
     ("abstract", ("abstract",)),
+    ("registration", ("registration deadline", "author registration", "early registration", "registration")),
     ("submission", ("submission", "paper due", "full paper", "deadline", "paper")),
 )
 

@@ -1,0 +1,5 @@
+# Extra regular expressions that mark test listings (flag test_or_mockup),
+# for cases a source is known to publish. Matched on the folded name and acronym.
+test_patterns:
+  - "\\bintergalactic\\b"
+  - "\\bstamp collectors\\b"

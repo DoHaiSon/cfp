@@ -203,7 +203,8 @@ def parse_deadline(value, zone=None):
         pass
     day = parse_date(TIME_RE.sub(" ", OFFSET_RE.sub(" ", text)) if TIME_RE.search(text) else text)
     if day is None:
-        day = parse_date(text.split("T")[0])
+        leading = re.match(r"^\s*(\d{4}-\d{1,2}-\d{1,2})", text)
+        day = parse_date(leading.group(1) if leading else text.split("T")[0])
     if day is None:
         return None
     time_match = TIME_RE.search(re.sub(r"^\s*\d{4}-\d{1,2}-\d{1,2}", "", text))
@@ -245,6 +246,12 @@ def parse_range(text):
     if not text:
         return None, None
     text = str(text).strip()
+    whole = parse_date(text) if ISO_DATE_RE.match(text) else None
+    if whole:
+        return whole, whole
+    iso_pair = re.match(r"^\s*(\d{4}-\d{1,2}-\d{1,2})\s*(?:to|until|–|—|-|/)\s*(\d{4}-\d{1,2}-\d{1,2})\s*$", text)
+    if iso_pair:
+        return parse_date(iso_pair.group(1)), parse_date(iso_pair.group(2))
     parts = re.split(r"\s+(?:to|until|–|—|-)\s+|\s*[–—]\s*|(?<=\d)\s*-\s*(?=\w)", text, maxsplit=1)
     if len(parts) == 1:
         single = parse_date(text)
@@ -252,6 +259,15 @@ def parse_range(text):
     left, right = parts[0].strip(), parts[1].strip()
     end = parse_date(right)
     start = parse_date(left)
+    if end is None:
+        right_words = re.sub(r"[,.]", " ", right).split()
+        right_numbers = [int(w) for w in right_words if w.isdigit()]
+        right_year = next((n for n in right_numbers if n > 1900), None)
+        right_day = next((n for n in right_numbers if 1 <= n <= 31), None)
+        left_words = re.sub(r"[,.]", " ", left).split()
+        left_month = next((MONTHS[w.lower()] for w in left_words if w.lower() in MONTHS), None)
+        if right_year and right_day and left_month:
+            end = _safe_date(right_year, left_month, right_day)
     if end and start is None:
         left_words = re.sub(r"[,.]", " ", left).split()
         left_month = next((MONTHS[w.lower()] for w in left_words if w.lower() in MONTHS), None)

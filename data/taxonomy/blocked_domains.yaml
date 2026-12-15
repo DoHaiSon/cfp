@@ -1,0 +1,3 @@
+# Domains whose events get the untrusted_domain flag.
+# Reviewers manage this list. A domain also covers its subdomains.
+[]

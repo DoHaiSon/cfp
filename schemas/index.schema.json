@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dohaison.github.io/cfp/schemas/index.schema.json",
+  "title": "CFP Tracker index.json",
+  "description": "Every edition, loaded when the site opens. Only id, acronym and year are always present.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "editions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "demo": {
+      "type": "boolean"
+    },
+    "editions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edition"
+      }
+    }
+  },
+  "$defs": {
+    "edition": {
+      "type": "object",
+      "required": [
+        "id",
+        "acronym",
+        "year"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "series_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "acronym": {
+          "type": "string",
+          "minLength": 1
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2200
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parent_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "country": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "value",
+            "status",
+            "method"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^([A-Z]{2}|ONLINE)$"
+            },
+            "status": {
+              "enum": [
+                "resolved",
+                "ambiguous",
+                "unknown"
+              ]
+            },
+            "method": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "city": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "start": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "end": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "topics": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "value",
+            "status",
+            "method"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "enum": [
+                "resolved",
+                "ambiguous",
+                "unknown"
+              ]
+            },
+            "method": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "rank_latest": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rank": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "match": {
+              "enum": [
+                "exact_acronym",
+                "fuzzy_title",
+                "override",
+                "ambiguous",
+                "none",
+                null
+              ]
+            }
+          }
+        },
+        "homepage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "flags": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "enum": [
+              "journal",
+              "test_or_mockup",
+              "placeholder_deadline",
+              "deadline_after_event",
+              "untrusted_domain"
+            ]
+          }
+        },
+        "kind": {
+          "enum": [
+            "conference",
+            "workshop",
+            null
+          ]
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "milestones": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "abstract, submission, notification, rebuttal, camera_ready, registration, conference or other. The site maps unknown values to other."
+              },
+              "track": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?([+-]\\d{2}:\\d{2}|Z)$"
+              },
+              "status": {
+                "enum": [
+                  "confirmed",
+                  "tentative",
+                  "predicted",
+                  "tbd"
+                ]
+              },
+              "extended_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "time_assumed": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

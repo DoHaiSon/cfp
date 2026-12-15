@@ -1,0 +1,651 @@
+"""Run every normalization step and write the public JSON files."""
+
+import json
+import re
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+from . import country as country_mod
+from . import dedupe, history, overrides as overrides_mod, ranking, review
+from .extract import extract
+from .flags import compute_flags
+from .text import fold, host_of, is_shared_host, normalize_acronym
+from .topics import Taxonomy, assign_topics
+
+SCHEMA_VERSION = 1
+RAW_SCHEMA = "cfp.raw/1"
+
+PUBLISHER_RULES = (
+    ("IEEE", r"\bieee\b"), ("ACM", r"\bacm\b"), ("Springer", r"\bspringer\b|\blncs\b"),
+    ("IFIP", r"\bifip\b"), ("USENIX", r"\busenix\b"), ("Elsevier", r"\belsevier\b"),
+    ("AAAI", r"\baaai\b"), ("SIAM", r"\bsiam\b"), ("IET", r"\biet\b"), ("SPIE", r"\bspie\b"),
+    ("Optica", r"\boptica\b|\bosa\b"), ("IAPR", r"\biapr\b"), ("ISCA", r"\bisca\b"), ("EAI", r"\beai\b"),
+    ("IOS Press", r"\bios press\b"), ("MDPI", r"\bmdpi\b"), ("SciTePress", r"\bscitepress\b|\binstic[c]?\b"),
+)
+PARENT_RE = re.compile(
+    r"(?:co-?located with|in conjunction with|held with|affiliated with|satellite (?:event|workshop) of)\s+(?:the\s+)?"
+    r"(?:ieee\s+|acm\s+)?(?P<acr>[A-Z][A-Za-z0-9&+-]{1,20})(?:\s*['’]?(?P<year>(?:19|20)?\d\d))?",
+    re.I,
+)
+SIG_RE = re.compile(r"\bSIG[A-Z]{2,}\b")
+DISPLAY_YEAR_RE = re.compile(r"[\s'’_-]*(?:(?:19|20)\d\d|['’]\d\d)\s*$")
+SOURCE_REF_FIELDS = ("acronym", "year", "name", "location", "homepage", "start", "end")
+
+
+def load_yaml(path, default):
+    """Read a YAML file, returning a default when it is missing.
+
+    Parameters
+    ----------
+    path
+        File path.
+    default
+        Value returned for a missing or empty file.
+
+    Returns
+    -------
+    The parsed content.
+    """
+    path = Path(path)
+    if not path.exists():
+        return default
+    return yaml.safe_load(path.read_text(encoding="utf-8")) or default
+
+
+def load_raw(folder):
+    """Read every raw record from ``data/raw/<source>/<date>.jsonl``.
+
+    The ``rankings`` folder and files outside the ``<source>/<date>.jsonl``
+    pattern are skipped.
+
+    Parameters
+    ----------
+    folder
+        Path to ``data/raw``.
+
+    Returns
+    -------
+    A tuple ``(records, problems)``. ``problems`` lists lines that are not
+    valid JSON, so they are reported instead of silently dropped.
+    """
+    records = []
+    problems = []
+    for path in sorted(Path(folder).glob("*/*.jsonl")):
+        if path.parent.name == "rankings":
+            continue
+        with open(path, encoding="utf-8") as handle:
+            for number, line in enumerate(handle, start=1):
+                if not line.strip():
+                    continue
+                try:
+                    record = json.loads(line)
+                except ValueError as error:
+                    problems.append(f"{path}:{number}: {error}")
+                    continue
+                record.setdefault("source", path.parent.name)
+                if not record.get("fetched_at"):
+                    record["fetched_at"] = path.stem[:10] + "T00:00:00Z"
+                records.append(record)
+    return records, problems
+
+
+def pick(cluster, field):
+    """First non-empty value of a field, best record first.
+
+    Official sources come first, then the most recent snapshot.
+
+    Parameters
+    ----------
+    cluster
+        Candidate records of one edition.
+    field
+        Field name.
+
+    Returns
+    -------
+    The value or ``None``.
+    """
+    ordered = sorted(cluster, key=lambda item: (item["official"], item["fetched_at"]), reverse=True)
+    for candidate in ordered:
+        value = candidate.get(field)
+        if value not in (None, "", []):
+            return value
+    return None
+
+
+def pick_homepage(cluster):
+    """Best homepage of an edition, avoiding submission-system pages.
+
+    Parameters
+    ----------
+    cluster
+        Candidate records.
+
+    Returns
+    -------
+    A URL or ``None``.
+    """
+    ordered = sorted(cluster, key=lambda item: (item["official"], item["fetched_at"]), reverse=True)
+    for candidate in ordered:
+        if candidate.get("homepage") and not is_shared_host(host_of(candidate["homepage"])):
+            return candidate["homepage"]
+    return pick(cluster, "homepage")
+
+
+def resolve_publisher(cluster, name, override):
+    """Publisher of an edition.
+
+    Parameters
+    ----------
+    cluster
+        Candidate records.
+    name
+        Full name.
+    override
+        Reviewer value or ``None``.
+
+    Returns
+    -------
+    A ``{value, status, method}`` dict.
+    """
+    if override:
+        return {"value": override, "status": "resolved", "method": "override"}
+    raw_value = pick(cluster, "publisher_raw")
+    text = fold(" ".join(str(part) for part in (raw_value, name, pick(cluster, "acronym")) if part))
+    found = [label for label, pattern in PUBLISHER_RULES if re.search(pattern, text)]
+    original = " ".join(str(part) for part in (raw_value, name, pick(cluster, "acronym")) if part)
+    if "ACM" not in found and SIG_RE.search(original):
+        found.append("ACM")
+    if raw_value and found:
+        return {"value": found[0], "status": "resolved", "method": "source"}
+    if raw_value:
+        return {"value": str(raw_value).strip(), "status": "resolved", "method": "source"}
+    if len(found) == 1:
+        return {"value": found[0], "status": "resolved", "method": "keyword_rule"}
+    if len(found) > 1:
+        return {"value": found[0], "status": "ambiguous", "method": "keyword_rule"}
+    return {"value": None, "status": "unknown", "method": "none"}
+
+
+def resolve_kind(cluster, name, override):
+    """Conference or workshop.
+
+    Parameters
+    ----------
+    cluster
+        Candidate records.
+    name
+        Full name.
+    override
+        Reviewer value or ``None``.
+
+    Returns
+    -------
+    A ``{value, status, method}`` dict. An event with no sign of being a
+    workshop is a conference, recorded with method ``default``.
+    """
+    if override in ("conference", "workshop"):
+        return {"value": override, "status": "resolved", "method": "override"}
+    raw_value = fold(str(pick(cluster, "kind_raw") or ""))
+    if raw_value in ("workshop", "conference"):
+        return {"value": raw_value, "status": "resolved", "method": "source"}
+    if raw_value in ("symposium", "congress", "summit", "forum"):
+        return {"value": "conference", "status": "resolved", "method": "source"}
+    if re.search(r"\bworkshops?\b", fold(name)):
+        return {"value": "workshop", "status": "resolved", "method": "keyword_rule"}
+    return {"value": "conference", "status": "resolved", "method": "default"}
+
+
+def display_acronym(acronym):
+    """Acronym as shown on the site, without the year the source appended.
+
+    Parameters
+    ----------
+    acronym
+        Acronym from the source, such as ``SPCOM 2027`` or ``IWSC'27``.
+
+    Returns
+    -------
+    The acronym without a trailing year, or the input when nothing is left.
+    """
+    if not acronym:
+        return acronym
+    stripped = DISPLAY_YEAR_RE.sub("", str(acronym)).strip()
+    return stripped or str(acronym).strip()
+
+
+def utc_now():
+    """Current time as an ISO string in UTC with a ``Z`` suffix.
+
+    Returns
+    -------
+    The time string, truncated to seconds.
+    """
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def run(root, generated_at=None, geonames=None, write=True):
+    """Normalize all raw data under ``root`` and write the outputs.
+
+    Parameters
+    ----------
+    root
+        Repository root.
+    generated_at
+        ISO time to write into outputs, defaults to now. Tests pass a fixed
+        value so outputs are reproducible.
+    geonames
+        Path to the GeoNames ``cities15000`` file. When missing, the seed city
+        table in ``data/taxonomy`` is used and the report says so.
+    write
+        Write files when true. Tests can read the returned dict instead.
+
+    Returns
+    -------
+    A dict with ``index``, ``editions`` (id to detail), ``rankings``,
+    ``topics``, ``queue``, ``quality`` (markdown), ``metrics``,
+    ``coverage`` and ``issue`` (markdown).
+    """
+    root = Path(root)
+    data = root / "data"
+    taxonomy_dir = data / "taxonomy"
+    generated_at = generated_at or utc_now()
+    sources_info = load_yaml(taxonomy_dir / "sources.yaml", {})
+    topic_list = load_yaml(taxonomy_dir / "topics.yaml", [])
+    taxonomy = Taxonomy(topic_list, load_yaml(taxonomy_dir / "source_topic_map.yaml", {}))
+    aliases = load_yaml(taxonomy_dir / "country_aliases.yaml", {})
+    blocked = load_yaml(taxonomy_dir / "blocked_domains.yaml", []) or []
+    flag_rules = load_yaml(taxonomy_dir / "flag_rules.yaml", {})
+    ranking_sources = load_yaml(taxonomy_dir / "ranking_sources.yaml", [])
+    cities = country_mod.load_city_table(geonames, taxonomy_dir / "cities_seed.tsv")
+    country_index = country_mod.build_country_index(aliases)
+    overrides = overrides_mod.load_overrides(data / "overrides")
+    state = history.load_state(data / "state" / "history.json")
+
+    raw_records, raw_problems = load_raw(data / "raw")
+    candidates = []
+    for raw in raw_records:
+        info = sources_info.get(str(raw.get("source")), {})
+        candidate = extract(raw, info)
+        ref_fix = overrides["editions"].get(candidate["ref"], {})
+        for field in SOURCE_REF_FIELDS:
+            if field in ref_fix:
+                candidate[field] = ref_fix[field]
+        if "acronym" in ref_fix:
+            candidate["acronym_norm"] = normalize_acronym(ref_fix["acronym"])
+        if "homepage" in ref_fix:
+            candidate["host"] = host_of(ref_fix["homepage"])
+        candidates.append(candidate)
+
+    queue = []
+    parsed = [candidate for candidate in candidates if candidate["acronym_norm"] and candidate["year"]]
+    unparsed_refs = {}
+    for candidate in candidates:
+        if candidate["acronym_norm"] and candidate["year"]:
+            continue
+        unparsed_refs.setdefault(candidate["ref"], candidate)
+    for ref, candidate in sorted(unparsed_refs.items()):
+        missing = [field for field in ("acronym", "year") if not (candidate["acronym_norm"] if field == "acronym" else candidate["year"])]
+        queue.append(review.item(
+            "unparsed_record", ref,
+            f"{ref}: no {' or '.join(missing)} in the record ({candidate['name'] or candidate['raw'].get('title') or 'no title'})",
+            f"- edition: {ref}\n  acronym: \n  year: ",
+            refs=[ref], raw={key: candidate["raw"].get(key) for key in ("title", "name", "acronym", "year", "location", "when")},
+            reason="the record has no " + " or ".join(missing)))
+
+    groups = dedupe.merge_within_source(parsed)
+    clusters, possible = dedupe.merge_across_sources(groups, overrides["same"], overrides["different"])
+    series_ids = dedupe.assign_series(clusters)
+    edition_ids = dedupe.assign_edition_ids(series_ids, clusters)
+
+    for entry in possible:
+        left, right = entry["refs"][0][0], entry["refs"][1][0]
+        queue.append(review.item(
+            "possible_duplicate", "|".join(sorted((left, right))),
+            f"{display_acronym(entry['acronyms'][0])} ({left}) and {display_acronym(entry['acronyms'][1])} ({right}) share only the {entry['signal']} signal",
+            f"- same: [{left}, {right}]\n# or, when they are different events:\n- different: [{left}, {right}]",
+            refs=[left, right], signal=entry["signal"], names=entry["names"]))
+
+    editions = []
+    for cluster, series_id, edition_id in zip(clusters, series_ids, edition_ids):
+        head = dedupe.latest(cluster)
+        refs = sorted({candidate["ref"] for candidate in cluster})
+        fix = overrides_mod.edition_override(overrides, edition_id, refs)
+        name = fix.get("name") or pick(cluster, "name")
+        start = fix.get("start") or pick(cluster, "start")
+        end = fix.get("end") or pick(cluster, "end") or start
+        homepage = fix.get("homepage") or pick_homepage(cluster)
+        editions.append({
+            "id": edition_id, "series_id": fix.get("series_id") or series_id,
+            "acronym": display_acronym(fix.get("acronym") or head["acronym"]), "acronym_norm": head["acronym_norm"], "year": head["year"],
+            "name": name, "start": start, "end": end, "homepage": homepage,
+            "location": pick(cluster, "location"), "country_hint": pick(cluster, "country_hint"),
+            "cluster": cluster, "refs": refs, "fix": fix,
+        })
+
+    by_series = {}
+    for edition in editions:
+        by_series.setdefault(edition["series_id"], []).append(edition)
+    for members in by_series.values():
+        members.sort(key=lambda edition: edition["year"])
+
+    edition_by_acr_year = {}
+    for edition in editions:
+        edition_by_acr_year.setdefault((edition["acronym_norm"], edition["year"]), []).append(edition["id"])
+
+    for edition in editions:
+        fix = edition["fix"]
+        cluster = edition["cluster"]
+        if "country" in fix:
+            value = str(fix["country"]).upper() if fix["country"] else None
+            edition["country"] = {"value": value, "status": "resolved" if value else "unknown", "method": "override"}
+            edition["city"] = fix.get("city") or None
+            edition["country_reason"] = None
+            edition["country_candidates"] = []
+        else:
+            result = country_mod.resolve_country(edition["location"], edition["homepage"], cities, country_index,
+                                                 edition["country_hint"])
+            edition["country"] = {"value": result["value"], "status": result["status"], "method": result["method"]}
+            edition["city"] = fix.get("city") or result["city"]
+            edition["country_reason"] = result["reason"]
+            edition["country_candidates"] = result["candidates"]
+            edition["corrected_city"] = result["corrected_city"]
+        edition["publisher"] = resolve_publisher(cluster, edition["name"], fix.get("publisher"))
+        edition["kind"] = resolve_kind(cluster, edition["name"], fix.get("kind"))
+        parent_id = fix.get("parent_id")
+        if parent_id is None and edition["kind"]["value"] == "workshop":
+            parent_text = pick(cluster, "parent_raw")
+            match = PARENT_RE.search(str(parent_text or "")) or PARENT_RE.search(edition["name"] or "")
+            acronym = None
+            if parent_text and not match:
+                acronym = str(parent_text)
+            elif match:
+                acronym = match.group("acr")
+            if acronym:
+                matches = edition_by_acr_year.get((normalize_acronym(acronym), edition["year"]), [])
+                matches = [item for item in matches if item != edition["id"]]
+                if len(matches) == 1:
+                    parent_id = matches[0]
+        edition["parent_id"] = parent_id
+
+    for members in by_series.values():
+        previous_topics = None
+        for edition in members:
+            labels = sorted({label for candidate in edition["cluster"] for label in candidate["topics_raw"]})
+            result = assign_topics(edition["name"], labels, taxonomy, previous_topics, edition["fix"].get("topics"))
+            edition["topics"] = {"value": result["value"], "status": result["status"], "method": result["method"]}
+            edition["topics_reason"] = result["reason"]
+            edition["topics_unmapped"] = result["unmapped"]
+            if result["value"]:
+                previous_topics = result["value"]
+
+    new_state = {}
+    for edition in editions:
+        grouped = history.observations(edition["cluster"])
+        stored = state.get(edition["id"], {})
+        tracks = {}
+        all_milestones = []
+        edition_state = {}
+        for (track, milestone_type), items in sorted(grouped.items()):
+            line = history.timeline(items, milestone_type)
+            key = f"{track}/{milestone_type}"
+            changes = history.merge_state(stored.get(key), line["history"])
+            if changes:
+                edition_state[key] = changes
+            current = line["current"]
+            extended = sum(1 for change in changes if change["kind"] == "extended")
+            seen_sources = {}
+            for observation in items:
+                seen_sources[observation["source"]] = {"source": observation["source"], "url": observation["url"],
+                                                       "fetched_at": observation["observed_at"]}
+            milestone = {
+                "type": milestone_type, "track": track, "at": current["at"],
+                "status": current["status"] if current["at"] else "tbd",
+                "extended_count": extended, "time_assumed": current["time_assumed"],
+                "zone_assumed": current["zone_assumed"], "label": current.get("raw_type"),
+                "history": changes, "sources": sorted(seen_sources.values(), key=lambda entry: entry["source"]),
+            }
+            tracks.setdefault(track, []).append(milestone)
+            all_milestones.append(milestone)
+        if edition_state:
+            new_state[edition["id"]] = edition_state
+        order = {name: index for index, name in enumerate(("abstract", "submission", "rebuttal", "notification",
+                                                            "camera_ready", "registration", "other"))}
+        for milestones in tracks.values():
+            milestones.sort(key=lambda item: (item["at"] or "9999", order.get(item["type"], 99)))
+        edition["tracks"] = tracks
+        main = "main" if "main" in tracks else (sorted(tracks)[0] if tracks else None)
+        edition["main_track"] = main
+        flags = compute_flags(edition, all_milestones, blocked, flag_rules.get("test_patterns", []))
+        cleared = set(edition["fix"].get("clear_flags") or [])
+        edition["flags"] = [flag for flag in flags if flag not in cleared]
+
+    series_list = []
+    for series_id, members in sorted(by_series.items()):
+        newest = members[-1]
+        series_list.append({"id": series_id, "acronym_norm": newest["acronym_norm"], "name": newest["name"],
+                            "acronym": newest["acronym"]})
+    tables = ranking.load_tables(data / "raw" / "rankings", ranking_sources)
+    ranks = ranking.rank_series(series_list, tables, ranking_sources, overrides["series"])
+    latest_sources = [source for source in ranking_sources if source.get("latest")]
+    newest_icore = next((source["id"] for source in latest_sources if source["id"] in tables), None)
+    joined = eligible = 0
+    for edition in editions:
+        per_table = ranks.get(edition["series_id"], {})
+        edition["rank_latest"] = ranking.latest_rank(per_table, ranking_sources)
+        edition["ranks"] = per_table
+        if newest_icore and ranking.in_table(edition["acronym_norm"], tables[newest_icore]):
+            eligible += 1
+            if per_table.get(newest_icore, {}).get("match") in ("exact_acronym", "fuzzy_title", "override"):
+                joined += 1
+
+    for series in series_list:
+        for table_id, result in ranks.get(series["id"], {}).items():
+            if result["match"] != "ambiguous":
+                continue
+            lines = [f"- series: {series['id']}", "  ranking:"]
+            if result["candidates"]:
+                best = result["candidates"][0]
+                lines.append(f"    {table_id}: {{acronym: {json.dumps(best['acronym'])}, title: {json.dumps(best['title'])}}}")
+                for other in result["candidates"][1:]:
+                    lines.append(f"    # or {{acronym: {json.dumps(other['acronym'])}, title: {json.dumps(other['title'])}}}")
+            lines.append("    # or: none")
+            queue.append(review.item(
+                "rank_ambiguous", f"{series['id']}|{table_id}",
+                f"{series['acronym']} ({series['id']}) in {table_id}: {result.get('reason', 'ambiguous')}",
+                "\n".join(lines), series_id=series["id"], ranking_source=table_id,
+                suggestions=result["candidates"]))
+
+    for edition in editions:
+        if edition["country"]["status"] != "resolved":
+            options = ", ".join(edition["country_candidates"]) or "?"
+            queue.append(review.item(
+                f"country_{edition['country']['status']}", edition["id"],
+                f"{edition['id']}: country {edition['country']['status']} for \"{edition['location'] or ''}\" ({edition['country_reason']})",
+                f"- edition: {edition['id']}\n  country:   # {options}\n  city: {edition['city'] or ''}",
+                edition_id=edition["id"], refs=edition["refs"], location=edition["location"],
+                suggestions=edition["country_candidates"]))
+        if edition["topics"]["status"] != "resolved":
+            queue.append(review.item(
+                "topics_unknown", edition["id"],
+                f"{edition['id']}: no topic for \"{edition['name'] or ''}\"",
+                f"- edition: {edition['id']}\n  topics: []   # ids from data/taxonomy/topics.yaml",
+                edition_id=edition["id"], refs=edition["refs"], name=edition["name"],
+                unmapped=edition["topics_unmapped"]))
+        if edition["publisher"]["status"] == "ambiguous":
+            queue.append(review.item(
+                "publisher_ambiguous", edition["id"],
+                f"{edition['id']}: several publishers named in \"{edition['name'] or ''}\"",
+                f"- edition: {edition['id']}\n  publisher: {edition['publisher']['value']}",
+                edition_id=edition["id"], refs=edition["refs"]))
+
+    unmapped_labels = {}
+    for edition in editions:
+        for label in edition["topics_unmapped"]:
+            unmapped_labels.setdefault(label, []).append(edition["id"])
+    for label, ids in sorted(unmapped_labels.items()):
+        queue.append(review.item(
+            "source_topic_unmapped", label,
+            f"Source topic \"{label}\" has no mapping ({len(ids)} editions)",
+            f"# data/taxonomy/source_topic_map.yaml\n{json.dumps(label)}: []",
+            label=label, editions=ids[:20]))
+
+    for message in overrides["errors"]:
+        queue.append(review.item("override_error", message, f"Override not understood: {message}",
+                                 "# fix the entry in data/overrides/", message=message))
+    for message in raw_problems:
+        queue.append(review.item("raw_line_error", message, f"Raw line not readable: {message}",
+                                 "# fix the source adapter", message=message))
+
+    queue.sort(key=lambda entry: (entry["kind"], entry["summary"]))
+    review.mark_new(queue, data / "review" / "queue.json")
+
+    topic_by_id = {topic["id"]: topic for topic in topic_list}
+    index_entries = []
+    details = {}
+    proceedings_by_series = {}
+    for edition in editions:
+        url = pick(edition["cluster"], "proceedings")
+        if isinstance(url, str) and url:
+            proceedings_by_series.setdefault(edition["series_id"], []).append({"year": edition["year"], "url": url})
+        elif isinstance(url, list):
+            for entry in url:
+                if isinstance(entry, dict) and entry.get("url"):
+                    proceedings_by_series.setdefault(edition["series_id"], []).append(
+                        {"year": entry.get("year") or edition["year"], "url": entry["url"]})
+    for edition in sorted(editions, key=lambda item: item["id"]):
+        main = edition["tracks"].get(edition["main_track"], []) if edition["main_track"] else []
+        index_milestones = []
+        for milestone in main:
+            entry = {"type": milestone["type"], "track": milestone["track"], "at": milestone["at"],
+                     "status": milestone["status"], "extended_count": milestone["extended_count"]}
+            if milestone["time_assumed"]:
+                entry["time_assumed"] = True
+            index_milestones.append(entry)
+        index_entry = {
+            "id": edition["id"], "series_id": edition["series_id"], "acronym": edition["acronym"],
+            "year": edition["year"], "name": edition["name"], "kind": edition["kind"]["value"],
+            "parent_id": edition["parent_id"], "country": edition["country"], "city": edition["city"],
+            "start": edition["start"], "end": edition["end"], "publisher": edition["publisher"]["value"],
+            "topics": edition["topics"], "rank_latest": edition["rank_latest"],
+            "milestones": index_milestones, "homepage": edition["homepage"], "flags": edition["flags"],
+        }
+        index_entries.append(index_entry)
+        sources = {}
+        for candidate in edition["cluster"]:
+            current = sources.get(candidate["ref"])
+            if current is None or candidate["fetched_at"] > current["fetched_at"]:
+                sources[candidate["ref"]] = {"ref": candidate["ref"], "source": candidate["source"],
+                                             "source_id": candidate["source_id"], "url": candidate["source_url"],
+                                             "fetched_at": candidate["fetched_at"]}
+        open_items = [entry["id"] for entry in queue if entry.get("edition_id") == edition["id"]
+                      or entry.get("series_id") == edition["series_id"]
+                      or set(entry.get("refs") or []) & set(edition["refs"])]
+        detail = dict(index_entry)
+        detail.update({
+            "schema_version": SCHEMA_VERSION,
+            "kind": edition["kind"],
+            "publisher": edition["publisher"],
+            "location_raw": edition["location"],
+            "tracks": [{"id": track, "milestones": [
+                {key: value for key, value in milestone.items() if key != "track"} for milestone in milestones]}
+                for track, milestones in sorted(edition["tracks"].items(), key=lambda item: (item[0] != "main", item[0]))],
+            "rankings": {table: {"rank": result["rank"], "match": result["match"], "title": result["title"]}
+                         for table, result in edition["ranks"].items()},
+            "sources": sorted(sources.values(), key=lambda entry: entry["ref"]),
+            "proceedings": sorted([entry for entry in proceedings_by_series.get(edition["series_id"], [])
+                                   if entry["year"] < edition["year"]], key=lambda entry: -entry["year"]),
+            "provenance": {
+                "country": {"reason": edition.get("country_reason"), "candidates": edition.get("country_candidates"),
+                            "corrected_city": edition.get("corrected_city")},
+                "topics": {"reason": edition["topics_reason"], "unmapped_source_topics": edition["topics_unmapped"]},
+            },
+            "review": open_items,
+            "topic_labels": {topic: topic_by_id[topic]["en"] for topic in edition["topics"]["value"] if topic in topic_by_id},
+        })
+        details[edition["id"]] = detail
+
+    rankings_out = {
+        "schema_version": SCHEMA_VERSION, "generated_at": generated_at,
+        "sources": [{"id": source["id"], "family": source.get("family"), "year": source.get("year"),
+                     "label": source.get("label", source["id"]), "latest": bool(source.get("latest")),
+                     "loaded": source["id"] in tables} for source in ranking_sources],
+        "series": {series["id"]: {"acronym": series["acronym"], "name": series["name"],
+                                  "ranks": {table: {"rank": result["rank"], "match": result["match"]}
+                                            for table, result in ranks.get(series["id"], {}).items()}}
+                   for series in series_list},
+    }
+    topics_out = {"schema_version": SCHEMA_VERSION, "generated_at": generated_at,
+                  "topics": [{"id": topic["id"], "en": topic["en"], "vi": topic.get("vi")} for topic in topic_list]}
+    index_out = {"schema_version": SCHEMA_VERSION, "generated_at": generated_at, "demo": False,
+                 "editions": index_entries}
+
+    published_refs = {ref for edition in editions for ref in edition["refs"]}
+    queued_refs = set(unparsed_refs)
+    all_refs = {candidate["ref"] for candidate in candidates}
+    flagged = sorted(edition["id"] for edition in editions if edition["flags"])
+    coverage = {
+        "generated_at": generated_at, "raw_records": len(raw_records), "raw_refs": len(all_refs),
+        "published_refs": len(published_refs), "queued_refs": len(queued_refs), "flagged_editions": len(flagged),
+        "missing": sorted(all_refs - published_refs - queued_refs),
+    }
+    new_duplicates = sum(1 for entry in queue if entry["kind"] == "possible_duplicate" and entry["new"])
+    metrics = review.quality_metrics(index_entries, joined, eligible, new_duplicates)
+    counts = {
+        "Raw records read": len(raw_records), "Distinct source records": len(all_refs),
+        "Editions published": len(index_entries), "Editions with flags": len(flagged),
+        "Records not parsed (in queue)": len(queued_refs), "Review queue entries": len(queue),
+        "New review entries": sum(1 for entry in queue if entry["new"]),
+        "City table": cities.source, "Ranking tables loaded": ", ".join(sorted(tables)) or "none",
+    }
+    quality_md = review.quality_markdown(metrics, counts, generated_at)
+    queue_out = {"generated_at": generated_at, "items": queue}
+    issue_md = review.issue_markdown(queue, metrics, generated_at)
+
+    if write:
+        public = data / "public"
+        editions_dir = public / "editions"
+        if editions_dir.exists():
+            shutil.rmtree(editions_dir)
+        editions_dir.mkdir(parents=True)
+        write_json(public / "index.json", index_out, compact=True)
+        write_json(public / "rankings.json", rankings_out, compact=True)
+        write_json(public / "topics.json", topics_out)
+        for edition_id, detail in details.items():
+            write_json(editions_dir / f"{edition_id}.json", detail, compact=True)
+        review_dir = data / "review"
+        review_dir.mkdir(parents=True, exist_ok=True)
+        write_json(review_dir / "queue.json", queue_out)
+        write_json(review_dir / "coverage.json", coverage)
+        (review_dir / "quality.md").write_text(quality_md, encoding="utf-8")
+        (review_dir / "issue.md").write_text(issue_md, encoding="utf-8")
+        write_json(data / "state" / "history.json", new_state)
+
+    return {"index": index_out, "editions": details, "rankings": rankings_out, "topics": topics_out,
+            "queue": queue_out, "quality": quality_md, "metrics": metrics, "coverage": coverage,
+            "issue": issue_md, "state": new_state}
+
+
+def write_json(path, value, compact=False):
+    """Write JSON with sorted keys so diffs stay small.
+
+    Parameters
+    ----------
+    path
+        Target path, parent folders are created.
+    value
+        JSON-serializable value.
+    compact
+        Write without spaces, for files the website downloads.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if compact:
+        text = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    else:
+        text = json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2)
+    path.write_text(text + "\n", encoding="utf-8")
+

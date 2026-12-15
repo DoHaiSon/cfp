@@ -34,9 +34,7 @@ jobs:
           day=$(date -u +%F)
           mkdir -p data/raw/edas/rss
           target="data/raw/edas/rss/${day}.xml"
-          code=$(curl -sS -L --retry 3 --retry-delay 10 --max-time 60 \
-            -A "cfp-tracker/1.0 (+https://github.com/${GITHUB_REPOSITORY})" \
-            -H "Accept: application/rss+xml, application/xml;q=0.9, */*;q=0.5" \
+          code=$(curl -sSL --retry 3 --retry-delay 10 --max-time 60 \
             -D /tmp/headers.txt -o "$target" -w '%{http_code}' https://edas.info/rssConferences.php)
           echo "HTTP $code"
           if [ "$code" != "200" ]; then

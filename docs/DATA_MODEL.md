@@ -1,0 +1,167 @@
+# Data model
+
+Data moves through three layers. Each layer has a JSON Schema in `schemas/`.
+
+```
+source (EDAS RSS, EasyChair, WikiCFP, ...)
+  -> adapter              pipeline/adapters/<source>.py
+  -> raw record           data/raw/<source>/<YYYY-MM-DD>.jsonl      schemas/raw_record.schema.json
+  -> normalize            python -m pipeline.normalize
+  -> public files         data/public/*.json                        schemas/{index,edition,rankings,topics}.schema.json
+     review files         data/review/{queue.json,quality.md,issue.md}
+     state                data/state/history.json
+```
+
+## 1. Raw record (`cfp.raw/1`)
+
+One line per listing per fetch. An adapter maps a source into this shape and
+never guesses: a field the source does not give is `null` or left out. The
+normalizer reads only these fields, so a new source needs only a new adapter.
+
+| Field | Required | Meaning |
+|---|---|---|
+| `schema` | | Always `cfp.raw/1` |
+| `source` | yes | Source name, also the folder name, for example `edas` |
+| `source_id` | yes | Id of the listing inside the source, for example the EDAS `c=` number or the EasyChair slug |
+| `fetched_at` | yes | ISO time of the download |
+| `source_url` | | Page of the listing on the source |
+| `title` | | Listing title as written, for example `ICASSP 2027: IEEE International Conference on ...` |
+| `acronym` | | Acronym when the source gives it separately |
+| `year` | | Edition year when the source gives it |
+| `name` | | Full name |
+| `kind` | | `conference`, `workshop`, `symposium` and similar, as the source says |
+| `parent` | | Host event of a workshop, as text (`ICASSP 2027`) |
+| `location` | | Place as written (`Toronto, ON, Canada`, `Istambul`, `unknown`, `Online`) |
+| `city`, `country` | | Only when the source has separate fields |
+| `start`, `end` | | Event dates when the source gives them as dates |
+| `when` | | Event dates as text (`June 10-13, 2026`) when the source gives only text |
+| `homepage` | | Event homepage, not the submission system |
+| `milestones` | | List of `{type, label, track, at, timezone, status, previous}`. `label` is the source's wording, `type` is set only when the source states it, `at` is the date text as given, `previous` holds an earlier date the source itself shows (struck-through or "extended from") |
+| `topics` | | Topic labels of the source, unmapped |
+| `publisher`, `sponsors` | | As the source says |
+| `proceedings` | | URL, or a list of `{year, url}` |
+| `extra` | | Other source fields that may be useful later |
+| `original` | | The source item as it came, for audits |
+
+The adapter keeps the downloaded file as well (`data/raw/edas/rss/<date>.xml`),
+so the raw records can be rebuilt when the adapter improves.
+
+### What EDAS RSS gives
+
+Each item has a title (`ACICST 2027`), a link with the conference id, a
+description and a date. From the description the adapter reads the full name,
+the place, the dates as text and, when written, the paper deadline. EDAS does
+not give the homepage, topics, publisher, tracks or notification and
+camera-ready dates, so those stay empty and are filled by other sources or by
+the review queue. Listings titled `Non-IEEE ...` are kept and the prefix is
+dropped from the acronym.
+
+EDAS and EasyChair are treated as official sources (dates `confirmed`),
+WikiCFP as an aggregator (dates `tentative`). This is set in
+`data/taxonomy/sources.yaml`.
+
+## 2. Public files (read by the website)
+
+Only `id`, `acronym` and `year` are always present. Every other field can be
+`null` or missing and the site shows "No information" instead.
+
+### `index.json`
+
+Loaded when the site opens. One compact entry per edition with the fields of
+plan section 3.1: `series_id`, `name`, `kind`, `parent_id`, `country`,
+`city`, `start`, `end`, `publisher`, `topics`, `rank_latest`, `milestones`,
+`homepage`, `flags`. `demo: true` marks sample data.
+
+- `milestones` holds the main track only, which is what the calendar draws.
+  `time_assumed: true` is added when the source gave a date without a time.
+- `country` and `topics` are `{value, status, method}`. `kind` and `publisher`
+  are plain values here and full `{value, status, method}` objects in the
+  detail file.
+- `country.value` is an ISO 3166-1 alpha-2 code or `ONLINE`.
+
+### `editions/<id>.json`
+
+Loaded when the detail panel opens. Everything in the index entry plus:
+
+- `tracks`: every track with every milestone, each with `label` (source
+  wording), `status`, `time_assumed`, `zone_assumed`, `sources` and `history`.
+- `history`: list of `{kind, old, new, detected_at, source}`. `kind` is
+  `extended` (same source, later date), `moved_earlier`, `changed`,
+  `source_change` (the value changed because a better source arrived, not
+  counted as an extension) or `reported` (the source itself shows the old
+  date). `extended_count` counts only `extended` entries.
+- `sources`: every raw listing merged into the edition, with `ref`
+  (`source:source_id`), URL and fetch time.
+- `rankings`: rank per ranking table with `match` and the matched title.
+- `proceedings`: URLs of earlier years of the series.
+- `provenance`: why a value is unknown or ambiguous (country candidates,
+  corrected city spelling, unmapped source topics).
+- `review`: ids of open review queue entries for this edition.
+
+### `rankings.json` and `topics.json`
+
+`rankings.json` has `sources` (id, label, family, year, `latest`, `loaded`) so
+the filter can be built from data, and `series` with the rank of each series in
+each loaded table. `topics.json` lists the fixed topic ids with English and
+Vietnamese labels from `data/taxonomy/topics.yaml`. Country names come from
+`Intl.DisplayNames` in the browser, so there is no `countries.json`.
+
+## 3. Ids
+
+- Series id: slug of the normalized acronym (`icassp`). When two different
+  series share an acronym, the larger keeps the plain slug and the other gets a
+  short hash (`wcnc-8817`).
+- Edition id: `<series_id>-<year>`.
+- Milestone identity, used for history and for the `.ics` UID:
+  `edition_id + track + type`.
+
+## 4. Review files
+
+- `data/review/queue.json`: every `unknown`, `ambiguous` and
+  `possible_duplicate` value, plus records that could not be parsed. Each
+  entry has a stable `id`, `kind`, `summary`, `override_yaml` (a block to
+  paste into `data/overrides/`), suggestions and `new` (not in the last run).
+- `data/review/quality.md`: the metrics of plan section 4.8.
+- `data/review/issue.md`: body of the "Data review queue" issue.
+- `data/review/coverage.json`: every raw listing must end up published or in
+  the queue. The run fails when one is missing.
+
+## 5. Overrides
+
+YAML lists in `data/overrides/*.yaml`, applied before every automatic rule:
+
+```yaml
+- edition: euspico-2027        # edition id, or a source ref such as edas:36063
+  country: AT
+  city: Vienna
+  topics: [signal-processing]
+  publisher: EURASIP
+  kind: conference
+  parent_id: icassp-2027
+  clear_flags: [test_or_mockup]
+- series: wcnc-8817
+  ranking:
+    ICORE2026: none            # or {acronym: ..., title: ...} or {rank: B}
+- same: [edas:102, wikicfp:9002]
+- different: [edas:102, wikicfp:9002]
+```
+
+## 6. Decisions
+
+- Dates without a time are stored as 23:59 AoE (`-12:00`) with
+  `time_assumed: true`. A time without a zone is stored as AoE with
+  `zone_assumed: true`.
+- A hybrid event with a physical place keeps that country. A purely online
+  event gets `ONLINE`.
+- A city found in several countries stays `ambiguous` unless the homepage
+  domain points to one of them. The domain alone never decides.
+- Two editions that share only a start date are not reported as possible
+  duplicates, because many unrelated events start on the same day.
+- A ranking row matched by acronym alone is accepted only when its title is at
+  least 60% similar to the edition name, so `WCNC` (Wireless Communications
+  and Networking Conference) is not given to a workshop with the same acronym.
+- `kind` defaults to `conference` with method `default` when nothing says
+  workshop.
+- No `predicted` milestones are generated yet.
+- Ranking CSVs in `pipeline/tests/fixtures` are test data only. Real tables go
+  in `data/raw/rankings/<id>.csv`.
