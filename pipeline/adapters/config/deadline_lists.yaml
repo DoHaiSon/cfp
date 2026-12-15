@@ -1,0 +1,40 @@
+# Community-maintained deadline lists on GitHub, read by
+# pipeline/adapters/deadline_lists.py. They are aggregators: their dates are
+# tentative until an official source confirms them.
+#
+# Per source:
+#   url              what one run downloads (one request per source and run)
+#   repo, path       GitHub repository and the folder or file read from it,
+#                    used for the blob links written as source_url
+#   enabled          false skips the source in "fetch all"
+#   min_year_offset  keep editions with year >= current year + this value;
+#                    older editions are history the normalizer does not need
+
+ccfddl:
+  label: CCF Deadlines
+  license: MIT
+  repo: ccfddl/ccf-deadlines
+  path: conference
+  url: https://codeload.github.com/ccfddl/ccf-deadlines/tar.gz/HEAD
+  enabled: true
+  min_year_offset: -1
+
+aideadlines:
+  label: Hugging Face AI Deadlines
+  license: MIT
+  repo: huggingface/ai-deadlines
+  path: src/data/conferences
+  url: https://codeload.github.com/huggingface/ai-deadlines/tar.gz/HEAD
+  enabled: true
+  min_year_offset: -1
+
+secdeadlines:
+  label: Security and Privacy Deadlines
+  # License unconfirmed: the repository has no LICENSE file at master/LICENSE
+  # (HTTP 404 on 2026-12-15). Kept off until the owner decides.
+  license: null
+  repo: sec-deadlines/sec-deadlines.github.io
+  path: _data/conferences.yml
+  url: https://raw.githubusercontent.com/sec-deadlines/sec-deadlines.github.io/master/_data/conferences.yml
+  enabled: false
+  min_year_offset: -1
