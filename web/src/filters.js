@@ -8,6 +8,10 @@
 
 import { continentOf } from "./continents.js";
 import { FLAGS_HIDDEN_BY_DEFAULT, isWorkshop, milestonesOf, statusOf, submissionDates, valueOf } from "./model.js";
+import { makeQueryTest } from "./search.js";
+
+// Kept here so older imports of foldText from filters.js still work.
+export { foldText } from "./search.js";
 
 export const UNKNOWN = "unknown";
 export const UNRANKED = "unranked";
@@ -43,27 +47,6 @@ export function defaultFilters(rankSource = null) {
     extended: false,
     hideFlagged: true,
   };
-}
-
-/**
- * Lower case text without accents, for search.
- *
- * Parameters
- * ----------
- * text
- *     Any text.
- *
- * Returns
- * -------
- * The folded text, so "Hội nghị" and "hoi nghi" compare equal.
- */
-export function foldText(text) {
-  return String(text ?? "")
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/đ/g, "d")
-    .replace(/Đ/g, "D")
-    .toLowerCase();
 }
 
 /**
@@ -160,17 +143,6 @@ export function publisherKey(edition) {
   return valueOf(edition.publisher) || UNKNOWN;
 }
 
-const searchCache = new WeakMap();
-
-function searchText(edition) {
-  let text = searchCache.get(edition);
-  if (text === undefined) {
-    text = foldText(`${edition.acronym ?? ""} ${edition.year ?? ""} ${edition.name ?? ""} ${edition.city ?? ""}`);
-    searchCache.set(edition, text);
-  }
-  return text;
-}
-
 function localDayStart(day) {
   const date = new Date(`${day}T00:00:00`);
   return Number.isNaN(date.getTime()) ? null : date;
@@ -198,7 +170,8 @@ function localDayEnd(day) {
 export function makeMatcher(state, context = {}) {
   const now = context.now || new Date();
   const rankings = context.rankings || null;
-  const words = foldText(state.q).split(/\s+/).filter(Boolean);
+  // Same word rules as the search box (search.js), so both agree.
+  const queryTest = makeQueryTest(state.q);
   const ranks = new Set(state.ranks || []);
   const topics = new Set(state.topics || []);
   const countries = new Set(state.countries || []);
@@ -211,10 +184,7 @@ export function makeMatcher(state, context = {}) {
 
   return (edition) => {
     if (state.hideFlagged && Array.isArray(edition.flags) && edition.flags.some((flag) => hidden.has(flag))) return false;
-    if (words.length) {
-      const text = searchText(edition);
-      if (!words.every((word) => text.includes(word))) return false;
-    }
+    if (queryTest && !queryTest(edition)) return false;
     if (kinds.size && !kinds.has(isWorkshop(edition) ? "workshop" : "conference")) return false;
     if (ranks.size && !ranks.has(rankBucket(rankIn(edition, state.rankSource, rankings)))) return false;
     if (topics.size) {

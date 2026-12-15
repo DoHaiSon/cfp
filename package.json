@@ -5,9 +5,9 @@
   "type": "module",
   "license": "GPL-3.0-or-later",
   "scripts": {
-    "predev": "node scripts/prepare_data.js && node scripts/build_ics.js",
+    "predev": "node scripts/prepare_data.js && node scripts/build_ics.js && node scripts/build_catalog.js",
     "dev": "vite",
-    "prebuild": "node scripts/prepare_data.js && node scripts/build_ics.js",
+    "prebuild": "node scripts/prepare_data.js && node scripts/build_ics.js && node scripts/build_catalog.js",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
