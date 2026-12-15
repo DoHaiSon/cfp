@@ -1,664 +1,662 @@
-Updated 2026-12-15T16:44:21Z.
+Updated 2026-12-15T16:52:41Z.
 
 > [!WARNING]
-> Quality limits crossed: New possible duplicates (283)
+> Quality limits crossed: New possible duplicates (188)
 
-**457** entries in the queue, **395** new since the last run. The full list is in `data/review/queue.json`.
+**782** entries in the queue, **327** new since the last run. The full list is in `data/review/queue.json`.
 
 To fix an entry, add its YAML block to a file in `data/overrides/` in a pull request. The next run applies it and the entry leaves the queue.
 
-### Country ambiguous (34 new)
+### Country ambiguous (23 new)
 
-- aplas-2026: country ambiguous for "Hong Kong SAR, China" (the location names more than one country)
+- acmmm-2027: country ambiguous for "Hong Kong SAR, China" (the location names more than one country)
 
   ```yaml
-  - edition: aplas-2026
+  - edition: acmmm-2027
     country:   # CN, HK
     city: 
   ```
 
-- asiaccs-2027: country ambiguous for "Macau, China" (the location names more than one country)
+- agents4docdata-2027: country ambiguous for "Macau, China" (the location names more than one country)
 
   ```yaml
-  - edition: asiaccs-2027
+  - edition: agents4docdata-2027
     country:   # CN, MO
     city: 
   ```
 
-- asiacrypt-2026: country ambiguous for "Hong Kong, China" (the location names more than one country)
+- aigctrustdetect-2027: country ambiguous for "Macau, China" (the location names more than one country)
 
   ```yaml
-  - edition: asiacrypt-2026
-    country:   # CN, HK
-    city: 
-  ```
-
-- atva-2026: country ambiguous for "Hong Kong SAR, China" (the location names more than one country)
-
-  ```yaml
-  - edition: atva-2026
-    country:   # CN, HK
-    city: 
-  ```
-
-- cgi-2025: country ambiguous for "Hong Kong, China" (the location names more than one country)
-
-  ```yaml
-  - edition: cgi-2025
-    country:   # CN, HK
-    city: 
-  ```
-
-- collaboratecom-2026: country ambiguous for "Hong Kong SAR, China" (the location names more than one country)
-
-  ```yaml
-  - edition: collaboratecom-2026
-    country:   # CN, HK
-    city: 
-  ```
-
-- cvm-2025: country ambiguous for "Hong Kong, China" (the location names more than one country)
-
-  ```yaml
-  - edition: cvm-2025
-    country:   # CN, HK
-    city: 
-  ```
-
-- dai-2026: country ambiguous for "Hong Kong, China" (the location names more than one country)
-
-  ```yaml
-  - edition: dai-2026
-    country:   # CN, HK
-    city: 
-  ```
-
-- fccm-2026: country ambiguous for "Atlanta, Georgia, USA" (the location names more than one country)
-
-  ```yaml
-  - edition: fccm-2026
-    country:   # GE, US
-    city: Atlanta
-  ```
-
-- globecom-2026: country ambiguous for "Macao, China" (the location names more than one country)
-
-  ```yaml
-  - edition: globecom-2026
+  - edition: aigctrustdetect-2027
     country:   # CN, MO
     city: 
   ```
 
-- group-2027: country ambiguous for "St Simons Island, Georgia, USA" (the location names more than one country)
+- bilinglm-2027: country ambiguous for "Macau, China" (the location names more than one country)
 
   ```yaml
-  - edition: group-2027
-    country:   # GE, US
-    city: St Simons Island
-  ```
-
-- iccd-2026: country ambiguous for "Hong Kong SAR, China" (the location names more than one country)
-
-  ```yaml
-  - edition: iccd-2026
-    country:   # CN, HK
-    city: 
-  ```
-
-- iccv-2027: country ambiguous for "Hong Kong, China" (the location names more than one country)
-
-  ```yaml
-  - edition: iccv-2027
-    country:   # CN, HK
-    city: 
-  ```
-
-- icde-2025: country ambiguous for "Hong Kong, China" (the location names more than one country)
-
-  ```yaml
-  - edition: icde-2025
-    country:   # CN, HK
-    city: 
-  ```
-
-- ics-2027: country ambiguous for "Atlanta, Georgia, USA" (the location names more than one country)
-
-  ```yaml
-  - edition: ics-2027
-    country:   # GE, US
-    city: Atlanta
-  ```
-
-- inscrypt-2026: country ambiguous for "Hong Kong SAR, China" (the location names more than one country)
-
-  ```yaml
-  - edition: inscrypt-2026
-    country:   # CN, HK
-    city: 
-  ```
-
-- isbra-2026: country ambiguous for "Macau, China" (the location names more than one country)
-
-  ```yaml
-  - edition: isbra-2026
+  - edition: bilinglm-2027
     country:   # CN, MO
     city: 
   ```
 
-- isca-2027: country ambiguous for "Atlanta, Georgia, USA" (the location names more than one country)
+- cmcl-2027: country ambiguous for "Macau, China" (the location names more than one country)
 
   ```yaml
-  - edition: isca-2027
-    country:   # GE, US
-    city: Atlanta
-  ```
-
-- iwqos-2027: country ambiguous for "Atlanta, Georgia, United States" (the location names more than one country)
-
-  ```yaml
-  - edition: iwqos-2027
-    country:   # GE, US
-    city: Atlanta
-  ```
-
-- kse-2026: country ambiguous for "Kanazawa, Japan" (the location names more than one country)
-
-  ```yaml
-  - edition: kse-2026
-    country:   # JP, VN
-    city: Kanazawa
-  ```
-
-- ksem-2025: country ambiguous for "Macao, China" (the location names more than one country)
-
-  ```yaml
-  - edition: ksem-2025
+  - edition: cmcl-2027
     country:   # CN, MO
     city: 
   ```
 
-- mm-2027: country ambiguous for "Hong Kong SAR, China" (the location names more than one country)
+- coling-2027: country ambiguous for "Macau, China" (the location names more than one country)
 
   ```yaml
-  - edition: mm-2027
-    country:   # CN, HK
-    city: 
-  ```
-
-- mobicom-2025: country ambiguous for "Hong Kong, China" (the location names more than one country)
-
-  ```yaml
-  - edition: mobicom-2025
-    country:   # CN, HK
-    city: 
-  ```
-
-- nlpcc-2026: country ambiguous for "Macau, China" (the location names more than one country)
-
-  ```yaml
-  - edition: nlpcc-2026
+  - edition: coling-2027
     country:   # CN, MO
     city: 
   ```
 
-- nossdav-2026: country ambiguous for "Hong Kong, China" (the location names more than one country)
+- craft-2027: country ambiguous for "Macau, China" (the location names more than one country)
 
   ```yaml
-  - edition: nossdav-2026
+  - edition: craft-2027
+    country:   # CN, MO
+    city: 
+  ```
+
+- emmental-2027: country ambiguous for "Paris" (Paris exists in several countries)
+
+  ```yaml
+  - edition: emmental-2027
+    country:   # FR, US, ZA
+    city: Paris
+  ```
+
+- fata-2027: country ambiguous for "Macau, China" (the location names more than one country)
+
+  ```yaml
+  - edition: fata-2027
+    country:   # CN, MO
+    city: 
+  ```
+
+- flores-2027: country ambiguous for "Macau, China" (the location names more than one country)
+
+  ```yaml
+  - edition: flores-2027
+    country:   # CN, MO
+    city: 
+  ```
+
+- ismo-2027: country ambiguous for "Paris" (Paris exists in several countries)
+
+  ```yaml
+  - edition: ismo-2027
+    country:   # FR, US, ZA
+    city: Paris
+  ```
+
+- lamos-2027: country ambiguous for "Macau, China" (the location names more than one country)
+
+  ```yaml
+  - edition: lamos-2027
+    country:   # CN, MO
+    city: 
+  ```
+
+- llm4ecommerce-2027: country ambiguous for "Hong Kong, China" (the location names more than one country)
+
+  ```yaml
+  - edition: llm4ecommerce-2027
     country:   # CN, HK
     city: 
   ```
 
-- pakdd-2026: country ambiguous for "Hong Kong, China" (the location names more than one country)
+- loresmt-2027: country ambiguous for "Macau, China" (the location names more than one country)
 
   ```yaml
-  - edition: pakdd-2026
-    country:   # CN, HK
+  - edition: loresmt-2027
+    country:   # CN, MO
     city: 
   ```
 
-- pg-2027: country ambiguous for "Hong Kong, China" (the location names more than one country)
+- mellm-2027: country ambiguous for "Macau, China" (the location names more than one country)
 
   ```yaml
-  - edition: pg-2027
-    country:   # CN, HK
+  - edition: mellm-2027
+    country:   # CN, MO
     city: 
   ```
 
-- pldi-2027: country ambiguous for "Atlanta, Georgia, USA" (the location names more than one country)
+- nlp4ecology-2027: country ambiguous for "Macau, China" (the location names more than one country)
 
   ```yaml
-  - edition: pldi-2027
-    country:   # GE, US
-    city: Atlanta
-  ```
-
-- securecomm-2026: country ambiguous for "Lancaster, UK and hybrid" (Lancaster exists in several countries)
-
-  ```yaml
-  - edition: securecomm-2026
-    country:   # GB, US
-    city: Lancaster
-  ```
-
-- siggraphasia-2025: country ambiguous for "Hong Kong, China" (the location names more than one country)
-
-  ```yaml
-  - edition: siggraphasia-2025
-    country:   # CN, HK
+  - edition: nlp4ecology-2027
+    country:   # CN, MO
     city: 
   ```
 
-- sigmetrics-2027: country ambiguous for "Atlanta, Georgia, USA" (the location names more than one country)
+- oracle-2027: country ambiguous for "Athens" (Athens exists in several countries)
 
   ```yaml
-  - edition: sigmetrics-2027
-    country:   # GE, US
-    city: Atlanta
+  - edition: oracle-2027
+    country:   # GR, US
+    city: Athens
   ```
 
-- sigopsatc-2026: country ambiguous for "Hyatt Hotel, Shatin, Hong Kong, China" (the location names more than one country)
+- sam-2027: country ambiguous for "Las Vegas" (Las Vegas exists in several countries)
 
   ```yaml
-  - edition: sigopsatc-2026
-    country:   # CN, HK
-    city: Hyatt Hotel
+  - edition: sam-2027
+    country:   # US, VE
+    city: Las Vegas
   ```
 
-- stoc-2027: country ambiguous for "Atlanta, Georgia, USA" (the location names more than one country)
+- sigtyp-2027: country ambiguous for "Macau, China" (the location names more than one country)
 
   ```yaml
-  - edition: stoc-2027
-    country:   # GE, US
-    city: Atlanta
-  ```
-
-- wine-2026: country ambiguous for "Hong Kong, China" (the location names more than one country)
-
-  ```yaml
-  - edition: wine-2026
-    country:   # CN, HK
+  - edition: sigtyp-2027
+    country:   # CN, MO
     city: 
   ```
 
-### Country unknown (6 new)
-
-- aspdac-2026: country unknown for "Hong Kong Disneyland" (no country or known city in the location)
+- slteval-2027: country ambiguous for "Macau, China" (the location names more than one country)
 
   ```yaml
-  - edition: aspdac-2026
+  - edition: slteval-2027
+    country:   # CN, MO
+    city: 
+  ```
+
+- trustnlp-2027: country ambiguous for "Macau, China" (the location names more than one country)
+
+  ```yaml
+  - edition: trustnlp-2027
+    country:   # CN, MO
+    city: 
+  ```
+
+- userplural-2027: country ambiguous for "Macau, China" (the location names more than one country)
+
+  ```yaml
+  - edition: userplural-2027
+    country:   # CN, MO
+    city: 
+  ```
+
+- wassa-2027: country ambiguous for "Macau, China" (the location names more than one country)
+
+  ```yaml
+  - edition: wassa-2027
+    country:   # CN, MO
+    city: 
+  ```
+
+### Country unknown (9 new)
+
+- advancingsustainablefutures-2026: country unknown for "" (no location given)
+
+  ```yaml
+  - edition: advancingsustainablefutures-2026
     country:   # ?
-    city: Hong Kong Disneyland
+    city: 
   ```
 
-- fc-2026: country unknown for "St. Kitts" (no country or known city in the location (homepage domain suggests AI, not used alone))
+- daseai-2026: country unknown for "N/A" (no location given)
 
   ```yaml
-  - edition: fc-2026
-    country:   # AI
-    city: St. Kitts
-  ```
-
-- jcc-2026: country unknown for "TBD" (no location given)
-
-  ```yaml
-  - edition: jcc-2026
+  - edition: daseai-2026
     country:   # ?
     city: 
   ```
 
-- mobicom-2027: country unknown for "TBD" (no location given)
+- fasal-2027: country unknown for "UMass Amherst" (no country or known city in the location)
 
   ```yaml
-  - edition: mobicom-2027
+  - edition: fasal-2027
     country:   # ?
-    city: 
+    city: UMass Amherst
   ```
 
-- msst-2027: country unknown for "TBD" (no location given)
+- ichi-2027: country unknown for "Washington, D.C." (no country or known city in the location (homepage domain suggests IO, not used alone))
 
   ```yaml
-  - edition: msst-2027
+  - edition: ichi-2027
+    country:   # IO
+    city: D.C
+  ```
+
+- icicip-2027: country unknown for "Vientiane and Luang Prabang" (no country or known city in the location (homepage domain suggests HK, not used alone))
+
+  ```yaml
+  - edition: icicip-2027
+    country:   # HK
+    city: Vientiane and Luang Prabang
+  ```
+
+- igg-2027: country unknown for "University of Enna "Kore" (Siracusa venue)" (no country or known city in the location)
+
+  ```yaml
+  - edition: igg-2027
     country:   # ?
-    city: 
+    city: University of Enna "Kore"
   ```
 
-- pets-2025: country unknown for "Washington, DC and Online" (no country or known city in the location)
+- phystat-2027: country unknown for "Stanford University" (no country or known city in the location)
 
   ```yaml
-  - edition: pets-2025
+  - edition: phystat-2027
     country:   # ?
-    city: DC and Online
+    city: Stanford University
   ```
 
-### Possible duplicate (283 new)
-
-- 3DV (aideadlines:3dv27) and ICCV (ccfddl:iccv27) share only the name signal
+- sepln-2027: country unknown for "distributed" (no country or known city in the location)
 
   ```yaml
-  - same: [aideadlines:3dv27, ccfddl:iccv27]
-  # or, when they are different events:
-  - different: [aideadlines:3dv27, ccfddl:iccv27]
+  - edition: sepln-2027
+    country:   # ?
+    city: distributed
   ```
 
-- AAAI (aideadlines:aaai25) and AISTATS (ccfddl:aistats25) share only the name signal
+- wcmnm-2027: country unknown for "Arizona State University" (no country or known city in the location)
 
   ```yaml
-  - same: [aideadlines:aaai25, ccfddl:aistats25]
-  # or, when they are different events:
-  - different: [aideadlines:aaai25, ccfddl:aistats25]
+  - edition: wcmnm-2027
+    country:   # ?
+    city: Arizona State University
   ```
 
-- AAAI (aideadlines:aaai25) and DAI (ccfddl:dai2025) share only the name signal
+### Possible duplicate (188 new)
+
+- AAAI (aideadlines:aaai27) and CPAIOR (openreview:cpaior.org/CPAIOR/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai25, ccfddl:dai2025]
+  - same: [aideadlines:aaai27, openreview:cpaior.org/CPAIOR/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai25, ccfddl:dai2025]
+  - different: [aideadlines:aaai27, openreview:cpaior.org/CPAIOR/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai25) and ECAI (ccfddl:ecai25) share only the name signal
+- AAAI (aideadlines:aaai27) and MathAI (openreview:mathai.club/MathAI/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai25, ccfddl:ecai25]
+  - same: [aideadlines:aaai27, openreview:mathai.club/MathAI/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai25, ccfddl:ecai25]
+  - different: [aideadlines:aaai27, openreview:mathai.club/MathAI/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai25) and EvoMUSART (ccfddl:evomusart25) share only the name signal
+- AAAI (aideadlines:aaai27) and UAI (openreview:auai.org/UAI/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai25, ccfddl:evomusart25]
+  - same: [aideadlines:aaai27, openreview:auai.org/UAI/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai25, ccfddl:evomusart25]
+  - different: [aideadlines:aaai27, openreview:auai.org/UAI/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai25) and IJCAI (ccfddl:ijcai25) share only the name signal
+- AAAI (ccfddl:aaai27) and CPAIOR (openreview:cpaior.org/CPAIOR/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai25, ccfddl:ijcai25]
+  - same: [ccfddl:aaai27, openreview:cpaior.org/CPAIOR/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai25, ccfddl:ijcai25]
+  - different: [ccfddl:aaai27, openreview:cpaior.org/CPAIOR/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai25) and PRICAI (ccfddl:pricai2025) share only the name signal
+- AAAI (ccfddl:aaai27) and MathAI (openreview:mathai.club/MathAI/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai25, ccfddl:pricai2025]
+  - same: [ccfddl:aaai27, openreview:mathai.club/MathAI/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai25, ccfddl:pricai2025]
+  - different: [ccfddl:aaai27, openreview:mathai.club/MathAI/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai25) and UAI (ccfddl:uai25) share only the name signal
+- AAAI (ccfddl:aaai27) and UAI (openreview:auai.org/UAI/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai25, ccfddl:uai25]
+  - same: [ccfddl:aaai27, openreview:auai.org/UAI/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai25, ccfddl:uai25]
+  - different: [ccfddl:aaai27, openreview:auai.org/UAI/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai26) and AISTATS (ccfddl:aistats26) share only the name signal
+- ACM MM (ccfddl:mm27) and MIPR (openreview:IEEE.org/MIPR/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai26, ccfddl:aistats26]
+  - same: [ccfddl:mm27, openreview:IEEE.org/MIPR/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai26, ccfddl:aistats26]
+  - different: [ccfddl:mm27, openreview:IEEE.org/MIPR/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai26) and CICAI (ccfddl:cicai26) share only the name signal
+- AECT (edas:34482) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai26, ccfddl:cicai26]
+  - same: [edas:34482, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai26, ccfddl:cicai26]
+  - different: [edas:34482, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai26) and DAI (ccfddl:dai2026) share only the name signal
+- AEIT HVDC (edas:35979) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai26, ccfddl:dai2026]
+  - same: [edas:35979, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai26, ccfddl:dai2026]
+  - different: [edas:35979, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai26) and ECAI (ccfddl:ecai26) share only the name signal
+- AIMCO-MED (edas:35915) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai26, ccfddl:ecai26]
+  - same: [edas:35915, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai26, ccfddl:ecai26]
+  - different: [edas:35915, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai26) and EvoMUSART (ccfddl:evomusart26) share only the name signal
+- AIMCO-MED (official:aimcomed-2027) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai26, ccfddl:evomusart26]
+  - same: [official:aimcomed-2027, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai26, ccfddl:evomusart26]
+  - different: [official:aimcomed-2027, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai26) and IJCAI (ccfddl:ijcai26) share only the name signal
+- AINA (edas:35435) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai26, ccfddl:ijcai26]
+  - same: [edas:35435, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai26, ccfddl:ijcai26]
+  - different: [edas:35435, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai26) and PRICAI (ccfddl:pricai2026) share only the name signal
+- AIRoSIP (edas:36047) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai26, ccfddl:pricai2026]
+  - same: [edas:36047, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai26, ccfddl:pricai2026]
+  - different: [edas:36047, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai26) and UAI (ccfddl:uai26) share only the name signal
+- AISTATS (ccfddl:aistats27) and CPAIOR (openreview:cpaior.org/CPAIOR/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai26, ccfddl:uai26]
+  - same: [ccfddl:aistats27, openreview:cpaior.org/CPAIOR/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai26, ccfddl:uai26]
+  - different: [ccfddl:aistats27, openreview:cpaior.org/CPAIOR/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai27) and AIRoSIP (edas:36047) share only the name signal
+- AORORA (edas:35237) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai27, edas:36047]
+  - same: [edas:35237, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai27, edas:36047]
+  - different: [edas:35237, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai27) and AISTATS (ccfddl:aistats27) share only the name signal
+- BIS (ccfddl:bis2027) and NLDB (openreview:NLDB/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai27, ccfddl:aistats27]
+  - same: [ccfddl:bis2027, openreview:NLDB/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai27, ccfddl:aistats27]
+  - different: [ccfddl:bis2027, openreview:NLDB/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai27) and DEMOcon (edas:35970) share only the name signal
+- BalkanCom (edas:36004) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai27, edas:35970]
+  - same: [edas:36004, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai27, edas:35970]
+  - different: [edas:36004, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai27) and ECAI (ccfddl:ecai27) share only the name signal
+- BalkanCom (official:balkancom-2027) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai27, ccfddl:ecai27]
+  - same: [official:balkancom-2027, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai27, ccfddl:ecai27]
+  - different: [official:balkancom-2027, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai27) and EvoMUSART (ccfddl:evomusart27) share only the name signal
+- BioSMART (edas:36062) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai27, ccfddl:evomusart27]
+  - same: [edas:36062, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai27, ccfddl:evomusart27]
+  - different: [edas:36062, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai27) and ICAIB (edas:35580) share only the name signal
+- BlackSeaCom (edas:35780) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai27, edas:35580]
+  - same: [edas:35780, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai27, edas:35580]
+  - different: [edas:35780, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai27) and ICAIIC (edas:35066) share only the name signal
+- CC (ccfddl:cc27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal
 
   ```yaml
-  - same: [aideadlines:aaai27, edas:35066]
+  - same: [ccfddl:cc27, openreview:ACM.org/AIware/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai27, edas:35066]
+  - different: [ccfddl:cc27, openreview:ACM.org/AIware/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai27) and ICAIIC (official:icaiic-2027) share only the name signal
+- CCCI (edas:35873) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai27, official:icaiic-2027]
+  - same: [edas:35873, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai27, official:icaiic-2027]
+  - different: [edas:35873, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai27) and IJCAI (ccfddl:ijcai27) share only the name signal
+- CICN (edas:35832) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai27, ccfddl:ijcai27]
+  - same: [edas:35832, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai27, ccfddl:ijcai27]
+  - different: [edas:35832, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (aideadlines:aaai27) and UAI (ccfddl:uai27) share only the name signal
+- CISIS (edas:35681) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aaai27, ccfddl:uai27]
+  - same: [edas:35681, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aaai27, ccfddl:uai27]
+  - different: [edas:35681, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (ccfddl:aaai27) and AIRoSIP (edas:36047) share only the name signal
+- CONCAPAN (edas:35882) and ICDL (openreview:IEEE.org/ICDL/2027/Conference) share only the host signal
 
   ```yaml
-  - same: [ccfddl:aaai27, edas:36047]
+  - same: [edas:35882, openreview:IEEE.org/ICDL/2027/Conference]
   # or, when they are different events:
-  - different: [ccfddl:aaai27, edas:36047]
+  - different: [edas:35882, openreview:IEEE.org/ICDL/2027/Conference]
   ```
 
-- AAAI (ccfddl:aaai27) and DEMOcon (edas:35970) share only the name signal
+- COSITE (edas:36019) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [ccfddl:aaai27, edas:35970]
+  - same: [edas:36019, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [ccfddl:aaai27, edas:35970]
+  - different: [edas:36019, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (ccfddl:aaai27) and ICAIB (edas:35580) share only the name signal
+- CSNT (edas:35561) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [ccfddl:aaai27, edas:35580]
+  - same: [edas:35561, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [ccfddl:aaai27, edas:35580]
+  - different: [edas:35561, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (ccfddl:aaai27) and ICAIIC (edas:35066) share only the name signal
+- CSNT (official:csnt-2027) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [ccfddl:aaai27, edas:35066]
+  - same: [official:csnt-2027, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [ccfddl:aaai27, edas:35066]
+  - different: [official:csnt-2027, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAAI (ccfddl:aaai27) and ICAIIC (official:icaiic-2027) share only the name signal
+- Conf-IRM (edas:35940) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [ccfddl:aaai27, official:icaiic-2027]
+  - same: [edas:35940, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [ccfddl:aaai27, official:icaiic-2027]
+  - different: [edas:35940, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAMAS (aideadlines:aamas25) and ITC (ccfddl:itc2025) share only the name signal
+- DASET (edas:35976) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aamas25, ccfddl:itc2025]
+  - same: [edas:35976, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aamas25, ccfddl:itc2025]
+  - different: [edas:35976, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAMAS (aideadlines:aamas26) and ISSRE (ccfddl:issre26) share only the host signal
+- DEMOcon (edas:35970) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aamas26, ccfddl:issre26]
+  - same: [edas:35970, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aamas26, ccfddl:issre26]
+  - different: [edas:35970, openreview:AI4X.cc/2027/Conference]
   ```
 
-- AAMAS (aideadlines:aamas26) and ITC (ccfddl:itc2026) share only the name signal
+- EAAOP-8 (edas:34445) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:aamas26, ccfddl:itc2026]
+  - same: [edas:34445, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:aamas26, ccfddl:itc2026]
+  - different: [edas:34445, openreview:AI4X.cc/2027/Conference]
   ```
 
-- ACL (aideadlines:acl25) and NAACL (ccfddl:naacl25) share only the name signal
+- EAAOP-8 (official:eaaop8-2027) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:acl25, ccfddl:naacl25]
+  - same: [official:eaaop8-2027, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:acl25, ccfddl:naacl25]
+  - different: [official:eaaop8-2027, openreview:AI4X.cc/2027/Conference]
   ```
 
-- ACL (aideadlines:acl26) and EACL (ccfddl:eacl26) share only the name signal
+- EACL (ccfddl:eacl27) and EACL (openreview:eacl.org/EACL/2027/INFW) share only the acronym_year signal
 
   ```yaml
-  - same: [aideadlines:acl26, ccfddl:eacl26]
+  - same: [ccfddl:eacl27, openreview:eacl.org/EACL/2027/INFW]
   # or, when they are different events:
-  - different: [aideadlines:acl26, ccfddl:eacl26]
+  - different: [ccfddl:eacl27, openreview:eacl.org/EACL/2027/INFW]
   ```
 
-- ACM MM (aideadlines:acm25) and ICMR (ccfddl:icmr25) share only the name signal
+- EASE (ccfddl:ease27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal
 
   ```yaml
-  - same: [aideadlines:acm25, ccfddl:icmr25]
+  - same: [ccfddl:ease27, openreview:ACM.org/AIware/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:acm25, ccfddl:icmr25]
+  - different: [ccfddl:ease27, openreview:ACM.org/AIware/2027/Conference]
   ```
 
-- ACM MM (aideadlines:acm25) and IH&MMSec (ccfddl:ih&mmsec25) share only the name signal
+- ECTI DAMT and NCON (edas:35636) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:acm25, ccfddl:ih&mmsec25]
+  - same: [edas:35636, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:acm25, ccfddl:ih&mmsec25]
+  - different: [edas:35636, openreview:AI4X.cc/2027/Conference]
   ```
 
-- ACM MM (aideadlines:acm25) and MMAsia (ccfddl:mmasia25) share only the name signal
+- ECTI-CON (edas:36030) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:acm25, ccfddl:mmasia25]
+  - same: [edas:36030, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:acm25, ccfddl:mmasia25]
+  - different: [edas:36030, openreview:AI4X.cc/2027/Conference]
   ```
 
-- ACM MM (aideadlines:acm25) and MMSys (ccfddl:mmsys25) share only the name signal
+- EECSI (edas:36033) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
   ```yaml
-  - same: [aideadlines:acm25, ccfddl:mmsys25]
+  - same: [edas:36033, openreview:AI4X.cc/2027/Conference]
   # or, when they are different events:
-  - different: [aideadlines:acm25, ccfddl:mmsys25]
+  - different: [edas:36033, openreview:AI4X.cc/2027/Conference]
   ```
 
-### Publisher ambiguous (21 new)
+- EIDT (edas:36003) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
-### Rank ambiguous (12 new)
+  ```yaml
+  - same: [edas:36003, openreview:AI4X.cc/2027/Conference]
+  # or, when they are different events:
+  - different: [edas:36003, openreview:AI4X.cc/2027/Conference]
+  ```
 
-### Source topic unmapped (22 new)
+- EIER (edas:36012) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
 
-### Topics unknown (17 new)
+  ```yaml
+  - same: [edas:36012, openreview:AI4X.cc/2027/Conference]
+  # or, when they are different events:
+  - different: [edas:36012, openreview:AI4X.cc/2027/Conference]
+  ```
 
-…and 315 more new entries in `data/review/queue.json`.
+- ETECOM (edas:36060) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+
+  ```yaml
+  - same: [edas:36060, openreview:AI4X.cc/2027/Conference]
+  # or, when they are different events:
+  - different: [edas:36060, openreview:AI4X.cc/2027/Conference]
+  ```
+
+- GECA (edas:35642) and ICDL (openreview:IEEE.org/ICDL/2027/Conference) share only the host signal
+
+  ```yaml
+  - same: [edas:35642, openreview:IEEE.org/ICDL/2027/Conference]
+  # or, when they are different events:
+  - different: [edas:35642, openreview:IEEE.org/ICDL/2027/Conference]
+  ```
+
+- GECA (official:geca-2027) and ICDL (openreview:IEEE.org/ICDL/2027/Conference) share only the host signal
+
+  ```yaml
+  - same: [official:geca-2027, openreview:IEEE.org/ICDL/2027/Conference]
+  # or, when they are different events:
+  - different: [official:geca-2027, openreview:IEEE.org/ICDL/2027/Conference]
+  ```
+
+- HPCA (ccfddl:hpca27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal
+
+  ```yaml
+  - same: [ccfddl:hpca27, openreview:ACM.org/AIware/2027/Conference]
+  # or, when they are different events:
+  - different: [ccfddl:hpca27, openreview:ACM.org/AIware/2027/Conference]
+  ```
+
+- I2MTC (edas:35663) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+
+  ```yaml
+  - same: [edas:35663, openreview:AI4X.cc/2027/Conference]
+  # or, when they are different events:
+  - different: [edas:35663, openreview:AI4X.cc/2027/Conference]
+  ```
+
+- I2MTC (official:i2mtc-2027) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+
+  ```yaml
+  - same: [official:i2mtc-2027, openreview:AI4X.cc/2027/Conference]
+  # or, when they are different events:
+  - different: [official:i2mtc-2027, openreview:AI4X.cc/2027/Conference]
+  ```
+
+- IAAA (edas:36002) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+
+  ```yaml
+  - same: [edas:36002, openreview:AI4X.cc/2027/Conference]
+  # or, when they are different events:
+  - different: [edas:36002, openreview:AI4X.cc/2027/Conference]
+  ```
+
+- IAICT (edas:35973) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+
+  ```yaml
+  - same: [edas:35973, openreview:AI4X.cc/2027/Conference]
+  # or, when they are different events:
+  - different: [edas:35973, openreview:AI4X.cc/2027/Conference]
+  ```
+
+### Publisher ambiguous (1 new)
+
+### Rank ambiguous (16 new)
+
+### Topics unknown (90 new)
+
+…and 247 more new entries in `data/review/queue.json`.

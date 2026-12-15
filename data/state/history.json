@@ -53,7 +53,7 @@
       }
     ]
   },
-  "aaai-2027": {
+  "aaai-534c-2027": {
     "main/other": [
       {
         "detected_at": "2026-12-15T16:31:13Z",
@@ -84,7 +84,7 @@
       }
     ]
   },
-  "aamas-2027": {
+  "aamas-392c-2027": {
     "main/rebuttal": [
       {
         "detected_at": "2026-12-15T16:31:13Z",
@@ -181,6 +181,17 @@
         "new": "2025-11-23T23:59:59-12:00",
         "old": "2025-11-17T23:59:59-12:00",
         "source": "aideadlines"
+      }
+    ]
+  },
+  "argmining-2027": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T16:31:08Z",
+        "kind": "extended",
+        "new": "2026-12-23T11:59:00+00:00",
+        "old": "2026-12-16T11:59:00+00:00",
+        "source": "openreview"
       }
     ]
   },
@@ -1086,6 +1097,17 @@
       }
     ]
   },
+  "ichi-2027": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T16:31:08Z",
+        "kind": "extended",
+        "new": "2027-01-31T08:00:00+00:00",
+        "old": "2026-10-15T11:59:00+00:00",
+        "source": "openreview"
+      }
+    ]
+  },
   "iclr-2026": {
     "main/other": [
       {
@@ -1477,6 +1499,17 @@
       }
     ]
   },
+  "multidems-2027": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T16:31:08Z",
+        "kind": "extended",
+        "new": "2027-01-16T11:59:00+00:00",
+        "old": "2026-12-24T11:59:00+00:00",
+        "source": "openreview"
+      }
+    ]
+  },
   "networking-a9a7-2027": {
     "earliest track/submission": [
       {
@@ -1811,6 +1844,40 @@
       }
     ]
   },
+  "webandthecity-2027": {
+    "main/rebuttal": [
+      {
+        "detected_at": "2026-12-15T16:31:13Z",
+        "kind": "source_change",
+        "new": "2026-12-21T00:00:00-12:00",
+        "old": "2026-12-20T23:59:59-12:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-15T16:31:13Z",
+        "kind": "extended",
+        "new": "2026-12-31T23:59:59-12:00",
+        "old": "2026-12-21T00:00:00-12:00",
+        "source": "aideadlines"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T16:31:08Z",
+        "kind": "extended",
+        "new": "2027-01-05T11:59:00+00:00",
+        "old": "2027-01-04T00:00:00+00:00",
+        "source": "openreview"
+      },
+      {
+        "detected_at": "2026-12-15T16:31:08Z",
+        "kind": "moved_earlier",
+        "new": "2027-01-04T00:00:00+00:00",
+        "old": "2027-01-05T11:59:00+00:00",
+        "source": "openreview"
+      }
+    ]
+  },
   "wistp-2027": {
     "main/camera_ready": [
       {
@@ -1930,31 +1997,13 @@
       }
     ]
   },
-  "www-2026": {
+  "www-5e87-2026": {
     "main/rebuttal": [
       {
         "detected_at": "2026-12-15T16:31:13Z",
         "kind": "extended",
         "new": "2025-12-01T23:59:59-12:00",
         "old": "2025-11-24T00:00:00-12:00",
-        "source": "aideadlines"
-      }
-    ]
-  },
-  "www-2027": {
-    "main/rebuttal": [
-      {
-        "detected_at": "2026-12-15T16:31:13Z",
-        "kind": "source_change",
-        "new": "2026-12-21T00:00:00-12:00",
-        "old": "2026-12-20T23:59:59-12:00",
-        "source": "aideadlines"
-      },
-      {
-        "detected_at": "2026-12-15T16:31:13Z",
-        "kind": "extended",
-        "new": "2026-12-31T23:59:59-12:00",
-        "old": "2026-12-21T00:00:00-12:00",
         "source": "aideadlines"
       }
     ]
