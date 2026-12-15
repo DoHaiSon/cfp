@@ -1,0 +1,91 @@
+{
+ "acronym": "PLACE",
+ "city": "Hà Nội",
+ "country": {
+  "method": "text_country",
+  "status": "resolved",
+  "value": "VN"
+ },
+ "end": "2027-05-07",
+ "flags": [
+  "placeholder_deadline",
+  "deadline_after_event"
+ ],
+ "homepage": null,
+ "id": "placeholder-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2037-12-31T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "submission"
+  }
+ ],
+ "name": "Conference with a placeholder deadline",
+ "parent_id": null,
+ "proceedings": [],
+ "publisher": null,
+ "rank_latest": {
+  "match": "none",
+  "rank": null,
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "ICORE2026": {
+   "match": "none",
+   "rank": null,
+   "title": "Conference with a placeholder deadline"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "placeholder",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:placeholder-2027",
+   "source": "easychair",
+   "source_id": "placeholder-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-05-05",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "software-engineering"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2037-12-31T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

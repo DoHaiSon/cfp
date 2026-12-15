@@ -1,0 +1,84 @@
+{
+ "acronym": "OWS",
+ "city": null,
+ "country": {
+  "method": "keyword",
+  "status": "resolved",
+  "value": "ONLINE"
+ },
+ "end": "2027-02-11",
+ "flags": [],
+ "homepage": "https://example.org/ows",
+ "id": "orphan-ws-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "workshop"
+ },
+ "milestones": [
+  {
+   "at": "2026-12-28T23:59:00+07:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "submission"
+  }
+ ],
+ "name": "Workshop với tên tiếng Việt: Xử lý tín hiệu & học sâu \"đặc biệt\" <test>",
+ "parent_id": null,
+ "proceedings": [],
+ "publisher": null,
+ "rank_latest": null,
+ "rankings": {
+  "ICORE2026": {
+   "match": "none",
+   "rank": null,
+   "title": "Workshop với tên tiếng Việt: Xử lý tín hiệu & học sâu \"đặc biệt\" <test>"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "orphan-ws",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:orphan-ws-2027",
+   "source": "easychair",
+   "source_id": "orphan-ws-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-02-10",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "signal-processing"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2026-12-28T23:59:00+07:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": false,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

@@ -1,0 +1,214 @@
+{
+ "acronym": "ACL",
+ "city": "Paris",
+ "country": {
+  "method": "text_country",
+  "status": "resolved",
+  "value": "FR"
+ },
+ "end": "2027-02-15",
+ "flags": [],
+ "homepage": "https://acl2027.example.org/",
+ "id": "acl-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2026-09-11T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "abstract"
+  },
+  {
+   "at": "2026-10-02T23:59:00-12:00",
+   "extended_count": 2,
+   "status": "confirmed",
+   "track": "main",
+   "type": "submission"
+  },
+  {
+   "at": "2027-01-06T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "notification"
+  },
+  {
+   "at": "2027-01-21T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "camera_ready"
+  },
+  {
+   "at": "2027-01-26T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "registration"
+  }
+ ],
+ "name": "Annual Meeting of the Association for Computational Linguistics",
+ "parent_id": null,
+ "proceedings": [],
+ "publisher": null,
+ "rank_latest": {
+  "match": "exact_acronym",
+  "rank": "Unranked",
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "CORE2021": {
+   "match": "none",
+   "rank": null,
+   "title": "Annual Meeting of the Association for Computational Linguistics"
+  },
+  "CORE2023": {
+   "match": "exact_acronym",
+   "rank": "A*",
+   "title": "Annual Meeting of the Association for Computational Linguistics"
+  },
+  "ICORE2026": {
+   "match": "exact_acronym",
+   "rank": "Unranked",
+   "title": "Annual Meeting of the Association for Computational Linguistics"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "acl",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:acl-2027",
+   "source": "easychair",
+   "source_id": "acl-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-02-15",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "computer-vision",
+   "control"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2026-09-11T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Abstract",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "abstract",
+     "zone_assumed": false
+    },
+    {
+     "at": "2026-10-02T23:59:00-12:00",
+     "extended_count": 2,
+     "history": [
+      {
+       "detected_at": "2026-11-01T03:00:00Z",
+       "kind": "extended",
+       "new": "2026-09-25T23:59:00-12:00",
+       "old": "2026-09-18T23:59:00-12:00",
+       "source": "easychair"
+      },
+      {
+       "detected_at": "2026-12-02T03:00:00Z",
+       "kind": "extended",
+       "new": "2026-10-02T23:59:00-12:00",
+       "old": "2026-09-25T23:59:00-12:00",
+       "source": "easychair"
+      }
+     ],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-01-06T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Notification",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "notification",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-01-21T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Camera ready",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "camera_ready",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-01-26T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Registration",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "registration",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

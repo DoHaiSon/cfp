@@ -1,0 +1,70 @@
+{
+ "acronym": "NUL",
+ "city": null,
+ "country": null,
+ "end": null,
+ "flags": null,
+ "homepage": null,
+ "id": "nulls-2027",
+ "kind": null,
+ "milestones": [
+  {
+   "at": null,
+   "extended_count": 0,
+   "status": "tbd",
+   "track": "main",
+   "type": "submission"
+  }
+ ],
+ "name": null,
+ "parent_id": null,
+ "proceedings": [],
+ "publisher": null,
+ "rank_latest": null,
+ "rankings": {
+  "ICORE2026": {
+   "match": "none",
+   "rank": null,
+   "title": null
+  }
+ },
+ "schema_version": 1,
+ "series_id": "nulls",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:nulls-2027",
+   "source": "easychair",
+   "source_id": "nulls-2027",
+   "url": null
+  }
+ ],
+ "start": null,
+ "topics": null,
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": null,
+     "extended_count": 0,
+     "history": [],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tbd",
+     "time_assumed": false,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

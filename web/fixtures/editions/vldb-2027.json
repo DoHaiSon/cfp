@@ -1,0 +1,208 @@
+{
+ "acronym": "VLDB",
+ "city": "San Diego",
+ "country": {
+  "method": "city_table",
+  "status": "resolved",
+  "value": "US"
+ },
+ "end": "2027-05-29",
+ "flags": [],
+ "homepage": "https://vldb2027.example.org/",
+ "id": "vldb-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2027-01-18T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "predicted",
+   "track": "main",
+   "type": "abstract"
+  },
+  {
+   "at": "2027-01-25T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "predicted",
+   "track": "main",
+   "type": "submission"
+  },
+  {
+   "at": "2027-04-15T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "predicted",
+   "track": "main",
+   "type": "notification"
+  },
+  {
+   "at": "2027-04-30T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "predicted",
+   "track": "main",
+   "type": "camera_ready"
+  },
+  {
+   "at": null,
+   "extended_count": 0,
+   "status": "tbd",
+   "track": "main",
+   "type": "registration"
+  }
+ ],
+ "name": "International Conference on Very Large Data Bases",
+ "parent_id": null,
+ "proceedings": [
+  {
+   "url": "https://example.org/proceedings/vldb/2026",
+   "year": 2026
+  }
+ ],
+ "publisher": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": "IEEE"
+ },
+ "rank_latest": {
+  "match": "exact_acronym",
+  "rank": "A*",
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "CORE2021": {
+   "match": "none",
+   "rank": null,
+   "title": "International Conference on Very Large Data Bases"
+  },
+  "CORE2023": {
+   "match": "exact_acronym",
+   "rank": "A",
+   "title": "International Conference on Very Large Data Bases"
+  },
+  "ICORE2026": {
+   "match": "exact_acronym",
+   "rank": "A*",
+   "title": "International Conference on Very Large Data Bases"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "vldb",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:vldb-2027",
+   "source": "easychair",
+   "source_id": "vldb-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-05-25",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "computer-vision",
+   "networking"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2027-01-18T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Abstract",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "predicted",
+     "time_assumed": true,
+     "track": "main",
+     "type": "abstract",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-01-25T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "predicted",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-04-15T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Notification",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "predicted",
+     "time_assumed": true,
+     "track": "main",
+     "type": "notification",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-04-30T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Camera ready",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "predicted",
+     "time_assumed": true,
+     "track": "main",
+     "type": "camera_ready",
+     "zone_assumed": false
+    },
+    {
+     "at": null,
+     "extended_count": 0,
+     "history": [],
+     "label": "Registration",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tbd",
+     "time_assumed": false,
+     "track": "main",
+     "type": "registration",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

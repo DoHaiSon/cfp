@@ -1,0 +1,232 @@
+{
+ "acronym": "CVPR",
+ "city": "Toronto",
+ "country": {
+  "method": "city_table",
+  "status": "resolved",
+  "value": "CA"
+ },
+ "end": "2027-01-22",
+ "flags": [],
+ "homepage": "https://cvpr2027.example.org/",
+ "id": "cvpr-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2026-10-14T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "abstract"
+  },
+  {
+   "at": "2026-10-21T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "submission"
+  },
+  {
+   "at": "2026-11-25T17:00:00+00:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "rebuttal"
+  },
+  {
+   "at": "2026-12-10T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "notification"
+  },
+  {
+   "at": "2026-12-25T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "camera_ready"
+  },
+  {
+   "at": "2026-12-30T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "registration"
+  }
+ ],
+ "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+ "parent_id": null,
+ "proceedings": [
+  {
+   "url": "https://example.org/proceedings/cvpr/2026",
+   "year": 2026
+  }
+ ],
+ "publisher": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": "ACM"
+ },
+ "rank_latest": {
+  "match": "exact_acronym",
+  "rank": "A",
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "CORE2021": {
+   "match": "none",
+   "rank": null,
+   "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+  },
+  "CORE2023": {
+   "match": "exact_acronym",
+   "rank": "B",
+   "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+  },
+  "ICORE2026": {
+   "match": "exact_acronym",
+   "rank": "A",
+   "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "cvpr",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:cvpr-2027",
+   "source": "easychair",
+   "source_id": "cvpr-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-01-19",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "speech"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2026-10-14T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Abstract",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "abstract",
+     "zone_assumed": false
+    },
+    {
+     "at": "2026-10-21T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    },
+    {
+     "at": "2026-11-25T17:00:00+00:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Rebuttal",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": false,
+     "track": "main",
+     "type": "rebuttal",
+     "zone_assumed": false
+    },
+    {
+     "at": "2026-12-10T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Notification",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "notification",
+     "zone_assumed": false
+    },
+    {
+     "at": "2026-12-25T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Camera ready",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "camera_ready",
+     "zone_assumed": false
+    },
+    {
+     "at": "2026-12-30T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Registration",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "registration",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

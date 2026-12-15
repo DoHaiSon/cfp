@@ -1,0 +1,209 @@
+{
+ "acronym": "RIVF",
+ "city": "Singapore",
+ "country": {
+  "method": "text_country",
+  "status": "resolved",
+  "value": "SG"
+ },
+ "end": "2027-07-29",
+ "flags": [],
+ "homepage": "https://rivf2027.example.org/",
+ "id": "rivf-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2027-02-20T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "abstract"
+  },
+  {
+   "at": "2027-02-27T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "submission"
+  },
+  {
+   "at": "2027-06-17T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "notification"
+  },
+  {
+   "at": "2027-07-02T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "camera_ready"
+  },
+  {
+   "at": "2027-07-07T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "registration"
+  }
+ ],
+ "name": "International Conference on Computing and Communication Technologies",
+ "parent_id": null,
+ "proceedings": [
+  {
+   "url": "https://example.org/proceedings/rivf/2026",
+   "year": 2026
+  }
+ ],
+ "publisher": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": "Springer"
+ },
+ "rank_latest": {
+  "match": "exact_acronym",
+  "rank": "B",
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "CORE2021": {
+   "match": "none",
+   "rank": null,
+   "title": "International Conference on Computing and Communication Technologies"
+  },
+  "CORE2023": {
+   "match": "exact_acronym",
+   "rank": "C",
+   "title": "International Conference on Computing and Communication Technologies"
+  },
+  "ICORE2026": {
+   "match": "exact_acronym",
+   "rank": "B",
+   "title": "International Conference on Computing and Communication Technologies"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "rivf",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:rivf-2027",
+   "source": "easychair",
+   "source_id": "rivf-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-07-27",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "communications",
+   "computer-vision",
+   "wireless"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2027-02-20T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Abstract",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "abstract",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-02-27T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-06-17T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Notification",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "notification",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-07-02T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Camera ready",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "camera_ready",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-07-07T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Registration",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "registration",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

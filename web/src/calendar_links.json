@@ -1,0 +1,15 @@
+{
+  "_note": "Microsoft has no documented link for adding an event and has changed it before (in 2023 /calendar/0/deeplink/compose stopped working and /calendar/action/compose replaced it). Change the templates here when that happens.",
+  "google": {
+    "base": "https://calendar.google.com/calendar/render",
+    "params": {"action": "TEMPLATE", "text": "{title}", "dates": "{dates}", "details": "{details}", "location": "{location}"}
+  },
+  "outlook_personal": {
+    "base": "https://outlook.live.com/calendar/0/action/compose",
+    "params": {"path": "/calendar/action/compose", "rru": "addevent", "subject": "{title}", "body": "{details}", "location": "{location}", "startdt": "{start}", "enddt": "{end}", "allday": "{allday}"}
+  },
+  "outlook_work": {
+    "base": "https://outlook.office.com/calendar/0/action/compose",
+    "params": {"path": "/calendar/action/compose", "rru": "addevent", "subject": "{title}", "body": "{details}", "location": "{location}", "startdt": "{start}", "enddt": "{end}", "allday": "{allday}"}
+  }
+}

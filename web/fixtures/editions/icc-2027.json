@@ -1,0 +1,231 @@
+{
+ "acronym": "ICC",
+ "city": "Bengaluru",
+ "country": {
+  "method": "text_country",
+  "status": "resolved",
+  "value": "IN"
+ },
+ "end": "2027-03-23",
+ "flags": [],
+ "homepage": "https://icc2027.example.org/",
+ "id": "icc-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2026-10-17T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "abstract"
+  },
+  {
+   "at": "2026-11-14T23:59:00-12:00",
+   "extended_count": 3,
+   "status": "confirmed",
+   "track": "main",
+   "type": "submission"
+  },
+  {
+   "at": "2027-02-11T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "notification"
+  },
+  {
+   "at": "2027-02-26T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "camera_ready"
+  },
+  {
+   "at": "2027-03-03T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "registration"
+  }
+ ],
+ "name": "IEEE International Conference on Communications",
+ "parent_id": null,
+ "proceedings": [
+  {
+   "url": "https://example.org/proceedings/icc/2026",
+   "year": 2026
+  }
+ ],
+ "publisher": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": "IFIP"
+ },
+ "rank_latest": {
+  "match": "exact_acronym",
+  "rank": "C",
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "CORE2021": {
+   "match": "none",
+   "rank": null,
+   "title": "IEEE International Conference on Communications"
+  },
+  "CORE2023": {
+   "match": "exact_acronym",
+   "rank": "Unranked",
+   "title": "IEEE International Conference on Communications"
+  },
+  "ICORE2026": {
+   "match": "exact_acronym",
+   "rank": "C",
+   "title": "IEEE International Conference on Communications"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "icc",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:icc-2027",
+   "source": "easychair",
+   "source_id": "icc-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-03-23",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "natural-language-processing",
+   "security",
+   "theory"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2026-10-17T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Abstract",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "abstract",
+     "zone_assumed": false
+    },
+    {
+     "at": "2026-11-14T23:59:00-12:00",
+     "extended_count": 3,
+     "history": [
+      {
+       "detected_at": "2026-11-01T03:00:00Z",
+       "kind": "extended",
+       "new": "2026-10-31T23:59:00-12:00",
+       "old": "2026-10-24T23:59:00-12:00",
+       "source": "easychair"
+      },
+      {
+       "detected_at": "2026-12-02T03:00:00Z",
+       "kind": "extended",
+       "new": "2026-11-07T23:59:00-12:00",
+       "old": "2026-10-31T23:59:00-12:00",
+       "source": "easychair"
+      },
+      {
+       "detected_at": "2026-11-03T03:00:00Z",
+       "kind": "extended",
+       "new": "2026-11-14T23:59:00-12:00",
+       "old": "2026-11-07T23:59:00-12:00",
+       "source": "easychair"
+      }
+     ],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-02-11T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Notification",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "notification",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-02-26T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Camera ready",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "camera_ready",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-03-03T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Registration",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "registration",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

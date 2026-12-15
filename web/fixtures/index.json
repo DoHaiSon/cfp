@@ -1,0 +1,3125 @@
+{
+ "demo": true,
+ "editions": [
+  {
+   "acronym": "AAAI",
+   "city": "Rome",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "IT"
+   },
+   "end": "2027-09-21",
+   "flags": [],
+   "homepage": "https://aaai2027.example.org/",
+   "id": "aaai-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-07-14T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-08-04T23:59:00-12:00",
+     "extended_count": 2,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-08-10T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-08-25T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-08-30T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "AAAI Conference on Artificial Intelligence",
+   "parent_id": null,
+   "publisher": "IFIP",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "C",
+    "source": "ICORE2026"
+   },
+   "series_id": "aaai",
+   "start": "2027-09-19",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "speech"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "ACC",
+   "city": "Berlin",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "DE"
+   },
+   "end": "2027-11-24",
+   "flags": [],
+   "homepage": "https://acc2027.example.org/",
+   "id": "acc-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-06-17T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-06-24T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-10-12T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-10-27T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": null,
+     "extended_count": 0,
+     "status": "tbd",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "American Control Conference",
+   "parent_id": null,
+   "publisher": "IEEE",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "A*",
+    "source": "ICORE2026"
+   },
+   "series_id": "acc",
+   "start": "2027-11-21",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "machine-learning",
+     "networking",
+     "software-engineering"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "ACL",
+   "city": "Paris",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "FR"
+   },
+   "end": "2027-02-15",
+   "flags": [],
+   "homepage": "https://acl2027.example.org/",
+   "id": "acl-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2026-09-11T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2026-10-02T23:59:00-12:00",
+     "extended_count": 2,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-01-06T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-01-21T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-01-26T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "Annual Meeting of the Association for Computational Linguistics",
+   "parent_id": null,
+   "publisher": null,
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "Unranked",
+    "source": "ICORE2026"
+   },
+   "series_id": "acl",
+   "start": "2027-02-15",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "computer-vision",
+     "control"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "APSIPA",
+   "city": "São Paulo",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "BR"
+   },
+   "end": "2027-08-16",
+   "flags": [],
+   "homepage": "https://apsipa2027.example.org/",
+   "id": "apsipa-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-04-09T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-04-23T23:59:00-12:00",
+     "extended_count": 1,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-07-05T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-07-20T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-07-25T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "Asia-Pacific Signal and Information Processing Association Annual Summit and Conference",
+   "parent_id": null,
+   "publisher": null,
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "Unranked",
+    "source": "ICORE2026"
+   },
+   "series_id": "apsipa",
+   "start": "2027-08-14",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "signal-processing"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "ATC",
+   "city": "Berlin",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "DE"
+   },
+   "end": "2027-07-09",
+   "flags": [],
+   "homepage": "https://atc2027.example.org/",
+   "id": "atc-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-04-03T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-05-01T23:59:00-12:00",
+     "extended_count": 3,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-05-30T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-06-14T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-06-19T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tbd",
+     "track": "main",
+     "type": "registration"
+    },
+    {
+     "at": "2027-06-29T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "keynote_signup"
+    }
+   ],
+   "name": "International Conference on Advanced Technologies for Communications",
+   "parent_id": null,
+   "publisher": "IEEE",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "A*",
+    "source": "ICORE2026"
+   },
+   "series_id": "atc",
+   "start": "2027-07-09",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "artificial-intelligence",
+     "control"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "BUSY0",
+   "city": "Singapore",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "SG"
+   },
+   "end": "2027-07-03",
+   "flags": [],
+   "homepage": null,
+   "id": "busy-0-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-03-08T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    }
+   ],
+   "name": "Busy day conference number 0",
+   "parent_id": null,
+   "publisher": "ACM",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "B",
+    "source": "ICORE2026"
+   },
+   "series_id": "busy-0",
+   "start": "2027-07-01",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "databases"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "BUSY1",
+   "city": "Singapore",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "SG"
+   },
+   "end": "2027-07-03",
+   "flags": [],
+   "homepage": null,
+   "id": "busy-1-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-03-08T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    }
+   ],
+   "name": "Busy day conference number 1",
+   "parent_id": null,
+   "publisher": "ACM",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "B",
+    "source": "ICORE2026"
+   },
+   "series_id": "busy-1",
+   "start": "2027-07-01",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "databases"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "BUSY2",
+   "city": "Singapore",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "SG"
+   },
+   "end": "2027-07-03",
+   "flags": [],
+   "homepage": null,
+   "id": "busy-2-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-03-08T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    }
+   ],
+   "name": "Busy day conference number 2",
+   "parent_id": null,
+   "publisher": "ACM",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "B",
+    "source": "ICORE2026"
+   },
+   "series_id": "busy-2",
+   "start": "2027-07-01",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "databases"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "BUSY3",
+   "city": "Singapore",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "SG"
+   },
+   "end": "2027-07-03",
+   "flags": [],
+   "homepage": null,
+   "id": "busy-3-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-03-08T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    }
+   ],
+   "name": "Busy day conference number 3",
+   "parent_id": null,
+   "publisher": "ACM",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "B",
+    "source": "ICORE2026"
+   },
+   "series_id": "busy-3",
+   "start": "2027-07-01",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "databases"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "CCS",
+   "city": "London",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "GB"
+   },
+   "end": "2027-04-14",
+   "flags": [],
+   "homepage": "https://ccs2027.example.org/",
+   "id": "ccs-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2026-11-04T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2026-11-11T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-03-01T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-03-16T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": null,
+     "extended_count": 0,
+     "status": "tbd",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "ACM Conference on Computer and Communications Security",
+   "parent_id": null,
+   "publisher": "IEEE",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "A*",
+    "source": "ICORE2026"
+   },
+   "series_id": "ccs",
+   "start": "2027-04-10",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "robotics"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "CDC",
+   "city": "Shanghai",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "CN"
+   },
+   "end": "2027-05-20",
+   "flags": [],
+   "homepage": "https://cdc2027.example.org/",
+   "id": "cdc-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-02-08T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-02-15T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-04-06T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-04-21T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-04-26T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "IEEE Conference on Decision and Control",
+   "parent_id": null,
+   "publisher": null,
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "Unranked",
+    "source": "ICORE2026"
+   },
+   "series_id": "cdc",
+   "start": "2027-05-16",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "software-engineering"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "CVPR",
+   "city": "Toronto",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "CA"
+   },
+   "end": "2027-01-22",
+   "flags": [],
+   "homepage": "https://cvpr2027.example.org/",
+   "id": "cvpr-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2026-10-14T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2026-10-21T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2026-11-25T17:00:00+00:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "rebuttal"
+    },
+    {
+     "at": "2026-12-10T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2026-12-25T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2026-12-30T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+   "parent_id": null,
+   "publisher": "ACM",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "A",
+    "source": "ICORE2026"
+   },
+   "series_id": "cvpr",
+   "start": "2027-01-19",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "speech"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "ECCV",
+   "city": "San Diego",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "US"
+   },
+   "end": "2027-10-09",
+   "flags": [],
+   "homepage": "https://eccv2027.example.org/",
+   "id": "eccv-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-05-03T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-05-10T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-08-28T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-09-12T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": null,
+     "extended_count": 0,
+     "status": "tbd",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "European Conference on Computer Vision",
+   "parent_id": null,
+   "publisher": "IEEE",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "A*",
+    "source": "ICORE2026"
+   },
+   "series_id": "eccv",
+   "start": "2027-10-07",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "networking"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "EMNLP",
+   "city": "Toronto",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "CA"
+   },
+   "end": "2027-10-19",
+   "flags": [],
+   "homepage": "https://emnlp2027.example.org/",
+   "id": "emnlp-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-05-12T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-05-19T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-08-22T17:00:00+00:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "rebuttal"
+    },
+    {
+     "at": "2027-09-06T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-09-21T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-09-26T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "Conference on Empirical Methods in Natural Language Processing",
+   "parent_id": null,
+   "publisher": "ACM",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "A",
+    "source": "ICORE2026"
+   },
+   "series_id": "emnlp",
+   "start": "2027-10-16",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "speech"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "EUSIPCO",
+   "city": "Paris",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "FR"
+   },
+   "end": "2027-07-04",
+   "flags": [],
+   "homepage": "https://eusipco2027.example.org/",
+   "id": "eusipco-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-01-24T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-01-31T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-05-06T17:00:00+00:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "rebuttal"
+    },
+    {
+     "at": "2027-05-21T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-06-05T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-06-10T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "European Signal Processing Conference",
+   "parent_id": null,
+   "publisher": null,
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "Unranked",
+    "source": "ICORE2026"
+   },
+   "series_id": "eusipco",
+   "start": "2027-06-30",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "databases",
+     "security"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "GLOBECOM",
+   "city": "Singapore",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "SG"
+   },
+   "end": "2027-03-18",
+   "flags": [],
+   "homepage": "https://globecom2027.example.org/",
+   "id": "globecom-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2026-12-07T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2026-12-14T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-01-18T17:00:00+00:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "rebuttal"
+    },
+    {
+     "at": "2027-02-02T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-02-17T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-02-22T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "IEEE Global Communications Conference",
+   "parent_id": null,
+   "publisher": "Springer",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "B",
+    "source": "ICORE2026"
+   },
+   "series_id": "globecom",
+   "start": "2027-03-14",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "communications",
+     "networking",
+     "theory"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "ICASSP",
+   "city": "San Diego",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "US"
+   },
+   "end": "2027-01-13",
+   "flags": [],
+   "homepage": "https://icassp2027.example.org/",
+   "id": "icassp-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2026-11-04T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2026-11-18T23:59:00-12:00",
+     "extended_count": 1,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2026-12-01T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2026-12-16T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": null,
+     "extended_count": 0,
+     "status": "tbd",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "IEEE International Conference on Acoustics, Speech and Signal Processing",
+   "parent_id": null,
+   "publisher": "IEEE",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "A*",
+    "source": "ICORE2026"
+   },
+   "series_id": "icassp",
+   "start": "2027-01-10",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "security",
+     "signal-processing"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "ICC",
+   "city": "Bengaluru",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "IN"
+   },
+   "end": "2027-03-23",
+   "flags": [],
+   "homepage": "https://icc2027.example.org/",
+   "id": "icc-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2026-10-17T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2026-11-14T23:59:00-12:00",
+     "extended_count": 3,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-02-11T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-02-26T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-03-03T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "IEEE International Conference on Communications",
+   "parent_id": null,
+   "publisher": "IFIP",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "C",
+    "source": "ICORE2026"
+   },
+   "series_id": "icc",
+   "start": "2027-03-23",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "natural-language-processing",
+     "security",
+     "theory"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "ICIP",
+   "city": "Barcelona",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "ES"
+   },
+   "end": "2027-09-14",
+   "flags": [],
+   "homepage": "https://icip2027.example.org/",
+   "id": "icip-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-07-05T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-07-12T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-08-01T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-08-16T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-08-21T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "IEEE International Conference on Image Processing",
+   "parent_id": null,
+   "publisher": "Springer",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "B",
+    "source": "ICORE2026"
+   },
+   "series_id": "icip",
+   "start": "2027-09-10",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "security"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "ICML",
+   "city": "Perth",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "AU"
+   },
+   "end": "2027-02-09",
+   "flags": [],
+   "homepage": "https://icml2027.example.org/",
+   "id": "icml-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2026-12-01T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2026-12-08T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2026-12-28T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-01-12T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-01-17T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "International Conference on Machine Learning",
+   "parent_id": null,
+   "publisher": "IFIP",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "C",
+    "source": "ICORE2026"
+   },
+   "series_id": "icml",
+   "start": "2027-02-06",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "databases"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "ICRA",
+   "city": "Barcelona",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "ES"
+   },
+   "end": "2027-05-01",
+   "flags": [],
+   "homepage": "https://icra2027.example.org/",
+   "id": "icra-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2026-12-22T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-01-05T23:59:00-12:00",
+     "extended_count": 1,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-03-19T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-04-03T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-04-08T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "IEEE International Conference on Robotics and Automation",
+   "parent_id": null,
+   "publisher": "Springer",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "B",
+    "source": "ICORE2026"
+   },
+   "series_id": "icra",
+   "start": "2027-04-28",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "artificial-intelligence",
+     "machine-learning",
+     "signal-processing"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "ICSE",
+   "city": "Toronto",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "CA"
+   },
+   "end": "2027-06-06",
+   "flags": [],
+   "homepage": "https://icse2027.example.org/",
+   "id": "icse-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-01-27T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-02-17T23:59:00-12:00",
+     "extended_count": 2,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-04-24T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-05-09T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-05-14T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "International Conference on Software Engineering",
+   "parent_id": null,
+   "publisher": "ACM",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "A",
+    "source": "ICORE2026"
+   },
+   "series_id": "icse",
+   "start": "2027-06-03",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "signal-processing"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "IJCAI",
+   "city": "Shanghai",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "CN"
+   },
+   "end": "2027-09-28",
+   "flags": [],
+   "homepage": "https://ijcai2027.example.org/",
+   "id": "ijcai-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-05-24T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-05-31T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-08-19T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-09-03T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-09-08T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "registration"
+    },
+    {
+     "at": "2027-09-18T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "keynote_signup"
+    }
+   ],
+   "name": "International Joint Conference on Artificial Intelligence",
+   "parent_id": null,
+   "publisher": null,
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "Unranked",
+    "source": "ICORE2026"
+   },
+   "series_id": "ijcai",
+   "start": "2027-09-28",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "networking",
+     "software-engineering"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "INFOCOM",
+   "city": "Kyoto",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "JP"
+   },
+   "end": "2027-03-05",
+   "flags": [],
+   "homepage": "https://infocom2027.example.org/",
+   "id": "infocom-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2026-11-28T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2026-12-05T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-01-24T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-02-08T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-02-13T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "IEEE International Conference on Computer Communications",
+   "parent_id": null,
+   "publisher": "ACM",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "A",
+    "source": "ICORE2026"
+   },
+   "series_id": "infocom",
+   "start": "2027-03-05",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "databases",
+     "networking"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "INTERSPEECH",
+   "city": "Perth",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "AU"
+   },
+   "end": "2027-06-24",
+   "flags": [],
+   "homepage": "https://interspeech2027.example.org/",
+   "id": "interspeech-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-03-16T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-03-23T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-05-12T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-05-27T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-06-01T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "Annual Conference of the International Speech Communication Association",
+   "parent_id": null,
+   "publisher": "IFIP",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "C",
+    "source": "ICORE2026"
+   },
+   "series_id": "interspeech",
+   "start": "2027-06-21",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "security",
+     "speech",
+     "theory"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "IROS",
+   "city": "Rome",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "IT"
+   },
+   "end": "2027-05-11",
+   "flags": [],
+   "homepage": "https://iros2027.example.org/",
+   "id": "iros-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2026-12-31T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-01-07T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-03-13T17:00:00+00:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "rebuttal"
+    },
+    {
+     "at": "2027-03-28T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-04-12T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-04-17T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
+   "parent_id": null,
+   "publisher": "IFIP",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "C",
+    "source": "ICORE2026"
+   },
+   "series_id": "iros",
+   "start": "2027-05-07",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "artificial-intelligence",
+     "software-engineering"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "ISIT",
+   "city": "Paris",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "FR"
+   },
+   "end": "2027-11-12",
+   "flags": [],
+   "homepage": "https://isit2027.example.org/",
+   "id": "isit-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-07-08T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-07-15T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-10-03T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-10-18T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-10-23T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "IEEE International Symposium on Information Theory",
+   "parent_id": null,
+   "publisher": null,
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "Unranked",
+    "source": "ICORE2026"
+   },
+   "series_id": "isit",
+   "start": "2027-11-12",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "signal-processing",
+     "wireless"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "JSAC-SI",
+   "city": null,
+   "country": {
+    "method": "keyword",
+    "status": "resolved",
+    "value": "ONLINE"
+   },
+   "end": null,
+   "flags": [
+    "journal"
+   ],
+   "homepage": null,
+   "id": "jsac-si-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-03-01T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    }
+   ],
+   "name": "IEEE Journal on Selected Areas in Communications Special Issue",
+   "parent_id": null,
+   "publisher": "IEEE",
+   "rank_latest": {
+    "match": "none",
+    "rank": null,
+    "source": "ICORE2026"
+   },
+   "series_id": "jsac-si",
+   "start": null,
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "communications"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "KSE",
+   "city": "Bengaluru",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "IN"
+   },
+   "end": "2027-08-09",
+   "flags": [],
+   "homepage": "https://kse2027.example.org/",
+   "id": "kse-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-05-30T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-06-06T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-06-26T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-07-11T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-07-16T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "International Conference on Knowledge and Systems Engineering",
+   "parent_id": null,
+   "publisher": "IFIP",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "C",
+    "source": "ICORE2026"
+   },
+   "series_id": "kse",
+   "start": "2027-08-05",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "wireless"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "MIN",
+   "id": "minimal-2027",
+   "series_id": null,
+   "year": 2027
+  },
+  {
+   "acronym": "MobiCom",
+   "city": "Hà Nội",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "VN"
+   },
+   "end": "2027-10-28",
+   "flags": [],
+   "homepage": "https://mobicom2027.example.org/",
+   "id": "mobicom-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-07-20T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-08-17T23:59:00-12:00",
+     "extended_count": 3,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-09-15T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-09-30T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-10-05T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "ACM International Conference on Mobile Computing and Networking",
+   "parent_id": null,
+   "publisher": "Springer",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "B",
+    "source": "ICORE2026"
+   },
+   "series_id": "mobicom",
+   "start": "2027-10-25",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "communications",
+     "machine-learning",
+     "theory"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "TEST",
+   "city": "Paris",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "FR"
+   },
+   "end": "2027-06-18",
+   "flags": [
+    "test_or_mockup"
+   ],
+   "homepage": null,
+   "id": "mockup-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-02-01T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    }
+   ],
+   "name": "Mockup test conference",
+   "parent_id": null,
+   "publisher": null,
+   "rank_latest": {
+    "match": "none",
+    "rank": null,
+    "source": "ICORE2026"
+   },
+   "series_id": "mockup",
+   "start": "2027-06-15",
+   "topics": {
+    "method": "none",
+    "status": "unknown",
+    "value": []
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "NDSS",
+   "city": "Perth",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "AU"
+   },
+   "end": "2027-11-03",
+   "flags": [],
+   "homepage": "https://ndss2027.example.org/",
+   "id": "ndss-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-07-29T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-08-05T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-09-24T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-10-09T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-10-14T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "Network and Distributed System Security Symposium",
+   "parent_id": null,
+   "publisher": "IFIP",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "C",
+    "source": "ICORE2026"
+   },
+   "series_id": "ndss",
+   "start": "2027-11-03",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "machine-learning",
+     "signal-processing"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "NeurIPS",
+   "city": "Hà Nội",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "VN"
+   },
+   "end": "2027-01-28",
+   "flags": [],
+   "homepage": "https://neurips2027.example.org/",
+   "id": "neurips-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2026-09-23T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2026-09-30T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2026-12-19T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-01-03T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-01-08T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "registration"
+    },
+    {
+     "at": "2027-01-18T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "keynote_signup"
+    }
+   ],
+   "name": "Conference on Neural Information Processing Systems",
+   "parent_id": null,
+   "publisher": "Springer",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "B",
+    "source": "ICORE2026"
+   },
+   "series_id": "neurips",
+   "start": "2027-01-28",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "security"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "NUL",
+   "city": null,
+   "country": null,
+   "end": null,
+   "flags": null,
+   "homepage": null,
+   "id": "nulls-2027",
+   "kind": null,
+   "milestones": [
+    {
+     "at": null,
+     "extended_count": 0,
+     "status": "tbd",
+     "track": "main",
+     "type": "submission"
+    }
+   ],
+   "name": null,
+   "parent_id": null,
+   "publisher": null,
+   "rank_latest": null,
+   "series_id": "nulls",
+   "start": null,
+   "topics": null,
+   "year": 2027
+  },
+  {
+   "acronym": "OWS",
+   "city": null,
+   "country": {
+    "method": "keyword",
+    "status": "resolved",
+    "value": "ONLINE"
+   },
+   "end": "2027-02-11",
+   "flags": [],
+   "homepage": "https://example.org/ows",
+   "id": "orphan-ws-2027",
+   "kind": "workshop",
+   "milestones": [
+    {
+     "at": "2026-12-28T23:59:00+07:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "submission"
+    }
+   ],
+   "name": "Workshop với tên tiếng Việt: Xử lý tín hiệu & học sâu \"đặc biệt\" <test>",
+   "parent_id": null,
+   "publisher": null,
+   "rank_latest": null,
+   "series_id": "orphan-ws",
+   "start": "2027-02-10",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "signal-processing"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "PAST",
+   "city": "Perth",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "AU"
+   },
+   "end": "2027-01-14",
+   "flags": [],
+   "homepage": "https://past.example.org/",
+   "id": "past-2026",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2026-09-30T23:59:00-12:00",
+     "extended_count": 2,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2026-11-15T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    }
+   ],
+   "name": "Conference whose deadline has passed",
+   "parent_id": null,
+   "publisher": "IEEE",
+   "rank_latest": {
+    "match": "fuzzy_title",
+    "rank": "C",
+    "source": "ICORE2026"
+   },
+   "series_id": "past",
+   "start": "2027-01-12",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "control"
+    ]
+   },
+   "year": 2026
+  },
+  {
+   "acronym": "PLACE",
+   "city": "Hà Nội",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "VN"
+   },
+   "end": "2027-05-07",
+   "flags": [
+    "placeholder_deadline",
+    "deadline_after_event"
+   ],
+   "homepage": null,
+   "id": "placeholder-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2037-12-31T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    }
+   ],
+   "name": "Conference with a placeholder deadline",
+   "parent_id": null,
+   "publisher": null,
+   "rank_latest": {
+    "match": "none",
+    "rank": null,
+    "source": "ICORE2026"
+   },
+   "series_id": "placeholder",
+   "start": "2027-05-05",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "software-engineering"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "RIVF",
+   "city": "Singapore",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "SG"
+   },
+   "end": "2027-07-29",
+   "flags": [],
+   "homepage": "https://rivf2027.example.org/",
+   "id": "rivf-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-02-20T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-02-27T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-06-17T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-07-02T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-07-07T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "International Conference on Computing and Communication Technologies",
+   "parent_id": null,
+   "publisher": "Springer",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "B",
+    "source": "ICORE2026"
+   },
+   "series_id": "rivf",
+   "start": "2027-07-27",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "communications",
+     "computer-vision",
+     "wireless"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "SIGCOMM",
+   "city": "Berlin",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "DE"
+   },
+   "end": "2027-02-28",
+   "flags": [],
+   "homepage": "https://sigcomm2027.example.org/",
+   "id": "sigcomm-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2026-10-20T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2026-10-27T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-01-15T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-01-30T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": null,
+     "extended_count": 0,
+     "status": "tbd",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "ACM SIGCOMM Conference",
+   "parent_id": null,
+   "publisher": "IEEE",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "A*",
+    "source": "ICORE2026"
+   },
+   "series_id": "sigcomm",
+   "start": "2027-02-24",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "machine-learning",
+     "security"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "SoICT",
+   "city": "Kyoto",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "JP"
+   },
+   "end": "2027-07-22",
+   "flags": [],
+   "homepage": "https://soict2027.example.org/",
+   "id": "soict-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-05-12T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-05-19T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-06-08T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-06-23T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-06-28T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "International Symposium on Information and Communication Technology",
+   "parent_id": null,
+   "publisher": "ACM",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "A",
+    "source": "ICORE2026"
+   },
+   "series_id": "soict",
+   "start": "2027-07-18",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "databases",
+     "natural-language-processing",
+     "theory"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "SPAWC",
+   "city": "London",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "GB"
+   },
+   "end": "2027-08-26",
+   "flags": [],
+   "homepage": "https://spawc2027.example.org/",
+   "id": "spawc-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-05-18T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-05-25T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-06-29T17:00:00+00:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "rebuttal"
+    },
+    {
+     "at": "2027-07-14T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-07-29T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": null,
+     "extended_count": 0,
+     "status": "tbd",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "IEEE International Workshop on Signal Processing Advances in Wireless Communications",
+   "parent_id": null,
+   "publisher": "IEEE",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "A*",
+    "source": "ICORE2026"
+   },
+   "series_id": "spawc",
+   "start": "2027-08-23",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "security",
+     "software-engineering",
+     "wireless"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "AI4Wireless",
+   "city": "Đà Nẵng",
+   "country": {
+    "method": "override",
+    "status": "resolved",
+    "value": "VN"
+   },
+   "end": "2027-06-20",
+   "flags": [],
+   "homepage": null,
+   "id": "spawc-ws-ai-2027",
+   "kind": "workshop",
+   "milestones": [
+    {
+     "at": "2027-03-15T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    }
+   ],
+   "name": "Workshop on AI for Wireless, co-located with SPAWC 2027",
+   "parent_id": "spawc-2027",
+   "publisher": "IEEE",
+   "rank_latest": {
+    "match": "none",
+    "rank": null,
+    "source": "ICORE2026"
+   },
+   "series_id": "spawc-ws-ai",
+   "start": "2027-06-20",
+   "topics": {
+    "method": "source_topic",
+    "status": "resolved",
+    "value": [
+     "wireless",
+     "machine-learning"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "STOC",
+   "city": "Hà Nội",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "VN"
+   },
+   "end": "2027-06-12",
+   "flags": [],
+   "homepage": "https://stoc2027.example.org/",
+   "id": "stoc-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-01-06T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-01-13T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-05-03T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-05-18T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-05-23T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "ACM Symposium on Theory of Computing",
+   "parent_id": null,
+   "publisher": "Springer",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "B",
+    "source": "ICORE2026"
+   },
+   "series_id": "stoc",
+   "start": "2027-06-12",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "theory"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "UNK",
+   "city": null,
+   "country": {
+    "method": "none",
+    "status": "unknown",
+    "value": null
+   },
+   "end": "2027-03-02",
+   "flags": [],
+   "homepage": null,
+   "id": "unknown-place-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2026-12-20T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    }
+   ],
+   "name": "Symposium with unknown location",
+   "parent_id": null,
+   "publisher": null,
+   "rank_latest": {
+    "match": "none",
+    "rank": null,
+    "source": "ICORE2026"
+   },
+   "series_id": "unknown-place",
+   "start": "2027-03-01",
+   "topics": {
+    "method": "inherited",
+    "status": "resolved",
+    "value": [
+     "theory"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "USENIXSEC",
+   "city": "Seoul",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "KR"
+   },
+   "end": "2027-04-23",
+   "flags": [],
+   "homepage": "https://usenixsec2027.example.org/",
+   "id": "usenixsec-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-02-11T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-02-18T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-03-10T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-03-25T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-03-30T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "registration"
+    },
+    {
+     "at": "2027-04-09T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "keynote_signup"
+    }
+   ],
+   "name": "USENIX Security Symposium",
+   "parent_id": null,
+   "publisher": "ACM",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "A",
+    "source": "ICORE2026"
+   },
+   "series_id": "usenixsec",
+   "start": "2027-04-19",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "robotics"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "VIE",
+   "city": "Vienna",
+   "country": {
+    "method": "city_table",
+    "status": "ambiguous",
+    "value": null
+   },
+   "end": "2027-04-07",
+   "flags": [],
+   "homepage": null,
+   "id": "vienna-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-01-05T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "submission"
+    }
+   ],
+   "name": "Conference held in Vienna",
+   "parent_id": null,
+   "publisher": "Springer",
+   "rank_latest": {
+    "match": "ambiguous",
+    "rank": null,
+    "source": "ICORE2026"
+   },
+   "series_id": "vienna",
+   "start": "2027-04-05",
+   "topics": {
+    "method": "none",
+    "status": "unknown",
+    "value": []
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "VLDB",
+   "city": "San Diego",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "US"
+   },
+   "end": "2027-05-29",
+   "flags": [],
+   "homepage": "https://vldb2027.example.org/",
+   "id": "vldb-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-01-18T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-01-25T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-04-15T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-04-30T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "predicted",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": null,
+     "extended_count": 0,
+     "status": "tbd",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "International Conference on Very Large Data Bases",
+   "parent_id": null,
+   "publisher": "IEEE",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "A*",
+    "source": "ICORE2026"
+   },
+   "series_id": "vldb",
+   "start": "2027-05-25",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "computer-vision",
+     "networking"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "VTC",
+   "city": "Seoul",
+   "country": {
+    "method": "text_country",
+    "status": "resolved",
+    "value": "KR"
+   },
+   "end": "2027-09-05",
+   "flags": [],
+   "homepage": "https://vtc2027.example.org/",
+   "id": "vtc-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2027-03-28T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-04-04T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-07-23T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-08-07T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-08-12T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "tentative",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "IEEE Vehicular Technology Conference",
+   "parent_id": null,
+   "publisher": "ACM",
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "A",
+    "source": "ICORE2026"
+   },
+   "series_id": "vtc",
+   "start": "2027-09-01",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "communications",
+     "natural-language-processing",
+     "theory"
+    ]
+   },
+   "year": 2027
+  },
+  {
+   "acronym": "WCNC",
+   "city": "São Paulo",
+   "country": {
+    "method": "city_table",
+    "status": "resolved",
+    "value": "BR"
+   },
+   "end": "2027-04-03",
+   "flags": [],
+   "homepage": "https://wcnc2027.example.org/",
+   "id": "wcnc-2027",
+   "kind": "conference",
+   "milestones": [
+    {
+     "at": "2026-12-25T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "abstract"
+    },
+    {
+     "at": "2027-01-01T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "submission"
+    },
+    {
+     "at": "2027-02-20T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "notification"
+    },
+    {
+     "at": "2027-03-07T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "camera_ready"
+    },
+    {
+     "at": "2027-03-12T23:59:00-12:00",
+     "extended_count": 0,
+     "status": "confirmed",
+     "track": "main",
+     "type": "registration"
+    }
+   ],
+   "name": "IEEE Wireless Communications and Networking Conference",
+   "parent_id": null,
+   "publisher": null,
+   "rank_latest": {
+    "match": "exact_acronym",
+    "rank": "Unranked",
+    "source": "ICORE2026"
+   },
+   "series_id": "wcnc",
+   "start": "2027-04-01",
+   "topics": {
+    "method": "keyword_rule",
+    "status": "resolved",
+    "value": [
+     "machine-learning",
+     "wireless"
+    ]
+   },
+   "year": 2027
+  }
+ ],
+ "generated_at": "2026-12-15T03:00:00Z",
+ "schema_version": 1
+}

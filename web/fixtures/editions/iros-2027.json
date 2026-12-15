@@ -1,0 +1,233 @@
+{
+ "acronym": "IROS",
+ "city": "Rome",
+ "country": {
+  "method": "city_table",
+  "status": "resolved",
+  "value": "IT"
+ },
+ "end": "2027-05-11",
+ "flags": [],
+ "homepage": "https://iros2027.example.org/",
+ "id": "iros-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2026-12-31T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "abstract"
+  },
+  {
+   "at": "2027-01-07T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "submission"
+  },
+  {
+   "at": "2027-03-13T17:00:00+00:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "rebuttal"
+  },
+  {
+   "at": "2027-03-28T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "notification"
+  },
+  {
+   "at": "2027-04-12T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "camera_ready"
+  },
+  {
+   "at": "2027-04-17T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "registration"
+  }
+ ],
+ "name": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
+ "parent_id": null,
+ "proceedings": [
+  {
+   "url": "https://example.org/proceedings/iros/2026",
+   "year": 2026
+  }
+ ],
+ "publisher": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": "IFIP"
+ },
+ "rank_latest": {
+  "match": "exact_acronym",
+  "rank": "C",
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "CORE2021": {
+   "match": "none",
+   "rank": null,
+   "title": "IEEE/RSJ International Conference on Intelligent Robots and Systems"
+  },
+  "CORE2023": {
+   "match": "exact_acronym",
+   "rank": "Unranked",
+   "title": "IEEE/RSJ International Conference on Intelligent Robots and Systems"
+  },
+  "ICORE2026": {
+   "match": "exact_acronym",
+   "rank": "C",
+   "title": "IEEE/RSJ International Conference on Intelligent Robots and Systems"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "iros",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:iros-2027",
+   "source": "easychair",
+   "source_id": "iros-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-05-07",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "artificial-intelligence",
+   "software-engineering"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2026-12-31T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Abstract",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "abstract",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-01-07T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-03-13T17:00:00+00:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Rebuttal",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": false,
+     "track": "main",
+     "type": "rebuttal",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-03-28T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Notification",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "notification",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-04-12T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Camera ready",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "camera_ready",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-04-17T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Registration",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "registration",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

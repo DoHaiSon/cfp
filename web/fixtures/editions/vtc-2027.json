@@ -1,0 +1,209 @@
+{
+ "acronym": "VTC",
+ "city": "Seoul",
+ "country": {
+  "method": "text_country",
+  "status": "resolved",
+  "value": "KR"
+ },
+ "end": "2027-09-05",
+ "flags": [],
+ "homepage": "https://vtc2027.example.org/",
+ "id": "vtc-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2027-03-28T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "abstract"
+  },
+  {
+   "at": "2027-04-04T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "submission"
+  },
+  {
+   "at": "2027-07-23T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "notification"
+  },
+  {
+   "at": "2027-08-07T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "camera_ready"
+  },
+  {
+   "at": "2027-08-12T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "registration"
+  }
+ ],
+ "name": "IEEE Vehicular Technology Conference",
+ "parent_id": null,
+ "proceedings": [
+  {
+   "url": "https://example.org/proceedings/vtc/2026",
+   "year": 2026
+  }
+ ],
+ "publisher": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": "ACM"
+ },
+ "rank_latest": {
+  "match": "exact_acronym",
+  "rank": "A",
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "CORE2021": {
+   "match": "none",
+   "rank": null,
+   "title": "IEEE Vehicular Technology Conference"
+  },
+  "CORE2023": {
+   "match": "exact_acronym",
+   "rank": "B",
+   "title": "IEEE Vehicular Technology Conference"
+  },
+  "ICORE2026": {
+   "match": "exact_acronym",
+   "rank": "A",
+   "title": "IEEE Vehicular Technology Conference"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "vtc",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:vtc-2027",
+   "source": "easychair",
+   "source_id": "vtc-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-09-01",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "communications",
+   "natural-language-processing",
+   "theory"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2027-03-28T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Abstract",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "abstract",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-04-04T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-07-23T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Notification",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "notification",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-08-07T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Camera ready",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "camera_ready",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-08-12T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Registration",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "registration",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

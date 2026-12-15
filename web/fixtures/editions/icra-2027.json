@@ -1,0 +1,217 @@
+{
+ "acronym": "ICRA",
+ "city": "Barcelona",
+ "country": {
+  "method": "text_country",
+  "status": "resolved",
+  "value": "ES"
+ },
+ "end": "2027-05-01",
+ "flags": [],
+ "homepage": "https://icra2027.example.org/",
+ "id": "icra-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2026-12-22T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "abstract"
+  },
+  {
+   "at": "2027-01-05T23:59:00-12:00",
+   "extended_count": 1,
+   "status": "confirmed",
+   "track": "main",
+   "type": "submission"
+  },
+  {
+   "at": "2027-03-19T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "notification"
+  },
+  {
+   "at": "2027-04-03T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "camera_ready"
+  },
+  {
+   "at": "2027-04-08T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "registration"
+  }
+ ],
+ "name": "IEEE International Conference on Robotics and Automation",
+ "parent_id": null,
+ "proceedings": [
+  {
+   "url": "https://example.org/proceedings/icra/2026",
+   "year": 2026
+  }
+ ],
+ "publisher": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": "Springer"
+ },
+ "rank_latest": {
+  "match": "exact_acronym",
+  "rank": "B",
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "CORE2021": {
+   "match": "none",
+   "rank": null,
+   "title": "IEEE International Conference on Robotics and Automation"
+  },
+  "CORE2023": {
+   "match": "exact_acronym",
+   "rank": "C",
+   "title": "IEEE International Conference on Robotics and Automation"
+  },
+  "ICORE2026": {
+   "match": "exact_acronym",
+   "rank": "B",
+   "title": "IEEE International Conference on Robotics and Automation"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "icra",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:icra-2027",
+   "source": "easychair",
+   "source_id": "icra-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-04-28",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "artificial-intelligence",
+   "machine-learning",
+   "signal-processing"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2026-12-22T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Abstract",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "abstract",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-01-05T23:59:00-12:00",
+     "extended_count": 1,
+     "history": [
+      {
+       "detected_at": "2026-11-01T03:00:00Z",
+       "kind": "extended",
+       "new": "2027-01-05T23:59:00-12:00",
+       "old": "2026-12-29T23:59:00-12:00",
+       "source": "easychair"
+      }
+     ],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-03-19T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Notification",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "notification",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-04-03T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Camera ready",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "camera_ready",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-04-08T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Registration",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "registration",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

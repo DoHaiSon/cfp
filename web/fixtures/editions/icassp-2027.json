@@ -1,0 +1,216 @@
+{
+ "acronym": "ICASSP",
+ "city": "San Diego",
+ "country": {
+  "method": "text_country",
+  "status": "resolved",
+  "value": "US"
+ },
+ "end": "2027-01-13",
+ "flags": [],
+ "homepage": "https://icassp2027.example.org/",
+ "id": "icassp-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2026-11-04T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "abstract"
+  },
+  {
+   "at": "2026-11-18T23:59:00-12:00",
+   "extended_count": 1,
+   "status": "confirmed",
+   "track": "main",
+   "type": "submission"
+  },
+  {
+   "at": "2026-12-01T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "notification"
+  },
+  {
+   "at": "2026-12-16T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "camera_ready"
+  },
+  {
+   "at": null,
+   "extended_count": 0,
+   "status": "tbd",
+   "track": "main",
+   "type": "registration"
+  }
+ ],
+ "name": "IEEE International Conference on Acoustics, Speech and Signal Processing",
+ "parent_id": null,
+ "proceedings": [
+  {
+   "url": "https://example.org/proceedings/icassp/2026",
+   "year": 2026
+  }
+ ],
+ "publisher": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": "IEEE"
+ },
+ "rank_latest": {
+  "match": "exact_acronym",
+  "rank": "A*",
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "CORE2021": {
+   "match": "none",
+   "rank": null,
+   "title": "IEEE International Conference on Acoustics, Speech and Signal Processing"
+  },
+  "CORE2023": {
+   "match": "exact_acronym",
+   "rank": "A",
+   "title": "IEEE International Conference on Acoustics, Speech and Signal Processing"
+  },
+  "ICORE2026": {
+   "match": "exact_acronym",
+   "rank": "A*",
+   "title": "IEEE International Conference on Acoustics, Speech and Signal Processing"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "icassp",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:icassp-2027",
+   "source": "easychair",
+   "source_id": "icassp-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-01-10",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "security",
+   "signal-processing"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2026-11-04T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Abstract",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "abstract",
+     "zone_assumed": false
+    },
+    {
+     "at": "2026-11-18T23:59:00-12:00",
+     "extended_count": 1,
+     "history": [
+      {
+       "detected_at": "2026-11-01T03:00:00Z",
+       "kind": "extended",
+       "new": "2026-11-18T23:59:00-12:00",
+       "old": "2026-11-11T23:59:00-12:00",
+       "source": "easychair"
+      }
+     ],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    },
+    {
+     "at": "2026-12-01T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Notification",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "notification",
+     "zone_assumed": false
+    },
+    {
+     "at": "2026-12-16T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Camera ready",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "camera_ready",
+     "zone_assumed": false
+    },
+    {
+     "at": null,
+     "extended_count": 0,
+     "history": [],
+     "label": "Registration",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tbd",
+     "time_assumed": false,
+     "track": "main",
+     "type": "registration",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

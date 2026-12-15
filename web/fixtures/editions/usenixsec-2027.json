@@ -1,0 +1,232 @@
+{
+ "acronym": "USENIXSEC",
+ "city": "Seoul",
+ "country": {
+  "method": "city_table",
+  "status": "resolved",
+  "value": "KR"
+ },
+ "end": "2027-04-23",
+ "flags": [],
+ "homepage": "https://usenixsec2027.example.org/",
+ "id": "usenixsec-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2027-02-11T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "predicted",
+   "track": "main",
+   "type": "abstract"
+  },
+  {
+   "at": "2027-02-18T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "predicted",
+   "track": "main",
+   "type": "submission"
+  },
+  {
+   "at": "2027-03-10T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "predicted",
+   "track": "main",
+   "type": "notification"
+  },
+  {
+   "at": "2027-03-25T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "predicted",
+   "track": "main",
+   "type": "camera_ready"
+  },
+  {
+   "at": "2027-03-30T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "predicted",
+   "track": "main",
+   "type": "registration"
+  },
+  {
+   "at": "2027-04-09T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "predicted",
+   "track": "main",
+   "type": "keynote_signup"
+  }
+ ],
+ "name": "USENIX Security Symposium",
+ "parent_id": null,
+ "proceedings": [
+  {
+   "url": "https://example.org/proceedings/usenixsec/2026",
+   "year": 2026
+  }
+ ],
+ "publisher": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": "ACM"
+ },
+ "rank_latest": {
+  "match": "exact_acronym",
+  "rank": "A",
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "CORE2021": {
+   "match": "none",
+   "rank": null,
+   "title": "USENIX Security Symposium"
+  },
+  "CORE2023": {
+   "match": "exact_acronym",
+   "rank": "B",
+   "title": "USENIX Security Symposium"
+  },
+  "ICORE2026": {
+   "match": "exact_acronym",
+   "rank": "A",
+   "title": "USENIX Security Symposium"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "usenixsec",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:usenixsec-2027",
+   "source": "easychair",
+   "source_id": "usenixsec-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-04-19",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "robotics"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2027-02-11T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Abstract",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "predicted",
+     "time_assumed": true,
+     "track": "main",
+     "type": "abstract",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-02-18T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "predicted",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-03-10T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Notification",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "predicted",
+     "time_assumed": true,
+     "track": "main",
+     "type": "notification",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-03-25T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Camera ready",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "predicted",
+     "time_assumed": true,
+     "track": "main",
+     "type": "camera_ready",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-03-30T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Registration",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "predicted",
+     "time_assumed": true,
+     "track": "main",
+     "type": "registration",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-04-09T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Keynote signup",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "predicted",
+     "time_assumed": true,
+     "track": "main",
+     "type": "keynote_signup",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

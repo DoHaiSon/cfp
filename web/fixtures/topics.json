@@ -1,0 +1,81 @@
+{
+ "generated_at": "2026-12-15T03:00:00Z",
+ "schema_version": 1,
+ "topics": [
+  {
+   "en": "Artificial intelligence",
+   "id": "artificial-intelligence",
+   "vi": "Trí tuệ nhân tạo"
+  },
+  {
+   "en": "Machine learning",
+   "id": "machine-learning",
+   "vi": "Học máy"
+  },
+  {
+   "en": "Computer vision",
+   "id": "computer-vision",
+   "vi": "Thị giác máy tính"
+  },
+  {
+   "en": "Natural language processing",
+   "id": "natural-language-processing",
+   "vi": "Xử lý ngôn ngữ tự nhiên"
+  },
+  {
+   "en": "Signal processing",
+   "id": "signal-processing",
+   "vi": "Xử lý tín hiệu"
+  },
+  {
+   "en": "Communications",
+   "id": "communications",
+   "vi": "Truyền thông"
+  },
+  {
+   "en": "Wireless",
+   "id": "wireless",
+   "vi": "Vô tuyến"
+  },
+  {
+   "en": "Networking",
+   "id": "networking",
+   "vi": "Mạng máy tính"
+  },
+  {
+   "en": "Security and privacy",
+   "id": "security",
+   "vi": "Bảo mật và quyền riêng tư"
+  },
+  {
+   "en": "Control systems",
+   "id": "control",
+   "vi": "Điều khiển"
+  },
+  {
+   "en": "Robotics",
+   "id": "robotics",
+   "vi": "Robot"
+  },
+  {
+   "en": "Databases",
+   "id": "databases",
+   "vi": "Cơ sở dữ liệu"
+  },
+  {
+   "en": "Software engineering",
+   "id": "software-engineering",
+   "vi": "Kỹ nghệ phần mềm"
+  },
+  {
+   "en": "Speech and audio",
+   "id": "speech",
+   "vi": "Tiếng nói và âm thanh"
+  },
+  {
+   "en": "Theory of computing",
+   "id": "theory",
+   "vi": "Lý thuyết tính toán"
+  }
+ ]
+}

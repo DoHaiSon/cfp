@@ -1,0 +1,149 @@
+{
+ "acronym": "PAST",
+ "city": "Perth",
+ "country": {
+  "method": "city_table",
+  "status": "resolved",
+  "value": "AU"
+ },
+ "end": "2027-01-14",
+ "flags": [],
+ "homepage": "https://past.example.org/",
+ "id": "past-2026",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2026-09-30T23:59:00-12:00",
+   "extended_count": 2,
+   "status": "confirmed",
+   "track": "main",
+   "type": "submission"
+  },
+  {
+   "at": "2026-11-15T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "notification"
+  }
+ ],
+ "name": "Conference whose deadline has passed",
+ "parent_id": null,
+ "proceedings": [
+  {
+   "url": "https://example.org/proceedings/past/2025",
+   "year": 2025
+  }
+ ],
+ "publisher": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": "IEEE"
+ },
+ "rank_latest": {
+  "match": "fuzzy_title",
+  "rank": "C",
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "CORE2023": {
+   "match": "fuzzy_title",
+   "rank": "B",
+   "title": "Conference whose deadline has passed"
+  },
+  "ICORE2026": {
+   "match": "fuzzy_title",
+   "rank": "C",
+   "title": "Conference whose deadline has passed"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "past",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:past-2026",
+   "source": "easychair",
+   "source_id": "past-2026",
+   "url": null
+  }
+ ],
+ "start": "2027-01-12",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "control"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2026-09-30T23:59:00-12:00",
+     "extended_count": 2,
+     "history": [
+      {
+       "detected_at": "2026-08-30T03:00:00Z",
+       "kind": "extended",
+       "new": "2026-09-15T23:59:00-12:00",
+       "old": "2026-09-01T23:59:00-12:00",
+       "source": "official"
+      },
+      {
+       "detected_at": "2026-09-14T03:00:00Z",
+       "kind": "extended",
+       "new": "2026-09-30T23:59:00-12:00",
+       "old": "2026-09-15T23:59:00-12:00",
+       "source": "official"
+      },
+      {
+       "detected_at": "2026-09-20T03:00:00Z",
+       "kind": "source_change",
+       "new": "2026-09-30T23:59:00-12:00",
+       "old": "2026-09-29T23:59:00-12:00",
+       "source": "official"
+      }
+     ],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    },
+    {
+     "at": "2026-11-15T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Notification",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "notification",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2026
+}

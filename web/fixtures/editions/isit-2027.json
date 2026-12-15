@@ -1,0 +1,199 @@
+{
+ "acronym": "ISIT",
+ "city": "Paris",
+ "country": {
+  "method": "text_country",
+  "status": "resolved",
+  "value": "FR"
+ },
+ "end": "2027-11-12",
+ "flags": [],
+ "homepage": "https://isit2027.example.org/",
+ "id": "isit-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2027-07-08T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "abstract"
+  },
+  {
+   "at": "2027-07-15T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "submission"
+  },
+  {
+   "at": "2027-10-03T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "notification"
+  },
+  {
+   "at": "2027-10-18T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "camera_ready"
+  },
+  {
+   "at": "2027-10-23T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "registration"
+  }
+ ],
+ "name": "IEEE International Symposium on Information Theory",
+ "parent_id": null,
+ "proceedings": [],
+ "publisher": null,
+ "rank_latest": {
+  "match": "exact_acronym",
+  "rank": "Unranked",
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "CORE2021": {
+   "match": "none",
+   "rank": null,
+   "title": "IEEE International Symposium on Information Theory"
+  },
+  "CORE2023": {
+   "match": "exact_acronym",
+   "rank": "A*",
+   "title": "IEEE International Symposium on Information Theory"
+  },
+  "ICORE2026": {
+   "match": "exact_acronym",
+   "rank": "Unranked",
+   "title": "IEEE International Symposium on Information Theory"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "isit",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:isit-2027",
+   "source": "easychair",
+   "source_id": "isit-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-11-12",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "signal-processing",
+   "wireless"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2027-07-08T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Abstract",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "abstract",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-07-15T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-10-03T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Notification",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "notification",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-10-18T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Camera ready",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "camera_ready",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-10-23T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Registration",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "registration",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

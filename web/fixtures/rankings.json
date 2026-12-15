@@ -1,0 +1,822 @@
+{
+ "generated_at": "2026-12-15T03:00:00Z",
+ "schema_version": 1,
+ "series": {
+  "aaai": {
+   "acronym": "AAAI",
+   "name": "AAAI Conference on Artificial Intelligence",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "Unranked"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "C"
+    }
+   }
+  },
+  "acc": {
+   "acronym": "ACC",
+   "name": "American Control Conference",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "A"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "A*"
+    }
+   }
+  },
+  "acl": {
+   "acronym": "ACL",
+   "name": "Annual Meeting of the Association for Computational Linguistics",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "A*"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "Unranked"
+    }
+   }
+  },
+  "apsipa": {
+   "acronym": "APSIPA",
+   "name": "Asia-Pacific Signal and Information Processing Association Annual Summit and Conference",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "A*"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "Unranked"
+    }
+   }
+  },
+  "atc": {
+   "acronym": "ATC",
+   "name": "International Conference on Advanced Technologies for Communications",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "A"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "A*"
+    }
+   }
+  },
+  "busy-0": {
+   "acronym": "BUSY0",
+   "name": "Busy day conference number 0",
+   "ranks": {
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "B"
+    }
+   }
+  },
+  "busy-1": {
+   "acronym": "BUSY1",
+   "name": "Busy day conference number 1",
+   "ranks": {
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "B"
+    }
+   }
+  },
+  "busy-2": {
+   "acronym": "BUSY2",
+   "name": "Busy day conference number 2",
+   "ranks": {
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "B"
+    }
+   }
+  },
+  "busy-3": {
+   "acronym": "BUSY3",
+   "name": "Busy day conference number 3",
+   "ranks": {
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "B"
+    }
+   }
+  },
+  "ccs": {
+   "acronym": "CCS",
+   "name": "ACM Conference on Computer and Communications Security",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "A"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "A*"
+    }
+   }
+  },
+  "cdc": {
+   "acronym": "CDC",
+   "name": "IEEE Conference on Decision and Control",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "A*"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "Unranked"
+    }
+   }
+  },
+  "cvpr": {
+   "acronym": "CVPR",
+   "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "B"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "A"
+    }
+   }
+  },
+  "eccv": {
+   "acronym": "ECCV",
+   "name": "European Conference on Computer Vision",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "A"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "A*"
+    }
+   }
+  },
+  "emnlp": {
+   "acronym": "EMNLP",
+   "name": "Conference on Empirical Methods in Natural Language Processing",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "B"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "A"
+    }
+   }
+  },
+  "eusipco": {
+   "acronym": "EUSIPCO",
+   "name": "European Signal Processing Conference",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "A*"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "Unranked"
+    }
+   }
+  },
+  "globecom": {
+   "acronym": "GLOBECOM",
+   "name": "IEEE Global Communications Conference",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "C"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "B"
+    }
+   }
+  },
+  "icassp": {
+   "acronym": "ICASSP",
+   "name": "IEEE International Conference on Acoustics, Speech and Signal Processing",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "A"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "A*"
+    }
+   }
+  },
+  "icc": {
+   "acronym": "ICC",
+   "name": "IEEE International Conference on Communications",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "Unranked"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "C"
+    }
+   }
+  },
+  "icip": {
+   "acronym": "ICIP",
+   "name": "IEEE International Conference on Image Processing",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "C"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "B"
+    }
+   }
+  },
+  "icml": {
+   "acronym": "ICML",
+   "name": "International Conference on Machine Learning",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "Unranked"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "C"
+    }
+   }
+  },
+  "icra": {
+   "acronym": "ICRA",
+   "name": "IEEE International Conference on Robotics and Automation",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "C"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "B"
+    }
+   }
+  },
+  "icse": {
+   "acronym": "ICSE",
+   "name": "International Conference on Software Engineering",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "B"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "A"
+    }
+   }
+  },
+  "ijcai": {
+   "acronym": "IJCAI",
+   "name": "International Joint Conference on Artificial Intelligence",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "A*"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "Unranked"
+    }
+   }
+  },
+  "infocom": {
+   "acronym": "INFOCOM",
+   "name": "IEEE International Conference on Computer Communications",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "B"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "A"
+    }
+   }
+  },
+  "interspeech": {
+   "acronym": "INTERSPEECH",
+   "name": "Annual Conference of the International Speech Communication Association",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "Unranked"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "C"
+    }
+   }
+  },
+  "iros": {
+   "acronym": "IROS",
+   "name": "IEEE/RSJ International Conference on Intelligent Robots and Systems",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "Unranked"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "C"
+    }
+   }
+  },
+  "isit": {
+   "acronym": "ISIT",
+   "name": "IEEE International Symposium on Information Theory",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "A*"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "Unranked"
+    }
+   }
+  },
+  "jsac-si": {
+   "acronym": "JSAC-SI",
+   "name": "IEEE Journal on Selected Areas in Communications Special Issue",
+   "ranks": {
+    "ICORE2026": {
+     "match": "none",
+     "rank": null
+    }
+   }
+  },
+  "kse": {
+   "acronym": "KSE",
+   "name": "International Conference on Knowledge and Systems Engineering",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "Unranked"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "C"
+    }
+   }
+  },
+  "mobicom": {
+   "acronym": "MobiCom",
+   "name": "ACM International Conference on Mobile Computing and Networking",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "C"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "B"
+    }
+   }
+  },
+  "mockup": {
+   "acronym": "TEST",
+   "name": "Mockup test conference",
+   "ranks": {
+    "ICORE2026": {
+     "match": "none",
+     "rank": null
+    }
+   }
+  },
+  "ndss": {
+   "acronym": "NDSS",
+   "name": "Network and Distributed System Security Symposium",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "Unranked"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "C"
+    }
+   }
+  },
+  "neurips": {
+   "acronym": "NeurIPS",
+   "name": "Conference on Neural Information Processing Systems",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "C"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "B"
+    }
+   }
+  },
+  "nulls": {
+   "acronym": "NUL",
+   "name": null,
+   "ranks": {
+    "ICORE2026": {
+     "match": "none",
+     "rank": null
+    }
+   }
+  },
+  "orphan-ws": {
+   "acronym": "OWS",
+   "name": "Workshop với tên tiếng Việt: Xử lý tín hiệu & học sâu \"đặc biệt\" <test>",
+   "ranks": {
+    "ICORE2026": {
+     "match": "none",
+     "rank": null
+    }
+   }
+  },
+  "past": {
+   "acronym": "PAST",
+   "name": "Conference whose deadline has passed",
+   "ranks": {
+    "CORE2023": {
+     "match": "fuzzy_title",
+     "rank": "B"
+    },
+    "ICORE2026": {
+     "match": "fuzzy_title",
+     "rank": "C"
+    }
+   }
+  },
+  "placeholder": {
+   "acronym": "PLACE",
+   "name": "Conference with a placeholder deadline",
+   "ranks": {
+    "ICORE2026": {
+     "match": "none",
+     "rank": null
+    }
+   }
+  },
+  "rivf": {
+   "acronym": "RIVF",
+   "name": "International Conference on Computing and Communication Technologies",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "C"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "B"
+    }
+   }
+  },
+  "sigcomm": {
+   "acronym": "SIGCOMM",
+   "name": "ACM SIGCOMM Conference",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "A"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "A*"
+    }
+   }
+  },
+  "soict": {
+   "acronym": "SoICT",
+   "name": "International Symposium on Information and Communication Technology",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "B"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "A"
+    }
+   }
+  },
+  "spawc": {
+   "acronym": "SPAWC",
+   "name": "IEEE International Workshop on Signal Processing Advances in Wireless Communications",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "A"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "A*"
+    }
+   }
+  },
+  "spawc-ws-ai": {
+   "acronym": "AI4Wireless",
+   "name": "Workshop on AI for Wireless, co-located with SPAWC 2027",
+   "ranks": {
+    "ICORE2026": {
+     "match": "none",
+     "rank": null
+    }
+   }
+  },
+  "stoc": {
+   "acronym": "STOC",
+   "name": "ACM Symposium on Theory of Computing",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "C"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "B"
+    }
+   }
+  },
+  "unknown-place": {
+   "acronym": "UNK",
+   "name": "Symposium with unknown location",
+   "ranks": {
+    "ICORE2026": {
+     "match": "none",
+     "rank": null
+    }
+   }
+  },
+  "usenixsec": {
+   "acronym": "USENIXSEC",
+   "name": "USENIX Security Symposium",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "B"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "A"
+    }
+   }
+  },
+  "vienna": {
+   "acronym": "VIE",
+   "name": "Conference held in Vienna",
+   "ranks": {
+    "ICORE2026": {
+     "match": "ambiguous",
+     "rank": null
+    }
+   }
+  },
+  "vldb": {
+   "acronym": "VLDB",
+   "name": "International Conference on Very Large Data Bases",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "A"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "A*"
+    }
+   }
+  },
+  "vtc": {
+   "acronym": "VTC",
+   "name": "IEEE Vehicular Technology Conference",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "B"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "A"
+    }
+   }
+  },
+  "wcnc": {
+   "acronym": "WCNC",
+   "name": "IEEE Wireless Communications and Networking Conference",
+   "ranks": {
+    "CORE2021": {
+     "match": "none",
+     "rank": null
+    },
+    "CORE2023": {
+     "match": "exact_acronym",
+     "rank": "A*"
+    },
+    "ICORE2026": {
+     "match": "exact_acronym",
+     "rank": "Unranked"
+    }
+   }
+  }
+ },
+ "sources": [
+  {
+   "family": "CORE",
+   "id": "ICORE2026",
+   "label": "ICORE 2026",
+   "latest": true,
+   "loaded": true,
+   "year": 2026
+  },
+  {
+   "family": "CORE",
+   "id": "CORE2023",
+   "label": "CORE 2023",
+   "latest": true,
+   "loaded": true,
+   "year": 2023
+  },
+  {
+   "family": "CORE",
+   "id": "CORE2021",
+   "label": "CORE 2021",
+   "latest": true,
+   "loaded": true,
+   "year": 2021
+  },
+  {
+   "family": "ERA",
+   "id": "ERA2010",
+   "label": "ERA 2010",
+   "latest": false,
+   "loaded": false,
+   "year": 2010
+  }
+ ]
+}

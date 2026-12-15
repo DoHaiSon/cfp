@@ -1,0 +1,234 @@
+{
+ "acronym": "GLOBECOM",
+ "city": "Singapore",
+ "country": {
+  "method": "city_table",
+  "status": "resolved",
+  "value": "SG"
+ },
+ "end": "2027-03-18",
+ "flags": [],
+ "homepage": "https://globecom2027.example.org/",
+ "id": "globecom-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2026-12-07T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "predicted",
+   "track": "main",
+   "type": "abstract"
+  },
+  {
+   "at": "2026-12-14T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "predicted",
+   "track": "main",
+   "type": "submission"
+  },
+  {
+   "at": "2027-01-18T17:00:00+00:00",
+   "extended_count": 0,
+   "status": "predicted",
+   "track": "main",
+   "type": "rebuttal"
+  },
+  {
+   "at": "2027-02-02T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "predicted",
+   "track": "main",
+   "type": "notification"
+  },
+  {
+   "at": "2027-02-17T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "predicted",
+   "track": "main",
+   "type": "camera_ready"
+  },
+  {
+   "at": "2027-02-22T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "predicted",
+   "track": "main",
+   "type": "registration"
+  }
+ ],
+ "name": "IEEE Global Communications Conference",
+ "parent_id": null,
+ "proceedings": [
+  {
+   "url": "https://example.org/proceedings/globecom/2026",
+   "year": 2026
+  }
+ ],
+ "publisher": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": "Springer"
+ },
+ "rank_latest": {
+  "match": "exact_acronym",
+  "rank": "B",
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "CORE2021": {
+   "match": "none",
+   "rank": null,
+   "title": "IEEE Global Communications Conference"
+  },
+  "CORE2023": {
+   "match": "exact_acronym",
+   "rank": "C",
+   "title": "IEEE Global Communications Conference"
+  },
+  "ICORE2026": {
+   "match": "exact_acronym",
+   "rank": "B",
+   "title": "IEEE Global Communications Conference"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "globecom",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:globecom-2027",
+   "source": "easychair",
+   "source_id": "globecom-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-03-14",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "communications",
+   "networking",
+   "theory"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2026-12-07T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Abstract",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "predicted",
+     "time_assumed": true,
+     "track": "main",
+     "type": "abstract",
+     "zone_assumed": false
+    },
+    {
+     "at": "2026-12-14T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "predicted",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-01-18T17:00:00+00:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Rebuttal",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "predicted",
+     "time_assumed": false,
+     "track": "main",
+     "type": "rebuttal",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-02-02T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Notification",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "predicted",
+     "time_assumed": true,
+     "track": "main",
+     "type": "notification",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-02-17T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Camera ready",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "predicted",
+     "time_assumed": true,
+     "track": "main",
+     "type": "camera_ready",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-02-22T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Registration",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "predicted",
+     "time_assumed": true,
+     "track": "main",
+     "type": "registration",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

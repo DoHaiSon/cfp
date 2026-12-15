@@ -1,0 +1,207 @@
+{
+ "acronym": "ECCV",
+ "city": "San Diego",
+ "country": {
+  "method": "text_country",
+  "status": "resolved",
+  "value": "US"
+ },
+ "end": "2027-10-09",
+ "flags": [],
+ "homepage": "https://eccv2027.example.org/",
+ "id": "eccv-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2027-05-03T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "abstract"
+  },
+  {
+   "at": "2027-05-10T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "submission"
+  },
+  {
+   "at": "2027-08-28T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "notification"
+  },
+  {
+   "at": "2027-09-12T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "camera_ready"
+  },
+  {
+   "at": null,
+   "extended_count": 0,
+   "status": "tbd",
+   "track": "main",
+   "type": "registration"
+  }
+ ],
+ "name": "European Conference on Computer Vision",
+ "parent_id": null,
+ "proceedings": [
+  {
+   "url": "https://example.org/proceedings/eccv/2026",
+   "year": 2026
+  }
+ ],
+ "publisher": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": "IEEE"
+ },
+ "rank_latest": {
+  "match": "exact_acronym",
+  "rank": "A*",
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "CORE2021": {
+   "match": "none",
+   "rank": null,
+   "title": "European Conference on Computer Vision"
+  },
+  "CORE2023": {
+   "match": "exact_acronym",
+   "rank": "A",
+   "title": "European Conference on Computer Vision"
+  },
+  "ICORE2026": {
+   "match": "exact_acronym",
+   "rank": "A*",
+   "title": "European Conference on Computer Vision"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "eccv",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:eccv-2027",
+   "source": "easychair",
+   "source_id": "eccv-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-10-07",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "networking"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2027-05-03T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Abstract",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "abstract",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-05-10T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-08-28T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Notification",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "notification",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-09-12T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Camera ready",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "camera_ready",
+     "zone_assumed": false
+    },
+    {
+     "at": null,
+     "extended_count": 0,
+     "history": [],
+     "label": "Registration",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tbd",
+     "time_assumed": false,
+     "track": "main",
+     "type": "registration",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

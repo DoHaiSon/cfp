@@ -1,0 +1,88 @@
+{
+ "acronym": "UNK",
+ "city": null,
+ "country": {
+  "method": "none",
+  "status": "unknown",
+  "value": null
+ },
+ "end": "2027-03-02",
+ "flags": [],
+ "homepage": null,
+ "id": "unknown-place-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2026-12-20T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "submission"
+  }
+ ],
+ "name": "Symposium with unknown location",
+ "parent_id": null,
+ "proceedings": [],
+ "publisher": null,
+ "rank_latest": {
+  "match": "none",
+  "rank": null,
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "ICORE2026": {
+   "match": "none",
+   "rank": null,
+   "title": "Symposium with unknown location"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "unknown-place",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:unknown-place-2027",
+   "source": "easychair",
+   "source_id": "unknown-place-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-03-01",
+ "topics": {
+  "method": "inherited",
+  "status": "resolved",
+  "value": [
+   "theory"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2026-12-20T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

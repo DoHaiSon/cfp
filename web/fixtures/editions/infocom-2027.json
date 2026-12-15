@@ -1,0 +1,208 @@
+{
+ "acronym": "INFOCOM",
+ "city": "Kyoto",
+ "country": {
+  "method": "text_country",
+  "status": "resolved",
+  "value": "JP"
+ },
+ "end": "2027-03-05",
+ "flags": [],
+ "homepage": "https://infocom2027.example.org/",
+ "id": "infocom-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2026-11-28T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "abstract"
+  },
+  {
+   "at": "2026-12-05T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "submission"
+  },
+  {
+   "at": "2027-01-24T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "notification"
+  },
+  {
+   "at": "2027-02-08T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "camera_ready"
+  },
+  {
+   "at": "2027-02-13T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "tentative",
+   "track": "main",
+   "type": "registration"
+  }
+ ],
+ "name": "IEEE International Conference on Computer Communications",
+ "parent_id": null,
+ "proceedings": [
+  {
+   "url": "https://example.org/proceedings/infocom/2026",
+   "year": 2026
+  }
+ ],
+ "publisher": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": "ACM"
+ },
+ "rank_latest": {
+  "match": "exact_acronym",
+  "rank": "A",
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "CORE2021": {
+   "match": "none",
+   "rank": null,
+   "title": "IEEE International Conference on Computer Communications"
+  },
+  "CORE2023": {
+   "match": "exact_acronym",
+   "rank": "B",
+   "title": "IEEE International Conference on Computer Communications"
+  },
+  "ICORE2026": {
+   "match": "exact_acronym",
+   "rank": "A",
+   "title": "IEEE International Conference on Computer Communications"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "infocom",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:infocom-2027",
+   "source": "easychair",
+   "source_id": "infocom-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-03-05",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "databases",
+   "networking"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2026-11-28T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Abstract",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "abstract",
+     "zone_assumed": false
+    },
+    {
+     "at": "2026-12-05T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-01-24T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Notification",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "notification",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-02-08T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Camera ready",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "camera_ready",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-02-13T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Registration",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "tentative",
+     "time_assumed": true,
+     "track": "main",
+     "type": "registration",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}

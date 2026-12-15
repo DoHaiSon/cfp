@@ -1,0 +1,222 @@
+{
+ "acronym": "ICSE",
+ "city": "Toronto",
+ "country": {
+  "method": "text_country",
+  "status": "resolved",
+  "value": "CA"
+ },
+ "end": "2027-06-06",
+ "flags": [],
+ "homepage": "https://icse2027.example.org/",
+ "id": "icse-2027",
+ "kind": {
+  "method": "default",
+  "status": "resolved",
+  "value": "conference"
+ },
+ "milestones": [
+  {
+   "at": "2027-01-27T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "abstract"
+  },
+  {
+   "at": "2027-02-17T23:59:00-12:00",
+   "extended_count": 2,
+   "status": "confirmed",
+   "track": "main",
+   "type": "submission"
+  },
+  {
+   "at": "2027-04-24T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "notification"
+  },
+  {
+   "at": "2027-05-09T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "camera_ready"
+  },
+  {
+   "at": "2027-05-14T23:59:00-12:00",
+   "extended_count": 0,
+   "status": "confirmed",
+   "track": "main",
+   "type": "registration"
+  }
+ ],
+ "name": "International Conference on Software Engineering",
+ "parent_id": null,
+ "proceedings": [
+  {
+   "url": "https://example.org/proceedings/icse/2026",
+   "year": 2026
+  }
+ ],
+ "publisher": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": "ACM"
+ },
+ "rank_latest": {
+  "match": "exact_acronym",
+  "rank": "A",
+  "source": "ICORE2026"
+ },
+ "rankings": {
+  "CORE2021": {
+   "match": "none",
+   "rank": null,
+   "title": "International Conference on Software Engineering"
+  },
+  "CORE2023": {
+   "match": "exact_acronym",
+   "rank": "B",
+   "title": "International Conference on Software Engineering"
+  },
+  "ICORE2026": {
+   "match": "exact_acronym",
+   "rank": "A",
+   "title": "International Conference on Software Engineering"
+  }
+ },
+ "schema_version": 1,
+ "series_id": "icse",
+ "sources": [
+  {
+   "fetched_at": "2026-12-14T03:00:00Z",
+   "ref": "easychair:icse-2027",
+   "source": "easychair",
+   "source_id": "icse-2027",
+   "url": null
+  }
+ ],
+ "start": "2027-06-03",
+ "topics": {
+  "method": "keyword_rule",
+  "status": "resolved",
+  "value": [
+   "signal-processing"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "main",
+   "milestones": [
+    {
+     "at": "2027-01-27T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Abstract",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "abstract",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-02-17T23:59:00-12:00",
+     "extended_count": 2,
+     "history": [
+      {
+       "detected_at": "2026-11-01T03:00:00Z",
+       "kind": "extended",
+       "new": "2027-02-10T23:59:00-12:00",
+       "old": "2027-02-03T23:59:00-12:00",
+       "source": "easychair"
+      },
+      {
+       "detected_at": "2026-12-02T03:00:00Z",
+       "kind": "extended",
+       "new": "2027-02-17T23:59:00-12:00",
+       "old": "2027-02-10T23:59:00-12:00",
+       "source": "easychair"
+      }
+     ],
+     "label": "Submission",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "submission",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-04-24T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Notification",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "notification",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-05-09T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Camera ready",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "camera_ready",
+     "zone_assumed": false
+    },
+    {
+     "at": "2027-05-14T23:59:00-12:00",
+     "extended_count": 0,
+     "history": [],
+     "label": "Registration",
+     "sources": [
+      {
+       "fetched_at": "2026-12-14T03:00:00Z",
+       "source": "easychair",
+       "url": null
+      }
+     ],
+     "status": "confirmed",
+     "time_assumed": true,
+     "track": "main",
+     "type": "registration",
+     "zone_assumed": false
+    }
+   ]
+  }
+ ],
+ "year": 2027
+}
