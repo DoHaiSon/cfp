@@ -6,7 +6,7 @@
 
 import { formatOriginal } from "./timefmt.js";
 import { nextDay } from "./events.js";
-import { milestoneType, shortName, valueOf } from "./model.js";
+import { milestoneType, milestonesOf, shortName, valueOf } from "./model.js";
 
 export const DEADLINE_MINUTES = 30;
 
@@ -94,4 +94,31 @@ export function calendarItems(edition, milestones, options = {}) {
     });
   }
   return items;
+}
+
+/**
+ * Milestones of an edition to put in an export of the filtered results.
+ *
+ * Parameters
+ * ----------
+ * edition
+ *     Edition summary.
+ * types
+ *     Milestone types shown on the calendar, empty for the default of
+ *     submission deadlines and event days.
+ *
+ * Returns
+ * -------
+ * A list for ``calendarItems``. Types the contract does not list count as
+ * ``other``, as on the calendar. The event days are added once, as
+ * ``{type: "conference"}``.
+ */
+export function exportMilestones(edition, types) {
+  const wanted = types && types.length ? types : ["submission", "conference"];
+  const chosen = milestonesOf(edition).filter((milestone) => {
+    const type = milestoneType(milestone.type);
+    return type !== "conference" && wanted.includes(type);
+  });
+  if (wanted.includes("conference")) chosen.push({ type: "conference" });
+  return chosen;
 }

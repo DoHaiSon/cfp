@@ -88,10 +88,12 @@ function eventLabel(event) {
  * Returns
  * -------
  * An object with ``setEvents(events)``, ``setView(view)``, ``prev()``,
- * ``next()``, ``today()``, ``resize()`` and ``currentDate()``.
+ * ``next()``, ``today()``, ``gotoDate(day)``, ``resize()``,
+ * ``currentDate()`` and ``title()``.
  */
 export function createCalendar(element, options) {
   let siteView = options.view || "month";
+  let hasEvents = false;
   const calendar = new Calendar(element, {
     plugins: [dayGridPlugin, listPlugin],
     initialView: fcViewFor(siteView, window.innerWidth),
@@ -104,12 +106,17 @@ export function createCalendar(element, options) {
     fixedWeekCount: false,
     eventDisplay: "block",
     eventOrder: "start,-duration,title",
-    noEventsContent: () => t("filter.none_match"),
+    noEventsContent: () => (hasEvents ? t("event.none_in_range") : t("filter.none_match")),
     eventContent,
     eventDidMount(arg) {
       const target = arg.el;
+      target.dataset.edition = arg.event.extendedProps.editionId;
       target.setAttribute("aria-label", eventLabel(arg.event));
       target.setAttribute("role", "button");
+      // FullCalendar already makes day grid events focusable and opens them
+      // on Enter or Space. List rows drawn with our own content are not, so
+      // only those get the keys here, else the panel would open twice.
+      if (target.hasAttribute("tabindex")) return;
       target.tabIndex = 0;
       target.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
@@ -132,6 +139,7 @@ export function createCalendar(element, options) {
 
   return {
     setEvents(events) {
+      hasEvents = events.length > 0;
       calendar.batchRendering(() => {
         calendar.removeAllEventSources();
         calendar.addEventSource(events);
@@ -141,6 +149,8 @@ export function createCalendar(element, options) {
       siteView = view;
       const wanted = fcViewFor(view, window.innerWidth);
       if (calendar.view.type !== wanted) calendar.changeView(wanted);
+      // The calendar may have been hidden behind the table, so measure again.
+      else calendar.updateSize();
     },
     resize() {
       const wanted = fcViewFor(siteView, window.innerWidth);

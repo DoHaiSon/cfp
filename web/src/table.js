@@ -4,10 +4,9 @@
  */
 import { countryKey, rankIn } from "./filters.js";
 import { countryName, t } from "./i18n.js";
-import { isWorkshop, shortName } from "./model.js";
+import { isWorkshop, nextSubmission, shortName } from "./model.js";
 import { COLUMNS, extensionsOf, sortEditions } from "./table_sort.js";
 import { formatLocal, formatRange } from "./timefmt.js";
-import { nextSubmission } from "./model.js";
 
 /** Rows drawn at first, and added per "show more". */
 export const PAGE_ROWS = 200;
@@ -99,8 +98,15 @@ export function createTable(container, onOpen) {
       const pill = document.createElement("span");
       pill.className = "rank-pill";
       pill.textContent = value || "–";
-      if (!value) pill.setAttribute("aria-label", t("rank.unknown"));
       rank.append(pill);
+      if (!value) {
+        // A label on a plain span is not read, so say it in hidden text.
+        pill.setAttribute("aria-hidden", "true");
+        const hidden = document.createElement("span");
+        hidden.className = "visually-hidden";
+        hidden.textContent = t("rank.unknown");
+        rank.append(hidden);
+      }
       const extended = extensionsOf(edition);
       row.insertCell().textContent = extended ? `↻${extended}` : "";
       row.addEventListener("click", () => onOpen(edition.id, open));
@@ -114,8 +120,11 @@ export function createTable(container, onOpen) {
       button.className = "btn";
       button.textContent = t("table.more", { count: sorted.length - limit });
       button.addEventListener("click", () => {
+        const first = limit;
         limit += PAGE_ROWS;
         render(last.editions, last.context);
+        // The button is gone after drawing, so move to the first new row.
+        container.querySelectorAll("tbody tr")[first]?.querySelector("button")?.focus();
       });
       more.append(button);
       container.append(more);

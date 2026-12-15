@@ -164,3 +164,25 @@ export function nextSubmission(edition, now) {
   if (!dates.length) return null;
   return dates.find((date) => date >= now) || dates[dates.length - 1];
 }
+
+/**
+ * Name to show for a source of the data.
+ *
+ * Parameters
+ * ----------
+ * source
+ *     Object with ``source`` (its name) and ``url``, either of them ``null``.
+ *
+ * Returns
+ * -------
+ * The name, else the host of the address, else ``null``.
+ */
+export function sourceName(source) {
+  if (!source) return null;
+  if (source.source) return String(source.source);
+  try {
+    return new URL(source.url).hostname || null;
+  } catch {
+    return null;
+  }
+}

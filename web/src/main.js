@@ -4,16 +4,17 @@
  */
 import "./styles/main.css";
 import { createCalendar } from "./calendar.js";
-import { calendarItems } from "./calendar_items.js";
+import { calendarItems, exportMilestones } from "./calendar_items.js";
+import { pressedView } from "./calendar_view.js";
 import { loadAll, rankSources } from "./data.js";
 import { createDetail, downloadText } from "./detail.js";
 import { toEvents } from "./events.js";
-import { activeFilterCount, applyFilters, defaultFilters } from "./filters.js";
+import { activeFilterCount, applyFilters, defaultFilters, withKnownRankSource } from "./filters.js";
 import { createFilterPanel } from "./filters_ui.js";
 import { buildIcs } from "./ics.js";
 import { countryName, t, typeLabels } from "./i18n.js";
 import { createTable } from "./table.js";
-import { THEMES, applyTheme, nextTheme, storedTheme } from "./theme.js";
+import { applyTheme, nextTheme, storedTheme } from "./theme.js";
 import { formatDay } from "./timefmt.js";
 import { decodeState, encodeState } from "./url_state.js";
 
@@ -43,7 +44,6 @@ function setupTheme() {
     applyTheme(theme, document.documentElement, window.localStorage);
     show();
   });
-  return THEMES;
 }
 
 /** Open and close the filter drawer on narrow screens. */
@@ -88,7 +88,8 @@ async function start() {
     banner.textContent = t("app.demo");
     banner.hidden = false;
   }
-  if (data.generatedAt) $("updated").textContent = ` · ${t("app.updated", { date: formatDay(data.generatedAt.slice(0, 10)) })}`;
+  const updated = data.generatedAt ? formatDay(String(data.generatedAt).slice(0, 10)) : null;
+  if (updated) $("updated").textContent = ` · ${t("app.updated", { date: updated })}`;
 
   const sources = rankSources(data.rankings);
   const defaultRank = sources[0] ? sources[0].id : null;
@@ -96,7 +97,15 @@ async function start() {
   const editionsById = new Map(data.editions.map((edition) => [edition.id, edition]));
   const topicNames = new Map(data.topics.map((topic) => [topic.id, topic.en]));
 
-  let page = decodeState(window.location.hash, defaultRank);
+  const sourceIds = sources.map((source) => source.id);
+  // A link may name a ranking that is not loaded. The panel cannot show it,
+  // so use the default one, or the panel and the results would disagree.
+  const readUrl = () => {
+    const next = decodeState(window.location.hash, defaultRank);
+    return { ...next, filters: withKnownRankSource(next.filters, sourceIds, defaultRank) };
+  };
+
+  let page = readUrl();
   let filtered = [];
   let writing = false;
 
@@ -116,17 +125,23 @@ async function start() {
     rankSources: sources,
     topics: topicNames,
     editionsById,
+    onOpen(id) {
+      page = { ...page, edition: id };
+      writeUrl();
+    },
     onClose() {
       page = { ...page, edition: "" };
       writeUrl();
     },
+    findOpener(id) {
+      const root = page.view === "table" ? $("table-view") : $("calendar");
+      const hit = id ? root.querySelector(`[data-edition="${CSS.escape(id)}"]`) : null;
+      if (hit && hit.hasAttribute("tabindex")) return hit;
+      return (hit && hit.querySelector("button")) || $("main");
+    },
   });
 
-  const openEdition = (id, from) => {
-    page = { ...page, edition: id };
-    writeUrl();
-    detail.open(id, from);
-  };
+  const openEdition = (id, from) => detail.open(id, from);
 
   const calendar = createCalendar($("calendar"), {
     view: page.view === "table" ? "month" : page.view,
@@ -158,11 +173,9 @@ async function start() {
     $("table-view").hidden = !isTable;
     for (const id of ["nav-prev", "nav-today", "nav-next"]) $(id).disabled = isTable;
     $("range-title").hidden = isTable;
-    const narrow = window.innerWidth < 640;
+    const pressed = pressedView(page.view, window.innerWidth);
     for (const button of $("view-switch").querySelectorAll("button")) {
-      const view = button.dataset.view;
-      const pressed = view === page.view || (narrow && view === "list" && (page.view === "month" || page.view === "week"));
-      button.setAttribute("aria-pressed", String(pressed));
+      button.setAttribute("aria-pressed", String(button.dataset.view === pressed));
     }
     if (!isTable) calendar.setView(page.view);
   }
@@ -196,13 +209,14 @@ async function start() {
     page = { ...page, filters: defaultFilters(defaultRank) };
     panel.sync(page.filters);
     refresh();
+    // The button hides itself, so give focus to the next control.
+    const next = $("export-ics");
+    (next.disabled ? $("main") : next).focus();
   });
   $("export-ics").addEventListener("click", () => {
-    const wanted = page.filters.types.length ? page.filters.types : ["submission", "conference"];
     const items = [];
     for (const edition of filtered) {
-      const milestones = (edition.milestones || []).filter((milestone) => wanted.includes(milestone.type));
-      if (wanted.includes("conference")) milestones.push({ type: "conference" });
+      const milestones = exportMilestones(edition, page.filters.types);
       items.push(...calendarItems(edition, milestones, { labels, siteUrl: window.location.href, countryName }));
     }
     if (items.length) downloadText(buildIcs(items, { name: t("app.title") }), "cfp-tracker.ics");
@@ -219,7 +233,7 @@ async function start() {
 
   window.addEventListener("hashchange", () => {
     if (writing) return;
-    const next = decodeState(window.location.hash, defaultRank);
+    const next = readUrl();
     const viewChanged = next.view !== page.view;
     page = { ...next, date: next.date || page.date };
     panel.sync(page.filters);
