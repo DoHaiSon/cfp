@@ -71,6 +71,23 @@ two links of the same host whose text or address says "important dates",
   "extended from" go to `previous`. When every date of a row is struck (a
   closed, extended deadline) the last one is the value. A row with several
   live dates and no word saying which one holds is skipped.
+- A label of more than 100 characters, or one with a sentence break, is
+  running text (a call for papers that names the event dates): no deadline.
+- A dates table with a track column ("Technical Papers | Round 1
+  Notification") keeps only the main track's rows (technical, research,
+  main or regular papers). A round or cycle (`Round 2`, `(Round 1)`,
+  `second cycle`) puts the date on track `cycle N`, the name ccfddl uses.
+  Artifact evaluation and author response rows are dropped.
+- A call for short abstracts only ("1-page abstract submission deadline",
+  "extended abstracts") goes to track `abstracts`.
+- "Final submission" (or "final paper", "final 6-page paper submission")
+  before the notification is the full paper after an abstract (WASPAA);
+  after the notification, or with no notification, it is the camera-ready
+  version.
+- The dates of each track must come in a possible order (abstract, paper,
+  notification, camera-ready, all before the event; a camera-ready up to 90
+  days after it). A date that breaks the order is taken out and kept in
+  `extra.dates_out_of_order` with its track and label.
 - Deadlines must be in the edition year or the year before.
 - Time and zone written right after a date (`23:59 AoE`, `UTC-12`) are kept;
   a zone in the block heading ("Important dates (UTC-12h)") applies to the

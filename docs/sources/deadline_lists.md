@@ -68,8 +68,15 @@ Milestones keep the date text as the list writes it in `at`:
   (`supplementary`, `rebuttal_start`, `commitment_deadline`, `registration`,
   ...) keeps its label with type `null`. The original type is in
   `source_type`. The zone is the deadline's own `timezone`, else the
-  entry's. A label naming a round (`(Round 2)`) puts the milestone on track
-  `round 2`.
+  entry's. A label naming a round or cycle (`(Round 2)`, `(Second Cycle)`)
+  puts the milestone on track `cycle 2`, the name ccfddl uses; a review phase
+  (`Phase I notification`) goes to `phase 1`. A label naming another
+  programme (tutorials, workshops, awards, short papers, demos, spotlight,
+  art, posters, ...) puts it on that programme's track, so only the main
+  papers stay on `main`. Steps that are no deadline of their own (a video,
+  a submission form, a review, revision or rebuttal step) keep their label
+  with type `null`. The single `abstract_deadline` and `deadline` fields
+  are skipped when the list form already has that date.
 - secdeadlines: each item of `deadline` -> `submission` (tracks `cycle N`
   when there are several). Items written as a template (`%Y-05-31 23:59`)
   are rolling deadlines, not dates; they go to `extra.rolling_deadlines`.

@@ -57,6 +57,7 @@ from pathlib import Path
 
 import yaml
 
+from pipeline.adapters import milestone_order
 from pipeline.adapters.http import PoliteClient, milestone, now_iso, raw_record, write_jsonl
 from pipeline.normalize import dates as date_parser
 from pipeline.normalize.country import build_country_index
@@ -168,6 +169,7 @@ EXCLUDE_WORDS = (
     "competition", "challenge", "panel", "industry", "student", "review", "revision", "rebuttal",
     "open", "opening", "start", "begin", "available", "program", "accommodation", "hotel", "visa",
     "journal", "special issue", "keynote", "late breaking", "late-breaking", "short paper", "position paper",
+    "artifact", "artefact", "author response", "response period",
     "phiên đặc biệt", "mở cổng",
 )
 TYPE_WORDS = (
@@ -181,6 +183,30 @@ TYPE_WORDS = (
                     "deadline for papers", "full-text", "full text", "hạn nộp", "nộp bài", "toàn văn",
                     "nộp báo cáo")),
 )
+# A round or cycle of the main track ("Round 1 Notification", "Submission
+# (Round 2)", "Second cycle"): its dates go to the track ``cycle N``, the name
+# the deadline lists use.
+ROUND_RE = re.compile(r"\b(?:round|cycle)\s*(\d+|one|two|three|four)\b"
+                      r"|\b(first|second|third|fourth)\s+(?:round|cycle)\b", re.I)
+ROUND_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "first": 1, "second": 2, "third": 3, "fourth": 4}
+# A call for short abstracts only ("1-page abstract submission deadline"),
+# apart from the paper deadline: its own track.
+ABSTRACT_CALL_RE = re.compile(
+    r"\b(?:\d+|one|two)[\s-]*pages?\s+abstracts?\b|\babstracts?[\s-]+only\b|\bextended\s+abstracts?\b", re.I)
+# "Final submission" means the camera-ready version at most conferences but
+# the full paper after an abstract at some (WASPAA). The notification date
+# tells which.
+FINAL_SUBMISSION_RE = re.compile(
+    r"\bfinal\s+(?:\d+[\s-]*pages?\s+)?(?:paper\s+)?(?:submission|paper|manuscript)s?\b", re.I)
+# The track column of a dates table ("Technical Papers | Round 1
+# Notification"): only the main track's rows are kept.
+MAIN_TRACK_RE = re.compile(
+    r"^(?:technical|research|regular|full|main|long)?\s*(?:papers?|track|research\s+track|technical\s+track)$"
+    r"|^(?:main|research|technical|papers?)\s+(?:track|papers?|conference)$|^conference$", re.I)
+# A label longer than this, or one with a sentence break, is running text:
+# its date is the event, a history or an example, not a deadline.
+MAX_LABEL_CHARS = 100
+SENTENCE_RE = re.compile(r"[a-z\d)]{2}[.!?]\s+[A-Z]")
 DATE_LINK_RE = re.compile(
     r"important[\s_-]*dates?|key[\s_-]*dates|\bdates?\b|deadlines?|call[\s_-]*for[\s_-]*papers?|\bcfp\b"
     r"|submission|thời[\s_-]*hạn|mốc[\s_-]*thời[\s_-]*gian|thư[\s_-]*mời|nộp[\s_-]*bài",
@@ -400,6 +426,114 @@ def milestone_type(label):
                 return "abstract" if "abstract" in text else "submission"
             return name
     return None
+
+
+def round_track(text):
+    """``cycle N`` when the text names a round or cycle, else ``None``."""
+    match = ROUND_RE.search(text or "")
+    if not match:
+        return None
+    word = (match.group(1) or match.group(2)).lower()
+    return f"cycle {ROUND_NUMBERS.get(word) or int(word)}"
+
+
+def read_label(label, line_text, acronym=None):
+    """Track and type of a dates line.
+
+    Parameters
+    ----------
+    label
+        Label from :func:`label_of`.
+    line_text
+        Whole line, which keeps the text in brackets (``Submission (Round
+        2)``).
+    acronym
+        Acronym of the edition, which can name the main track column.
+
+    Returns
+    -------
+    A tuple ``(track, type, label)``. ``type`` is ``None`` when the line is
+    no main-conference deadline; it is ``final`` for a "final submission"
+    label, settled by :func:`settle_final`.
+    """
+    if len(label) > MAX_LABEL_CHARS or SENTENCE_RE.search(label):
+        return "main", None, label
+    parts = [part.strip(BULLETS + " .") for part in label.split("|")]
+    parts = [part for part in parts if part]
+    if len(parts) >= 2 and milestone_type(parts[0]) is None and milestone_type(" ".join(parts[1:])):
+        # A table with a track column: other tracks are left out.
+        column = re.sub(r"\s+", " ", parts[0]).strip()
+        if not (MAIN_TRACK_RE.match(column) or (acronym and fold(column) == fold(acronym))):
+            return "main", None, label
+        label = " ".join(parts[1:])
+    track = round_track(line_text) or "main"
+    if ABSTRACT_CALL_RE.search(label):
+        rest = ABSTRACT_CALL_RE.sub(" ", label)
+        kind = milestone_type(rest)
+        if kind in ("abstract", "submission", None) and re.search(r"submi|deadline|due|nộp", rest, re.I):
+            return "abstracts", "submission", label
+        if kind in ("notification", "camera_ready"):
+            return "abstracts", kind, label
+        return track, None, label
+    kind = milestone_type(label)
+    if (kind in ("camera_ready", "submission") and FINAL_SUBMISSION_RE.search(label)
+            and not re.search(r"camera|version", label, re.I)):
+        kind = "final"
+    return track, kind, label
+
+
+def as_day(text):
+    """Date of a milestone text, or ``None``."""
+    try:
+        return date_parser.parse_date(re.sub(r"\s+\d{1,2}[:.h]\d\d.*$", "", text or "").strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def settle_final(by_key):
+    """Type the "final submission" dates of each track.
+
+    A final submission before the track's notification is the paper
+    deadline (after an abstract); after it, or with no notification, it is
+    the camera-ready version. A slot already filled keeps its date.
+    """
+    for track, kind in [key for key in by_key if key[1] == "final"]:
+        entry = by_key.pop((track, kind))
+        day = as_day(entry["at"])
+        notified = by_key.get((track, "notification"))
+        notified_day = as_day(notified["at"]) if notified else None
+        if day and notified_day and day < notified_day:
+            new_type = "submission"
+        else:
+            new_type = "camera_ready"
+        if (track, new_type) not in by_key:
+            entry["type"] = new_type
+            by_key[(track, new_type)] = entry
+
+
+def order_tracks(by_key, start=None, end=None):
+    """Drop dates that put a track in an impossible order.
+
+    Parameters
+    ----------
+    by_key
+        Dict from ``(track, type)`` to milestone, changed in place.
+    start, end
+        Event dates, or ``None``.
+
+    Returns
+    -------
+    A list of ``{"track", "type", "at", "label"}`` for the dates taken out.
+    """
+    dropped = []
+    for track in sorted({track for track, _ in by_key}):
+        dates = {kind: as_day(entry["at"]) for (name, kind), entry in by_key.items()
+                 if name == track and kind in milestone_order.ORDER}
+        _, _, out = milestone_order.repair({kind: day for kind, day in dates.items() if day}, start, end)
+        for kind in out:
+            entry = by_key.pop((track, kind))
+            dropped.append({"track": track, "type": kind, "at": entry["at"], "label": entry["label"]})
+    return dropped
 
 
 def find_dates(line):
@@ -674,17 +808,17 @@ def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
     by_type = {}
     when_labelled = []
 
-    def add(mtype, label, found, text):
+    def add(mtype, label, found, text, track="main"):
         current, previous = resolve_dates(text, found)
         if current is None:
             return
         if deadline_years and not _year_ok(current["text"], year, deadline_years):
             return
-        if mtype in by_type:
+        if (track, mtype) in by_type:
             return
         previous = [value for value in previous if not deadline_years or _year_ok(value, year, (-1, 0))]
-        by_type[mtype] = milestone(mtype, label, current["text"], timezone_name=current["zone"] or section_zone[0],
-                                   previous=previous)
+        by_type[(track, mtype)] = milestone(mtype, label, current["text"], track=track,
+                                            timezone_name=current["zone"] or section_zone[0], previous=previous)
 
     section_zone = [None]
     # 1. Important dates blocks.
@@ -717,16 +851,18 @@ def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
                 if current and _year_ok(current["text"], year, (0,)):
                     when_labelled.append(current["text"])
                 continue
-            mtype = milestone_type(label)
+            track, mtype, label = read_label(label, line["text"], acronym)
             if mtype is None and not re.search(r"[^\W\d_]{3,}", label):
                 for neighbour in (position + 1, position - 1):
                     if 0 <= neighbour < len(block) and not find_dates(block[neighbour]):
                         candidate = block[neighbour]["text"].strip(BULLETS + " .")
-                        if len(candidate) <= 80 and milestone_type(candidate):
-                            label, mtype = candidate, milestone_type(candidate)
-                            break
+                        if len(candidate) <= 80:
+                            track, mtype, found_label = read_label(candidate, block[neighbour]["text"], acronym)
+                            if mtype:
+                                label = found_label
+                                break
             if mtype:
-                add(mtype, label, found, line["text"])
+                add(mtype, label, found, line["text"], track)
         section_zone[0] = None
     if by_type:
         result["found"].append("important_dates")
@@ -742,13 +878,12 @@ def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
             if not match:
                 continue
             label = match.group("label").strip(BULLETS + " .")
-            mtype = milestone_type(label)
+            track, mtype, label = read_label(label, line["text"], acronym)
             if mtype:
-                add(mtype, label, found, line["text"])
+                add(mtype, label, found, line["text"], track)
         if by_type:
             result["found"].append("labelled_dates")
-    order = ("abstract", "submission", "notification", "camera_ready", "registration")
-    result["milestones"] = [by_type[key] for key in order if key in by_type]
+    settle_final(by_type)
     # 3. Event dates on a labelled line.
     for line in lines:
         if when_labelled:
@@ -791,6 +926,11 @@ def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
         full = [value for value in when_near if _full_range(value)]
         result["when"] = (full or when_near)[0]
         result["found"].append("when_title")
+    event_start, event_end = date_parser.parse_range(result["when"]) if result["when"] else (None, None)
+    result["dropped"] = order_tracks(by_type, event_start, event_end)
+    order = ("abstract", "submission", "notification", "camera_ready", "registration")
+    tracks = sorted({track for track, _ in by_type}, key=lambda name: (name != "main", name))
+    result["milestones"] = [by_type[(track, kind)] for track in tracks for kind in order if (track, kind) in by_type]
     # 5. Place: next to the title, in a venue block, or "will be held at".
     place, how = place_near, "place_title" if place_near else None
     if not place:
@@ -957,11 +1097,11 @@ def read_site(client, url, acronym, year, name, countries, budget):
     response = client.get(url)
     pages = [{"url": url, "status": response.status}]
     result = {"status": response.status, "pages": pages, "source_url": url, "milestones": [], "when": None,
-              "location": None, "venue": None, "found": [], "text": ""}
+              "location": None, "venue": None, "found": [], "text": "", "dropped": []}
     if not response.ok:
         return result
     first = extract_page(response.text, acronym, year, name, countries)
-    result.update({key: first[key] for key in ("milestones", "when", "location", "venue", "text")})
+    result.update({key: first[key] for key in ("milestones", "when", "location", "venue", "text", "dropped")})
     result["links"] = first["links"]
     result["found"] = list(first["found"])
     if not first["milestones"]:
@@ -975,6 +1115,7 @@ def read_site(client, url, acronym, year, name, countries, budget):
             more = extract_page(answer.text, acronym, year, name, countries)
             if more["milestones"] and not result["milestones"]:
                 result["milestones"] = more["milestones"]
+                result["dropped"] = more["dropped"]
                 result["source_url"] = link
                 result["found"] += [item for item in more["found"] if item in ("important_dates", "labelled_dates")]
             if not result["location"] and more["location"]:
@@ -1155,6 +1296,11 @@ def reference_targets(reference, editions, today):
     return targets
 
 
+def dropped_extra(result):
+    """``{"dates_out_of_order": [...]}`` when the page had such dates, else ``{}``."""
+    return {"dates_out_of_order": result["dropped"]} if result.get("dropped") else {}
+
+
 def series_record(target, result, fetched_at):
     """Raw record for a Vietnam series page, or ``None``.
 
@@ -1181,7 +1327,8 @@ def series_record(target, result, fetched_at):
         when=result["when"], homepage=result.get("edition_site") or target["url"], milestones=result["milestones"],
         topics=list(entry.get("topics") or []),
         extra={"series": entry["slug"], "series_kind": entry.get("kind"), "organiser": entry.get("organiser"),
-               "venue": result.get("venue"), "pages_read": result["pages"], "found": result["found"]},
+               "venue": result.get("venue"), "pages_read": result["pages"], "found": result["found"],
+               **dropped_extra(result)},
     )
 
 
@@ -1207,7 +1354,7 @@ def edition_record(edition, result, fetched_at):
         name=edition.get("name"), location=result["location"], when=result["when"],
         homepage=edition.get("homepage"), milestones=result["milestones"],
         extra={"edition_id": edition["id"], "venue": result.get("venue"), "pages_read": result["pages"],
-               "found": result["found"]},
+               "found": result["found"], **dropped_extra(result)},
     )
 
 

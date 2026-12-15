@@ -87,7 +87,38 @@ MONTH = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|A
 YEARLESS_RANGE_RE = re.compile(
     rf"^\s*{MONTH}\.?\s+\d{{1,2}}(?:\s*[-–]\s*(?:{MONTH}\.?\s+)?\d{{1,2}})?\s*$", re.I)
 YEAR_RE = re.compile(r"(?<!\d)(?:19|20)\d\d(?!\d)")
-ROUND_RE = re.compile(r"\b(round|cycle|phase)\s*(\d+)\b", re.I)
+ROUND_RE = re.compile(r"\b(round|cycle|phase)\s*(\d+|one|two|three|four|i{1,3}|iv)\b"
+                      r"|\b(first|second|third|fourth)\s+(round|cycle|phase)\b", re.I)
+ROUND_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "first": 1, "second": 2, "third": 3, "fourth": 4,
+                 "i": 1, "ii": 2, "iii": 3, "iv": 4}
+# Programmes other than the main papers, named in a deadline label of the
+# ai-deadlines list ("Tutorial proposals deadline", "Spotlight Track
+# submission deadline", "Paper submission (short papers)"). Checked in
+# order; the first match names the track.
+AI_PROGRAMS = (
+    ("tutorial", "tutorials"), ("workshop", "workshops"), ("doctoral", "doctoral-consortium"),
+    ("demo", "demos"), ("industry", "industry"), ("rising star", "rising-stars"), ("award", "awards"),
+    ("ai art", "art"), ("art paper", "art"), ("art gallery", "art"), ("student volunteer", "student-volunteers"),
+    ("student research", "student-research"), ("poster", "posters"), ("short paper", "short-papers"),
+    ("reproducibility", "reproducibility"), ("spotlight", "spotlight"), ("position paper", "position-papers"),
+    ("panel", "panels"), ("competition", "competitions"), ("challenge", "challenges"), ("course", "courses"),
+    ("talk", "talks"), ("festival", "animation-festival"), ("real-time live", "real-time-live"),
+    ("appy hour", "appy-hour"), ("frontiers", "frontiers"), ("emerging technolog", "emerging-technologies"),
+    ("immersive", "immersive"), ("resource paper", "resources"), ("late-breaking", "late-breaking"),
+    ("late breaking", "late-breaking"), ("findings", "findings"), ("special session", "special-sessions"),
+    ("dataset", "datasets"), ("benchmark", "datasets"), ("journal", "journal"), ("proposal", "proposals"),
+)
+# Programmes that can stand in brackets after a main-track label: other
+# words in brackets ("Proceedings and Spotlight", "Revised Papers") keep the
+# main track.
+AI_BRACKET_PROGRAMS = ("short paper", "industry", "demo", "workshop", "tutorial", "poster", "doctoral")
+# Deadlines of the paper process that are no submission, notification or
+# camera-ready of their own: they keep their label and get no type.
+AI_NOT_A_DEADLINE_RE = re.compile(
+    r"supplementar|\bvideo\b|\bforms?\b|conflict|\bupload\b|review deadline|reviews? (?:due|available)"
+    r"|rebuttal|author response|feedback|commitment|withdraw|revision|resubmission|registration of reviewers"
+    r"|\bbidding\b|revised version",
+    re.I)
 ETC_GMT_RE = re.compile(r"^\s*Etc/(?:GMT|UTC|UCT|Zulu|Universal)(?:([+-])(\d{1,2}))?\s*$", re.I)
 
 
@@ -561,16 +592,68 @@ def round_track(label):
     Parameters
     ----------
     label
-        Label such as ``Paper submission (Round 2)``.
+        Label such as ``Paper submission (Round 2)`` or ``Notification
+        (Second Cycle)``.
 
     Returns
     -------
-    ``round 2`` and the like, or ``None`` when the label names no round.
+    ``cycle 2`` for a round or cycle, the name ccfddl uses, ``phase 1`` for
+    a review phase, or ``None`` when the label names none.
     """
     match = ROUND_RE.search(label or "")
     if not match:
         return None
-    return f"{match.group(1).lower()} {int(match.group(2))}"
+    if match.group(1):
+        word, number = match.group(1).lower(), match.group(2).lower()
+    else:
+        word, number = match.group(4).lower(), match.group(3).lower()
+    number = ROUND_NUMBERS.get(number) or int(number)
+    return f"{'phase' if word == 'phase' else 'cycle'} {number}"
+
+
+def ai_track_and_type(label, milestone_type):
+    """Track and type of one ai-deadlines deadline from its label.
+
+    The list puts every deadline of an edition in one list and types the
+    deadlines of tutorials, workshops, awards and other programmes as
+    ``submission`` and ``notification`` too. Their label names the
+    programme, which becomes the track; a round or cycle in the label names
+    a cycle of the main papers.
+
+    Parameters
+    ----------
+    label
+        Deadline label, such as ``Tutorial proposals deadline``.
+    milestone_type
+        Type from the list's ``type`` field (see ``AI_TYPES``), or ``None``.
+
+    Returns
+    -------
+    A tuple ``(track, type)``; ``track`` is ``None`` for the main track.
+    ``type`` is ``None`` for a step that is no deadline of its own (a video,
+    a form, a review or revision step).
+    """
+    text = (label or "").lower()
+    outside = re.sub(r"\([^)]*\)", " ", text)
+    inside = " ".join(re.findall(r"\(([^)]*)\)", text))
+    # The programme named first in the label ("Demo / Doctoral Consortium
+    # paper / ... deadline" is the demos track).
+    found = [(outside.find(word), position, name) for position, (word, name) in enumerate(AI_PROGRAMS)
+             if word in outside]
+    track = min(found)[2] if found else None
+    if track is None:
+        for word in AI_BRACKET_PROGRAMS:
+            if word in inside:
+                track = dict(AI_PROGRAMS)[word]
+                break
+    if track in ("datasets",) and re.search(r"\bpaper", outside) is None and "track" not in outside:
+        # "Dataset release" and the like are no programme.
+        track = None
+    if track is None:
+        track = round_track(label)
+    if milestone_type in ("submission", "notification", "camera_ready") and AI_NOT_A_DEADLINE_RE.search(outside):
+        milestone_type = None
+    return track, milestone_type
 
 
 def is_country(name, index):
@@ -656,15 +739,18 @@ def ai_milestones(entry, track=None):
             continue
         raw_type = text(deadline.get("type"))
         label = text(deadline.get("label")) or raw_type
-        item = milestone(AI_TYPES.get((raw_type or "").lower()), label, at,
-                         track=round_track(label) or track or "main",
+        own_track, milestone_type = ai_track_and_type(label, AI_TYPES.get((raw_type or "").lower()))
+        item = milestone(milestone_type, label, at,
+                         track=own_track or track or "main",
                          timezone_name=zone_text(deadline.get("timezone")) or zone)
         item["source_type"] = raw_type
         items.append(item)
-    # Older entries of the list use single fields instead of a list.
+    # Older entries of the list use single fields instead of a list. When
+    # the list form already has that date, the field repeats it.
+    listed = {(item["type"], item["at"]) for item in items}
     for key, milestone_type in (("abstract_deadline", "abstract"), ("deadline", "submission")):
         at = text(entry.get(key))
-        if at and not isinstance(entry.get(key), (list, dict)):
+        if at and not isinstance(entry.get(key), (list, dict)) and (milestone_type, at) not in listed:
             items.append(milestone(milestone_type, key, at, track=track or "main", timezone_name=zone))
     return items
 

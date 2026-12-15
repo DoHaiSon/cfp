@@ -341,3 +341,123 @@ def test_reference_homepage_follows_the_edition_site():
     assert len(records) == 1
     assert records[0]["year"] == 2027 and records[0]["homepage"] == "https://www.esorics2027.org/"
     assert any(m["type"] == "submission" for m in records[0]["milestones"])
+
+
+def tracked(milestones):
+    """Milestones as ``(track, type, date text)`` triples."""
+    return [(item["track"], item["type"], item["at"]) for item in milestones]
+
+
+def test_running_text_is_no_deadline(countries):
+    # ISCA 2027: the call for papers opens with a sentence that ends with the
+    # event's last day; it is not the paper deadline.
+    html = """<html><body><h1>ISCA 2027</h1><h2>Call for Papers</h2>
+    <p>The International Symposium on Computer Architecture is the premier forum for new ideas and
+    experimental results in computer architecture. In 2027 the 54th edition of ISCA will be held in
+    Atlanta, USA from June 5 to June 9, 2027. Submissions are welcome.</p>
+    </body></html>"""
+    result = official.extract_page(html, "ISCA", 2027, None, countries)
+    assert result["milestones"] == []
+
+
+def test_dates_table_keeps_main_track_rounds(countries):
+    # ECOOP 2027 lists every track in one table; rounds of the technical
+    # papers get their own cycle, other tracks are left out.
+    rows = [
+        ("Mon 11 - Fri 15 Jan 2027", "Technical Papers", "Round 1 Author response period"),
+        ("Thu 28 Jan 2027", "Technical Papers", "Round 1 Notification"),
+        ("Fri 5 Feb 2027", "Artifact Evaluation", "Round 1 Artifact Submission"),
+        ("Thu 11 Feb 2027", "Technical Papers", "Round 2 Submissions"),
+        ("Mon 15 Feb 2027", "FTfJP", "Submission deadline"),
+        ("Thu 8 Apr 2027", "Technical Papers", "Round 2 Notification"),
+        ("Thu 29 Apr 2027", "FTfJP", "Camera-ready"),
+        ("Thu 19 Nov 2026", "Technical Papers", "Round 1 submissions"),
+    ]
+    body = "".join(f"<tr><td>{when}</td><td>{track}</td><td>{what}</td></tr>" for when, track, what in rows)
+    html = f"<html><body><h2>Important Dates</h2><table>{body}</table></body></html>"
+    result = official.extract_page(html, "ECOOP", 2027, None, countries)
+    assert tracked(result["milestones"]) == [
+        ("cycle 1", "submission", "19 Nov 2026"),
+        ("cycle 1", "notification", "28 Jan 2027"),
+        ("cycle 2", "submission", "11 Feb 2027"),
+        ("cycle 2", "notification", "8 Apr 2027"),
+    ]
+
+
+def test_round_in_brackets_names_the_cycle(countries):
+    # OOPSLA 2027 writes the round after the label, in brackets.
+    items = [
+        ("Fri 18 Dec 2026", "Author Notification (Round 1)"),
+        ("Fri 22 Jan 2027", "Revision submission (Round 1)"),
+        ("Fri 5 Mar 2027", "Camera Ready (Round 1)"),
+        ("Wed 7 Apr 2027", "Submission (Round 2)"),
+        ("Fri 2 Jul 2027", "Author Notification (Round 2)"),
+        ("Fri 27 Aug 2027", "Camera Ready (Round 2)"),
+        ("Wed 14 Oct 2026", "Submission (Round 1)"),
+    ]
+    body = "".join(f"<tr><td>{when}<br>{what}</td></tr>" for when, what in items)
+    html = f"<html><body><h3>Important Dates AoE (UTC-12h)</h3><table>{body}</table></body></html>"
+    result = official.extract_page(html, "OOPSLA", 2027, None, countries)
+    assert [(track, kind) for track, kind, _ in tracked(result["milestones"])] == [
+        ("cycle 1", "submission"), ("cycle 1", "notification"), ("cycle 1", "camera_ready"),
+        ("cycle 2", "submission"), ("cycle 2", "notification"), ("cycle 2", "camera_ready"),
+    ]
+    assert not [item for item in result["milestones"] if item["track"] == "main"]
+
+
+def test_final_submission_before_notification_is_the_paper(countries):
+    # WASPAA: abstract, then the full paper ("final submission"), then the
+    # notification and the camera-ready version.
+    html = """<html><body><h2>Important Dates</h2><ul>
+    <li>Abstract submission deadline: April 14, 2027</li>
+    <li>Final submission deadline: April 21, 2027</li>
+    <li>Acceptance notification: July 2, 2027</li>
+    <li>Camera ready deadline: July 16, 2027</li>
+    <li>Workshop: September 19–22, 2027</li></ul></body></html>"""
+    result = official.extract_page(html, "WASPAA", 2027, None, countries)
+    assert tracked(result["milestones"]) == [
+        ("main", "abstract", "April 14, 2027"),
+        ("main", "submission", "April 21, 2027"),
+        ("main", "notification", "July 2, 2027"),
+        ("main", "camera_ready", "July 16, 2027"),
+    ]
+
+
+def test_final_submission_after_notification_is_camera_ready(countries):
+    html = """<html><body><h2>Important Dates</h2><ul>
+    <li>Paper submission deadline: March 1, 2027</li>
+    <li>Acceptance notification: May 2, 2027</li>
+    <li>Final submission deadline: May 20, 2027</li></ul></body></html>"""
+    result = official.extract_page(html, "ABC", 2027, None, countries)
+    assert by_type(result["milestones"])["camera_ready"]["at"] == "May 20, 2027"
+
+
+def test_abstract_only_call_is_its_own_track(countries):
+    # NER 2027: a 1-page abstract call closes after the 6-page paper
+    # notification; it is not the abstract of the main papers.
+    html = """<html><body><h4>Important Dates:</h4>
+    <p>December 7th, 2026</p><p>Online paper submission opens</p>
+    <p>March 15th, 2027</p><p>6-page paper submission deadline</p>
+    <p>May 15th, 2027</p><p>6-page acceptance/rejection notification</p>
+    <p>June 2nd, 2027</p><p>1-page abstract submission deadline</p>
+    <p>June 2nd, 2027</p><p>Final 6-page paper submission deadline</p>
+    <p>June 18th, 2027</p><p>1-page abstract acceptance/rejection notification</p>
+    </body></html>"""
+    result = official.extract_page(html, "NER", 2027, None, countries)
+    assert tracked(result["milestones"]) == [
+        ("main", "submission", "March 15th, 2027"),
+        ("main", "notification", "May 15th, 2027"),
+        ("main", "camera_ready", "June 2nd, 2027"),
+        ("abstracts", "submission", "June 2nd, 2027"),
+        ("abstracts", "notification", "June 18th, 2027"),
+    ]
+
+
+def test_dates_out_of_order_are_dropped(countries):
+    html = """<html><body><h2>Important Dates</h2><ul>
+    <li>Paper submission: March 1, 2027</li>
+    <li>Notification of acceptance: February 1, 2027</li></ul></body></html>"""
+    result = official.extract_page(html, "ABC", 2027, None, countries)
+    assert tracked(result["milestones"]) == [("main", "submission", "March 1, 2027")]
+    assert result["dropped"] == [{"track": "main", "type": "notification", "at": "February 1, 2027",
+                                  "label": "Notification of acceptance"}]

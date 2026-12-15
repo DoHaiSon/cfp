@@ -82,6 +82,17 @@ type (label `Deadline`), with `extra.partial: true`. The original HTML is not
 kept in the repository; the HTTP cache (`data/cache/http`, kept between runs
 by `actions/cache`) holds the last downloads.
 
+Dates typed with the wrong year are a common mistake on WikiCFP pages
+(`Notification Due: Jan 15, 2026` for a conference in March 2027, or every
+deadline a year after the event). The deadlines of an event page must come
+in a possible order: abstract, paper, notification, camera-ready, all before
+the event. When they do not, a date one year off is moved to the year that
+fits, if it stays a plausible deadline (at most 400 days before the event,
+an abstract at most 90 days before the paper), and the change is kept in
+`extra.dates_moved` (`type`, `from`, `to`). A date that still does not fit
+is taken out and kept in `extra.dates_out_of_order` (`type`, `at`,
+`label`). See `pipeline/adapters/milestone_order.py`.
+
 ## Known limits
 
 - Anyone can post on WikiCFP, so there are duplicates (the same call posted

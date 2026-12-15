@@ -9,6 +9,7 @@ from email.message import Message
 from pathlib import Path
 
 import jsonschema
+import pytest
 import yaml
 
 from pipeline.adapters import deadline_lists
@@ -156,7 +157,7 @@ def test_aideadlines_rounds_and_zones():
     records = aideadlines_records()
     sgp = records["sgp26"]
     tracks = {(m["track"], m["type"]) for m in sgp["milestones"]}
-    assert ("round 1", "submission") in tracks and ("round 2", "submission") in tracks
+    assert ("cycle 1", "submission") in tracks and ("cycle 2", "submission") in tracks
     euvip = records["euvip26"]
     assert {m["timezone"] for m in euvip["milestones"]} == {"UTC+02"}
     assert euvip["extra"]["timezone"] == "Europe/Luxembourg"
@@ -352,3 +353,40 @@ def test_start_of_another_year_is_dropped():
     assert deadline_lists.dates_fit_edition(2027, "2026-12-30")
     assert not deadline_lists.dates_fit_edition(2026, "2025-05-04")
     assert deadline_lists.dates_fit_edition(2026, None)
+
+
+@pytest.mark.parametrize("label, given, expected", [
+    ("Paper submission deadline", "submission", (None, "submission")),
+    ("Tutorial proposals deadline", "submission", ("tutorials", "submission")),
+    ("Rising Stars Award applications", "submission", ("rising-stars", "submission")),
+    ("Spotlight Track submission deadline", "submission", ("spotlight", "submission")),
+    ("Final decisions (Proceedings and Spotlight)", "notification", (None, "notification")),
+    ("Review deadline", "notification", (None, None)),
+    ("Paper submission (short papers)", "submission", ("short-papers", "submission")),
+    ("Abstract submission (full papers)", "abstract", (None, "abstract")),
+    ("Paper submission (Second Cycle)", "submission", ("cycle 2", "submission")),
+    ("Camera-Ready Deadline (Round 1)", "camera_ready", ("cycle 1", "camera_ready")),
+    ("Phase I notification", "notification", ("phase 1", "notification")),
+    ("Final acceptance/rejection notices", "notification", (None, "notification")),
+    ("Revision Deadline", "submission", (None, None)),
+    ("Revised version deadline", "camera_ready", (None, None)),
+    ("Paper video submission deadline", "submission", (None, None)),
+    ("Technical Papers submission form deadline", "submission", (None, None)),
+    ("Technical Papers deadline", "submission", (None, "submission")),
+    ("Demo / Doctoral Consortium paper / Industry Day / tutorial proposal deadline", "submission",
+     ("demos", "submission")),
+    ("AI Art Acceptance Notification", "notification", ("art", "notification")),
+])
+def test_aideadlines_programmes_and_rounds(label, given, expected):
+    # The list types the deadlines of every programme as submissions and
+    # notifications; only the main papers stay on the main track.
+    assert deadline_lists.ai_track_and_type(label, given) == expected
+
+
+def test_aideadlines_single_fields_do_not_repeat_the_list():
+    entry = {"deadlines": [{"type": "abstract", "label": "Abstract Submission", "date": "2025-11-07 23:59:59"},
+                           {"type": "paper", "label": "Paper Submission", "date": "2025-11-13 23:59:59"}],
+             "abstract_deadline": "2025-11-07 23:59:59", "deadline": "2025-11-13 23:59:59"}
+    items = deadline_lists.ai_milestones(entry)
+    assert [(item["type"], item["at"]) for item in items] == [
+        ("abstract", "2025-11-07 23:59:59"), ("submission", "2025-11-13 23:59:59")]
