@@ -1,1 +1,13 @@
-{}
+{
+  "icca-2026": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T00:00:00Z",
+        "kind": "moved_earlier",
+        "new": "2026-12-17T23:59:00-12:00",
+        "old": "2037-12-31T23:59:00-12:00",
+        "source": "edas"
+      }
+    ]
+  }
+}
