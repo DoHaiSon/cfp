@@ -395,6 +395,13 @@ def record_from_event(eventid, parsed, listing, fetched_at):
     """
     title = parsed["title"] or listing.get("title")
     acronym, year, title_name = parse_title(title)
+    start, end, when = parsed["start"], parsed["end"], parsed["fields"].get("When")
+    extra = {"copyownerid": listing.get("copyownerid"), "listed_in": sorted(listing.get("listed_in", [])),
+             "event_type": parsed["event_type"], "partial": False,
+             "license": "CC BY-SA 3.0, WikiCFP contributors"}
+    if not dates_fit_year(year, start, when):
+        extra["dates_other_year"] = when or f"{start} - {end}"
+        start = end = when = None
     return raw_record(
         SOURCE, eventid, fetched_at,
         source_url=event_url(eventid),
@@ -403,17 +410,50 @@ def record_from_event(eventid, parsed, listing, fetched_at):
         year=year,
         name=parsed["name"] or title_name or listing.get("name"),
         location=parsed["fields"].get("Where"),
-        start=parsed["start"],
-        end=parsed["end"],
-        when=parsed["fields"].get("When"),
+        start=start,
+        end=end,
+        when=when,
         homepage=parsed["homepage"],
         milestones=[{key: value for key, value in entry.items() if key != "iso"} for entry in parsed["milestones"]],
         topics=parsed["topics"],
-        extra={"copyownerid": listing.get("copyownerid"), "listed_in": sorted(listing.get("listed_in", [])),
-               "event_type": parsed["event_type"], "partial": False,
-               "license": "CC BY-SA 3.0, WikiCFP contributors"},
+        extra=extra,
         original=parsed["fields"],
     )
+
+
+def dates_fit_year(year, start=None, when=None):
+    """Whether event dates belong to the edition named in the title.
+
+    WikiCFP pages are edited by hand and sometimes keep the dates of an old
+    edition under a new title (``FCST 2027`` held on Feb 27, 2022). Dates
+    count as fitting when they fall in the title's year, or in the December
+    before it.
+
+    Parameters
+    ----------
+    year
+        Year from the title, or ``None``.
+    start
+        Start date as ``YYYY-MM-DD``, or ``None``.
+    when
+        Date text such as ``Feb 27, 2022 - Feb 28, 2022``, read when there
+        is no start.
+
+    Returns
+    -------
+    True when the dates fit or cannot be checked.
+    """
+    if not year:
+        return True
+    match = re.match(r"((?:19|20)\d\d)-(\d\d)", str(start or ""))
+    if match:
+        found, month = int(match.group(1)), int(match.group(2))
+    else:
+        years = re.findall(r"(?<!\d)((?:19|20)\d\d)(?!\d)", str(when or ""))
+        if not years:
+            return True
+        found, month = int(years[0]), 12 if int(years[0]) == year - 1 else 1
+    return found == year or (found == year - 1 and month == 12)
 
 
 def record_from_listing(eventid, listing, fetched_at):
@@ -434,6 +474,12 @@ def record_from_listing(eventid, listing, fetched_at):
     The ``cfp.raw/1`` record with ``extra.partial`` true.
     """
     acronym, year, title_name = parse_title(listing.get("title"))
+    when = listing.get("when")
+    extra = {"copyownerid": listing.get("copyownerid"), "listed_in": sorted(listing.get("listed_in", [])),
+             "partial": True, "license": "CC BY-SA 3.0, WikiCFP contributors"}
+    if not dates_fit_year(year, when=when):
+        extra["dates_other_year"] = when
+        when = None
     milestones = []
     if listing.get("deadline"):
         # The listing column says only "Deadline", so no type is given.
@@ -447,10 +493,9 @@ def record_from_listing(eventid, listing, fetched_at):
         year=year,
         name=listing.get("name") or title_name,
         location=listing.get("where"),
-        when=listing.get("when"),
+        when=when,
         milestones=milestones,
-        extra={"copyownerid": listing.get("copyownerid"), "listed_in": sorted(listing.get("listed_in", [])),
-               "partial": True, "license": "CC BY-SA 3.0, WikiCFP contributors"},
+        extra=extra,
         original=listing.get("original"),
     )
 

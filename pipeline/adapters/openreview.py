@@ -493,6 +493,15 @@ def build_record(venue_id, group, invitation, full_invitation, fetched_at, open_
         else:
             start = text
 
+    # OpenReview's start_date is often when the venue opened for submissions,
+    # not when the event starts. An event cannot start before its own
+    # submission deadline, so such a date is kept only in extra.
+    start_reported = None
+    deadline_days = sorted(str(entry.get("at"))[:10] for entry in milestones
+                           if entry.get("type") in ("submission", "abstract") and entry.get("at"))
+    if start and deadline_days and re.match(r"\d{4}-\d\d-\d\d", str(start)) and str(start)[:10] < deadline_days[0]:
+        start_reported, start = start, None
+
     homepage = clean_text(content_value(content, "website"))
     if homepage and not re.match(r"https?://", homepage, re.I):
         homepage = "https://" + homepage if re.match(r"[\w-]+(\.[\w-]+)+(/|$)", homepage) else None
@@ -514,6 +523,8 @@ def build_record(venue_id, group, invitation, full_invitation, fetched_at, open_
         "date_text": clean_text(content_value(content, "date")),
         "open_now": bool(open_now),
     }
+    if start_reported:
+        extra["start_date_before_deadline"] = start_reported
     return raw_record(
         SOURCE, venue_id, fetched_at,
         source_url=f"{SITE}/group?id={urllib.parse.quote(venue_id, safe='/')}",
