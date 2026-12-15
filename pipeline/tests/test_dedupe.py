@@ -82,3 +82,19 @@ def test_short_name_inside_a_longer_one_does_not_merge_other_acronyms():
     assert dedupe.unrelated_acronyms("ICML", "MLSC")
     assert not dedupe.unrelated_acronyms("KDD", "SIGKDD")
     assert not dedupe.unrelated_acronyms("ICML", "")
+
+
+def test_main_conference_record_represents_its_tracks():
+    """A competition merged into NeurIPS does not give the edition its name."""
+    from pipeline.normalize.build import pick
+
+    competition = candidate(source="openreview", source_id="NeurIPS.cc/2026/Competition/SimulacraBench",
+                            acronym="NeurIPS", year=2026, start="2026-12-11",
+                            name="NeurIPS 2026 SimulacraBench Competition")
+    main = candidate(source="openreview", source_id="NeurIPS.cc/2026/Conference", kind="conference",
+                     acronym="NeurIPS", year=2026, start="2026-12-06",
+                     name="The Fortieth Annual Conference on Neural Information Processing Systems")
+    for cluster in ([competition, main], [main, competition]):
+        assert dedupe.latest(cluster)["ref"] == "openreview:NeurIPS.cc/2026/Conference"
+        assert pick(cluster, "name") == "The Fortieth Annual Conference on Neural Information Processing Systems"
+        assert pick(cluster, "start") == "2026-12-06"

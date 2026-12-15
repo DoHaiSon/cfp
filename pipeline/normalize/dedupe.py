@@ -105,6 +105,27 @@ def _days_apart(left, right):
     return abs((date.fromisoformat(left) - date.fromisoformat(right)).days)
 
 
+def preference(item):
+    """Sort key of a record, best last: official, then main event, then newest.
+
+    A record that its source marks as a conference comes before the source's
+    other records of the same edition, so that a track or competition of a
+    conference (OpenReview's ``NeurIPS.cc/2026/Competition/...``) does not
+    give the edition its name.
+
+    Parameters
+    ----------
+    item
+        Candidate record.
+
+    Returns
+    -------
+    A tuple to sort or compare by.
+    """
+    main = str(item.get("kind_raw") or "").strip().lower() == "conference"
+    return (item["official"], main, item["fetched_at"])
+
+
 def latest(group):
     """Most recent snapshot of a group, preferring official sources.
 
@@ -117,7 +138,7 @@ def latest(group):
     -------
     The candidate whose fields represent the group.
     """
-    return max(group, key=lambda item: (item["official"], item["fetched_at"], item["ref"]))
+    return max(group, key=lambda item: (*preference(item), item["ref"]))
 
 
 def merge_within_source(candidates):
