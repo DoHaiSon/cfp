@@ -27,6 +27,8 @@ from pathlib import Path
 import yaml
 
 from pipeline.normalize import country as country_mod
+from pipeline.normalize.dedupe import START_WINDOW_DAYS, same_series_name
+from pipeline.normalize.text import host_of, host_stem, normalize_acronym
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -62,7 +64,8 @@ CHECKS = {
     "topics_empty": ("warning", "No topics"),
     "country_unresolved": ("warning", "Location given but country not resolved"),
     "city_missing": ("warning", "Location with several parts and a resolved country but no city"),
-    "possible_duplicate": ("warning", "Same acronym and year in two editions with different dates"),
+    "possible_duplicate": ("warning", "Same acronym and year in two editions with different dates "
+                                      "that nothing tells apart"),
     "astar_missing_recent": ("warning", "A* series without an edition this year or next"),
 }
 
@@ -320,18 +323,91 @@ def check_index(audit, index_entries, details):
                           index=entry.get(field), detail=detail.get(field))
 
 
+def ranking_titles(edition):
+    """Ranking-table titles matched to an edition, by table."""
+    return {table: result["title"] for table, result in (edition.get("rankings") or {}).items()
+            if isinstance(result, dict) and result.get("title")}
+
+
+def resolved_country(edition):
+    """Resolved country code of an edition, ``None`` when unknown or online."""
+    country = edition.get("country") or {}
+    if country.get("status") != "resolved" or country.get("value") in (None, "ONLINE"):
+        return None
+    return country["value"]
+
+
+def told_apart(left, right):
+    """Whether two editions with one acronym and year are clearly different.
+
+    They are when the same ranking table matched them to different rows,
+    when their names share no distinctive words
+    (:func:`~pipeline.normalize.dedupe.same_series_name`) and their sites
+    differ, or when they took place in different countries more than
+    ``START_WINDOW_DAYS`` apart (one workshop series held at two
+    conferences in one year).
+
+    Parameters
+    ----------
+    left, right
+        Edition detail dicts.
+
+    Returns
+    -------
+    A short reason, or ``None`` when the pair still looks like one event.
+    """
+    left_titles, right_titles = ranking_titles(left), ranking_titles(right)
+    if any(left_titles[table] != right_titles[table] for table in set(left_titles) & set(right_titles)):
+        return "ranking"
+    acronym = normalize_acronym(left.get("acronym"))
+    stems = {host_stem(host_of(edition.get("homepage"))) for edition in (left, right)}
+    same_site = len(stems) == 1 and "" not in stems
+    if not same_site and left.get("name") and right.get("name") and not same_series_name(
+            left["name"], right["name"], acronym):
+        return "name"
+    countries = {resolved_country(left), resolved_country(right)}
+    days = abs((date.fromisoformat(left["start"]) - date.fromisoformat(right["start"])).days)
+    if None not in countries and len(countries) == 2 and days > START_WINDOW_DAYS:
+        return "place_and_time"
+    return None
+
+
 def check_duplicates(audit, editions, hidden_of):
-    """Editions with the same acronym and year but different dates."""
+    """Editions with the same acronym and year, different dates, nothing else telling them apart.
+
+    Pairs that :func:`told_apart` separates are not reported: ACM CCS and
+    the Conference on Complex Systems' CCS satellite, or the two ICSE of
+    one year, are different events that happen to share an acronym. The
+    editions left are grouped when they are linked by a suspect pair.
+    """
     groups = defaultdict(list)
     for edition in editions:
         if edition.get("start") and isinstance(edition.get("year"), int):
+            try:
+                date.fromisoformat(edition["start"])
+            except ValueError:
+                continue
             groups[(fold_acronym(edition.get("acronym")), edition["year"])].append(edition)
     for (acronym, year), members in sorted(groups.items()):
         if len(members) < 2 or len({member["start"] for member in members}) < 2:
             continue
-        ids = sorted(member["id"] for member in members)
-        audit.add("possible_duplicate", ids[0], all(hidden_of[i] for i in ids), editions=ids,
-                  starts=sorted({member["start"] for member in members}))
+        members = sorted(members, key=lambda member: member["id"])
+        linked = {member["id"]: {member["id"]} for member in members}
+        for position, left in enumerate(members):
+            for right in members[position + 1:]:
+                if left["start"] == right["start"] or told_apart(left, right):
+                    continue
+                joined = linked[left["id"]] | linked[right["id"]]
+                for edition_id in joined:
+                    linked[edition_id] = joined
+        seen = set()
+        for member in members:
+            ids = sorted(linked[member["id"]])
+            if len(ids) < 2 or ids[0] in seen:
+                continue
+            seen.add(ids[0])
+            starts = sorted({edition["start"] for edition in members if edition["id"] in ids})
+            audit.add("possible_duplicate", ids[0], all(hidden_of[i] for i in ids), editions=ids, starts=starts)
 
 
 def check_astar(audit, editions, current_year):

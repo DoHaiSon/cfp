@@ -214,6 +214,40 @@ def test_duplicates_and_astar(tmp_path, config):
         {"id": "big", "table": newest, "latest_year": 2025}]
 
 
+def test_duplicates_told_apart_are_not_reported(tmp_path, config):
+    """Same acronym and year, but a different ranking row, name or place and time."""
+    newest = config["astar_tables"][0]
+    usa = {"value": "US", "status": "resolved", "method": "text_country"}
+    editions = [
+        # ACM FSE and Fast Software Encryption: different rows of one table.
+        edition("fse-2026", start="2026-07-07", name="Foundations of Software Engineering",
+                rankings={newest: {"rank": "A*", "match": "fuzzy_title", "title": "Foundations of SE"}}),
+        edition("fse-f39d-2026", acronym="FSE", start="2026-03-23", name="Foundations of Software Engineering",
+                rankings={newest: {"rank": "B", "match": "fuzzy_title", "title": "Fast Software Encryption"}}),
+        # ICSE and an unrelated ICSE: nothing distinctive in common, other sites.
+        edition("icse-2026", start="2026-04-15", name="International Conference on Software Engineering",
+                homepage="https://conf.researchr.org/home/icse-2026"),
+        edition("icse-0c1f-2026", acronym="ICSE", start="2026-12-11",
+                name="3rd International Conference on Intelligent Communication, Sensing and Electromagnetics"),
+        # One workshop at two conferences, months apart in two countries.
+        edition("safe-2027", start="2027-02-22", name="Third Workshop on Synthetic & Adversarial ForEnsics"),
+        edition("safe-2027-95b5", acronym="SAFE", start="2027-06-29", country=usa,
+                name="Synthetic & Adversarial ForEnsics (ICAD AI Assurance Track)"),
+        # A track published as its own edition: other name, same site. Reported.
+        edition("aires-2027", start="2027-03-22", homepage="https://2027.aires-symposium.org/",
+                name="International Symposium on AI Risks in Education and Safeguards"),
+        edition("aires-aea9-2027", acronym="AIRES", start="2027-03-21", homepage="https://2027.aires-symposium.org/",
+                name="AIRES 2027 Poster Track"),
+        # Same name a day apart in two countries (one source got the place wrong). Reported.
+        edition("iot-2027", start="2027-05-01", name="Internet of Things Conference"),
+        edition("iot-12ab-2027", acronym="IOT", start="2027-05-02", country=usa, name="Internet of Things Conference"),
+    ]
+    report = audit.run(write_public(tmp_path, editions), config, 2026)
+    duplicates = report["checks"]["possible_duplicate"]["items"]
+    assert [item["editions"] for item in duplicates] == [["aires-2027", "aires-aea9-2027"],
+                                                        ["iot-12ab-2027", "iot-2027"]]
+
+
 def test_main_writes_report_and_exit_code(tmp_path, monkeypatch):
     public = write_public(tmp_path / "public", [edition("backwards-2027", start="2027-06-12", end="2027-06-10")])
     out = tmp_path / "review" / "audit.json"

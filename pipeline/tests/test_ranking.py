@@ -2,7 +2,8 @@
 
 import pytest
 
-from pipeline.normalize.ranking import is_verdict, latest_rank, load_table, match_series, normalize_rank
+from pipeline.normalize.ranking import (is_verdict, latest_rank, load_table, match_series, normalize_rank,
+                                        rank_series)
 
 from .conftest import FIXTURES
 
@@ -136,3 +137,32 @@ def test_latest_rank_without_match():
 
 def test_merged_is_not_a_verdict():
     assert not is_verdict("Merged")
+
+
+ICSE_ROW = {"title": "International Conference on Software Engineering", "acronym": "ICSE",
+            "acronym_norm": "ICSE", "rank": "A*", "for_codes": []}
+OTHER_ICSE = "2026 3rd International Conference on Intelligent Communication, Sensing and Electromagnetics"
+
+
+def test_series_sharing_an_acronym_needs_a_matching_title():
+    """The lone ICSE row is not the rank of another ICSE that kept a hashed id."""
+    lax = match_series("ICSE", OTHER_ICSE, [ICSE_ROW])
+    assert lax["rank"] == "A*"  # generic words alone pass the old sanity check
+    strict = match_series("ICSE", OTHER_ICSE, [ICSE_ROW], strict=True)
+    assert strict["rank"] is None and strict["match"] == "ambiguous"
+    series = [{"id": "icse", "acronym_norm": "ICSE", "name": ICSE_ROW["title"]},
+              {"id": "icse-0c1f", "acronym_norm": "ICSE", "name": OTHER_ICSE}]
+    ranks = rank_series(series, {"ICORE2026": [ICSE_ROW]}, [{"id": "ICORE2026", "latest": True}], {})
+    assert ranks["icse"]["ICORE2026"]["rank"] == "A*"
+    assert ranks["icse-0c1f"]["ICORE2026"]["rank"] is None
+
+
+def test_renamed_series_is_found_by_an_older_name():
+    row = {"title": "International World Wide Web Conference", "acronym": "WWW", "acronym_norm": "WWW",
+           "rank": "A*", "for_codes": []}
+    other = {"title": "Workshop on Wonderful Widgets", "acronym": "WWW", "acronym_norm": "WWW",
+             "rank": "C", "for_codes": []}
+    series = [{"id": "www", "acronym_norm": "WWW", "name": "The Web Conference",
+               "names": ["The Web Conference", "International World Wide Web Conferences"]}]
+    ranks = rank_series(series, {"ICORE2026": [row, other]}, [{"id": "ICORE2026", "latest": True}], {})
+    assert (ranks["www"]["ICORE2026"]["rank"], ranks["www"]["ICORE2026"]["title"]) == ("A*", row["title"])

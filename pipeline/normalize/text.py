@@ -14,10 +14,26 @@ SHARED_HOSTS = {
     "openreview.net", "cmt3.research.microsoft.com", "www.conftool.net",
     "www.conftool.org", "linklings.net", "www.linklings.net", "github.io",
     "www.researchgate.net", "conference-service.com", "www.conference-service.com",
+    # Challenge platform: one page per challenge, many challenges per event.
+    "synapse.org", "challenges.synapse.org",
 }
 
 YEAR_RE = re.compile(r"(?<!\d)(19[5-9]\d|20\d\d)(?!\d)")
 SHORT_YEAR_RE = re.compile(r"['’](\d\d)\b")
+
+# Words that say what kind of event a name describes, not which one. Two
+# names that share only these words ("International Conference on ...") are
+# not the same series.
+GENERIC_WORDS = frozenset("""
+    international conference conferences symposium symposia workshop workshops
+    meeting annual congress edition on of the and in for at to with
+    ieee acm ifip iapr isca
+""".split())
+ORDINAL_WORDS = re.compile(
+    r"\b(?:(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[-\s]?)?"
+    r"(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|"
+    r"thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|"
+    r"twentieth|thirtieth|fortieth|fiftieth|sixtieth)\b")
 
 
 def strip_accents(text):
@@ -159,7 +175,73 @@ def is_shared_host(host):
         return True
     if host in SHARED_HOSTS or ("www." + host) in SHARED_HOSTS:
         return True
-    return host.endswith(".easychair.org") or host.endswith(".edas.info")
+    return host.endswith((".easychair.org", ".edas.info", ".synapse.org"))
+
+
+def series_words(name, acronym_norm=""):
+    """Words of an event name that tell its series apart from others.
+
+    Years, ordinals ("19th", "Forty-First"), numbers, text in brackets, the
+    acronym itself and generic words such as "International Conference on"
+    are dropped, because they change from one edition to the next or are
+    shared by unrelated events. ``"2027 9th International Conference on
+    Computer Communication and the Internet (ICCCI 2027)"`` gives
+    ``"computer communication internet"``.
+
+    Parameters
+    ----------
+    name
+        Full name of an edition or a ranking-table title.
+    acronym_norm
+        Normalized acronym of the series, dropped from the words.
+
+    Returns
+    -------
+    The words joined by single spaces, empty when nothing distinctive is left.
+    """
+    text = fold(name)
+    text = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", text)
+    text = ORDINAL_WORDS.sub(" ", text)
+    words = []
+    acronym = (acronym_norm or "").lower()
+    for word in re.split(r"[^a-z0-9]+", text):
+        if not word or any(ch.isdigit() for ch in word) or word in GENERIC_WORDS:
+            continue
+        if acronym and re.sub(r"[^a-z0-9]", "", word) == re.sub(r"[^a-z0-9]", "", acronym):
+            continue
+        words.append(word)
+    return " ".join(words)
+
+
+def host_stem(host):
+    """Host of an event site with the year taken out of its labels.
+
+    Many series put the year in the host name of each edition's site:
+    ``www2026.thewebconf.org``, ``2027.eacl.org``, ``interspeech2026.org``.
+    Without the year these become ``thewebconf.org``, ``eacl.org`` and
+    ``interspeech.org``, the same for every edition of the series.
+
+    Parameters
+    ----------
+    host
+        Host name as returned by :func:`host_of`.
+
+    Returns
+    -------
+    The host without years and without a leading ``www``, or an empty
+    string for a missing or shared host (see :func:`is_shared_host`).
+    """
+    if is_shared_host(host):
+        return ""
+    labels = []
+    for label in host.split("."):
+        label = YEAR_RE.sub("", label).strip("-")
+        if label:
+            labels.append(label)
+    if labels and labels[0] == "www":
+        labels = labels[1:]
+    stem = ".".join(labels)
+    return "" if stem.count(".") == 0 or is_shared_host(stem) else stem
 
 
 def find_year(text):

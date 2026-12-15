@@ -5,7 +5,7 @@ from datetime import date
 
 from rapidfuzz import fuzz, process
 
-from .text import fold, is_shared_host, short_hash, slugify
+from .text import fold, host_stem, is_shared_host, series_words, short_hash, slugify
 
 NAME_MATCH = 90
 SERIES_NAME_MATCH = 80
@@ -105,13 +105,36 @@ def _days_apart(left, right):
     return abs((date.fromisoformat(left) - date.fromisoformat(right)).days)
 
 
-def preference(item):
-    """Sort key of a record, best last: official, then main event, then newest.
+def track_only(item):
+    """Whether a record describes only a track of an event, not the event.
 
-    A record that its source marks as a conference comes before the source's
+    OpenReview lists a poster track, a student workshop or a challenge of an
+    event under the event's acronym (``AIRES/2027/Poster_Track``,
+    ``MICCAI.org/2026/Challenge/SynthOCT``); the extract step names that
+    track in ``track_raw``.
+
+    Parameters
+    ----------
+    item
+        Candidate record.
+
+    Returns
+    -------
+    ``True`` when the record names a track other than ``main``.
+    """
+    return str(item.get("track_raw") or "main").strip().lower() != "main"
+
+
+def preference(item):
+    """Sort key of a record, best last: official, event, main event, newest.
+
+    This key picks the record that identifies an edition: its acronym, year
+    and ref (:func:`latest`). Among records of one source, one of the event
+    itself comes before one of its tracks (see :func:`track_only`), and a
+    record that its source marks as a conference comes before the source's
     other records of the same edition, so that a track or competition of a
     conference (OpenReview's ``NeurIPS.cc/2026/Competition/...``) does not
-    give the edition its name.
+    stand for the edition.
 
     Parameters
     ----------
@@ -123,7 +146,47 @@ def preference(item):
     A tuple to sort or compare by.
     """
     main = str(item.get("kind_raw") or "").strip().lower() == "conference"
-    return (item["official"], main, item["fetched_at"])
+    return (item["official"], not track_only(item), main, item["fetched_at"])
+
+
+def display_order(group):
+    """Records of a group in the order their values are shown, best first.
+
+    Records that give the edition's own acronym (that of :func:`latest`)
+    come first, so that ETAPS, the umbrella that an aggregator lists, does
+    not name TACAS. Among them a record of the event itself comes before a
+    record of one of its tracks (see :func:`track_only`) even from a less
+    official source, so that the name, site and dates of a challenge listed
+    under MICCAI on OpenReview do not stand for the conference that an
+    aggregator lists. Ties go by :func:`preference`, then keep their order.
+
+    Parameters
+    ----------
+    group
+        List of candidate records.
+
+    Returns
+    -------
+    The records, sorted.
+    """
+    acronym = latest(group)["acronym_norm"]
+    return sorted(group, key=lambda item: (item["acronym_norm"] == acronym, not track_only(item),
+                                           *preference(item)), reverse=True)
+
+
+def representative(group):
+    """Record whose name and site describe a group best.
+
+    Parameters
+    ----------
+    group
+        List of candidate records.
+
+    Returns
+    -------
+    The first record of :func:`display_order`.
+    """
+    return display_order(group)[0]
 
 
 def latest(group):
@@ -147,8 +210,14 @@ def merge_within_source(candidates):
     Records with the same source id across snapshots are one event seen at
     several times. Records of one source with different ids are also merged
     when they share the normalized acronym and year and either their names
-    match at 90 or more or they start on the same day, which catches an event
-    listed twice by the same source.
+    match at 90 or more, they start on the same day, or they point to the
+    same event site (a host that is not shared, see
+    :func:`~pipeline.normalize.text.is_shared_host`) and do not start more
+    than ``START_WINDOW_DAYS`` apart. This catches an event listed twice by
+    the same source and the tracks of one event (OpenReview's
+    ``AIRES/2027/Symposium`` and ``AIRES/2027/Poster_Track``). Two workshops
+    of one series held months apart at different conferences keep apart even
+    when they share a site.
 
     Parameters
     ----------
@@ -179,7 +248,10 @@ def merge_within_source(candidates):
                     a, b = latest(groups[left]), latest(groups[right])
                     same_start = a["start"] and a["start"] == b["start"]
                     names = fuzz.token_set_ratio(fold(a["name"]), fold(b["name"])) if a["name"] and b["name"] else 0
-                    if same_start or names >= NAME_MATCH:
+                    apart = _days_apart(a["start"], b["start"])
+                    same_site = (a["host"] and a["host"] == b["host"] and not is_shared_host(a["host"])
+                                 and (apart is None or apart <= START_WINDOW_DAYS))
+                    if same_start or names >= NAME_MATCH or same_site:
                         finder.union(left, right)
     merged = []
     for members in finder.groups():
@@ -326,18 +398,121 @@ def merge_across_sources(groups, same_pairs=(), different_pairs=()):
     return clusters, still_possible
 
 
-def assign_series(clusters):
+def same_series_name(left, right, acronym_norm=""):
+    """Whether two names describe the same series.
+
+    The names are compared on their :func:`~pipeline.normalize.text.series_words`,
+    so years, ordinals and generic words neither help nor hurt:
+    "2027 IFIP Networking Conference (IFIP Networking)" and "IFIP
+    International Conference on Networking" match, "International Conference
+    on Software Engineering" and "3rd International Conference on Intelligent
+    Communication, Sensing and Electromagnetics" do not.
+
+    Parameters
+    ----------
+    left, right
+        Names, or ranking-table titles.
+    acronym_norm
+        Normalized acronym shared by both, dropped from the words.
+
+    Returns
+    -------
+    ``True`` when both names keep some words and these match at
+    ``SERIES_NAME_MATCH`` or more.
+    """
+    left_words, right_words = series_words(left, acronym_norm), series_words(right, acronym_norm)
+    if not left_words or not right_words:
+        return False
+    return fuzz.token_set_ratio(left_words, right_words) >= SERIES_NAME_MATCH
+
+
+RANK_ORDER = ("A*", "A", "B", "C")
+
+
+def ranking_rows(tables, sources, acronym_norm):
+    """Ranking-table rows of one acronym, newest table first.
+
+    Parameters
+    ----------
+    tables
+        Output of :func:`~pipeline.normalize.ranking.load_tables`, or ``None``.
+    sources
+        Ranking sources in order of preference.
+    acronym_norm
+        Normalized acronym.
+
+    Returns
+    -------
+    A list of ``(source, row)`` pairs.
+    """
+    found = []
+    for source in sources or []:
+        for row in (tables or {}).get(source["id"], []):
+            if row["acronym_norm"] == acronym_norm:
+                found.append((source, row))
+    return found
+
+
+def ranked_tier(names, rows, acronym_norm):
+    """How well a group of editions is ranked under its acronym.
+
+    A group is ranked when one of its names matches the title of a ranking
+    row with the same acronym (see :func:`same_series_name`). The tier is the
+    rank in the newest ``latest`` table that gives a verdict, as
+    ``rank_latest`` does.
+
+    Parameters
+    ----------
+    names
+        Names of the group's editions.
+    rows
+        Output of :func:`ranking_rows` for the acronym.
+    acronym_norm
+        Normalized acronym.
+
+    Returns
+    -------
+    ``None`` when no row matches, else the position of the tier in
+    ``RANK_ORDER`` (``len(RANK_ORDER)`` for any other label).
+    """
+    matched = [(source, row) for source, row in rows
+               if any(same_series_name(name, row["title"], acronym_norm) for name in names if name)]
+    if not matched:
+        return None
+    for source, row in matched:
+        if source.get("latest") and row["rank"] in RANK_ORDER:
+            return RANK_ORDER.index(row["rank"])
+    return len(RANK_ORDER)
+
+
+def assign_series(clusters, tables=None, sources=None):
     """Give every cluster a series id that links editions across years.
 
-    Editions share a series when their normalized acronyms are equal and their
-    full names match at 80 or more. When one acronym covers several unrelated
-    names, the largest group keeps the plain acronym as its id and the others
-    get a short hash of their name added.
+    Clusters with the same normalized acronym are one series when their
+    names match on their distinctive words (:func:`same_series_name`) or
+    their event sites are the same once the year is taken out of the host
+    (:func:`~pipeline.normalize.text.host_stem`: ``www2025.thewebconf.org``
+    and ``www2026.thewebconf.org``). A cluster whose name has no distinctive
+    words ("Interspeech") and no shared site joins the series that keeps the
+    plain acronym.
+
+    When one acronym covers several series, the plain acronym goes to the
+    series that a ranking table lists under that acronym with a matching
+    title, the best ranked first, so that ``ccs`` is ACM CCS and ``icse`` the
+    International Conference on Software Engineering whatever else uses the
+    acronym. Among series no table ranks, the one with most editions keeps
+    it. The others get a short hash of their distinctive words, which do not
+    change with the year or the edition's number, so the id stays the same
+    from one edition to the next.
 
     Parameters
     ----------
     clusters
         Clusters from :func:`merge_across_sources`.
+    tables
+        Ranking tables from :func:`~pipeline.normalize.ranking.load_tables`.
+    sources
+        Ranking sources in order of preference (``ranking_sources.yaml``).
 
     Returns
     -------
@@ -351,22 +526,34 @@ def assign_series(clusters):
             by_acronym.setdefault(head["acronym_norm"], []).append(index)
     series = [None] * len(clusters)
     for acronym, indexes in by_acronym.items():
-        groups = []
-        for index in sorted(indexes, key=lambda item: (heads[item]["year"] or 0, heads[item]["ref"])):
-            name = fold(heads[index]["name"])
-            placed = False
-            for group in groups:
-                if not name or not group["name"] or fuzz.token_set_ratio(name, group["name"]) >= SERIES_NAME_MATCH:
-                    group["members"].append(index)
-                    group["name"] = group["name"] or name
-                    placed = True
-                    break
-            if not placed:
-                groups.append({"name": name, "members": [index]})
-        groups.sort(key=lambda group: (-len(group["members"]), group["name"]))
+        indexes = sorted(indexes, key=lambda item: (heads[item]["year"] or 0, heads[item]["ref"]))
+        names = {index: representative(clusters[index])["name"] for index in indexes}
+        words = {index: series_words(names[index], acronym) for index in indexes}
+        stems = {index: {host_stem(item["host"]) for item in clusters[index]} - {""} for index in indexes}
+        finder = UnionFind(len(indexes))
+        for position, left in enumerate(indexes):
+            for offset, right in enumerate(indexes[position + 1:], start=position + 1):
+                if stems[left] & stems[right] or same_series_name(names[left], names[right], acronym):
+                    finder.union(position, offset)
+        groups, loose = [], []
+        for members in finder.groups():
+            members = [indexes[position] for position in members]
+            if len(members) == 1 and not words[members[0]]:
+                loose.append(members[0])
+                continue
+            named = [index for index in members if words[index]]
+            groups.append({"members": members, "words": words[named[0]] if named else ""})
+        if not groups:
+            groups.append({"members": [], "words": ""})
+        rows = ranking_rows(tables, sources, acronym)
+        for group in groups:
+            tier = ranked_tier([names[index] for index in group["members"]], rows, acronym)
+            group["key"] = (tier is None, tier if tier is not None else 0, -len(group["members"]), group["words"])
+        groups.sort(key=lambda group: group["key"])
+        groups[0]["members"].extend(loose)
         base = slugify(acronym)
         for position, group in enumerate(groups):
-            series_id = base if position == 0 else f"{base}-{short_hash(group['name'])}"
+            series_id = base if position == 0 else f"{base}-{short_hash(group['words'])}"
             for index in group["members"]:
                 series[index] = series_id
     return series
@@ -386,18 +573,24 @@ def assign_edition_ids(series_ids, clusters):
     -------
     A list of edition ids, ``None`` where the cluster has no series or year.
     """
-    ids = []
-    taken = {}
-    for series_id, cluster in zip(series_ids, clusters):
+    ids = [None] * len(clusters)
+    by_base = {}
+    for index, (series_id, cluster) in enumerate(zip(series_ids, clusters)):
         head = latest(cluster)
-        if not series_id or not head["year"]:
-            ids.append(None)
-            continue
-        edition_id = f"{series_id}-{head['year']}"
-        if edition_id in taken:
-            refs = sorted(item["ref"] for item in cluster)
-            edition_id = f"{edition_id}-{short_hash(refs[0])}"
-        taken[edition_id] = True
-        ids.append(edition_id)
+        if series_id and head["year"]:
+            by_base.setdefault(f"{series_id}-{head['year']}", []).append(index)
+    for base, indexes in by_base.items():
+        # Two editions of one series in one year (a workshop held at two
+        # conferences): the plain id goes to the event rather than a track,
+        # then to the smallest source ref, which does not depend on the order
+        # the records were read in.
+        indexes.sort(key=lambda index: (all(track_only(item) for item in clusters[index]),
+                                        min(item["ref"] for item in clusters[index])))
+        for position, index in enumerate(indexes):
+            if position == 0:
+                ids[index] = base
+            else:
+                refs = sorted(item["ref"] for item in clusters[index])
+                ids[index] = f"{base}-{short_hash(refs[0])}"
     return ids
 

@@ -117,6 +117,40 @@ def split_title(title):
     return None, title
 
 
+def record_track(raw, source, source_id):
+    """Track of a larger event that a record describes, or ``"main"``.
+
+    A record may give it in a ``track`` field. OpenReview records name it in
+    their venue id: ``AIRES/2027/Poster_Track``,
+    ``aclweb.org/ACL/2027/SRW_Direct_Submission`` and
+    ``MICCAI.org/2026/Challenge/SynthOCT`` are tracks of AIRES, ACL and MICCAI
+    listed under the host's acronym, while ``ICLR.cc/2027/Conference`` and
+    ``AAAI.org/2027/Workshop/SAFE`` are events of their own.
+
+    Parameters
+    ----------
+    raw
+        Raw record.
+    source
+        Source name.
+    source_id
+        Record id inside the source.
+
+    Returns
+    -------
+    The track name, ``"main"`` for the event itself.
+    """
+    track = first(raw, "track")
+    if track:
+        return str(track).strip() or "main"
+    if source == "openreview":
+        from pipeline.adapters.openreview import parse_venue_id
+
+        venue_id = (raw.get("extra") or {}).get("venue_id") or source_id
+        return parse_venue_id(venue_id)["track"] or "main"
+    return "main"
+
+
 def read_milestones(raw, official):
     """Collect deadlines from a raw record.
 
@@ -305,6 +339,7 @@ def extract(raw, source_info):
         "topics_raw": [str(topic) for topic in topics],
         "publisher_raw": first(raw, "publisher", "sponsor"),
         "kind_raw": first(raw, "kind", "event_type", "type"),
+        "track_raw": record_track(raw, source, source_id),
         "parent_raw": first(raw, "parent", "colocated_with", "co_located_with", "in_conjunction_with"),
         "proceedings": proceedings,
         "official": official,
