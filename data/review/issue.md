@@ -1,45 +1,33 @@
-Updated 2026-12-15T17:39:34Z.
+Updated 2026-12-15T17:42:46Z.
 
 **799** entries in the queue, **2** new since the last run. The full list is in `data/review/queue.json`.
 
 To fix an entry, add its YAML block to a file in `data/overrides/` in a pull request. The next run applies it and the entry leaves the queue.
 
-### Possible duplicate (1 new)
+### Rank ambiguous (2 new)
 
-- ACL (ccfddl:acl27) and NAACL (openreview:aclweb.org/NAACL/2027/Conference) share only the name signal
+- SEC (sec) in ICORE2026, CORE2023, CORE2021: several rows share the acronym and no title is close enough
 
   ```yaml
-  - same: [ccfddl:acl27, openreview:aclweb.org/NAACL/2027/Conference]
-  # or, when they are different events:
-  - different: [ccfddl:acl27, openreview:aclweb.org/NAACL/2027/Conference]
+  - series: sec
+    ranking:
+      ICORE2026: {acronym: "IFIP SEC", title: "IFIP Information Security & Privacy Conference"}
+      # or {acronym: "SEC", title: "ACM/IEEE Symposium on Edge Computing"}
+      # or: none
+      CORE2023: {acronym: "IFIP SEC", title: "IFIP Information Security & Privacy Conference"}
+      # or {acronym: "SEC", title: "ACM/IEEE Symposium on Edge Computing"}
+      # or: none
+      CORE2021: {acronym: "IFIP SEC", title: "IFIP Information Security & Privacy Conference"}
+      # or {acronym: "SEC", title: "ACM/IEEE Symposium on Edge Computing"}
+      # or: none
   ```
 
-### Rank ambiguous (1 new)
-
-- WWW (www) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different
+- SIBGRAPI (sibgrapi) in ERA2010: the acronym matches but the titles are very different
 
   ```yaml
-  - series: www
+  - series: sibgrapi
     ranking:
-      ICORE2026: {acronym: "WWW", title: "International World Wide Web Conference"}
-      # or: none
-      CORE2023: {acronym: "WWW", title: "International World Wide Web Conference"}
-      # or: none
-      CORE2021: {acronym: "WWW", title: "International World Wide Web Conference"}
-      # or: none
-      CORE2020: {acronym: "WWW", title: "International World Wide Web Conference"}
-      # or: none
-      CORE2018: {acronym: "WWW", title: "International World Wide Web Conference"}
-      # or: none
-      CORE2017: {acronym: "WWW", title: "International World Wide Web Conference"}
-      # or: none
-      CORE2014: {acronym: "WWW", title: "International World Wide Web Conference"}
-      # or: none
-      CORE2013: {acronym: "WWW", title: "International World Wide Web Conference"}
-      # or: none
-      CORE2008: {acronym: "WWW", title: "International World Wide Web Conference"}
-      # or: none
-      ERA2010: {acronym: "WWW", title: "International World Wide Web Conference"}
+      ERA2010: {acronym: "SIBGRAPI", title: "Brazilian Symposium on Computer Graphics and Image Processing"}
       # or: none
   ```
 

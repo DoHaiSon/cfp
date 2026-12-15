@@ -1,11 +1,11 @@
-# Data quality (2026-12-15T17:39:34Z)
+# Data quality (2026-12-15T17:42:46Z)
 
 | Metric | Value | Warning when |
 |---|---|---|
-| Editions with a resolved country | 91.9% | under 90% |
+| Editions with a resolved country | 92.0% | under 90% |
 | Editions with at least one topic | 88.2% | under 80% |
-| Editions joined to a ranking (series listed in ICORE only) | 95.4% | under 95% |
-| New possible duplicates | 1 | over 20 |
+| Editions joined to a ranking (series listed in ICORE only) | 95.0% | under 95% |
+| New possible duplicates | 0 | over 20 |
 
 | Count | Value |
 |---|---|

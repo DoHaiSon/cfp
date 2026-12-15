@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:39:34Z",
+  "generated_at": "2026-12-15T17:42:46Z",
   "items": [
     {
       "edition_id": "acmmm-2027",
@@ -1197,23 +1197,6 @@
       "summary": "wassa-2027: country ambiguous for \"Macau, China\" (the location names more than one country)"
     },
     {
-      "edition_id": "wcncai4securenets-2027",
-      "id": "1d029cbb4692",
-      "kind": "country_ambiguous",
-      "location": "Panama City",
-      "new": false,
-      "override_yaml": "- edition: wcncai4securenets-2027\n  country:   # PA, US\n  city: Panama City",
-      "refs": [
-        "ccfddl:wcnc27",
-        "wikicfp:204188"
-      ],
-      "suggestions": [
-        "PA",
-        "US"
-      ],
-      "summary": "wcncai4securenets-2027: country ambiguous for \"Panama City\" (Panama City exists in several countries)"
-    },
-    {
       "edition_id": "wine-2026",
       "id": "783baeb102c4",
       "kind": "country_ambiguous",
@@ -2124,20 +2107,6 @@
       "summary": "ijwsc-2026: country unknown for \"\" (no location given)"
     },
     {
-      "edition_id": "intellisys-2027",
-      "id": "04ee84133fd6",
-      "kind": "country_unknown",
-      "location": "Mercure Amsterdam City Hotel",
-      "new": false,
-      "override_yaml": "- edition: intellisys-2027\n  country:   # ?\n  city: Mercure Amsterdam City Hotel",
-      "refs": [
-        "ccfddl:intellisys27",
-        "wikicfp:203996"
-      ],
-      "suggestions": [],
-      "summary": "intellisys-2027: country unknown for \"Mercure Amsterdam City Hotel\" (no country or known city in the location)"
-    },
-    {
       "edition_id": "ivw6g-2024",
       "id": "9cd5e94ffe1d",
       "kind": "country_unknown",
@@ -2741,7 +2710,7 @@
         "Annual Meeting of the Association for Computational Linguistics",
         "The 2027 Annual Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:acl27, openreview:aclweb.org/NAACL/2027/Conference]\n# or, when they are different events:\n- different: [ccfddl:acl27, openreview:aclweb.org/NAACL/2027/Conference]",
       "refs": [
         "ccfddl:acl27",
@@ -9015,6 +8984,72 @@
       "summary": "SAS (sas-1e41) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
     },
     {
+      "id": "35ce60911a12",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: sec\n  ranking:\n    ICORE2026: {acronym: \"IFIP SEC\", title: \"IFIP Information Security & Privacy Conference\"}\n    # or {acronym: \"SEC\", title: \"ACM/IEEE Symposium on Edge Computing\"}\n    # or: none\n    CORE2023: {acronym: \"IFIP SEC\", title: \"IFIP Information Security & Privacy Conference\"}\n    # or {acronym: \"SEC\", title: \"ACM/IEEE Symposium on Edge Computing\"}\n    # or: none\n    CORE2021: {acronym: \"IFIP SEC\", title: \"IFIP Information Security & Privacy Conference\"}\n    # or {acronym: \"SEC\", title: \"ACM/IEEE Symposium on Edge Computing\"}\n    # or: none",
+      "ranking_sources": [
+        "ICORE2026",
+        "CORE2023",
+        "CORE2021"
+      ],
+      "series_id": "sec",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "IFIP SEC",
+              "rank": "B",
+              "score": 87.8048780487805,
+              "title": "IFIP Information Security & Privacy Conference"
+            },
+            {
+              "acronym": "SEC",
+              "rank": "Unranked",
+              "score": 39.53488372093023,
+              "title": "ACM/IEEE Symposium on Edge Computing"
+            }
+          ],
+          "ranking_source": "ICORE2026"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "IFIP SEC",
+              "rank": "B",
+              "score": 87.8048780487805,
+              "title": "IFIP Information Security & Privacy Conference"
+            },
+            {
+              "acronym": "SEC",
+              "rank": "Unranked",
+              "score": 39.53488372093023,
+              "title": "ACM/IEEE Symposium on Edge Computing"
+            }
+          ],
+          "ranking_source": "CORE2023"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "IFIP SEC",
+              "rank": "B",
+              "score": 87.8048780487805,
+              "title": "IFIP Information Security & Privacy Conference"
+            },
+            {
+              "acronym": "SEC",
+              "rank": "Unranked",
+              "score": 39.53488372093023,
+              "title": "ACM/IEEE Symposium on Edge Computing"
+            }
+          ],
+          "ranking_source": "CORE2021"
+        }
+      ],
+      "summary": "SEC (sec) in ICORE2026, CORE2023, CORE2021: several rows share the acronym and no title is close enough"
+    },
+    {
       "id": "e07e6a197061",
       "kind": "rank_ambiguous",
       "new": false,
@@ -9097,6 +9132,30 @@
         }
       ],
       "summary": "SEC (sec-530a) in CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different"
+    },
+    {
+      "id": "c8c1a6c4b2b5",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: sibgrapi\n  ranking:\n    ERA2010: {acronym: \"SIBGRAPI\", title: \"Brazilian Symposium on Computer Graphics and Image Processing\"}\n    # or: none",
+      "ranking_sources": [
+        "ERA2010"
+      ],
+      "series_id": "sibgrapi",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "SIBGRAPI",
+              "rank": "C",
+              "score": 59.61538461538461,
+              "title": "Brazilian Symposium on Computer Graphics and Image Processing"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "SIBGRAPI (sibgrapi) in ERA2010: the acronym matches but the titles are very different"
     },
     {
       "id": "619c6dec077c",
@@ -9437,7 +9496,7 @@
     {
       "id": "a97e93e5eb87",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: www\n  ranking:\n    ICORE2026: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    CORE2023: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    CORE2021: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    CORE2020: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    CORE2018: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    CORE2017: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    CORE2014: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    CORE2013: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    CORE2008: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    ERA2010: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -9880,7 +9939,7 @@
     },
     {
       "editions": [
-        "iccws4snet-2027",
+        "icc-2027",
         "rtee-2026",
         "ceu-2027",
         "iscait-2027",
@@ -11459,7 +11518,7 @@
     },
     {
       "editions": [
-        "iccws4snet-2027",
+        "icc-2027",
         "vtcspring-2027"
       ],
       "id": "153942753d0c",
@@ -11672,7 +11731,7 @@
     },
     {
       "editions": [
-        "iccws4snet-2027",
+        "icc-2027",
         "vtcspring-2027"
       ],
       "id": "743f186af78c",
