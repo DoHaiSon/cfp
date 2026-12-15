@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T19:46:54Z",
+  "generated_at": "2026-12-15T19:50:25Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -1036,7 +1036,7 @@
       "id": "d692ef751caa",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: itcs-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:itcs-2027"
@@ -2630,7 +2630,7 @@
         "Vision for Biomedical Discovery (CVPath+Vision4Neuro)",
         "Vision for Biomedical Discovery (CVPath + Vision4Neuro) @ WACV2027"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [openreview:thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro, wikicfp:203051]\n# or, when they are different events:\n- different: [openreview:thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro, wikicfp:203051]",
       "refs": [
         "openreview:thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro",
@@ -5590,7 +5590,7 @@
         "SIAM International Conference on Data Mining",
         "SIAM Symposium on Algorithm Engineering and Experiments"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:sdm2026, wikicfp:201259]\n# or, when they are different events:\n- different: [ccfddl:sdm2026, wikicfp:201259]",
       "refs": [
         "ccfddl:sdm2026",
@@ -5878,7 +5878,7 @@
         "Workshop on Altaic Formal Linguistics 20",
         "Symposium on Theoretical Aspects of Computer Science"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [openreview:WAFL/2027/Conference, wikicfp:201264]\n# or, when they are different events:\n- different: [openreview:WAFL/2027/Conference, wikicfp:201264]",
       "refs": [
         "openreview:WAFL/2027/Conference",
@@ -5982,7 +5982,7 @@
       "edition_id": "acmcgo-2026",
       "id": "e46c64977750",
       "kind": "publisher_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: acmcgo-2026\n  publisher: IEEE",
       "refs": [
         "ccfddl:cgo2026"
@@ -10717,7 +10717,7 @@
       "id": "675397d9823d",
       "kind": "source_topic_unmapped",
       "label": "5GA",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"5GA\": []",
       "summary": "Source topic \"5GA\" has no mapping (1 editions)"
     },
@@ -10734,7 +10734,7 @@
       "id": "edd84b7505ab",
       "kind": "source_topic_unmapped",
       "label": "6G",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"6G\": []",
       "summary": "Source topic \"6G\" has no mapping (7 editions)"
     },
@@ -10769,7 +10769,7 @@
       "id": "ffb153b621d4",
       "kind": "source_topic_unmapped",
       "label": "AI/ML",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"AI/ML\": []",
       "summary": "Source topic \"AI/ML\" has no mapping (1 editions)"
     },
@@ -10780,7 +10780,7 @@
       "id": "cbe7d3c49f82",
       "kind": "source_topic_unmapped",
       "label": "ARTIFICIAL INTELLIGENCE MODELS",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ARTIFICIAL INTELLIGENCE MODELS\": []",
       "summary": "Source topic \"ARTIFICIAL INTELLIGENCE MODELS\" has no mapping (1 editions)"
     },
@@ -10791,7 +10791,7 @@
       "id": "104223e63734",
       "kind": "source_topic_unmapped",
       "label": "B5G/6G",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"B5G/6G\": []",
       "summary": "Source topic \"B5G/6G\" has no mapping (1 editions)"
     },
@@ -10857,7 +10857,7 @@
       "id": "cf05336cf00b",
       "kind": "source_topic_unmapped",
       "label": "OSINT",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"OSINT\": []",
       "summary": "Source topic \"OSINT\" has no mapping (1 editions)"
     },
@@ -10936,7 +10936,7 @@
       "id": "51a63e97d72a",
       "kind": "source_topic_unmapped",
       "label": "ai / machine learning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ai / machine learning\": []",
       "summary": "Source topic \"ai / machine learning\" has no mapping (1 editions)"
     },
@@ -10958,7 +10958,7 @@
       "id": "b6b2325c78fc",
       "kind": "source_topic_unmapped",
       "label": "ai applications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ai applications\": []",
       "summary": "Source topic \"ai applications\" has no mapping (1 editions)"
     },
@@ -10991,7 +10991,7 @@
       "id": "15c50fb9bcb2",
       "kind": "source_topic_unmapped",
       "label": "ai technologies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ai technologies\": []",
       "summary": "Source topic \"ai technologies\" has no mapping (1 editions)"
     },
@@ -11002,7 +11002,7 @@
       "id": "91d92427cea5",
       "kind": "source_topic_unmapped",
       "label": "ai/ml in networking",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ai/ml in networking\": []",
       "summary": "Source topic \"ai/ml in networking\" has no mapping (1 editions)"
     },
@@ -11025,7 +11025,7 @@
       "id": "9b5c350f7627",
       "kind": "source_topic_unmapped",
       "label": "aiot",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"aiot\": []",
       "summary": "Source topic \"aiot\" has no mapping (2 editions)"
     },
@@ -11036,7 +11036,7 @@
       "id": "584b6f1e495b",
       "kind": "source_topic_unmapped",
       "label": "algorithm design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"algorithm design\": []",
       "summary": "Source topic \"algorithm design\" has no mapping (1 editions)"
     },
@@ -11047,7 +11047,7 @@
       "id": "35dbbffd2224",
       "kind": "source_topic_unmapped",
       "label": "anomaly detection",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"anomaly detection\": []",
       "summary": "Source topic \"anomaly detection\" has no mapping (1 editions)"
     },
@@ -11109,7 +11109,7 @@
       "id": "c3d0d4e1f25e",
       "kind": "source_topic_unmapped",
       "label": "architecture",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"architecture\": []",
       "summary": "Source topic \"architecture\" has no mapping (2 editions)"
     },
@@ -11132,7 +11132,7 @@
       "id": "5cb7fcca1aa4",
       "kind": "source_topic_unmapped",
       "label": "art",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"art\": []",
       "summary": "Source topic \"art\" has no mapping (2 editions)"
     },
@@ -11176,7 +11176,7 @@
       "id": "25fd1deae4db",
       "kind": "source_topic_unmapped",
       "label": "artificial intelligent",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"artificial intelligent\": []",
       "summary": "Source topic \"artificial intelligent\" has no mapping (1 editions)"
     },
@@ -11198,7 +11198,7 @@
       "id": "cc271e0b0880",
       "kind": "source_topic_unmapped",
       "label": "artificiel intelligence",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"artificiel intelligence\": []",
       "summary": "Source topic \"artificiel intelligence\" has no mapping (1 editions)"
     },
@@ -11209,7 +11209,7 @@
       "id": "e2c5a1cf4205",
       "kind": "source_topic_unmapped",
       "label": "arts",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"arts\": []",
       "summary": "Source topic \"arts\" has no mapping (1 editions)"
     },
@@ -11220,7 +11220,7 @@
       "id": "9694595dac4d",
       "kind": "source_topic_unmapped",
       "label": "attack path management",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"attack path management\": []",
       "summary": "Source topic \"attack path management\" has no mapping (1 editions)"
     },
@@ -11231,7 +11231,7 @@
       "id": "9f4542057591",
       "kind": "source_topic_unmapped",
       "label": "audio",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"audio\": []",
       "summary": "Source topic \"audio\" has no mapping (1 editions)"
     },
@@ -11264,7 +11264,7 @@
       "id": "7b702a93b427",
       "kind": "source_topic_unmapped",
       "label": "automata, logic, semantics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"automata, logic, semantics\": []",
       "summary": "Source topic \"automata, logic, semantics\" has no mapping (1 editions)"
     },
@@ -11316,7 +11316,7 @@
       "id": "fcd9dae0dd55",
       "kind": "source_topic_unmapped",
       "label": "automobile",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"automobile\": []",
       "summary": "Source topic \"automobile\" has no mapping (1 editions)"
     },
@@ -11339,7 +11339,7 @@
       "id": "3e3aa3cab8d2",
       "kind": "source_topic_unmapped",
       "label": "autonomous networks",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"autonomous networks\": []",
       "summary": "Source topic \"autonomous networks\" has no mapping (1 editions)"
     },
@@ -11350,7 +11350,7 @@
       "id": "6d4768b6bc96",
       "kind": "source_topic_unmapped",
       "label": "autonomous systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"autonomous systems\": []",
       "summary": "Source topic \"autonomous systems\" has no mapping (1 editions)"
     },
@@ -11389,7 +11389,7 @@
       "id": "79725d6eac42",
       "kind": "source_topic_unmapped",
       "label": "biomedical imaging",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"biomedical imaging\": []",
       "summary": "Source topic \"biomedical imaging\" has no mapping (1 editions)"
     },
@@ -11513,7 +11513,7 @@
       "id": "d27aaa10ca04",
       "kind": "source_topic_unmapped",
       "label": "cloud native security",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cloud native security\": []",
       "summary": "Source topic \"cloud native security\" has no mapping (1 editions)"
     },
@@ -11524,7 +11524,7 @@
       "id": "19a31cf56f47",
       "kind": "source_topic_unmapped",
       "label": "cloud/edge computing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cloud/edge computing\": []",
       "summary": "Source topic \"cloud/edge computing\" has no mapping (1 editions)"
     },
@@ -11535,7 +11535,7 @@
       "id": "67bcdf843c11",
       "kind": "source_topic_unmapped",
       "label": "cognitive radio",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cognitive radio\": []",
       "summary": "Source topic \"cognitive radio\" has no mapping (1 editions)"
     },
@@ -11546,7 +11546,7 @@
       "id": "2bdd80cc205a",
       "kind": "source_topic_unmapped",
       "label": "cognitive science",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cognitive science\": []",
       "summary": "Source topic \"cognitive science\" has no mapping (1 editions)"
     },
@@ -11557,7 +11557,7 @@
       "id": "4c17ed4a676a",
       "kind": "source_topic_unmapped",
       "label": "communication protocols",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"communication protocols\": []",
       "summary": "Source topic \"communication protocols\" has no mapping (1 editions)"
     },
@@ -11602,7 +11602,7 @@
       "id": "82bd1f6a0aa0",
       "kind": "source_topic_unmapped",
       "label": "compilation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"compilation\": []",
       "summary": "Source topic \"compilation\" has no mapping (1 editions)"
     },
@@ -11613,7 +11613,7 @@
       "id": "2c4a8b96d27e",
       "kind": "source_topic_unmapped",
       "label": "complexity",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"complexity\": []",
       "summary": "Source topic \"complexity\" has no mapping (1 editions)"
     },
@@ -11624,7 +11624,7 @@
       "id": "8d2bb78e0b18",
       "kind": "source_topic_unmapped",
       "label": "compter science",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"compter science\": []",
       "summary": "Source topic \"compter science\" has no mapping (1 editions)"
     },
@@ -11715,7 +11715,7 @@
       "id": "38344aff6364",
       "kind": "source_topic_unmapped",
       "label": "computational technology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computational technology\": []",
       "summary": "Source topic \"computational technology\" has no mapping (1 editions)"
     },
@@ -11872,7 +11872,7 @@
       "id": "18ab6f59c929",
       "kind": "source_topic_unmapped",
       "label": "computers",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computers\": []",
       "summary": "Source topic \"computers\" has no mapping (3 editions)"
     },
@@ -11981,7 +11981,7 @@
       "id": "fd5d960542a3",
       "kind": "source_topic_unmapped",
       "label": "cross-modal learning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cross-modal learning\": []",
       "summary": "Source topic \"cross-modal learning\" has no mapping (1 editions)"
     },
@@ -12015,7 +12015,7 @@
       "id": "7aa769de5a83",
       "kind": "source_topic_unmapped",
       "label": "culture",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"culture\": []",
       "summary": "Source topic \"culture\" has no mapping (1 editions)"
     },
@@ -12048,7 +12048,7 @@
       "id": "92b85820d4a6",
       "kind": "source_topic_unmapped",
       "label": "cyber threat intelligence",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cyber threat intelligence\": []",
       "summary": "Source topic \"cyber threat intelligence\" has no mapping (1 editions)"
     },
@@ -12184,7 +12184,7 @@
       "id": "eedd51f91ce5",
       "kind": "source_topic_unmapped",
       "label": "data structures and complexity",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"data structures and complexity\": []",
       "summary": "Source topic \"data structures and complexity\" has no mapping (1 editions)"
     },
@@ -12217,7 +12217,7 @@
       "id": "8a574f177d1e",
       "kind": "source_topic_unmapped",
       "label": "data-driven diagnosis",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"data-driven diagnosis\": []",
       "summary": "Source topic \"data-driven diagnosis\" has no mapping (1 editions)"
     },
@@ -12250,7 +12250,7 @@
       "id": "2c37062ddc31",
       "kind": "source_topic_unmapped",
       "label": "defensive security",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"defensive security\": []",
       "summary": "Source topic \"defensive security\" has no mapping (1 editions)"
     },
@@ -12299,7 +12299,7 @@
       "id": "bc721623938a",
       "kind": "source_topic_unmapped",
       "label": "digital child protection",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"digital child protection\": []",
       "summary": "Source topic \"digital child protection\" has no mapping (1 editions)"
     },
@@ -12323,7 +12323,7 @@
       "id": "730bbd976b46",
       "kind": "source_topic_unmapped",
       "label": "digital governance",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"digital governance\": []",
       "summary": "Source topic \"digital governance\" has no mapping (1 editions)"
     },
@@ -12345,7 +12345,7 @@
       "id": "edc0f153819e",
       "kind": "source_topic_unmapped",
       "label": "digital image processing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"digital image processing\": []",
       "summary": "Source topic \"digital image processing\" has no mapping (1 editions)"
     },
@@ -12440,7 +12440,7 @@
       "id": "4993a035ad79",
       "kind": "source_topic_unmapped",
       "label": "drones",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"drones\": []",
       "summary": "Source topic \"drones\" has no mapping (1 editions)"
     },
@@ -12489,7 +12489,7 @@
       "id": "a57ab3286f75",
       "kind": "source_topic_unmapped",
       "label": "e-health",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"e-health\": []",
       "summary": "Source topic \"e-health\" has no mapping (4 editions)"
     },
@@ -12537,7 +12537,7 @@
       "id": "27c78a484e57",
       "kind": "source_topic_unmapped",
       "label": "edge-cloud continuum",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"edge-cloud continuum\": []",
       "summary": "Source topic \"edge-cloud continuum\" has no mapping (1 editions)"
     },
@@ -12583,7 +12583,7 @@
       "id": "3a1af10041db",
       "kind": "source_topic_unmapped",
       "label": "electromagnetics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"electromagnetics\": []",
       "summary": "Source topic \"electromagnetics\" has no mapping (1 editions)"
     },
@@ -12615,7 +12615,7 @@
       "id": "e0107dac77d8",
       "kind": "source_topic_unmapped",
       "label": "embedded ai",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"embedded ai\": []",
       "summary": "Source topic \"embedded ai\" has no mapping (1 editions)"
     },
@@ -12626,7 +12626,7 @@
       "id": "91cda3df27f8",
       "kind": "source_topic_unmapped",
       "label": "embedded networks",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"embedded networks\": []",
       "summary": "Source topic \"embedded networks\" has no mapping (1 editions)"
     },
@@ -12692,7 +12692,7 @@
       "id": "e471b4039c2c",
       "kind": "source_topic_unmapped",
       "label": "emerging technologies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"emerging technologies\": []",
       "summary": "Source topic \"emerging technologies\" has no mapping (1 editions)"
     },
@@ -12703,7 +12703,7 @@
       "id": "ff610d4cd43b",
       "kind": "source_topic_unmapped",
       "label": "emerging technologies, applica",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"emerging technologies, applica\": []",
       "summary": "Source topic \"emerging technologies, applica\" has no mapping (1 editions)"
     },
@@ -12795,7 +12795,7 @@
       "id": "d06105490ab7",
       "kind": "source_topic_unmapped",
       "label": "explainable ai",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"explainable ai\": []",
       "summary": "Source topic \"explainable ai\" has no mapping (1 editions)"
     },
@@ -12818,7 +12818,7 @@
       "id": "12283d9c3450",
       "kind": "source_topic_unmapped",
       "label": "fault tolerance",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"fault tolerance\": []",
       "summary": "Source topic \"fault tolerance\" has no mapping (1 editions)"
     },
@@ -12844,7 +12844,7 @@
       "id": "0c62f081ec1a",
       "kind": "source_topic_unmapped",
       "label": "fiber optics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"fiber optics\": []",
       "summary": "Source topic \"fiber optics\" has no mapping (1 editions)"
     },
@@ -12982,7 +12982,7 @@
       "id": "242a424e912a",
       "kind": "source_topic_unmapped",
       "label": "green networking",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"green networking\": []",
       "summary": "Source topic \"green networking\" has no mapping (1 editions)"
     },
@@ -13144,7 +13144,7 @@
       "id": "d890e32f7edf",
       "kind": "source_topic_unmapped",
       "label": "image forensics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"image forensics\": []",
       "summary": "Source topic \"image forensics\" has no mapping (1 editions)"
     },
@@ -13190,7 +13190,7 @@
       "id": "15b032e4c492",
       "kind": "source_topic_unmapped",
       "label": "industry 6.0",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"industry 6.0\": []",
       "summary": "Source topic \"industry 6.0\" has no mapping (1 editions)"
     },
@@ -13260,7 +13260,7 @@
       "id": "bc7188622697",
       "kind": "source_topic_unmapped",
       "label": "information retrieval",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information retrieval\": []",
       "summary": "Source topic \"information retrieval\" has no mapping (1 editions)"
     },
@@ -13366,7 +13366,7 @@
       "id": "2df7ea94acc7",
       "kind": "source_topic_unmapped",
       "label": "intelligence",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"intelligence\": []",
       "summary": "Source topic \"intelligence\" has no mapping (1 editions)"
     },
@@ -13377,7 +13377,7 @@
       "id": "a7124104d9cc",
       "kind": "source_topic_unmapped",
       "label": "intelligent automation systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"intelligent automation systems\": []",
       "summary": "Source topic \"intelligent automation systems\" has no mapping (1 editions)"
     },
@@ -13421,7 +13421,7 @@
       "id": "7410d2aa4510",
       "kind": "source_topic_unmapped",
       "label": "intelligent sensors",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"intelligent sensors\": []",
       "summary": "Source topic \"intelligent sensors\" has no mapping (1 editions)"
     },
@@ -13432,7 +13432,7 @@
       "id": "3462df1f8e11",
       "kind": "source_topic_unmapped",
       "label": "intelligent system",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"intelligent system\": []",
       "summary": "Source topic \"intelligent system\" has no mapping (1 editions)"
     },
@@ -13541,7 +13541,7 @@
       "id": "feb665caf4dd",
       "kind": "source_topic_unmapped",
       "label": "knowledge discovery",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"knowledge discovery\": []",
       "summary": "Source topic \"knowledge discovery\" has no mapping (2 editions)"
     },
@@ -13646,7 +13646,7 @@
       "id": "6b123103e3bc",
       "kind": "source_topic_unmapped",
       "label": "large neural models",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"large neural models\": []",
       "summary": "Source topic \"large neural models\" has no mapping (1 editions)"
     },
@@ -13670,7 +13670,7 @@
       "id": "70284c149f5f",
       "kind": "source_topic_unmapped",
       "label": "law",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"law\": []",
       "summary": "Source topic \"law\" has no mapping (1 editions)"
     },
@@ -13738,7 +13738,7 @@
       "id": "35863a9c4c2c",
       "kind": "source_topic_unmapped",
       "label": "low altitude technology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"low altitude technology\": []",
       "summary": "Source topic \"low altitude technology\" has no mapping (1 editions)"
     },
@@ -13761,7 +13761,7 @@
       "id": "924b514707b0",
       "kind": "source_topic_unmapped",
       "label": "machine learning & deep learni",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"machine learning & deep learni\": []",
       "summary": "Source topic \"machine learning & deep learni\" has no mapping (1 editions)"
     },
@@ -13772,7 +13772,7 @@
       "id": "3e468ceeba43",
       "kind": "source_topic_unmapped",
       "label": "machine vision",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"machine vision\": []",
       "summary": "Source topic \"machine vision\" has no mapping (1 editions)"
     },
@@ -13814,7 +13814,7 @@
       "id": "b486d9c7cfef",
       "kind": "source_topic_unmapped",
       "label": "marine",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"marine\": []",
       "summary": "Source topic \"marine\" has no mapping (1 editions)"
     },
@@ -14035,7 +14035,7 @@
       "id": "5e106871bc8e",
       "kind": "source_topic_unmapped",
       "label": "microwave",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"microwave\": []",
       "summary": "Source topic \"microwave\" has no mapping (1 editions)"
     },
@@ -14096,7 +14096,7 @@
       "id": "bbd26520228e",
       "kind": "source_topic_unmapped",
       "label": "mobile networks",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"mobile networks\": []",
       "summary": "Source topic \"mobile networks\" has no mapping (2 editions)"
     },
@@ -14256,7 +14256,7 @@
       "id": "efebc1e0fb54",
       "kind": "source_topic_unmapped",
       "label": "multimodal ai",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"multimodal ai\": []",
       "summary": "Source topic \"multimodal ai\" has no mapping (1 editions)"
     },
@@ -14267,7 +14267,7 @@
       "id": "9143560b79e0",
       "kind": "source_topic_unmapped",
       "label": "multimodal learning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"multimodal learning\": []",
       "summary": "Source topic \"multimodal learning\" has no mapping (1 editions)"
     },
@@ -14278,7 +14278,7 @@
       "id": "b8242b2b9e73",
       "kind": "source_topic_unmapped",
       "label": "multimodal",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"multimodal\": []",
       "summary": "Source topic \"multimodal\" has no mapping (1 editions)"
     },
@@ -14348,7 +14348,7 @@
       "id": "9ac13bc8b74c",
       "kind": "source_topic_unmapped",
       "label": "network",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"network\": []",
       "summary": "Source topic \"network\" has no mapping (5 editions)"
     },
@@ -14370,7 +14370,7 @@
       "id": "b2fdf87ba32a",
       "kind": "source_topic_unmapped",
       "label": "networked systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"networked systems\": []",
       "summary": "Source topic \"networked systems\" has no mapping (1 editions)"
     },
@@ -14474,7 +14474,7 @@
       "id": "f76a67e54c7f",
       "kind": "source_topic_unmapped",
       "label": "neurodegenerative diseases",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"neurodegenerative diseases\": []",
       "summary": "Source topic \"neurodegenerative diseases\" has no mapping (1 editions)"
     },
@@ -14496,7 +14496,7 @@
       "id": "99bddd0c5e2e",
       "kind": "source_topic_unmapped",
       "label": "offensive security",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"offensive security\": []",
       "summary": "Source topic \"offensive security\" has no mapping (1 editions)"
     },
@@ -14507,7 +14507,7 @@
       "id": "75ca2c99011a",
       "kind": "source_topic_unmapped",
       "label": "omputing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"omputing\": []",
       "summary": "Source topic \"omputing\" has no mapping (1 editions)"
     },
@@ -14588,7 +14588,7 @@
       "id": "d373381f226a",
       "kind": "source_topic_unmapped",
       "label": "optics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"optics\": []",
       "summary": "Source topic \"optics\" has no mapping (4 editions)"
     },
@@ -14657,7 +14657,7 @@
       "id": "8c367f5c6c75",
       "kind": "source_topic_unmapped",
       "label": "phishing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"phishing\": []",
       "summary": "Source topic \"phishing\" has no mapping (1 editions)"
     },
@@ -14668,7 +14668,7 @@
       "id": "328ff05b7929",
       "kind": "source_topic_unmapped",
       "label": "photonic switching devices, sy",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"photonic switching devices, sy\": []",
       "summary": "Source topic \"photonic switching devices, sy\" has no mapping (1 editions)"
     },
@@ -14679,7 +14679,7 @@
       "id": "3ea32a18518a",
       "kind": "source_topic_unmapped",
       "label": "physical ai",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"physical ai\": []",
       "summary": "Source topic \"physical ai\" has no mapping (1 editions)"
     },
@@ -14690,7 +14690,7 @@
       "id": "240613d1f9ba",
       "kind": "source_topic_unmapped",
       "label": "physical layer and fundamental",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"physical layer and fundamental\": []",
       "summary": "Source topic \"physical layer and fundamental\" has no mapping (1 editions)"
     },
@@ -14751,7 +14751,7 @@
       "id": "81ff5b28dfed",
       "kind": "source_topic_unmapped",
       "label": "predictive maintenance",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"predictive maintenance\": []",
       "summary": "Source topic \"predictive maintenance\" has no mapping (1 editions)"
     },
@@ -14808,7 +14808,7 @@
       "id": "b41d729f5b4c",
       "kind": "source_topic_unmapped",
       "label": "quantum communication",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"quantum communication\": []",
       "summary": "Source topic \"quantum communication\" has no mapping (1 editions)"
     },
@@ -14835,7 +14835,7 @@
       "id": "9a1c2278cc4f",
       "kind": "source_topic_unmapped",
       "label": "radio electronics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"radio electronics\": []",
       "summary": "Source topic \"radio electronics\" has no mapping (2 editions)"
     },
@@ -15001,7 +15001,7 @@
       "id": "0fda4f6b0834",
       "kind": "source_topic_unmapped",
       "label": "robotics, automation & mechatr",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"robotics, automation & mechatr\": []",
       "summary": "Source topic \"robotics, automation & mechatr\" has no mapping (1 editions)"
     },
@@ -15012,7 +15012,7 @@
       "id": "065c586b0b24",
       "kind": "source_topic_unmapped",
       "label": "robots and drones",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"robots and drones\": []",
       "summary": "Source topic \"robots and drones\" has no mapping (1 editions)"
     },
@@ -15037,7 +15037,7 @@
       "id": "53372094e79c",
       "kind": "source_topic_unmapped",
       "label": "satellite remote sensing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"satellite remote sensing\": []",
       "summary": "Source topic \"satellite remote sensing\" has no mapping (1 editions)"
     },
@@ -15059,7 +15059,7 @@
       "id": "4a87bd713f29",
       "kind": "source_topic_unmapped",
       "label": "secure systems.",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"secure systems.\": []",
       "summary": "Source topic \"secure systems.\" has no mapping (1 editions)"
     },
@@ -15081,7 +15081,7 @@
       "id": "7cbc71642dc2",
       "kind": "source_topic_unmapped",
       "label": "securities",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"securities\": []",
       "summary": "Source topic \"securities\" has no mapping (1 editions)"
     },
@@ -15155,7 +15155,7 @@
       "id": "67ab6f35e5f9",
       "kind": "source_topic_unmapped",
       "label": "sensing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sensing\": []",
       "summary": "Source topic \"sensing\" has no mapping (3 editions)"
     },
@@ -15226,7 +15226,7 @@
       "id": "5cd750bf6045",
       "kind": "source_topic_unmapped",
       "label": "signal processing for communic",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"signal processing for communic\": []",
       "summary": "Source topic \"signal processing for communic\" has no mapping (2 editions)"
     },
@@ -15301,7 +15301,7 @@
       "id": "4ba0f4004c88",
       "kind": "source_topic_unmapped",
       "label": "smart homes",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"smart homes\": []",
       "summary": "Source topic \"smart homes\" has no mapping (1 editions)"
     },
@@ -15400,7 +15400,7 @@
       "id": "0bf0be5a51af",
       "kind": "source_topic_unmapped",
       "label": "software-defined networking",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"software-defined networking\": []",
       "summary": "Source topic \"software-defined networking\" has no mapping (1 editions)"
     },
@@ -15422,7 +15422,7 @@
       "id": "d714e71ab6e1",
       "kind": "source_topic_unmapped",
       "label": "space",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"space\": []",
       "summary": "Source topic \"space\" has no mapping (1 editions)"
     },
@@ -15433,7 +15433,7 @@
       "id": "a09367a31376",
       "kind": "source_topic_unmapped",
       "label": "stabilization",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"stabilization\": []",
       "summary": "Source topic \"stabilization\" has no mapping (1 editions)"
     },
@@ -15604,7 +15604,7 @@
       "id": "c0ea3f2a5f2a",
       "kind": "source_topic_unmapped",
       "label": "tempogral graphs",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"tempogral graphs\": []",
       "summary": "Source topic \"tempogral graphs\" has no mapping (1 editions)"
     },
@@ -15637,7 +15637,7 @@
       "id": "f3eb90b6ea06",
       "kind": "source_topic_unmapped",
       "label": "theory of programming",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"theory of programming\": []",
       "summary": "Source topic \"theory of programming\" has no mapping (1 editions)"
     },
@@ -15742,7 +15742,7 @@
       "id": "8d351db7bd11",
       "kind": "source_topic_unmapped",
       "label": "vehicular networks",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"vehicular networks\": []",
       "summary": "Source topic \"vehicular networks\" has no mapping (1 editions)"
     },
@@ -15776,7 +15776,7 @@
       "id": "9e54e32624d7",
       "kind": "source_topic_unmapped",
       "label": "video",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"video\": []",
       "summary": "Source topic \"video\" has no mapping (1 editions)"
     },
@@ -15805,7 +15805,7 @@
       "id": "6a6a6bfbcd75",
       "kind": "source_topic_unmapped",
       "label": "virtualization",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"virtualization\": []",
       "summary": "Source topic \"virtualization\" has no mapping (1 editions)"
     },
@@ -15816,7 +15816,7 @@
       "id": "3392fb258826",
       "kind": "source_topic_unmapped",
       "label": "visual computing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"visual computing\": []",
       "summary": "Source topic \"visual computing\" has no mapping (1 editions)"
     },
@@ -15854,7 +15854,7 @@
       "id": "6e4ee4000eaa",
       "kind": "source_topic_unmapped",
       "label": "wearable computin",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"wearable computin\": []",
       "summary": "Source topic \"wearable computin\" has no mapping (1 editions)"
     },
@@ -15901,7 +15901,7 @@
       "id": "a4c05e8cbe80",
       "kind": "source_topic_unmapped",
       "label": "wireless sensing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"wireless sensing\": []",
       "summary": "Source topic \"wireless sensing\" has no mapping (1 editions)"
     },
@@ -15924,7 +15924,7 @@
       "id": "451698b33b1b",
       "kind": "source_topic_unmapped",
       "label": "workshops",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"workshops\": []",
       "summary": "Source topic \"workshops\" has no mapping (1 editions)"
     },
