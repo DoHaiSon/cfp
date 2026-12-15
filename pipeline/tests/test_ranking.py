@@ -22,8 +22,18 @@ def test_shared_acronym_picks_closest_title():
 def test_titles_too_close_are_ambiguous():
     result = match_series("SPC", "International Conference on Signal Processing and Communications", rows())
     assert result["match"] in ("fuzzy_title", "ambiguous")
-    close = match_series(None, "Signal Processing Communications Conference International", rows())
-    assert close["match"] == "ambiguous"
+    reordered = match_series(None, "Signal Processing Communications Conference International", rows())
+    assert reordered["match"] in ("fuzzy_title", "ambiguous")
+
+
+def test_generic_title_inside_a_longer_name_is_not_a_match():
+    # Without the same acronym, a row whose title is only part of the name
+    # must not count. Seen with "AIROSIP" against generic CORE titles.
+    name = "International Conference on Artificial Intelligence, Robotics, Signal and Image Processing"
+    result = match_series("AIROSIP", name, rows() + [{
+        "title": "International Conference on Artificial Intelligence", "acronym": "IC-AI",
+        "acronym_norm": "ICAI", "rank": "C", "source": "ICORE2026"}])
+    assert result["match"] == "none" and result["rank"] is None
 
 
 def test_acronym_with_unrelated_title_is_ambiguous():

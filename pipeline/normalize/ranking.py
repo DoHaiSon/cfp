@@ -156,7 +156,12 @@ def match_series(acronym_norm, name, rows, override=None):
                                    for row in same_acronym[:5]],
                     "reason": "several rows share the acronym and the edition has no name to compare"}
         return {"rank": None, "match": "none", "title": None, "score": None, "candidates": []}
-    scored = sorted(((fuzz.token_set_ratio(folded_name, fold(row["title"])), index)
+    # When the acronym agrees, a lenient score is enough. Without it, extra
+    # words must count against a row, or a short generic title such as
+    # "International Conference on Artificial Intelligence" would match every
+    # longer name that contains it.
+    score_of = fuzz.token_set_ratio if same_acronym else fuzz.token_sort_ratio
+    scored = sorted(((score_of(folded_name, fold(row["title"])), index)
                      for index, row in enumerate(pool)), reverse=True)
     scored = [(score, pool[index]) for score, index in scored[:5]]
     if not scored or scored[0][0] < TITLE_MATCH:

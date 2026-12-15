@@ -443,21 +443,29 @@ def run(root, generated_at=None, geonames=None, write=True):
                 joined += 1
 
     for series in series_list:
-        for table_id, result in ranks.get(series["id"], {}).items():
-            if result["match"] != "ambiguous":
-                continue
-            lines = [f"- series: {series['id']}", "  ranking:"]
+        unsure = [(table_id, result) for table_id, result in ranks.get(series["id"], {}).items()
+                  if result["match"] == "ambiguous"]
+        if not unsure:
+            continue
+        lines = [f"- series: {series['id']}", "  ranking:"]
+        suggestions = []
+        for table_id, result in unsure:
             if result["candidates"]:
                 best = result["candidates"][0]
                 lines.append(f"    {table_id}: {{acronym: {json.dumps(best['acronym'])}, title: {json.dumps(best['title'])}}}")
                 for other in result["candidates"][1:]:
                     lines.append(f"    # or {{acronym: {json.dumps(other['acronym'])}, title: {json.dumps(other['title'])}}}")
-            lines.append("    # or: none")
-            queue.append(review.item(
-                "rank_ambiguous", f"{series['id']}|{table_id}",
-                f"{series['acronym']} ({series['id']}) in {table_id}: {result.get('reason', 'ambiguous')}",
-                "\n".join(lines), series_id=series["id"], ranking_source=table_id,
-                suggestions=result["candidates"]))
+                lines.append("    # or: none")
+            else:
+                lines.append(f"    {table_id}: none")
+            suggestions.append({"ranking_source": table_id, "candidates": result["candidates"]})
+        tables_text = ", ".join(table_id for table_id, _ in unsure)
+        reason = unsure[0][1].get("reason", "ambiguous")
+        queue.append(review.item(
+            "rank_ambiguous", series["id"],
+            f"{series['acronym']} ({series['id']}) in {tables_text}: {reason}",
+            "\n".join(lines), series_id=series["id"], ranking_sources=[table_id for table_id, _ in unsure],
+            suggestions=suggestions))
 
     for edition in editions:
         if edition["country"]["status"] != "resolved":
