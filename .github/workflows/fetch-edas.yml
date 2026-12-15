@@ -30,13 +30,23 @@ jobs:
           python-version: "3.12"
       - name: Download feed
         run: |
-          set -euo pipefail
+          set -uo pipefail
           day=$(date -u +%F)
           mkdir -p data/raw/edas/rss
-          curl -fsSL --retry 3 --retry-delay 10 --max-time 60 \
+          target="data/raw/edas/rss/${day}.xml"
+          code=$(curl -sS -L --retry 3 --retry-delay 10 --max-time 60 \
             -A "cfp-tracker/1.0 (+https://github.com/${GITHUB_REPOSITORY})" \
-            -o "data/raw/edas/rss/${day}.xml" https://edas.info/rssConferences.php
-          python -c "import sys, xml.etree.ElementTree as E; r = E.parse(sys.argv[1]).getroot(); n = len(list(r.iter('item'))); print(n, 'items'); sys.exit(0 if n else 1)" "data/raw/edas/rss/${day}.xml"
+            -H "Accept: application/rss+xml, application/xml;q=0.9, */*;q=0.5" \
+            -D /tmp/headers.txt -o "$target" -w '%{http_code}' https://edas.info/rssConferences.php)
+          echo "HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "::group::Response headers"; cat /tmp/headers.txt; echo "::endgroup::"
+            echo "::group::Response body (first 1500 bytes)"; head -c 1500 "$target"; echo; echo "::endgroup::"
+            rm -f "$target"
+            echo "::error::EDAS answered HTTP $code"
+            exit 1
+          fi
+          python -c "import sys, xml.etree.ElementTree as E; r = E.parse(sys.argv[1]).getroot(); n = len(list(r.iter('item'))); print(n, 'items'); sys.exit(0 if n else 1)" "$target"
       - name: Convert to raw records
         run: python -m pipeline.adapters.edas_rss --all
       - name: Commit
