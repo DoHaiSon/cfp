@@ -1119,7 +1119,7 @@ a:hover { text-decoration: underline; }
   .mini-host { display: none; }
   .results-actions .btn { min-height: 44px; }
   .fold-button { min-height: 44px; }
-  .chip { min-height: 36px; }
+  .chip { min-height: 44px; padding: 0 14px; }
   .field { min-height: 44px; font-size: 16px; }
   .multi-button { min-height: 44px; }
   .multi-option { min-height: 44px; }
@@ -1173,7 +1173,7 @@ a:hover { text-decoration: underline; }
   }
   .detail-head { padding-top: 4px; touch-action: none; }
   .add-links { margin-left: 0; }
-  .add-links .btn { min-height: 40px; }
+  .add-links .btn { min-height: 44px; }
 }
 
 @media (max-width: 400px) {
