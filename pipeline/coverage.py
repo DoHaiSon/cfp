@@ -167,6 +167,10 @@ def build_reference(hand_list, ranked):
         keys.discard("")
         rank = next((ranked[key] for key in keys if key in ranked), None)
         used |= keys
+        if entry.get("ended"):
+            # A series that stopped is left out, also when a ranking table
+            # still lists it.
+            continue
         reference.append({
             "acronym": entry["acronym"], "name": entry.get("name"), "field": entry.get("field"),
             "kind": entry.get("kind", "conference"), "keys": sorted(keys),
