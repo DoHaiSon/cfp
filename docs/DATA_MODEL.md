@@ -179,6 +179,18 @@ Loaded when the detail panel opens. Everything in the index entry plus:
   `PLACEHOLDER_LEAD_YEARS` in `pipeline/normalize/flags.py`). Such a date
   never reaches `tracks` or `history`, and does not set
   `deadline_after_event`. A track left with no milestone is left out.
+  `provenance.milestones_retyped` lists submission dates read as a
+  commitment deadline, each `{track, type, new_type, at, reason, refs,
+  sources, matched}` with `type: submission`, `new_type: other` and
+  `reason: commitment_deadline`. A conference that takes papers reviewed in
+  ACL Rolling Review opens an OpenReview form only for their commitment, so
+  OpenReview's submission date is the commitment deadline. A submission date
+  of any source within a day of a date that a source of the edition labels
+  as a commitment deadline (`matched`), when some source gives an earlier
+  submission date, stays in `tracks` as an `other` milestone labelled
+  "Commitment deadline" and leaves the submission milestone and its stored
+  history. A date whose own label names a commitment is typed `other` when
+  it is read (`pipeline/normalize/extract.py`).
   `provenance.topics.field_of_research` is `{source, codes}`, the ranking table and FoR codes
   used for the topics, or `null` when the series has no matched row with codes.
 - `review`: ids of open review queue entries for this edition.

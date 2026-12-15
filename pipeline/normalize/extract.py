@@ -48,6 +48,13 @@ SIDE_LABEL_RE = re.compile(
     r"\b(supplement\w*|withdraw\w*|proposals?|tutorials?|workshops?|start|starts|begin|begins|opens?)\b", re.I)
 EXTENDED_LABEL_RE = re.compile(r"\b(extended|postponed|new deadline)\b", re.I)
 
+# A commitment deadline (the date by which authors of a paper reviewed in ACL
+# Rolling Review commit it to a conference) is not the paper deadline, though
+# aggregators list it as a deadline beside, or in place of, the ARR
+# submission date. Dates whose label names one are typed ``other``.
+COMMITMENT_RE = re.compile(r"\bcommitment\b", re.I)
+COMMITMENT_TYPES = ("abstract", "submission", "other")
+
 TITLE_ACRONYM_RE = re.compile(
     r"^\s*(?P<acr>[A-Za-z][A-Za-z0-9&+\-*/@.]{1,24}(?:[\s-]?(?:19|20)\d\d|['’]\d\d)?)\s*[:\-–]\s*(?P<name>.+)$"
 )
@@ -219,7 +226,44 @@ def record_track(raw, source, source_id):
 
 
 def read_milestones(raw, official):
-    """Collect deadlines from a raw record.
+    """Collect deadlines from a raw record, one per track and type.
+
+    Parameters
+    ----------
+    raw
+        Raw record, as for :func:`read_all_milestones`.
+    official
+        Whether the source is official.
+
+    Returns
+    -------
+    The output of :func:`read_all_milestones` passed through
+    :func:`one_per_type`.
+    """
+    return one_per_type(read_all_milestones(raw, official))
+
+
+def is_commitment(wording, milestone_type):
+    """Whether a source's label names a commitment deadline.
+
+    Parameters
+    ----------
+    wording
+        The source's own label.
+    milestone_type
+        Type read from the source.
+
+    Returns
+    -------
+    ``True`` for a deadline-like type (:data:`COMMITMENT_TYPES`) whose label
+    names a commitment. A notification for committed papers stays a
+    notification.
+    """
+    return milestone_type in COMMITMENT_TYPES and bool(COMMITMENT_RE.search(str(wording or "")))
+
+
+def read_all_milestones(raw, official):
+    """Collect every deadline of a raw record.
 
     Parameters
     ----------
@@ -234,7 +278,11 @@ def read_milestones(raw, official):
     Returns
     -------
     A list of milestone dicts with ``type``, ``raw_type``, ``track``, ``at``,
-    ``time_assumed``, ``zone_assumed``, ``status`` and ``previous``.
+    ``time_assumed``, ``zone_assumed``, ``status``, ``previous``,
+    ``wording`` (the source's own label) and ``commitment``. A date whose
+    label names a commitment deadline (:func:`is_commitment`) is typed
+    ``other`` with that label as its ``raw_type``, whatever type the source
+    gave it, and has ``commitment`` set.
     """
     default_status = "confirmed" if official else "tentative"
     zone = first(raw, "timezone", "time_zone", "tz")
@@ -267,6 +315,10 @@ def read_milestones(raw, official):
         milestone_type = classify_milestone(raw_type)
         if milestone_type == "conference":
             continue
+        commitment = is_commitment(item["wording"], milestone_type) or is_commitment(raw_type, milestone_type)
+        if commitment:
+            milestone_type = "other"
+            raw_type = str(item["wording"]) if COMMITMENT_RE.search(str(item["wording"])) else raw_type
         status = item["status"] if item["status"] in ("confirmed", "tentative", "predicted", "tbd") else default_status
         parsed = dates.parse_deadline(item["value"], item["zone"]) if item["value"] else None
         if parsed is None:
@@ -297,8 +349,9 @@ def read_milestones(raw, official):
             "status": status,
             "previous": previous_parsed,
             "wording": str(item["wording"]),
+            "commitment": commitment,
         })
-    return one_per_type(milestones)
+    return milestones
 
 
 def one_per_type(milestones):
@@ -325,10 +378,10 @@ def one_per_type(milestones):
     Returns
     -------
     The milestones in source order, one per ``(track, type)`` with a date,
-    without ``wording``, each with ``alternatives``: the other dates the
-    record gave for that track and type, so later steps know the record was
-    not clear about it. Undated (``tbd``) entries are kept only when the
-    record gives no date of that type.
+    without ``wording`` and ``commitment``, each with ``alternatives``: the
+    other dates the record gave for that track and type, so later steps know
+    the record was not clear about it. Undated (``tbd``) entries are kept
+    only when the record gives no date of that type.
     """
     best = {}
     for index, milestone in enumerate(milestones):
@@ -348,7 +401,7 @@ def one_per_type(milestones):
     for index, milestone in enumerate(milestones):
         if index not in {index for _, index in best.values()}:
             continue
-        entry = {name: value for name, value in milestone.items() if name != "wording"}
+        entry = {name: value for name, value in milestone.items() if name not in ("wording", "commitment")}
         key = (milestone["track"], milestone["type"])
         entry["alternatives"] = sorted({at for at in others.get(key, []) if at != milestone["at"]})
         kept.append(entry)
@@ -370,6 +423,9 @@ def extract(raw, source_info):
     -------
     A candidate dict. ``acronym`` or ``year`` is ``None`` when the record does
     not say, and the record then goes to the review queue as unparsed.
+    ``commitment_dates`` lists every date the record labels as a commitment
+    deadline, also those that :func:`one_per_type` keeps only as
+    alternatives.
     """
     source = str(raw.get("source") or "unknown")
     source_id = str(raw.get("source_id") or "")
@@ -440,6 +496,7 @@ def extract(raw, source_info):
         topics = [part.strip() for part in re.split(r"[;,|]", topics) if part.strip()]
     proceedings = first(raw, "proceedings", "proceedings_url")
     official = bool(source_info.get("official", False))
+    every_milestone = read_all_milestones(raw, official)
     return {
         "ref": f"{source}:{source_id}",
         "source": source,
@@ -458,7 +515,8 @@ def extract(raw, source_info):
         "date_options": date_options,
         "homepage": str(homepage).strip() if homepage else None,
         "host": host_of(homepage),
-        "milestones": read_milestones(raw, official),
+        "milestones": one_per_type(every_milestone),
+        "commitment_dates": sorted({item["at"] for item in every_milestone if item["commitment"] and item["at"]}),
         "topics_raw": [str(topic) for topic in topics],
         "listed_raw": listing_tags(raw),
         "about_raw": about_text(raw),
