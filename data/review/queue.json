@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:42:46Z",
+  "generated_at": "2026-12-15T17:50:46Z",
   "items": [
     {
       "edition_id": "acmmm-2027",
@@ -8986,7 +8986,7 @@
     {
       "id": "35ce60911a12",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: sec\n  ranking:\n    ICORE2026: {acronym: \"IFIP SEC\", title: \"IFIP Information Security & Privacy Conference\"}\n    # or {acronym: \"SEC\", title: \"ACM/IEEE Symposium on Edge Computing\"}\n    # or: none\n    CORE2023: {acronym: \"IFIP SEC\", title: \"IFIP Information Security & Privacy Conference\"}\n    # or {acronym: \"SEC\", title: \"ACM/IEEE Symposium on Edge Computing\"}\n    # or: none\n    CORE2021: {acronym: \"IFIP SEC\", title: \"IFIP Information Security & Privacy Conference\"}\n    # or {acronym: \"SEC\", title: \"ACM/IEEE Symposium on Edge Computing\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -9136,7 +9136,7 @@
     {
       "id": "c8c1a6c4b2b5",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: sibgrapi\n  ranking:\n    ERA2010: {acronym: \"SIBGRAPI\", title: \"Brazilian Symposium on Computer Graphics and Image Processing\"}\n    # or: none",
       "ranking_sources": [
         "ERA2010"
