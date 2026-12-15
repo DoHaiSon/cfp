@@ -9,6 +9,7 @@ source (EDAS RSS, EasyChair, WikiCFP, ...)
   -> normalize            python -m pipeline.normalize
   -> public files         data/public/*.json                        schemas/{index,edition,rankings,topics}.schema.json
      review files         data/review/{queue.json,quality.md,issue.md}
+  -> audit                python -m pipeline.audit -> data/review/audit.json (docs/AUDIT.md)
      state                data/state/history.json
 ```
 
@@ -137,6 +138,8 @@ Vietnamese labels from `data/taxonomy/topics.yaml`. Country names come from
 - `data/review/issue.md`: body of the "Data review queue" issue.
 - `data/review/coverage.json`: every raw listing must end up published or in
   the queue. The run fails when one is missing.
+- `data/review/audit.json`: checks of the published data written by
+  `python -m pipeline.audit` after each normalization (docs/AUDIT.md).
 
 ## 5. Overrides
 
