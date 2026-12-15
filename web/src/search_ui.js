@@ -235,8 +235,10 @@ export function createSearch(parts, options) {
   function choose(row) {
     if (!row || row.disabled) return;
     if (row.kind === "all") {
+      const phone = body.classList.contains("searching");
       options.onApply(row.query);
       close();
+      if (phone && toggle) toggle.focus();
       return;
     }
     input.value = "";
@@ -286,8 +288,11 @@ export function createSearch(parts, options) {
         choose(view.rows[active]);
         return;
       }
+      const phone = body.classList.contains("searching");
       options.onApply(input.value.trim());
       close();
+      // The phone sheet hides the field, so give the focus to its button.
+      if (phone && toggle) toggle.focus();
       return;
     }
     if (!open) {

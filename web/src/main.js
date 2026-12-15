@@ -512,7 +512,8 @@ async function start() {
       page = { ...page, view: button.dataset.view };
       showView();
       refresh();
-      if (button.closest("#drawer-views")) sidebar.close();
+      // Back to the menu button, as the drawer closes over the new view.
+      if (button.closest("#drawer-views")) sidebar.close(true);
     });
   }
   $("nav-prev").addEventListener("click", () => calendar.prev());

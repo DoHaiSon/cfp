@@ -1292,7 +1292,13 @@ input.switch:checked::before { transform: translateX(18px); }
   }
   .search-box { display: none; }
 
-  /* Search as a full screen sheet */
+  /* Search as a full screen sheet. A backdrop filter would make the bar the
+     box of the fixed sheet, so the bar drops it while searching. */
+  body.searching .topbar {
+    z-index: 70;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
   body.searching .search-box {
     position: fixed;
     inset: 0;
