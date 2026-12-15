@@ -262,7 +262,8 @@ def run(root, generated_at=None, geonames=None, write=True):
     blocked = load_yaml(taxonomy_dir / "blocked_domains.yaml", []) or []
     flag_rules = load_yaml(taxonomy_dir / "flag_rules.yaml", {})
     ranking_sources = load_yaml(taxonomy_dir / "ranking_sources.yaml", [])
-    cities = country_mod.load_city_table(geonames, taxonomy_dir / "cities_seed.tsv")
+    cities = country_mod.load_city_table(geonames, taxonomy_dir / "cities_seed.tsv",
+                                         load_yaml(taxonomy_dir / "well_known_cities.yaml", {}))
     country_index = country_mod.build_country_index(aliases)
     overrides = overrides_mod.load_overrides(data / "overrides")
     state = history.load_state(data / "state" / "history.json")

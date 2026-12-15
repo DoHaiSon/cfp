@@ -34,8 +34,8 @@ run makes no new commit.
 | `milestone_order` | warning | On one track: abstract after submission, every notification before the submission, or camera-ready before notification |
 | `rank_not_canonical` | warning | `rank_latest.rank` not in `canonical_ranks` |
 | `topics_empty` | warning | No topics |
-| `country_unresolved` | warning | A location string but no resolved country |
-| `city_missing` | warning | A location with several parts and a resolved country, but no city |
+| `country_unresolved` | warning | A location string but no resolved country (placeholders such as `TBD` or `N/A` are not counted) |
+| `city_missing` | warning | A location with several parts and a resolved country, but no city, when some part is not a country, a state or region, or an online or hybrid word (`Arizona, USA` is not counted) |
 | `possible_duplicate` | warning | Two editions with the same acronym and year but different start dates |
 | `astar_missing_recent` | warning | A series ranked A* in one of the `astar_table_count` (2) newest tables marked `latest` in `ranking_sources.yaml` (or an `astar_tables` list in `audit.yaml`) that has editions in the data, but none this year or next |
 

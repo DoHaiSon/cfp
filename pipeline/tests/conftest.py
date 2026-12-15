@@ -38,7 +38,8 @@ def candidate(source="edas", official=True, **fields):
 @pytest.fixture(scope="session")
 def cities():
     """City table from the seed file."""
-    return country.load_city_table(None, TAXONOMY / "cities_seed.tsv")
+    return country.load_city_table(None, TAXONOMY / "cities_seed.tsv",
+                                   build.load_yaml(TAXONOMY / "well_known_cities.yaml", {}))
 
 
 @pytest.fixture(scope="session")
