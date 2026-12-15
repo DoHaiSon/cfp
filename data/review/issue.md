@@ -1,4 +1,4 @@
-Updated 2026-12-15T14:56:14Z.
+Updated 2026-12-15T15:00:08Z.
 
 > [!WARNING]
 > Quality limits crossed: Editions with a resolved country (73.2%), Editions with at least one topic (59.3%)
