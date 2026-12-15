@@ -19,13 +19,14 @@ unchanged data writes the same file and makes no data commit.
 import argparse
 import json
 import os
-import re
 import sys
 from collections import defaultdict
 from datetime import date, datetime, timezone
 from pathlib import Path
 
 import yaml
+
+from pipeline.normalize import country as country_mod
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -279,12 +280,27 @@ def check_values(audit, edition, hidden):
     location = (edition.get("location_raw") or "").strip()
     if location:
         country = edition.get("country") or {}
+        if country.get("method") == "empty":
+            return
         if country.get("status") != "resolved" or not country.get("value"):
             audit.add("country_unresolved", edition["id"], hidden, location=location,
                       status=country.get("status"))
         elif (country.get("value") != "ONLINE" and not edition.get("city")
-              and len([part for part in re.split(r"[,，]", location) if part.strip()]) > 1):
+              and len(country_mod.split_location(location)) > 1
+              and country_mod.city_expected(location, country.get("value"), country_index())):
             audit.add("city_missing", edition["id"], hidden, location=location, country=country.get("value"))
+
+
+_COUNTRY_INDEX = []
+
+
+def country_index():
+    """Country name index of the repository, loaded once."""
+    if not _COUNTRY_INDEX:
+        path = ROOT / "data" / "taxonomy" / "country_aliases.yaml"
+        aliases = yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else {}
+        _COUNTRY_INDEX.append(country_mod.build_country_index(aliases or {}))
+    return _COUNTRY_INDEX[0]
 
 
 INDEX_FIELDS = ("series_id", "year", "acronym", "start", "end")

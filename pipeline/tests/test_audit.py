@@ -161,6 +161,20 @@ def test_value_checks(tmp_path, config):
     assert ids(report, "city_missing") == ["nocity-2027"]
 
 
+def test_location_checks_skip_placeholders_and_regions(tmp_path, config):
+    us = {"value": "US", "status": "resolved", "method": "text_country"}
+    editions = [
+        edition("tbd-2027", city=None, location_raw="TBD", country={"value": None, "status": "unknown", "method": "empty"}),
+        edition("state-2027", city=None, location_raw="Arizona, USA", country=us),
+        edition("fullwidth-2027", city=None, location_raw="Nanjing， China",
+                country={"value": "CN", "status": "resolved", "method": "text_country"}),
+        edition("venue-2027", city=None, location_raw="Hilton Resort, Arizona, USA", country=us),
+    ]
+    report = audit.run(write_public(tmp_path, editions), config, 2026)
+    assert ids(report, "country_unresolved") == []
+    assert ids(report, "city_missing") == ["fullwidth-2027", "venue-2027"]
+
+
 def test_index_mismatch(tmp_path, config):
     both = edition("both-2027")
     drifted = edition("drift-2027")
