@@ -26,7 +26,9 @@ test("a topic in the URL restores that filter", async ({ page }) => {
   // A fresh load with the filter in the address, not a hash change.
   await openSite(page, `topic=${SAMPLE_TOPIC.id}`);
   await expect(page).toHaveURL(new RegExp(`#.*topic=${SAMPLE_TOPIC.id}`));
-  await expect(page.locator("#filter-count")).toBeVisible();
+  // The badge sits on the filter button, which shows only on narrow screens,
+  // so check that the badge is switched on rather than that it is visible.
+  await expect(page.locator("#filter-count")).not.toHaveAttribute("hidden", "");
   await expect(page.locator("#filter-count")).toHaveText("1");
   await expect(page.locator("#clear-filters")).toBeVisible();
   const labelFor = await page.locator("#filters label.filter-label", { hasText: /^Topic$/ }).getAttribute("for");
@@ -42,7 +44,7 @@ test("a topic in the URL restores that filter", async ({ page }) => {
   await page.locator("#clear-filters").click();
   await expect.poll(() => resultCount(page)).toBeGreaterThan(filtered);
   await expect(page).not.toHaveURL(/topic=/);
-  await expect(page.locator("#filter-count")).toBeHidden();
+  await expect(page.locator("#filter-count")).toHaveAttribute("hidden", "");
 });
 
 test("Export results downloads an .ics file", async ({ page }) => {
