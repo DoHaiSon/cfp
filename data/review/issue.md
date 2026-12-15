@@ -1,664 +1,632 @@
-Updated 2026-12-15T18:10:40Z.
+Updated 2026-12-15T18:15:45Z.
 
 > [!WARNING]
-> Quality limits crossed: New possible duplicates (109)
+> Quality limits crossed: New possible duplicates (48)
 
-**933** entries in the queue, **127** new since the last run. The full list is in `data/review/queue.json`.
+**1083** entries in the queue, **189** new since the last run. The full list is in `data/review/queue.json`.
 
 To fix an entry, add its YAML block to a file in `data/overrides/` in a pull request. The next run applies it and the entry leaves the queue.
 
-### Country ambiguous (5 new)
+### Country ambiguous (1 new)
 
-- globecom-2027: country ambiguous for "New South Wales, Australia" (the location names more than one country)
+- wcncai4securenets-2027: country ambiguous for "Panama City" (Panama City exists in several countries)
 
   ```yaml
-  - edition: globecom-2027
-    country:   # AU, GB
-    city: 
+  - edition: wcncai4securenets-2027
+    country:   # PA, US
+    city: Panama City
   ```
 
-- icdar-2027: country ambiguous for "Shivakumara Palaiahnakote, UK" (the location names more than one country)
+### Country unknown (1 new)
+
+- intellisys-2027: country unknown for "Mercure Amsterdam City Hotel" (no country or known city in the location)
 
   ```yaml
-  - edition: icdar-2027
-    country:   # GB, MY
-    city: Shivakumara Palaiahnakote
-  ```
-
-- icmic-2027: country ambiguous for "Sydney" (Sydney exists in several countries)
-
-  ```yaml
-  - edition: icmic-2027
-    country:   # AU, CA, US
-    city: Sydney
-  ```
-
-- imc-2027: country ambiguous for "Georgia, USA" (the location names more than one country)
-
-  ```yaml
-  - edition: imc-2027
-    country:   # GE, US
-    city: 
-  ```
-
-- networking-a9a7-2027: country ambiguous for "Dublin" (Dublin exists in several countries)
-
-  ```yaml
-  - edition: networking-a9a7-2027
-    country:   # IE, US
-    city: Dublin
-  ```
-
-### Country unknown (9 new)
-
-- case-2027: country unknown for "" (no location given)
-
-  ```yaml
-  - edition: case-2027
+  - edition: intellisys-2027
     country:   # ?
-    city: 
+    city: Mercure Amsterdam City Hotel
   ```
 
-- ccta-2027: country unknown for "" (no location given)
+### Possible duplicate (48 new)
 
-  ```yaml
-  - edition: ccta-2027
-    country:   # ?
-    city: 
-  ```
-
-- esop-2027: country unknown for "" (no location given)
-
-  ```yaml
-  - edition: esop-2027
-    country:   # ?
-    city: 
-  ```
-
-- eurad-2027: country unknown for "" (no location given)
-
-  ```yaml
-  - edition: eurad-2027
-    country:   # ?
-    city: 
-  ```
-
-- fusion-2027: country unknown for "" (no location given)
-
-  ```yaml
-  - edition: fusion-2027
-    country:   # ?
-    city: 
-  ```
-
-- hotnets-2027: country unknown for "" (no location given)
-
-  ```yaml
-  - edition: hotnets-2027
-    country:   # ?
-    city: 
-  ```
-
-- itcs-2027: country unknown for "" (no location given)
-
-  ```yaml
-  - edition: itcs-2027
-    country:   # ?
-    city: 
-  ```
-
-- itw-2027: country unknown for "" (no location given)
-
-  ```yaml
-  - edition: itw-2027
-    country:   # ?
-    city: 
-  ```
-
-- radariet-2027: country unknown for "" (no location given)
-
-  ```yaml
-  - edition: radariet-2027
-    country:   # ?
-    city: 
-  ```
-
-### Event dates dropped (1 new)
-
-- eacl-a026-2027: no plausible event dates for 2027 (openreview:eacl.org/EACL/2027/INFW 2026-11-09..2026-11-09 (wrong_year))
-
-  ```yaml
-  - edition: eacl-a026-2027
-    start:   # YYYY-MM-DD
-    end: 
-  ```
-
-### Possible duplicate (109 new)
-
-- ACM MM (ccfddl:mm27) and MMSys (official:mmsys-2027) share only the name signal
-
-  ```yaml
-  - same: [ccfddl:mm27, official:mmsys-2027]
-  # or, when they are different events:
-  - different: [ccfddl:mm27, official:mmsys-2027]
-  ```
-
-- ASE (official:ase-2027) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal
-
-  ```yaml
-  - same: [official:ase-2027, openreview:ACM.org/AIware/2027/Conference]
-  # or, when they are different events:
-  - different: [official:ase-2027, openreview:ACM.org/AIware/2027/Conference]
-  ```
-
-- AsiaCCS (ccfddl:asiaccs27) and CCS (official:ccs-2027) share only the name signal
-
-  ```yaml
-  - same: [ccfddl:asiaccs27, official:ccs-2027]
-  # or, when they are different events:
-  - different: [ccfddl:asiaccs27, official:ccs-2027]
-  ```
-
-- CC (ccfddl:cc27) and ASE (official:ase-2027) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:cc27, official:ase-2027]
-  # or, when they are different events:
-  - different: [ccfddl:cc27, official:ase-2027]
-  ```
-
-- CC (ccfddl:cc27) and ISSRE (official:issre-2027) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:cc27, official:issre-2027]
-  # or, when they are different events:
-  - different: [ccfddl:cc27, official:issre-2027]
-  ```
-
-- CC (ccfddl:cc27) and VMCAI (official:vmcai-2027) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:cc27, official:vmcai-2027]
-  # or, when they are different events:
-  - different: [ccfddl:cc27, official:vmcai-2027]
-  ```
-
-- CCS (ccfddl:ccs27) and AsiaCCS (official:asiaccs-2027) share only the name signal
-
-  ```yaml
-  - same: [ccfddl:ccs27, official:asiaccs-2027]
-  # or, when they are different events:
-  - different: [ccfddl:ccs27, official:asiaccs-2027]
-  ```
-
-- CONCAPAN (edas:35882) and ICDL (official:icdl-2027) share only the host signal
-
-  ```yaml
-  - same: [edas:35882, official:icdl-2027]
-  # or, when they are different events:
-  - different: [edas:35882, official:icdl-2027]
-  ```
-
-- CSCW (ccfddl:cscw27) and ECSCW (official:ecscw-2027) share only the name signal
-
-  ```yaml
-  - same: [ccfddl:cscw27, official:ecscw-2027]
-  # or, when they are different events:
-  - different: [ccfddl:cscw27, official:ecscw-2027]
-  ```
-
-- CVC (ccfddl:cvc27) and FTC (official:ftc-2027) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:cvc27, official:ftc-2027]
-  # or, when they are different events:
-  - different: [ccfddl:cvc27, official:ftc-2027]
-  ```
-
-- CVC (ccfddl:cvc27) and IntelliSys (official:intellisys-2027) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:cvc27, official:intellisys-2027]
-  # or, when they are different events:
-  - different: [ccfddl:cvc27, official:intellisys-2027]
-  ```
-
-- CVC (ccfddl:cvc27) and SAI (official:sai-2027) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:cvc27, official:sai-2027]
-  # or, when they are different events:
-  - different: [ccfddl:cvc27, official:sai-2027]
-  ```
-
-- CVC (official:cvc-2027) and CVCI (wikicfp:194353) share only the name signal
-
-  ```yaml
-  - same: [official:cvc-2027, wikicfp:194353]
-  # or, when they are different events:
-  - different: [official:cvc-2027, wikicfp:194353]
-  ```
-
-- CoNEXT (ccfddl:conext27) and HotNets (official:hotnets-2027) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:conext27, official:hotnets-2027]
-  # or, when they are different events:
-  - different: [ccfddl:conext27, official:hotnets-2027]
-  ```
-
-- CoNEXT (ccfddl:conext27) and IMC (official:imc-2027) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:conext27, official:imc-2027]
-  # or, when they are different events:
-  - different: [ccfddl:conext27, official:imc-2027]
-  ```
-
-- EACL (official:eacl-01b2-2027) and EACL (openreview:eacl.org/EACL/2027/INFW) share only the acronym_year signal
-
-  ```yaml
-  - same: [official:eacl-01b2-2027, openreview:eacl.org/EACL/2027/INFW]
-  # or, when they are different events:
-  - different: [official:eacl-01b2-2027, openreview:eacl.org/EACL/2027/INFW]
-  ```
-
-- EASE (ccfddl:ease27) and ASE (official:ase-2027) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:ease27, official:ase-2027]
-  # or, when they are different events:
-  - different: [ccfddl:ease27, official:ase-2027]
-  ```
-
-- EASE (ccfddl:ease27) and ISSRE (official:issre-2027) share only the host signal
+- AIware (openreview:ACM.org/AIware/2027/Conference) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [ccfddl:ease27, official:issre-2027]
+  - same: [openreview:ACM.org/AIware/2027/Conference, wikicfp:204638]
   # or, when they are different events:
-  - different: [ccfddl:ease27, official:issre-2027]
+  - different: [openreview:ACM.org/AIware/2027/Conference, wikicfp:204638]
   ```
 
-- EASE (ccfddl:ease27) and VMCAI (official:vmcai-2027) share only the host signal
+- ASE (official:ase-2027) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [ccfddl:ease27, official:vmcai-2027]
+  - same: [official:ase-2027, wikicfp:204638]
   # or, when they are different events:
-  - different: [ccfddl:ease27, official:vmcai-2027]
+  - different: [official:ase-2027, wikicfp:204638]
   ```
 
-- ESOP (official:esop-2027) and TACAS (openreview:etaps.org/TACAS/2027/Conference_AE) share only the host signal
+- ASE (official:ase-2027) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [official:esop-2027, openreview:etaps.org/TACAS/2027/Conference_AE]
+  - same: [official:ase-2027, wikicfp:204811]
   # or, when they are different events:
-  - different: [official:esop-2027, openreview:etaps.org/TACAS/2027/Conference_AE]
+  - different: [official:ase-2027, wikicfp:204811]
   ```
 
-- ETAPS (ccfddl:etaps27) and ESOP (official:esop-2027) share only the host signal
+- CC (ccfddl:cc27) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [ccfddl:etaps27, official:esop-2027]
+  - same: [ccfddl:cc27, wikicfp:204638]
   # or, when they are different events:
-  - different: [ccfddl:etaps27, official:esop-2027]
+  - different: [ccfddl:cc27, wikicfp:204638]
   ```
 
-- FAST (ccfddl:fast27) and NSDI (official:nsdi-2027) share only the host signal
+- CC (ccfddl:cc27) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [ccfddl:fast27, official:nsdi-2027]
+  - same: [ccfddl:cc27, wikicfp:204811]
   # or, when they are different events:
-  - different: [ccfddl:fast27, official:nsdi-2027]
+  - different: [ccfddl:cc27, wikicfp:204811]
   ```
 
-- FAST (ccfddl:fast27) and SOUPS (official:soups-2027) share only the host signal
+- CONCAPAN (edas:35882) and IEEE SSCI (wikicfp:195447) share only the host signal
 
   ```yaml
-  - same: [ccfddl:fast27, official:soups-2027]
+  - same: [edas:35882, wikicfp:195447]
   # or, when they are different events:
-  - different: [ccfddl:fast27, official:soups-2027]
+  - different: [edas:35882, wikicfp:195447]
   ```
 
-- FAST (ccfddl:fast27) and USENIX Security (official:usenixsecurity-2027) share only the host signal
+- CVC (ccfddl:cvc27) and IntelliSys (wikicfp:203996) share only the host signal
 
   ```yaml
-  - same: [ccfddl:fast27, official:usenixsecurity-2027]
+  - same: [ccfddl:cvc27, wikicfp:203996]
   # or, when they are different events:
-  - different: [ccfddl:fast27, official:usenixsecurity-2027]
+  - different: [ccfddl:cvc27, wikicfp:203996]
   ```
 
-- FAST (ccfddl:fast27) and WOOT (official:woot-2027) share only the host signal
+- CVC (official:cvc-2027) and IntelliSys (wikicfp:203996) share only the host signal
 
   ```yaml
-  - same: [ccfddl:fast27, official:woot-2027]
+  - same: [official:cvc-2027, wikicfp:203996]
   # or, when they are different events:
-  - different: [ccfddl:fast27, official:woot-2027]
+  - different: [official:cvc-2027, wikicfp:203996]
   ```
 
-- FSE (ccfddl:fse27) and ASE (official:ase-2027) share only the host signal
+- EASE (ccfddl:ease27) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [ccfddl:fse27, official:ase-2027]
+  - same: [ccfddl:ease27, wikicfp:204638]
   # or, when they are different events:
-  - different: [ccfddl:fse27, official:ase-2027]
+  - different: [ccfddl:ease27, wikicfp:204638]
   ```
 
-- FSE (ccfddl:fse27) and FSE (official:fse-2027) share only the acronym_year signal
+- EASE (ccfddl:ease27) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [ccfddl:fse27, official:fse-2027]
+  - same: [ccfddl:ease27, wikicfp:204811]
   # or, when they are different events:
-  - different: [ccfddl:fse27, official:fse-2027]
+  - different: [ccfddl:ease27, wikicfp:204811]
   ```
 
-- FSE (ccfddl:fse27) and ISSRE (official:issre-2027) share only the host signal
+- FSE (ccfddl:fse27) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [ccfddl:fse27, official:issre-2027]
+  - same: [ccfddl:fse27, wikicfp:204638]
   # or, when they are different events:
-  - different: [ccfddl:fse27, official:issre-2027]
+  - different: [ccfddl:fse27, wikicfp:204638]
   ```
 
-- FSE (ccfddl:fse27) and VMCAI (official:vmcai-2027) share only the host signal
+- FTC (ccfddl:ftc27) and IntelliSys (wikicfp:203996) share only the host signal
 
   ```yaml
-  - same: [ccfddl:fse27, official:vmcai-2027]
+  - same: [ccfddl:ftc27, wikicfp:203996]
   # or, when they are different events:
-  - different: [ccfddl:fse27, official:vmcai-2027]
+  - different: [ccfddl:ftc27, wikicfp:203996]
   ```
 
-- FTC (ccfddl:ftc27) and CVC (official:cvc-2027) share only the host signal
+- FTC (official:ftc-2027) and IntelliSys (wikicfp:203996) share only the host signal
 
   ```yaml
-  - same: [ccfddl:ftc27, official:cvc-2027]
+  - same: [official:ftc-2027, wikicfp:203996]
   # or, when they are different events:
-  - different: [ccfddl:ftc27, official:cvc-2027]
+  - different: [official:ftc-2027, wikicfp:203996]
   ```
 
-- FTC (ccfddl:ftc27) and IntelliSys (official:intellisys-2027) share only the host signal
+- GECA (edas:35642) and IEEE SSCI (wikicfp:195447) share only the host signal
 
   ```yaml
-  - same: [ccfddl:ftc27, official:intellisys-2027]
+  - same: [edas:35642, wikicfp:195447]
   # or, when they are different events:
-  - different: [ccfddl:ftc27, official:intellisys-2027]
+  - different: [edas:35642, wikicfp:195447]
   ```
 
-- FTC (ccfddl:ftc27) and SAI (official:sai-2027) share only the host signal
+- HPCA (ccfddl:hpca27) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [ccfddl:ftc27, official:sai-2027]
+  - same: [ccfddl:hpca27, wikicfp:204638]
   # or, when they are different events:
-  - different: [ccfddl:ftc27, official:sai-2027]
+  - different: [ccfddl:hpca27, wikicfp:204638]
   ```
 
-- GECA (edas:35642) and ICDL (official:icdl-2027) share only the host signal
+- HPCA (ccfddl:hpca27) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [edas:35642, official:icdl-2027]
+  - same: [ccfddl:hpca27, wikicfp:204811]
   # or, when they are different events:
-  - different: [edas:35642, official:icdl-2027]
+  - different: [ccfddl:hpca27, wikicfp:204811]
   ```
 
-- HPCA (ccfddl:hpca27) and ASE (official:ase-2027) share only the host signal
+- IC2S2 (openreview:IC2S2.org/2027/Conference) and ICCS (wikicfp:203964) share only the name signal
 
   ```yaml
-  - same: [ccfddl:hpca27, official:ase-2027]
+  - same: [openreview:IC2S2.org/2027/Conference, wikicfp:203964]
   # or, when they are different events:
-  - different: [ccfddl:hpca27, official:ase-2027]
+  - different: [openreview:IC2S2.org/2027/Conference, wikicfp:203964]
   ```
 
-- HPCA (ccfddl:hpca27) and ISSRE (official:issre-2027) share only the host signal
+- ICDL (official:icdl-2027) and IEEE SSCI (wikicfp:195447) share only the host signal
 
   ```yaml
-  - same: [ccfddl:hpca27, official:issre-2027]
+  - same: [official:icdl-2027, wikicfp:195447]
   # or, when they are different events:
-  - different: [ccfddl:hpca27, official:issre-2027]
+  - different: [official:icdl-2027, wikicfp:195447]
   ```
 
-- HPCA (ccfddl:hpca27) and VMCAI (official:vmcai-2027) share only the host signal
+- ICDL (openreview:IEEE.org/ICDL/2027/Conference) and IEEE SSCI (wikicfp:195447) share only the host signal
 
   ```yaml
-  - same: [ccfddl:hpca27, official:vmcai-2027]
+  - same: [openreview:IEEE.org/ICDL/2027/Conference, wikicfp:195447]
   # or, when they are different events:
-  - different: [ccfddl:hpca27, official:vmcai-2027]
+  - different: [openreview:IEEE.org/ICDL/2027/Conference, wikicfp:195447]
   ```
 
-- ICC (official:icc-2027) and ICCCM (wikicfp:203169) share only the name signal
+- ICPC (ccfddl:icpc27) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [official:icc-2027, wikicfp:203169]
+  - same: [ccfddl:icpc27, wikicfp:204638]
   # or, when they are different events:
-  - different: [official:icc-2027, wikicfp:203169]
+  - different: [ccfddl:icpc27, wikicfp:204638]
   ```
 
-- ICC (official:icc-2027) and ICCCM--EI (wikicfp:203170) share only the name signal
+- ICPC (ccfddl:icpc27) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [official:icc-2027, wikicfp:203170]
+  - same: [ccfddl:icpc27, wikicfp:204811]
   # or, when they are different events:
-  - different: [official:icc-2027, wikicfp:203170]
+  - different: [ccfddl:icpc27, wikicfp:204811]
   ```
 
-- ICCCN (ccfddl:icccn27) and ICC (official:icc-2027) share only the name signal
+- ICSE (ccfddl:icse27) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [ccfddl:icccn27, official:icc-2027]
+  - same: [ccfddl:icse27, wikicfp:204638]
   # or, when they are different events:
-  - different: [ccfddl:icccn27, official:icc-2027]
+  - different: [ccfddl:icse27, wikicfp:204638]
   ```
 
-- ICPC (ccfddl:icpc27) and ASE (official:ase-2027) share only the host signal
+- ICSE (ccfddl:icse27) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [ccfddl:icpc27, official:ase-2027]
+  - same: [ccfddl:icse27, wikicfp:204811]
   # or, when they are different events:
-  - different: [ccfddl:icpc27, official:ase-2027]
+  - different: [ccfddl:icse27, wikicfp:204811]
   ```
 
-- ICPC (ccfddl:icpc27) and ISSRE (official:issre-2027) share only the host signal
+- ICSE-CHASE (ccfddl:icse-chase27) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [ccfddl:icpc27, official:issre-2027]
+  - same: [ccfddl:icse-chase27, wikicfp:204638]
   # or, when they are different events:
-  - different: [ccfddl:icpc27, official:issre-2027]
+  - different: [ccfddl:icse-chase27, wikicfp:204638]
   ```
 
-- ICPC (ccfddl:icpc27) and VMCAI (official:vmcai-2027) share only the host signal
+- ICSE-CHASE (ccfddl:icse-chase27) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [ccfddl:icpc27, official:vmcai-2027]
+  - same: [ccfddl:icse-chase27, wikicfp:204811]
   # or, when they are different events:
-  - different: [ccfddl:icpc27, official:vmcai-2027]
+  - different: [ccfddl:icse-chase27, wikicfp:204811]
   ```
 
-- ICSE (ccfddl:icse27) and ASE (official:ase-2027) share only the host signal
+- ICSME (ccfddl:icsme27) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [ccfddl:icse27, official:ase-2027]
+  - same: [ccfddl:icsme27, wikicfp:204638]
   # or, when they are different events:
-  - different: [ccfddl:icse27, official:ase-2027]
+  - different: [ccfddl:icsme27, wikicfp:204638]
   ```
 
-- ICSE (ccfddl:icse27) and ISSRE (official:issre-2027) share only the host signal
+- ICSME (ccfddl:icsme27) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [ccfddl:icse27, official:issre-2027]
+  - same: [ccfddl:icsme27, wikicfp:204811]
   # or, when they are different events:
-  - different: [ccfddl:icse27, official:issre-2027]
+  - different: [ccfddl:icsme27, wikicfp:204811]
   ```
 
-- ICSE (ccfddl:icse27) and VMCAI (official:vmcai-2027) share only the host signal
+- ICST (ccfddl:icst2027) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [ccfddl:icse27, official:vmcai-2027]
+  - same: [ccfddl:icst2027, wikicfp:204811]
   # or, when they are different events:
-  - different: [ccfddl:icse27, official:vmcai-2027]
+  - different: [ccfddl:icst2027, wikicfp:204811]
   ```
 
-- ICSE-CHASE (ccfddl:icse-chase27) and ASE (official:ase-2027) share only the host signal
+- IEEE/ACM CGO (ccfddl:cgo2027) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [ccfddl:icse-chase27, official:ase-2027]
+  - same: [ccfddl:cgo2027, wikicfp:204638]
   # or, when they are different events:
-  - different: [ccfddl:icse-chase27, official:ase-2027]
+  - different: [ccfddl:cgo2027, wikicfp:204638]
   ```
 
-- ICSE-CHASE (ccfddl:icse-chase27) and ISSRE (official:issre-2027) share only the host signal
+- IEEE/ACM CGO (ccfddl:cgo2027) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [ccfddl:icse-chase27, official:issre-2027]
+  - same: [ccfddl:cgo2027, wikicfp:204811]
   # or, when they are different events:
-  - different: [ccfddl:icse-chase27, official:issre-2027]
+  - different: [ccfddl:cgo2027, wikicfp:204811]
   ```
 
-- ICSE-CHASE (ccfddl:icse-chase27) and VMCAI (official:vmcai-2027) share only the host signal
+- ISSRE (ccfddl:issre27) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [ccfddl:icse-chase27, official:vmcai-2027]
+  - same: [ccfddl:issre27, wikicfp:204638]
   # or, when they are different events:
-  - different: [ccfddl:icse-chase27, official:vmcai-2027]
+  - different: [ccfddl:issre27, wikicfp:204638]
   ```
 
-- ICSME (ccfddl:icsme27) and ASE (official:ase-2027) share only the host signal
+- ISSRE (ccfddl:issre27) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [ccfddl:icsme27, official:ase-2027]
+  - same: [ccfddl:issre27, wikicfp:204811]
   # or, when they are different events:
-  - different: [ccfddl:icsme27, official:ase-2027]
+  - different: [ccfddl:issre27, wikicfp:204811]
   ```
 
-- ICSME (ccfddl:icsme27) and ISSRE (official:issre-2027) share only the host signal
+- ISSRE (official:issre-2027) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [ccfddl:icsme27, official:issre-2027]
+  - same: [official:issre-2027, wikicfp:204638]
   # or, when they are different events:
-  - different: [ccfddl:icsme27, official:issre-2027]
+  - different: [official:issre-2027, wikicfp:204638]
   ```
 
-- ICSME (ccfddl:icsme27) and VMCAI (official:vmcai-2027) share only the host signal
+- ISSRE (official:issre-2027) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [ccfddl:icsme27, official:vmcai-2027]
+  - same: [official:issre-2027, wikicfp:204811]
   # or, when they are different events:
-  - different: [ccfddl:icsme27, official:vmcai-2027]
+  - different: [official:issre-2027, wikicfp:204811]
   ```
 
-- ICST (ccfddl:icst2027) and ASE (official:ase-2027) share only the host signal
+- ISSTA (ccfddl:issta27) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [ccfddl:icst2027, official:ase-2027]
+  - same: [ccfddl:issta27, wikicfp:204638]
   # or, when they are different events:
-  - different: [ccfddl:icst2027, official:ase-2027]
+  - different: [ccfddl:issta27, wikicfp:204638]
   ```
 
-- ICST (ccfddl:icst2027) and ISSRE (official:issre-2027) share only the host signal
+- ISSTA (ccfddl:issta27) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [ccfddl:icst2027, official:issre-2027]
+  - same: [ccfddl:issta27, wikicfp:204811]
   # or, when they are different events:
-  - different: [ccfddl:icst2027, official:issre-2027]
+  - different: [ccfddl:issta27, wikicfp:204811]
   ```
 
-- ICST (ccfddl:icst2027) and VMCAI (official:vmcai-2027) share only the host signal
+- MoDELS (ccfddl:models27) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [ccfddl:icst2027, official:vmcai-2027]
+  - same: [ccfddl:models27, wikicfp:204638]
   # or, when they are different events:
-  - different: [ccfddl:icst2027, official:vmcai-2027]
+  - different: [ccfddl:models27, wikicfp:204638]
   ```
 
-- IEEE ICC 2027 Workshops (edas:35886) and CCNC (official:ccnc-2027) share only the host signal
+- MoDELS (ccfddl:models27) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [edas:35886, official:ccnc-2027]
+  - same: [ccfddl:models27, wikicfp:204811]
   # or, when they are different events:
-  - different: [edas:35886, official:ccnc-2027]
+  - different: [ccfddl:models27, wikicfp:204811]
   ```
 
-- IEEE ICC 2027 Workshops (edas:35886) and GLOBECOM (official:globecom-2027) share only the host signal
+- RE (ccfddl:re27) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [edas:35886, official:globecom-2027]
+  - same: [ccfddl:re27, wikicfp:204638]
   # or, when they are different events:
-  - different: [edas:35886, official:globecom-2027]
+  - different: [ccfddl:re27, wikicfp:204638]
   ```
 
-- IEEE/ACM CGO (ccfddl:cgo2027) and ASE (official:ase-2027) share only the host signal
+- RE (ccfddl:re27) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [ccfddl:cgo2027, official:ase-2027]
+  - same: [ccfddl:re27, wikicfp:204811]
   # or, when they are different events:
-  - different: [ccfddl:cgo2027, official:ase-2027]
+  - different: [ccfddl:re27, wikicfp:204811]
   ```
 
-- IEEE/ACM CGO (ccfddl:cgo2027) and ISSRE (official:issre-2027) share only the host signal
+- SAI (ccfddl:computing27) and IntelliSys (wikicfp:203996) share only the host signal
 
   ```yaml
-  - same: [ccfddl:cgo2027, official:issre-2027]
+  - same: [ccfddl:computing27, wikicfp:203996]
   # or, when they are different events:
-  - different: [ccfddl:cgo2027, official:issre-2027]
+  - different: [ccfddl:computing27, wikicfp:203996]
   ```
 
-- IEEE/ACM CGO (ccfddl:cgo2027) and VMCAI (official:vmcai-2027) share only the host signal
+- SAI (official:sai-2027) and IntelliSys (wikicfp:203996) share only the host signal
 
   ```yaml
-  - same: [ccfddl:cgo2027, official:vmcai-2027]
+  - same: [official:sai-2027, wikicfp:203996]
   # or, when they are different events:
-  - different: [ccfddl:cgo2027, official:vmcai-2027]
+  - different: [official:sai-2027, wikicfp:203996]
   ```
 
-- IMC (ccfddl:imc27) and HotNets (official:hotnets-2027) share only the host signal
+- SANER (ccfddl:saner2027) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [ccfddl:imc27, official:hotnets-2027]
+  - same: [ccfddl:saner2027, wikicfp:204638]
   # or, when they are different events:
-  - different: [ccfddl:imc27, official:hotnets-2027]
+  - different: [ccfddl:saner2027, wikicfp:204638]
   ```
 
-- INFOCOM (ccfddl:infocom27) and ICC (official:icc-2027) share only the name signal
+- SANER (ccfddl:saner2027) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [ccfddl:infocom27, official:icc-2027]
+  - same: [ccfddl:saner2027, wikicfp:204811]
   # or, when they are different events:
-  - different: [ccfddl:infocom27, official:icc-2027]
+  - different: [ccfddl:saner2027, wikicfp:204811]
   ```
 
-- ISSRE (ccfddl:issre27) and ASE (official:ase-2027) share only the host signal
+- VMCAI (ccfddl:vmcai27) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [ccfddl:issre27, official:ase-2027]
+  - same: [ccfddl:vmcai27, wikicfp:204638]
   # or, when they are different events:
-  - different: [ccfddl:issre27, official:ase-2027]
+  - different: [ccfddl:vmcai27, wikicfp:204638]
   ```
 
-- ISSRE (ccfddl:issre27) and VMCAI (official:vmcai-2027) share only the host signal
+- VMCAI (ccfddl:vmcai27) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [ccfddl:issre27, official:vmcai-2027]
+  - same: [ccfddl:vmcai27, wikicfp:204811]
   # or, when they are different events:
-  - different: [ccfddl:issre27, official:vmcai-2027]
+  - different: [ccfddl:vmcai27, wikicfp:204811]
   ```
 
-- ISSRE (official:issre-2027) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal
+- VMCAI (official:vmcai-2027) and SAFE-ML (wikicfp:204638) share only the host signal
 
   ```yaml
-  - same: [official:issre-2027, openreview:ACM.org/AIware/2027/Conference]
+  - same: [official:vmcai-2027, wikicfp:204638]
   # or, when they are different events:
-  - different: [official:issre-2027, openreview:ACM.org/AIware/2027/Conference]
+  - different: [official:vmcai-2027, wikicfp:204638]
   ```
 
-- ISSTA (ccfddl:issta27) and ASE (official:ase-2027) share only the host signal
+- VMCAI (official:vmcai-2027) and SecDev (wikicfp:204811) share only the host signal
 
   ```yaml
-  - same: [ccfddl:issta27, official:ase-2027]
+  - same: [official:vmcai-2027, wikicfp:204811]
   # or, when they are different events:
-  - different: [ccfddl:issta27, official:ase-2027]
+  - different: [official:vmcai-2027, wikicfp:204811]
   ```
 
 ### Publisher ambiguous (1 new)
 
-### Rank ambiguous (1 new)
+- cgo-2026: several publishers named in "IEEE/ACM International Symposium on Code Generation and Optimization (CGO) – R2"
+
+  ```yaml
+  - edition: cgo-2026
+    publisher: IEEE
+  ```
+
+### Source topic unmapped (137 new)
+
+- Source topic "1. multi-agent systems" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "1. multi-agent systems": []
+  ```
+
+- Source topic "3d interaction" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "3d interaction": []
+  ```
+
+- Source topic "DLT" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "DLT": []
+  ```
+
+- Source topic "RFID" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "RFID": []
+  ```
+
+- Source topic "XAI" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "XAI": []
+  ```
+
+- Source topic "adversarial machine learning" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "adversarial machine learning": []
+  ```
+
+- Source topic "agentic ai" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "agentic ai": []
+  ```
+
+- Source topic "ai governance" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "ai governance": []
+  ```
+
+- Source topic "ai security" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "ai security": []
+  ```
+
+- Source topic "ai/ml-based secure development" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "ai/ml-based secure development": []
+  ```
+
+- Source topic "antennas" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "antennas": []
+  ```
+
+- Source topic "applied mathematics" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "applied mathematics": []
+  ```
+
+- Source topic "artificial life" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "artificial life": []
+  ```
+
+- Source topic "augmented reality" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "augmented reality": []
+  ```
+
+- Source topic "autonomous driving" has no mapping (2 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "autonomous driving": []
+  ```
+
+- Source topic "big data analytics" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "big data analytics": []
+  ```
+
+- Source topic "business process management" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "business process management": []
+  ```
+
+- Source topic "business strategy" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "business strategy": []
+  ```
+
+- Source topic "circular economy" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "circular economy": []
+  ```
+
+- Source topic "communication technologies" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "communication technologies": []
+  ```
+
+- Source topic "complex systems" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "complex systems": []
+  ```
+
+- Source topic "computation" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "computation": []
+  ```
+
+- Source topic "computational imaging" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "computational imaging": []
+  ```
+
+- Source topic "computational science" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "computational science": []
+  ```
+
+- Source topic "computer applications" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "computer applications": []
+  ```
+
+- Source topic "computing systems" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "computing systems": []
+  ```
+
+- Source topic "critical infrastructure" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "critical infrastructure": []
+  ```
+
+- Source topic "cultural heritage" has no mapping (2 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "cultural heritage": []
+  ```
+
+- Source topic "cyber attack" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "cyber attack": []
+  ```
 
 ### Topics unknown (1 new)
 
-…and 47 more new entries in `data/review/queue.json`.
+…and 109 more new entries in `data/review/queue.json`.

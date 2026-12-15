@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-15T18:10:40Z",
+ "data_generated_at": "2026-12-15T18:15:45Z",
  "year": 2026,
- "editions": 2263,
+ "editions": 2272,
  "errors": 0,
- "errors_hidden_or_flagged": 35,
- "warnings": 403,
+ "errors_hidden_or_flagged": 36,
+ "warnings": 382,
  "max_errors": 0,
  "failed": false,
  "checks": {
@@ -33,7 +33,7 @@
   "deadline_after_end": {
    "severity": "error",
    "description": "Abstract or submission deadline after the event ended",
-   "count": 35,
+   "count": 36,
    "open": 0,
    "items": [
     {
@@ -220,6 +220,14 @@
      "at": "2037-12-31T23:59:00-12:00"
     },
     {
+     "id": "ita-2026",
+     "flagged": "deadline_after_event",
+     "end": "2026-04-22",
+     "track": "main",
+     "type": "submission",
+     "at": "2026-11-15T23:59:00-12:00"
+    },
+    {
      "id": "miccai-3497-2026",
      "flagged": "deadline_after_event",
      "end": "2026-07-02",
@@ -362,9 +370,31 @@
   "notification_after_start": {
    "severity": "warning",
    "description": "Notification after the event started",
-   "count": 0,
-   "open": 0,
-   "items": []
+   "count": 3,
+   "open": 3,
+   "items": [
+    {
+     "id": "iccbd-2026",
+     "start": "2026-09-28",
+     "track": "main",
+     "type": "notification",
+     "at": "2027-08-15T23:59:00-12:00"
+    },
+    {
+     "id": "isddc-2026",
+     "start": "2026-11-20",
+     "track": "main",
+     "type": "notification",
+     "at": "2027-09-15T23:59:00-12:00"
+    },
+    {
+     "id": "ssci-2027",
+     "start": "2027-02-14",
+     "track": "main",
+     "type": "notification",
+     "at": "2027-10-19T23:59:00-12:00"
+    }
+   ]
   },
   "deadline_too_early": {
    "severity": "warning",
@@ -386,8 +416,8 @@
   "milestone_order": {
    "severity": "warning",
    "description": "Milestones of one track in an impossible order",
-   "count": 8,
-   "open": 8,
+   "count": 13,
+   "open": 12,
    "items": [
     {
      "id": "acl-2025",
@@ -405,6 +435,17 @@
      "problem": "notification before submission"
     },
     {
+     "id": "cpsiot-2027",
+     "track": "main",
+     "problem": "camera-ready before notification"
+    },
+    {
+     "id": "dsa-2025",
+     "hidden": true,
+     "track": "main",
+     "problem": "notification before submission"
+    },
+    {
      "id": "eccv-2026",
      "track": "main",
      "problem": "camera-ready before notification"
@@ -413,6 +454,21 @@
      "id": "ecoop-2027",
      "track": "main",
      "problem": "notification before submission"
+    },
+    {
+     "id": "ivpai-2027",
+     "track": "main",
+     "problem": "abstract after submission"
+    },
+    {
+     "id": "mobilecloud-2022",
+     "track": "main",
+     "problem": "camera-ready before notification"
+    },
+    {
+     "id": "mswim-2025",
+     "track": "main",
+     "problem": "abstract after submission"
     },
     {
      "id": "ner-2027",
@@ -441,15 +497,11 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 250,
-   "open": 235,
+   "count": 220,
+   "open": 206,
    "items": [
     {
      "id": "aaai-d10f-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "acmme-2027",
      "status": "unknown"
     },
     {
@@ -458,10 +510,6 @@
     },
     {
      "id": "act-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "aeet-2027",
      "status": "unknown"
     },
     {
@@ -481,15 +529,7 @@
      "status": "unknown"
     },
     {
-     "id": "ala-2027",
-     "status": "unknown"
-    },
-    {
      "id": "anela-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "apit-2027",
      "status": "unknown"
     },
     {
@@ -533,10 +573,6 @@
      "status": "unknown"
     },
     {
-     "id": "ch-2027",
-     "status": "unknown"
-    },
-    {
      "id": "chum-2027",
      "status": "unknown"
     },
@@ -553,10 +589,6 @@
      "status": "unknown"
     },
     {
-     "id": "concepts-2027",
-     "status": "unknown"
-    },
-    {
      "id": "coriataln-2027",
      "status": "unknown"
     },
@@ -569,19 +601,11 @@
      "status": "unknown"
     },
     {
-     "id": "csea-2026",
-     "status": "unknown"
-    },
-    {
      "id": "cseitt-2026",
      "status": "unknown"
     },
     {
      "id": "csf-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "csty-2026",
      "status": "unknown"
     },
     {
@@ -613,20 +637,11 @@
      "status": "unknown"
     },
     {
-     "id": "digitwin-2027",
-     "status": "unknown"
-    },
-    {
      "id": "distributedmorphology-2026",
      "status": "unknown"
     },
     {
      "id": "drift-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "dsa-2025",
-     "hidden": true,
      "status": "unknown"
     },
     {
@@ -682,10 +697,6 @@
      "status": "unknown"
     },
     {
-     "id": "explora-2027",
-     "status": "unknown"
-    },
-    {
      "id": "fasal-2027",
      "status": "unknown"
     },
@@ -730,10 +741,6 @@
      "status": "unknown"
     },
     {
-     "id": "gim-2027",
-     "status": "unknown"
-    },
-    {
      "id": "hlri-2027",
      "status": "unknown"
     },
@@ -763,10 +770,6 @@
      "status": "unknown"
     },
     {
-     "id": "iariacongress-2027",
-     "status": "unknown"
-    },
-    {
      "id": "ic-2027",
      "status": "unknown"
     },
@@ -787,15 +790,7 @@
      "status": "unknown"
     },
     {
-     "id": "iccsitesci-2027",
-     "status": "unknown"
-    },
-    {
      "id": "icdl-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icdmt-2027",
      "status": "unknown"
     },
     {
@@ -823,35 +818,11 @@
      "status": "unknown"
     },
     {
-     "id": "icissei-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icitsei-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icivc-2027",
-     "status": "unknown"
-    },
-    {
      "id": "iclamp-2027",
      "status": "unknown"
     },
     {
      "id": "icmic-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icoias-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icombs-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icons-2027",
      "status": "unknown"
     },
     {
@@ -925,7 +896,7 @@
      "status": "unknown"
     },
     {
-     "id": "itcss-2027",
+     "id": "ita-2026",
      "status": "unknown"
     },
     {
@@ -934,10 +905,6 @@
     },
     {
      "id": "iwai-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "jcis-2027",
      "status": "unknown"
     },
     {
@@ -1006,10 +973,6 @@
      "status": "unknown"
     },
     {
-     "id": "mavas-2026",
-     "status": "unknown"
-    },
-    {
      "id": "mercon-2027",
      "status": "unknown"
     },
@@ -1047,10 +1010,6 @@
     },
     {
      "id": "mol-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "morevms-2027",
      "status": "unknown"
     },
     {
@@ -1110,19 +1069,11 @@
      "status": "unknown"
     },
     {
-     "id": "northsec-2027",
-     "status": "unknown"
-    },
-    {
      "id": "nursing-2027",
      "status": "unknown"
     },
     {
      "id": "odi-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "oid-2027",
      "status": "unknown"
     },
     {
@@ -1251,10 +1202,6 @@
      "status": "unknown"
     },
     {
-     "id": "semapro-2027",
-     "status": "unknown"
-    },
-    {
      "id": "semeval-2027",
      "status": "unknown"
     },
@@ -1301,10 +1248,6 @@
     },
     {
      "id": "sscet-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "stc-2027",
      "status": "unknown"
     },
     {
@@ -1404,10 +1347,6 @@
      "status": "unknown"
     },
     {
-     "id": "viperc-2027",
-     "status": "unknown"
-    },
-    {
      "id": "wafl-2027",
      "status": "unknown"
     },
@@ -1436,10 +1375,6 @@
      "status": "unknown"
     },
     {
-     "id": "winfc-2027",
-     "status": "unknown"
-    },
-    {
      "id": "wmac-2027",
      "status": "unknown"
     },
@@ -1464,8 +1399,8 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 112,
-   "open": 112,
+   "count": 113,
+   "open": 113,
    "items": [
     {
      "id": "acmmm-2027",
@@ -1506,11 +1441,6 @@
      "id": "aplas-2026",
      "location": "Hong Kong SAR, China",
      "status": "ambiguous"
-    },
-    {
-     "id": "aptwarfare-2027",
-     "location": "Springer Nature",
-     "status": "unknown"
     },
     {
      "id": "asiaccs-2027",
@@ -1751,6 +1681,11 @@
      "id": "inscrypt-2026",
      "location": "Hong Kong SAR, China",
      "status": "ambiguous"
+    },
+    {
+     "id": "intellisys-2027",
+     "location": "Mercure Amsterdam City Hotel",
+     "status": "unknown"
     },
     {
      "id": "isbra-2026",
@@ -2016,6 +1951,11 @@
      "id": "wcmnm-2027",
      "location": "Arizona State University",
      "status": "unknown"
+    },
+    {
+     "id": "wcncai4securenets-2027",
+     "location": "Panama City",
+     "status": "ambiguous"
     },
     {
      "id": "wine-2026",
