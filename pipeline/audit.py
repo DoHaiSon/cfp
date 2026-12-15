@@ -36,8 +36,10 @@ DEFAULTS = {
     "max_event_days": 31,
     "max_deadline_lead_days": 730,
     "canonical_ranks": ["A*", "A", "B", "C", "Unranked", "National", "Regional",
-                        "Australasian", "Journal Published"],
-    "astar_tables": ["ICORE2026", "CORE2023"],
+                        "Australasian", "Journal Published", "Multiconference", "TBR", "Merged"],
+    # None: derived from ranking_sources.yaml by astar_tables_from_sources.
+    "astar_tables": None,
+    "astar_table_count": 2,
     "hidden_flags": ["journal", "test_or_mockup", "placeholder_deadline", "untrusted_domain"],
     "covered_by_flags": {"deadline_after_end": "deadline_after_event"},
     "examples": 5,
@@ -64,13 +66,16 @@ CHECKS = {
 }
 
 
-def load_config(path):
+def load_config(path, sources_path=None):
     """Audit settings merged over the defaults.
 
     Parameters
     ----------
     path
         Path of ``audit.yaml``. A missing file gives the defaults.
+    sources_path
+        Path of ``ranking_sources.yaml``, used when ``audit.yaml`` sets no
+        ``astar_tables``. Default: next to ``audit.yaml``.
 
     Returns
     -------
@@ -80,7 +85,39 @@ def load_config(path):
     path = Path(path)
     if path.exists():
         config.update(yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    if config.get("astar_tables") is None:
+        sources_path = Path(sources_path) if sources_path else path.parent / "ranking_sources.yaml"
+        sources = []
+        if sources_path.exists():
+            sources = yaml.safe_load(sources_path.read_text(encoding="utf-8")) or []
+        config["astar_tables"] = astar_tables_from_sources(sources, config["astar_table_count"])
     return config
+
+
+def astar_tables_from_sources(sources, count):
+    """Tables whose A* series the A* check looks at.
+
+    The ``count`` newest sources marked ``latest: true`` in
+    ``ranking_sources.yaml``: the current table and the one before it, so a
+    series dropped from A* in the newest table is still checked for one
+    more cycle. Newer years come first; sources of the same year keep their
+    order in the file.
+
+    Parameters
+    ----------
+    sources
+        Source dicts from ``ranking_sources.yaml`` with ``id``, ``year`` and
+        ``latest``.
+    count
+        Number of tables to keep.
+
+    Returns
+    -------
+    A list of source ids, newest first.
+    """
+    latest = [source for source in sources if source.get("latest")]
+    latest.sort(key=lambda source: -int(source.get("year") or 0))
+    return [source["id"] for source in latest[:count]]
 
 
 def parse_day(value):

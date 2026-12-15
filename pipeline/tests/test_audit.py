@@ -3,6 +3,7 @@
 import json
 
 import pytest
+import yaml
 
 from pipeline import audit
 from pipeline.tests.conftest import REPO
@@ -181,7 +182,8 @@ def test_index_mismatch(tmp_path, config):
 
 
 def test_duplicates_and_astar(tmp_path, config):
-    astar = {"ICORE2026": {"rank": "A*", "match": "title", "title": "Big"}}
+    newest = config["astar_tables"][0]
+    astar = {newest: {"rank": "A*", "match": "title", "title": "Big"}}
     editions = [
         edition("same-2027", start="2027-05-01", end="2027-05-03"),
         edition("same-1234-2027", acronym="SAME", start="2027-09-01", end="2027-09-03"),
@@ -195,7 +197,7 @@ def test_duplicates_and_astar(tmp_path, config):
     duplicates = report["checks"]["possible_duplicate"]["items"]
     assert [item["editions"] for item in duplicates] == [["same-1234-2027", "same-2027"]]
     assert report["checks"]["astar_missing_recent"]["items"] == [
-        {"id": "big", "table": "ICORE2026", "latest_year": 2025}]
+        {"id": "big", "table": newest, "latest_year": 2025}]
 
 
 def test_main_writes_report_and_exit_code(tmp_path, monkeypatch):
@@ -221,3 +223,27 @@ def test_repository_config_is_complete():
     config = audit.load_config(REPO / "data" / "taxonomy" / "audit.yaml")
     assert set(audit.DEFAULTS) <= set(config)
     assert config["max_errors"] >= 0
+
+
+def test_astar_tables_follow_ranking_sources(tmp_path):
+    taxonomy = tmp_path / "taxonomy"
+    taxonomy.mkdir()
+    (taxonomy / "audit.yaml").write_text("max_errors: 0\n")
+    sources = (REPO / "data" / "taxonomy" / "ranking_sources.yaml").read_text()
+    (taxonomy / "ranking_sources.yaml").write_text(sources)
+    current = audit.load_config(taxonomy / "audit.yaml")["astar_tables"]
+    assert len(current) == 2
+    newest = max(int(source["year"]) for source in yaml.safe_load(sources))
+    new_line = (f"- {{id: ICORE{newest + 1}, family: CORE, year: {newest + 1}, label: ICORE {newest + 1}, "
+                "latest: true, refresh: yearly}\n")
+    (taxonomy / "ranking_sources.yaml").write_text(new_line + sources)
+    config = audit.load_config(taxonomy / "audit.yaml")
+    assert config["astar_tables"] == [f"ICORE{newest + 1}", current[0]]
+
+    astar = {f"ICORE{newest + 1}": {"rank": "A*", "match": "title", "title": "Big"}}
+    editions = [edition("big-2024", year=2024, start="2024-05-01", end="2024-05-03", rankings=astar)]
+    report = audit.run(write_public(tmp_path / "public", editions), config, newest + 1)
+    assert ids(report, "astar_missing_recent") == ["big"]
+
+    (taxonomy / "audit.yaml").write_text("astar_tables: [CORE2008]\n")
+    assert audit.load_config(taxonomy / "audit.yaml")["astar_tables"] == ["CORE2008"]

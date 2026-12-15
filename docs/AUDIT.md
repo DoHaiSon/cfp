@@ -37,7 +37,7 @@ run makes no new commit.
 | `country_unresolved` | warning | A location string but no resolved country |
 | `city_missing` | warning | A location with several parts and a resolved country, but no city |
 | `possible_duplicate` | warning | Two editions with the same acronym and year but different start dates |
-| `astar_missing_recent` | warning | A series ranked A* in an `astar_tables` table that has editions in the data, but none this year or next |
+| `astar_missing_recent` | warning | A series ranked A* in one of the `astar_table_count` (2) newest tables marked `latest` in `ranking_sources.yaml` (or an `astar_tables` list in `audit.yaml`) that has editions in the data, but none this year or next |
 
 ## When the run fails
 

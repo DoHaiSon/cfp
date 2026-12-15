@@ -3,8 +3,8 @@
 from pipeline.normalize.flags import compute_flags
 
 
-def flags(name="Conference", acronym="C", end=None, homepage=None, milestones=(), blocked=(), extra=()):
-    edition = {"name": name, "acronym": acronym, "end": end, "homepage": homepage}
+def flags(name="Conference", acronym="C", end=None, homepage=None, milestones=(), blocked=(), extra=(), year=2027):
+    edition = {"name": name, "acronym": acronym, "year": year, "end": end, "homepage": homepage}
     return compute_flags(edition, list(milestones), list(blocked), extra)
 
 
@@ -21,6 +21,13 @@ def test_test_listing():
 def test_placeholder_deadline_2037():
     milestone = {"type": "submission", "at": "2037-12-31T23:59:00-12:00"}
     assert "placeholder_deadline" in flags(milestones=[milestone])
+
+
+def test_placeholder_cutoff_follows_edition_year():
+    milestone = {"type": "submission", "at": "2040-01-15T23:59:00-12:00"}
+    assert "placeholder_deadline" in flags(milestones=[milestone], year=2030)
+    assert "placeholder_deadline" not in flags(milestones=[milestone], year=2040)
+    assert "placeholder_deadline" in flags(milestones=[milestone], year=None, end="2030-05-07")
 
 
 def test_deadline_after_event():

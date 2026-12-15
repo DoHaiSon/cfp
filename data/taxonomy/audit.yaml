@@ -15,10 +15,11 @@ max_event_days: 31
 max_deadline_lead_days: 730
 
 # rank_latest.rank values the site knows. Any other value is reported.
-canonical_ranks: [A*, A, B, C, Unranked, National, Regional, Australasian, Journal Published, Multiconference]
+canonical_ranks: [A*, A, B, C, Unranked, National, Regional, Australasian, Journal Published, Multiconference, TBR, Merged]
 
-# Ranking tables whose A* series should have an edition this year or next.
-astar_tables: [ICORE2026, CORE2023]
+# The A* check looks at the astar_table_count newest tables marked latest in
+# ranking_sources.yaml. A list under astar_tables overrides that choice.
+astar_table_count: 2
 
 # Flags that hide an edition on the site by default (FLAGS_HIDDEN_BY_DEFAULT
 # in web/src/model.js). Errors on such editions are listed but not counted

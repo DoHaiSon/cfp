@@ -5,7 +5,10 @@ import re
 from .dates import to_date
 from .text import fold, host_of
 
-PLACEHOLDER_YEAR = 2035
+# A milestone this many years or more after the edition year is a placeholder
+# such as 2037-12-31 or 2099-01-01, not a real date. Relative to the edition,
+# so the cutoff moves on by itself each year.
+PLACEHOLDER_LEAD_YEARS = 8
 JOURNAL_RE = re.compile(r"\b(journal|transactions)\b", re.I)
 TEST_RE = re.compile(
     r"\b(test|testing conference|mock-?up|mock|dummy|sample conference|demo conference|do not use|"
@@ -42,7 +45,7 @@ def compute_flags(edition, milestones, blocked_domains, extra_test_patterns=()):
     Parameters
     ----------
     edition
-        Edition dict with ``name``, ``acronym``, ``end``, ``homepage`` and
+        Edition dict with ``name``, ``acronym``, ``year``, ``end``, ``homepage`` and
         ``event_dates_dropped`` (true when every event date the sources gave
         was implausible, see ``event_dates.py``).
     milestones
@@ -66,11 +69,12 @@ def compute_flags(edition, milestones, blocked_domains, extra_test_patterns=()):
     if TEST_RE.search(fold(text)) or any(re.search(pattern, fold(text), re.I) for pattern in extra_test_patterns):
         flags.add("test_or_mockup")
     end = to_date(edition.get("end")) if edition.get("end") else None
+    base_year = edition.get("year") if isinstance(edition.get("year"), int) else (end.year if end else None)
     for milestone in milestones:
         day = to_date(milestone.get("at"))
         if day is None:
             continue
-        if day.year >= PLACEHOLDER_YEAR:
+        if base_year and day.year >= base_year + PLACEHOLDER_LEAD_YEARS:
             flags.add("placeholder_deadline")
         if end and milestone["type"] in DEADLINE_TYPES and day > end:
             flags.add("deadline_after_event")
