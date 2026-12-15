@@ -514,3 +514,33 @@ def test_ordinal_day_is_not_a_cycle():
     assert round_track("Notification (2nd Deadline): 4th January 2027") == "cycle 2"
     assert read_label("2ND DEADLINE", "2ND DEADLINE: 22nd December 2026") == ("cycle 2", "submission", "2ND DEADLINE")
     assert read_label("Submission deadline (IST)", "Submission deadline (IST): 1 May 2027")[0] == "main"
+
+
+CI2A_PAGE = """<html><head><title>CI2A 2027</title></head><body><h1>CI2A 2027</h1>
+<h3>Important Dates</h3>
+<div><a href="#"></a><h5>Full Paper Submission</h5><p>15 December, 2026</p></div>
+<div><a href="#"></a><h5>Notification of Acceptance</h5><p>Upon Completion of the Review Process</p></div>
+<div><h5>Camera Ready Submission</h5><p>On a rolling basis</p></div>
+<div><h5>Conference Event</h5><p>19 - 21 March, 2027</p></div>
+<p>Paper Submission</p>
+</body></html>"""
+
+
+def test_label_before_date_layout():
+    """CI2A puts each label above its date: a date takes the label before it, not the next one."""
+    result = official.extract_page(CI2A_PAGE, "CI2A", 2027, "CI2A", countries=set())
+    assert [(m["track"], m["type"], m["at"], m["label"]) for m in result["milestones"]] == [
+        ("main", "submission", "15 December, 2026", "Full Paper Submission")]
+    assert result["when"] == "19 - 21 March, 2027"
+    assert result["dropped"] == []
+
+
+def test_date_before_label_layout():
+    """A block that opens with a date keeps taking the label after each date."""
+    page = """<html><body><h1>XYZ 2027</h1><h3>Important Dates</h3>
+    <div><p>May 1, 2027</p><p>Paper submission</p></div>
+    <div><p>June 1, 2027</p><p>Notification</p></div>
+    <div><p>July 1, 2027</p><p>Camera-ready</p></div></body></html>"""
+    result = official.extract_page(page, "XYZ", 2027, "XYZ", countries=set())
+    assert [(m["type"], m["at"]) for m in result["milestones"]] == [
+        ("submission", "May 1, 2027"), ("notification", "June 1, 2027"), ("camera_ready", "July 1, 2027")]
