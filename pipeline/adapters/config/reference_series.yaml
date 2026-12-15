@@ -20,7 +20,9 @@
 #   homepage      stable page that always shows the current or next edition
 #   url_template  page of one edition: {year} is the year (2027), {yy} its
 #                 last two digits (27)
-#   edition_url   page of one edition, for series whose host changes yearly
+#   edition_url   not used: an address of one edition points at a past
+#                 edition a year later. A series with no stable address
+#                 has none and is found through WikiCFP instead.
 #   openreview    true when submissions run on openreview.net
 #   why           why the series counts as well known
 #   checked       what the page showed when it was checked
@@ -125,9 +127,9 @@
   field: security
   kind: conference
   since: 1990
-  edition_url: https://sites.google.com/di.uniroma1.it/esorics2026/call-for/papers
+  homepage: https://conf.laas.fr/esorics
   why: main long-running European computer security conference
-  checked: '2026-12-15: 2026 site (Google Sites, host changes yearly) names 31st ESORICS, from 14 Sep 2026, Rome; no stable series homepage verified'
+  checked: '2026-12-15: series page names ESORICS 2027 (Vienna) and links www.esorics2027.org; the official adapter follows that link for the dates'
 
 - acronym: ACSAC
   name: Annual Computer Security Applications Conference
@@ -167,9 +169,8 @@
   aliases:
   - ASIACCS
   - ASIA CCS
-  edition_url: https://asiaccs2027.cityu.edu.mo/
   why: ACM SIGSAC's Asian sister of CCS
-  checked: '2026-12-15: page names ACM ASIACCS 2027, 12-16 Jul 2027, Macau; host changes yearly, no stable series homepage verified'
+  checked: '2026-12-15: no stable address: host and address change every year (asiaccs2025.hust.edu.vn, asiaccs2026.cse.iitkgp.ac.in, asiaccs2027.cityu.edu.mo) and no series page lists them; found through WikiCFP and the deadline lists'
 
 - acronym: EuroS&P
   name: IEEE European Symposium on Security and Privacy
@@ -282,9 +283,9 @@
   field: networking
   kind: conference
   since: 1993
-  edition_url: https://icnp26.cs.ucr.edu/
+  url_template: https://icnp{yy}.cs.ucr.edu/
   why: long-running IEEE networking protocols conference
-  checked: '2026-12-15: page names 34th ICNP 2026, 5-8 Oct 2026, Tempe AZ; host changes yearly, no stable series homepage verified'
+  checked: '2026-12-15: icnp22 to icnp26.cs.ucr.edu all exist; ieee-icnp.org links icnp26 (Oct 5-8, 2026, Phoenix)'
 
 - acronym: Networking
   name: IFIP Networking Conference
@@ -372,7 +373,6 @@
   aliases:
   - VTC-Spring
   - VTC-Fall
-  - VTC2027-Spring
   url_template: https://events.vtsociety.org/vtc{year}-spring/
   why: IEEE VTS flagship, held twice a year (Spring and Fall)
   checked: '2026-12-15: vtc2027-spring names 105th VTC2027-Spring, 20-23 Jun 2027, Hamburg. Fall edition uses vtc{year}-fall (not fetched)'
@@ -493,9 +493,8 @@
   aliases:
   - ACM HotMobile
   - WMCSA
-  edition_url: https://www.hotmobile.org/2026/
   why: ACM SIGMOBILE workshop for early-stage mobile computing ideas (began 1994 as WMCSA)
-  checked: '2026-12-15: SIGMOBILE events page links hotmobile.org/2026/ (27th HotMobile, 25-26 Feb 2026, Atlanta; papers were due 31 Oct 2025). Only 2026 seen under hotmobile.org/{year}/ (likely pattern, not confirmed); hotmobile.org root is empty. HotMobile 2027 has a general chair but no site found'
+  checked: '2026-12-15: no stable address: only hotmobile.org/2026/ seen, the site root is empty, so no pattern is confirmed; found through WikiCFP and the deadline lists'
 
 - acronym: UbiComp
   name: ACM International Joint Conference on Pervasive and Ubiquitous Computing
@@ -620,8 +619,6 @@
   name: IET International Conference on Radar Systems
   field: signal-processing
   kind: conference
-  aliases:
-  - Radar 2027
   homepage: https://radar.theiet.org/
   why: long-running IET radar conference, held in the UK every five years and part of the international radar series
   checked: '2026-12-15: page names Radar 2027, International Conference on Radar Systems, 25-28 Oct 2027, Glasgow, UK'
@@ -783,9 +780,8 @@
   field: control
   kind: conference
   since: 1973
-  edition_url: https://uwaterloo.ca/international-symposium-mathematical-theory-networks-systems/
   why: biennial symposium on mathematical systems and control theory
-  checked: '2026-12-15: page shows 27th MTNS 2026, 17-21 Aug 2026, University of Waterloo; says it is held every two years; no 2028 info and no series site found (IFAC also has an mtns-2026 event page)'
+  checked: '2026-12-15: no stable address: biennial, new host each time; the uwaterloo page is the 2026 host and the series history page stops at 2000; found through WikiCFP'
 
 - acronym: ICRA
   name: IEEE International Conference on Robotics and Automation
@@ -830,18 +826,16 @@
   since: 2000
   aliases:
   - IEEE Humanoids
-  edition_url: https://2026.ieee-humanoids.org/
   why: annual IEEE RAS flagship conference on humanoid robots
-  checked: '2026-12-15: Humanoids 2026 CFP (posted to a mailing list) names site 2026.ieee-humanoids.org, 6-9 Dec 2026, Santa Clara CA, papers due 24 Jul 2026; the site itself refuses our fetcher. 2025 used 2025humanoids.org, so no stable pattern; RAS series page ieee-ras.org/conferences-workshops/fully-sponsored/humanoids lists no editions'
+  checked: '2026-12-15: no stable address: edition sites refuse fetchers and no two years of one address pattern were seen; found through WikiCFP'
 
 - acronym: ISRR
   name: International Symposium of Robotics Research
   field: robotics
   kind: conference
   since: 1983
-  edition_url: https://isrr2026.su.domains/
   why: biennial flagship symposium of the International Foundation of Robotics Research (IFRR)
-  checked: '2026-12-15: page shows ISRR 2026, 16-20 Nov 2026, Malacca, Malaysia (papers due 31 May 2026); linked from NUS ARC. IFRR site (ifrr.org) is stale (last lists ISRR 2024), so no stable page'
+  checked: '2026-12-15: no stable address: biennial, new host each time; ifrr.org lists no edition after 2024; found through WikiCFP'
 
 - acronym: ISER
   name: International Symposium on Experimental Robotics
@@ -1885,9 +1879,8 @@
   kind: conference
   aliases:
   - AIED
-  edition_url: https://aied-conference.com/2027
   why: flagship conference of the International AI in Education Society
-  checked: '2026-12-15: page shows 28th AIED 2027, 18-23 Jul 2027, Adelaide (abstracts due 22 Jan 2027), run by IAIED (iaied.org). AIED 2026 used aied.aied-conference.cloud.edu.au/2026, so no stable pattern yet'
+  checked: '2026-12-15: no stable address: host changes every year (aied2025.itd.cnr.it, aied.aied-conference.cloud.edu.au/2026); found through WikiCFP'
 
 - acronym: LAK
   name: International Learning Analytics and Knowledge Conference
@@ -1919,9 +1912,8 @@
   - APPROX
   - RANDOM
   - RANDOM-APPROX
-  edition_url: https://cs-people.bu.edu/aene/approxrandom2026/
   why: joint co-located conferences on approximation and randomized algorithms
-  checked: '2026-12-15: APPROX/RANDOM 2026 site at Boston University seen in search (proceedings LIPIcs vol. 392); 2025 was on sites.google.com/berkeley.edu, 2023 on sites.gatech.edu, so host changes yearly; no 2027 site or stable series page found'
+  checked: '2026-12-15: no stable address: host changes every year; found through WikiCFP'
 
 - acronym: DISC
   name: International Symposium on Distributed Computing

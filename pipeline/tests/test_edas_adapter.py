@@ -1,5 +1,7 @@
 """Tests of the EDAS RSS adapter on descriptions copied from the real feed."""
 
+from datetime import date
+
 from pipeline.adapters import edas_rss
 
 
@@ -26,8 +28,9 @@ def test_single_deadline_and_home_page():
     assert parsed["location"] == "Istambul"
     assert parsed["when"] == "December 20-22, 2026"
     assert parsed["homepage"] == "https://ispr2026.sciencesconf.org/"
+    # Registration open until the first day of the event is not a paper deadline.
     assert [(m["type"], m["track"], m["at"]) for m in parsed["milestones"]] == [
-        ("submission", "main", "December 20, 2026")]
+        ("other", "main", "December 20, 2026")]
 
 
 def test_track_deadlines_and_day_first_dates():
@@ -65,3 +68,27 @@ def test_rss_1_0_document():
     assert (record["acronym"], record["year"]) == ("ACICST", 2027)
     assert record["homepage"] == "https://acicst.example/"
     assert record["milestones"][0]["type"] == "submission"
+
+
+def test_registration_date_type():
+    # Alone and well before the event: the paper deadline, as for most EDAS conferences.
+    assert edas_rss.registration_type("January 31, 2027", "April 5-7, 2027", []) == "submission"
+    assert edas_rss.registration_type("January 31, 2027", "5-7 April 2027", []) == "submission"
+    # Next to a submission deadline: the abstract deadline.
+    others = [{"type": "submission"}]
+    assert edas_rss.registration_type("January 31, 2027", "April 5-7, 2027", others) == "abstract"
+    # Within two weeks of the event: only how long EDAS stays open.
+    assert edas_rss.registration_type("December 29, 2026", "January 2, 2027", []) == "other"
+    assert edas_rss.registration_type("March 25, 2027", "31 March - 2 April 2027", []) == "other"
+    # No year in the event dates: kept as the paper deadline.
+    assert edas_rss.registration_type("January 31, 2027", "April 5-7", []) == "submission"
+    assert edas_rss.first_day("31 May - 4 June 2027") == date(2027, 5, 31)
+
+
+def test_placeholder_deadlines_are_dropped():
+    parsed = edas_rss.parse_description(
+        "The Example Conference 2027 takes place in Hanoi, Vietnam June 1-3, 2027. Papers can be registered until "
+        "December 31, 2037.")
+    assert parsed["milestones"] == []
+    assert edas_rss.placeholder_date("Dec 31, 2037", date(2026, 12, 15))
+    assert not edas_rss.placeholder_date("Mar 1, 2027", date(2026, 12, 15))

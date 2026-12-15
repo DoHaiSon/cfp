@@ -345,3 +345,10 @@ def test_aideadlines_track_entry_joins_the_main_edition():
     assert by_id["emnlp26-industry"]["acronym"] == "EMNLP"
     assert [m["track"] for m in by_id["emnlp26-industry"]["milestones"]] == ["industry"]
     assert [m["track"] for m in by_id["emnlp26"]["milestones"]] == ["main"]
+
+
+def test_start_of_another_year_is_dropped():
+    assert deadline_lists.dates_fit_edition(2026, "2026-05-04")
+    assert deadline_lists.dates_fit_edition(2027, "2026-12-30")
+    assert not deadline_lists.dates_fit_edition(2026, "2025-05-04")
+    assert deadline_lists.dates_fit_edition(2026, None)

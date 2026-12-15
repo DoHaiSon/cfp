@@ -615,6 +615,19 @@ def country_index():
 TRACK_TITLE_RE = re.compile(r"^(?P<acr>[^()]+?)\s*\((?P<track>[^()]*?)\s+track\)\s*$", re.I)
 
 
+def dates_fit_edition(year, start):
+    """Whether an ISO start date belongs to the edition of ``year``.
+
+    A start in that year, or in the December before it, fits. A missing
+    year or start cannot be checked and fits.
+    """
+    match = re.match(r"((?:19|20)\d\d)-(\d\d)", str(start or ""))
+    if not year or not match:
+        return True
+    found, month = int(match.group(1)), int(match.group(2))
+    return found == int(year) or (found == int(year) - 1 and month == 12)
+
+
 def ai_milestones(entry, track=None):
     """Milestones of one ai-deadlines edition.
 
@@ -708,6 +721,12 @@ def aideadlines_records(files, fetched_at, settings, min_year=None, commit=None,
             location = ", ".join(part for part in (city, country_name) if part) or text(entry.get("venue"))
             tags = [text(tag) for tag in entry.get("tags") or [] if text(tag)]
             source_id = text(entry.get("id")) or slug(f"{title}-{year}")
+            start, end = text(entry.get("start")), text(entry.get("end"))
+            dropped = None
+            if not dates_fit_edition(year, start):
+                # The list sometimes keeps the dates of the previous edition
+                # (icassp26 with 2025-05-04): the date text is used instead.
+                dropped, start, end = {"start": start, "end": end}, None, None
             records.append(raw_record(
                 "aideadlines", source_id, fetched_at,
                 source_url=blob_url(repo, path),
@@ -718,8 +737,8 @@ def aideadlines_records(files, fetched_at, settings, min_year=None, commit=None,
                 location=location,
                 city=city,
                 country=country_field,
-                start=text(entry.get("start")),
-                end=text(entry.get("end")),
+                start=start,
+                end=end,
                 when=when_with_year(text(entry.get("date")), year),
                 homepage=text(entry.get("link")),
                 milestones=ai_milestones(entry, track),
@@ -734,6 +753,7 @@ def aideadlines_records(files, fetched_at, settings, min_year=None, commit=None,
                     "timezone": zone_text(entry.get("timezone")),
                     "commit": commit,
                     "list": "huggingface/ai-deadlines",
+                    "dates_other_year": dropped,
                 },
                 original=jsonable(entry),
             ))

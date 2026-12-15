@@ -70,6 +70,7 @@ SERIES_FILE = Path(__file__).resolve().parent / "config" / "vietnam_series.yaml"
 REFERENCE_FILE = Path(__file__).resolve().parent / "config" / "reference_series.yaml"
 COUNTRY_ALIASES = ROOT / "data" / "taxonomy" / "country_aliases.yaml"
 DEFAULT_MAX_REQUESTS = 200
+REFERENCE_SHARE = 0.6  # part of the request cap for the Vietnam and reference series
 MAX_FOLLOW = 2
 # Only the start of a very large page is parsed (the GSETS page is 16 MB).
 MAX_PARSE_CHARS = 3_000_000
@@ -880,6 +881,46 @@ def date_links(page_url, links, limit=MAX_FOLLOW):
     return [url for _, _, url in sorted(ranked)[:limit]]
 
 
+def edition_link(page_url, links, acronym, year):
+    """Link from a series page to the site of one edition, or ``None``.
+
+    A series page (``conf.laas.fr/esorics``, ``ieee-icnp.org``) often names
+    the next edition and links to its own site (``www.esorics2027.org``,
+    ``icnp26.cs.ucr.edu``), where the dates are. A link counts when its
+    address or text names the acronym together with the year, written with
+    four or two digits, and it leads to another page.
+
+    Parameters
+    ----------
+    page_url
+        Address of the series page.
+    links
+        ``(href, text)`` pairs read on it.
+    acronym, year
+        Edition looked for.
+
+    Returns
+    -------
+    The absolute URL of the first such link.
+    """
+    key = re.sub(r"[^a-z0-9]", "", str(acronym or "").lower())
+    if not key or not year:
+        return None
+    forms = (str(year), f"{year % 100:02d}")
+    here = page_url.split("#")[0].rstrip("/")
+    for href, text in links:
+        if not href or href.startswith("#") or SKIP_LINK_RE.search(href):
+            continue
+        url = urllib.parse.urljoin(page_url, href).split("#")[0]
+        if not url.startswith("https://") or url.rstrip("/") == here or is_submission_host(url):
+            continue
+        address = re.sub(r"[^a-z0-9]", "", urllib.parse.urlsplit(url).netloc.lower() + urllib.parse.urlsplit(url).path.lower())
+        words = re.sub(r"[^a-z0-9]", "", str(text or "").lower())
+        if any(key + form in address or key + form in words for form in forms):
+            return url
+    return None
+
+
 def is_submission_host(url):
     """Whether a URL is on a submission system or an aggregator."""
     host = host_of(url)
@@ -921,6 +962,7 @@ def read_site(client, url, acronym, year, name, countries, budget):
         return result
     first = extract_page(response.text, acronym, year, name, countries)
     result.update({key: first[key] for key in ("milestones", "when", "location", "venue", "text")})
+    result["links"] = first["links"]
     result["found"] = list(first["found"])
     if not first["milestones"]:
         for link in date_links(url, first["links"]):
@@ -1101,7 +1143,7 @@ def reference_targets(reference, editions, today):
             continue
         held = {int(edition_id.rsplit("-", 1)[-1]) for edition_id in found["editions"]
                 if edition_id.rsplit("-", 1)[-1].isdigit()}
-        entry = {"slug": keys[0], "acronym": item["acronym"], "name": item.get("name"),
+        entry = {"slug": coverage.norm(item["acronym"]), "acronym": item["acronym"], "name": item.get("name"),
                  "kind": item.get("kind", "conference"), "country": None, "reference": True,
                  "topics": [], "organiser": None}
         if item.get("url_template"):
@@ -1136,7 +1178,7 @@ def series_record(target, result, fetched_at):
         source_url=result["source_url"], title=f"{entry['acronym']} {year}", acronym=entry["acronym"], year=year,
         name=entry.get("name"), kind=entry.get("kind") if entry.get("reference") else "conference",
         location=result["location"], country=entry.get("country", "Vietnam"),
-        when=result["when"], homepage=target["url"], milestones=result["milestones"],
+        when=result["when"], homepage=result.get("edition_site") or target["url"], milestones=result["milestones"],
         topics=list(entry.get("topics") or []),
         extra={"series": entry["slug"], "series_kind": entry.get("kind"), "organiser": entry.get("organiser"),
                "venue": result.get("venue"), "pages_read": result["pages"], "found": result["found"]},
@@ -1170,7 +1212,7 @@ def edition_record(edition, result, fetched_at):
 
 
 def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_REQUESTS, limit=None, log=print,
-        reference=(), published=None):
+        reference=(), published=None, reference_share=REFERENCE_SHARE):
     """Fetch every target and build the raw records.
 
     Parameters
@@ -1197,6 +1239,11 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
     published
         Every published edition, to tell which reference series are
         missing. Defaults to ``editions``.
+    reference_share
+        Part of ``max_requests`` that the Vietnam and reference series may
+        use when published editions need gap filling, so that the gap
+        filling always gets the rest. The reference targets start at a place that moves every day,
+        so a capped run still reaches every series within a few days.
 
     Returns
     -------
@@ -1209,20 +1256,31 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
     def budget():
         return len(client.log) < max_requests and (limit is None or count[0] <= limit)
 
+    gaps = list(select_editions(editions, today))
+    # Requests kept back for the gap filling, when there is any to do.
+    reserve = int(max_requests * (1 - reference_share)) if gaps else 0
+
+    def series_budget():
+        return len(client.log) < max_requests - reserve and budget()
+
     countries = country_names()
     done_ids = set()
     # B. Vietnam series first: few requests, and their records take
     # precedence over the gap filling of the same edition.
     known = editions if published is None else published
-    for target in series_targets(series, today) + reference_targets(reference, known, today):
+    wanted = reference_targets(reference, known, today)
+    if wanted:
+        shift = today.toordinal() % len(wanted)
+        wanted = wanted[shift:] + wanted[:shift]
+    for target in series_targets(series, today) + wanted:
         entry = target["series"]
         count[0] += 1
         if limit is not None and count[0] > limit:
             break
         result = read_site(client, target["url"], entry["acronym"], max(target["years"]), entry.get("name"),
-                           countries, budget)
+                           countries, series_budget)
         if result is None:
-            log(f"stop: request cap reached before {target['url']}")
+            log(f"stop: series share of the request cap reached before {target['url']}")
             break
         if result["status"] not in (200, 304):
             visits.append({"target": entry["slug"], "url": target["url"], "status": result["status"], "found": []})
@@ -1241,7 +1299,14 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
             continue
         year = mentioned[0]
         if year != max(target["years"]):
-            result = read_site(client, target["url"], entry["acronym"], year, entry.get("name"), countries, budget) or result
+            result = read_site(client, target["url"], entry["acronym"], year, entry.get("name"), countries, series_budget) or result
+        if entry.get("reference") and not result["milestones"]:
+            # A series page that names the edition: its own site has the dates.
+            linked = edition_link(target["url"], result.get("links") or [], entry["acronym"], year)
+            if linked:
+                site = read_site(client, linked, entry["acronym"], year, entry.get("name"), countries, series_budget)
+                if site and site["status"] in (200, 304) and (site["milestones"] or site["when"]):
+                    result = dict(site, edition_site=linked)
         source_id = f"{entry['slug']}-{year}"
         record = series_record(dict(target, year=year), result, fetched_at)
         records.append(record)
@@ -1249,7 +1314,7 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
         visits.append({"target": source_id, "url": target["url"], "status": result["status"], "found": result["found"]})
         log(f"{source_id}: {target['url']} -> HTTP {result['status']}, found {', '.join(result['found']) or 'nothing'}")
     # A. Gap filling of published editions.
-    for edition, missing in select_editions(editions, today):
+    for edition, missing in gaps:
         if f"{edition.get('acronym')}-{edition.get('year')}".lower() in done_ids:
             continue
         count[0] += 1

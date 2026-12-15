@@ -347,3 +347,13 @@ def test_start_date_before_the_deadline_is_not_the_event_start():
     jsonschema.validate(record, SCHEMA)
     assert record["start"] is None
     assert record["extra"]["start_date_before_deadline"] == "2026-08-17"
+
+
+def test_year_follows_the_event_dates():
+    assert openreview.dated_year("2027-03-10", None, [], 2026) == 2027
+    assert openreview.dated_year(None, "March 10-12, 2027", [], 2026) == 2027
+    assert openreview.dated_year(None, None, ["2026-10-01", "2027-01-15"], 2026) == 2027
+    # A deadline in the year before the event says nothing.
+    assert openreview.dated_year(None, None, ["2026-10-01"], 2027) is None
+    assert openreview.dated_year(None, None, [], 2026) is None
+    assert openreview.dated_year("2026-12-14", None, [], 2027) == 2027
