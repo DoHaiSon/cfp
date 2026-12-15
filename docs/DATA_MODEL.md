@@ -100,7 +100,9 @@ Loaded when the detail panel opens. Everything in the index entry plus:
   `extended` (same source, later date), `moved_earlier`, `changed`,
   `source_change` (the value changed because a better source arrived, not
   counted as an extension) or `reported` (the source itself shows the old
-  date). `extended_count` counts only `extended` entries.
+  date). `extended_count` counts only `extended` entries. An entry built
+  from an earlier date that the source itself shows (struck out or "extended
+  from") also has `reported_by_source: true`.
 - `sources`: every raw listing merged into the edition, with `ref`
   (`source:source_id`), URL and fetch time.
 - `rankings`: rank per ranking table with `match` and the matched title.
