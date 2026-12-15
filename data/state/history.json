@@ -263,15 +263,6 @@
     ]
   },
   "aiware-2027": {
-    "main/notification": [
-      {
-        "detected_at": "2026-12-15T20:41:45Z",
-        "kind": "source_change",
-        "new": "2027-03-12T23:59:00-12:00",
-        "old": "2027-03-31T23:59:59-12:00",
-        "source": "wikicfp"
-      }
-    ],
     "main/submission": [
       {
         "detected_at": "2026-12-15T17:07:10Z",
@@ -459,6 +450,26 @@
         "new": "2026-07-15T23:59:00-12:00",
         "old": "2026-06-30T23:59:00-12:00",
         "reported_by_source": true,
+        "source": "official"
+      }
+    ]
+  },
+  "bdicn-2027": {
+    "main/camera_ready": [
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2027-01-08T23:59:00-12:00",
+        "old": "2027-01-01T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2027-01-01T23:59:00-12:00",
+        "old": "2026-12-15T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -1198,6 +1209,13 @@
         "detected_at": "2026-12-15T21:18:52Z",
         "kind": "source_change",
         "new": "2026-12-20T23:59:00-12:00",
+        "old": "2027-01-15T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-12-20T23:59:00-12:00",
         "old": "2027-01-09T23:59:00-12:00",
         "source": "official"
       }
@@ -1216,6 +1234,13 @@
         "new": "2026-12-18T23:59:00-12:00",
         "old": "2026-12-20T23:59:00-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-10-21T23:59:00-12:00",
+        "old": "2026-12-20T23:59:00-12:00",
+        "source": "official"
       },
       {
         "detected_at": "2026-12-15T21:18:52Z",
@@ -2468,6 +2493,26 @@
       }
     ]
   },
+  "iccece-2027": {
+    "main/camera_ready": [
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-12-15T23:59:00-12:00",
+        "old": "2027-01-01T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-10-30T23:59:00-12:00",
+        "old": "2026-12-15T23:59:00-12:00",
+        "source": "official"
+      }
+    ]
+  },
   "iccies-2026": {
     "main/registration": [
       {
@@ -2577,6 +2622,26 @@
         "new": "2026-09-10T23:59:59-12:00",
         "old": "2026-06-10T12:00:00-12:00",
         "source": "ccfddl"
+      }
+    ]
+  },
+  "iceaai-2027": {
+    "main/camera_ready": [
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-12-16T23:59:00-12:00",
+        "old": "2027-01-01T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-11-01T23:59:00-12:00",
+        "old": "2026-12-16T23:59:00-12:00",
+        "source": "official"
       }
     ]
   },
@@ -2787,6 +2852,17 @@
       }
     ]
   },
+  "icse-2027": {
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-12-18T23:59:00-12:00",
+        "old": "2026-12-18T23:59:59-12:00",
+        "source": "official"
+      }
+    ]
+  },
   "icsechase-2027": {
     "main/abstract": [
       {
@@ -2795,6 +2871,13 @@
         "new": "2026-06-23T23:59:59-12:00",
         "old": "2026-10-23T23:59:59-12:00",
         "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-10-23T23:59:00-12:00",
+        "old": "2026-10-23T23:59:59-12:00",
+        "source": "official"
       },
       {
         "detected_at": "2026-12-15T21:18:52Z",
@@ -2820,6 +2903,13 @@
         "new": "2026-06-30T23:59:59-12:00",
         "old": "2026-10-30T23:59:59-12:00",
         "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-10-30T23:59:00-12:00",
+        "old": "2026-10-30T23:59:59-12:00",
+        "source": "official"
       },
       {
         "detected_at": "2026-12-15T21:18:52Z",
@@ -2893,17 +2983,6 @@
         "new": "2026-11-20T23:59:00-12:00",
         "old": "2026-11-20T22:59:00+00:00",
         "source": "official"
-      }
-    ]
-  },
-  "ijcai-2026": {
-    "main/notification": [
-      {
-        "detected_at": "2026-12-15T19:23:28Z",
-        "kind": "changed",
-        "new": "2026-04-29T23:59:59-12:00",
-        "old": "2026-03-04T23:59:59-12:00",
-        "source": "aideadlines"
       }
     ]
   },
@@ -2988,6 +3067,46 @@
         "old": "2026-12-03T23:59:00-12:00",
         "reported_by_source": true,
         "source": "wikicfp"
+      }
+    ]
+  },
+  "iscait-2027": {
+    "main/camera_ready": [
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-12-15T23:59:00-12:00",
+        "old": "2027-01-01T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-11-01T23:59:00-12:00",
+        "old": "2026-12-15T23:59:00-12:00",
+        "source": "official"
+      }
+    ]
+  },
+  "isip-2027": {
+    "main/camera_ready": [
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-12-26T23:59:00-12:00",
+        "old": "2026-12-31T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-11-06T23:59:00-12:00",
+        "old": "2026-12-31T23:59:00-12:00",
+        "source": "official"
       }
     ]
   },
@@ -3706,18 +3825,18 @@
         "source": "official"
       },
       {
-        "detected_at": "2026-12-15T20:07:20Z",
-        "kind": "source_change",
-        "new": "2026-11-09T23:59:00-12:00",
-        "old": "2026-11-09T23:59:59-12:00",
-        "source": "official"
-      },
-      {
         "detected_at": "2026-12-15T20:41:45Z",
         "kind": "source_change",
         "new": "2026-12-03T23:59:00-12:00",
         "old": "2026-11-09T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-11-09T23:59:00-12:00",
+        "old": "2026-11-09T23:59:59-12:00",
+        "source": "official"
       },
       {
         "detected_at": "2026-12-15T21:18:52Z",
@@ -3906,6 +4025,13 @@
       },
       {
         "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-12-22T23:59:00-12:00",
+        "old": "2027-01-08T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
         "kind": "moved_earlier",
         "new": "2026-12-15T23:59:00-12:00",
         "old": "2027-01-08T23:59:00-12:00",
@@ -3937,22 +4063,6 @@
         "kind": "moved_earlier",
         "new": "2026-12-22T23:59:00-12:00",
         "old": "2026-12-26T23:59:00-12:00",
-        "source": "official"
-      }
-    ],
-    "main/notification": [
-      {
-        "detected_at": "2026-12-15T21:18:52Z",
-        "kind": "moved_earlier",
-        "new": "2026-12-01T23:59:00-12:00",
-        "old": "2027-01-04T23:59:00-12:00",
-        "source": "official"
-      },
-      {
-        "detected_at": "2026-12-15T21:18:52Z",
-        "kind": "changed",
-        "new": "2026-12-11T23:59:00-12:00",
-        "old": "2026-12-01T23:59:00-12:00",
         "source": "official"
       }
     ],
@@ -4087,13 +4197,6 @@
       },
       {
         "detected_at": "2026-12-15T20:41:45Z",
-        "kind": "moved_earlier",
-        "new": "2026-12-15T23:59:00-12:00",
-        "old": "2026-12-31T23:59:00-12:00",
-        "source": "wikicfp"
-      },
-      {
-        "detected_at": "2026-12-15T20:41:45Z",
         "kind": "extended",
         "new": "2026-12-24T23:59:00-12:00",
         "old": "2026-12-15T23:59:00-12:00",
@@ -4112,6 +4215,13 @@
         "new": "2026-12-20T23:59:00-12:00",
         "old": "2026-12-18T23:59:00-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-11-08T23:59:00-12:00",
+        "old": "2026-12-22T23:59:00-12:00",
+        "source": "official"
       },
       {
         "detected_at": "2026-12-15T21:18:52Z",
@@ -4785,6 +4895,13 @@
         "new": "2026-12-23T23:59:00-12:00",
         "old": "2026-12-25T23:59:00-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-15T21:18:52Z",
+        "kind": "source_change",
+        "new": "2026-11-04T23:59:00-12:00",
+        "old": "2026-12-25T23:59:00-12:00",
+        "source": "official"
       },
       {
         "detected_at": "2026-12-15T21:18:52Z",

@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-15T22:01:35Z",
+ "data_generated_at": "2026-12-15T22:29:48Z",
  "year": 2026,
- "editions": 2342,
+ "editions": 2395,
  "errors": 0,
  "errors_hidden_or_flagged": 8,
- "warnings": 114,
+ "warnings": 116,
  "max_errors": 0,
  "failed": false,
  "checks": {
@@ -154,8 +154,8 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 88,
-   "open": 84,
+   "count": 90,
+   "open": 86,
    "items": [
     {
      "id": "act-2027",
@@ -191,6 +191,10 @@
     },
     {
      "id": "beadmdcp-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "beyondfacts-2027",
      "status": "unknown"
     },
     {
@@ -303,6 +307,10 @@
      "status": "unknown"
     },
     {
+     "id": "idea-2027",
+     "status": "unknown"
+    },
+    {
      "id": "iesti-2027",
      "status": "unknown"
     },
@@ -367,10 +375,6 @@
      "status": "unknown"
     },
     {
-     "id": "rrrr-2027",
-     "status": "unknown"
-    },
-    {
      "id": "rsce-2027",
      "status": "unknown"
     },
@@ -429,6 +433,10 @@
     },
     {
      "id": "sspp-2026",
+     "status": "unknown"
+    },
+    {
+     "id": "stc-2027",
      "status": "unknown"
     },
     {
