@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T23:29:32Z",
+  "generated_at": "2026-12-15T23:34:06Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -1770,7 +1770,7 @@
         "15th International Conference of Advanced Computer Science & Information Technology",
         "15th International Conference of Advanced Computer Science & Information Technology"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:acsit-2027, wikicfp:202738]\n# or, when they are different events:\n- different: [official:acsit-2027, wikicfp:202738]",
       "refs": [
         "official:acsit-2027",
@@ -1786,7 +1786,7 @@
         "8th International Conference on Artificial Intelligence and Big Data",
         "2027 The 10th International Conference on Artificial Intelligence and Big Data (ICAIBD 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aibd-2027, wikicfp:201704]\n# or, when they are different events:\n- different: [official:aibd-2027, wikicfp:201704]",
       "refs": [
         "official:aibd-2027",
@@ -1802,7 +1802,7 @@
         "8th International Conference on Artificial Intelligence and Big Data",
         "2027 IEEE 10th International Conference on Big Data and Artificial Intelligence (BDAI 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aibd-2027, wikicfp:204177]\n# or, when they are different events:\n- different: [official:aibd-2027, wikicfp:204177]",
       "refs": [
         "official:aibd-2027",
@@ -1818,7 +1818,7 @@
         "11th International Conference on Artificial Intelligence, Soft Computing and Applications",
         "11th International Conference on Signal, Image Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisca-2027, wikicfp:199836]\n# or, when they are different events:\n- different: [official:aisca-2027, wikicfp:199836]",
       "refs": [
         "official:aisca-2027",
@@ -1962,7 +1962,7 @@
         "3rd IEEE International Workshop on Blockchain and Distributed Ledger Technologies",
         "STC@COMPSAC 2027: Student Thesis-in-4-Minutes Competition @ COMPSAC 2027"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:blockdlt-2027, wikicfp:204153]\n# or, when they are different events:\n- different: [official:blockdlt-2027, wikicfp:204153]",
       "refs": [
         "official:blockdlt-2027",
@@ -1978,7 +1978,7 @@
         "2027 2nd International Conference on Artificial Intelligence and Control",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caic-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:caic-2027, wikicfp:204853]",
       "refs": [
         "official:caic-2027",
@@ -1994,7 +1994,7 @@
         "International Conference on Computer Animation and Social Agents",
         "Computer Graphics International"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:casa2027, official:cgi-2027]\n# or, when they are different events:\n- different: [ccfddl:casa2027, official:cgi-2027]",
       "refs": [
         "ccfddl:casa2027",
@@ -2010,7 +2010,7 @@
         "2027 10th International Conference on Computer and Communication Engineering Technology (CCET 2027)",
         "2027 7th International Conference on Computer and Communication Engineering (CCCE 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ccet-2027, wikicfp:203838]\n# or, when they are different events:\n- different: [official:ccet-2027, wikicfp:203838]",
       "refs": [
         "official:ccet-2027",
@@ -2026,7 +2026,7 @@
         "2027 10th International Conference on Computer and Communication Engineering Technology (CCET 2027)",
         "2027 7th International Conference on Computer and Communication Engineering (CCCE 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ccet-2027, wikicfp:203837]\n# or, when they are different events:\n- different: [official:ccet-2027, wikicfp:203837]",
       "refs": [
         "official:ccet-2027",
@@ -2170,7 +2170,7 @@
         "International Computer Software and Applications Conference",
         "3rd IEEE International Workshop on Blockchain and Distributed Ledger Technologies"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:compsac27, official:blockdlt-2027]\n# or, when they are different events:\n- different: [ccfddl:compsac27, official:blockdlt-2027]",
       "refs": [
         "ccfddl:compsac27",
@@ -2186,7 +2186,7 @@
         "International Computer Software and Applications Conference",
         "STC@COMPSAC 2027: Student Thesis-in-4-Minutes Competition @ COMPSAC 2027"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:compsac27, official:stc-2027]\n# or, when they are different events:\n- different: [ccfddl:compsac27, official:stc-2027]",
       "refs": [
         "ccfddl:compsac27",
@@ -2202,7 +2202,7 @@
         "International Computer Software and Applications Conference",
         "2027 16th International Conference on Software and Computer Applications (ICSCA 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:compsac-2027, wikicfp:194995]\n# or, when they are different events:\n- different: [official:compsac-2027, wikicfp:194995]",
       "refs": [
         "official:compsac-2027",
@@ -2218,7 +2218,7 @@
         "International Computer Software and Applications Conference",
         "3rd IEEE International Workshop on Blockchain and Distributed Ledger Technologies"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:compsac-2027, wikicfp:204658]\n# or, when they are different events:\n- different: [official:compsac-2027, wikicfp:204658]",
       "refs": [
         "official:compsac-2027",
@@ -2234,7 +2234,7 @@
         "International Computer Software and Applications Conference",
         "STC@COMPSAC 2027: Student Thesis-in-4-Minutes Competition @ COMPSAC 2027"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:compsac-2027, wikicfp:204153]\n# or, when they are different events:\n- different: [official:compsac-2027, wikicfp:204153]",
       "refs": [
         "official:compsac-2027",
@@ -2554,7 +2554,7 @@
         "Fast Software Encryption",
         "ACM International Conference on the Foundations of Software Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:iacr-fse27, official:fse-2027]\n# or, when they are different events:\n- different: [ccfddl:iacr-fse27, official:fse-2027]",
       "refs": [
         "ccfddl:iacr-fse27",
@@ -2650,7 +2650,7 @@
         "International Conference on Artificial Intelligence - University of Bisha2027",
         "International Joint Conference on Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [edas:35580, official:ijcai-2027]\n# or, when they are different events:\n- different: [edas:35580, official:ijcai-2027]",
       "refs": [
         "edas:35580",
@@ -2730,7 +2730,7 @@
         "2027 the 11th International Conference on Cloud and Big Data Computing (ICCBDC 2027)",
         "2027 the 12th International Conference on Cloud Computing and Big Data Analytics (ICCCBDA 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccbdcei-2027, wikicfp:202629]\n# or, when they are different events:\n- different: [official:iccbdcei-2027, wikicfp:202629]",
       "refs": [
         "official:iccbdcei-2027",
@@ -2794,7 +2794,7 @@
         "2027 The 15th International Conference on Computer and Communications Management (ICCCM 2027)",
         "2027 9th International Conference on Computer Communication and the Internet (ICCCI 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icccm-2027, wikicfp:201551]\n# or, when they are different events:\n- different: [official:icccm-2027, wikicfp:201551]",
       "refs": [
         "official:icccm-2027",
@@ -2810,7 +2810,7 @@
         "IEEE International Conference on Computer Communications and Networks",
         "11th International Conference on Networks and Communications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icccn27, official:net-2027]\n# or, when they are different events:\n- different: [ccfddl:icccn27, official:net-2027]",
       "refs": [
         "ccfddl:icccn27",
@@ -2842,7 +2842,7 @@
         "IEEE International Conference on Computer Communications and Networks",
         "11th International Conference on Networks and Communications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icccn-2027, wikicfp:195089]\n# or, when they are different events:\n- different: [official:icccn-2027, wikicfp:195089]",
       "refs": [
         "official:icccn-2027",
@@ -3066,7 +3066,7 @@
         "IEEE International Conference on Software Testing, Verification and Validation",
         "3rd International Workshop on Secure, Accountable, and Verifiable Machine Learning"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icst-2027, wikicfp:204638]\n# or, when they are different events:\n- different: [official:icst-2027, wikicfp:204638]",
       "refs": [
         "official:icst-2027",
@@ -3194,7 +3194,7 @@
         "International Joint Conference on Artificial Intelligence",
         "13th International Conference on Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ijcai-2027, wikicfp:191883]\n# or, when they are different events:\n- different: [official:ijcai-2027, wikicfp:191883]",
       "refs": [
         "official:ijcai-2027",
@@ -3482,7 +3482,7 @@
         "8th International Conference on Machine Learning and Soft Computing",
         "2027 The 11th International Conference on Machine Learning and Soft Computing (ICMLSC 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:mlsc-2027, wikicfp:199963]\n# or, when they are different events:\n- different: [official:mlsc-2027, wikicfp:199963]",
       "refs": [
         "official:mlsc-2027",
@@ -3498,7 +3498,7 @@
         "8th International Conference on Machine Learning and Soft Computing",
         "2027 The 11th International Conference on Machine Learning and Soft Computing (ICMLSC 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:mlsc-2027, wikicfp:199962]\n# or, when they are different events:\n- different: [official:mlsc-2027, wikicfp:199962]",
       "refs": [
         "official:mlsc-2027",
@@ -3578,7 +3578,7 @@
         "13th International Conference on Natural Language Processing",
         "10th International Conference on Natural Language Processing and Trends"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:natp-2027, wikicfp:192039]\n# or, when they are different events:\n- different: [official:natp-2027, wikicfp:192039]",
       "refs": [
         "official:natp-2027",
@@ -3642,7 +3642,7 @@
         "2027 10th International Conference on Pattern Recognition and Artificial Intelligence (PRAI 2027)",
         "2027 10th International Conference on Artificial Intelligence and Pattern Recognition (AIPR 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:prai-2027, wikicfp:204556]\n# or, when they are different events:\n- different: [official:prai-2027, wikicfp:204556]",
       "refs": [
         "official:prai-2027",
@@ -3674,7 +3674,7 @@
         "2027 10th International Conference on Robotics, Control and Automation Engineering (RCAE 2027)",
         "2027 12th International Conference on Automation, Control and Robotics Engineering (CACRE 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:rcae-2027, wikicfp:204151]\n# or, when they are different events:\n- different: [official:rcae-2027, wikicfp:204151]",
       "refs": [
         "official:rcae-2027",
@@ -3882,7 +3882,7 @@
         "STC@COMPSAC 2027: Student Thesis-in-4-Minutes Competition @ COMPSAC 2027",
         "3rd IEEE International Workshop on Blockchain and Distributed Ledger Technologies"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:stc-2027, wikicfp:204658]\n# or, when they are different events:\n- different: [official:stc-2027, wikicfp:204658]",
       "refs": [
         "official:stc-2027",
@@ -3914,7 +3914,7 @@
         "2027 12th International Conference on Automation, Control and Robotics Engineering (CACRE 2027)",
         "2027 10th International Conference on Robotics, Control and Automation Engineering (RCAE 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tsinghuauniversitycacre-2027, wikicfp:204559]\n# or, when they are different events:\n- different: [official:tsinghuauniversitycacre-2027, wikicfp:204559]",
       "refs": [
         "official:tsinghuauniversitycacre-2027",
