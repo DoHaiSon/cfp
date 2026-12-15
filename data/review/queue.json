@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T23:01:18Z",
+  "generated_at": "2026-12-15T23:03:56Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -1754,7 +1754,7 @@
         "2027 7th International Conference on Robotics and Control Engineering (RobCE 2027)",
         "2027 12th International Conference on Control and Robotics Engineering (ICCRE 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cfprobce-2027, wikicfp:201690]\n# or, when they are different events:\n- different: [official:cfprobce-2027, wikicfp:201690]",
       "refs": [
         "official:cfprobce-2027",
@@ -1770,7 +1770,7 @@
         "2027 9th International Artificial Intelligence Technology Conference (AITC 2027)",
         "MAIN TRACK - Second international conference on transparent and human-compatible AI"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aitcei-2027, openreview:AITC/2027/Auto_Track]\n# or, when they are different events:\n- different: [official:aitcei-2027, openreview:AITC/2027/Auto_Track]",
       "refs": [
         "official:aitcei-2027",
@@ -1786,7 +1786,7 @@
         "MAIN TRACK - Second international conference on transparent and human-compatible AI",
         "2027 9th International Artificial Intelligence Technology Conference (AITC 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [openreview:AITC/2027/Auto_Track, wikicfp:202562]\n# or, when they are different events:\n- different: [openreview:AITC/2027/Auto_Track, wikicfp:202562]",
       "refs": [
         "openreview:AITC/2027/Auto_Track",
@@ -2474,7 +2474,7 @@
         "2027 the 12th International Conference on Cloud Computing and Big Data Analytics (ICCCBDA 2027)",
         "2027 the 11th International Conference on Cloud and Big Data Computing (ICCBDC 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icccbda-2027, wikicfp:204175]\n# or, when they are different events:\n- different: [official:icccbda-2027, wikicfp:204175]",
       "refs": [
         "official:icccbda-2027",
@@ -2538,7 +2538,7 @@
         "2027 7th International Conference on Computer, Control and Robotics (ICCCR 2027)",
         "2027 9th International Conference on Control and Computer Vision (ICCCV 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icccrei-2027, wikicfp:201703]\n# or, when they are different events:\n- different: [official:icccrei-2027, wikicfp:201703]",
       "refs": [
         "official:icccrei-2027",
@@ -2554,7 +2554,7 @@
         "2027 7th International Conference on Computer, Control and Robotics (ICCCR 2027)",
         "2027 9th International Conference on Control and Computer Vision (ICCCV 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icccrei-2027, wikicfp:201702]\n# or, when they are different events:\n- different: [official:icccrei-2027, wikicfp:201702]",
       "refs": [
         "official:icccrei-2027",
@@ -2570,7 +2570,7 @@
         "2027 9th International Conference on Control and Computer Vision (ICCCV 2027)",
         "2027 7th International Conference on Computer, Control and Robotics (ICCCR 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icccv-2027, wikicfp:201229]\n# or, when they are different events:\n- different: [official:icccv-2027, wikicfp:201229]",
       "refs": [
         "official:icccv-2027",
@@ -2762,7 +2762,7 @@
         "2027 11th International Conference on Robotics, Control and Automation (ICRCA 2027)",
         "2027 13th International Conference on Control, Automation and Robotics (ICCAR 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icrca-2027, wikicfp:200296]\n# or, when they are different events:\n- different: [official:icrca-2027, wikicfp:200296]",
       "refs": [
         "official:icrca-2027",
@@ -3450,7 +3450,7 @@
         "2027 The 11th International Conference on Machine Learning and Soft Computing (ICMLSC 2027)",
         "8th International Conference on Machine Learning and Soft Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:springericmlsc-2027, wikicfp:191787]\n# or, when they are different events:\n- different: [official:springericmlsc-2027, wikicfp:191787]",
       "refs": [
         "official:springericmlsc-2027",
@@ -5725,7 +5725,7 @@
     {
       "id": "8b415ee98391",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: iccci-f0f6\n  ranking:\n    ICORE2026: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2023: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2021: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2020: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2018: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2017: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2014: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2013: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    ERA2010: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
