@@ -429,6 +429,9 @@
                           "string",
                           "null"
                         ]
+                      },
+                      "reported_by_source": {
+                        "type": "boolean"
                       }
                     }
                   }
