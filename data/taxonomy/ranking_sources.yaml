@@ -1,5 +1,8 @@
 # Ranking tables, read from data/raw/rankings/<id>.csv.
-# Order matters: rank_latest uses the first source marked latest that matched.
+# Order matters: list sources newest first. rank_latest uses the first source
+# marked latest whose matched row is a verdict on the series; a label such as
+# Multiconference or TBR is passed over for the next older table (see
+# latest_rank in pipeline/normalize/ranking.py).
 #
 # refresh says when pipeline/fetch_rankings.py downloads a table again:
 #   fixed   past tables that never change, downloaded once and then kept

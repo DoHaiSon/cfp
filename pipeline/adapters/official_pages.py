@@ -17,6 +17,13 @@ B. Cover conferences held in Vietnam. ``pipeline/adapters/config/
    homepage) is downloaded and, when it answers 200 and mentions that year, a
    record ``<slug>-<year>`` is written with ``country`` "Vietnam".
 
+C. Cover well-known series. ``pipeline/adapters/config/reference_series.yaml``
+   lists the well-known and long-running conferences and workshops of each
+   field (see :mod:`pipeline.coverage`). Every series there with an official
+   address and no unfinished edition in ``data/public`` is read like a
+   Vietnam series, without assuming a country, so a series that the deadline
+   lists and aggregators miss still gets its next edition.
+
 Pages are parsed with :mod:`html.parser` only. The parser is precise rather
 than greedy: a date is kept only when a recognised label (submission,
 abstract, notification, camera-ready, registration, conference dates, in
@@ -60,6 +67,7 @@ SOURCE = "official"
 OUT_DIR = ROOT / "data" / "raw" / SOURCE
 EDITIONS_DIR = ROOT / "data" / "public" / "editions"
 SERIES_FILE = Path(__file__).resolve().parent / "config" / "vietnam_series.yaml"
+REFERENCE_FILE = Path(__file__).resolve().parent / "config" / "reference_series.yaml"
 COUNTRY_ALIASES = ROOT / "data" / "taxonomy" / "country_aliases.yaml"
 DEFAULT_MAX_REQUESTS = 200
 MAX_FOLLOW = 2
@@ -1020,6 +1028,11 @@ def mentions_edition(text, acronym, year):
     return bool(re.search(rf"(?<![\w-]){re.escape(acronym)}\s*['’\-]?\s*{year}(?!\d)", text or "", re.I))
 
 
+def fill_year(template, year):
+    """Address of one edition: ``{year}`` is 2027, ``{yy}`` is 27."""
+    return template.replace("{year}", str(year)).replace("{yy}", f"{year % 100:02d}")
+
+
 def series_targets(series, today):
     """Pages to read for the Vietnam series.
 
@@ -1040,9 +1053,63 @@ def series_targets(series, today):
     for entry in series:
         if entry.get("url_template"):
             for year in years:
-                targets.append({"series": entry, "url": entry["url_template"].format(year=year), "years": [year]})
+                targets.append({"series": entry, "url": fill_year(entry["url_template"], year), "years": [year]})
         elif entry.get("homepage"):
             targets.append({"series": entry, "url": entry["homepage"], "years": list(years)})
+    return targets
+
+
+def load_reference(path=REFERENCE_FILE):
+    """Entries of ``reference_series.yaml``, or an empty list."""
+    path = Path(path)
+    if not path.exists():
+        return []
+    return yaml.safe_load(path.read_text(encoding="utf-8")) or []
+
+
+def reference_targets(reference, editions, today):
+    """Pages to read for well-known series that the database lacks.
+
+    Parameters
+    ----------
+    reference
+        Entries of ``reference_series.yaml``.
+    editions
+        Published edition dicts.
+    today
+        Date of the run.
+
+    Returns
+    -------
+    Targets as :func:`series_targets` gives them, for every series with an
+    address and no unfinished edition. A ``url_template`` gives one target
+    per year that the database does not hold yet.
+    """
+    from pipeline import coverage
+
+    index = coverage.edition_index(editions)
+    # From October on, the current year's editions are over or about to be.
+    years = [today.year + 1] if today.month >= 10 else [today.year, today.year + 1]
+    targets = []
+    for item in reference:
+        address = item.get("homepage") or item.get("url_template") or item.get("edition_url")
+        if not address or item.get("ended"):
+            continue
+        keys = sorted({coverage.norm(item["acronym"])} | {coverage.norm(alias) for alias in item.get("aliases") or []} - {""})
+        found = coverage.series_status({"keys": keys, "name": item.get("name")}, index, today)
+        if found["status"] == "covered":
+            continue
+        held = {int(edition_id.rsplit("-", 1)[-1]) for edition_id in found["editions"]
+                if edition_id.rsplit("-", 1)[-1].isdigit()}
+        entry = {"slug": keys[0], "acronym": item["acronym"], "name": item.get("name"),
+                 "kind": item.get("kind", "conference"), "country": None, "reference": True,
+                 "topics": [], "organiser": None}
+        if item.get("url_template"):
+            for year in years:
+                if year not in held:
+                    targets.append({"series": entry, "url": fill_year(item["url_template"], year), "years": [year]})
+        else:
+            targets.append({"series": entry, "url": item.get("homepage") or item["edition_url"], "years": list(years)})
     return targets
 
 
@@ -1067,7 +1134,8 @@ def series_record(target, result, fetched_at):
     return raw_record(
         SOURCE, f"{entry['slug']}-{year}", fetched_at,
         source_url=result["source_url"], title=f"{entry['acronym']} {year}", acronym=entry["acronym"], year=year,
-        name=entry.get("name"), kind="conference", location=result["location"], country="Vietnam",
+        name=entry.get("name"), kind=entry.get("kind") if entry.get("reference") else "conference",
+        location=result["location"], country=entry.get("country", "Vietnam"),
         when=result["when"], homepage=target["url"], milestones=result["milestones"],
         topics=list(entry.get("topics") or []),
         extra={"series": entry["slug"], "series_kind": entry.get("kind"), "organiser": entry.get("organiser"),
@@ -1101,7 +1169,8 @@ def edition_record(edition, result, fetched_at):
     )
 
 
-def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_REQUESTS, limit=None, log=print):
+def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_REQUESTS, limit=None, log=print,
+        reference=(), published=None):
     """Fetch every target and build the raw records.
 
     Parameters
@@ -1122,6 +1191,12 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
         Most sites to visit, for test runs.
     log
         Function that prints one run log line.
+    reference
+        Entries of ``reference_series.yaml``. Those missing from ``editions``
+        are read after the Vietnam series.
+    published
+        Every published edition, to tell which reference series are
+        missing. Defaults to ``editions``.
 
     Returns
     -------
@@ -1138,7 +1213,8 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
     done_ids = set()
     # B. Vietnam series first: few requests, and their records take
     # precedence over the gap filling of the same edition.
-    for target in series_targets(series, today):
+    known = editions if published is None else published
+    for target in series_targets(series, today) + reference_targets(reference, known, today):
         entry = target["series"]
         count[0] += 1
         if limit is not None and count[0] > limit:
@@ -1216,13 +1292,20 @@ def main(argv=None):
     fetch.add_argument("--series", default=str(SERIES_FILE), help="Vietnam series file")
     fetch.add_argument("--no-series", action="store_true", help="skip the Vietnam series")
     fetch.add_argument("--no-editions", action="store_true", help="skip the gap filling of editions")
+    fetch.add_argument("--reference", default=str(REFERENCE_FILE), help="well-known series file")
+    fetch.add_argument("--no-reference", action="store_true", help="skip the well-known series")
     args = parser.parse_args(argv)
     client = PoliteClient(min_delay=3.0, max_age=timedelta(days=6), timeout=40, retries=1)
     today = datetime.now(timezone.utc).date()
     fetched_at = now_iso()
-    editions = [] if args.no_editions else load_editions(args.editions)
+    published = load_editions(args.editions)
+    editions = [] if args.no_editions else published
     series = [] if args.no_series else load_series(args.series)
-    records, visits = run(client, today, editions, series, fetched_at, args.max_requests, args.limit)
+    reference = [] if args.no_reference else load_reference(args.reference)
+    # The well-known series are compared with every published edition, also
+    # when the gap filling is switched off.
+    records, visits = run(client, today, editions, series, fetched_at, args.max_requests, args.limit,
+                          reference=reference, published=published)
     target = OUT_DIR / f"{today.isoformat()}.jsonl"
     write_jsonl(records, target)
     run_log = OUT_DIR / "runs" / f"{today.isoformat()}.json"

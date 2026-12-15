@@ -105,6 +105,27 @@ def _days_apart(left, right):
     return abs((date.fromisoformat(left) - date.fromisoformat(right)).days)
 
 
+def preference(item):
+    """Sort key of a record, best last: official, then main event, then newest.
+
+    A record that its source marks as a conference comes before the source's
+    other records of the same edition, so that a track or competition of a
+    conference (OpenReview's ``NeurIPS.cc/2026/Competition/...``) does not
+    give the edition its name.
+
+    Parameters
+    ----------
+    item
+        Candidate record.
+
+    Returns
+    -------
+    A tuple to sort or compare by.
+    """
+    main = str(item.get("kind_raw") or "").strip().lower() == "conference"
+    return (item["official"], main, item["fetched_at"])
+
+
 def latest(group):
     """Most recent snapshot of a group, preferring official sources.
 
@@ -117,7 +138,7 @@ def latest(group):
     -------
     The candidate whose fields represent the group.
     """
-    return max(group, key=lambda item: (item["official"], item["fetched_at"], item["ref"]))
+    return max(group, key=lambda item: (*preference(item), item["ref"]))
 
 
 def merge_within_source(candidates):
@@ -166,6 +187,21 @@ def merge_within_source(candidates):
     return merged
 
 
+def unrelated_acronyms(left, right):
+    """Whether two normalized acronyms are both known and unrelated.
+
+    Parameters
+    ----------
+    left, right
+        Acronyms from :func:`~pipeline.normalize.text.normalize_acronym`.
+
+    Returns
+    -------
+    ``True`` when both are non-empty and neither contains the other.
+    """
+    return bool(left and right and left not in right and right not in left)
+
+
 def signals(left, right):
     """Which of the four matching signals two records share.
 
@@ -192,7 +228,16 @@ def signals(left, right):
     if apart is not None and apart <= START_WINDOW_DAYS:
         found.append("start")
     if left["name"] and right["name"]:
-        if fuzz.token_set_ratio(fold(left["name"]), fold(right["name"])) >= NAME_MATCH:
+        # token_set_ratio scores 100 when one name's words are a subset of the
+        # other's, so "International Conference on Machine Learning" would match
+        # "... Conference on Machine Learning and Soft Computing". When the two
+        # records give unrelated acronyms (neither holds the other, as KDD and
+        # SIGKDD or IJCNLP and IJCNLP-AACL do), ask for the whole names to
+        # match.
+        scorer = fuzz.token_set_ratio
+        if unrelated_acronyms(left["acronym_norm"], right["acronym_norm"]):
+            scorer = fuzz.token_sort_ratio
+        if scorer(fold(left["name"]), fold(right["name"])) >= NAME_MATCH:
             found.append("name")
     return found
 

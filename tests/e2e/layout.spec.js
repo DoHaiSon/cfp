@@ -185,6 +185,8 @@ test.describe("phone", () => {
     await expect(detail).toBeVisible();
     // Wait for the full record, which draws the panel once more.
     await expect(detail.locator("h3", { hasText: /^change history$/i })).toBeVisible();
+    // Let the sheet finish sliding up, or the handle moves under the pointer.
+    await detail.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)));
     const grabber = await detail.locator(".sheet-grabber").boundingBox();
     const x = grabber.x + grabber.width / 2;
     const y = grabber.y + grabber.height / 2;

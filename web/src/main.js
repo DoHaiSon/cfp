@@ -149,6 +149,8 @@ function setupSheetDrag(panel, close) {
   panel.addEventListener("pointerdown", (event) => {
     if (!isPhone(window.innerWidth) || event.button !== 0) return;
     if (!event.target.closest(".sheet-grabber, .detail-head") || event.target.closest("button, a")) return;
+    // A running slide-up animation would override the drag transform.
+    for (const animation of panel.getAnimations()) animation.finish();
     drag = { id: event.pointerId, y: event.clientY, time: Date.now(), dy: 0 };
     panel.setPointerCapture(event.pointerId);
     panel.classList.add("dragging");

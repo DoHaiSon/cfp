@@ -14,7 +14,7 @@ fresh_pages: 2            # pages 1..fresh_pages are refreshed every run
 listing_max_age_hours: 20 # cache age for RSS, search and fresh listing pages
 deep_page_max_age_hours: 72  # cache age for listing pages after fresh_pages
 event_max_age_hours: 144  # cache age for event pages (6 days)
-max_listing_requests: 100 # network requests for RSS, search and listing pages
+max_listing_requests: 140 # network requests for RSS, search and listing pages
 max_event_requests: 250   # network requests for event pages
 max_minutes: 35           # no new request after this many minutes
 search_year: f            # t = this year, n = next year, f = this year and later, a = all
@@ -51,3 +51,10 @@ searches:
   - hanoi
   - ho chi minh
   - da nang
+
+# Well-known series that pipeline.coverage lists as missing or stale in
+# data/review/series_coverage.json: one search per acronym (counted in
+# max_listing_requests), keeping only rows whose acronym and name match.
+missing_series:
+  enabled: true
+  max_searches: 40

@@ -9,6 +9,7 @@ source (EDAS RSS, EasyChair, WikiCFP, ...)
   -> normalize            python -m pipeline.normalize
   -> public files         data/public/*.json                        schemas/{index,edition,rankings,topics}.schema.json
      review files         data/review/{queue.json,quality.md,issue.md}
+  -> audit                python -m pipeline.audit -> data/review/audit.json (docs/AUDIT.md)
      state                data/state/history.json
 ```
 
@@ -89,6 +90,38 @@ plan section 3.1: `series_id`, `name`, `kind`, `parent_id`, `country`,
   are plain values here and full `{value, status, method}` objects in the
   detail file.
 - `country.value` is an ISO 3166-1 alpha-2 code or `ONLINE`.
+- `rank_latest` is `{source, rank, match}`: the rank of the series in the
+  newest ranking table that gives a verdict on it, and `source` names that
+  table. The tables marked `latest: true` in
+  `data/taxonomy/ranking_sources.yaml` are walked in file order, newest first.
+  A matched row whose label is not a verdict on quality (`Multiconference`,
+  `TBR`, `Merged`) is passed over for the next older table, so ICASSP, listed as
+  `Multiconference` in ICORE 2026, gets `{source: CORE2023, rank: B}`. When no
+  table has a verdict, the newest matched table is kept with its label. When
+  no table matched, `rank` is `null` and `source` is the newest loaded table.
+- Rank labels are folded to one spelling by pattern when the tables are read
+  (`normalize_rank` in `pipeline/normalize/ranking.py`), in `rank_latest` and
+  in `rankings` alike: `A*`, `A`, `B`, `C` (a note such as
+  `B (needs review)` is dropped); `National` for anything starting with
+  "national" (`National: China`, `National:China`, `National(Spain)`,
+  `National/Regional`; the country is dropped); `Regional` for anything
+  starting with "regional" (`Regional - Baltic`); `Australasian` with or
+  without its letter (`Australasian B`); `Unranked` for "unranked" with any
+  other reason; `Merged` for `unranked: merged` (folded into another event,
+  not a verdict, so an older table's rank is used); `TBR` for `TBR`, `NEW` and `unranked: NEW`;
+  `Journal Published`; `Multiconference` (also `Multi-conference`). Labels of
+  other schemes, such as Qualis `A1` or CORE 2008 `L`, are kept as written.
+- `flags` marks suspicious editions without hiding data: `journal`,
+  `test_or_mockup`, `placeholder_deadline`, `deadline_after_event`,
+  `event_dates_dropped` (every event date the sources gave was implausible
+  for the edition year, so `start` and `end` are `null`) and
+  `untrusted_domain`.
+- `topics.value` holds ids from `data/taxonomy/topics.yaml`. `topics.method`
+  says which rule set them, the first that gives a topic in this order:
+  `override` (reviewer), `ranking_for` (Field of Research codes of the
+  ranking row matched to the series), `source_topic` (labels of the sources,
+  through `data/taxonomy/source_topic_map.yaml`), `keyword_rule` (keywords
+  in the name), `inherited` (previous edition of the series) or `none`.
 
 ### `editions/<id>.json`
 
@@ -96,7 +129,8 @@ Loaded when the detail panel opens. Everything in the index entry plus:
 
 - `tracks`: every track with every milestone, each with `label` (source
   wording), `status`, `time_assumed`, `zone_assumed`, `sources` and `history`.
-- `history`: list of `{kind, old, new, detected_at, source}`. `kind` is
+- `history`: list of `{kind, old, new, detected_at, source}`, plus
+  `reported_by_source: true` when the source itself listed the old date. `kind` is
   `extended` (same source, later date), `moved_earlier`, `changed`,
   `source_change` (the value changed because a better source arrived, not
   counted as an extension) or `reported` (the source itself shows the old
@@ -106,7 +140,14 @@ Loaded when the detail panel opens. Everything in the index entry plus:
 - `rankings`: rank per ranking table with `match` and the matched title.
 - `proceedings`: URLs of earlier years of the series.
 - `provenance`: why a value is unknown or ambiguous (country candidates,
-  corrected city spelling, unmapped source topics).
+  corrected city spelling, unmapped source topics). `provenance.dates` says
+  where `start`/`end` came from: `ref` and `origin` (`fields`, `text` or
+  `override`) of the reading used, its `fit` (`in_year`, `edge_of_year` or
+  `override`), `lone` (the source gave one date and no end), and
+  `rejected`, every implausible reading with its `ref`, dates and `reason`
+  (`end_before_start`, `too_long`, `wrong_year`, `unreadable`).
+  `provenance.topics.field_of_research` is `{source, codes}`, the ranking table and FoR codes
+  used for the topics, or `null` when the series has no matched row with codes.
 - `review`: ids of open review queue entries for this edition.
 
 ### `rankings.json` and `topics.json`
@@ -129,13 +170,16 @@ Vietnamese labels from `data/taxonomy/topics.yaml`. Country names come from
 ## 4. Review files
 
 - `data/review/queue.json`: every `unknown`, `ambiguous` and
-  `possible_duplicate` value, plus records that could not be parsed. Each
+  `possible_duplicate` value, editions whose event dates were all dropped
+  (`event_dates_dropped`), plus records that could not be parsed. Each
   entry has a stable `id`, `kind`, `summary`, `override_yaml` (a block to
   paste into `data/overrides/`), suggestions and `new` (not in the last run).
 - `data/review/quality.md`: the metrics of plan section 4.8.
 - `data/review/issue.md`: body of the "Data review queue" issue.
 - `data/review/coverage.json`: every raw listing must end up published or in
   the queue. The run fails when one is missing.
+- `data/review/audit.json`: checks of the published data written by
+  `python -m pipeline.audit` after each normalization (docs/AUDIT.md).
 
 ## 5. Overrides
 
@@ -173,6 +217,38 @@ YAML lists in `data/overrides/*.yaml`, applied before every automatic rule:
   and Networking Conference) is not given to a workshop with the same acronym.
 - `kind` defaults to `conference` with method `default` when nothing says
   workshop.
+- Event dates are checked against the edition year before use
+  (`pipeline/normalize/event_dates.py`). A reading is kept when its end is
+  not before its start, it lasts at most 31 days (`MAX_EVENT_DAYS`) and it
+  starts in the edition year. A start in December of the year before or
+  January of the year after is accepted only for a full range (not a lone
+  date with no end) and only when no reading starts inside the year. A full
+  range is preferred to a lone date. Each record offers its date fields
+  first, then its free-text range, and records are tried in the usual order
+  (official first, then the newest snapshot). When nothing is plausible, `start` and `end` are `null`,
+  the edition gets the `event_dates_dropped` flag and a review queue entry.
+  An override's `start`/`end` always wins.
+- Topics come from the ranking tables before the aggregators. CORE and ICORE
+  give each conference one to three ANZSRC Field of Research codes (2020
+  `46xx`/`40xx` in CORE2020 and newer, 2008 `08xx`/`09xx`/`10xx` in older
+  tables and ERA2010). The codes of the matched row in the newest table that
+  has codes are read through `data/taxonomy/for_topic_map.yaml`. A code names a
+  field, not a topic, so it is combined with the other signals rather than
+  replacing them: the topics named by the edition name or by a source label
+  that one of the codes allows are kept; when none is named, the `fallback` of
+  the first code that has one is used; cross-cutting application topics
+  (health, education, ...) named by the name are added. ICASSP (4603, computer
+  vision and multimedia computation) thus gets speech and signal processing,
+  not the graphics of the ccfddl category it is filed under. When the name
+  names topics and no code allows any of them, the codes are not used: the
+  ranking match is then usually another series with the same acronym. The
+  series-to-row match is the one of the ranking join; no other matching is done.
+- Coarse aggregator categories (the CCF categories of ccfddl, such as "Graphics"
+  for graphics and multimedia) map to `{topics, allowed, fallback}` in
+  `source_topic_map.yaml`, read the same way, so the name picks the topic
+  inside the category. Fix a wrong topic by changing the category or code
+  mapping, not with a per-conference override, unless the conference is
+  genuinely unusual.
 - No `predicted` milestones are generated yet.
 - Ranking CSVs in `pipeline/tests/fixtures` are test data only. Real tables go
   in `data/raw/rankings/<id>.csv`.

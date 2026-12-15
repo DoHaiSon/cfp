@@ -46,6 +46,7 @@ from .http import PoliteClient, milestone, now_iso, raw_record, write_jsonl
 ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / "data" / "raw" / "wikicfp"
 CONFIG_PATH = Path(__file__).resolve().parent / "config" / "wikicfp.yaml"
+COVERAGE_PATH = ROOT / "data" / "review" / "series_coverage.json"
 SOURCE = "wikicfp"
 BASE = "http://www.wikicfp.com/cfp/"
 
@@ -395,6 +396,13 @@ def record_from_event(eventid, parsed, listing, fetched_at):
     """
     title = parsed["title"] or listing.get("title")
     acronym, year, title_name = parse_title(title)
+    start, end, when = parsed["start"], parsed["end"], parsed["fields"].get("When")
+    extra = {"copyownerid": listing.get("copyownerid"), "listed_in": sorted(listing.get("listed_in", [])),
+             "event_type": parsed["event_type"], "partial": False,
+             "license": "CC BY-SA 3.0, WikiCFP contributors"}
+    if not dates_fit_year(year, start, when):
+        extra["dates_other_year"] = when or f"{start} - {end}"
+        start = end = when = None
     return raw_record(
         SOURCE, eventid, fetched_at,
         source_url=event_url(eventid),
@@ -403,17 +411,50 @@ def record_from_event(eventid, parsed, listing, fetched_at):
         year=year,
         name=parsed["name"] or title_name or listing.get("name"),
         location=parsed["fields"].get("Where"),
-        start=parsed["start"],
-        end=parsed["end"],
-        when=parsed["fields"].get("When"),
+        start=start,
+        end=end,
+        when=when,
         homepage=parsed["homepage"],
         milestones=[{key: value for key, value in entry.items() if key != "iso"} for entry in parsed["milestones"]],
         topics=parsed["topics"],
-        extra={"copyownerid": listing.get("copyownerid"), "listed_in": sorted(listing.get("listed_in", [])),
-               "event_type": parsed["event_type"], "partial": False,
-               "license": "CC BY-SA 3.0, WikiCFP contributors"},
+        extra=extra,
         original=parsed["fields"],
     )
+
+
+def dates_fit_year(year, start=None, when=None):
+    """Whether event dates belong to the edition named in the title.
+
+    WikiCFP pages are edited by hand and sometimes keep the dates of an old
+    edition under a new title (``FCST 2027`` held on Feb 27, 2022). Dates
+    count as fitting when they fall in the title's year, or in the December
+    before it.
+
+    Parameters
+    ----------
+    year
+        Year from the title, or ``None``.
+    start
+        Start date as ``YYYY-MM-DD``, or ``None``.
+    when
+        Date text such as ``Feb 27, 2022 - Feb 28, 2022``, read when there
+        is no start.
+
+    Returns
+    -------
+    True when the dates fit or cannot be checked.
+    """
+    if not year:
+        return True
+    match = re.match(r"((?:19|20)\d\d)-(\d\d)", str(start or ""))
+    if match:
+        found, month = int(match.group(1)), int(match.group(2))
+    else:
+        years = re.findall(r"(?<!\d)((?:19|20)\d\d)(?!\d)", str(when or ""))
+        if not years:
+            return True
+        found, month = int(years[0]), 12 if int(years[0]) == year - 1 else 1
+    return found == year or (found == year - 1 and month == 12)
 
 
 def record_from_listing(eventid, listing, fetched_at):
@@ -434,6 +475,12 @@ def record_from_listing(eventid, listing, fetched_at):
     The ``cfp.raw/1`` record with ``extra.partial`` true.
     """
     acronym, year, title_name = parse_title(listing.get("title"))
+    when = listing.get("when")
+    extra = {"copyownerid": listing.get("copyownerid"), "listed_in": sorted(listing.get("listed_in", [])),
+             "partial": True, "license": "CC BY-SA 3.0, WikiCFP contributors"}
+    if not dates_fit_year(year, when=when):
+        extra["dates_other_year"] = when
+        when = None
     milestones = []
     if listing.get("deadline"):
         # The listing column says only "Deadline", so no type is given.
@@ -447,10 +494,9 @@ def record_from_listing(eventid, listing, fetched_at):
         year=year,
         name=listing.get("name") or title_name,
         location=listing.get("where"),
-        when=listing.get("when"),
+        when=when,
         milestones=milestones,
-        extra={"copyownerid": listing.get("copyownerid"), "listed_in": sorted(listing.get("listed_in", [])),
-               "partial": True, "license": "CC BY-SA 3.0, WikiCFP contributors"},
+        extra=extra,
         original=listing.get("original"),
     )
 
@@ -558,6 +604,57 @@ def event_priority(entry, state, today):
     else:
         bucket, distance = 2, (today - day).days
     return (0 if state == "missing" else 1, bucket, distance)
+
+
+def missing_series(path=COVERAGE_PATH, statuses=("missing", "stale")):
+    """Well-known series the coverage check found missing from the data.
+
+    Parameters
+    ----------
+    path
+        ``data/review/series_coverage.json`` written by ``pipeline.coverage``.
+    statuses
+        Coverage statuses that ask for a search.
+
+    Returns
+    -------
+    A list of dicts with ``acronym`` and ``name``, missing series first. An
+    absent or unreadable file gives an empty list.
+    """
+    try:
+        report = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    found = [item for item in report.get("series") or [] if item.get("status") in statuses and item.get("acronym")]
+    found.sort(key=lambda item: (statuses.index(item["status"]), item["acronym"]))
+    return [{"acronym": item["acronym"], "name": item.get("name") or ""} for item in found]
+
+
+def matches_series(row, series):
+    """Whether a WikiCFP listing row is an edition of a given series.
+
+    The acronym in the row's title must equal the series acronym, ignoring
+    case and punctuation, and the names must share enough words, so that a
+    search for ``ACC`` keeps the American Control Conference and drops other
+    events called ACC.
+
+    Parameters
+    ----------
+    row
+        Dict from :func:`parse_listing`.
+    series
+        Dict with ``acronym`` and ``name``.
+
+    Returns
+    -------
+    ``True`` or ``False``.
+    """
+    from pipeline.coverage import norm, similar
+
+    acronym, _, _ = parse_title(row.get("short") or row.get("title") or "")
+    if norm(acronym) != norm(series["acronym"]):
+        return False
+    return similar(row.get("name") or "", series.get("name") or "")
 
 
 def load_config(path=CONFIG_PATH):
@@ -675,6 +772,21 @@ def discover(client, config, deadline, log, today):
         log["search_hits"][query] = len(rows)
         for row in rows:
             merge_listing(events, row, f"search:{query}")
+    # Well-known series that the coverage check found missing: one search for
+    # each acronym, keeping only rows of that series.
+    wanted = config.get("missing_series") or {}
+    if wanted and wanted.get("enabled", True):
+        limit = int(wanted.get("max_searches", 40))
+        for series in missing_series(wanted.get("file") or COVERAGE_PATH)[:limit]:
+            response = budget.get(search_url(series["acronym"], config.get("search_year", "f")), fresh)
+            if response is None or not response.ok:
+                continue
+            log["searches"] += 1
+            rows, _ = parse_listing(response.text)
+            kept = [row for row in rows if matches_series(row, series)]
+            log["series_hits"][series["acronym"]] = len(kept)
+            for row in kept:
+                merge_listing(events, row, f"series:{series['acronym']}")
     default_pages = int(config.get("listing_pages", 3))
     fresh_pages = int(config.get("fresh_pages", 2))
     # Breadth first: page 1 of every category, then page 2, so that a used up
@@ -723,7 +835,7 @@ def fetch(config, client, max_events=None, out_dir=OUT_DIR, today=None):
     -------
     A tuple ``(records, log)``.
     """
-    log = {"rss": 0, "searches": 0, "search_hits": {}, "listing_pages": 0, "listing_skipped": 0,
+    log = {"rss": 0, "searches": 0, "search_hits": {}, "series_hits": {}, "listing_pages": 0, "listing_skipped": 0,
            "event_pages": 0, "event_requests": 0, "event_skipped": 0, "partial": 0, "errors": []}
     deadline = time.monotonic() + 60 * float(config.get("max_minutes", 35))
     today = today or datetime.now(timezone.utc).date()
@@ -779,7 +891,8 @@ def main(argv=None):
     summary = client.summary()
     print(f"wikicfp: {len(records)} records ({log['event_pages']} from event pages, {log['partial']} partial)")
     print(f"  rss feeds read: {log['rss']}, searches: {log['searches']} {log['search_hits']}, "
-          f"listing pages: {log['listing_pages']} (skipped for budget: {log['listing_skipped']})")
+          f"missing series found: {sum(1 for hits in log['series_hits'].values() if hits)}"
+          f"/{len(log['series_hits'])}, listing pages: {log['listing_pages']} (skipped for budget: {log['listing_skipped']})")
     print(f"  event page requests: {log['event_requests']} (skipped for budget: {log['event_skipped']})")
     print(f"  HTTP status counts: {summary}")
     for error in log["errors"][:20]:

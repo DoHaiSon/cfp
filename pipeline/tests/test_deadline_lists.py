@@ -322,3 +322,26 @@ def test_config_keeps_secdeadlines_off():
     raw = yaml.safe_load(deadline_lists.CONFIG_PATH.read_text(encoding="utf-8"))
     assert raw["secdeadlines"]["enabled"] is False
     assert raw["ccfddl"]["enabled"] is True and raw["aideadlines"]["enabled"] is True
+
+
+def test_aideadlines_track_entry_joins_the_main_edition():
+    files = {"src/data/conferences/emnlp.yml": """
+- title: EMNLP
+  year: 2026
+  id: emnlp26
+  full_name: Conference on Empirical Methods in Natural Language Processing
+  deadlines:
+    - {type: paper, label: Paper submission, date: '2026-05-25 23:59:59'}
+- title: EMNLP (Industry Track)
+  year: 2026
+  id: emnlp26-industry
+  full_name: Conference on Empirical Methods in Natural Language Processing
+  deadlines:
+    - {type: paper, label: Industry paper submission, date: '2026-07-10 23:59:59'}
+"""}
+    records, skipped = deadline_lists.aideadlines_records(files, FETCHED, CONFIG["aideadlines"], countries={})
+    assert skipped == 0
+    by_id = {record["source_id"]: record for record in records}
+    assert by_id["emnlp26-industry"]["acronym"] == "EMNLP"
+    assert [m["track"] for m in by_id["emnlp26-industry"]["milestones"]] == ["industry"]
+    assert [m["track"] for m in by_id["emnlp26"]["milestones"]] == ["main"]

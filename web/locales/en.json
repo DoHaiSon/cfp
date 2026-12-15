@@ -41,6 +41,7 @@
   "flag.test_or_mockup": "Test listing",
   "flag.placeholder_deadline": "Placeholder deadline",
   "flag.deadline_after_event": "Deadline after the event",
+  "flag.event_dates_dropped": "Event dates unclear",
   "flag.untrusted_domain": "Untrusted site",
   "filter.title": "Filters",
   "filter.rank": "Rank",

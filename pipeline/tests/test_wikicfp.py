@@ -264,3 +264,63 @@ def test_cli_reports_refusal(tmp_path, monkeypatch, capsys):
     config_path.write_text(json.dumps(CONFIG), encoding="utf-8")
     assert wikicfp.main(["fetch", "--config", str(config_path)]) == 1
     assert "403" in capsys.readouterr().out
+
+
+def test_dates_of_another_year_are_dropped():
+    assert wikicfp.dates_fit_year(2027, start="2027-05-02")
+    assert wikicfp.dates_fit_year(2027, start="2026-12-14")
+    assert not wikicfp.dates_fit_year(2027, start="2022-02-27")
+    assert not wikicfp.dates_fit_year(2027, when="Feb 27, 2022 - Feb 28, 2022")
+    assert wikicfp.dates_fit_year(2027, when="N/A")
+    assert wikicfp.dates_fit_year(None, start="2022-02-27")
+    record = wikicfp.record_from_listing("1", {"title": "FCST 2027", "when": "Feb 27, 2022 - Feb 28, 2022"},
+                                         "2026-12-15T00:00:00Z")
+    assert record["when"] is None
+    assert record["extra"]["dates_other_year"] == "Feb 27, 2022 - Feb 28, 2022"
+
+
+def test_missing_series_reads_coverage_report(tmp_path):
+    report = tmp_path / "series_coverage.json"
+    report.write_text(json.dumps({"series": [
+        {"acronym": "NDSS", "name": "Network and Distributed System Security Symposium", "status": "covered"},
+        {"acronym": "COLING", "name": "International Conference on Computational Linguistics", "status": "stale"},
+        {"acronym": "ACC", "name": "American Control Conference", "status": "missing"},
+    ]}), encoding="utf-8")
+    assert [item["acronym"] for item in wikicfp.missing_series(report)] == ["ACC", "COLING"]
+    assert wikicfp.missing_series(tmp_path / "absent.json") == []
+
+
+def test_series_rows_need_matching_acronym_and_name():
+    series = {"acronym": "ACC", "name": "American Control Conference"}
+    assert wikicfp.matches_series({"short": "ACC 2027", "name": "2027 American Control Conference"}, series)
+    assert not wikicfp.matches_series({"short": "ACC 2027", "name": "Asian Conference on Computing"}, series)
+    assert not wikicfp.matches_series({"short": "ACCV 2026", "name": "Asian Conference on Computer Vision"}, series)
+
+
+def test_missing_series_are_searched(tmp_path):
+    report = tmp_path / "series_coverage.json"
+    report.write_text(json.dumps({"series": [
+        {"acronym": "ACC", "name": "American Control Conference", "status": "missing"}]}), encoding="utf-8")
+    page = ('<tr bgcolor="#f6f6f6"><td rowspan="2" align="left"><a href="/cfp/servlet/event.showcfp?eventid=1&amp;'
+            'copyownerid=2">ACC 2027</a></td><td align="left" colspan="3">2027 American Control Conference</td></tr>'
+            '<tr bgcolor="#f6f6f6"><td align="left">May 26, 2027 - May 28, 2027</td><td align="left">New Orleans, USA'
+            '</td><td align="left">Sep 20, 2026</td></tr>'
+            '<tr bgcolor="#e6e6e6"><td rowspan="2" align="left"><a href="/cfp/servlet/event.showcfp?eventid=3&amp;'
+            'copyownerid=4">ACC 2027</a></td><td align="left" colspan="3">Asian Conference on Computing</td></tr>'
+            '<tr bgcolor="#e6e6e6"><td align="left">N/A</td><td align="left">N/A</td><td align="left">Jan 1, 2027'
+            '</td></tr>')
+    seen = []
+
+    def opener(request, timeout):
+        seen.append(request.full_url)
+        if request.full_url == wikicfp.search_url("ACC", "f"):
+            return FakeAnswer(page)
+        raise urllib.error.HTTPError(request.full_url, 404, "x", Message(), io.BytesIO(b""))
+
+    client = PoliteClient(cache_dir=tmp_path / "cache", sleep=lambda seconds: None, opener=opener)
+    config = dict(CONFIG, all_feed=False, searches=[], categories=[], max_event_requests=0,
+                  missing_series={"file": str(report)})
+    records, log = wikicfp.fetch(config, client, out_dir=None, today=TODAY)
+    assert log["series_hits"] == {"ACC": 1}
+    assert [record["source_id"] for record in records] == ["1"]
+    assert records[0]["extra"]["listed_in"] == ["series:ACC"]

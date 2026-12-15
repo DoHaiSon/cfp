@@ -27,6 +27,16 @@ within 6 days.
    year (a stable homepage must name `ACRONYM <year>`; the latest year named
    wins). These records carry `country: Vietnam` and the series' topic labels.
 
+3. **Well-known series missing from the database**, listed in
+   `pipeline/adapters/config/reference_series.yaml` (about 180 conferences
+   and workshops, each with an official address checked by hand). A series
+   is read when `data/public` holds no edition of it that has not ended yet.
+   A `url_template` gives one page per year still missing (`{year}` is 2027,
+   `{yy}` is 27; from October on only the next year is tried); a `homepage`
+   or `edition_url` is read once and must name `ACRONYM <year>`. No country
+   is assumed. The list and the per-field report are described in
+   `docs/COVERAGE.md`.
+
 For each site the homepage is read; when it shows no important dates, at most
 two links of the same host whose text or address says "important dates",
 "dates", "deadlines", "call for papers", "CFP" or "submission" are read too.

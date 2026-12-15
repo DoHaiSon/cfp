@@ -1,0 +1,60 @@
+name: Check series coverage
+
+# Compares data/public with the well-known series of every field
+# (pipeline/adapters/config/reference_series.yaml and the CORE A*/A list) and
+# writes data/review/series_coverage.md and .json. Series that are missing
+# are read from their official page by the next "Fetch official pages" run.
+# The run fails when fewer than half of the series are in the database, which
+# points at a broken fetcher rather than at a gap in one field.
+on:
+  workflow_run:
+    workflows: ["Normalize data"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: commit-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  coverage:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # SHA-256 repository: actions/checkout cannot fetch it, so plain git.
+      - name: Check out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${{ github.event.repository.default_branch }}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -r pipeline/requirements.txt
+      - name: Check coverage
+        id: check
+        run: |
+          set -uo pipefail
+          python -m pipeline.coverage --min-share 0.5 | tee coverage.log
+          echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          cat data/review/series_coverage.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the report
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/review/series_coverage.md data/review/series_coverage.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "data: series coverage $(date -u +%F)"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash && git push && break
+            if [ "$attempt" = 5 ]; then exit 1; fi
+            sleep $((attempt * 5))
+          done
+      - name: Fail below the floor
+        if: ${{ steps.check.outputs.status != '0' }}
+        run: exit 1

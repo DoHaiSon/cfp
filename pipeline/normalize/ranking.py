@@ -1,6 +1,7 @@
 """Join series with ranking tables such as ICORE and CORE (section 4.5)."""
 
 import csv
+import re
 from pathlib import Path
 
 from rapidfuzz import fuzz
@@ -16,26 +17,98 @@ ACRONYM_SANITY = 60
 RANK_ALIASES = {
     "a*": "A*", "a": "A", "b": "B", "c": "C",
     "unranked": "Unranked", "not ranked": "Unranked", "": "Unranked",
-    "australasian": "Australasian", "national": "National", "regional": "Regional",
-    "national: usa": "National", "multiconference": "Multiconference",
+    "journal published": "Journal Published", "multiconference": "Multiconference",
+    "tbr": "TBR", "new": "TBR",
 }
+
+# A letter grade with a note in brackets, such as "B (needs review)".
+GRADE_WITH_NOTE = re.compile(r"(a\*|a|b|c)\s*\(.*\)")
+# "national" in any case followed by anything ("National: China",
+# "National(Spain)", "National/Regional"). "nationai" is a typo seen in CORE 2018.
+NATIONAL = re.compile(r"nationa[li]")
+# "unranked" followed by a reason ("unranked: merged", "unranked: not primarily CS").
+# "unranked: NEW" says the series is new and waits for a rank, like "NEW".
+UNRANKED_NEW = re.compile(r"unranked\s*:?\s*new")
+# "unranked: merged" says the series was folded into another event, not that
+# it was judged; SenSys, A* in every CORE table, is listed so in ICORE 2026.
+UNRANKED_MERGED = re.compile(r"unranked\s*:?\s*merged.*")
+
+# Labels that say nothing about quality: the series is a multiconference
+# umbrella, or it waits for a rank. ``latest_rank`` looks past them.
+NON_VERDICT = frozenset({"Multiconference", "TBR", "Merged", ""})
 
 
 def normalize_rank(rank):
     """Canonical spelling of a rank value.
 
+    The CORE and ICORE tables write the same label in many ways. Labels are
+    folded by pattern, not by a list of countries:
+
+    - ``A*``, ``A``, ``B``, ``C`` in any case, also with a note in brackets
+      (``B (needs review)`` becomes ``B``).
+    - Anything starting with ``national`` (``National: China``,
+      ``National:China``, ``National(Spain)``, ``National/Regional``) becomes
+      ``National``. The country is dropped: the tables spell it too
+      inconsistently to be useful.
+    - Anything starting with ``regional`` (``Regional - Baltic``,
+      ``Regional:Scandinavia``) becomes ``Regional``.
+    - ``Australasian`` with or without a letter (``Australasian B``) becomes
+      ``Australasian``.
+    - ``unranked`` with any reason becomes ``Unranked``, except
+      ``unranked: NEW``, which like ``NEW`` becomes ``TBR``, and
+      ``unranked: merged``, which becomes ``Merged`` (not a verdict).
+    - ``journal published``, ``Multi-conference`` and ``TBR`` get one spelling:
+      ``Journal Published``, ``Multiconference``, ``TBR``.
+
     Parameters
     ----------
     rank
-        Rank as written in the table, for example ``a*`` or ``Unranked``.
+        Rank as written in the table, for example ``a*`` or ``National: korea``.
 
     Returns
     -------
-    ``A*``, ``A``, ``B``, ``C``, ``Unranked`` or the value as written for
-    other schemes such as Qualis ``A1``.
+    The canonical label, or the value as written (spaces collapsed) for other
+    schemes such as Qualis ``A1`` or CORE 2008 ``L``.
     """
-    text = (rank or "").strip()
-    return RANK_ALIASES.get(text.lower(), text)
+    text = " ".join((rank or "").split())
+    key = text.lower()
+    if key in RANK_ALIASES:
+        return RANK_ALIASES[key]
+    grade = GRADE_WITH_NOTE.fullmatch(key)
+    if grade:
+        return RANK_ALIASES[grade.group(1)]
+    if NATIONAL.match(key):
+        return "National"
+    if key.startswith("regional"):
+        return "Regional"
+    if key.startswith("australas"):
+        return "Australasian"
+    if UNRANKED_NEW.fullmatch(key):
+        return "TBR"
+    if UNRANKED_MERGED.fullmatch(key):
+        return "Merged"
+    if key.startswith("unranked"):
+        return "Unranked"
+    if key.replace("-", "").replace(" ", "") == "multiconference":
+        return "Multiconference"
+    return text
+
+
+def is_verdict(rank):
+    """Whether a rank says something about the series' standing.
+
+    Parameters
+    ----------
+    rank
+        Canonical rank from :func:`normalize_rank`, or ``None``.
+
+    Returns
+    -------
+    False for ``None``, the empty string, ``Multiconference`` and ``TBR``;
+    True for every other label, including ``Unranked``, ``National``,
+    ``Regional``, ``Australasian`` and ``Journal Published``.
+    """
+    return rank is not None and rank not in NON_VERDICT
 
 
 def load_table(path):
@@ -52,7 +125,12 @@ def load_table(path):
 
     Returns
     -------
-    A list of dicts with ``title``, ``acronym``, ``acronym_norm`` and ``rank``.
+    A list of dicts with ``title``, ``acronym``, ``acronym_norm``, ``rank``
+    and ``for_codes``: the Field of Research codes of the row, as written
+    (``4603``, ``0801``, ``46``, ``CSE``), primary first. A header table
+    gives them in columns named ``for``, ``for1``, ``primary for`` and the
+    like; the CORE export has them in the three columns after the has-data
+    flag.
     """
     rows = []
     with open(path, encoding="utf-8-sig", newline="") as handle:
@@ -64,9 +142,13 @@ def load_table(path):
         if "title" in lowered and "rank" in lowered:
             title_at, rank_at = lowered.index("title"), lowered.index("rank")
             acronym_at = lowered.index("acronym") if "acronym" in lowered else None
+            # Field of Research columns: for, for1, primary for, for code and the like.
+            for_at = [index for index, cell in enumerate(lowered)
+                      if re.match(r"^(?:primary |secondary |third )?for(?: ?code)?(?: ?\d)?$", cell)]
             body = reader
         else:
             title_at, acronym_at, rank_at = 1, 2, 4
+            for_at = [6, 7, 8]
             body = [first_row] + list(reader)
         for row in body:
             if len(row) <= max(title_at, rank_at):
@@ -77,6 +159,7 @@ def load_table(path):
                 "acronym": acronym,
                 "acronym_norm": normalize_acronym(acronym),
                 "rank": normalize_rank(row[rank_at]),
+                "for_codes": [row[index].strip() for index in for_at if index < len(row) and row[index].strip()],
             })
     return rows
 
@@ -214,9 +297,17 @@ def rank_series(series_list, tables, sources, overrides):
 def latest_rank(per_table, sources):
     """The ``rank_latest`` value of section 3.1.
 
-    The first source in preference order (newest ICORE or CORE first) with a
-    match gives the value. When none matched, the first available source is
-    reported with ``match`` ``none`` or ``ambiguous``.
+    Sources marked ``latest`` are walked in the order of
+    ``ranking_sources.yaml``, newest table first. The first one whose matched
+    row carries a verdict (see :func:`is_verdict`) gives the value. A match
+    whose label is not a verdict, such as ICASSP listed as ``Multiconference``
+    in ICORE 2026, is passed over for the next older table that ranks the
+    series (``B`` in CORE 2023). ``source`` always names the table the rank
+    came from.
+
+    When no table has a verdict, the first matched table is used even though
+    its label is not a verdict. When none matched, the first available source
+    is reported with ``match`` ``none`` or ``ambiguous``.
 
     Parameters
     ----------
@@ -232,10 +323,14 @@ def latest_rank(per_table, sources):
     ranking table is loaded.
     """
     candidates = [source for source in sources if source.get("latest") and source["id"] in per_table]
-    for source in candidates:
-        result = per_table[source["id"]]
-        if result["match"] in ("exact_acronym", "fuzzy_title", "override") and result["rank"]:
-            return {"source": source["id"], "rank": result["rank"], "match": result["match"]}
+    matched = [(source["id"], per_table[source["id"]]) for source in candidates
+               if per_table[source["id"]]["match"] in ("exact_acronym", "fuzzy_title", "override")
+               and per_table[source["id"]]["rank"]]
+    chosen = next(((source_id, result) for source_id, result in matched if is_verdict(result["rank"])),
+                  matched[0] if matched else None)
+    if chosen:
+        source_id, result = chosen
+        return {"source": source_id, "rank": result["rank"], "match": result["match"]}
     if not candidates:
         return None
     first_source = candidates[0]["id"]
