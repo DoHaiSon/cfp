@@ -1,0 +1,85 @@
+name: Fetch WikiCFP
+
+# Reads WikiCFP once a day (RSS feeds, category listings, searches and event
+# pages, see pipeline/adapters/config/wikicfp.yaml), writes
+# data/raw/wikicfp/<date>.jsonl, commits it and starts normalization.
+#
+# WikiCFP asks for 5 seconds between requests, so the download takes up to
+# about 35 minutes. It runs in its own job outside the data-commit group, so
+# it does not hold up the other fetchers; only the short commit job joins the
+# group.
+on:
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      # The repository uses SHA-256 object ids, which actions/checkout cannot
+      # fetch, so the clone is done with plain git.
+      - name: Check out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r pipeline/requirements.txt
+      - name: Restore HTTP cache
+        uses: actions/cache@v4
+        with:
+          path: data/cache/http
+          key: http-wikicfp-${{ github.run_id }}
+          restore-keys: http-wikicfp-
+      - name: Fetch WikiCFP
+        timeout-minutes: 40
+        run: python -m pipeline.adapters.wikicfp fetch
+      - name: Keep the raw records
+        uses: actions/upload-artifact@v4
+        with:
+          name: wikicfp-raw
+          path: data/raw/wikicfp/*.jsonl
+          if-no-files-found: error
+          retention-days: 3
+
+  commit:
+    needs: fetch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: data-commit
+      cancel-in-progress: false
+    steps:
+      - name: Check out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - uses: actions/download-artifact@v4
+        with:
+          name: wikicfp-raw
+          path: data/raw/wikicfp
+      - name: Commit
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/wikicfp
+          if git diff --cached --quiet; then echo "No change"; echo "committed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "data: WikiCFP $(date -u +%F)"
+          git pull --rebase --autostash
+          git push
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+      - name: Start normalization
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/normalize.yml/dispatches" -f ref=master
