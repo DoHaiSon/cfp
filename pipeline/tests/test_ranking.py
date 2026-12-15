@@ -79,7 +79,7 @@ def miss(match="none"):
     ("Regional", "Regional"), ("Regional - Baltic", "Regional"), ("Regional:Scandinavia", "Regional"),
     ("Australasian", "Australasian"), ("Australasian B", "Australasian"), ("Australasian C", "Australasian"),
     ("Australasin (missed 2013, changed 2019)", "Australasian"),
-    ("Unranked", "Unranked"), ("unranked: merged", "Unranked"), ("unranked: not primarily CS", "Unranked"),
+    ("Unranked", "Unranked"), ("unranked: merged", "Merged"), ("unranked: not primarily CS", "Unranked"),
     ("NEW", "TBR"), ("Unranked: NEW", "TBR"), ("unranked:NEW", "TBR"), ("TBR", "TBR"),
     ("journal published", "Journal Published"), ("Journal Published", "Journal Published"),
     ("Multiconference", "Multiconference"), ("Multi-conference", "Multiconference"),
@@ -132,3 +132,7 @@ def test_latest_rank_without_match():
     per_table = {"ICORE2026": miss(), "CORE2023": miss("ambiguous")}
     assert latest_rank(per_table, SOURCES) == {"source": "ICORE2026", "rank": None, "match": "ambiguous"}
     assert latest_rank({}, SOURCES) is None
+
+
+def test_merged_is_not_a_verdict():
+    assert not is_verdict("Merged")

@@ -29,10 +29,13 @@ NATIONAL = re.compile(r"nationa[li]")
 # "unranked" followed by a reason ("unranked: merged", "unranked: not primarily CS").
 # "unranked: NEW" says the series is new and waits for a rank, like "NEW".
 UNRANKED_NEW = re.compile(r"unranked\s*:?\s*new")
+# "unranked: merged" says the series was folded into another event, not that
+# it was judged; SenSys, A* in every CORE table, is listed so in ICORE 2026.
+UNRANKED_MERGED = re.compile(r"unranked\s*:?\s*merged.*")
 
 # Labels that say nothing about quality: the series is a multiconference
 # umbrella, or it waits for a rank. ``latest_rank`` looks past them.
-NON_VERDICT = frozenset({"Multiconference", "TBR", ""})
+NON_VERDICT = frozenset({"Multiconference", "TBR", "Merged", ""})
 
 
 def normalize_rank(rank):
@@ -51,8 +54,9 @@ def normalize_rank(rank):
       ``Regional:Scandinavia``) becomes ``Regional``.
     - ``Australasian`` with or without a letter (``Australasian B``) becomes
       ``Australasian``.
-    - ``unranked`` with any reason (``unranked: merged``) becomes ``Unranked``,
-      except ``unranked: NEW``, which like ``NEW`` becomes ``TBR``.
+    - ``unranked`` with any reason becomes ``Unranked``, except
+      ``unranked: NEW``, which like ``NEW`` becomes ``TBR``, and
+      ``unranked: merged``, which becomes ``Merged`` (not a verdict).
     - ``journal published``, ``Multi-conference`` and ``TBR`` get one spelling:
       ``Journal Published``, ``Multiconference``, ``TBR``.
 
@@ -81,6 +85,8 @@ def normalize_rank(rank):
         return "Australasian"
     if UNRANKED_NEW.fullmatch(key):
         return "TBR"
+    if UNRANKED_MERGED.fullmatch(key):
+        return "Merged"
     if key.startswith("unranked"):
         return "Unranked"
     if key.replace("-", "").replace(" ", "") == "multiconference":

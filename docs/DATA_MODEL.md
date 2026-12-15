@@ -95,7 +95,7 @@ plan section 3.1: `series_id`, `name`, `kind`, `parent_id`, `country`,
   table. The tables marked `latest: true` in
   `data/taxonomy/ranking_sources.yaml` are walked in file order, newest first.
   A matched row whose label is not a verdict on quality (`Multiconference`,
-  `TBR`) is passed over for the next older table, so ICASSP, listed as
+  `TBR`, `Merged`) is passed over for the next older table, so ICASSP, listed as
   `Multiconference` in ICORE 2026, gets `{source: CORE2023, rank: B}`. When no
   table has a verdict, the newest matched table is kept with its label. When
   no table matched, `rank` is `null` and `source` is the newest loaded table.
@@ -107,7 +107,8 @@ plan section 3.1: `series_id`, `name`, `kind`, `parent_id`, `country`,
   `National/Regional`; the country is dropped); `Regional` for anything
   starting with "regional" (`Regional - Baltic`); `Australasian` with or
   without its letter (`Australasian B`); `Unranked` for "unranked" with any
-  reason (`unranked: merged`); `TBR` for `TBR`, `NEW` and `unranked: NEW`;
+  other reason; `Merged` for `unranked: merged` (folded into another event,
+  not a verdict, so an older table's rank is used); `TBR` for `TBR`, `NEW` and `unranked: NEW`;
   `Journal Published`; `Multiconference` (also `Multi-conference`). Labels of
   other schemes, such as Qualis `A1` or CORE 2008 `L`, are kept as written.
 - `flags` marks suspicious editions without hiding data: `journal`,
