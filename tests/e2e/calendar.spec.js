@@ -21,7 +21,30 @@ test("month view shows events", async ({ page }) => {
   expect(await visibleEvents(page).count()).toBeGreaterThan(3);
 });
 
+test("conferences show as bars beside the deadline events", async ({ page }) => {
+  await openSite(page, `date=${SAMPLE_MONTH}`);
+  const bars = page.locator("#calendar .fc-event.ev-conference").filter({ visible: true });
+  const deadlines = page.locator("#calendar .fc-event:not(.ev-conference)").filter({ visible: true });
+  await expect(bars.first()).toBeVisible();
+  await expect(deadlines.first()).toBeVisible();
+  await expect(deadlines.first().locator(".ev-dot")).toHaveCount(1);
+  await expect(bars.first().locator(".ev-dot")).toHaveCount(0);
+  const fill = (locator) => locator.evaluate((element) => getComputedStyle(element).backgroundColor);
+  expect(await fill(bars.first())).not.toBe(await fill(deadlines.first()));
+});
+
 test.describe("detail panel", () => {
+  test("the details list the rank of every loaded table", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    await visibleEvents(page).first().click();
+    const detail = page.locator("#detail");
+    await expect(detail).toBeVisible();
+    const tiles = detail.locator(".rank-tile");
+    await expect(tiles).toHaveCount(3);
+    await expect(tiles.first()).toContainText("ICORE 2026");
+  });
+
+
   test("clicking an event opens the details with a Deadlines section", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
     const event = visibleEvents(page).first();

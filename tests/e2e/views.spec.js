@@ -47,10 +47,18 @@ test.describe("narrow screen", () => {
     await expect(page.locator("#menu-toggle")).toBeVisible();
   });
 
-  test("the list view is still one tap away", async ({ page }) => {
+  test("the list view is in the menu drawer", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
-    await page.locator('#view-switch [data-view="list"]').click();
+    await page.getByRole("button", { name: "Main menu" }).click();
+    const drawer = page.locator("#sidebar");
+    await expect(drawer).toHaveClass(/open/);
+    await drawer.getByRole("button", { name: "List" }).click();
+    await expect(drawer).not.toHaveClass(/open/);
+    await expect(drawer.getByRole("button", { name: "List", includeHidden: true })).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("#calendar .fc-listMonth-view")).toBeVisible();
+    // The list moves by month with the arrows of the bar.
+    await expect(page.getByRole("button", { name: "Next", exact: true })).toBeVisible();
+    await expect(page.locator("#menu-toggle")).toBeFocused();
     await expect(page.locator("#phone-month")).toBeHidden();
     await expect(page.locator("#calendar .fc-list-event").first()).toBeVisible();
     await expect(page).toHaveURL(/view=list/);

@@ -196,14 +196,15 @@ test.describe("phone", () => {
     await expect(detail).toBeHidden();
   });
 
-  test("the menu opens the filters as a sheet from the left", async ({ page }) => {
+  test("the menu opens a drawer from the left with the views and the deadlines", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
     const sidebar = page.locator("#sidebar");
-    await page.locator("#menu-toggle").click();
+    await page.getByRole("button", { name: "Main menu" }).click();
     await expect(sidebar).toHaveClass(/open/);
     await expect(sidebar).toBeVisible();
     await expect(page.locator("#sidebar-close")).toBeFocused();
-    await expect(page.locator("#export-ics")).toBeVisible();
+    await expect(sidebar.getByRole("button", { name: "List" })).toBeVisible();
+    await expect(sidebar.getByRole("heading", { name: "Upcoming deadlines" })).toBeVisible();
     await expect(page.locator("#mini-cal")).toBeHidden();
     await page.keyboard.press("Escape");
     await expect(sidebar).not.toHaveClass(/open/);
@@ -211,18 +212,63 @@ test.describe("phone", () => {
     expect(await page.evaluate(() => window.localStorage.getItem("cfp.sidebar"))).toBeNull();
   });
 
-  test("the search button opens the search field over the bar", async ({ page }) => {
+  test("the filter chips scroll in one row and open as a bottom sheet", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    const chip = page.getByRole("button", { name: /^Topic/ });
+    await expect(chip).toBeVisible();
+    await chip.click();
+    const dialog = page.getByRole("dialog", { name: "Topic" });
+    await expect(dialog).toBeVisible();
+    const box = await dialog.boundingBox();
+    expect(box.x).toBeLessThanOrEqual(1);
+    expect(Math.round(box.y + box.height)).toBeGreaterThanOrEqual(843);
+    await dialog.getByRole("checkbox", { name: /Signal processing/ }).check();
+    await expect(page).toHaveURL(/topic=signal-processing/);
+    await dialog.getByRole("button", { name: "Done" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(chip).toContainText("Signal processing");
+    expect(await scrollsSideways(page)).toBe(false);
+  });
+
+  test("the search button opens search as a full screen sheet", async ({ page }) => {
     await openSite(page);
-    const search = page.getByRole("searchbox", { name: "Name or acronym" });
+    const search = page.getByRole("combobox", { name: "Search conferences" });
+    const toggle = page.getByRole("button", { name: "Search", exact: true });
     await expect(search).toBeHidden();
-    await page.locator("#search-toggle").click();
+    await toggle.click();
     await expect(search).toBeVisible();
     await expect(search).toBeFocused();
+    const sheet = await page.locator("#search-box").boundingBox();
+    expect(sheet.x).toBeLessThanOrEqual(1);
+    expect(sheet.width).toBeGreaterThanOrEqual(389);
+
     await search.fill("ICASSP");
+    await expect(page.locator("#search-panel").getByRole("option").first()).toBeVisible();
+    await search.press("Enter");
     await expect(page).toHaveURL(/q=ICASSP/);
+    await expect(search).toBeHidden();
+    await expect(toggle).toBeFocused();
+
+    // Cancel leaves search and keeps the calendar as it was.
+    await toggle.click();
+    await expect(search).toHaveValue("ICASSP");
     await page.getByRole("button", { name: "Cancel" }).click();
     await expect(search).toBeHidden();
-    await expect(page).not.toHaveURL(/q=/);
+    await expect(page).toHaveURL(/q=ICASSP/);
+    await expect(toggle).toBeFocused();
+  });
+
+  test("choosing a search result opens its details as a bottom sheet", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    await page.getByRole("button", { name: "Search", exact: true }).click();
+    const search = page.getByRole("combobox", { name: "Search conferences" });
+    await search.fill("neurips");
+    await page.locator("#search-panel").getByRole("group", { name: "Conferences" }).getByRole("option").first().click();
+    await expect(search).toBeHidden();
+    const detail = page.locator("#detail");
+    await expect(detail).toBeVisible();
+    await expect(detail.locator("#detail-title")).toContainText("NeurIPS");
+    await expect(page).toHaveURL(/edition=neurips-2027/);
   });
 });
 
