@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T20:45:13Z",
+  "generated_at": "2026-12-15T20:52:06Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -461,7 +461,7 @@
       "id": "0c435f381879",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccs-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:iccs-2027"
@@ -489,7 +489,7 @@
       "id": "93ccf74141a1",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icsa-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:icsa-2027"
@@ -1090,7 +1090,7 @@
       "id": "d692ef751caa",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: itcs-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:itcs-2027"
@@ -9498,7 +9498,7 @@
         "IEEE International Conference on Software Analysis, Evolution and Reengineering",
         "IEEE International Conference on Software Architecture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:saner2027, official:icsa-2027]\n# or, when they are different events:\n- different: [ccfddl:saner2027, official:icsa-2027]",
       "refs": [
         "ccfddl:saner2027",
@@ -20723,7 +20723,7 @@
       "id": "3392fb258826",
       "kind": "source_topic_unmapped",
       "label": "visual computing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"visual computing\": []",
       "summary": "Source topic \"visual computing\" has no mapping (1 editions)"
     },
