@@ -144,6 +144,20 @@ function pairs(vars) {
   check("accent on surface-strong", color("accent"), surfaceStrong);
   check("accent on bg", color("accent"), bg);
   check("danger on surface-strong", color("danger"), surfaceStrong);
+  // The conference bar is filled with its color, with its own text color.
+  check("on-conference on c-conference", color("on-conference"), color("c-conference"));
+  // Popovers, the search panel and the detail card.
+  const pop = over(color("surface-pop"), bg);
+  for (const name of ["text", "muted", "subtle", "accent"]) check(`${name} on surface-pop`, color(name), pop);
+  // A selected search row (a quiet gray fill), whose matching letters are
+  // in the accent color.
+  const selectedRow = over(color("surface-2"), pop);
+  check("text on selected search row", color("text"), selectedRow);
+  check("accent on selected search row", color("accent"), selectedRow);
+  // An active filter chip on the main card.
+  check("text on active chip", color("text"), over(color("accent-soft"), surfaceStrong));
+  // Rank tiles and other quiet fills.
+  check("muted on surface-2 over surface-pop", color("muted"), over(color("surface-2"), pop));
   for (const type of MILESTONE_TYPES) {
     const event = color(`c-${type}`);
     check(`c-${type} on surface-strong`, event, surfaceStrong);
