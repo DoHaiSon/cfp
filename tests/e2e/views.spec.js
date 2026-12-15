@@ -38,13 +38,22 @@ test("theme button cycles system, light, dark and the choice survives a reload",
 test.describe("narrow screen", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test("a 390 px wide screen shows the list view", async ({ page }) => {
+  test("a 390 px wide screen shows the month grid, not the list", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
+    await expect(page.locator("#phone-grid [role=grid]")).toBeVisible();
+    await expect(page.locator("#calendar .fc-listMonth-view")).toHaveCount(0);
+    await expect(page.locator('#view-switch [data-view="month"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator('#view-switch [data-view="week"]')).toBeHidden();
+    await expect(page.locator("#menu-toggle")).toBeVisible();
+  });
+
+  test("the list view is still one tap away", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    await page.locator('#view-switch [data-view="list"]').click();
     await expect(page.locator("#calendar .fc-listMonth-view")).toBeVisible();
-    await expect(page.locator("#calendar .fc-dayGridMonth-view")).toHaveCount(0);
-    await expect(page.locator('#view-switch [data-view="list"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#phone-month")).toBeHidden();
     await expect(page.locator("#calendar .fc-list-event").first()).toBeVisible();
-    await expect(page.locator("#filters-toggle")).toBeVisible();
+    await expect(page).toHaveURL(/view=list/);
   });
 });
 

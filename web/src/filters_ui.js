@@ -274,6 +274,42 @@ function labelSelect(select, titleId) {
 }
 
 /**
+ * A section of the panel that folds open and closed, drawn as an inset
+ * grouped list.
+ *
+ * Parameters
+ * ----------
+ * title
+ *     Section title, also the text of its fold button.
+ *
+ * Returns
+ * -------
+ * An object with ``section`` (the whole section) and ``body`` (the element
+ * that takes the filter groups).
+ */
+function foldSection(title) {
+  const section = make("section", "fold");
+  const heading = make("h3", "fold-heading");
+  const button = make("button", "fold-button");
+  button.type = "button";
+  const bodyId = newId("fold");
+  button.setAttribute("aria-expanded", "true");
+  button.setAttribute("aria-controls", bodyId);
+  button.append(make("span", "", title));
+  button.insertAdjacentHTML("beforeend", '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>');
+  heading.append(button);
+  const body = make("div", "fold-body inset");
+  body.id = bodyId;
+  button.addEventListener("click", () => {
+    const open = button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(open));
+    body.hidden = !open;
+  });
+  section.append(heading, body);
+  return { section, body };
+}
+
+/**
  * Build the filter panel.
  *
  * Parameters
@@ -281,15 +317,15 @@ function labelSelect(select, titleId) {
  * container
  *     The aside that holds the panel.
  * data
- *     Object with ``editions``, ``topics`` (list of ``{id, en}``) and
- *     ``rankSources`` (list of ``{id, label}``).
+ *     Object with ``editions``, ``topics`` (list of ``{id, en}``),
+ *     ``rankSources`` (list of ``{id, label}``) and ``searchSlot``, an
+ *     element that takes the search field, or null to put it in the panel.
  * onChange
  *     Called with a new filter state after each change.
  *
  * Returns
  * -------
- * An object with ``sync(state)`` and ``onClose``, a function called when
- * the close button is pressed.
+ * An object with ``sync(state)`` and ``search``, the search field.
  */
 export function createFilterPanel(container, data, onChange) {
   let state = defaultFilters(data.rankSources[0] ? data.rankSources[0].id : null);
@@ -306,28 +342,32 @@ export function createFilterPanel(container, data, onChange) {
   };
 
   container.replaceChildren();
-  const head = make("div", "filters-head");
-  head.append(make("h2", "", t("filter.title")));
-  const close = make("button", "btn icon");
-  close.type = "button";
-  close.setAttribute("aria-label", t("filter.close"));
-  close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>';
-  head.append(close);
-  container.append(head);
 
   // Search
-  const search = make("input", "field");
+  const search = make("input", "field search-field");
   search.type = "search";
   search.placeholder = t("filter.search_placeholder");
   search.autocomplete = "off";
-  const searchGroup = group(t("filter.search"), search);
-  searchGroup.section.append(search);
+  search.enterKeyHint = "search";
   let searchTimer = null;
   search.addEventListener("input", () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => update({ q: search.value }), 120);
   });
-  container.append(searchGroup.section);
+  if (data.searchSlot) {
+    search.setAttribute("aria-label", t("filter.search"));
+    data.searchSlot.append(search);
+  } else {
+    const searchGroup = group(t("filter.search"), search);
+    searchGroup.section.append(search);
+    container.append(searchGroup.section);
+  }
+
+  const rankFold = foldSection(t("filter.section.rank"));
+  const placeFold = foldSection(t("filter.section.place"));
+  const eventFold = foldSection(t("filter.section.event"));
+  const statusFold = foldSection(t("filter.section.status"));
+  container.append(rankFold.section, placeFold.section, eventFold.section, statusFold.section);
 
   // Rank
   const rankGroup = group(t("filter.rank"));
@@ -344,11 +384,11 @@ export function createFilterPanel(container, data, onChange) {
       { value: UNRANKED, label: t("rank.unranked") }, { value: UNKNOWN, label: t("rank.unknown") }],
     (value) => toggle("ranks", value),
   );
-  rankChips.element.style.marginTop = "8px";
+  rankChips.element.classList.add("spaced");
   if (data.rankSources.length) rankGroup.section.append(rankSelect);
   labelGroup(rankChips.element, rankGroup.id);
   rankGroup.section.append(rankChips.element);
-  container.append(rankGroup.section);
+  rankFold.body.append(rankGroup.section);
 
   // Topic
   const topicNames = new Map(data.topics.map((topic) => [topic.id, topic.en]));
@@ -359,7 +399,7 @@ export function createFilterPanel(container, data, onChange) {
   const topicGroup = group(t("filter.topic"), topicSelect.button);
   labelSelect(topicSelect, topicGroup.id);
   topicGroup.section.append(topicSelect.element);
-  container.append(topicGroup.section);
+  placeFold.body.append(topicGroup.section);
 
   // Country and continent
   const countryCounts = countValues(data.editions, countryKey);
@@ -368,7 +408,7 @@ export function createFilterPanel(container, data, onChange) {
   const countryGroup = group(t("filter.country"), countrySelect.button);
   labelSelect(countrySelect, countryGroup.id);
   countryGroup.section.append(countrySelect.element);
-  container.append(countryGroup.section);
+  placeFold.body.append(countryGroup.section);
 
   const continentCounts = countValues(data.editions, (edition) => {
     const country = countryKey(edition);
@@ -384,7 +424,7 @@ export function createFilterPanel(container, data, onChange) {
   const continentGroup = group(t("filter.continent"));
   labelGroup(continentChips.element, continentGroup.id);
   continentGroup.section.append(continentChips.element);
-  container.append(continentGroup.section);
+  placeFold.body.append(continentGroup.section);
 
   // Kind
   const kindChips = chipGroup(
@@ -394,7 +434,7 @@ export function createFilterPanel(container, data, onChange) {
   const kindGroup = group(t("filter.kind"));
   labelGroup(kindChips.element, kindGroup.id);
   kindGroup.section.append(kindChips.element);
-  container.append(kindGroup.section);
+  eventFold.body.append(kindGroup.section);
 
   // Milestone types shown on the calendar
   const typeChips = chipGroup(
@@ -404,7 +444,7 @@ export function createFilterPanel(container, data, onChange) {
   const typeGroup = group(t("filter.types"));
   labelGroup(typeChips.element, typeGroup.id);
   typeGroup.section.append(typeChips.element);
-  container.append(typeGroup.section);
+  eventFold.body.append(typeGroup.section);
 
   // Publisher
   const publisherCounts = countValues(data.editions, publisherKey);
@@ -414,7 +454,7 @@ export function createFilterPanel(container, data, onChange) {
   const publisherGroup = group(t("filter.publisher"), publisherSelect.button);
   labelSelect(publisherSelect, publisherGroup.id);
   publisherGroup.section.append(publisherSelect.element);
-  container.append(publisherGroup.section);
+  eventFold.body.append(publisherGroup.section);
 
   // Submission deadline period
   const periodGroup = group(t("filter.period"));
@@ -432,24 +472,25 @@ export function createFilterPanel(container, data, onChange) {
   const fromInput = dateField("from", t("filter.from"));
   const toInput = dateField("to", t("filter.to"));
   periodGroup.section.append(row);
-  container.append(periodGroup.section);
+  statusFold.body.append(periodGroup.section);
 
   // Status toggles
   const statusGroup = group(t("filter.status"));
   labelGroup(statusGroup.section, statusGroup.id);
   const checkbox = (key, label, invert = false) => {
-    const wrap = make("label", "check");
-    const input = make("input");
+    const wrap = make("label", "check switch-row");
+    const input = make("input", "switch");
     input.type = "checkbox";
+    input.setAttribute("role", "switch");
     input.addEventListener("change", () => update({ [key]: invert ? !input.checked : input.checked }));
-    wrap.append(input, make("span", "", label));
+    wrap.append(make("span", "", label), input);
     statusGroup.section.append(wrap);
     return input;
   };
   const openBox = checkbox("open", t("filter.open"));
   const extendedBox = checkbox("extended", t("filter.extended"));
   const flaggedBox = checkbox("hideFlagged", t("filter.hide_flagged"));
-  container.append(statusGroup.section);
+  statusFold.body.append(statusGroup.section);
 
   function syncAll() {
     if (document.activeElement !== search) search.value = state.q;
@@ -478,9 +519,8 @@ export function createFilterPanel(container, data, onChange) {
       search.value = state.q;
       syncAll();
     },
-    onClose: null,
+    search,
   };
-  close.addEventListener("click", () => panel.onClose && panel.onClose());
   syncAll();
   return panel;
 }

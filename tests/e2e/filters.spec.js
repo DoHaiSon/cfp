@@ -26,8 +26,8 @@ test("a topic in the URL restores that filter", async ({ page }) => {
   // A fresh load with the filter in the address, not a hash change.
   await openSite(page, `topic=${SAMPLE_TOPIC.id}`);
   await expect(page).toHaveURL(new RegExp(`#.*topic=${SAMPLE_TOPIC.id}`));
-  // The badge sits on the filter button, which shows only on narrow screens,
-  // so check that the badge is switched on rather than that it is visible.
+  // The badge sits on the menu button. Check that it is switched on rather
+  // than that it is visible, so the test does not depend on the layout.
   await expect(page.locator("#filter-count")).not.toHaveAttribute("hidden", "");
   await expect(page.locator("#filter-count")).toHaveText("1");
   await expect(page.locator("#clear-filters")).toBeVisible();

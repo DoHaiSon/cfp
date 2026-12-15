@@ -1,6 +1,6 @@
 /**
  * The FullCalendar view: month, week and list. The table view is separate,
- * in table.js. This module touches the DOM. The events come from events.js.
+ * in table.js, and so is the phone month grid, in month_grid.js. This module touches the DOM. The events come from events.js.
  */
 import { Calendar } from "@fullcalendar/core";
 import dayGridPlugin from "@fullcalendar/daygrid";
@@ -99,9 +99,12 @@ export function createCalendar(element, options) {
     initialView: fcViewFor(siteView, window.innerWidth),
     initialDate: options.date || undefined,
     headerToolbar: false,
-    height: "auto",
+    // Fill the main area and stretch the weeks to its height, as a calendar
+    // app does, and fit as many events per day as the cell has room for.
+    height: "100%",
+    expandRows: true,
     firstDay: 1,
-    dayMaxEvents: 3,
+    dayMaxEvents: true,
     moreLinkContent: (arg) => t("event.more", { count: arg.num }),
     fixedWeekCount: false,
     eventDisplay: "block",

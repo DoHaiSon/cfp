@@ -233,7 +233,10 @@ export function createDetail(panel, context) {
     closeButton.addEventListener("click", close);
     head.append(titles, closeButton);
     const body = make("div", "detail-body");
-    panel.append(head, body);
+    // The handle of the bottom sheet on phones, dragged down to close.
+    const grabber = make("div", "sheet-grabber");
+    grabber.setAttribute("aria-hidden", "true");
+    panel.append(grabber, head, body);
     if (focus || hadFocus) closeButton.focus();
     if (edition.missing) return;
 

@@ -51,9 +51,14 @@ test.describe("narrow screen", () => {
 
   test("every visible button has an accessible name", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
-    await expectNamedButtons(page, "narrow list view");
-    await page.locator("#filters-toggle").click();
-    await expect(page.locator("#filters")).toHaveClass(/open/);
-    await expectNamedButtons(page, "filter drawer");
+    await expectNamedButtons(page, "phone month view");
+    await page.locator("#menu-toggle").click();
+    await expect(page.locator("#sidebar")).toHaveClass(/open/);
+    await expectNamedButtons(page, "filter sheet");
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#sidebar")).not.toHaveClass(/open/);
+    await page.locator(".agenda-row").first().click();
+    await expect(page.locator("#detail")).toBeVisible();
+    await expectNamedButtons(page, "detail sheet");
   });
 });

@@ -11,7 +11,6 @@
   "nav.today": "Today",
   "nav.prev": "Previous",
   "nav.next": "Next",
-  "nav.filters": "Filters",
   "view.label": "View",
   "view.month": "Month",
   "view.week": "Week",
@@ -144,5 +143,19 @@
   "event.more": "+{count} more",
   "event.none_in_range": "No dates in this period.",
   "app.skip": "Skip to calendar",
-  "table.more": "Show {count} more"
+  "table.more": "Show {count} more",
+  "nav.menu": "Main menu",
+  "search.open": "Search",
+  "search.cancel": "Cancel",
+  "view.calendar": "Calendar",
+  "filter.section.rank": "Ranking",
+  "filter.section.place": "Topic and place",
+  "filter.section.event": "Event",
+  "filter.section.status": "Dates and status",
+  "mini.prev": "Previous month",
+  "mini.next": "Next month",
+  "calendar.events": "{count} events",
+  "calendar.events_one": "1 event",
+  "agenda.all_day": "All day",
+  "agenda.empty": "No dates on this day"
 }

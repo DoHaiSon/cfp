@@ -1,0 +1,115 @@
+/**
+ * The agenda under the phone month grid: the events of the selected day.
+ * Which events belong to a day is worked out in month_math.js.
+ */
+import { lang, t } from "./i18n.js";
+import { formatDayWith } from "./month_grid.js";
+
+/**
+ * Time of a milestone in the viewer's time zone, such as "11:59 AM".
+ *
+ * Parameters
+ * ----------
+ * iso
+ *     ISO 8601 time, or empty for an all day event.
+ *
+ * Returns
+ * -------
+ * The time, or the all day text.
+ */
+function timeText(iso) {
+  const date = iso ? new Date(iso) : null;
+  if (!date || Number.isNaN(date.getTime())) return t("agenda.all_day");
+  return new Intl.DateTimeFormat(lang(), { hour: "numeric", minute: "2-digit" }).format(date);
+}
+
+/**
+ * Notes about an event, such as workshop or extended.
+ *
+ * Parameters
+ * ----------
+ * props
+ *     The event's ``extendedProps``.
+ *
+ * Returns
+ * -------
+ * A list of short texts.
+ */
+function notesOf(props) {
+  const notes = [];
+  if (props.workshop) notes.push(t("event.workshop"));
+  if (props.extended > 0) notes.push(t("event.extended", { count: props.extended }));
+  if (props.status === "tentative" || props.status === "predicted") notes.push(t("event.uncertain"));
+  return notes;
+}
+
+/**
+ * Create the day agenda.
+ *
+ * Parameters
+ * ----------
+ * container
+ *     Element to draw into.
+ * onOpen
+ *     Called with an edition id and the row that was chosen.
+ *
+ * Returns
+ * -------
+ * An object with ``render(day, events)``.
+ */
+export function createAgenda(container, onOpen) {
+  const title = document.createElement("h2");
+  title.className = "agenda-title";
+  title.id = "agenda-title";
+  const list = document.createElement("ul");
+  list.className = "agenda-list";
+  list.setAttribute("aria-labelledby", title.id);
+  const empty = document.createElement("p");
+  empty.className = "agenda-empty";
+  empty.textContent = t("agenda.empty");
+  container.replaceChildren(title, list, empty);
+
+  function render(day, events) {
+    title.textContent = day ? formatDayWith(day, { weekday: "long", month: "long", day: "numeric" }) : "";
+    list.replaceChildren();
+    empty.hidden = events.length > 0;
+    for (const event of events) {
+      const props = event.extendedProps || {};
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `agenda-row ev-${props.type || "other"}`;
+      if (props.status === "tentative" || props.status === "predicted") button.classList.add("ev-uncertain");
+      button.dataset.edition = props.editionId;
+      const time = document.createElement("span");
+      time.className = "agenda-time";
+      time.textContent = props.type === "conference" ? t("agenda.all_day") : timeText(props.at);
+      const bar = document.createElement("span");
+      bar.className = "agenda-bar";
+      bar.setAttribute("aria-hidden", "true");
+      const text = document.createElement("span");
+      text.className = "agenda-text";
+      const name = document.createElement("span");
+      name.className = "agenda-name";
+      name.textContent = event.title;
+      text.append(name);
+      const notes = notesOf(props);
+      if (notes.length) {
+        const meta = document.createElement("span");
+        meta.className = "agenda-meta";
+        meta.textContent = notes.join(" · ");
+        text.append(meta);
+      }
+      const chevron = document.createElement("span");
+      chevron.className = "agenda-chev";
+      chevron.setAttribute("aria-hidden", "true");
+      chevron.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>';
+      button.append(time, bar, text, chevron);
+      button.addEventListener("click", () => onOpen(props.editionId, button));
+      item.append(button);
+      list.append(item);
+    }
+  }
+
+  return { render };
+}
