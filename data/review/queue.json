@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:21:44Z",
+  "generated_at": "2026-12-15T17:28:48Z",
   "items": [
     {
       "edition_id": "acmmm-2027",
@@ -23,7 +23,7 @@
       "id": "36ab25fef1a5",
       "kind": "country_ambiguous",
       "location": "Hong Kong, China",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: adma-2026\n  country:   # CN, HK\n  city: ",
       "refs": [
         "ccfddl:adma26"
@@ -488,22 +488,6 @@
       "summary": "iccd-2026: country ambiguous for \"Hong Kong SAR, China\" (the location names more than one country)"
     },
     {
-      "edition_id": "iccv-2027",
-      "id": "c8588b55a073",
-      "kind": "country_ambiguous",
-      "location": "Hong Kong, China",
-      "new": false,
-      "override_yaml": "- edition: iccv-2027\n  country:   # CN, HK\n  city: ",
-      "refs": [
-        "ccfddl:iccv27"
-      ],
-      "suggestions": [
-        "CN",
-        "HK"
-      ],
-      "summary": "iccv-2027: country ambiguous for \"Hong Kong, China\" (the location names more than one country)"
-    },
-    {
       "edition_id": "icde-2025",
       "id": "6073413b7880",
       "kind": "country_ambiguous",
@@ -746,6 +730,22 @@
       "summary": "loresmt-2027: country ambiguous for \"Macau, China\" (the location names more than one country)"
     },
     {
+      "edition_id": "medreasoner-2026",
+      "id": "6e4a0355f541",
+      "kind": "country_ambiguous",
+      "location": "Atlanta, Georgia, USA",
+      "new": true,
+      "override_yaml": "- edition: medreasoner-2026\n  country:   # GE, US\n  city: Atlanta",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/Med-Reasoner"
+      ],
+      "suggestions": [
+        "GE",
+        "US"
+      ],
+      "summary": "medreasoner-2026: country ambiguous for \"Atlanta, Georgia, USA\" (the location names more than one country)"
+    },
+    {
       "edition_id": "mellm-2027",
       "id": "c651bc95e6b7",
       "kind": "country_ambiguous",
@@ -776,6 +776,55 @@
         "HK"
       ],
       "summary": "mobicom-2025: country ambiguous for \"Hong Kong, China\" (the location names more than one country)"
+    },
+    {
+      "edition_id": "nemo-fffd-2026",
+      "id": "96196b2028bb",
+      "kind": "country_ambiguous",
+      "location": "Sydney",
+      "new": true,
+      "override_yaml": "- edition: nemo-fffd-2026\n  country:   # AU, CA, US\n  city: Sydney",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/NEmo"
+      ],
+      "suggestions": [
+        "AU",
+        "CA",
+        "US"
+      ],
+      "summary": "nemo-fffd-2026: country ambiguous for \"Sydney\" (Sydney exists in several countries)"
+    },
+    {
+      "edition_id": "neurrepsextendedabstracts-2026",
+      "id": "946bd7437005",
+      "kind": "country_ambiguous",
+      "location": "Sydney, New South Wales, Australia",
+      "new": true,
+      "override_yaml": "- edition: neurrepsextendedabstracts-2026\n  country:   # AU, GB\n  city: Sydney",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/NeurReps_Extended_Abstracts"
+      ],
+      "suggestions": [
+        "AU",
+        "GB"
+      ],
+      "summary": "neurrepsextendedabstracts-2026: country ambiguous for \"Sydney, New South Wales, Australia\" (the location names more than one country)"
+    },
+    {
+      "edition_id": "neurrepsproceedings-2026",
+      "id": "9584cb29dbc5",
+      "kind": "country_ambiguous",
+      "location": "Sydney, New South Wales, Australia",
+      "new": true,
+      "override_yaml": "- edition: neurrepsproceedings-2026\n  country:   # AU, GB\n  city: Sydney",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/NeurReps_Proceedings"
+      ],
+      "suggestions": [
+        "AU",
+        "GB"
+      ],
+      "summary": "neurrepsproceedings-2026: country ambiguous for \"Sydney, New South Wales, Australia\" (the location names more than one country)"
     },
     {
       "edition_id": "nlp4ecology-2027",
@@ -874,6 +923,55 @@
       "summary": "pg-2027: country ambiguous for \"Hong Kong, China\" (the location names more than one country)"
     },
     {
+      "edition_id": "physunderstand-2026",
+      "id": "f10795bee6ad",
+      "kind": "country_ambiguous",
+      "location": "Sydney",
+      "new": true,
+      "override_yaml": "- edition: physunderstand-2026\n  country:   # AU, CA, US\n  city: Sydney",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/PhysUnderstand"
+      ],
+      "suggestions": [
+        "AU",
+        "CA",
+        "US"
+      ],
+      "summary": "physunderstand-2026: country ambiguous for \"Sydney\" (Sydney exists in several countries)"
+    },
+    {
+      "edition_id": "physworldai-2026",
+      "id": "3881444d3e80",
+      "kind": "country_ambiguous",
+      "location": "Atlanta, Georgia, United States",
+      "new": true,
+      "override_yaml": "- edition: physworldai-2026\n  country:   # GE, US\n  city: Atlanta",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/PhysWorldAI"
+      ],
+      "suggestions": [
+        "GE",
+        "US"
+      ],
+      "summary": "physworldai-2026: country ambiguous for \"Atlanta, Georgia, United States\" (the location names more than one country)"
+    },
+    {
+      "edition_id": "physworldaiposter-2026",
+      "id": "b8294b509c7a",
+      "kind": "country_ambiguous",
+      "location": "Atlanta, Georgia, United States",
+      "new": true,
+      "override_yaml": "- edition: physworldaiposter-2026\n  country:   # GE, US\n  city: Atlanta",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/PhysWorldAI_Poster"
+      ],
+      "suggestions": [
+        "GE",
+        "US"
+      ],
+      "summary": "physworldaiposter-2026: country ambiguous for \"Atlanta, Georgia, United States\" (the location names more than one country)"
+    },
+    {
       "edition_id": "pldi-2027",
       "id": "a0f8bf08b824",
       "kind": "country_ambiguous",
@@ -888,6 +986,23 @@
         "US"
       ],
       "summary": "pldi-2027: country ambiguous for \"Atlanta, Georgia, USA\" (the location names more than one country)"
+    },
+    {
+      "edition_id": "queerinaiabilityinai-2026",
+      "id": "ff4ed76f4cc9",
+      "kind": "country_ambiguous",
+      "location": "Sydney, Paris, Atlanta",
+      "new": true,
+      "override_yaml": "- edition: queerinaiabilityinai-2026\n  country:   # AU, CA, US\n  city: Sydney",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/QueerInAI"
+      ],
+      "suggestions": [
+        "AU",
+        "CA",
+        "US"
+      ],
+      "summary": "queerinaiabilityinai-2026: country ambiguous for \"Sydney, Paris, Atlanta\" (Sydney exists in several countries)"
     },
     {
       "edition_id": "sam-2027",
@@ -1286,6 +1401,21 @@
       "summary": "fc-2026: country unknown for \"St. Kitts\" (no country or known city in the location (homepage domain suggests AI, not used alone))"
     },
     {
+      "edition_id": "fods-2027",
+      "id": "6ff6c4b1ee06",
+      "kind": "country_unknown",
+      "location": "University of Konstanz",
+      "new": true,
+      "override_yaml": "- edition: fods-2027\n  country:   # IO\n  city: University of Konstanz",
+      "refs": [
+        "openreview:uni-konstanz.de/Universität_Konstanz/2027/FoDS"
+      ],
+      "suggestions": [
+        "IO"
+      ],
+      "summary": "fods-2027: country unknown for \"University of Konstanz\" (no country or known city in the location (homepage domain suggests IO, not used alone))"
+    },
+    {
       "edition_id": "hiij-2026",
       "id": "a7591de60e7e",
       "kind": "country_unknown",
@@ -1433,6 +1563,19 @@
       ],
       "suggestions": [],
       "summary": "igg-2027: country unknown for \"University of Enna \"Kore\" (Siracusa venue)\" (no country or known city in the location)"
+    },
+    {
+      "edition_id": "iicair-2027",
+      "id": "5cd15918181e",
+      "kind": "country_unknown",
+      "location": "Guru Gobind Singh Indraprastha University, East Delhi Campus, Surajmal Vihar, Delhi-110032",
+      "new": true,
+      "override_yaml": "- edition: iicair-2027\n  country:   # ?\n  city: Guru Gobind Singh Indraprastha University",
+      "refs": [
+        "openreview:ACM.org/IIC-AIR/2027/Conference"
+      ],
+      "suggestions": [],
+      "summary": "iicair-2027: country unknown for \"Guru Gobind Singh Indraprastha University, East Delhi Campus, Surajmal Vihar, Delhi-110032\" (no country or known city in the location)"
     },
     {
       "edition_id": "ijaia-2026",
@@ -2496,6 +2639,22 @@
       "summary": "AAAI (aideadlines:aaai26) and AI (wikicfp:192129) share only the name signal"
     },
     {
+      "id": "31bdfc4c33b2",
+      "kind": "possible_duplicate",
+      "names": [
+        "AAAI Conference on Artificial Intelligence",
+        "2nd Streaming Continual Learning AAAI Bridge 2027"
+      ],
+      "new": true,
+      "override_yaml": "- same: [aideadlines:aaai27, openreview:AAAI.org/2027/Bridge/StreamingCL]\n# or, when they are different events:\n- different: [aideadlines:aaai27, openreview:AAAI.org/2027/Bridge/StreamingCL]",
+      "refs": [
+        "aideadlines:aaai27",
+        "openreview:AAAI.org/2027/Bridge/StreamingCL"
+      ],
+      "signal": "acronym_year",
+      "summary": "AAAI (aideadlines:aaai27) and AAAI (openreview:AAAI.org/2027/Bridge/StreamingCL) share only the acronym_year signal"
+    },
+    {
       "id": "c840b595ed86",
       "kind": "possible_duplicate",
       "names": [
@@ -2510,6 +2669,22 @@
       ],
       "signal": "name",
       "summary": "AAAI (ccfddl:aaai26) and AI (wikicfp:192129) share only the name signal"
+    },
+    {
+      "id": "976e4722940f",
+      "kind": "possible_duplicate",
+      "names": [
+        "AAAI Conference on Artificial Intelligence",
+        "2nd Streaming Continual Learning AAAI Bridge 2027"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:aaai27, openreview:AAAI.org/2027/Bridge/StreamingCL]\n# or, when they are different events:\n- different: [ccfddl:aaai27, openreview:AAAI.org/2027/Bridge/StreamingCL]",
+      "refs": [
+        "ccfddl:aaai27",
+        "openreview:AAAI.org/2027/Bridge/StreamingCL"
+      ],
+      "signal": "acronym_year",
+      "summary": "AAAI (ccfddl:aaai27) and AAAI (openreview:AAAI.org/2027/Bridge/StreamingCL) share only the acronym_year signal"
     },
     {
       "id": "640ef74bcd16",
@@ -2718,6 +2893,22 @@
       ],
       "signal": "host",
       "summary": "CC (ccfddl:cc27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "ed3e3cb8eafe",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM Conference on Computer and Communications Security",
+        "Computational Social Science satellite at the Conference on Complex Systems 2026"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:ccs26, openreview:cssociety.org/CCS/2026/CSS]\n# or, when they are different events:\n- different: [ccfddl:ccs26, openreview:cssociety.org/CCS/2026/CSS]",
+      "refs": [
+        "ccfddl:ccs26",
+        "openreview:cssociety.org/CCS/2026/CSS"
+      ],
+      "signal": "acronym_year",
+      "summary": "CCS (ccfddl:ccs26) and CCS (openreview:cssociety.org/CCS/2026/CSS) share only the acronym_year signal"
     },
     {
       "id": "40d6302b1b46",
@@ -3600,6 +3791,134 @@
       "summary": "KSEM (ccfddl:ksem26) and KSE (official:kse-2026) share only the name signal"
     },
     {
+      "id": "df857079e351",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+        "BraTS-GoAT: Segmentation Generalizability of Brain Tumor Sub-regions Across Tumors in Pre-operative MRI 2026"
+      ],
+      "new": true,
+      "override_yaml": "- same: [aideadlines:miccai26, openreview:MICCAI.org/2026/Challenge/BraTS-GoAT]\n# or, when they are different events:\n- different: [aideadlines:miccai26, openreview:MICCAI.org/2026/Challenge/BraTS-GoAT]",
+      "refs": [
+        "aideadlines:miccai26",
+        "openreview:MICCAI.org/2026/Challenge/BraTS-GoAT"
+      ],
+      "signal": "acronym_year",
+      "summary": "MICCAI (aideadlines:miccai26) and MICCAI (openreview:MICCAI.org/2026/Challenge/BraTS-GoAT) share only the acronym_year signal"
+    },
+    {
+      "id": "bfd2358f3dda",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+        "BraTS-Inpainting: Image synthesis (Inpainting) of brain tumor MRI"
+      ],
+      "new": true,
+      "override_yaml": "- same: [aideadlines:miccai26, openreview:MICCAI.org/2026/Challenge/BraTS-Inpainting]\n# or, when they are different events:\n- different: [aideadlines:miccai26, openreview:MICCAI.org/2026/Challenge/BraTS-Inpainting]",
+      "refs": [
+        "aideadlines:miccai26",
+        "openreview:MICCAI.org/2026/Challenge/BraTS-Inpainting"
+      ],
+      "signal": "acronym_year",
+      "summary": "MICCAI (aideadlines:miccai26) and MICCAI (openreview:MICCAI.org/2026/Challenge/BraTS-Inpainting) share only the acronym_year signal"
+    },
+    {
+      "id": "c632143c17b5",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+        "BraTS 2026 Challenge: Assessing the Heterogeneous Histologic Landscape of Glioma"
+      ],
+      "new": true,
+      "override_yaml": "- same: [aideadlines:miccai26, openreview:MICCAI.org/2026/Challenge/BraTS-Path]\n# or, when they are different events:\n- different: [aideadlines:miccai26, openreview:MICCAI.org/2026/Challenge/BraTS-Path]",
+      "refs": [
+        "aideadlines:miccai26",
+        "openreview:MICCAI.org/2026/Challenge/BraTS-Path"
+      ],
+      "signal": "acronym_year",
+      "summary": "MICCAI (aideadlines:miccai26) and MICCAI (openreview:MICCAI.org/2026/Challenge/BraTS-Path) share only the acronym_year signal"
+    },
+    {
+      "id": "e62fc65dd238",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+        "SynthOCT Challenge 2026"
+      ],
+      "new": true,
+      "override_yaml": "- same: [aideadlines:miccai26, openreview:MICCAI.org/2026/Challenge/SynthOCT]\n# or, when they are different events:\n- different: [aideadlines:miccai26, openreview:MICCAI.org/2026/Challenge/SynthOCT]",
+      "refs": [
+        "aideadlines:miccai26",
+        "openreview:MICCAI.org/2026/Challenge/SynthOCT"
+      ],
+      "signal": "acronym_year",
+      "summary": "MICCAI (aideadlines:miccai26) and MICCAI (openreview:MICCAI.org/2026/Challenge/SynthOCT) share only the acronym_year signal"
+    },
+    {
+      "id": "ab92f9e7f8e7",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Medical Image Computing and Computer Assisted Intervention",
+        "BraTS-GoAT: Segmentation Generalizability of Brain Tumor Sub-regions Across Tumors in Pre-operative MRI 2026"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:miccai26, openreview:MICCAI.org/2026/Challenge/BraTS-GoAT]\n# or, when they are different events:\n- different: [ccfddl:miccai26, openreview:MICCAI.org/2026/Challenge/BraTS-GoAT]",
+      "refs": [
+        "ccfddl:miccai26",
+        "openreview:MICCAI.org/2026/Challenge/BraTS-GoAT"
+      ],
+      "signal": "acronym_year",
+      "summary": "MICCAI (ccfddl:miccai26) and MICCAI (openreview:MICCAI.org/2026/Challenge/BraTS-GoAT) share only the acronym_year signal"
+    },
+    {
+      "id": "1ec4449e1c77",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Medical Image Computing and Computer Assisted Intervention",
+        "BraTS-Inpainting: Image synthesis (Inpainting) of brain tumor MRI"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:miccai26, openreview:MICCAI.org/2026/Challenge/BraTS-Inpainting]\n# or, when they are different events:\n- different: [ccfddl:miccai26, openreview:MICCAI.org/2026/Challenge/BraTS-Inpainting]",
+      "refs": [
+        "ccfddl:miccai26",
+        "openreview:MICCAI.org/2026/Challenge/BraTS-Inpainting"
+      ],
+      "signal": "acronym_year",
+      "summary": "MICCAI (ccfddl:miccai26) and MICCAI (openreview:MICCAI.org/2026/Challenge/BraTS-Inpainting) share only the acronym_year signal"
+    },
+    {
+      "id": "75e3c18ef140",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Medical Image Computing and Computer Assisted Intervention",
+        "BraTS 2026 Challenge: Assessing the Heterogeneous Histologic Landscape of Glioma"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:miccai26, openreview:MICCAI.org/2026/Challenge/BraTS-Path]\n# or, when they are different events:\n- different: [ccfddl:miccai26, openreview:MICCAI.org/2026/Challenge/BraTS-Path]",
+      "refs": [
+        "ccfddl:miccai26",
+        "openreview:MICCAI.org/2026/Challenge/BraTS-Path"
+      ],
+      "signal": "acronym_year",
+      "summary": "MICCAI (ccfddl:miccai26) and MICCAI (openreview:MICCAI.org/2026/Challenge/BraTS-Path) share only the acronym_year signal"
+    },
+    {
+      "id": "0db2a05ff1ca",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Medical Image Computing and Computer Assisted Intervention",
+        "SynthOCT Challenge 2026"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:miccai26, openreview:MICCAI.org/2026/Challenge/SynthOCT]\n# or, when they are different events:\n- different: [ccfddl:miccai26, openreview:MICCAI.org/2026/Challenge/SynthOCT]",
+      "refs": [
+        "ccfddl:miccai26",
+        "openreview:MICCAI.org/2026/Challenge/SynthOCT"
+      ],
+      "signal": "acronym_year",
+      "summary": "MICCAI (ccfddl:miccai26) and MICCAI (openreview:MICCAI.org/2026/Challenge/SynthOCT) share only the acronym_year signal"
+    },
+    {
       "id": "668a777b9404",
       "kind": "possible_duplicate",
       "names": [
@@ -4138,10 +4457,10 @@
       "summary": "soda-2027: several publishers named in \"ACM-SIAM Symposium on Discrete Algorithms\""
     },
     {
-      "id": "299700387820",
+      "id": "5f8b6f1dc9b2",
       "kind": "rank_ambiguous",
-      "new": false,
-      "override_yaml": "- series: aaai-534c\n  ranking:\n    ICORE2026: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2023: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2021: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2020: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2018: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2017: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2014: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2013: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2008: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    ERA2010: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none",
+      "new": true,
+      "override_yaml": "- series: aaai\n  ranking:\n    ICORE2026: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2023: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2021: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2020: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2018: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2017: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2014: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2013: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2008: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    ERA2010: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
         "CORE2023",
@@ -4154,14 +4473,14 @@
         "CORE2008",
         "ERA2010"
       ],
-      "series_id": "aaai-534c",
+      "series_id": "aaai",
       "suggestions": [
         {
           "candidates": [
             {
               "acronym": "AAAI",
               "rank": "A*",
-              "score": 35.77235772357723,
+              "score": 33.009708737864074,
               "title": "National Conference of the American Association for Artificial Intelligence"
             }
           ],
@@ -4172,7 +4491,7 @@
             {
               "acronym": "AAAI",
               "rank": "A*",
-              "score": 35.77235772357723,
+              "score": 33.009708737864074,
               "title": "National Conference of the American Association for Artificial Intelligence"
             }
           ],
@@ -4183,7 +4502,7 @@
             {
               "acronym": "AAAI",
               "rank": "A*",
-              "score": 35.77235772357723,
+              "score": 33.009708737864074,
               "title": "National Conference of the American Association for Artificial Intelligence"
             }
           ],
@@ -4194,7 +4513,7 @@
             {
               "acronym": "AAAI",
               "rank": "A*",
-              "score": 35.77235772357723,
+              "score": 33.009708737864074,
               "title": "National Conference of the American Association for Artificial Intelligence"
             }
           ],
@@ -4205,7 +4524,7 @@
             {
               "acronym": "AAAI",
               "rank": "A*",
-              "score": 35.77235772357723,
+              "score": 33.009708737864074,
               "title": "National Conference of the American Association for Artificial Intelligence"
             }
           ],
@@ -4216,7 +4535,7 @@
             {
               "acronym": "AAAI",
               "rank": "A*",
-              "score": 35.77235772357723,
+              "score": 33.009708737864074,
               "title": "National Conference of the American Association for Artificial Intelligence"
             }
           ],
@@ -4227,7 +4546,7 @@
             {
               "acronym": "AAAI",
               "rank": "A*",
-              "score": 35.77235772357723,
+              "score": 33.009708737864074,
               "title": "National Conference of the American Association for Artificial Intelligence"
             }
           ],
@@ -4238,7 +4557,7 @@
             {
               "acronym": "AAAI",
               "rank": "A*",
-              "score": 35.77235772357723,
+              "score": 33.009708737864074,
               "title": "National Conference of the American Association for Artificial Intelligence"
             }
           ],
@@ -4249,7 +4568,7 @@
             {
               "acronym": "AAAI",
               "rank": "A*",
-              "score": 35.77235772357723,
+              "score": 33.009708737864074,
               "title": "National Conference of the American Association for Artificial Intelligence"
             }
           ],
@@ -4260,14 +4579,146 @@
             {
               "acronym": "AAAI",
               "rank": "A",
-              "score": 35.77235772357723,
+              "score": 33.009708737864074,
               "title": "National Conference of the American Association for Artificial Intelligence"
             }
           ],
           "ranking_source": "ERA2010"
         }
       ],
-      "summary": "AAAI (aaai-534c) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
+      "summary": "AAAI (aaai) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
+    },
+    {
+      "id": "3c6410efd67f",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: aaai-d10f\n  ranking:\n    ICORE2026: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2023: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2021: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2020: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2018: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2017: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2014: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2013: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2008: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    ERA2010: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none",
+      "ranking_sources": [
+        "ICORE2026",
+        "CORE2023",
+        "CORE2021",
+        "CORE2020",
+        "CORE2018",
+        "CORE2017",
+        "CORE2014",
+        "CORE2013",
+        "CORE2008",
+        "ERA2010"
+      ],
+      "series_id": "aaai-d10f",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "AAAI",
+              "rank": "A*",
+              "score": 35.483870967741936,
+              "title": "National Conference of the American Association for Artificial Intelligence"
+            }
+          ],
+          "ranking_source": "ICORE2026"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "AAAI",
+              "rank": "A*",
+              "score": 35.483870967741936,
+              "title": "National Conference of the American Association for Artificial Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2023"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "AAAI",
+              "rank": "A*",
+              "score": 35.483870967741936,
+              "title": "National Conference of the American Association for Artificial Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2021"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "AAAI",
+              "rank": "A*",
+              "score": 35.483870967741936,
+              "title": "National Conference of the American Association for Artificial Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2020"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "AAAI",
+              "rank": "A*",
+              "score": 35.483870967741936,
+              "title": "National Conference of the American Association for Artificial Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2018"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "AAAI",
+              "rank": "A*",
+              "score": 35.483870967741936,
+              "title": "National Conference of the American Association for Artificial Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2017"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "AAAI",
+              "rank": "A*",
+              "score": 35.483870967741936,
+              "title": "National Conference of the American Association for Artificial Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2014"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "AAAI",
+              "rank": "A*",
+              "score": 35.483870967741936,
+              "title": "National Conference of the American Association for Artificial Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2013"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "AAAI",
+              "rank": "A*",
+              "score": 35.483870967741936,
+              "title": "National Conference of the American Association for Artificial Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2008"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "AAAI",
+              "rank": "A",
+              "score": 35.483870967741936,
+              "title": "National Conference of the American Association for Artificial Intelligence"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "AAAI (aaai-d10f) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
     },
     {
       "id": "744e32d79c5c",
@@ -4750,6 +5201,90 @@
       "summary": "AITC (aitc-45fb) in CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different"
     },
     {
+      "id": "7fac38eb98bb",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: ajcai\n  ranking:\n    CORE2018: {acronym: \"AI\", title: \"Australasian Joint Conference on Artificial Intelligence\"}\n    # or {acronym: \"AusAI\", title: \"Australian Joint Conference on Artificial Intelligence\"}\n    # or: none\n    CORE2017: {acronym: \"AI\", title: \"Australasian Joint Conference on Artificial Intelligence\"}\n    # or {acronym: \"AusAI\", title: \"Australian Joint Conference on Artificial Intelligence\"}\n    # or: none\n    CORE2014: {acronym: \"AI\", title: \"Australasian Joint Conference on Artificial Intelligence\"}\n    # or {acronym: \"AusAI\", title: \"Australian Joint Conference on Artificial Intelligence\"}\n    # or: none\n    CORE2013: {acronym: \"AI\", title: \"Australasian Joint Conference on Artificial Intelligence\"}\n    # or {acronym: \"AusAI\", title: \"Australian Joint Conference on Artificial Intelligence\"}\n    # or: none",
+      "ranking_sources": [
+        "CORE2018",
+        "CORE2017",
+        "CORE2014",
+        "CORE2013"
+      ],
+      "series_id": "ajcai",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "AI",
+              "rank": "Australasian",
+              "score": 95.72649572649573,
+              "title": "Australasian Joint Conference on Artificial Intelligence"
+            },
+            {
+              "acronym": "AusAI",
+              "rank": "Australasian",
+              "score": 93.91304347826087,
+              "title": "Australian Joint Conference on Artificial Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2018"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "AI",
+              "rank": "Australasian",
+              "score": 95.72649572649573,
+              "title": "Australasian Joint Conference on Artificial Intelligence"
+            },
+            {
+              "acronym": "AusAI",
+              "rank": "Australasian",
+              "score": 93.91304347826087,
+              "title": "Australian Joint Conference on Artificial Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2017"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "AI",
+              "rank": "Australasian",
+              "score": 95.72649572649573,
+              "title": "Australasian Joint Conference on Artificial Intelligence"
+            },
+            {
+              "acronym": "AusAI",
+              "rank": "Australasian",
+              "score": 93.91304347826087,
+              "title": "Australian Joint Conference on Artificial Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2014"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "AI",
+              "rank": "Australasian",
+              "score": 95.72649572649573,
+              "title": "Australasian Joint Conference on Artificial Intelligence"
+            },
+            {
+              "acronym": "AusAI",
+              "rank": "Australasian",
+              "score": 93.91304347826087,
+              "title": "Australian Joint Conference on Artificial Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2013"
+        }
+      ],
+      "summary": "AJCAI (ajcai) in CORE2018, CORE2017, CORE2014, CORE2013: two rows are almost equally close"
+    },
+    {
       "id": "12dca1d7ea9b",
       "kind": "rank_ambiguous",
       "new": false,
@@ -4982,6 +5517,138 @@
         }
       ],
       "summary": "CCA (cca) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different"
+    },
+    {
+      "id": "2abd4d88fe9d",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: ccs-67a4\n  ranking:\n    ICORE2026: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    CORE2023: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    CORE2021: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    CORE2020: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    CORE2018: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    CORE2017: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    CORE2014: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    CORE2013: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    CORE2008: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    ERA2010: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none",
+      "ranking_sources": [
+        "ICORE2026",
+        "CORE2023",
+        "CORE2021",
+        "CORE2020",
+        "CORE2018",
+        "CORE2017",
+        "CORE2014",
+        "CORE2013",
+        "CORE2008",
+        "ERA2010"
+      ],
+      "series_id": "ccs-67a4",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "CCS",
+              "rank": "A*",
+              "score": 53.73134328358209,
+              "title": "ACM Conference on Computer and Communications Security"
+            }
+          ],
+          "ranking_source": "ICORE2026"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "CCS",
+              "rank": "A*",
+              "score": 53.73134328358209,
+              "title": "ACM Conference on Computer and Communications Security"
+            }
+          ],
+          "ranking_source": "CORE2023"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "CCS",
+              "rank": "A*",
+              "score": 53.73134328358209,
+              "title": "ACM Conference on Computer and Communications Security"
+            }
+          ],
+          "ranking_source": "CORE2021"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "CCS",
+              "rank": "A*",
+              "score": 53.73134328358209,
+              "title": "ACM Conference on Computer and Communications Security"
+            }
+          ],
+          "ranking_source": "CORE2020"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "CCS",
+              "rank": "A*",
+              "score": 53.73134328358209,
+              "title": "ACM Conference on Computer and Communications Security"
+            }
+          ],
+          "ranking_source": "CORE2018"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "CCS",
+              "rank": "A*",
+              "score": 53.73134328358209,
+              "title": "ACM Conference on Computer and Communications Security"
+            }
+          ],
+          "ranking_source": "CORE2017"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "CCS",
+              "rank": "A*",
+              "score": 53.73134328358209,
+              "title": "ACM Conference on Computer and Communications Security"
+            }
+          ],
+          "ranking_source": "CORE2014"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "CCS",
+              "rank": "A*",
+              "score": 53.73134328358209,
+              "title": "ACM Conference on Computer and Communications Security"
+            }
+          ],
+          "ranking_source": "CORE2013"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "CCS",
+              "rank": "A*",
+              "score": 53.73134328358209,
+              "title": "ACM Conference on Computer and Communications Security"
+            }
+          ],
+          "ranking_source": "CORE2008"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "CCS",
+              "rank": "A",
+              "score": 53.73134328358209,
+              "title": "ACM Conference on Computer and Communications Security"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "CCS (ccs-67a4) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
     },
     {
       "id": "1c49b2b61abd",
@@ -5234,6 +5901,78 @@
         }
       ],
       "summary": "CSF (csf) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different"
+    },
+    {
+      "id": "6bef5c0df05f",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: codata\n  ranking:\n    CORE2018: {acronym: \"CODATA\", title: \"Committee on Data for Science and Technology\"}\n    # or: none\n    CORE2017: {acronym: \"CODATA\", title: \"Committee on Data for Science and Technology\"}\n    # or: none\n    CORE2014: {acronym: \"CODATA\", title: \"Committee on Data for Science and Technology\"}\n    # or: none\n    CORE2013: {acronym: \"CODATA\", title: \"Committee on Data for Science and Technology\"}\n    # or: none\n    ERA2010: {acronym: \"CODATA\", title: \"Committee on Data for Science and Technology\"}\n    # or: none",
+      "ranking_sources": [
+        "CORE2018",
+        "CORE2017",
+        "CORE2014",
+        "CORE2013",
+        "ERA2010"
+      ],
+      "series_id": "codata",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "CODATA",
+              "rank": "C",
+              "score": 39.682539682539684,
+              "title": "Committee on Data for Science and Technology"
+            }
+          ],
+          "ranking_source": "CORE2018"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "CODATA",
+              "rank": "C",
+              "score": 39.682539682539684,
+              "title": "Committee on Data for Science and Technology"
+            }
+          ],
+          "ranking_source": "CORE2017"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "CODATA",
+              "rank": "C",
+              "score": 39.682539682539684,
+              "title": "Committee on Data for Science and Technology"
+            }
+          ],
+          "ranking_source": "CORE2014"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "CODATA",
+              "rank": "C",
+              "score": 39.682539682539684,
+              "title": "Committee on Data for Science and Technology"
+            }
+          ],
+          "ranking_source": "CORE2013"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "CODATA",
+              "rank": "C",
+              "score": 39.682539682539684,
+              "title": "Committee on Data for Science and Technology"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "CoData (codata) in CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different"
     },
     {
       "id": "8b4b121dc851",
@@ -5612,6 +6351,138 @@
         }
       ],
       "summary": "EACL (eacl-01b2) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
+    },
+    {
+      "id": "b71ae0ce3bdb",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: eccv\n  ranking:\n    ICORE2026: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    CORE2023: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    CORE2021: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    CORE2020: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    CORE2018: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    CORE2017: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    CORE2014: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    CORE2013: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    CORE2008: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none\n    ERA2010: {acronym: \"ECCV\", title: \"European Conference on Computer Vision\"}\n    # or: none",
+      "ranking_sources": [
+        "ICORE2026",
+        "CORE2023",
+        "CORE2021",
+        "CORE2020",
+        "CORE2018",
+        "CORE2017",
+        "CORE2014",
+        "CORE2013",
+        "CORE2008",
+        "ERA2010"
+      ],
+      "series_id": "eccv",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A*",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "ICORE2026"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A*",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "CORE2023"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A*",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "CORE2021"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "CORE2020"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "CORE2018"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "CORE2017"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "CORE2014"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "CORE2013"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "CORE2008"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ECCV",
+              "rank": "A",
+              "score": 39.175257731958766,
+              "title": "European Conference on Computer Vision"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "ECCV (eccv) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
     },
     {
       "id": "2cae55b1aa9f",
@@ -6308,6 +7179,246 @@
         }
       ],
       "summary": "ICCSA (iccsa) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013: several rows share the acronym and no title is close enough"
+    },
+    {
+      "id": "b83589d2b6c4",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: icis\n  ranking:\n    ICORE2026: {acronym: \"ICIS\", title: \"IEEE/ACIS International Conference on Computer and Information Science\"}\n    # or: none\n    CORE2023: {acronym: \"ICIS\", title: \"IEEE/ACIS International Conference on Computer and Information Science\"}\n    # or: none\n    CORE2021: {acronym: \"ICIS\", title: \"IEEE/ACIS International Conference on Computer and Information Science\"}\n    # or: none\n    CORE2020: {acronym: \"ICIS\", title: \"IEEE/ACIS International Conference on Computer and Information Science\"}\n    # or: none\n    CORE2018: {acronym: \"ICIS\", title: \"IEEE/ACIS International Conference on Computer and Information Science\"}\n    # or {acronym: \"ICIS\", title: \"International Conference on Interaction Sciences: Information Technology, Culture and Human\"}\n    # or {acronym: \"ICIS\", title: \"International Conference on Information Systems\"}\n    # or: none\n    CORE2017: {acronym: \"ICIS\", title: \"IEEE/ACIS International Conference on Computer and Information Science\"}\n    # or {acronym: \"ICIS\", title: \"International Conference on Interaction Sciences: Information Technology, Culture and Human\"}\n    # or {acronym: \"ICIS\", title: \"International Conference on Information Systems\"}\n    # or: none\n    CORE2014: {acronym: \"ICIS\", title: \"IEEE/ACIS International Conference on Computer and Information Science\"}\n    # or {acronym: \"ICIS\", title: \"International Conference on Interaction Sciences: Information Technology, Culture and Human\"}\n    # or {acronym: \"ICIS\", title: \"International Conference on Information Systems\"}\n    # or: none\n    CORE2013: {acronym: \"ICIS\", title: \"IEEE/ACIS International Conference on Computer and Information Science\"}\n    # or {acronym: \"ICIS\", title: \"International Conference on Interaction Sciences: Information Technology, Culture and Human\"}\n    # or {acronym: \"ICIS\", title: \"International Conference on Information Systems\"}\n    # or: none\n    CORE2008: {acronym: \"ICIS\", title: \"International Conference on Information Systems\"}\n    # or: none\n    ERA2010: {acronym: \"ICIS\", title: \"IEEE/ACIS International Conference on Computer and Information Science\"}\n    # or {acronym: \"ICIS\", title: \"International Conference on Interaction Sciences: Information Technology, Culture and Human\"}\n    # or {acronym: \"ICIS\", title: \"International Conference on Information Systems\"}\n    # or: none",
+      "ranking_sources": [
+        "ICORE2026",
+        "CORE2023",
+        "CORE2021",
+        "CORE2020",
+        "CORE2018",
+        "CORE2017",
+        "CORE2014",
+        "CORE2013",
+        "CORE2008",
+        "ERA2010"
+      ],
+      "series_id": "icis",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "ICIS",
+              "rank": "C",
+              "score": 41.37931034482759,
+              "title": "IEEE/ACIS International Conference on Computer and Information Science"
+            }
+          ],
+          "ranking_source": "ICORE2026"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICIS",
+              "rank": "C",
+              "score": 41.37931034482759,
+              "title": "IEEE/ACIS International Conference on Computer and Information Science"
+            }
+          ],
+          "ranking_source": "CORE2023"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICIS",
+              "rank": "C",
+              "score": 41.37931034482759,
+              "title": "IEEE/ACIS International Conference on Computer and Information Science"
+            }
+          ],
+          "ranking_source": "CORE2021"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICIS",
+              "rank": "C",
+              "score": 41.37931034482759,
+              "title": "IEEE/ACIS International Conference on Computer and Information Science"
+            }
+          ],
+          "ranking_source": "CORE2020"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICIS",
+              "rank": "C",
+              "score": 41.37931034482759,
+              "title": "IEEE/ACIS International Conference on Computer and Information Science"
+            },
+            {
+              "acronym": "ICIS",
+              "rank": "C",
+              "score": 37.34939759036145,
+              "title": "International Conference on Interaction Sciences: Information Technology, Culture and Human"
+            },
+            {
+              "acronym": "ICIS",
+              "rank": "A*",
+              "score": 36.0655737704918,
+              "title": "International Conference on Information Systems"
+            }
+          ],
+          "ranking_source": "CORE2018"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICIS",
+              "rank": "C",
+              "score": 41.37931034482759,
+              "title": "IEEE/ACIS International Conference on Computer and Information Science"
+            },
+            {
+              "acronym": "ICIS",
+              "rank": "C",
+              "score": 37.34939759036145,
+              "title": "International Conference on Interaction Sciences: Information Technology, Culture and Human"
+            },
+            {
+              "acronym": "ICIS",
+              "rank": "A*",
+              "score": 36.0655737704918,
+              "title": "International Conference on Information Systems"
+            }
+          ],
+          "ranking_source": "CORE2017"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICIS",
+              "rank": "C",
+              "score": 41.37931034482759,
+              "title": "IEEE/ACIS International Conference on Computer and Information Science"
+            },
+            {
+              "acronym": "ICIS",
+              "rank": "C",
+              "score": 37.34939759036145,
+              "title": "International Conference on Interaction Sciences: Information Technology, Culture and Human"
+            },
+            {
+              "acronym": "ICIS",
+              "rank": "A*",
+              "score": 36.0655737704918,
+              "title": "International Conference on Information Systems"
+            }
+          ],
+          "ranking_source": "CORE2014"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICIS",
+              "rank": "C",
+              "score": 41.37931034482759,
+              "title": "IEEE/ACIS International Conference on Computer and Information Science"
+            },
+            {
+              "acronym": "ICIS",
+              "rank": "C",
+              "score": 37.34939759036145,
+              "title": "International Conference on Interaction Sciences: Information Technology, Culture and Human"
+            },
+            {
+              "acronym": "ICIS",
+              "rank": "A*",
+              "score": 36.0655737704918,
+              "title": "International Conference on Information Systems"
+            }
+          ],
+          "ranking_source": "CORE2013"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICIS",
+              "rank": "A*",
+              "score": 36.0655737704918,
+              "title": "International Conference on Information Systems"
+            }
+          ],
+          "ranking_source": "CORE2008"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICIS",
+              "rank": "C",
+              "score": 41.37931034482759,
+              "title": "IEEE/ACIS International Conference on Computer and Information Science"
+            },
+            {
+              "acronym": "ICIS",
+              "rank": "C",
+              "score": 37.34939759036145,
+              "title": "International Conference on Interaction Sciences: Information Technology, Culture and Human"
+            },
+            {
+              "acronym": "ICIS",
+              "rank": "A",
+              "score": 36.0655737704918,
+              "title": "International Conference on Information Systems"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "ICIS (icis) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
+    },
+    {
+      "id": "8c170635ae47",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: iclr\n  ranking:\n    ICORE2026: {acronym: \"ICLR\", title: \"International Conference on Learning Representations\"}\n    # or: none\n    CORE2023: {acronym: \"ICLR\", title: \"International Conference on Learning Representations\"}\n    # or: none\n    CORE2021: {acronym: \"ICLR\", title: \"International Conference on Learning Representations\"}\n    # or: none",
+      "ranking_sources": [
+        "ICORE2026",
+        "CORE2023",
+        "CORE2021"
+      ],
+      "series_id": "iclr",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "ICLR",
+              "rank": "A*",
+              "score": 29.213483146067418,
+              "title": "International Conference on Learning Representations"
+            }
+          ],
+          "ranking_source": "ICORE2026"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICLR",
+              "rank": "A*",
+              "score": 29.213483146067418,
+              "title": "International Conference on Learning Representations"
+            }
+          ],
+          "ranking_source": "CORE2023"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICLR",
+              "rank": "A*",
+              "score": 29.213483146067418,
+              "title": "International Conference on Learning Representations"
+            }
+          ],
+          "ranking_source": "CORE2021"
+        }
+      ],
+      "summary": "ICLR (iclr) in ICORE2026, CORE2023, CORE2021: the acronym matches but the titles are very different"
     },
     {
       "id": "a0c0a942b330",
@@ -7120,6 +8231,606 @@
       "summary": "JCIS (jcis) in CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
     },
     {
+      "id": "512ec90eb97b",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: miccai-3497\n  ranking:\n    ICORE2026: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2023: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2021: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2020: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2018: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2017: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2014: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2013: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    ERA2010: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none",
+      "ranking_sources": [
+        "ICORE2026",
+        "CORE2023",
+        "CORE2021",
+        "CORE2020",
+        "CORE2018",
+        "CORE2017",
+        "CORE2014",
+        "CORE2013",
+        "ERA2010"
+      ],
+      "series_id": "miccai-3497",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 29.629629629629633,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "ICORE2026"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 29.629629629629633,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2023"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 29.629629629629633,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2021"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 29.629629629629633,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2020"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 29.629629629629633,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2018"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 29.629629629629633,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2017"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 29.629629629629633,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2014"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 29.629629629629633,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2013"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 29.629629629629633,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "MICCAI (miccai-3497) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different"
+    },
+    {
+      "id": "f07d2b7bdab0",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: miccai-51c3\n  ranking:\n    ICORE2026: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2023: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2021: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2020: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2018: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2017: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2014: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2013: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    ERA2010: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none",
+      "ranking_sources": [
+        "ICORE2026",
+        "CORE2023",
+        "CORE2021",
+        "CORE2020",
+        "CORE2018",
+        "CORE2017",
+        "CORE2014",
+        "CORE2013",
+        "ERA2010"
+      ],
+      "series_id": "miccai-51c3",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.5,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "ICORE2026"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.5,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2023"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.5,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2021"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.5,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2020"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.5,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2018"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.5,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2017"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.5,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2014"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.5,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2013"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.5,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "MICCAI (miccai-51c3) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different"
+    },
+    {
+      "id": "624b6406587b",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: miccai-5aaf\n  ranking:\n    ICORE2026: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2023: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2021: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2020: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2018: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2017: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2014: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2013: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    ERA2010: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none",
+      "ranking_sources": [
+        "ICORE2026",
+        "CORE2023",
+        "CORE2021",
+        "CORE2020",
+        "CORE2018",
+        "CORE2017",
+        "CORE2014",
+        "CORE2013",
+        "ERA2010"
+      ],
+      "series_id": "miccai-5aaf",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 33.73493975903614,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "ICORE2026"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 33.73493975903614,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2023"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 33.73493975903614,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2021"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 33.73493975903614,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2020"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 33.73493975903614,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2018"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 33.73493975903614,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2017"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 33.73493975903614,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2014"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 33.73493975903614,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2013"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 33.73493975903614,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "MICCAI (miccai-5aaf) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different"
+    },
+    {
+      "id": "66ea01c31cf0",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: miccai-a24e\n  ranking:\n    ICORE2026: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2023: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2021: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2020: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2018: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2017: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2014: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2013: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    ERA2010: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none",
+      "ranking_sources": [
+        "ICORE2026",
+        "CORE2023",
+        "CORE2021",
+        "CORE2020",
+        "CORE2018",
+        "CORE2017",
+        "CORE2014",
+        "CORE2013",
+        "ERA2010"
+      ],
+      "series_id": "miccai-a24e",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 42.27642276422764,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "ICORE2026"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 42.27642276422764,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2023"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 42.27642276422764,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2021"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 42.27642276422764,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2020"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 42.27642276422764,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2018"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 42.27642276422764,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2017"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 42.27642276422764,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2014"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 42.27642276422764,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2013"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 42.27642276422764,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "MICCAI (miccai-a24e) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different"
+    },
+    {
+      "id": "1f41c5af6ad0",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: miccai-d9fc\n  ranking:\n    ICORE2026: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2023: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2021: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2020: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2018: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2017: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2014: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2013: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    ERA2010: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none",
+      "ranking_sources": [
+        "ICORE2026",
+        "CORE2023",
+        "CORE2021",
+        "CORE2020",
+        "CORE2018",
+        "CORE2017",
+        "CORE2014",
+        "CORE2013",
+        "ERA2010"
+      ],
+      "series_id": "miccai-d9fc",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.68115942028985,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "ICORE2026"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.68115942028985,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2023"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.68115942028985,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2021"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.68115942028985,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2020"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.68115942028985,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2018"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.68115942028985,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2017"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.68115942028985,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2014"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.68115942028985,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "CORE2013"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "MICCAI",
+              "rank": "A",
+              "score": 37.68115942028985,
+              "title": "Medical Image Computing and Computer-Assisted Intervention"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "MICCAI (miccai-d9fc) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different"
+    },
+    {
       "id": "8d5c39b7ba5a",
       "kind": "rank_ambiguous",
       "new": false,
@@ -7466,6 +9177,138 @@
         }
       ],
       "summary": "NLDB (nldb) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
+    },
+    {
+      "id": "4bad42fa170b",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: neurips\n  ranking:\n    ICORE2026: {acronym: \"NeurIPS\", title: \"Advances in Neural Information Processing Systems (was NIPS)\"}\n    # or: none\n    CORE2023: {acronym: \"NeurIPS\", title: \"Advances in Neural Information Processing Systems (was NIPS)\"}\n    # or: none\n    CORE2021: {acronym: \"NeurIPS\", title: \"Advances in Neural Information Processing Systems (was NIPS)\"}\n    # or: none\n    CORE2020: {acronym: \"NeurIPS\", title: \"Advances in Neural Information Processing Systems (was NIPS)\"}\n    # or: none\n    CORE2018: {acronym: \"NeurIPS\", title: \"Advances in Neural Information Processing Systems (was NIPS)\"}\n    # or: none\n    CORE2017: {acronym: \"NeurIPS\", title: \"Advances in Neural Information Processing Systems (was NIPS)\"}\n    # or: none\n    CORE2014: {acronym: \"NeurIPS\", title: \"Advances in Neural Information Processing Systems (was NIPS)\"}\n    # or: none\n    CORE2013: {acronym: \"NeurIPS\", title: \"Advances in Neural Information Processing Systems (was NIPS)\"}\n    # or: none\n    CORE2008: {acronym: \"NeurIPS\", title: \"Advances in Neural Information Processing Systems (was NIPS)\"}\n    # or: none\n    ERA2010: {acronym: \"NeurIPS\", title: \"Advances in Neural Information Processing Systems (was NIPS)\"}\n    # or: none",
+      "ranking_sources": [
+        "ICORE2026",
+        "CORE2023",
+        "CORE2021",
+        "CORE2020",
+        "CORE2018",
+        "CORE2017",
+        "CORE2014",
+        "CORE2013",
+        "CORE2008",
+        "ERA2010"
+      ],
+      "series_id": "neurips",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "NeurIPS",
+              "rank": "A*",
+              "score": 40.4040404040404,
+              "title": "Advances in Neural Information Processing Systems (was NIPS)"
+            }
+          ],
+          "ranking_source": "ICORE2026"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "NeurIPS",
+              "rank": "A*",
+              "score": 40.4040404040404,
+              "title": "Advances in Neural Information Processing Systems (was NIPS)"
+            }
+          ],
+          "ranking_source": "CORE2023"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "NeurIPS",
+              "rank": "A*",
+              "score": 40.4040404040404,
+              "title": "Advances in Neural Information Processing Systems (was NIPS)"
+            }
+          ],
+          "ranking_source": "CORE2021"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "NeurIPS",
+              "rank": "A*",
+              "score": 40.4040404040404,
+              "title": "Advances in Neural Information Processing Systems (was NIPS)"
+            }
+          ],
+          "ranking_source": "CORE2020"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "NeurIPS",
+              "rank": "A*",
+              "score": 40.4040404040404,
+              "title": "Advances in Neural Information Processing Systems (was NIPS)"
+            }
+          ],
+          "ranking_source": "CORE2018"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "NeurIPS",
+              "rank": "A*",
+              "score": 40.4040404040404,
+              "title": "Advances in Neural Information Processing Systems (was NIPS)"
+            }
+          ],
+          "ranking_source": "CORE2017"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "NeurIPS",
+              "rank": "A*",
+              "score": 40.4040404040404,
+              "title": "Advances in Neural Information Processing Systems (was NIPS)"
+            }
+          ],
+          "ranking_source": "CORE2014"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "NeurIPS",
+              "rank": "A*",
+              "score": 40.4040404040404,
+              "title": "Advances in Neural Information Processing Systems (was NIPS)"
+            }
+          ],
+          "ranking_source": "CORE2013"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "NeurIPS",
+              "rank": "A*",
+              "score": 40.4040404040404,
+              "title": "Advances in Neural Information Processing Systems (was NIPS)"
+            }
+          ],
+          "ranking_source": "CORE2008"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "NeurIPS",
+              "rank": "A",
+              "score": 40.4040404040404,
+              "title": "Advances in Neural Information Processing Systems (was NIPS)"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "NeurIPS (neurips) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
     },
     {
       "id": "7321005479db",
@@ -8056,7 +9899,7 @@
     {
       "editions": [
         "bis-2026",
-        "miccai-2026",
+        "miccai-51c3-2026",
         "www-5e87-2026",
         "webandthecity-2027",
         "turc-2026",
@@ -10311,6 +12154,19 @@
       "summary": "Source topic \"wireless sensor networks\" has no mapping (1 editions)"
     },
     {
+      "edition_id": "aaai-d10f-2027",
+      "id": "77eca531752e",
+      "kind": "topics_unknown",
+      "name": "2nd Streaming Continual Learning AAAI Bridge 2027",
+      "new": true,
+      "override_yaml": "- edition: aaai-d10f-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:AAAI.org/2027/Bridge/StreamingCL"
+      ],
+      "summary": "aaai-d10f-2027: no topic for \"2nd Streaming Continual Learning AAAI Bridge 2027\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "acmme-2027",
       "id": "4d26cb1b89b1",
       "kind": "topics_unknown",
@@ -10340,6 +12196,19 @@
         "information management",
         "information technology"
       ]
+    },
+    {
+      "edition_id": "act-2027",
+      "id": "957adf33f9a7",
+      "kind": "topics_unknown",
+      "name": "Tenth International Conference on Applied Category Theory",
+      "new": true,
+      "override_yaml": "- edition: act-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:AppliedCategoryTheory.org/ACT/2027/Conference"
+      ],
+      "summary": "act-2027: no topic for \"Tenth International Conference on Applied Category Theory\"",
+      "unmapped": []
     },
     {
       "edition_id": "adcom-2027",
@@ -10512,7 +12381,8 @@
       "new": false,
       "override_yaml": "- edition: argage-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "openreview:ARGAGE/2027/Conference_Abstracts"
+        "openreview:ARGAGE/2027/Conference_Abstracts",
+        "openreview:ARGAGE/2027/Conference_Panels"
       ],
       "summary": "argage-2027: no topic for \"5th Argumentation & Language Conference \"Human Argumentation across Languages and Cultures\"\"",
       "unmapped": []
@@ -10528,6 +12398,19 @@
         "openreview:ifaamas.org/AAMAS/2027/Workshop/ASI"
       ],
       "summary": "asi-2027: no topic for \"The 8th International Workshop on Agents for Societal Impact\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "astad-2027",
+      "id": "9d25c72ad501",
+      "kind": "topics_unknown",
+      "name": "The 4th Workshop on Automated Spatial and Temporal Anomaly Detection (ASTAD)",
+      "new": true,
+      "override_yaml": "- edition: astad-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:AAAI.org/2027/Workshop/ASTAD"
+      ],
+      "summary": "astad-2027: no topic for \"The 4th Workshop on Automated Spatial and Temporal Anomaly Detection (ASTAD)\"",
       "unmapped": []
     },
     {
@@ -10567,6 +12450,19 @@
         "wikicfp:200097"
       ],
       "summary": "bioimaging-2027: no topic for \"14th International Conference on Bioimaging\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "calipose-2027",
+      "id": "364b3859ded5",
+      "kind": "topics_unknown",
+      "name": "2nd Camera Calibration and Pose Estimation Workshop",
+      "new": true,
+      "override_yaml": "- edition: calipose-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:thecvf.com/WACV/2027/Workshop/CALIPOSE"
+      ],
+      "summary": "calipose-2027: no topic for \"2nd Camera Calibration and Pose Estimation Workshop\"",
       "unmapped": []
     },
     {
@@ -10628,6 +12524,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "citi-2027",
+      "id": "a68ba16abd8f",
+      "kind": "topics_unknown",
+      "name": "12th International Conference on Technologies and Innovation",
+      "new": true,
+      "override_yaml": "- edition: citi-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:uagraria.edu.ec/CITI/2027/Conference"
+      ],
+      "summary": "citi-2027: no topic for \"12th International Conference on Technologies and Innovation\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "clic-2027",
       "id": "2fc214d1c729",
       "kind": "topics_unknown",
@@ -10638,6 +12547,19 @@
         "openreview:compression.cc/CLIC/2027/Challenge"
       ],
       "summary": "clic-2027: no topic for \"8th Challenge on Learned Image Compression\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "codata-2027",
+      "id": "35a4f5ef2828",
+      "kind": "topics_unknown",
+      "name": "Workshop on Tacit Data Work: Eliciting Expertise in Human-Agent Collaborative Data Work",
+      "new": true,
+      "override_yaml": "- edition: codata-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:ACM.org/CHI/2027/Workshop/CoData"
+      ],
+      "summary": "codata-2027: no topic for \"Workshop on Tacit Data Work: Eliciting Expertise in Human-Agent Collaborative Data Work\"",
       "unmapped": []
     },
     {
@@ -10698,6 +12620,20 @@
         "wikicfp:204859"
       ],
       "summary": "concepts-2027: no topic for \"4th International Joint Conference on Conceptual Knowledge Structures\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "coriataln-2027",
+      "id": "1a4c8b93ce06",
+      "kind": "topics_unknown",
+      "name": "22e Conférence en Recherche d’Information et Applications",
+      "new": true,
+      "override_yaml": "- edition: coriataln-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:CORIATALN/2027/CORIA_Track",
+        "openreview:CORIATALN/2027/TALN_Track"
+      ],
+      "summary": "coriataln-2027: no topic for \"22e Conférence en Recherche d’Information et Applications\"",
       "unmapped": []
     },
     {
@@ -10818,6 +12754,32 @@
       "unmapped": []
     },
     {
+      "edition_id": "dasip-2027",
+      "id": "11857d176e26",
+      "kind": "topics_unknown",
+      "name": "DASIP 2027 Workshop",
+      "new": true,
+      "override_yaml": "- edition: dasip-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:HiPEAC.net/2027/Workshop/DASIP"
+      ],
+      "summary": "dasip-2027: no topic for \"DASIP 2027 Workshop\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "data4vfm-2027",
+      "id": "bcd15ae02e34",
+      "kind": "topics_unknown",
+      "name": "Workshop on Data-Centric Learning for Visual and Multimodal Foundation Models",
+      "new": true,
+      "override_yaml": "- edition: data4vfm-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:thecvf.com/WACV/2027/Workshop/Data4VFM"
+      ],
+      "summary": "data4vfm-2027: no topic for \"Workshop on Data-Centric Learning for Visual and Multimodal Foundation Models\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "dental-2027",
       "id": "28e84bf5669f",
       "kind": "topics_unknown",
@@ -10829,6 +12791,19 @@
         "official:dental-2027"
       ],
       "summary": "dental-2027: no topic for \"12th Edition of International Conference on Dental Innovations and Technologies (Dental 2027)\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "dgfs-2027",
+      "id": "af068f924c24",
+      "kind": "topics_unknown",
+      "name": "CL 2027 Poster Session",
+      "new": true,
+      "override_yaml": "- edition: dgfs-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:DGfS.de/2027/Conference_Poster_Session"
+      ],
+      "summary": "dgfs-2027: no topic for \"CL 2027 Poster Session\"",
       "unmapped": []
     },
     {
@@ -10921,6 +12896,19 @@
         "edas:35751"
       ],
       "summary": "ebrc-2027: no topic for \"European Business Research Conference 2027\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "eca-2027",
+      "id": "aee0c9eff4da",
+      "kind": "topics_unknown",
+      "name": "European Conference on Argumentation 2027",
+      "new": true,
+      "override_yaml": "- edition: eca-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:ECA/2027/Conference"
+      ],
+      "summary": "eca-2027: no topic for \"European Conference on Argumentation 2027\"",
       "unmapped": []
     },
     {
@@ -11124,6 +13112,32 @@
       "unmapped": []
     },
     {
+      "edition_id": "fods-2027",
+      "id": "471e867c9ebc",
+      "kind": "topics_unknown",
+      "name": "Formal Diachronic Semantics 10",
+      "new": true,
+      "override_yaml": "- edition: fods-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:uni-konstanz.de/Universität_Konstanz/2027/FoDS"
+      ],
+      "summary": "fods-2027: no topic for \"Formal Diachronic Semantics 10\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "forc-2027",
+      "id": "7adaefe9824b",
+      "kind": "topics_unknown",
+      "name": "8th Annual Symposium on the Foundations of Responsible Computing",
+      "new": true,
+      "override_yaml": "- edition: forc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:responsiblecomputing.org/FORC/2027/Symposium"
+      ],
+      "summary": "forc-2027: no topic for \"8th Annual Symposium on the Foundations of Responsible Computing\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "fscagri-2027",
       "id": "a10732bc837e",
       "kind": "topics_unknown",
@@ -11178,6 +13192,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "gapbio-2027",
+      "id": "6d9d4ce42796",
+      "kind": "topics_unknown",
+      "name": "WACV2027 Workshop on Generative, Adversarial and Presentation Attacks in Biometrics",
+      "new": true,
+      "override_yaml": "- edition: gapbio-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:thecvf.com/WACV/2027/Workshop/GAPBIO"
+      ],
+      "summary": "gapbio-2027: no topic for \"WACV2027 Workshop on Generative, Adversarial and Presentation Attacks in Biometrics\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "gim-2027",
       "id": "3aeddbca4e84",
       "kind": "topics_unknown",
@@ -11227,6 +13254,19 @@
         "openreview:AAAI.org/2027/Workshop/Human-Centric_AgMS"
       ],
       "summary": "humancentricagms-2027: no topic for \"AAAI-27 Workshop on Human-Centric Agentic Mobility Services\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "humanspatialexperience-2027",
+      "id": "bdcab972bc9d",
+      "kind": "topics_unknown",
+      "name": "CHI 2027 Workshop on Embedding Human Spatial Experience in Architectural Design Tools",
+      "new": true,
+      "override_yaml": "- edition: humanspatialexperience-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:ACM.org/CHI/2027/Workshop/Human_Spatial_Experience"
+      ],
+      "summary": "humanspatialexperience-2027: no topic for \"CHI 2027 Workshop on Embedding Human Spatial Experience in Architectural Design Tools\"",
       "unmapped": []
     },
     {
@@ -11470,6 +13510,19 @@
         "openreview:ICICT.org/2027/Conference"
       ],
       "summary": "icict-2027: no topic for \"The 10th International Conference on Information and Computer Technologies\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icis-2026",
+      "id": "ffe6eee56bb5",
+      "kind": "topics_unknown",
+      "name": "ICIS 2026 Professional Development Workshop (PDW) on Autonomous Scholarship",
+      "new": true,
+      "override_yaml": "- edition: icis-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:aisnet.org/ICIS/2026/PDW/Autonomous_Scholarship"
+      ],
+      "summary": "icis-2026: no topic for \"ICIS 2026 Professional Development Workshop (PDW) on Autonomous Scholarship\"",
       "unmapped": []
     },
     {
@@ -11950,6 +14003,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "laut-2027",
+      "id": "b6f295cbab07",
+      "kind": "topics_unknown",
+      "name": "AAAI-27 Workshop on LLM Agents Under Threat in Cyberspace",
+      "new": true,
+      "override_yaml": "- edition: laut-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:AAAI.org/2027/Workshop/LAUT"
+      ],
+      "summary": "laut-2027: no topic for \"AAAI-27 Workshop on LLM Agents Under Threat in Cyberspace\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "lc4spelll-2027",
       "id": "5d097f3e8c24",
       "kind": "topics_unknown",
@@ -12055,6 +14121,32 @@
       "unmapped": []
     },
     {
+      "edition_id": "lvr-2027",
+      "id": "5fbc296e290b",
+      "kind": "topics_unknown",
+      "name": "WACV 2027 Workshop LVR",
+      "new": true,
+      "override_yaml": "- edition: lvr-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:thecvf.com/WACV/2027/Workshop/LVR"
+      ],
+      "summary": "lvr-2027: no topic for \"WACV 2027 Workshop LVR\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "makingsense-2027",
+      "id": "b6e1382845ce",
+      "kind": "topics_unknown",
+      "name": "AAAI-27 Workshop on Making Sense: Foundation Models for Multisensory Intelligence",
+      "new": true,
+      "override_yaml": "- edition: makingsense-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:AAAI.org/2027/Workshop/MakingSense"
+      ],
+      "summary": "makingsense-2027: no topic for \"AAAI-27 Workshop on Making Sense: Foundation Models for Multisensory Intelligence\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "mat-2026",
       "id": "5fca667ebcdd",
       "kind": "topics_unknown",
@@ -12096,6 +14188,71 @@
         "edas:35877"
       ],
       "summary": "mercon-2027: no topic for \"2027 Moratuwa Engineering Research Conference (MERCon)\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "metaagents-2026",
+      "id": "404cdc2bf85b",
+      "kind": "topics_unknown",
+      "name": "First Workshop on Meta Agents: Managing Agents that Manage Agents",
+      "new": true,
+      "override_yaml": "- edition: metaagents-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/Meta-Agents"
+      ],
+      "summary": "metaagents-2026: no topic for \"First Workshop on Meta Agents: Managing Agents that Manage Agents\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "miccai-3497-2026",
+      "id": "1fdf72fceac1",
+      "kind": "topics_unknown",
+      "name": "SynthOCT Challenge 2026",
+      "new": true,
+      "override_yaml": "- edition: miccai-3497-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:MICCAI.org/2026/Challenge/SynthOCT"
+      ],
+      "summary": "miccai-3497-2026: no topic for \"SynthOCT Challenge 2026\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "miccai-5aaf-2026",
+      "id": "b8e260d579f6",
+      "kind": "topics_unknown",
+      "name": "BraTS-GoAT: Segmentation Generalizability of Brain Tumor Sub-regions Across Tumors in Pre-operative MRI 2026",
+      "new": true,
+      "override_yaml": "- edition: miccai-5aaf-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:MICCAI.org/2026/Challenge/BraTS-GoAT"
+      ],
+      "summary": "miccai-5aaf-2026: no topic for \"BraTS-GoAT: Segmentation Generalizability of Brain Tumor Sub-regions Across Tumors in Pre-operative MRI 2026\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "miccai-a24e-2026",
+      "id": "addd408452ad",
+      "kind": "topics_unknown",
+      "name": "BraTS-Inpainting: Image synthesis (Inpainting) of brain tumor MRI",
+      "new": true,
+      "override_yaml": "- edition: miccai-a24e-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:MICCAI.org/2026/Challenge/BraTS-Inpainting"
+      ],
+      "summary": "miccai-a24e-2026: no topic for \"BraTS-Inpainting: Image synthesis (Inpainting) of brain tumor MRI\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "miccai-d9fc-2026",
+      "id": "126edd0bd297",
+      "kind": "topics_unknown",
+      "name": "BraTS 2026 Challenge: Assessing the Heterogeneous Histologic Landscape of Glioma",
+      "new": true,
+      "override_yaml": "- edition: miccai-d9fc-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:MICCAI.org/2026/Challenge/BraTS-Path"
+      ],
+      "summary": "miccai-d9fc-2026: no topic for \"BraTS 2026 Challenge: Assessing the Heterogeneous Histologic Landscape of Glioma\"",
       "unmapped": []
     },
     {
@@ -12161,6 +14318,19 @@
         "wikicfp:204318"
       ],
       "summary": "morevms-2027: no topic for \"11th Workshop on Virtual Machines and Language Implementations\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "musiml-1856-2026",
+      "id": "cec57530e45b",
+      "kind": "topics_unknown",
+      "name": "The 7th Muslims in ML (MusIML) Workshop at NeurIPS 2026",
+      "new": true,
+      "override_yaml": "- edition: musiml-1856-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/MusIML"
+      ],
+      "summary": "musiml-1856-2026: no topic for \"The 7th Muslims in ML (MusIML) Workshop at NeurIPS 2026\"",
       "unmapped": []
     },
     {
@@ -12242,6 +14412,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "nemo-fffd-2026",
+      "id": "9181b0406e36",
+      "kind": "topics_unknown",
+      "name": "Neuro-Symbolic Embodied Intelligence",
+      "new": true,
+      "override_yaml": "- edition: nemo-fffd-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/NEmo"
+      ],
+      "summary": "nemo-fffd-2026: no topic for \"Neuro-Symbolic Embodied Intelligence\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "ner-2027",
       "id": "9e4c9ea99fd1",
       "kind": "topics_unknown",
@@ -12252,6 +14435,45 @@
         "openreview:IEEE.org/EMBS/NER/2027/Abstracts"
       ],
       "summary": "ner-2027: no topic for \"IEEE EMBS NER 2027 Abstracts\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "neuralartifacts-2026",
+      "id": "6617a02ab1c9",
+      "kind": "topics_unknown",
+      "name": "Neural Network Artifacts as a New Data Modality",
+      "new": true,
+      "override_yaml": "- edition: neuralartifacts-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/NeuralArtifacts"
+      ],
+      "summary": "neuralartifacts-2026: no topic for \"Neural Network Artifacts as a New Data Modality\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "neurrepsextendedabstracts-2026",
+      "id": "1662adf3498b",
+      "kind": "topics_unknown",
+      "name": "NeurIPS 2026 Workshop on Symmetry and Geometry in Neural Representations (Extended Abstract Track)",
+      "new": true,
+      "override_yaml": "- edition: neurrepsextendedabstracts-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/NeurReps_Extended_Abstracts"
+      ],
+      "summary": "neurrepsextendedabstracts-2026: no topic for \"NeurIPS 2026 Workshop on Symmetry and Geometry in Neural Representations (Extended Abstract Track)\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "neurrepsproceedings-2026",
+      "id": "8252a1c616c2",
+      "kind": "topics_unknown",
+      "name": "NeurIPS 2026 Workshop on Symmetry and Geometry in Neural Representations (Proceedings Track)",
+      "new": true,
+      "override_yaml": "- edition: neurrepsproceedings-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/NeurReps_Proceedings"
+      ],
+      "summary": "neurrepsproceedings-2026: no topic for \"NeurIPS 2026 Workshop on Symmetry and Geometry in Neural Representations (Proceedings Track)\"",
       "unmapped": []
     },
     {
@@ -12308,6 +14530,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "odi-2026",
+      "id": "217bf48e34e1",
+      "kind": "topics_unknown",
+      "name": "On-Device Intelligence: Foundation Models under Real-World Constraints",
+      "new": true,
+      "override_yaml": "- edition: odi-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/ODI"
+      ],
+      "summary": "odi-2026: no topic for \"On-Device Intelligence: Foundation Models under Real-World Constraints\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "oid-2027",
       "id": "b8e226d11b25",
       "kind": "topics_unknown",
@@ -12360,6 +14595,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "physunderstand-2026",
+      "id": "aa2b2f091692",
+      "kind": "topics_unknown",
+      "name": "NeurIPS 2026 Workshop on Physical Understanding for Decision-Making: Bridging Foundation Models and Reliable Agents",
+      "new": true,
+      "override_yaml": "- edition: physunderstand-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/PhysUnderstand"
+      ],
+      "summary": "physunderstand-2026: no topic for \"NeurIPS 2026 Workshop on Physical Understanding for Decision-Making: Bridging Foundation Models and Reliable Agents\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "plc51-2027",
       "id": "0ebed38ec7a1",
       "kind": "topics_unknown",
@@ -12370,6 +14618,32 @@
         "openreview:UPENN.edu/PLC/2027/Conference"
       ],
       "summary": "plc51-2027: no topic for \"The 51st Penn Linguistics Conference\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "pretopostneurips-2026",
+      "id": "4af8a396797b",
+      "kind": "topics_unknown",
+      "name": "NeurIPS 2026 Workshop: Transitioning from Pre-Training to Post-Training",
+      "new": true,
+      "override_yaml": "- edition: pretopostneurips-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/Pre-to-Post"
+      ],
+      "summary": "pretopostneurips-2026: no topic for \"NeurIPS 2026 Workshop: Transitioning from Pre-Training to Post-Training\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "prigmneurips-2026",
+      "id": "adf80694e388",
+      "kind": "topics_unknown",
+      "name": "NeurIPS 2026 Workshop on Principles of Generative Modeling (PriGM)",
+      "new": true,
+      "override_yaml": "- edition: prigmneurips-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/PriGM"
+      ],
+      "summary": "prigmneurips-2026: no topic for \"NeurIPS 2026 Workshop on Principles of Generative Modeling (PriGM)\"",
       "unmapped": []
     },
     {
@@ -12396,6 +14670,19 @@
         "openreview:Protolang/2027/Conference"
       ],
       "summary": "protolang-2027: no topic for \"Protolang 2027\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "pta-2026",
+      "id": "345e0a424429",
+      "kind": "topics_unknown",
+      "name": "From Pretrained Representations to Acting Agents",
+      "new": true,
+      "override_yaml": "- edition: pta-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/PTA"
+      ],
+      "summary": "pta-2026: no topic for \"From Pretrained Representations to Acting Agents\"",
       "unmapped": []
     },
     {
@@ -12483,6 +14770,19 @@
       ]
     },
     {
+      "edition_id": "rpsworkshop-2026",
+      "id": "de861a4a41fa",
+      "kind": "topics_unknown",
+      "name": "Representations for the Physical Sciences Workshop @ NeurIPS 2026",
+      "new": true,
+      "override_yaml": "- edition: rpsworkshop-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:NeurIPS.cc/2026/Workshop/RPS"
+      ],
+      "summary": "rpsworkshop-2026: no topic for \"Representations for the Physical Sciences Workshop @ NeurIPS 2026\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "rrrr-2027",
       "id": "54b2a20ad45f",
       "kind": "topics_unknown",
@@ -12525,6 +14825,19 @@
         "electrical engineering",
         "power electronics"
       ]
+    },
+    {
+      "edition_id": "rws-2027",
+      "id": "6651ba320c5a",
+      "kind": "topics_unknown",
+      "name": "Real World Surveillance: Applications and Challenges, 7th",
+      "new": true,
+      "override_yaml": "- edition: rws-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:thecvf.com/WACV/2027/Workshop/RWS"
+      ],
+      "summary": "rws-2027: no topic for \"Real World Surveillance: Applications and Challenges, 7th\"",
+      "unmapped": []
     },
     {
       "edition_id": "safeprocess-2027",
@@ -12752,6 +15065,19 @@
         "edas:36064"
       ],
       "summary": "siet-2027: no topic for \"2027 International Conference on Sustainable Information Engineering and Technology (SIET)\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "signalwacv-2027",
+      "id": "d33eb6029185",
+      "kind": "topics_unknown",
+      "name": "SIGNAL: Source-Integrated Generative-content Attribution and Labeling",
+      "new": true,
+      "override_yaml": "- edition: signalwacv-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:thecvf.com/WACV/2027/Workshop/SIGNAL"
+      ],
+      "summary": "signalwacv-2027: no topic for \"SIGNAL: Source-Integrated Generative-content Attribution and Labeling\"",
       "unmapped": []
     },
     {
@@ -13149,6 +15475,32 @@
       "unmapped": []
     },
     {
+      "edition_id": "unimug-2027",
+      "id": "dc0cad8a9203",
+      "kind": "topics_unknown",
+      "name": "First Workshop on Visual Storytelling with Unified Multimodal Understanding and Generation",
+      "new": true,
+      "override_yaml": "- edition: unimug-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:thecvf.com/WACV/2027/Workshop/UniMUG"
+      ],
+      "summary": "unimug-2027: no topic for \"First Workshop on Visual Storytelling with Unified Multimodal Understanding and Generation\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "urbanstate-2027",
+      "id": "ed2762bdc6ea",
+      "kind": "topics_unknown",
+      "name": "Multimodal Urban Sensing and Representation for Autonomous Mobility",
+      "new": true,
+      "override_yaml": "- edition: urbanstate-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:thecvf.com/WACV/2027/Workshop/UrbanState"
+      ],
+      "summary": "urbanstate-2027: no topic for \"Multimodal Urban Sensing and Representation for Autonomous Mobility\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "viperc-2027",
       "id": "432c577adbf3",
       "kind": "topics_unknown",
@@ -13185,6 +15537,19 @@
         "openreview:coling-iccl.org/COLING/2027/Workshop/WASSA"
       ],
       "summary": "wassa-2027: no topic for \"16th Workshop on Computational Approaches to Subjectivity, Sentiment & Social Media Analysis\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "wastevision-2027",
+      "id": "f3dc5e65a5dc",
+      "kind": "topics_unknown",
+      "name": "2nd International Workshop on Smart Waste Monitoring (WasteVision 2027)",
+      "new": true,
+      "override_yaml": "- edition: wastevision-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:thecvf.com/WACV/2027/Workshop/WasteVision"
+      ],
+      "summary": "wastevision-2027: no topic for \"2nd International Workshop on Smart Waste Monitoring (WasteVision 2027)\"",
       "unmapped": []
     },
     {
@@ -13251,6 +15616,19 @@
         "wikicfp:203963"
       ],
       "summary": "winfc-2027: no topic for \"Women in Forensic Computing Workshop and Bootcamp\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "wmac-2027",
+      "id": "c885a4a8867a",
+      "kind": "topics_unknown",
+      "name": "AAAI-27 Workshop on Measuring Collective Intelligence in Agentic Systems",
+      "new": true,
+      "override_yaml": "- edition: wmac-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:AAAI.org/2027/Workshop/WMAC"
+      ],
+      "summary": "wmac-2027: no topic for \"AAAI-27 Workshop on Measuring Collective Intelligence in Agentic Systems\"",
       "unmapped": []
     },
     {
