@@ -28,6 +28,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Probe EDAS feed
+        run: |
+          curl -sS -L -m 30 --retry 3 --retry-delay 10 -o feed.xml -D headers.txt -w "%{http_code}\n" \
+            -A "Mozilla/5.0 (compatible; CFPTracker/1.0; +https://github.com/DoHaiSon/cfp)" \
+            https://edas.info/rssConferences.php || true
+          head -n 20 headers.txt
+          head -c 300 feed.xml
+          echo
+          rm -f feed.xml headers.txt
       - name: Download feed
         run: |
           set -uo pipefail
@@ -35,7 +44,7 @@ jobs:
           mkdir -p data/raw/edas/rss
           target="data/raw/edas/rss/${day}.xml"
           code=$(curl -sSL --retry 3 --retry-delay 10 --max-time 60 \
-            -A "cfp-tracker/1.0 (+https://github.com/${GITHUB_REPOSITORY})" \
+            -A "Mozilla/5.0 (compatible; CFPTracker/1.0; +https://github.com/DoHaiSon/cfp)" \
             -H "Accept: application/rss+xml, application/xml;q=0.9, */*;q=0.8" \
             -H "Accept-Language: en-US,en;q=0.9" \
             -D /tmp/headers.txt -o "$target" -w '%{http_code}' https://edas.info/rssConferences.php)
