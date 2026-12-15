@@ -1,8 +1,8 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-15T21:18:45Z",
+ "data_generated_at": "2026-12-15T21:54:44Z",
  "year": 2026,
- "editions": 2357,
+ "editions": 2342,
  "errors": 0,
  "errors_hidden_or_flagged": 8,
  "warnings": 114,
@@ -154,8 +154,8 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 89,
-   "open": 85,
+   "count": 88,
+   "open": 84,
    "items": [
     {
      "id": "act-2027",
@@ -194,15 +194,15 @@
      "status": "unknown"
     },
     {
+     "id": "camsap-2027",
+     "status": "unknown"
+    },
+    {
      "id": "ccn-2027",
      "status": "unknown"
     },
     {
      "id": "ceu-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "chum-2027",
      "status": "unknown"
     },
     {
@@ -348,10 +348,6 @@
     },
     {
      "id": "multilll-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "naacl-c4ea-2027",
      "status": "unknown"
     },
     {
@@ -522,8 +518,8 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 25,
-   "open": 25,
+   "count": 26,
+   "open": 26,
    "items": [
     {
      "id": "aiih-2027",
@@ -546,19 +542,24 @@
      "status": "ambiguous"
     },
     {
+     "id": "fasal-2027",
+     "location": "UMass Amherst",
+     "status": "unknown"
+    },
+    {
      "id": "fc-2026",
      "location": "St. Kitts",
+     "status": "unknown"
+    },
+    {
+     "id": "fods-2027",
+     "location": "University of Konstanz",
      "status": "unknown"
     },
     {
      "id": "icact-2024",
      "location": "Phoenix PyeongChang",
      "status": "unknown"
-    },
-    {
-     "id": "icdar-2027",
-     "location": "Shivakumara Palaiahnakote, UK",
-     "status": "ambiguous"
     },
     {
      "id": "icicip-2027",
