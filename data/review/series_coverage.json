@@ -31,8 +31,8 @@
    "total": 8
   },
   {
-   "between": 5,
-   "covered": 4,
+   "between": 4,
+   "covered": 5,
    "field": "nlp-speech",
    "label": "NLP and speech",
    "missing": 2,
@@ -279,7 +279,7 @@
     "ccs-2025",
     "ccs-2026",
     "ccs-2027",
-    "ccs-67a4-2026"
+    "ccs-299e-2026"
    ],
    "field": "security",
    "kind": "conference",
@@ -315,11 +315,11 @@
    "acronym": "USENIX Security",
    "address": "https://www.usenix.org/conference/usenixsecurity{yy}",
    "editions": [
+    "sec-1fbe-2025",
+    "sec-1fbe-2026",
     "sec-2025",
     "sec-2026",
     "sec-2027",
-    "sec-530a-2025",
-    "sec-530a-2026",
     "usenixsecurity-2025",
     "usenixsecurity-2026"
    ],
@@ -560,7 +560,7 @@
    "field": "security",
    "kind": "workshop",
    "name": "USENIX WOOT Conference on Offensive Technologies",
-   "name_mismatch": true,
+   "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
    "status": "covered",
@@ -706,7 +706,7 @@
    "editions": [
     "networking-2025",
     "networking-2026",
-    "networking-a9a7-2027"
+    "networking-2027"
    ],
    "field": "networking",
    "kind": "conference",
@@ -716,7 +716,7 @@
    "source": "reference_series",
    "status": "covered",
    "upcoming": [
-    "networking-a9a7-2027"
+    "networking-2027"
    ]
   },
   {
@@ -1703,7 +1703,7 @@
     "aaai-2025",
     "aaai-2026",
     "aaai-2027",
-    "aaai-d10f-2027"
+    "aaai-8120-2027"
    ],
    "field": "ai",
    "kind": "conference",
@@ -1927,7 +1927,7 @@
    "editions": [
     "ecmlpkdd-2025",
     "ecmlpkdd-2026",
-    "ecmlpkdd-edd3-2027"
+    "ecmlpkdd-2027"
    ],
    "field": "machine-learning",
    "kind": "conference",
@@ -2019,7 +2019,7 @@
    "field": "computer-vision",
    "kind": "conference",
    "name": "European Conference on Computer Vision",
-   "name_mismatch": true,
+   "name_mismatch": false,
    "rank": "A*",
    "source": "reference_series",
    "status": "between",
@@ -2101,7 +2101,7 @@
    "editions": [
     "acl-2025",
     "acl-2026",
-    "acl-e02b-2027"
+    "acl-2027"
    ],
    "field": "nlp-speech",
    "kind": "conference",
@@ -2109,8 +2109,10 @@
    "name_mismatch": false,
    "rank": "A*",
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "acl-2027"
+   ]
   },
   {
    "acronym": "EMNLP",
@@ -2134,7 +2136,7 @@
    "editions": [
     "naacl-2025",
     "naacl-2027",
-    "naacl-c5be-2027"
+    "naacl-c4ea-2027"
    ],
    "field": "nlp-speech",
    "kind": "conference",
@@ -2151,9 +2153,9 @@
    "acronym": "EACL",
    "address": "https://{year}.eacl.org/",
    "editions": [
+    "eacl-2026",
     "eacl-2027",
-    "eacl-a026-2027",
-    "eacl-d3c9-2026"
+    "eacl-37e4-2027"
    ],
    "field": "nlp-speech",
    "kind": "conference",
@@ -2184,8 +2186,8 @@
    "acronym": "COLING",
    "address": "https://{year}.coling-iccl.org/",
    "editions": [
-    "coling-2027",
-    "coling-7d3c-2025"
+    "coling-2025",
+    "coling-49f5-2027"
    ],
    "field": "nlp-speech",
    "kind": "conference",
@@ -2231,8 +2233,8 @@
    "acronym": "INTERSPEECH",
    "address": "https://isca-speech.org/Upcoming-Interspeech",
    "editions": [
-    "interspeech-02c1-2026",
     "interspeech-2025",
+    "interspeech-2026",
     "interspeech-2027"
    ],
    "field": "nlp-speech",
@@ -2329,7 +2331,7 @@
    "acronym": "WWW",
    "address": "https://www{year}.thewebconf.org/",
    "editions": [
-    "www-0857-2025",
+    "www-2025",
     "www-2026",
     "www-2027"
    ],
@@ -2871,10 +2873,10 @@
    "acronym": "ICSE",
    "address": "https://conf.researchr.org/home/icse-{year}",
    "editions": [
+    "icse-0c1f-2026",
     "icse-2025",
     "icse-2026",
-    "icse-2027",
-    "icse-6455-2026"
+    "icse-2027"
    ],
    "field": "software-engineering",
    "kind": "conference",
@@ -2891,11 +2893,11 @@
    "acronym": "FSE",
    "address": "https://conf.researchr.org/home/fse-{year}",
    "editions": [
-    "fse-00f5-2025",
-    "fse-00f5-2026",
     "fse-2025",
     "fse-2026",
-    "fse-2027"
+    "fse-f39d-2025",
+    "fse-f39d-2026",
+    "fse-f39d-2027"
    ],
    "field": "software-engineering",
    "kind": "conference",
@@ -2905,7 +2907,7 @@
    "source": "reference_series",
    "status": "covered",
    "upcoming": [
-    "fse-2027"
+    "fse-f39d-2027"
    ]
   },
   {
@@ -4384,14 +4386,14 @@
    "acronym": "MICCAI",
    "address": null,
    "editions": [
+    "miccai-1369-2026",
     "miccai-2025",
+    "miccai-2026",
     "miccai-2027",
     "miccai-2028",
-    "miccai-3497-2026",
-    "miccai-51c3-2026",
-    "miccai-5aaf-2026",
-    "miccai-a24e-2026",
-    "miccai-d9fc-2026"
+    "miccai-242a-2026",
+    "miccai-4095-2026",
+    "miccai-5ba7-2026"
    ],
    "field": "applied-computing",
    "kind": "conference",

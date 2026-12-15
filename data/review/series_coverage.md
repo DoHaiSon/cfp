@@ -7,7 +7,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Artificial intelligence | 13 | 10 | 2 | 0 | 1 | 92% |
 | Machine learning | 9 | 5 | 4 | 0 | 0 | 100% |
 | Computer vision | 8 | 5 | 2 | 0 | 1 | 88% |
-| NLP and speech | 13 | 4 | 5 | 2 | 2 | 69% |
+| NLP and speech | 13 | 5 | 4 | 2 | 2 | 69% |
 | Data, databases and IR | 19 | 16 | 3 | 0 | 0 | 100% |
 | Multimedia | 3 | 3 | 0 | 0 | 0 | 100% |
 | Security, privacy and cryptography | 18 | 14 | 4 | 0 | 0 | 100% |
@@ -29,7 +29,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Computing education | 6 | 2 | 1 | 0 | 3 | 50% |
 | Applied computing | 7 | 4 | 2 | 0 | 1 | 86% |
 | Information systems | 1 | 0 | 0 | 0 | 1 | 0% |
-| **All** | 254 | 167 | 48 | 3 | 36 | 85% |
+| **All** | 254 | 168 | 47 | 3 | 36 | 85% |
 
 ## Missing (36)
 
@@ -76,14 +76,12 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 - COLING (NLP and speech): International Conference on Computational Linguistics; official page known
 - ALENEX (Theory and algorithms, A): SIAM Symposium on Algorithm Engineering and Experiments; no official page in the list
 
-## Acronym found but the name differs (10)
+## Acronym found but the name differs (8)
 
 - EUROCRYPT: International Conference on the Theory and Applications of Cryptographic Techniques; editions eurocrypt-2025, eurocrypt-2026, eurocrypt-2027
-- WOOT: USENIX WOOT Conference on Offensive Technologies; editions woot-2027
 - SIGCOMM: ACM SIGCOMM Conference; editions sigcomm-2025, sigcomm-2026, sigcomm-2027
 - MobiHoc: ACM International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing; editions mobihoc-2025, mobihoc-2026
 - SAM: IEEE Sensor Array and Multichannel Signal Processing Workshop; editions sam-2027
-- ECCV: European Conference on Computer Vision; editions eccv-2026
 - SemEval: International Workshop on Semantic Evaluation; editions semeval-2027
 - ATC: ACM SIGOPS Annual Technical Conference; editions atc-2026
 - EG: Eurographics Annual Conference; editions eurographics-2025, eurographics-2026, eurographics-2027
