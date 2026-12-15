@@ -1,0 +1,246 @@
+{
+  "generated_at": "2026-12-15T14:31:50Z",
+  "schema_version": 1,
+  "topics": [
+    {
+      "en": "Artificial intelligence",
+      "id": "artificial-intelligence",
+      "vi": "Trí tuệ nhân tạo"
+    },
+    {
+      "en": "Machine learning",
+      "id": "machine-learning",
+      "vi": "Học máy"
+    },
+    {
+      "en": "Computer vision",
+      "id": "computer-vision",
+      "vi": "Thị giác máy tính"
+    },
+    {
+      "en": "Natural language processing",
+      "id": "nlp",
+      "vi": "Xử lý ngôn ngữ tự nhiên"
+    },
+    {
+      "en": "Speech and audio",
+      "id": "speech",
+      "vi": "Tiếng nói và âm thanh"
+    },
+    {
+      "en": "Signal processing",
+      "id": "signal-processing",
+      "vi": "Xử lý tín hiệu"
+    },
+    {
+      "en": "Image and video processing",
+      "id": "image-processing",
+      "vi": "Xử lý ảnh và video"
+    },
+    {
+      "en": "Robotics",
+      "id": "robotics",
+      "vi": "Robot"
+    },
+    {
+      "en": "Control and automation",
+      "id": "control",
+      "vi": "Điều khiển và tự động hóa"
+    },
+    {
+      "en": "Communications",
+      "id": "communications",
+      "vi": "Truyền thông"
+    },
+    {
+      "en": "Wireless and mobile",
+      "id": "wireless",
+      "vi": "Không dây và di động"
+    },
+    {
+      "en": "Computer networks",
+      "id": "networking",
+      "vi": "Mạng máy tính"
+    },
+    {
+      "en": "Internet of Things",
+      "id": "iot",
+      "vi": "Internet vạn vật"
+    },
+    {
+      "en": "Security",
+      "id": "security",
+      "vi": "An ninh mạng và bảo mật"
+    },
+    {
+      "en": "Cryptography",
+      "id": "cryptography",
+      "vi": "Mật mã học"
+    },
+    {
+      "en": "Privacy",
+      "id": "privacy",
+      "vi": "Quyền riêng tư"
+    },
+    {
+      "en": "Software engineering",
+      "id": "software-engineering",
+      "vi": "Kỹ thuật phần mềm"
+    },
+    {
+      "en": "Programming languages",
+      "id": "programming-languages",
+      "vi": "Ngôn ngữ lập trình"
+    },
+    {
+      "en": "Formal methods and verification",
+      "id": "formal-methods",
+      "vi": "Phương pháp hình thức và kiểm chứng"
+    },
+    {
+      "en": "Databases and data management",
+      "id": "databases",
+      "vi": "Cơ sở dữ liệu"
+    },
+    {
+      "en": "Data mining and big data",
+      "id": "data-mining",
+      "vi": "Khai phá dữ liệu và dữ liệu lớn"
+    },
+    {
+      "en": "Information retrieval and web",
+      "id": "information-retrieval",
+      "vi": "Truy hồi thông tin và web"
+    },
+    {
+      "en": "Human-computer interaction",
+      "id": "hci",
+      "vi": "Tương tác người máy"
+    },
+    {
+      "en": "Computer graphics and visualization",
+      "id": "graphics",
+      "vi": "Đồ họa máy tính và trực quan hóa"
+    },
+    {
+      "en": "Multimedia",
+      "id": "multimedia",
+      "vi": "Đa phương tiện"
+    },
+    {
+      "en": "Distributed and parallel systems",
+      "id": "distributed-systems",
+      "vi": "Hệ phân tán và song song"
+    },
+    {
+      "en": "Cloud computing",
+      "id": "cloud",
+      "vi": "Điện toán đám mây"
+    },
+    {
+      "en": "High-performance computing",
+      "id": "hpc",
+      "vi": "Tính toán hiệu năng cao"
+    },
+    {
+      "en": "Computer architecture",
+      "id": "computer-architecture",
+      "vi": "Kiến trúc máy tính"
+    },
+    {
+      "en": "Embedded and real-time systems",
+      "id": "embedded-systems",
+      "vi": "Hệ thống nhúng và thời gian thực"
+    },
+    {
+      "en": "Circuits and VLSI",
+      "id": "vlsi-circuits",
+      "vi": "Mạch và VLSI"
+    },
+    {
+      "en": "Power and energy",
+      "id": "power-energy",
+      "vi": "Năng lượng và điện lực"
+    },
+    {
+      "en": "Theory of computing",
+      "id": "theory",
+      "vi": "Lý thuyết tính toán"
+    },
+    {
+      "en": "Algorithms",
+      "id": "algorithms",
+      "vi": "Thuật toán"
+    },
+    {
+      "en": "Optimization and operations research",
+      "id": "optimization",
+      "vi": "Tối ưu và vận trù học"
+    },
+    {
+      "en": "Information theory and coding",
+      "id": "information-theory",
+      "vi": "Lý thuyết thông tin và mã hóa"
+    },
+    {
+      "en": "Bioinformatics and computational biology",
+      "id": "bioinformatics",
+      "vi": "Tin sinh học"
+    },
+    {
+      "en": "Health and biomedical engineering",
+      "id": "health",
+      "vi": "Y tế và kỹ thuật y sinh"
+    },
+    {
+      "en": "Education and learning technologies",
+      "id": "education",
+      "vi": "Giáo dục và công nghệ học tập"
+    },
+    {
+      "en": "Quantum computing",
+      "id": "quantum",
+      "vi": "Điện toán lượng tử"
+    },
+    {
+      "en": "Blockchain",
+      "id": "blockchain",
+      "vi": "Chuỗi khối"
+    },
+    {
+      "en": "Transportation and vehicles",
+      "id": "transportation",
+      "vi": "Giao thông và phương tiện"
+    },
+    {
+      "en": "Antennas",
+      "id": "antennas-electromagnetics",
+      "vi": "Anten"
+    },
+    {
+      "en": "Remote sensing and geoscience",
+      "id": "remote-sensing",
+      "vi": "Viễn thám và địa khoa học"
+    },
+    {
+      "en": "Aerospace and space systems",
+      "id": "aerospace",
+      "vi": "Hàng không vũ trụ"
+    },
+    {
+      "en": "Photonics and optics",
+      "id": "photonics",
+      "vi": "Quang tử và quang học"
+    },
+    {
+      "en": "Business and information systems",
+      "id": "business-informatics",
+      "vi": "Hệ thống thông tin và kinh doanh"
+    },
+    {
+      "en": "Computational science and simulation",
+      "id": "computational-science",
+      "vi": "Khoa học tính toán và mô phỏng"
+    }
+  ]
+}
