@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-15T18:48:47Z",
+ "data_generated_at": "2026-12-15T18:54:12Z",
  "year": 2026,
  "editions": 2272,
  "errors": 0,
- "errors_hidden_or_flagged": 21,
- "warnings": 130,
+ "errors_hidden_or_flagged": 20,
+ "warnings": 126,
  "max_errors": 0,
  "failed": false,
  "checks": {
@@ -33,7 +33,7 @@
   "deadline_after_end": {
    "severity": "error",
    "description": "Abstract or submission deadline after the event ended",
-   "count": 21,
+   "count": 20,
    "open": 0,
    "items": [
     {
@@ -67,15 +67,6 @@
      "track": "main",
      "type": "submission",
      "at": "2026-12-20T11:00:00+00:00"
-    },
-    {
-     "id": "dsa-2025",
-     "hidden": true,
-     "flagged": "deadline_after_event",
-     "end": "2025-11-26",
-     "track": "main",
-     "type": "submission",
-     "at": "2033-02-15T23:59:00-12:00"
     },
     {
      "id": "eccv-2026",
@@ -285,19 +276,9 @@
   "milestone_order": {
    "severity": "warning",
    "description": "Milestones of one track in an impossible order",
-   "count": 13,
-   "open": 12,
+   "count": 9,
+   "open": 9,
    "items": [
-    {
-     "id": "acl-2025",
-     "track": "main",
-     "problem": "notification before submission"
-    },
-    {
-     "id": "acl-2026",
-     "track": "main",
-     "problem": "notification before submission"
-    },
     {
      "id": "ci2a-2027",
      "track": "main",
@@ -305,17 +286,6 @@
     },
     {
      "id": "cpsiot-2027",
-     "track": "main",
-     "problem": "camera-ready before notification"
-    },
-    {
-     "id": "dsa-2025",
-     "hidden": true,
-     "track": "main",
-     "problem": "notification before submission"
-    },
-    {
-     "id": "eccv-2026",
      "track": "main",
      "problem": "camera-ready before notification"
     },

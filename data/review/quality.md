@@ -1,4 +1,4 @@
-# Data quality (2026-12-15T18:48:47Z)
+# Data quality (2026-12-15T18:54:12Z)
 
 | Metric | Value | Warning when |
 |---|---|---|
@@ -12,9 +12,9 @@
 | Raw records read | 2702 |
 | Distinct source records | 2702 |
 | Editions published | 2272 |
-| Editions with flags | 128 |
+| Editions with flags | 127 |
 | Records not parsed (in queue) | 0 |
-| Review queue entries | 862 |
-| New review entries | 0 |
+| Review queue entries | 863 |
+| New review entries | 1 |
 | City table | geonames |
 | Ranking tables loaded | CORE2008, CORE2013, CORE2014, CORE2017, CORE2018, CORE2020, CORE2021, CORE2023, ERA2010, ICORE2026 |
