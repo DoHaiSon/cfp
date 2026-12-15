@@ -1544,6 +1544,45 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
     return records, visits
 
 
+def keep_earlier_records(records, path):
+    """Add today's earlier records that this run did not read again.
+
+    A run stops at the request cap, and the cache lets the next run walk
+    further down the list, so one run reads only part of the sites. Records
+    of other days stay in their own files, but a second run on the same day
+    writes the same file. Without this, every site the first run read and
+    the second one did not (or found failing this time) would vanish from
+    the data until it is read again.
+
+    Parameters
+    ----------
+    records
+        Records of this run.
+    path
+        Today's ``data/raw/official/<date>.jsonl``.
+
+    Returns
+    -------
+    This run's records plus each earlier record of the same file whose
+    ``source_id`` this run did not produce. A record read again replaces the
+    earlier one.
+    """
+    path = Path(path)
+    fresh = {record.get("source_id") for record in records}
+    kept = []
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                earlier = json.loads(line)
+            except ValueError:
+                continue
+            if earlier.get("source_id") not in fresh:
+                kept.append(earlier)
+    return list(records) + kept
+
+
 def main(argv=None):
     """Command line entry point.
 
@@ -1581,13 +1620,15 @@ def main(argv=None):
     records, visits = run(client, today, editions, series, fetched_at, args.max_requests, args.limit,
                           reference=reference, published=published)
     target = OUT_DIR / f"{today.isoformat()}.jsonl"
-    write_jsonl(records, target)
+    written = keep_earlier_records(records, target)
+    write_jsonl(written, target)
     run_log = OUT_DIR / "runs" / f"{today.isoformat()}.json"
     run_log.parent.mkdir(parents=True, exist_ok=True)
     run_log.write_text(json.dumps({"fetched_at": fetched_at, "status_counts": client.summary(), "visits": visits},
                                   ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     summary = client.summary()
-    print(f"sites visited: {len(visits)}, records: {len(records)}, requests: {len(client.log)}, "
+    print(f"sites visited: {len(visits)}, records: {len(records)}, kept from earlier today: "
+          f"{len(written) - len(records)}, requests: {len(client.log)}, "
           f"status counts: {json.dumps(summary, sort_keys=True)}")
     print(f"wrote {target.relative_to(ROOT)}")
     answered = any(visit["status"] in (200, 304) for visit in visits)
