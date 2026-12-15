@@ -16,7 +16,9 @@ One run
    (see :func:`skip_reason`) and, in order of priority, reads for each venue
    its group (``/groups?id=<venue>``) and its submission invitation
    (``/invitations?id=<venue>/-/Submission&expired=true``), plus the
-   ``Full_Submission`` invitation when the group names one.
+   ``Full_Submission`` invitation when the group names one. Main events of
+   series ranked in ``data/raw/rankings`` (latest ICORE, then CORE2023) come
+   first, A* before A, B and C, then venues open now, then the rest.
 
 The API allows 20 requests a minute (``ratelimit-policy: 20;w=60``), so the
 client waits at least 3.2 s between requests and a run stops after a request
@@ -34,6 +36,7 @@ Usage::
 """
 
 import argparse
+import csv
 import json
 import re
 import sys
@@ -551,8 +554,73 @@ def venue_from_invitation(invitation):
     return invitation.get("domain") or venue
 
 
-def priority(venue_id, current_year, open_venues):
+RANK_ORDER = {"A*": 0, "A": 1, "B": 2, "C": 3}
+# OpenReview names some series differently from the ranking tables.
+RANK_ALIASES = {"thewebconf": "www", "nips": "neurips", "acm mm": "mm"}
+
+
+def load_ranked(folder=None):
+    """Best rank of each series acronym in the ranking tables.
+
+    Parameters
+    ----------
+    folder
+        Folder of ``<SOURCE>.csv`` tables, ``data/raw/rankings`` by default.
+        The latest ICORE table is read, and CORE2023 for series it lacks.
+
+    Returns
+    -------
+    A dict ``{acronym in lower case: rank}`` holding ranks ``A*`` to ``C``.
+    """
+    folder = Path(folder) if folder else ROOT / "data" / "raw" / "rankings"
+    tables = sorted(folder.glob("ICORE*.csv"), reverse=True)[:1] + sorted(folder.glob("CORE2023.csv"))
+    ranked = {}
+    for path in tables:
+        with open(path, encoding="utf-8", errors="replace", newline="") as handle:
+            for row in csv.reader(handle):
+                if len(row) < 5:
+                    continue
+                acronym, rank = row[2].strip().lower(), row[4].strip().upper()
+                if acronym and rank in RANK_ORDER and acronym not in ranked:
+                    ranked[acronym] = rank
+    return ranked
+
+
+def venue_rank(venue_id, ranked):
+    """Rank of the series a venue id belongs to, or ``None``.
+
+    Workshops are not ranked, even those of a ranked host.
+
+    Parameters
+    ----------
+    venue_id
+        Venue id.
+    ranked
+        Dict from :func:`load_ranked`.
+
+    Returns
+    -------
+    ``A*``, ``A``, ``B``, ``C`` or ``None``.
+    """
+    if not ranked:
+        return None
+    parsed = parse_venue_id(venue_id)
+    if parsed["kind"] == "workshop" or parsed["parent"]:
+        return None
+    for name in (parsed["host"], parsed["acronym"]):
+        key = (name or "").strip().lower()
+        key = RANK_ALIASES.get(key, key)
+        if key in ranked:
+            return ranked[key]
+    return None
+
+
+def priority(venue_id, current_year, open_venues, ranked=None):
     """Priority tier of a venue, lower first.
+
+    Main events of ranked series come before anything else, so that the
+    flagship conferences (ICLR, NeurIPS, ICML, ...) are read in every run
+    even when hundreds of workshops are open.
 
     Parameters
     ----------
@@ -562,24 +630,30 @@ def priority(venue_id, current_year, open_venues):
         Year of the run.
     open_venues
         Venues whose submission invitation is open now.
+    ranked
+        Dict from :func:`load_ranked`, or ``None``.
 
     Returns
     -------
-    ``0`` for open venues, ``1`` for next year and later, ``2`` for this
-    year, ``3`` for last year.
+    ``0`` to ``3`` for main events and tracks of series ranked A* to C,
+    then ``4`` for open venues, ``5`` for next year and later, ``6`` for this
+    year, ``7`` for last year.
     """
+    rank = venue_rank(venue_id, ranked)
+    if rank is not None:
+        return RANK_ORDER[rank]
     if venue_id in open_venues:
-        return 0
+        return 4
     year = id_year(venue_id) or 0
     if year > current_year:
-        return 1
+        return 5
     if year == current_year:
-        return 2
-    return 3
+        return 6
+    return 7
 
 
-def order_venues(venues, today, open_venues, per_run):
-    """Order venues by priority tier, rotating each tier day by day.
+def order_venues(venues, today, open_venues, per_run, ranked=None):
+    """Order venues by priority tier, rotating the lower tiers day by day.
 
     Parameters
     ----------
@@ -591,19 +665,25 @@ def order_venues(venues, today, open_venues, per_run):
         Venues whose submission invitation is open now.
     per_run
         About how many venues one run can fetch, the rotation step.
+    ranked
+        Dict from :func:`load_ranked`, or ``None``.
 
     Returns
     -------
-    The ordered list.
+    The ordered list. Inside a ranked tier, later years come first.
     """
     tiers = {}
     for venue in sorted(set(venues)):
-        tiers.setdefault(priority(venue, today.year, open_venues), []).append(venue)
+        tiers.setdefault(priority(venue, today.year, open_venues, ranked), []).append(venue)
     ordered = []
     for tier in sorted(tiers):
         items = tiers[tier]
-        offset = (today.toordinal() * max(1, per_run)) % len(items) if tier else 0
-        ordered.extend(items[offset:] + items[:offset])
+        if tier < 4:
+            items = sorted(items, key=lambda venue: (-(id_year(venue) or 0), venue))
+        elif tier > 4:
+            offset = (today.toordinal() * max(1, per_run)) % len(items)
+            items = items[offset:] + items[:offset]
+        ordered.extend(items)
     return ordered
 
 
@@ -782,7 +862,7 @@ def discover(budget, use_open=True):
     return venues, open_invitations, info
 
 
-def fetch(client, today=None, cap=REQUEST_CAP, limit=None, use_open=True, fetched_at=None):
+def fetch(client, today=None, cap=REQUEST_CAP, limit=None, use_open=True, fetched_at=None, ranked=None):
     """Download venues and build raw records.
 
     Parameters
@@ -799,6 +879,9 @@ def fetch(client, today=None, cap=REQUEST_CAP, limit=None, use_open=True, fetche
         Whether to try the open-invitations listing.
     fetched_at
         ISO time written into the records.
+    ranked
+        Dict from :func:`load_ranked`; read from ``data/raw/rankings`` when
+        ``None``.
 
     Returns
     -------
@@ -820,7 +903,9 @@ def fetch(client, today=None, cap=REQUEST_CAP, limit=None, use_open=True, fetche
         else:
             kept.append(venue)
     open_venues = {venue_from_invitation(invitation) for invitation in open_invitations.values()}
-    ordered = order_venues(kept, today, open_venues, cap // 2)
+    ranked = load_ranked() if ranked is None else ranked
+    ordered = order_venues(kept, today, open_venues, cap // 2, ranked)
+    log["ranked_venues"] = sum(1 for venue in kept if venue_rank(venue, ranked))
     if limit is not None:
         ordered = ordered[:limit]
     log.update({"kept": len(kept), "processed": 0, "no_group": 0, "no_invitation": 0})

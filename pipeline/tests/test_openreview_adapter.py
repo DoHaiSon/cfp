@@ -224,10 +224,32 @@ def test_workshop_record_and_track_record():
 def test_order_puts_open_and_next_year_first():
     venues = ["NeurIPS.cc/2026/Conference", "ICLR.cc/2027/Conference", "MMSYM.org/2025/Symposium",
               "colmweb.org/COLM/2026/Conference"]
-    ordered = openreview.order_venues(venues, TODAY, {"colmweb.org/COLM/2026/Conference"}, 200)
+    ordered = openreview.order_venues(venues, TODAY, {"colmweb.org/COLM/2026/Conference"}, 200, {})
     assert ordered[0] == "colmweb.org/COLM/2026/Conference"
     assert ordered[1] == "ICLR.cc/2027/Conference"
     assert ordered[-1] == "MMSYM.org/2025/Symposium"
+
+
+def test_ranked_series_come_before_open_workshops():
+    ranked = {"neurips": "A*", "iclr": "A*", "uai": "A", "www": "A*"}
+    venues = ["AAAI.org/2027/Workshop/MusIML", "UAI.org/2027/Conference", "NeurIPS.cc/2026/Conference",
+              "ICLR.cc/2027/Conference", "NeurIPS.cc/2026/Workshop/FMs", "ACM.org/TheWebConf/2027/Conference",
+              "NeurIPS.cc/2026/Position_Paper_Track", "MMSYM.org/2025/Symposium"]
+    open_now = {"AAAI.org/2027/Workshop/MusIML", "NeurIPS.cc/2026/Workshop/FMs"}
+    ordered = openreview.order_venues(venues, TODAY, open_now, 200, ranked)
+    assert ordered[:5] == ["ACM.org/TheWebConf/2027/Conference", "ICLR.cc/2027/Conference",
+                           "NeurIPS.cc/2026/Conference", "NeurIPS.cc/2026/Position_Paper_Track",
+                           "UAI.org/2027/Conference"]
+    assert set(ordered[5:7]) == {"AAAI.org/2027/Workshop/MusIML", "NeurIPS.cc/2026/Workshop/FMs"}
+    assert ordered[-1] == "MMSYM.org/2025/Symposium"
+
+
+def test_load_ranked_reads_the_tables():
+    ranked = openreview.load_ranked()
+    assert ranked["neurips"] == "A*"
+    assert ranked["iclr"] == "A*"
+    assert openreview.venue_rank("NeurIPS.cc/2026/Conference", ranked) == "A*"
+    assert openreview.venue_rank("NeurIPS.cc/2026/Workshop/FMs", ranked) is None
 
 
 def test_fetch_on_fake_api(tmp_path):
