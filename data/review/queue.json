@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T19:23:27Z",
+  "generated_at": "2026-12-15T19:46:54Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -407,12 +407,14 @@
       "kind": "country_unknown",
       "location": "NIT Puducherry",
       "new": false,
-      "override_yaml": "- edition: icadcml-2027\n  country:   # ?\n  city: NIT Puducherry",
+      "override_yaml": "- edition: icadcml-2027\n  country:   # IN\n  city: NIT Puducherry",
       "refs": [
         "wikicfp:201569"
       ],
-      "suggestions": [],
-      "summary": "icadcml-2027: country unknown for \"NIT Puducherry\" (no country or known city in the location)"
+      "suggestions": [
+        "IN"
+      ],
+      "summary": "icadcml-2027: country unknown for \"NIT Puducherry\" (no country or known city in the location (homepage domain suggests IN, not used alone))"
     },
     {
       "edition_id": "icaib-2027",
@@ -1030,6 +1032,19 @@
       "summary": "intellisys-2027: country unknown for \"Mercure Amsterdam City Hotel\" (no country or known city in the location)"
     },
     {
+      "edition_id": "itcs-2027",
+      "id": "d692ef751caa",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: itcs-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:itcs-2027"
+      ],
+      "suggestions": [],
+      "summary": "itcs-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "itw-2027",
       "id": "f5d4b4e90e0a",
       "kind": "country_unknown",
@@ -1048,12 +1063,14 @@
       "kind": "country_unknown",
       "location": "Niterói-RJ",
       "new": false,
-      "override_yaml": "- edition: ivw6g-2024\n  country:   # ?\n  city: Niterói-RJ",
+      "override_yaml": "- edition: ivw6g-2024\n  country:   # BR\n  city: Niterói-RJ",
       "refs": [
         "wikicfp:179251"
       ],
-      "suggestions": [],
-      "summary": "ivw6g-2024: country unknown for \"Niterói-RJ\" (no country or known city in the location)"
+      "suggestions": [
+        "BR"
+      ],
+      "summary": "ivw6g-2024: country unknown for \"Niterói-RJ\" (no country or known city in the location (homepage domain suggests BR, not used alone))"
     },
     {
       "edition_id": "jcc-2026",
@@ -1080,32 +1097,6 @@
       ],
       "suggestions": [],
       "summary": "jictstd-2023: country unknown for \"\" (no location given)"
-    },
-    {
-      "edition_id": "jmcer-2027",
-      "id": "56aebdd0ede6",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: jmcer-2027\n  country:   # ?\n  city: ",
-      "refs": [
-        "edas:29622"
-      ],
-      "suggestions": [],
-      "summary": "jmcer-2027: country unknown for \"\" (no location given)"
-    },
-    {
-      "edition_id": "jomac-2028",
-      "id": "e7f994f8f3d8",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: jomac-2028\n  country:   # ?\n  city: ",
-      "refs": [
-        "edas:35770"
-      ],
-      "suggestions": [],
-      "summary": "jomac-2028: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "lcsai-2026",
@@ -1217,12 +1208,14 @@
       "kind": "country_unknown",
       "location": "Hradec nad Moravicí",
       "new": false,
-      "override_yaml": "- edition: radioelektronika-2026\n  country:   # ?\n  city: Hradec nad Moravicí",
+      "override_yaml": "- edition: radioelektronika-2026\n  country:   # CZ\n  city: Hradec nad Moravicí",
       "refs": [
         "wikicfp:191867"
       ],
-      "suggestions": [],
-      "summary": "radioelektronika-2026: country unknown for \"Hradec nad Moravicí\" (no country or known city in the location)"
+      "suggestions": [
+        "CZ"
+      ],
+      "summary": "radioelektronika-2026: country unknown for \"Hradec nad Moravicí\" (no country or known city in the location (homepage domain suggests CZ, not used alone))"
     },
     {
       "edition_id": "sensors-2021",
@@ -1264,43 +1257,19 @@
       "summary": "sipij-2026: country unknown for \"\" (no location given)"
     },
     {
-      "edition_id": "sncsj-2027",
-      "id": "4615ef6b4c1b",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: sncsj-2027\n  country:   # ?\n  city: ",
-      "refs": [
-        "edas:36045"
-      ],
-      "suggestions": [],
-      "summary": "sncsj-2027: country unknown for \"\" (no location given)"
-    },
-    {
       "edition_id": "sss-2026",
       "id": "486c824b6e3d",
       "kind": "country_unknown",
       "location": "The 28th International Symposium on Stab",
       "new": false,
-      "override_yaml": "- edition: sss-2026\n  country:   # ?\n  city: The 28th International Symposium on Stab",
+      "override_yaml": "- edition: sss-2026\n  country:   # FR\n  city: The 28th International Symposium on Stab",
       "refs": [
         "wikicfp:192754"
       ],
-      "suggestions": [],
-      "summary": "sss-2026: country unknown for \"The 28th International Symposium on Stab\" (no country or known city in the location)"
-    },
-    {
-      "edition_id": "tdptest-2030",
-      "id": "9e9ba0d37130",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: tdptest-2030\n  country:   # ?\n  city: ",
-      "refs": [
-        "edas:35701"
+      "suggestions": [
+        "FR"
       ],
-      "suggestions": [],
-      "summary": "tdptest-2030: country unknown for \"\" (no location given)"
+      "summary": "sss-2026: country unknown for \"The 28th International Symposium on Stab\" (no country or known city in the location (homepage domain suggests FR, not used alone))"
     },
     {
       "edition_id": "testalice-2027",
@@ -1314,123 +1283,6 @@
       ],
       "suggestions": [],
       "summary": "testalice-2027: country unknown for \"\" (no location given)"
-    },
-    {
-      "edition_id": "thejbsir-2029",
-      "id": "405efbb8ca2d",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: thejbsir-2029\n  country:   # ?\n  city: ",
-      "refs": [
-        "edas:32658"
-      ],
-      "suggestions": [],
-      "summary": "thejbsir-2029: country unknown for \"\" (no location given)"
-    },
-    {
-      "edition_id": "thejccer-2029",
-      "id": "03feaf9029f1",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: thejccer-2029\n  country:   # ?\n  city: ",
-      "refs": [
-        "edas:32551"
-      ],
-      "suggestions": [],
-      "summary": "thejccer-2029: country unknown for \"\" (no location given)"
-    },
-    {
-      "edition_id": "thejcser-2029",
-      "id": "b674543f770a",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: thejcser-2029\n  country:   # ?\n  city: ",
-      "refs": [
-        "edas:32553"
-      ],
-      "suggestions": [],
-      "summary": "thejcser-2029: country unknown for \"\" (no location given)"
-    },
-    {
-      "edition_id": "thejeer-2029",
-      "id": "f6a16ee1ef2a",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: thejeer-2029\n  country:   # ?\n  city: ",
-      "refs": [
-        "edas:32550"
-      ],
-      "suggestions": [],
-      "summary": "thejeer-2029: country unknown for \"\" (no location given)"
-    },
-    {
-      "edition_id": "thejics-2029",
-      "id": "1873c5c9097e",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: thejics-2029\n  country:   # ?\n  city: ",
-      "refs": [
-        "edas:32548"
-      ],
-      "suggestions": [],
-      "summary": "thejics-2029: country unknown for \"\" (no location given)"
-    },
-    {
-      "edition_id": "thejmldl-2029",
-      "id": "9a0910d0d9e3",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: thejmldl-2029\n  country:   # ?\n  city: ",
-      "refs": [
-        "edas:32511"
-      ],
-      "suggestions": [],
-      "summary": "thejmldl-2029: country unknown for \"\" (no location given)"
-    },
-    {
-      "edition_id": "thejmm-2029",
-      "id": "fe328506e30d",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: thejmm-2029\n  country:   # ?\n  city: ",
-      "refs": [
-        "edas:32549"
-      ],
-      "suggestions": [],
-      "summary": "thejmm-2029: country unknown for \"\" (no location given)"
-    },
-    {
-      "edition_id": "thejpcm-2029",
-      "id": "56ea8299ab7a",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: thejpcm-2029\n  country:   # ?\n  city: ",
-      "refs": [
-        "edas:32552"
-      ],
-      "suggestions": [],
-      "summary": "thejpcm-2029: country unknown for \"\" (no location given)"
-    },
-    {
-      "edition_id": "thejrr-2029",
-      "id": "6b78a8cee2e4",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: thejrr-2029\n  country:   # ?\n  city: ",
-      "refs": [
-        "edas:32497"
-      ],
-      "suggestions": [],
-      "summary": "thejrr-2029: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "vlsics-2026",
@@ -2043,38 +1895,13 @@
         {
           "end": "2022-11-25",
           "lone": false,
-          "origin": "text",
+          "origin": "fields",
           "reason": "too_long",
           "ref": "wikicfp:165116",
           "start": "2022-06-11"
         }
       ],
       "summary": "xgimpactonitandsystems-2022: no plausible event dates for 2022 (wikicfp:165116 2022-06-11..2022-11-25 (too_long))"
-    },
-    {
-      "dropped": [
-        {
-          "at": "2033-02-15T23:59:00-12:00",
-          "reason": "placeholder",
-          "refs": [
-            "wikicfp:185139"
-          ],
-          "sources": [
-            "wikicfp"
-          ],
-          "track": "main",
-          "type": "submission"
-        }
-      ],
-      "edition_id": "dsa-2025",
-      "id": "af0f1c49739c",
-      "kind": "milestone_dropped",
-      "new": false,
-      "override_yaml": "# nothing to override: the source shows a far-future placeholder date;\n# the milestone comes back once the source gives a real date",
-      "refs": [
-        "wikicfp:185139"
-      ],
-      "summary": "dsa-2025: placeholder milestone dates dropped (main submission 2033-02-15T23:59:00-12:00 (wikicfp:185139))"
     },
     {
       "id": "184f924df164",
@@ -2797,6 +2624,22 @@
       "summary": "CVC (official:cvc-2027) and IntelliSys (wikicfp:203996) share only the host signal"
     },
     {
+      "id": "01407d29d603",
+      "kind": "possible_duplicate",
+      "names": [
+        "Vision for Biomedical Discovery (CVPath+Vision4Neuro)",
+        "Vision for Biomedical Discovery (CVPath + Vision4Neuro) @ WACV2027"
+      ],
+      "new": true,
+      "override_yaml": "- same: [openreview:thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro, wikicfp:203051]\n# or, when they are different events:\n- different: [openreview:thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro, wikicfp:203051]",
+      "refs": [
+        "openreview:thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro",
+        "wikicfp:203051"
+      ],
+      "signal": "host",
+      "summary": "CVPath-Vision4Neuro at WACV (openreview:thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro) and CVPath+Vision4Neuro@WACV (wikicfp:203051) share only the host signal"
+    },
+    {
       "id": "51c86f4b6ec0",
       "kind": "possible_duplicate",
       "names": [
@@ -3355,22 +3198,6 @@
       ],
       "signal": "host",
       "summary": "HPCA (ccfddl:hpca27) and VMCAI (official:vmcai-2027) share only the host signal"
-    },
-    {
-      "id": "c0545dd491a7",
-      "kind": "possible_duplicate",
-      "names": [
-        "13th International Conference on Computational Social Science",
-        "27th International Conference on Computational Science"
-      ],
-      "new": false,
-      "override_yaml": "- same: [openreview:IC2S2.org/2027/Conference, wikicfp:203964]\n# or, when they are different events:\n- different: [openreview:IC2S2.org/2027/Conference, wikicfp:203964]",
-      "refs": [
-        "openreview:IC2S2.org/2027/Conference",
-        "wikicfp:203964"
-      ],
-      "signal": "name",
-      "summary": "IC2S2 (openreview:IC2S2.org/2027/Conference) and ICCS (wikicfp:203964) share only the name signal"
     },
     {
       "id": "34470ee4d5cb",
@@ -5757,6 +5584,22 @@
       "summary": "SANER (ccfddl:saner2027) and VMCAI (official:vmcai-2027) share only the host signal"
     },
     {
+      "id": "f423e03d8438",
+      "kind": "possible_duplicate",
+      "names": [
+        "SIAM International Conference on Data Mining",
+        "SIAM Symposium on Algorithm Engineering and Experiments"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:sdm2026, wikicfp:201259]\n# or, when they are different events:\n- different: [ccfddl:sdm2026, wikicfp:201259]",
+      "refs": [
+        "ccfddl:sdm2026",
+        "wikicfp:201259"
+      ],
+      "signal": "host",
+      "summary": "SDM (ccfddl:sdm2026) and ALENEX (wikicfp:201259) share only the host signal"
+    },
+    {
       "id": "5c309bc26369",
       "kind": "possible_duplicate",
       "names": [
@@ -6029,6 +5872,22 @@
       "summary": "VMCAI (official:vmcai-2027) and SecDev (wikicfp:204811) share only the host signal"
     },
     {
+      "id": "b48734d7a64d",
+      "kind": "possible_duplicate",
+      "names": [
+        "Workshop on Altaic Formal Linguistics 20",
+        "Symposium on Theoretical Aspects of Computer Science"
+      ],
+      "new": true,
+      "override_yaml": "- same: [openreview:WAFL/2027/Conference, wikicfp:201264]\n# or, when they are different events:\n- different: [openreview:WAFL/2027/Conference, wikicfp:201264]",
+      "refs": [
+        "openreview:WAFL/2027/Conference",
+        "wikicfp:201264"
+      ],
+      "signal": "host",
+      "summary": "WAFL (openreview:WAFL/2027/Conference) and STACS (wikicfp:201264) share only the host signal"
+    },
+    {
       "id": "e27247862eba",
       "kind": "possible_duplicate",
       "names": [
@@ -6120,6 +5979,17 @@
       "summary": "acmcgo-2025: several publishers named in \"The International Symposium on Code Generation and Optimization\""
     },
     {
+      "edition_id": "acmcgo-2026",
+      "id": "e46c64977750",
+      "kind": "publisher_ambiguous",
+      "new": true,
+      "override_yaml": "- edition: acmcgo-2026\n  publisher: IEEE",
+      "refs": [
+        "ccfddl:cgo2026"
+      ],
+      "summary": "acmcgo-2026: several publishers named in \"The International Symposium on Code Generation and Optimization\""
+    },
+    {
       "edition_id": "acmcgo-2027",
       "id": "21b5a3aff95d",
       "kind": "publisher_ambiguous",
@@ -6153,18 +6023,6 @@
         "official:ase-2027"
       ],
       "summary": "ase-2027: several publishers named in \"IEEE/ACM International Conference on Automated Software Engineering\""
-    },
-    {
-      "edition_id": "cgo-2026",
-      "id": "e64f34131a03",
-      "kind": "publisher_ambiguous",
-      "new": false,
-      "override_yaml": "- edition: cgo-2026\n  publisher: IEEE",
-      "refs": [
-        "ccfddl:cgo2026",
-        "wikicfp:192909"
-      ],
-      "summary": "cgo-2026: several publishers named in \"IEEE/ACM International Symposium on Code Generation and Optimization (CGO) – R2\""
     },
     {
       "edition_id": "chase-2025",
@@ -6396,17 +6254,6 @@
         "ccfddl:soda25"
       ],
       "summary": "soda-2025: several publishers named in \"ACM-SIAM Symposium on Discrete Algorithms\""
-    },
-    {
-      "edition_id": "soda-2026",
-      "id": "4a00d907e6d4",
-      "kind": "publisher_ambiguous",
-      "new": false,
-      "override_yaml": "- edition: soda-2026\n  publisher: ACM",
-      "refs": [
-        "ccfddl:soda26"
-      ],
-      "summary": "soda-2026: several publishers named in \"ACM-SIAM Symposium on Discrete Algorithms\""
     },
     {
       "edition_id": "soda-2027",
@@ -10865,9 +10712,45 @@
     },
     {
       "editions": [
+        "jictstd-2023"
+      ],
+      "id": "675397d9823d",
+      "kind": "source_topic_unmapped",
+      "label": "5GA",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"5GA\": []",
+      "summary": "Source topic \"5GA\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "xgimpactonitandsystems-2022",
+        "jictstd-2023",
+        "eai6gn-2022",
+        "grows-2023",
+        "ivw6g-2024",
+        "latincom-2025",
+        "anms-2026"
+      ],
+      "id": "edd84b7505ab",
+      "kind": "source_topic_unmapped",
+      "label": "6G",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"6G\": []",
+      "summary": "Source topic \"6G\" has no mapping (7 editions)"
+    },
+    {
+      "editions": [
         "uai-2027",
         "mlnlp-2026",
+        "netai-2025",
+        "aisra-2026",
         "cyberai-2027",
+        "icaips-2026",
+        "icact-2027",
+        "cvaihongkong-2027",
+        "dtrsj-2026",
+        "bandit-2026",
+        "adiot-2026",
         "artificialintelligence-2027",
         "aiown-2027",
         "iciar-2027"
@@ -10877,7 +10760,40 @@
       "label": "AI",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"AI\": []",
-      "summary": "Source topic \"AI\" has no mapping (6 editions)"
+      "summary": "Source topic \"AI\" has no mapping (14 editions)"
+    },
+    {
+      "editions": [
+        "itng-2027"
+      ],
+      "id": "ffb153b621d4",
+      "kind": "source_topic_unmapped",
+      "label": "AI/ML",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"AI/ML\": []",
+      "summary": "Source topic \"AI/ML\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "csta-2026"
+      ],
+      "id": "cbe7d3c49f82",
+      "kind": "source_topic_unmapped",
+      "label": "ARTIFICIAL INTELLIGENCE MODELS",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ARTIFICIAL INTELLIGENCE MODELS\": []",
+      "summary": "Source topic \"ARTIFICIAL INTELLIGENCE MODELS\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "cfwicin-2026"
+      ],
+      "id": "104223e63734",
+      "kind": "source_topic_unmapped",
+      "label": "B5G/6G",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"B5G/6G\": []",
+      "summary": "Source topic \"B5G/6G\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -10933,6 +10849,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"Mechanical Engineering\": []",
       "summary": "Source topic \"Mechanical Engineering\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "bandit-2026"
+      ],
+      "id": "cf05336cf00b",
+      "kind": "source_topic_unmapped",
+      "label": "OSINT",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"OSINT\": []",
+      "summary": "Source topic \"OSINT\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -11004,6 +10931,17 @@
     },
     {
       "editions": [
+        "iccfn-2026"
+      ],
+      "id": "51a63e97d72a",
+      "kind": "source_topic_unmapped",
+      "label": "ai / machine learning",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ai / machine learning\": []",
+      "summary": "Source topic \"ai / machine learning\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "arin-2027"
       ],
       "id": "9b3f668d6b18",
@@ -11012,6 +10950,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ai algorithms\": []",
       "summary": "Source topic \"ai algorithms\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "iccct-2027"
+      ],
+      "id": "b6b2325c78fc",
+      "kind": "source_topic_unmapped",
+      "label": "ai applications",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ai applications\": []",
+      "summary": "Source topic \"ai applications\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -11037,6 +10986,28 @@
     },
     {
       "editions": [
+        "icact-2024"
+      ],
+      "id": "15c50fb9bcb2",
+      "kind": "source_topic_unmapped",
+      "label": "ai technologies",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ai technologies\": []",
+      "summary": "Source topic \"ai technologies\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "cfwicin-2026"
+      ],
+      "id": "91d92427cea5",
+      "kind": "source_topic_unmapped",
+      "label": "ai/ml in networking",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ai/ml in networking\": []",
+      "summary": "Source topic \"ai/ml in networking\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "aiware-2027"
       ],
       "id": "23da7f742745",
@@ -11045,6 +11016,40 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ai/ml-based secure development\": []",
       "summary": "Source topic \"ai/ml-based secure development\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "ewsn-2025",
+        "cbdcom-2026"
+      ],
+      "id": "9b5c350f7627",
+      "kind": "source_topic_unmapped",
+      "label": "aiot",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"aiot\": []",
+      "summary": "Source topic \"aiot\" has no mapping (2 editions)"
+    },
+    {
+      "editions": [
+        "stacs-2027"
+      ],
+      "id": "584b6f1e495b",
+      "kind": "source_topic_unmapped",
+      "label": "algorithm design",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"algorithm design\": []",
+      "summary": "Source topic \"algorithm design\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "safeprocess-2027"
+      ],
+      "id": "35dbbffd2224",
+      "kind": "source_topic_unmapped",
+      "label": "anomaly detection",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"anomaly detection\": []",
+      "summary": "Source topic \"anomaly detection\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -11059,9 +11064,12 @@
     },
     {
       "editions": [
+        "atoms-2024",
         "dsa-2025",
         "ijcsea-2026",
+        "cic-2026",
         "ijccsa-2026",
+        "wirelessanalytics-2026",
         "wirelessanalytics-2027"
       ],
       "id": "b88ecdf2194d",
@@ -11069,7 +11077,7 @@
       "label": "applications",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"applications\": []",
-      "summary": "Source topic \"applications\" has no mapping (4 editions)"
+      "summary": "Source topic \"applications\" has no mapping (7 editions)"
     },
     {
       "editions": [
@@ -11095,6 +11103,18 @@
     },
     {
       "editions": [
+        "ivw6g-2024",
+        "iccaue-2026"
+      ],
+      "id": "c3d0d4e1f25e",
+      "kind": "source_topic_unmapped",
+      "label": "architecture",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"architecture\": []",
+      "summary": "Source topic \"architecture\" has no mapping (2 editions)"
+    },
+    {
+      "editions": [
         "ijgca-2026"
       ],
       "id": "410445b7db10",
@@ -11103,6 +11123,18 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"architectures\": []",
       "summary": "Source topic \"architectures\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "cacc-2026",
+        "iccvda-2026"
+      ],
+      "id": "5cb7fcca1aa4",
+      "kind": "source_topic_unmapped",
+      "label": "art",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"art\": []",
+      "summary": "Source topic \"art\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -11139,6 +11171,17 @@
     },
     {
       "editions": [
+        "kst-2027"
+      ],
+      "id": "25fd1deae4db",
+      "kind": "source_topic_unmapped",
+      "label": "artificial intelligent",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"artificial intelligent\": []",
+      "summary": "Source topic \"artificial intelligent\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "ssci-2027"
       ],
       "id": "077d93a69426",
@@ -11147,6 +11190,50 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"artificial life\": []",
       "summary": "Source topic \"artificial life\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "dicesn-2023"
+      ],
+      "id": "cc271e0b0880",
+      "kind": "source_topic_unmapped",
+      "label": "artificiel intelligence",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"artificiel intelligence\": []",
+      "summary": "Source topic \"artificiel intelligence\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "hcics-2026"
+      ],
+      "id": "e2c5a1cf4205",
+      "kind": "source_topic_unmapped",
+      "label": "arts",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"arts\": []",
+      "summary": "Source topic \"arts\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "socon-2027"
+      ],
+      "id": "9694595dac4d",
+      "kind": "source_topic_unmapped",
+      "label": "attack path management",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"attack path management\": []",
+      "summary": "Source topic \"attack path management\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "bigdata-crossaimmai-2026"
+      ],
+      "id": "9f4542057591",
+      "kind": "source_topic_unmapped",
+      "label": "audio",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"audio\": []",
+      "summary": "Source topic \"audio\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -11172,6 +11259,17 @@
     },
     {
       "editions": [
+        "stacs-2027"
+      ],
+      "id": "7b702a93b427",
+      "kind": "source_topic_unmapped",
+      "label": "automata, logic, semantics",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"automata, logic, semantics\": []",
+      "summary": "Source topic \"automata, logic, semantics\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "iiphdw-2027"
       ],
       "id": "9fc4d184cc55",
@@ -11184,16 +11282,19 @@
     {
       "editions": [
         "eiscopuscpciicrpa-2027",
+        "aisra-2026",
         "icmre-2027",
         "icricei-2027",
         "springericiea-2027",
         "mereei-2027",
         "auen-2027",
+        "arci-2027",
         "ceu-2027",
         "itca-2027",
         "iccre-2027",
         "icccv-2027",
         "aitcei-2027",
+        "smarthomes-2027",
         "tsinghuauniversitycacre-2027",
         "icdma-2027",
         "rcae-2027",
@@ -11206,7 +11307,18 @@
       "label": "automation",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"automation\": []",
-      "summary": "Source topic \"automation\" has no mapping (17 editions)"
+      "summary": "Source topic \"automation\" has no mapping (20 editions)"
+    },
+    {
+      "editions": [
+        "iccir-2026"
+      ],
+      "id": "fcd9dae0dd55",
+      "kind": "source_topic_unmapped",
+      "label": "automobile",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"automobile\": []",
+      "summary": "Source topic \"automobile\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -11219,6 +11331,28 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"autonomous driving\": []",
       "summary": "Source topic \"autonomous driving\" has no mapping (2 editions)"
+    },
+    {
+      "editions": [
+        "anms-2026"
+      ],
+      "id": "3e3aa3cab8d2",
+      "kind": "source_topic_unmapped",
+      "label": "autonomous networks",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"autonomous networks\": []",
+      "summary": "Source topic \"autonomous networks\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "dras-2026"
+      ],
+      "id": "6d4768b6bc96",
+      "kind": "source_topic_unmapped",
+      "label": "autonomous systems",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"autonomous systems\": []",
+      "summary": "Source topic \"autonomous systems\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -11236,6 +11370,8 @@
         "crps-2026",
         "icbea-2027",
         "ijbb-2026",
+        "bioimaging-2027",
+        "biosignals-2027",
         "icbipei-2027",
         "icbemd-2027"
       ],
@@ -11244,7 +11380,18 @@
       "label": "biomedical engineering",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"biomedical engineering\": []",
-      "summary": "Source topic \"biomedical engineering\" has no mapping (5 editions)"
+      "summary": "Source topic \"biomedical engineering\" has no mapping (7 editions)"
+    },
+    {
+      "editions": [
+        "ipor-2026"
+      ],
+      "id": "79725d6eac42",
+      "kind": "source_topic_unmapped",
+      "label": "biomedical imaging",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"biomedical imaging\": []",
+      "summary": "Source topic \"biomedical imaging\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -11262,15 +11409,18 @@
     },
     {
       "editions": [
+        "iwbf-2026",
         "vcoi-2026",
-        "sipm-2027"
+        "mvaid-2026",
+        "sipm-2027",
+        "biosignals-2027"
       ],
       "id": "3ad0c26c1153",
       "kind": "source_topic_unmapped",
       "label": "biometrics",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"biometrics\": []",
-      "summary": "Source topic \"biometrics\" has no mapping (2 editions)"
+      "summary": "Source topic \"biometrics\" has no mapping (5 editions)"
     },
     {
       "editions": [
@@ -11322,14 +11472,15 @@
     },
     {
       "editions": [
-        "icccas-2027"
+        "icccas-2027",
+        "eccst-2026"
       ],
       "id": "282ad7eaae0c",
       "kind": "source_topic_unmapped",
       "label": "circuits",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"circuits\": []",
-      "summary": "Source topic \"circuits\" has no mapping (1 editions)"
+      "summary": "Source topic \"circuits\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -11345,14 +11496,70 @@
     {
       "editions": [
         "iiphdw-2027",
-        "ceu-2027"
+        "ceu-2027",
+        "iccaue-2026"
       ],
       "id": "bc27eb86f86f",
       "kind": "source_topic_unmapped",
       "label": "civil engineering",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"civil engineering\": []",
-      "summary": "Source topic \"civil engineering\" has no mapping (2 editions)"
+      "summary": "Source topic \"civil engineering\" has no mapping (3 editions)"
+    },
+    {
+      "editions": [
+        "jictstd-2023"
+      ],
+      "id": "d27aaa10ca04",
+      "kind": "source_topic_unmapped",
+      "label": "cloud native security",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cloud native security\": []",
+      "summary": "Source topic \"cloud native security\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "cbdcom-2026"
+      ],
+      "id": "19a31cf56f47",
+      "kind": "source_topic_unmapped",
+      "label": "cloud/edge computing",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cloud/edge computing\": []",
+      "summary": "Source topic \"cloud/edge computing\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "eaicrowncom-2023"
+      ],
+      "id": "67bcdf843c11",
+      "kind": "source_topic_unmapped",
+      "label": "cognitive radio",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cognitive radio\": []",
+      "summary": "Source topic \"cognitive radio\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "hcics-2026"
+      ],
+      "id": "2bdd80cc205a",
+      "kind": "source_topic_unmapped",
+      "label": "cognitive science",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cognitive science\": []",
+      "summary": "Source topic \"cognitive science\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "wons-2027"
+      ],
+      "id": "4c17ed4a676a",
+      "kind": "source_topic_unmapped",
+      "label": "communication protocols",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"communication protocols\": []",
+      "summary": "Source topic \"communication protocols\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -11368,8 +11575,15 @@
     {
       "editions": [
         "icc-2027",
+        "mswim-2025",
+        "wcncai4securenets-2027",
+        "wons-2026",
+        "iccct-2027",
         "rtee-2026",
+        "hefeiccisp-2026",
+        "ficn-2026",
         "ceu-2027",
+        "icn-2026",
         "icn-ec1f-2027",
         "iscait-2027",
         "vtcspring-2027"
@@ -11379,18 +11593,40 @@
       "label": "communication",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"communication\": []",
-      "summary": "Source topic \"communication\" has no mapping (6 editions)"
+      "summary": "Source topic \"communication\" has no mapping (13 editions)"
     },
     {
       "editions": [
-        "iccs-2027"
+        "prisc-2027"
       ],
-      "id": "4aa2dc505f77",
+      "id": "82bd1f6a0aa0",
       "kind": "source_topic_unmapped",
-      "label": "complex systems",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"complex systems\": []",
-      "summary": "Source topic \"complex systems\" has no mapping (1 editions)"
+      "label": "compilation",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"compilation\": []",
+      "summary": "Source topic \"compilation\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "stacs-2026"
+      ],
+      "id": "2c4a8b96d27e",
+      "kind": "source_topic_unmapped",
+      "label": "complexity",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"complexity\": []",
+      "summary": "Source topic \"complexity\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "kst-2027"
+      ],
+      "id": "8d2bb78e0b18",
+      "kind": "source_topic_unmapped",
+      "label": "compter science",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"compter science\": []",
+      "summary": "Source topic \"compter science\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -11440,6 +11676,7 @@
     {
       "editions": [
         "esann-2027",
+        "latis-2026",
         "sami-2028",
         "ieaaie-2027",
         "ssci-2027",
@@ -11455,10 +11692,11 @@
       "label": "computational intelligence",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computational intelligence\": []",
-      "summary": "Source topic \"computational intelligence\" has no mapping (10 editions)"
+      "summary": "Source topic \"computational intelligence\" has no mapping (11 editions)"
     },
     {
       "editions": [
+        "coling-49f5-2027",
         "argmining-2027",
         "chomps-2027",
         "ijcsity-2026"
@@ -11468,21 +11706,22 @@
       "label": "computational linguistics",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computational linguistics\": []",
-      "summary": "Source topic \"computational linguistics\" has no mapping (3 editions)"
+      "summary": "Source topic \"computational linguistics\" has no mapping (4 editions)"
     },
     {
       "editions": [
-        "iccs-2027"
+        "icngn-2026"
       ],
-      "id": "ffef079ae37e",
+      "id": "38344aff6364",
       "kind": "source_topic_unmapped",
-      "label": "computational science",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computational science\": []",
-      "summary": "Source topic \"computational science\" has no mapping (1 editions)"
+      "label": "computational technology",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computational technology\": []",
+      "summary": "Source topic \"computational technology\" has no mapping (1 editions)"
     },
     {
       "editions": [
+        "iccta-2026",
         "icmlca-2026"
       ],
       "id": "3f9e9b433c4b",
@@ -11490,7 +11729,7 @@
       "label": "computer applications",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computer applications\": []",
-      "summary": "Source topic \"computer applications\" has no mapping (1 editions)"
+      "summary": "Source topic \"computer applications\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -11509,6 +11748,9 @@
       "editions": [
         "nlaicse-2026",
         "cseitt-2026",
+        "icicse-2026",
+        "iccc-2026",
+        "incc-2026",
         "iccrd-2027",
         "icsca-2027",
         "icccs-2027",
@@ -11528,40 +11770,52 @@
       "label": "computer engineering",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computer engineering\": []",
-      "summary": "Source topic \"computer engineering\" has no mapping (15 editions)"
+      "summary": "Source topic \"computer engineering\" has no mapping (18 editions)"
     },
     {
       "editions": [
+        "sibgrapi-2026",
         "spt-2026",
         "ijcga-2026",
         "cgasp-2026",
         "ccgiv-2027",
+        "asig-2026",
+        "asip-2026",
+        "icaip-2026",
         "ivsp-2027",
         "icdip-2027",
         "spieiccgv-2027",
+        "iccaid-2026",
         "spieicccv-2027",
+        "ivcnz-2026",
         "aaipei-2027",
+        "iccvda-2026",
         "icsip-2027",
         "cvit-2027",
         "spieicmva-2027",
-        "wscg-2027",
-        "icivc-2027"
+        "wscg-2027"
       ],
       "id": "d0b88397c164",
       "kind": "source_topic_unmapped",
       "label": "computer graphics",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computer graphics\": []",
-      "summary": "Source topic \"computer graphics\" has no mapping (14 editions)"
+      "summary": "Source topic \"computer graphics\" has no mapping (21 editions)"
     },
     {
       "editions": [
+        "chi-2026",
         "cf-2027",
         "blockdlt-2027",
         "spiecsitc-2027",
+        "tocs-2022",
         "isse-2026",
+        "mita-dde3-2023",
+        "tocs-2024",
+        "iccgreennetworkshop-2024",
         "eiscopuscviv-2027",
         "spieeect-2027",
+        "tocs-2025",
         "ijcsea-2026",
         "ijcsitce-2026",
         "iju-2026",
@@ -11569,23 +11823,18 @@
         "itcss-2027",
         "ijfcst-2026",
         "natl-2026",
-        "ijaia-2026",
-        "ijngn-2026",
-        "ijcsit-2026",
-        "csty-2026",
-        "ijait-2026",
-        "ijsea-2026",
-        "spiecvippr-2027"
+        "icait-2026"
       ],
       "id": "18b58a874222",
       "kind": "source_topic_unmapped",
       "label": "computer science",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computer science\": []",
-      "summary": "Source topic \"computer science\" has no mapping (57 editions)"
+      "summary": "Source topic \"computer science\" has no mapping (74 editions)"
     },
     {
       "editions": [
+        "icissp-2027",
         "ijnsa-2026",
         "secrypt-2027",
         "csisws-2027"
@@ -11595,7 +11844,7 @@
       "label": "computer security",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computer security\": []",
-      "summary": "Source topic \"computer security\" has no mapping (3 editions)"
+      "summary": "Source topic \"computer security\" has no mapping (4 editions)"
     },
     {
       "editions": [
@@ -11616,6 +11865,19 @@
     },
     {
       "editions": [
+        "cits-2023",
+        "cits-2024",
+        "itng-2027"
+      ],
+      "id": "18ab6f59c929",
+      "kind": "source_topic_unmapped",
+      "label": "computers",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computers\": []",
+      "summary": "Source topic \"computers\" has no mapping (3 editions)"
+    },
+    {
+      "editions": [
         "cf-2027"
       ],
       "id": "882320af21ab",
@@ -11629,6 +11891,9 @@
       "editions": [
         "spiecsitc-2027",
         "natl-2026",
+        "iccc-2026",
+        "icncc-2026",
+        "springericcpr-2026",
         "iccde-2027",
         "iccrd-2027",
         "icsca-2027",
@@ -11643,17 +11908,14 @@
         "wccct-2027",
         "icaigc-2027",
         "icccm-2027",
-        "bdpc-2027",
-        "aitc-2026",
-        "icfcc-2027",
-        "icits-2027"
+        "bdpc-2027"
       ],
       "id": "8805e6381a82",
       "kind": "source_topic_unmapped",
       "label": "computing",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computing\": []",
-      "summary": "Source topic \"computing\" has no mapping (34 editions)"
+      "summary": "Source topic \"computing\" has no mapping (40 editions)"
     },
     {
       "editions": [
@@ -11714,6 +11976,17 @@
     },
     {
       "editions": [
+        "mcmi-2026"
+      ],
+      "id": "fd5d960542a3",
+      "kind": "source_topic_unmapped",
+      "label": "cross-modal learning",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cross-modal learning\": []",
+      "summary": "Source topic \"cross-modal learning\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "viperc-2027",
         "ch-2027"
       ],
@@ -11734,6 +12007,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cultural studies\": []",
       "summary": "Source topic \"cultural studies\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "cacc-2026"
+      ],
+      "id": "7aa769de5a83",
+      "kind": "source_topic_unmapped",
+      "label": "culture",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"culture\": []",
+      "summary": "Source topic \"culture\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -11759,6 +12043,19 @@
     },
     {
       "editions": [
+        "bandit-2026"
+      ],
+      "id": "92b85820d4a6",
+      "kind": "source_topic_unmapped",
+      "label": "cyber threat intelligence",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cyber threat intelligence\": []",
+      "summary": "Source topic \"cyber threat intelligence\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "secon-2027",
+        "lsnot-2025",
         "digitwin-2027"
       ],
       "id": "5935b9633868",
@@ -11766,10 +12063,11 @@
       "label": "cyber-physical systems",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cyber-physical systems\": []",
-      "summary": "Source topic \"cyber-physical systems\" has no mapping (1 editions)"
+      "summary": "Source topic \"cyber-physical systems\" has no mapping (3 editions)"
     },
     {
       "editions": [
+        "ecrimechalktalk-2026",
         "winfc-2027"
       ],
       "id": "7c6c7f6169c2",
@@ -11777,7 +12075,7 @@
       "label": "cybercrime",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cybercrime\": []",
-      "summary": "Source topic \"cybercrime\" has no mapping (1 editions)"
+      "summary": "Source topic \"cybercrime\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -11792,6 +12090,7 @@
     },
     {
       "editions": [
+        "singaporeicbdaa-2026",
         "cmsda-2026"
       ],
       "id": "2684e239bcbf",
@@ -11799,11 +12098,12 @@
       "label": "data analysis",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"data analysis\": []",
-      "summary": "Source topic \"data analysis\" has no mapping (1 editions)"
+      "summary": "Source topic \"data analysis\" has no mapping (2 editions)"
     },
     {
       "editions": [
         "pakdd-2027",
+        "ai4demons-2026",
         "ideas-2027"
       ],
       "id": "3ded0ed02ce7",
@@ -11811,7 +12111,7 @@
       "label": "data engineering",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"data engineering\": []",
-      "summary": "Source topic \"data engineering\" has no mapping (2 editions)"
+      "summary": "Source topic \"data engineering\" has no mapping (3 editions)"
     },
     {
       "editions": [
@@ -11864,6 +12164,7 @@
         "aimds-2026",
         "mavas-2026",
         "ijmnct-2026",
+        "scibt-2027",
         "lcsai-2026",
         "cir-2026",
         "artificialintelligence-2027",
@@ -11874,7 +12175,18 @@
       "label": "data science",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"data science\": []",
-      "summary": "Source topic \"data science\" has no mapping (10 editions)"
+      "summary": "Source topic \"data science\" has no mapping (11 editions)"
+    },
+    {
+      "editions": [
+        "stacs-2027"
+      ],
+      "id": "eedd51f91ce5",
+      "kind": "source_topic_unmapped",
+      "label": "data structures and complexity",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"data structures and complexity\": []",
+      "summary": "Source topic \"data structures and complexity\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -11900,6 +12212,17 @@
     },
     {
       "editions": [
+        "safeprocess-2027"
+      ],
+      "id": "8a574f177d1e",
+      "kind": "source_topic_unmapped",
+      "label": "data-driven diagnosis",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"data-driven diagnosis\": []",
+      "summary": "Source topic \"data-driven diagnosis\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "dnlp-2027"
       ],
       "id": "99078df5060b",
@@ -11922,6 +12245,18 @@
     },
     {
       "editions": [
+        "socon-2027"
+      ],
+      "id": "2c37062ddc31",
+      "kind": "source_topic_unmapped",
+      "label": "defensive security",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"defensive security\": []",
+      "summary": "Source topic \"defensive security\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "edcc-2027",
         "ai4rails-2027"
       ],
       "id": "755796cf090b",
@@ -11929,7 +12264,7 @@
       "label": "dependability",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"dependability\": []",
-      "summary": "Source topic \"dependability\" has no mapping (1 editions)"
+      "summary": "Source topic \"dependability\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -11944,6 +12279,8 @@
     },
     {
       "editions": [
+        "hcics-2026",
+        "asip-2026",
         "vlsics-2026",
         "icdip-2027",
         "springerisdea-2027"
@@ -11953,7 +12290,18 @@
       "label": "design",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"design\": []",
-      "summary": "Source topic \"design\" has no mapping (3 editions)"
+      "summary": "Source topic \"design\" has no mapping (5 editions)"
+    },
+    {
+      "editions": [
+        "cyberfarestateanddigitalgovernance-2026"
+      ],
+      "id": "bc721623938a",
+      "kind": "source_topic_unmapped",
+      "label": "digital child protection",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"digital child protection\": []",
+      "summary": "Source topic \"digital child protection\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -11970,6 +12318,17 @@
     },
     {
       "editions": [
+        "cyberfarestateanddigitalgovernance-2026"
+      ],
+      "id": "730bbd976b46",
+      "kind": "source_topic_unmapped",
+      "label": "digital governance",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"digital governance\": []",
+      "summary": "Source topic \"digital governance\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "ijist-2026"
       ],
       "id": "498749f364cc",
@@ -11978,6 +12337,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"digital humanities\": []",
       "summary": "Source topic \"digital humanities\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "namsp-2026"
+      ],
+      "id": "edc0f153819e",
+      "kind": "source_topic_unmapped",
+      "label": "digital image processing",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"digital image processing\": []",
+      "summary": "Source topic \"digital image processing\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -12037,26 +12407,42 @@
     {
       "editions": [
         "dcossiot-2027",
-        "ccciot-2027"
+        "dicesn-2023",
+        "ccciot-2027",
+        "icadcml-2027"
       ],
       "id": "0bb5a1658c8a",
       "kind": "source_topic_unmapped",
       "label": "distributed computing",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"distributed computing\": []",
-      "summary": "Source topic \"distributed computing\" has no mapping (2 editions)"
+      "summary": "Source topic \"distributed computing\" has no mapping (4 editions)"
     },
     {
       "editions": [
         "vnc-2027",
-        "aisec-2027"
+        "ccpcdl-2026",
+        "sss-2026",
+        "aisec-2027",
+        "ant-2027"
       ],
       "id": "820e12ae64e2",
       "kind": "source_topic_unmapped",
       "label": "distributed systems",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"distributed systems\": []",
-      "summary": "Source topic \"distributed systems\" has no mapping (2 editions)"
+      "summary": "Source topic \"distributed systems\" has no mapping (5 editions)"
+    },
+    {
+      "editions": [
+        "dras-2026"
+      ],
+      "id": "4993a035ad79",
+      "kind": "source_topic_unmapped",
+      "label": "drones",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"drones\": []",
+      "summary": "Source topic \"drones\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -12095,6 +12481,20 @@
     },
     {
       "editions": [
+        "ehpwas-2023",
+        "ehpwas-2024",
+        "ehpwas-2025",
+        "ehpwas-2026"
+      ],
+      "id": "a57ab3286f75",
+      "kind": "source_topic_unmapped",
+      "label": "e-health",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"e-health\": []",
+      "summary": "Source topic \"e-health\" has no mapping (4 editions)"
+    },
+    {
+      "editions": [
         "hiij-2026"
       ],
       "id": "a3a438d97c0a",
@@ -12118,24 +12518,41 @@
     {
       "editions": [
         "mobilecloud-2022",
-        "ci2a-2027"
+        "hcisis-2024",
+        "m2ec-2026",
+        "ci2a-2027",
+        "m2ec-2027"
       ],
       "id": "fadd87989817",
       "kind": "source_topic_unmapped",
       "label": "edge computing",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"edge computing\": []",
-      "summary": "Source topic \"edge computing\" has no mapping (2 editions)"
+      "summary": "Source topic \"edge computing\" has no mapping (5 editions)"
+    },
+    {
+      "editions": [
+        "cfwicin-2026"
+      ],
+      "id": "27c78a484e57",
+      "kind": "source_topic_unmapped",
+      "label": "edge-cloud continuum",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"edge-cloud continuum\": []",
+      "summary": "Source topic \"edge-cloud continuum\" has no mapping (1 editions)"
     },
     {
       "editions": [
         "spieeect-2027",
         "eleg-2026",
         "cseitt-2026",
+        "wece-2026",
         "rtee-2026",
         "icece-2026",
         "eecr-2027",
+        "cvaihongkong-2027",
         "eesp-2027",
+        "eeice-2026",
         "iccee-2027"
       ],
       "id": "7859e14d4a4c",
@@ -12143,12 +12560,13 @@
       "label": "electrical engineering",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"electrical engineering\": []",
-      "summary": "Source topic \"electrical engineering\" has no mapping (8 editions)"
+      "summary": "Source topic \"electrical engineering\" has no mapping (11 editions)"
     },
     {
       "editions": [
         "eleg-2026",
         "rtee-2026",
+        "icwt-2026",
         "iceaai-2027"
       ],
       "id": "22e30168f09f",
@@ -12156,10 +12574,25 @@
       "label": "electrical",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"electrical\": []",
-      "summary": "Source topic \"electrical\" has no mapping (3 editions)"
+      "summary": "Source topic \"electrical\" has no mapping (4 editions)"
     },
     {
       "editions": [
+        "icse-0c1f-2026"
+      ],
+      "id": "3a1af10041db",
+      "kind": "source_topic_unmapped",
+      "label": "electromagnetics",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"electromagnetics\": []",
+      "summary": "Source topic \"electromagnetics\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "wcsa-2023",
+        "wcsa-2024",
+        "wece-2026",
+        "iecc-2026",
         "icece-2026",
         "iceccesci-2027",
         "mereei-2027",
@@ -12173,7 +12606,29 @@
       "label": "electronics engineering",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"electronics engineering\": []",
-      "summary": "Source topic \"electronics engineering\" has no mapping (7 editions)"
+      "summary": "Source topic \"electronics engineering\" has no mapping (11 editions)"
+    },
+    {
+      "editions": [
+        "ewsn-2025"
+      ],
+      "id": "e0107dac77d8",
+      "kind": "source_topic_unmapped",
+      "label": "embedded ai",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"embedded ai\": []",
+      "summary": "Source topic \"embedded ai\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "ewsn-2025"
+      ],
+      "id": "91cda3df27f8",
+      "kind": "source_topic_unmapped",
+      "label": "embedded networks",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"embedded networks\": []",
+      "summary": "Source topic \"embedded networks\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -12188,6 +12643,9 @@
     },
     {
       "editions": [
+        "spices-2024",
+        "spices-2025",
+        "ewsn-2026",
         "scm-2026",
         "ijesa-2026",
         "icara-2027",
@@ -12203,7 +12661,7 @@
       "label": "embedded systems",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"embedded systems\": []",
-      "summary": "Source topic \"embedded systems\" has no mapping (9 editions)"
+      "summary": "Source topic \"embedded systems\" has no mapping (12 editions)"
     },
     {
       "editions": [
@@ -12229,6 +12687,28 @@
     },
     {
       "editions": [
+        "apcc-2024"
+      ],
+      "id": "e471b4039c2c",
+      "kind": "source_topic_unmapped",
+      "label": "emerging technologies",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"emerging technologies\": []",
+      "summary": "Source topic \"emerging technologies\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "apcc-2023"
+      ],
+      "id": "ff610d4cd43b",
+      "kind": "source_topic_unmapped",
+      "label": "emerging technologies, applica",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"emerging technologies, applica\": []",
+      "summary": "Source topic \"emerging technologies, applica\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "energysp-2027"
       ],
       "id": "d68414e1e9db",
@@ -12240,8 +12720,10 @@
     },
     {
       "editions": [
+        "wece-2026",
         "icece-2026",
         "mat-2026",
+        "wirelessanalytics-2026",
         "iccss-2027",
         "apdspei-2027",
         "icectei-2027",
@@ -12252,10 +12734,11 @@
       "label": "energy",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"energy\": []",
-      "summary": "Source topic \"energy\" has no mapping (6 editions)"
+      "summary": "Source topic \"energy\" has no mapping (8 editions)"
     },
     {
       "editions": [
+        "iccgreennetworkshop-2024",
         "ijcsea-2026",
         "crps-2026",
         "cgasp-2026",
@@ -12263,26 +12746,25 @@
         "ijcsit-2026",
         "eleg-2026",
         "ispr-2027",
+        "wece-2026",
         "bdhi-2027",
         "ijesa-2026",
         "icece-2026",
+        "icwt-2026",
         "icrca-2027",
         "ccciot-2027",
         "icmre-2027",
         "mat-2026",
         "soea-2027",
         "icecc-2027",
-        "ijdkp-2026",
-        "springericiea-2027",
-        "mere-2027",
-        "ijma-2026"
+        "ijdkp-2026"
       ],
       "id": "06812fa4dcca",
       "kind": "source_topic_unmapped",
       "label": "engineering",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"engineering\": []",
-      "summary": "Source topic \"engineering\" has no mapping (33 editions)"
+      "summary": "Source topic \"engineering\" has no mapping (37 editions)"
     },
     {
       "editions": [
@@ -12308,6 +12790,17 @@
     },
     {
       "editions": [
+        "genxnet-2026"
+      ],
+      "id": "d06105490ab7",
+      "kind": "source_topic_unmapped",
+      "label": "explainable ai",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"explainable ai\": []",
+      "summary": "Source topic \"explainable ai\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "facct-2026",
         "ecaf-2027"
       ],
@@ -12320,14 +12813,40 @@
     },
     {
       "editions": [
-        "safeml-2027"
+        "edcc-2027"
+      ],
+      "id": "12283d9c3450",
+      "kind": "source_topic_unmapped",
+      "label": "fault tolerance",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"fault tolerance\": []",
+      "summary": "Source topic \"fault tolerance\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "safeml-2027",
+        "ccss-2026",
+        "ficn-2026",
+        "secupriviot-2026",
+        "qcsa-2026"
       ],
       "id": "3e3109de545d",
       "kind": "source_topic_unmapped",
       "label": "federated learning",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"federated learning\": []",
-      "summary": "Source topic \"federated learning\" has no mapping (1 editions)"
+      "summary": "Source topic \"federated learning\" has no mapping (5 editions)"
+    },
+    {
+      "editions": [
+        "latincom-2025"
+      ],
+      "id": "0c62f081ec1a",
+      "kind": "source_topic_unmapped",
+      "label": "fiber optics",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"fiber optics\": []",
+      "summary": "Source topic \"fiber optics\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -12412,6 +12931,7 @@
     },
     {
       "editions": [
+        "genxnet-2026",
         "gai-2027"
       ],
       "id": "6b42e9ffc389",
@@ -12419,18 +12939,7 @@
       "label": "generative ai",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"generative ai\": []",
-      "summary": "Source topic \"generative ai\" has no mapping (1 editions)"
-    },
-    {
-      "editions": [
-        "gd-2027"
-      ],
-      "id": "a32bf9524a0a",
-      "kind": "source_topic_unmapped",
-      "label": "geometric representation",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"geometric representation\": []",
-      "summary": "Source topic \"geometric representation\" has no mapping (1 editions)"
+      "summary": "Source topic \"generative ai\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -12442,17 +12951,6 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"goal recognition\": []",
       "summary": "Source topic \"goal recognition\" has no mapping (1 editions)"
-    },
-    {
-      "editions": [
-        "gd-2027"
-      ],
-      "id": "63c067dbfcee",
-      "kind": "source_topic_unmapped",
-      "label": "graph drawing",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"graph drawing\": []",
-      "summary": "Source topic \"graph drawing\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -12476,6 +12974,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"green manufacturing\": []",
       "summary": "Source topic \"green manufacturing\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "iccgreennetworkshop-2024"
+      ],
+      "id": "242a424e912a",
+      "kind": "source_topic_unmapped",
+      "label": "green networking",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"green networking\": []",
+      "summary": "Source topic \"green networking\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -12547,6 +13056,7 @@
     },
     {
       "editions": [
+        "ccpcdl-2026",
         "ichbc-2026"
       ],
       "id": "d2052a07d8cc",
@@ -12554,7 +13064,7 @@
       "label": "high performance computing",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"high performance computing\": []",
-      "summary": "Source topic \"high performance computing\" has no mapping (1 editions)"
+      "summary": "Source topic \"high performance computing\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -12629,6 +13139,17 @@
     },
     {
       "editions": [
+        "iwbf-2026"
+      ],
+      "id": "d890e32f7edf",
+      "kind": "source_topic_unmapped",
+      "label": "image forensics",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"image forensics\": []",
+      "summary": "Source topic \"image forensics\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "meds-2026"
       ],
       "id": "863b4560670e",
@@ -12664,6 +13185,19 @@
     },
     {
       "editions": [
+        "arci-2027"
+      ],
+      "id": "15b032e4c492",
+      "kind": "source_topic_unmapped",
+      "label": "industry 6.0",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"industry 6.0\": []",
+      "summary": "Source topic \"industry 6.0\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "cits-2023",
+        "cits-2024",
         "ijci-2026",
         "hiij-2026"
       ],
@@ -12672,10 +13206,11 @@
       "label": "informatics",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"informatics\": []",
-      "summary": "Source topic \"informatics\" has no mapping (2 editions)"
+      "summary": "Source topic \"informatics\" has no mapping (4 editions)"
     },
     {
       "editions": [
+        "ctieet-2026",
         "spct-2026"
       ],
       "id": "1d1c0d576e18",
@@ -12683,11 +13218,12 @@
       "label": "information engineering",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information engineering\": []",
-      "summary": "Source topic \"information engineering\" has no mapping (1 editions)"
+      "summary": "Source topic \"information engineering\" has no mapping (2 editions)"
     },
     {
       "editions": [
         "ijait-2026",
+        "icicmei-2026",
         "hiij-2026",
         "icsimei-2027",
         "acsit-2027",
@@ -12704,7 +13240,7 @@
       "label": "information management",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information management\": []",
-      "summary": "Source topic \"information management\" has no mapping (11 editions)"
+      "summary": "Source topic \"information management\" has no mapping (12 editions)"
     },
     {
       "editions": [
@@ -12719,6 +13255,19 @@
     },
     {
       "editions": [
+        "kdir-2026"
+      ],
+      "id": "bc7188622697",
+      "kind": "source_topic_unmapped",
+      "label": "information retrieval",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information retrieval\": []",
+      "summary": "Source topic \"information retrieval\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "iccfi-2026",
+        "asip-2026",
         "apit-2027",
         "ijist-2026",
         "iciit-2027",
@@ -12738,7 +13287,7 @@
       "label": "information science",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information science\": []",
-      "summary": "Source topic \"information science\" has no mapping (13 editions)"
+      "summary": "Source topic \"information science\" has no mapping (15 editions)"
     },
     {
       "editions": [
@@ -12754,6 +13303,7 @@
     },
     {
       "editions": [
+        "aiiip-2026",
         "es-2027",
         "iadisis-2027",
         "ispct-2026",
@@ -12765,7 +13315,7 @@
       "label": "information systems",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information systems\": []",
-      "summary": "Source topic \"information systems\" has no mapping (5 editions)"
+      "summary": "Source topic \"information systems\" has no mapping (6 editions)"
     },
     {
       "editions": [
@@ -12774,28 +13324,28 @@
         "spiecsitc-2027",
         "spiscs-2027",
         "isse-2026",
+        "atoms-2024",
+        "iccipei-2026",
+        "icsps-2026",
         "cncit-2027",
+        "iccis-2026",
         "itcss-2027",
         "ijcsity-2026",
         "ijmpict-2026",
         "cseitt-2026",
         "csty-2026",
-        "ijsea-2026",
-        "sipm-2027",
-        "icsieei-2027",
-        "acie-2027",
-        "spieipmv-2027",
-        "spieivsp-2027",
-        "ijite-2026",
-        "ijitcs-2026",
-        "ccitt-2027"
+        "icicse-2026",
+        "iccc-2026",
+        "icvip-2026",
+        "incc-2026",
+        "icncc-2026"
       ],
       "id": "35b11921da88",
       "kind": "source_topic_unmapped",
       "label": "information technology",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information technology\": []",
-      "summary": "Source topic \"information technology\" has no mapping (61 editions)"
+      "summary": "Source topic \"information technology\" has no mapping (76 editions)"
     },
     {
       "editions": [
@@ -12808,6 +13358,28 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information-systems\": []",
       "summary": "Source topic \"information-systems\" has no mapping (2 editions)"
+    },
+    {
+      "editions": [
+        "apccspecialsession-2025"
+      ],
+      "id": "2df7ea94acc7",
+      "kind": "source_topic_unmapped",
+      "label": "intelligence",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"intelligence\": []",
+      "summary": "Source topic \"intelligence\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "iccct-2027"
+      ],
+      "id": "a7124104d9cc",
+      "kind": "source_topic_unmapped",
+      "label": "intelligent automation systems",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"intelligent automation systems\": []",
+      "summary": "Source topic \"intelligent automation systems\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -12844,6 +13416,28 @@
     },
     {
       "editions": [
+        "imiss-2027"
+      ],
+      "id": "7410d2aa4510",
+      "kind": "source_topic_unmapped",
+      "label": "intelligent sensors",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"intelligent sensors\": []",
+      "summary": "Source topic \"intelligent sensors\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "iccct-2027"
+      ],
+      "id": "3462df1f8e11",
+      "kind": "source_topic_unmapped",
+      "label": "intelligent system",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"intelligent system\": []",
+      "summary": "Source topic \"intelligent system\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "faiml-2027"
       ],
       "id": "0e7573cd9df8",
@@ -12856,12 +13450,17 @@
     {
       "editions": [
         "iopricas-2027",
+        "aisra-2026",
+        "aipr-2026",
         "csml-2027",
         "ijaia-2026",
+        "mlise-2026",
+        "latis-2026",
         "cvci-2027",
         "icricei-2027",
         "fcceei-2027",
         "icmlsc-2027",
+        "spcs-2026",
         "icaid-2027",
         "icccrei-2027",
         "ccaiei-2027",
@@ -12869,19 +13468,14 @@
         "icccv-2027",
         "mlci-2027",
         "aitcei-2027",
-        "isaiei-2027",
-        "wccct-2027",
-        "pemmesci-2027",
-        "ssipei-2027",
-        "icmltei-2027",
-        "ieaiei-2027"
+        "isaiei-2027"
       ],
       "id": "88ded26754c8",
       "kind": "source_topic_unmapped",
       "label": "intelligent systems",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"intelligent systems\": []",
-      "summary": "Source topic \"intelligent systems\" has no mapping (32 editions)"
+      "summary": "Source topic \"intelligent systems\" has no mapping (38 editions)"
     },
     {
       "editions": [
@@ -12907,6 +13501,8 @@
     },
     {
       "editions": [
+        "ewsn-2026",
+        "iswta-2026",
         "ci2a-2027"
       ],
       "id": "2b318ae85751",
@@ -12914,10 +13510,13 @@
       "label": "internet of things (iot)",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"internet of things (iot)\": []",
-      "summary": "Source topic \"internet of things (iot)\" has no mapping (1 editions)"
+      "summary": "Source topic \"internet of things (iot)\" has no mapping (3 editions)"
     },
     {
       "editions": [
+        "icin-2027",
+        "wd-2025",
+        "iccfi-2026",
         "aimlnet-2026",
         "icsieei-2027",
         "icbct-2027",
@@ -12932,7 +13531,19 @@
       "label": "internet",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"internet\": []",
-      "summary": "Source topic \"internet\" has no mapping (8 editions)"
+      "summary": "Source topic \"internet\" has no mapping (11 editions)"
+    },
+    {
+      "editions": [
+        "kdir-2026",
+        "icpram-2027"
+      ],
+      "id": "feb665caf4dd",
+      "kind": "source_topic_unmapped",
+      "label": "knowledge discovery",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"knowledge discovery\": []",
+      "summary": "Source topic \"knowledge discovery\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -13030,6 +13641,17 @@
     },
     {
       "editions": [
+        "cvlnm-2026"
+      ],
+      "id": "6b123103e3bc",
+      "kind": "source_topic_unmapped",
+      "label": "large neural models",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"large neural models\": []",
+      "summary": "Source topic \"large neural models\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "bis-2026",
         "colm-2025",
         "colm-2026"
@@ -13040,6 +13662,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"large-language-models\": []",
       "summary": "Source topic \"large-language-models\" has no mapping (3 editions)"
+    },
+    {
+      "editions": [
+        "cyberfarestateanddigitalgovernance-2026"
+      ],
+      "id": "70284c149f5f",
+      "kind": "source_topic_unmapped",
+      "label": "law",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"law\": []",
+      "summary": "Source topic \"law\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -13100,6 +13733,18 @@
     },
     {
       "editions": [
+        "latis-2026"
+      ],
+      "id": "35863a9c4c2c",
+      "kind": "source_topic_unmapped",
+      "label": "low altitude technology",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"low altitude technology\": []",
+      "summary": "Source topic \"low altitude technology\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "namsp-2026",
         "namsp-2027"
       ],
       "id": "c646e7145787",
@@ -13107,12 +13752,35 @@
       "label": "machine intelligence",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"machine intelligence\": []",
-      "summary": "Source topic \"machine intelligence\" has no mapping (1 editions)"
+      "summary": "Source topic \"machine intelligence\" has no mapping (2 editions)"
+    },
+    {
+      "editions": [
+        "irsiac-2026"
+      ],
+      "id": "924b514707b0",
+      "kind": "source_topic_unmapped",
+      "label": "machine learning & deep learni",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"machine learning & deep learni\": []",
+      "summary": "Source topic \"machine learning & deep learni\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "mvaid-2026"
+      ],
+      "id": "3e468ceeba43",
+      "kind": "source_topic_unmapped",
+      "label": "machine vision",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"machine vision\": []",
+      "summary": "Source topic \"machine vision\" has no mapping (1 editions)"
     },
     {
       "editions": [
         "eduai-2026",
         "ijitcs-2026",
+        "icaidm-2026",
         "icn-ec1f-2027",
         "icombs-2027"
       ],
@@ -13121,7 +13789,7 @@
       "label": "management",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"management\": []",
-      "summary": "Source topic \"management\" has no mapping (4 editions)"
+      "summary": "Source topic \"management\" has no mapping (5 editions)"
     },
     {
       "editions": [
@@ -13138,6 +13806,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"manufacturing\": []",
       "summary": "Source topic \"manufacturing\" has no mapping (6 editions)"
+    },
+    {
+      "editions": [
+        "iscma-2026"
+      ],
+      "id": "b486d9c7cfef",
+      "kind": "source_topic_unmapped",
+      "label": "marine",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"marine\": []",
+      "summary": "Source topic \"marine\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -13298,8 +13977,11 @@
     },
     {
       "editions": [
+        "cvpathvision4neuroshortpapersandabstracts-2027",
         "icbea-2027",
         "spieicmip-2027",
+        "bioimaging-2027",
+        "ipor-2026",
         "icbipei-2027",
         "icbemd-2027"
       ],
@@ -13308,7 +13990,7 @@
       "label": "medical imaging",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"medical imaging\": []",
-      "summary": "Source topic \"medical imaging\" has no mapping (4 editions)"
+      "summary": "Source topic \"medical imaging\" has no mapping (7 editions)"
     },
     {
       "editions": [
@@ -13348,6 +14030,17 @@
     },
     {
       "editions": [
+        "rww-2026"
+      ],
+      "id": "5e106871bc8e",
+      "kind": "source_topic_unmapped",
+      "label": "microwave",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"microwave\": []",
+      "summary": "Source topic \"microwave\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "mobilecloud-2022"
       ],
       "id": "0e49d2b8019e",
@@ -13371,15 +14064,18 @@
     },
     {
       "editions": [
+        "secon-2027",
         "wowmom-2027",
-        "natp-2027"
+        "icmu-2025",
+        "natp-2027",
+        "wons-2027"
       ],
       "id": "f388e94bc5cc",
       "kind": "source_topic_unmapped",
       "label": "mobile computing",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"mobile computing\": []",
-      "summary": "Source topic \"mobile computing\" has no mapping (2 editions)"
+      "summary": "Source topic \"mobile computing\" has no mapping (5 editions)"
     },
     {
       "editions": [
@@ -13394,6 +14090,18 @@
     },
     {
       "editions": [
+        "algowin-2024",
+        "wndm-2024"
+      ],
+      "id": "bbd26520228e",
+      "kind": "source_topic_unmapped",
+      "label": "mobile networks",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"mobile networks\": []",
+      "summary": "Source topic \"mobile networks\" has no mapping (2 editions)"
+    },
+    {
+      "editions": [
         "ml-2027"
       ],
       "id": "72fc4fb3ca63",
@@ -13405,7 +14113,12 @@
     },
     {
       "editions": [
+        "mswim-2025",
+        "wowmom-2026",
         "icmu-2027",
+        "mobislice-2022",
+        "wcsa-2023",
+        "wcsa-2024",
         "ijwmn-2026",
         "icons-2027",
         "icwmc-2027",
@@ -13416,18 +14129,20 @@
       "label": "mobile",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"mobile\": []",
-      "summary": "Source topic \"mobile\" has no mapping (5 editions)"
+      "summary": "Source topic \"mobile\" has no mapping (10 editions)"
     },
     {
       "editions": [
-        "wowmom-2027"
+        "msn-2026",
+        "wowmom-2027",
+        "mobislice-2023"
       ],
       "id": "5a4c738fe85a",
       "kind": "source_topic_unmapped",
       "label": "mobility",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"mobility\": []",
-      "summary": "Source topic \"mobility\" has no mapping (1 editions)"
+      "summary": "Source topic \"mobility\" has no mapping (3 editions)"
     },
     {
       "editions": [
@@ -13457,15 +14172,14 @@
     },
     {
       "editions": [
-        "ijccms-2026",
-        "iccs-2027"
+        "ijccms-2026"
       ],
       "id": "3e18b5e1c899",
       "kind": "source_topic_unmapped",
       "label": "modelling",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"modelling\": []",
-      "summary": "Source topic \"modelling\" has no mapping (2 editions)"
+      "summary": "Source topic \"modelling\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -13537,6 +14251,39 @@
     },
     {
       "editions": [
+        "icvisp-2026"
+      ],
+      "id": "efebc1e0fb54",
+      "kind": "source_topic_unmapped",
+      "label": "multimodal ai",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"multimodal ai\": []",
+      "summary": "Source topic \"multimodal ai\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "mcmi-2026"
+      ],
+      "id": "9143560b79e0",
+      "kind": "source_topic_unmapped",
+      "label": "multimodal learning",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"multimodal learning\": []",
+      "summary": "Source topic \"multimodal learning\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "vuir-2026"
+      ],
+      "id": "b8242b2b9e73",
+      "kind": "source_topic_unmapped",
+      "label": "multimodal",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"multimodal\": []",
+      "summary": "Source topic \"multimodal\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "icnmc-2027"
       ],
       "id": "bf969a231869",
@@ -13592,14 +14339,18 @@
     },
     {
       "editions": [
-        "gd-2027"
+        "ivw6g-2024",
+        "netai-2025",
+        "aintec-2026",
+        "icact-2027",
+        "icngn-2026"
       ],
-      "id": "71746c8c14d8",
+      "id": "9ac13bc8b74c",
       "kind": "source_topic_unmapped",
-      "label": "network visualization",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"network visualization\": []",
-      "summary": "Source topic \"network visualization\" has no mapping (1 editions)"
+      "label": "network",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"network\": []",
+      "summary": "Source topic \"network\" has no mapping (5 editions)"
     },
     {
       "editions": [
@@ -13614,6 +14365,17 @@
     },
     {
       "editions": [
+        "ai4demons-2026"
+      ],
+      "id": "b2fdf87ba32a",
+      "kind": "source_topic_unmapped",
+      "label": "networked systems",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"networked systems\": []",
+      "summary": "Source topic \"networked systems\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "smartnets-2027"
       ],
       "id": "70e7d936544c",
@@ -13625,27 +14387,33 @@
     },
     {
       "editions": [
+        "wowmom-2026",
+        "icin-2027",
+        "mobislice-2022",
+        "grows-2023",
+        "mobislice-2023",
+        "apcc-2025",
+        "wd-2025",
+        "m2ec-2026",
         "nbiot-2027",
         "cncit-2027",
+        "icait-2026",
         "ijngn-2026",
+        "icncc-2026",
+        "iccnsei-2026",
         "nmco-2027",
         "networks-2026",
         "ijsptm-2026",
+        "ciot-2026",
         "ictcsci-2027",
-        "icet-2027",
-        "icowc-2027",
-        "ijcsa-2026",
-        "icsip-2027",
-        "iccsn-2027",
-        "anfc-2027",
-        "icicn-2027"
+        "icet-2027"
       ],
       "id": "16596d990cec",
       "kind": "source_topic_unmapped",
       "label": "networks",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"networks\": []",
-      "summary": "Source topic \"networks\" has no mapping (14 editions)"
+      "summary": "Source topic \"networks\" has no mapping (28 editions)"
     },
     {
       "editions": [
@@ -13684,6 +14452,7 @@
       "editions": [
         "esann-2027",
         "mlann-2027",
+        "ncta-2026",
         "ai-2026",
         "aibd-2027",
         "ijsc-2026",
@@ -13696,7 +14465,18 @@
       "label": "neural networks",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"neural networks\": []",
-      "summary": "Source topic \"neural networks\" has no mapping (8 editions)"
+      "summary": "Source topic \"neural networks\" has no mapping (9 editions)"
+    },
+    {
+      "editions": [
+        "sbind-2027"
+      ],
+      "id": "f76a67e54c7f",
+      "kind": "source_topic_unmapped",
+      "label": "neurodegenerative diseases",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"neurodegenerative diseases\": []",
+      "summary": "Source topic \"neurodegenerative diseases\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -13708,6 +14488,28 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"new technologies in learning\": []",
       "summary": "Source topic \"new technologies in learning\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "socon-2027"
+      ],
+      "id": "99bddd0c5e2e",
+      "kind": "source_topic_unmapped",
+      "label": "offensive security",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"offensive security\": []",
+      "summary": "Source topic \"offensive security\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "cvic-2026"
+      ],
+      "id": "75ca2c99011a",
+      "kind": "source_topic_unmapped",
+      "label": "omputing",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"omputing\": []",
+      "summary": "Source topic \"omputing\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -13778,6 +14580,20 @@
     },
     {
       "editions": [
+        "tocs-2022",
+        "tocs-2024",
+        "tocs-2025",
+        "eic-2026"
+      ],
+      "id": "d373381f226a",
+      "kind": "source_topic_unmapped",
+      "label": "optics",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"optics\": []",
+      "summary": "Source topic \"optics\" has no mapping (4 editions)"
+    },
+    {
+      "editions": [
         "cvpr-2026",
         "cvpr-2027",
         "icomp-2025",
@@ -13836,6 +14652,50 @@
     },
     {
       "editions": [
+        "ecrimechalktalk-2026"
+      ],
+      "id": "8c367f5c6c75",
+      "kind": "source_topic_unmapped",
+      "label": "phishing",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"phishing\": []",
+      "summary": "Source topic \"phishing\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "tocs-2024"
+      ],
+      "id": "328ff05b7929",
+      "kind": "source_topic_unmapped",
+      "label": "photonic switching devices, sy",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"photonic switching devices, sy\": []",
+      "summary": "Source topic \"photonic switching devices, sy\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "cbdcom-2026"
+      ],
+      "id": "3ea32a18518a",
+      "kind": "source_topic_unmapped",
+      "label": "physical ai",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"physical ai\": []",
+      "summary": "Source topic \"physical ai\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "eucnc-6gsummit-2026"
+      ],
+      "id": "240613d1f9ba",
+      "kind": "source_topic_unmapped",
+      "label": "physical layer and fundamental",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"physical layer and fundamental\": []",
+      "summary": "Source topic \"physical layer and fundamental\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "lm4gr-2027"
       ],
       "id": "22f6850dfae9",
@@ -13886,6 +14746,17 @@
     },
     {
       "editions": [
+        "safeprocess-2027"
+      ],
+      "id": "81ff5b28dfed",
+      "kind": "source_topic_unmapped",
+      "label": "predictive maintenance",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"predictive maintenance\": []",
+      "summary": "Source topic \"predictive maintenance\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "aiware-2027"
       ],
       "id": "8273359bf5b5",
@@ -13919,6 +14790,7 @@
     },
     {
       "editions": [
+        "prisc-2027",
         "ijfcst-2026",
         "fcst-2027"
       ],
@@ -13927,11 +14799,25 @@
       "label": "programming languages",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"programming languages\": []",
-      "summary": "Source topic \"programming languages\" has no mapping (2 editions)"
+      "summary": "Source topic \"programming languages\" has no mapping (3 editions)"
+    },
+    {
+      "editions": [
+        "eucnc-6gsummit-2026"
+      ],
+      "id": "b41d729f5b4c",
+      "kind": "source_topic_unmapped",
+      "label": "quantum communication",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"quantum communication\": []",
+      "summary": "Source topic \"quantum communication\" has no mapping (1 editions)"
     },
     {
       "editions": [
         "eei-2026",
+        "icadcml-2027",
+        "iccfn-2026",
+        "qcsa-2026",
         "qcsa-2027"
       ],
       "id": "c2137869b28a",
@@ -13939,10 +14825,23 @@
       "label": "quantum computing",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"quantum computing\": []",
-      "summary": "Source topic \"quantum computing\" has no mapping (2 editions)"
+      "summary": "Source topic \"quantum computing\" has no mapping (5 editions)"
     },
     {
       "editions": [
+        "radioelektronika-2025",
+        "radioelektronika-2026"
+      ],
+      "id": "9a1c2278cc4f",
+      "kind": "source_topic_unmapped",
+      "label": "radio electronics",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"radio electronics\": []",
+      "summary": "Source topic \"radio electronics\" has no mapping (2 editions)"
+    },
+    {
+      "editions": [
+        "rww-2026",
         "spacomm-2027",
         "icwmc-2027"
       ],
@@ -13951,7 +14850,7 @@
       "label": "radio",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"radio\": []",
-      "summary": "Source topic \"radio\" has no mapping (2 editions)"
+      "summary": "Source topic \"radio\" has no mapping (3 editions)"
     },
     {
       "editions": [
@@ -14010,17 +14909,6 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"reinforcement-learning\": []",
       "summary": "Source topic \"reinforcement-learning\" has no mapping (3 editions)"
-    },
-    {
-      "editions": [
-        "gd-2027"
-      ],
-      "id": "3249e48397ed",
-      "kind": "source_topic_unmapped",
-      "label": "relational datasets",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"relational datasets\": []",
-      "summary": "Source topic \"relational datasets\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -14085,14 +14973,15 @@
     {
       "editions": [
         "www-2026",
-        "www-2027"
+        "www-2027",
+        "vuir-2026"
       ],
       "id": "92f460aa6d31",
       "kind": "source_topic_unmapped",
       "label": "retrieval",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"retrieval\": []",
-      "summary": "Source topic \"retrieval\" has no mapping (2 editions)"
+      "summary": "Source topic \"retrieval\" has no mapping (3 editions)"
     },
     {
       "editions": [
@@ -14107,7 +14996,31 @@
     },
     {
       "editions": [
+        "robovis-2027"
+      ],
+      "id": "0fda4f6b0834",
+      "kind": "source_topic_unmapped",
+      "label": "robotics, automation & mechatr",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"robotics, automation & mechatr\": []",
+      "summary": "Source topic \"robotics, automation & mechatr\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "algowin-2024"
+      ],
+      "id": "065c586b0b24",
+      "kind": "source_topic_unmapped",
+      "label": "robots and drones",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"robots and drones\": []",
+      "summary": "Source topic \"robots and drones\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "dsa-2025",
+        "icaips-2026",
+        "edcc-2027",
         "isssr-2027"
       ],
       "id": "77187d1e7e14",
@@ -14115,7 +15028,18 @@
       "label": "safety",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"safety\": []",
-      "summary": "Source topic \"safety\" has no mapping (2 editions)"
+      "summary": "Source topic \"safety\" has no mapping (4 editions)"
+    },
+    {
+      "editions": [
+        "imiss-2027"
+      ],
+      "id": "53372094e79c",
+      "kind": "source_topic_unmapped",
+      "label": "satellite remote sensing",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"satellite remote sensing\": []",
+      "summary": "Source topic \"satellite remote sensing\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -14130,6 +15054,17 @@
     },
     {
       "editions": [
+        "irsiac-2026"
+      ],
+      "id": "4a87bd713f29",
+      "kind": "source_topic_unmapped",
+      "label": "secure systems.",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"secure systems.\": []",
+      "summary": "Source topic \"secure systems.\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "aiware-2027"
       ],
       "id": "974f87b91559",
@@ -14141,6 +15076,19 @@
     },
     {
       "editions": [
+        "icact-2024"
+      ],
+      "id": "7cbc71642dc2",
+      "kind": "source_topic_unmapped",
+      "label": "securities",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"securities\": []",
+      "summary": "Source topic \"securities\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "darwin-2023",
+        "itasec-2027",
         "trusttfmsatml-2027"
       ],
       "id": "c9ad614f28d1",
@@ -14148,19 +15096,20 @@
       "label": "security and privacy",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"security and privacy\": []",
-      "summary": "Source topic \"security and privacy\" has no mapping (1 editions)"
+      "summary": "Source topic \"security and privacy\" has no mapping (3 editions)"
     },
     {
       "editions": [
         "ijwest-2026",
-        "ijdms-2026"
+        "ijdms-2026",
+        "cyberhunt-2026"
       ],
       "id": "7297021084ea",
       "kind": "source_topic_unmapped",
       "label": "semantic web",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"semantic web\": []",
-      "summary": "Source topic \"semantic web\" has no mapping (2 editions)"
+      "summary": "Source topic \"semantic web\" has no mapping (3 editions)"
     },
     {
       "editions": [
@@ -14199,6 +15148,20 @@
     },
     {
       "editions": [
+        "msn-2026",
+        "secon-2027",
+        "ewsn-2024"
+      ],
+      "id": "67ab6f35e5f9",
+      "kind": "source_topic_unmapped",
+      "label": "sensing",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sensing\": []",
+      "summary": "Source topic \"sensing\" has no mapping (3 editions)"
+    },
+    {
+      "editions": [
+        "darwin-2023",
         "vlsics-2026",
         "ijwmn-2026"
       ],
@@ -14207,18 +15170,20 @@
       "label": "sensor networks",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sensor networks\": []",
-      "summary": "Source topic \"sensor networks\" has no mapping (2 editions)"
+      "summary": "Source topic \"sensor networks\" has no mapping (3 editions)"
     },
     {
       "editions": [
-        "ssip-2027"
+        "iscma-2026",
+        "ssip-2027",
+        "icse-0c1f-2026"
       ],
       "id": "620eccb0138f",
       "kind": "source_topic_unmapped",
       "label": "sensors",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sensors\": []",
-      "summary": "Source topic \"sensors\" has no mapping (1 editions)"
+      "summary": "Source topic \"sensors\" has no mapping (3 editions)"
     },
     {
       "editions": [
@@ -14255,6 +15220,18 @@
     },
     {
       "editions": [
+        "apcc-2023",
+        "apcc-2024"
+      ],
+      "id": "5cd750bf6045",
+      "kind": "source_topic_unmapped",
+      "label": "signal processing for communic",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"signal processing for communic\": []",
+      "summary": "Source topic \"signal processing for communic\" has no mapping (2 editions)"
+    },
+    {
+      "editions": [
         "cncit-2027"
       ],
       "id": "5adf876243af",
@@ -14266,6 +15243,7 @@
     },
     {
       "editions": [
+        "wirelessanalytics-2026",
         "wirelessanalytics-2027"
       ],
       "id": "12ad42dd2263",
@@ -14273,14 +15251,14 @@
       "label": "signal",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"signal\": []",
-      "summary": "Source topic \"signal\" has no mapping (1 editions)"
+      "summary": "Source topic \"signal\" has no mapping (2 editions)"
     },
     {
       "editions": [
+        "amms-2026",
         "ijccms-2026",
         "iccss-2027",
         "cmsda-2026",
-        "iccs-2027",
         "digitwin-2027"
       ],
       "id": "ab8ed87fa0ab",
@@ -14318,6 +15296,18 @@
     },
     {
       "editions": [
+        "smarthomes-2027"
+      ],
+      "id": "4ba0f4004c88",
+      "kind": "source_topic_unmapped",
+      "label": "smart homes",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"smart homes\": []",
+      "summary": "Source topic \"smart homes\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "cic-2026",
         "scsnai-2027"
       ],
       "id": "95d014857cd6",
@@ -14325,7 +15315,7 @@
       "label": "social networks",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"social networks\": []",
-      "summary": "Source topic \"social networks\" has no mapping (1 editions)"
+      "summary": "Source topic \"social networks\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -14391,6 +15381,7 @@
         "itcss-2027",
         "seapp-2026",
         "ijesa-2026",
+        "dtrsj-2026",
         "cybersec-2027",
         "icns-2027",
         "iariacongress-2027"
@@ -14400,7 +15391,18 @@
       "label": "software",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"software\": []",
-      "summary": "Source topic \"software\" has no mapping (7 editions)"
+      "summary": "Source topic \"software\" has no mapping (8 editions)"
+    },
+    {
+      "editions": [
+        "darwin-2023"
+      ],
+      "id": "0bf0be5a51af",
+      "kind": "source_topic_unmapped",
+      "label": "software-defined networking",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"software-defined networking\": []",
+      "summary": "Source topic \"software-defined networking\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -14412,6 +15414,28 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"space communication\": []",
       "summary": "Source topic \"space communication\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "3s-2025"
+      ],
+      "id": "d714e71ab6e1",
+      "kind": "source_topic_unmapped",
+      "label": "space",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"space\": []",
+      "summary": "Source topic \"space\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "sss-2026"
+      ],
+      "id": "a09367a31376",
+      "kind": "source_topic_unmapped",
+      "label": "stabilization",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"stabilization\": []",
+      "summary": "Source topic \"stabilization\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -14483,6 +15507,7 @@
     },
     {
       "editions": [
+        "springericcpr-2026",
         "icccas-2027",
         "ifsp-2027",
         "icoias-2027",
@@ -14493,7 +15518,7 @@
       "label": "systems engineering",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"systems engineering\": []",
-      "summary": "Source topic \"systems engineering\" has no mapping (4 editions)"
+      "summary": "Source topic \"systems engineering\" has no mapping (5 editions)"
     },
     {
       "editions": [
@@ -14508,6 +15533,8 @@
     },
     {
       "editions": [
+        "3s-2025",
+        "dtrsj-2026",
         "iariacongress-2027",
         "icsnc-2027"
       ],
@@ -14516,7 +15543,7 @@
       "label": "systems",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"systems\": []",
-      "summary": "Source topic \"systems\" has no mapping (2 editions)"
+      "summary": "Source topic \"systems\" has no mapping (4 editions)"
     },
     {
       "editions": [
@@ -14572,6 +15599,17 @@
     },
     {
       "editions": [
+        "algowin-2024"
+      ],
+      "id": "c0ea3f2a5f2a",
+      "kind": "source_topic_unmapped",
+      "label": "tempogral graphs",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"tempogral graphs\": []",
+      "summary": "Source topic \"tempogral graphs\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "ijnlc-2026"
       ],
       "id": "243046903ecb",
@@ -14591,6 +15629,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"theoretical computer science\": []",
       "summary": "Source topic \"theoretical computer science\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "stacs-2027"
+      ],
+      "id": "f3eb90b6ea06",
+      "kind": "source_topic_unmapped",
+      "label": "theory of programming",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"theory of programming\": []",
+      "summary": "Source topic \"theory of programming\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -14628,6 +15677,7 @@
     },
     {
       "editions": [
+        "icissp-2027",
         "cybersec-2027",
         "trusttfmsatml-2027",
         "internet-2027",
@@ -14638,7 +15688,7 @@
       "label": "trust",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"trust\": []",
-      "summary": "Source topic \"trust\" has no mapping (4 editions)"
+      "summary": "Source topic \"trust\" has no mapping (5 editions)"
     },
     {
       "editions": [
@@ -14687,6 +15737,17 @@
     },
     {
       "editions": [
+        "colcom-2024"
+      ],
+      "id": "8d351db7bd11",
+      "kind": "source_topic_unmapped",
+      "label": "vehicular networks",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"vehicular networks\": []",
+      "summary": "Source topic \"vehicular networks\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "signal-2027",
         "ivpai-2027"
       ],
@@ -14710,6 +15771,19 @@
     },
     {
       "editions": [
+        "vuir-2026"
+      ],
+      "id": "9e54e32624d7",
+      "kind": "source_topic_unmapped",
+      "label": "video",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"video\": []",
+      "summary": "Source topic \"video\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "namsp-2026",
+        "spiemcvr-2026",
         "spieiccgv-2027",
         "aivrv-2026",
         "explora-2027",
@@ -14722,7 +15796,29 @@
       "label": "virtual reality",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"virtual reality\": []",
-      "summary": "Source topic \"virtual reality\" has no mapping (6 editions)"
+      "summary": "Source topic \"virtual reality\" has no mapping (8 editions)"
+    },
+    {
+      "editions": [
+        "mobislice-2023"
+      ],
+      "id": "6a6a6bfbcd75",
+      "kind": "source_topic_unmapped",
+      "label": "virtualization",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"virtualization\": []",
+      "summary": "Source topic \"virtualization\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "ivcnz-2026"
+      ],
+      "id": "3392fb258826",
+      "kind": "source_topic_unmapped",
+      "label": "visual computing",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"visual computing\": []",
+      "summary": "Source topic \"visual computing\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -14753,18 +15849,31 @@
     },
     {
       "editions": [
+        "icmu-2025"
+      ],
+      "id": "6e4ee4000eaa",
+      "kind": "source_topic_unmapped",
+      "label": "wearable computin",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"wearable computin\": []",
+      "summary": "Source topic \"wearable computin\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "www-2026",
-        "www-2027"
+        "www-2027",
+        "eiscopusprdm-2026"
       ],
       "id": "935950f91708",
       "kind": "source_topic_unmapped",
       "label": "web mining",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"web mining\": []",
-      "summary": "Source topic \"web mining\" has no mapping (2 editions)"
+      "summary": "Source topic \"web mining\" has no mapping (3 editions)"
     },
     {
       "editions": [
+        "icact-2024",
         "ijwsc-2026"
       ],
       "id": "5e98d22fa498",
@@ -14772,7 +15881,7 @@
       "label": "web services",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"web services\": []",
-      "summary": "Source topic \"web services\" has no mapping (1 editions)"
+      "summary": "Source topic \"web services\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -14787,6 +15896,17 @@
     },
     {
       "editions": [
+        "thzcommunicationssensing-security-2026"
+      ],
+      "id": "a4c05e8cbe80",
+      "kind": "source_topic_unmapped",
+      "label": "wireless sensing",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"wireless sensing\": []",
+      "summary": "Source topic \"wireless sensing\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "networks-2026",
         "ngnct-2026"
       ],
@@ -14796,6 +15916,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"wireless sensor networks\": []",
       "summary": "Source topic \"wireless sensor networks\" has no mapping (2 editions)"
+    },
+    {
+      "editions": [
+        "euros-pworkshops-2027"
+      ],
+      "id": "451698b33b1b",
+      "kind": "source_topic_unmapped",
+      "label": "workshops",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"workshops\": []",
+      "summary": "Source topic \"workshops\" has no mapping (1 editions)"
     },
     {
       "edition_id": "act-2027",
@@ -15000,19 +16131,6 @@
       "unmapped": []
     },
     {
-      "edition_id": "ehpwas-e63c-2026",
-      "id": "e9199eec1591",
-      "kind": "topics_unknown",
-      "name": "WiMob - eHPWAS'26 - last call - firm extended deadline July 31",
-      "new": false,
-      "override_yaml": "- edition: ehpwas-e63c-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "wikicfp:200028"
-      ],
-      "summary": "ehpwas-e63c-2026: no topic for \"WiMob - eHPWAS'26 - last call - firm extended deadline July 31\"",
-      "unmapped": []
-    },
-    {
       "edition_id": "emmental-2027",
       "id": "5c6f9455b726",
       "kind": "topics_unknown",
@@ -15055,19 +16173,6 @@
         "openreview:bioconductor.org/EuroBioC/2027/Conference"
       ],
       "summary": "eurobioc-2027: no topic for \"European Bioconductor Conference 2027\"",
-      "unmapped": []
-    },
-    {
-      "edition_id": "euros-pworkshops-2027",
-      "id": "c44f6d5244af",
-      "kind": "topics_unknown",
-      "name": "IEEE EuroS&P 2027 - Call for Workshop Proposals",
-      "new": false,
-      "override_yaml": "- edition: euros-pworkshops-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "wikicfp:203638"
-      ],
-      "summary": "euros-pworkshops-2027: no topic for \"IEEE EuroS&P 2027 - Call for Workshop Proposals\"",
       "unmapped": []
     },
     {
@@ -15160,19 +16265,6 @@
         "openreview:cnrs.fr/IC/2027/Conference"
       ],
       "summary": "ic-2027: no topic for \"38èmes journées francophones d’Ingénierie des Connaissances\"",
-      "unmapped": []
-    },
-    {
-      "edition_id": "iccaue-2026",
-      "id": "3b1064897aad",
-      "kind": "topics_unknown",
-      "name": "2026 8th International Conference on Civil Architecture and Urban Engineering",
-      "new": false,
-      "override_yaml": "- edition: iccaue-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "wikicfp:203046"
-      ],
-      "summary": "iccaue-2026: no topic for \"2026 8th International Conference on Civil Architecture and Urban Engineering\"",
       "unmapped": []
     },
     {
@@ -15307,19 +16399,6 @@
       "unmapped": []
     },
     {
-      "edition_id": "ijcds-2028",
-      "id": "134337191d84",
-      "kind": "topics_unknown",
-      "name": "Inter Journal of Computing and Digital Systems",
-      "new": false,
-      "override_yaml": "- edition: ijcds-2028\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "edas:26939"
-      ],
-      "summary": "ijcds-2028: no topic for \"Inter Journal of Computing and Digital Systems\"",
-      "unmapped": []
-    },
-    {
       "edition_id": "imeko-2027",
       "id": "607f8c0329ef",
       "kind": "topics_unknown",
@@ -15382,32 +16461,6 @@
         "wikicfp:133365"
       ],
       "summary": "isse-f9a8-2021: no topic for \"Special Session on Critical Systems and Infrastructure, IEEE International Symposium on Systems Engineering\"",
-      "unmapped": []
-    },
-    {
-      "edition_id": "ita-2026",
-      "id": "fb899ba574a1",
-      "kind": "topics_unknown",
-      "name": "International Congress on Information, Technology and Applications",
-      "new": false,
-      "override_yaml": "- edition: ita-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "wikicfp:181855"
-      ],
-      "summary": "ita-2026: no topic for \"International Congress on Information, Technology and Applications\"",
-      "unmapped": []
-    },
-    {
-      "edition_id": "jmcer-2027",
-      "id": "94e1ee4a1097",
-      "kind": "topics_unknown",
-      "name": "Journal of Modern Computing and Engineering Research",
-      "new": false,
-      "override_yaml": "- edition: jmcer-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "edas:29622"
-      ],
-      "summary": "jmcer-2027: no topic for \"Journal of Modern Computing and Engineering Research\"",
       "unmapped": []
     },
     {
@@ -15651,32 +16704,6 @@
       "unmapped": []
     },
     {
-      "edition_id": "sncsj-2027",
-      "id": "efa63cdcadf7",
-      "kind": "topics_unknown",
-      "name": "SN Computer Science Journal by SPRINGER SPECIAL ISSUES",
-      "new": false,
-      "override_yaml": "- edition: sncsj-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "edas:36045"
-      ],
-      "summary": "sncsj-2027: no topic for \"SN Computer Science Journal by SPRINGER SPECIAL ISSUES\"",
-      "unmapped": []
-    },
-    {
-      "edition_id": "socon-2027",
-      "id": "e8a735c132d0",
-      "kind": "topics_unknown",
-      "name": "SO-CON 2027",
-      "new": false,
-      "override_yaml": "- edition: socon-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "wikicfp:203735"
-      ],
-      "summary": "socon-2027: no topic for \"SO-CON 2027\"",
-      "unmapped": []
-    },
-    {
       "edition_id": "spp-2027",
       "id": "c368f4181c55",
       "kind": "topics_unknown",
@@ -15743,19 +16770,6 @@
       "unmapped": []
     },
     {
-      "edition_id": "tdptest-2030",
-      "id": "e36a81b7f352",
-      "kind": "topics_unknown",
-      "name": "Transactions on Digital Practice",
-      "new": false,
-      "override_yaml": "- edition: tdptest-2030\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "edas:35701"
-      ],
-      "summary": "tdptest-2030: no topic for \"Transactions on Digital Practice\"",
-      "unmapped": []
-    },
-    {
       "edition_id": "technovagrace-2027",
       "id": "684348974d5f",
       "kind": "topics_unknown",
@@ -15805,71 +16819,6 @@
         "edas:33233"
       ],
       "summary": "testalice-2027: no topic for \"Test Alice 2027\"",
-      "unmapped": []
-    },
-    {
-      "edition_id": "thejbsir-2029",
-      "id": "44e51e8cdeeb",
-      "kind": "topics_unknown",
-      "name": "Journal of Bioscience and Information Research (JBSIR)",
-      "new": false,
-      "override_yaml": "- edition: thejbsir-2029\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "edas:32658"
-      ],
-      "summary": "thejbsir-2029: no topic for \"Journal of Bioscience and Information Research (JBSIR)\"",
-      "unmapped": []
-    },
-    {
-      "edition_id": "thejccer-2029",
-      "id": "71fdc40039ed",
-      "kind": "topics_unknown",
-      "name": "Journal of Civil and Construction Engineering Research (JCCER)",
-      "new": false,
-      "override_yaml": "- edition: thejccer-2029\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "edas:32551"
-      ],
-      "summary": "thejccer-2029: no topic for \"Journal of Civil and Construction Engineering Research (JCCER)\"",
-      "unmapped": []
-    },
-    {
-      "edition_id": "thejcser-2029",
-      "id": "b06cca02be78",
-      "kind": "topics_unknown",
-      "name": "Journal of Computer Science and Engineering Research (JCSER)",
-      "new": false,
-      "override_yaml": "- edition: thejcser-2029\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "edas:32553"
-      ],
-      "summary": "thejcser-2029: no topic for \"Journal of Computer Science and Engineering Research (JCSER)\"",
-      "unmapped": []
-    },
-    {
-      "edition_id": "thejmm-2029",
-      "id": "79377ea2fecc",
-      "kind": "topics_unknown",
-      "name": "Journal of Mechanics and Materials (JMM)",
-      "new": false,
-      "override_yaml": "- edition: thejmm-2029\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "edas:32549"
-      ],
-      "summary": "thejmm-2029: no topic for \"Journal of Mechanics and Materials (JMM)\"",
-      "unmapped": []
-    },
-    {
-      "edition_id": "thejpcm-2029",
-      "id": "99215e5e6de7",
-      "kind": "topics_unknown",
-      "name": "Journal of Physico-Chemical Material (JPCM)",
-      "new": false,
-      "override_yaml": "- edition: thejpcm-2029\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "edas:32552"
-      ],
-      "summary": "thejpcm-2029: no topic for \"Journal of Physico-Chemical Material (JPCM)\"",
       "unmapped": []
     },
     {

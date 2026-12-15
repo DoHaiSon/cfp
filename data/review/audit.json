@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-15T19:23:27Z",
+ "data_generated_at": "2026-12-15T19:46:54Z",
  "year": 2026,
- "editions": 2272,
+ "editions": 2249,
  "errors": 0,
- "errors_hidden_or_flagged": 20,
- "warnings": 126,
+ "errors_hidden_or_flagged": 16,
+ "warnings": 106,
  "max_errors": 0,
  "failed": false,
  "checks": {
@@ -33,7 +33,7 @@
   "deadline_after_end": {
    "severity": "error",
    "description": "Abstract or submission deadline after the event ended",
-   "count": 20,
+   "count": 16,
    "open": 0,
    "items": [
     {
@@ -93,14 +93,6 @@
      "at": "2025-09-18T08:59:59+02:00"
     },
     {
-     "id": "iccbd-2026",
-     "flagged": "deadline_after_event",
-     "end": "2026-09-30",
-     "track": "main",
-     "type": "submission",
-     "at": "2027-07-25T23:59:00-12:00"
-    },
-    {
      "id": "imps-2026",
      "flagged": "deadline_after_event",
      "end": "2026-07-21",
@@ -115,22 +107,6 @@
      "track": "latest track",
      "type": "submission",
      "at": "2027-08-08T23:59:00-12:00"
-    },
-    {
-     "id": "isddc-2026",
-     "flagged": "deadline_after_event",
-     "end": "2026-11-21",
-     "track": "main",
-     "type": "submission",
-     "at": "2027-08-05T23:59:00-12:00"
-    },
-    {
-     "id": "ita-2026",
-     "flagged": "deadline_after_event",
-     "end": "2026-04-22",
-     "track": "main",
-     "type": "submission",
-     "at": "2026-11-15T23:59:00-12:00"
     },
     {
      "id": "miccai-1369-2026",
@@ -187,14 +163,6 @@
      "track": "main",
      "type": "submission",
      "at": "2026-10-30T14:00:00+00:00"
-    },
-    {
-     "id": "ssci-2027",
-     "flagged": "deadline_after_event",
-     "end": "2027-02-17",
-     "track": "main",
-     "type": "submission",
-     "at": "2027-09-10T23:59:00-12:00"
     }
    ]
   },
@@ -230,64 +198,27 @@
   "notification_after_start": {
    "severity": "warning",
    "description": "Notification after the event started",
-   "count": 3,
-   "open": 3,
-   "items": [
-    {
-     "id": "iccbd-2026",
-     "start": "2026-09-28",
-     "track": "main",
-     "type": "notification",
-     "at": "2027-08-15T23:59:00-12:00"
-    },
-    {
-     "id": "isddc-2026",
-     "start": "2026-11-20",
-     "track": "main",
-     "type": "notification",
-     "at": "2027-09-15T23:59:00-12:00"
-    },
-    {
-     "id": "ssci-2027",
-     "start": "2027-02-14",
-     "track": "main",
-     "type": "notification",
-     "at": "2027-10-19T23:59:00-12:00"
-    }
-   ]
+   "count": 0,
+   "open": 0,
+   "items": []
   },
   "deadline_too_early": {
    "severity": "warning",
    "description": "Deadline more than max_deadline_lead_days before the event",
-   "count": 1,
+   "count": 0,
    "open": 0,
-   "items": [
-    {
-     "id": "ijcds-2028",
-     "hidden": true,
-     "start": "2028-12-29",
-     "days": 2284,
-     "track": "earliest track",
-     "type": "submission",
-     "at": "2022-09-28T23:59:00-12:00"
-    }
-   ]
+   "items": []
   },
   "milestone_order": {
    "severity": "warning",
    "description": "Milestones of one track in an impossible order",
-   "count": 9,
-   "open": 9,
+   "count": 7,
+   "open": 7,
    "items": [
     {
-     "id": "ci2a-2027",
+     "id": "cvpathvision4neuroshortpapersandabstracts-2027",
      "track": "main",
      "problem": "notification before submission"
-    },
-    {
-     "id": "cpsiot-2027",
-     "track": "main",
-     "problem": "camera-ready before notification"
     },
     {
      "id": "ecoop-2027",
@@ -295,17 +226,7 @@
      "problem": "notification before submission"
     },
     {
-     "id": "ivpai-2027",
-     "track": "main",
-     "problem": "abstract after submission"
-    },
-    {
-     "id": "mobilecloud-2022",
-     "track": "main",
-     "problem": "camera-ready before notification"
-    },
-    {
-     "id": "mswim-2025",
+     "id": "euros-pworkshops-2027",
      "track": "main",
      "problem": "abstract after submission"
     },
@@ -318,6 +239,11 @@
      "id": "oopsla-2027",
      "track": "main",
      "problem": "notification before submission"
+    },
+    {
+     "id": "tocs-2024",
+     "track": "main",
+     "problem": "camera-ready before notification"
     },
     {
      "id": "waspaa-2027",
@@ -336,8 +262,8 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 86,
-   "open": 73,
+   "count": 72,
+   "open": 68,
    "items": [
     {
      "id": "act-2027",
@@ -400,10 +326,6 @@
      "status": "unknown"
     },
     {
-     "id": "ehpwas-e63c-2026",
-     "status": "unknown"
-    },
-    {
      "id": "emmental-2027",
      "status": "unknown"
     },
@@ -413,10 +335,6 @@
     },
     {
      "id": "eurobioc-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "euros-pworkshops-2027",
      "status": "unknown"
     },
     {
@@ -446,10 +364,6 @@
     },
     {
      "id": "ic-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "iccaue-2026",
      "status": "unknown"
     },
     {
@@ -493,11 +407,6 @@
      "status": "unknown"
     },
     {
-     "id": "ijcds-2028",
-     "hidden": true,
-     "status": "unknown"
-    },
-    {
      "id": "imeko-2027",
      "status": "unknown"
     },
@@ -515,15 +424,6 @@
     },
     {
      "id": "isse-f9a8-2021",
-     "status": "unknown"
-    },
-    {
-     "id": "ita-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "jmcer-2027",
-     "hidden": true,
      "status": "unknown"
     },
     {
@@ -600,15 +500,6 @@
      "status": "unknown"
     },
     {
-     "id": "sncsj-2027",
-     "hidden": true,
-     "status": "unknown"
-    },
-    {
-     "id": "socon-2027",
-     "status": "unknown"
-    },
-    {
      "id": "spp-2027",
      "status": "unknown"
     },
@@ -629,11 +520,6 @@
      "status": "unknown"
     },
     {
-     "id": "tdptest-2030",
-     "hidden": true,
-     "status": "unknown"
-    },
-    {
      "id": "technovagrace-2027",
      "status": "unknown"
     },
@@ -648,31 +534,6 @@
     },
     {
      "id": "testalice-2027",
-     "hidden": true,
-     "status": "unknown"
-    },
-    {
-     "id": "thejbsir-2029",
-     "hidden": true,
-     "status": "unknown"
-    },
-    {
-     "id": "thejccer-2029",
-     "hidden": true,
-     "status": "unknown"
-    },
-    {
-     "id": "thejcser-2029",
-     "hidden": true,
-     "status": "unknown"
-    },
-    {
-     "id": "thejmm-2029",
-     "hidden": true,
-     "status": "unknown"
-    },
-    {
-     "id": "thejpcm-2029",
      "hidden": true,
      "status": "unknown"
     },
