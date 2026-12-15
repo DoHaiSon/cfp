@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:53:55Z",
+  "generated_at": "2026-12-15T18:10:40Z",
   "items": [
     {
       "edition_id": "acmmm-2027",
@@ -10,6 +10,7 @@
       "override_yaml": "- edition: acmmm-2027\n  country:   # CN, HK\n  city: ",
       "refs": [
         "ccfddl:mm27",
+        "official:acmmm-2027",
         "openreview:acmmm.org/ACMMM/2027/Conference"
       ],
       "suggestions": [
@@ -139,7 +140,8 @@
       "new": false,
       "override_yaml": "- edition: asiaccs-2027\n  country:   # CN, MO\n  city: ",
       "refs": [
-        "ccfddl:asiaccs27"
+        "ccfddl:asiaccs27",
+        "official:asiaccs-2027"
       ],
       "suggestions": [
         "CN",
@@ -269,6 +271,7 @@
       "override_yaml": "- edition: coling-2027\n  country:   # CN, MO\n  city: ",
       "refs": [
         "ccfddl:coling27",
+        "official:coling-2027",
         "openreview:coling-iccl.org/COLING/2027/Industry_Track",
         "openreview:coling-iccl.org/COLING/2027/System_Demo"
       ],
@@ -456,6 +459,22 @@
       "summary": "globecom-2026: country ambiguous for \"Macao, China\" (the location names more than one country)"
     },
     {
+      "edition_id": "globecom-2027",
+      "id": "123befa9f2af",
+      "kind": "country_ambiguous",
+      "location": "New South Wales, Australia",
+      "new": true,
+      "override_yaml": "- edition: globecom-2027\n  country:   # AU, GB\n  city: ",
+      "refs": [
+        "official:globecom-2027"
+      ],
+      "suggestions": [
+        "AU",
+        "GB"
+      ],
+      "summary": "globecom-2027: country ambiguous for \"New South Wales, Australia\" (the location names more than one country)"
+    },
+    {
       "edition_id": "group-2027",
       "id": "c33f9a049607",
       "kind": "country_ambiguous",
@@ -488,6 +507,24 @@
       "summary": "iccd-2026: country ambiguous for \"Hong Kong SAR, China\" (the location names more than one country)"
     },
     {
+      "edition_id": "icdar-2027",
+      "id": "1247ce6e1527",
+      "kind": "country_ambiguous",
+      "location": "Shivakumara Palaiahnakote, UK",
+      "new": true,
+      "override_yaml": "- edition: icdar-2027\n  country:   # GB, MY\n  city: Shivakumara Palaiahnakote",
+      "refs": [
+        "aideadlines:icdar2027",
+        "ccfddl:icdar2027",
+        "official:icdar-2027"
+      ],
+      "suggestions": [
+        "GB",
+        "MY"
+      ],
+      "summary": "icdar-2027: country ambiguous for \"Shivakumara Palaiahnakote, UK\" (the location names more than one country)"
+    },
+    {
       "edition_id": "icde-2025",
       "id": "6073413b7880",
       "kind": "country_ambiguous",
@@ -502,6 +539,23 @@
         "HK"
       ],
       "summary": "icde-2025: country ambiguous for \"Hong Kong, China\" (the location names more than one country)"
+    },
+    {
+      "edition_id": "icmic-2027",
+      "id": "d788afd7cb34",
+      "kind": "country_ambiguous",
+      "location": "Sydney",
+      "new": true,
+      "override_yaml": "- edition: icmic-2027\n  country:   # AU, CA, US\n  city: Sydney",
+      "refs": [
+        "edas:35968"
+      ],
+      "suggestions": [
+        "AU",
+        "CA",
+        "US"
+      ],
+      "summary": "icmic-2027: country ambiguous for \"Sydney\" (Sydney exists in several countries)"
     },
     {
       "edition_id": "icngn-2026",
@@ -536,6 +590,23 @@
       "summary": "ics-2027: country ambiguous for \"Atlanta, Georgia, USA\" (the location names more than one country)"
     },
     {
+      "edition_id": "imc-2027",
+      "id": "efafbeb85053",
+      "kind": "country_ambiguous",
+      "location": "Georgia, USA",
+      "new": true,
+      "override_yaml": "- edition: imc-2027\n  country:   # GE, US\n  city: ",
+      "refs": [
+        "ccfddl:imc27",
+        "official:imc-2027"
+      ],
+      "suggestions": [
+        "GE",
+        "US"
+      ],
+      "summary": "imc-2027: country ambiguous for \"Georgia, USA\" (the location names more than one country)"
+    },
+    {
       "edition_id": "inscrypt-2026",
       "id": "f604f02dac71",
       "kind": "country_ambiguous",
@@ -566,22 +637,6 @@
         "MO"
       ],
       "summary": "isbra-2026: country ambiguous for \"Macau, China\" (the location names more than one country)"
-    },
-    {
-      "edition_id": "isca-2027",
-      "id": "e542f79ffc0c",
-      "kind": "country_ambiguous",
-      "location": "Atlanta, Georgia, USA",
-      "new": false,
-      "override_yaml": "- edition: isca-2027\n  country:   # GE, US\n  city: Atlanta",
-      "refs": [
-        "ccfddl:isca27"
-      ],
-      "suggestions": [
-        "GE",
-        "US"
-      ],
-      "summary": "isca-2027: country ambiguous for \"Atlanta, Georgia, USA\" (the location names more than one country)"
     },
     {
       "edition_id": "ismo-2027",
@@ -793,6 +848,23 @@
         "US"
       ],
       "summary": "nemo-fffd-2026: country ambiguous for \"Sydney\" (Sydney exists in several countries)"
+    },
+    {
+      "edition_id": "networking-a9a7-2027",
+      "id": "a82b19e8f1d5",
+      "kind": "country_ambiguous",
+      "location": "Dublin",
+      "new": true,
+      "override_yaml": "- edition: networking-a9a7-2027\n  country:   # IE, US\n  city: Dublin",
+      "refs": [
+        "ccfddl:networking27",
+        "edas:35885"
+      ],
+      "suggestions": [
+        "IE",
+        "US"
+      ],
+      "summary": "networking-a9a7-2027: country ambiguous for \"Dublin\" (Dublin exists in several countries)"
     },
     {
       "edition_id": "neurrepsextendedabstracts-2026",
@@ -1056,17 +1128,18 @@
       "edition_id": "sigmetrics-2027",
       "id": "a095816c299b",
       "kind": "country_ambiguous",
-      "location": "Atlanta, Georgia, USA",
+      "location": "Georgia, USA",
       "new": false,
-      "override_yaml": "- edition: sigmetrics-2027\n  country:   # GE, US\n  city: Atlanta",
+      "override_yaml": "- edition: sigmetrics-2027\n  country:   # GE, US\n  city: ",
       "refs": [
-        "ccfddl:sigmetrics27"
+        "ccfddl:sigmetrics27",
+        "official:sigmetrics-2027"
       ],
       "suggestions": [
         "GE",
         "US"
       ],
-      "summary": "sigmetrics-2027: country ambiguous for \"Atlanta, Georgia, USA\" (the location names more than one country)"
+      "summary": "sigmetrics-2027: country ambiguous for \"Georgia, USA\" (the location names more than one country)"
     },
     {
       "edition_id": "sigopsatc-2026",
@@ -1140,6 +1213,7 @@
       "new": false,
       "override_yaml": "- edition: trustnlp-2027\n  country:   # CN, MO\n  city: ",
       "refs": [
+        "official:trustnlp-2027",
         "openreview:coling-iccl.org/COLING/2027/Workshop/TrustNLP"
       ],
       "suggestions": [
@@ -1304,6 +1378,32 @@
       "summary": "bdami-2027: country unknown for \"Full online\" (no country or known city in the location)"
     },
     {
+      "edition_id": "case-2027",
+      "id": "8816a98de76f",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: case-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:case-2027"
+      ],
+      "suggestions": [],
+      "summary": "case-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "ccta-2027",
+      "id": "ab7e5900a1d9",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: ccta-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:cca-2027"
+      ],
+      "suggestions": [],
+      "summary": "ccta-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "cissecybersecurityeducationcon-2026",
       "id": "0046e3b8354f",
       "kind": "country_unknown",
@@ -1356,6 +1456,32 @@
       "summary": "eaismartgift-2020: country unknown for \"N/A, Cyberspace\" (no country or known city in the location)"
     },
     {
+      "edition_id": "esop-2027",
+      "id": "fcd76b3e6095",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: esop-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:esop-2027"
+      ],
+      "suggestions": [],
+      "summary": "esop-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "eurad-2027",
+      "id": "40506b1e5717",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: eurad-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:eurad-2027"
+      ],
+      "suggestions": [],
+      "summary": "eurad-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "fasal-2027",
       "id": "549abab33e22",
       "kind": "country_unknown",
@@ -1399,6 +1525,19 @@
       "summary": "fods-2027: country unknown for \"University of Konstanz\" (no country or known city in the location (homepage domain suggests IO, not used alone))"
     },
     {
+      "edition_id": "fusion-2027",
+      "id": "f229a4ca7816",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: fusion-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:fusion-2027"
+      ],
+      "suggestions": [],
+      "summary": "fusion-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "hiij-2026",
       "id": "a7591de60e7e",
       "kind": "country_unknown",
@@ -1410,6 +1549,19 @@
       ],
       "suggestions": [],
       "summary": "hiij-2026: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "hotnets-2027",
+      "id": "a7f7c75c0a43",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: hotnets-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:hotnets-2027"
+      ],
+      "suggestions": [],
+      "summary": "hotnets-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "icact-2024",
@@ -2107,6 +2259,32 @@
       "summary": "ijwsc-2026: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "itcs-2027",
+      "id": "d692ef751caa",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: itcs-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:itcs-2027"
+      ],
+      "suggestions": [],
+      "summary": "itcs-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "itw-2027",
+      "id": "f5d4b4e90e0a",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: itw-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:itw-2027"
+      ],
+      "suggestions": [],
+      "summary": "itw-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "ivw6g-2024",
       "id": "9cd5e94ffe1d",
       "kind": "country_unknown",
@@ -2304,6 +2482,19 @@
       ],
       "suggestions": [],
       "summary": "prcvip-2026: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "radariet-2027",
+      "id": "a053d2c9b024",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: radariet-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:radar2027-2027"
+      ],
+      "suggestions": [],
+      "summary": "radariet-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "radioelektronika-2026",
@@ -2595,7 +2786,7 @@
       "edition_id": "aaai-d10f-2027",
       "id": "f16e2d91e475",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: aaai-d10f-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:AAAI.org/2027/Bridge/StreamingCL"
@@ -2616,7 +2807,7 @@
       "edition_id": "ai4x-2027",
       "id": "6e99f0dc3ad2",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ai4x-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:AI4X.cc/2027/Conference"
@@ -2637,7 +2828,7 @@
       "edition_id": "aics-208c-2027",
       "id": "220da7a7a7ee",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: aics-208c-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:AAAI.org/2027/Workshop/AICS"
@@ -2658,7 +2849,7 @@
       "edition_id": "apexai-2027",
       "id": "76bcbf2e0c32",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: apexai-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:HiPEAC.net/2027/Workshop/APEX-AI"
@@ -2679,7 +2870,7 @@
       "edition_id": "bcb-2027",
       "id": "bc588056f295",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: bcb-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:ACM.org/BCB/2027/Conference"
@@ -2700,7 +2891,7 @@
       "edition_id": "calipose-2027",
       "id": "675346aebc42",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: calipose-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:thecvf.com/WACV/2027/Workshop/CALIPOSE"
@@ -2721,7 +2912,7 @@
       "edition_id": "cits-2022",
       "id": "117929ade88f",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cits-2022\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "wikicfp:159235"
@@ -2742,7 +2933,7 @@
       "edition_id": "codemates-2027",
       "id": "c686bb722e95",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: codemates-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:ACM.org/TheWebConf/2027/Workshop/CodeMates"
@@ -2763,7 +2954,7 @@
       "edition_id": "crv-2027",
       "id": "10cc7d231e4a",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: crv-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:computerrobotvision.org/CRV/2027/Conference"
@@ -2784,7 +2975,7 @@
       "edition_id": "cvpathvision4neuroatwacv-2027",
       "id": "db92edf2ef38",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cvpathvision4neuroatwacv-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro"
@@ -2805,7 +2996,7 @@
       "edition_id": "dai-0b59-2027",
       "id": "9c0eaa87220b",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: dai-0b59-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:AAAI.org/2027/Workshop/DAI"
@@ -2826,7 +3017,7 @@
       "edition_id": "distributedmorphology-2026",
       "id": "82c1ac4750c7",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: distributedmorphology-2026\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:Word-Formation/2026/Workshop/Distributed_Morphology"
@@ -2844,11 +3035,11 @@
       "summary": "distributedmorphology-2026: no plausible event dates for 2026 (openreview:Word-Formation/2026/Workshop/Distributed_Morphology 2027-06-15..2027-06-15 (wrong_year))"
     },
     {
-      "edition_id": "eacl-2027",
-      "id": "47f2ea3c9510",
+      "edition_id": "eacl-a026-2027",
+      "id": "9f1f2883aecc",
       "kind": "event_dates_dropped",
       "new": true,
-      "override_yaml": "- edition: eacl-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "override_yaml": "- edition: eacl-a026-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:eacl.org/EACL/2027/INFW"
       ],
@@ -2862,13 +3053,13 @@
           "start": "2026-11-09"
         }
       ],
-      "summary": "eacl-2027: no plausible event dates for 2027 (openreview:eacl.org/EACL/2027/INFW 2026-11-09..2026-11-09 (wrong_year))"
+      "summary": "eacl-a026-2027: no plausible event dates for 2027 (openreview:eacl.org/EACL/2027/INFW 2026-11-09..2026-11-09 (wrong_year))"
     },
     {
       "edition_id": "fcst-2027",
       "id": "261f21027efb",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: fcst-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "wikicfp:202738"
@@ -2889,7 +3080,7 @@
       "edition_id": "flores-2027",
       "id": "70058681b031",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: flores-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:coling-iccl.org/COLING/2027/Workshop/FLoRes"
@@ -2910,7 +3101,7 @@
       "edition_id": "gai-2027",
       "id": "3a8b6f466f24",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: gai-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "wikicfp:204813"
@@ -2931,7 +3122,7 @@
       "edition_id": "humancentricagms-2027",
       "id": "b1f97b744441",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: humancentricagms-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:AAAI.org/2027/Workshop/Human-Centric_AgMS"
@@ -2952,7 +3143,7 @@
       "edition_id": "ieee-2027",
       "id": "37dc27348b7a",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ieee-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:IEEE.org/CISA/2027/Conference"
@@ -2973,7 +3164,7 @@
       "edition_id": "iicair-2027",
       "id": "7f820065cb47",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iicair-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:ACM.org/IIC-AIR/2027/Conference"
@@ -2994,7 +3185,7 @@
       "edition_id": "medwm-2027",
       "id": "c0afed4d6605",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: medwm-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:AAAI.org/2027/Workshop/MEDWM"
@@ -3015,7 +3206,7 @@
       "edition_id": "mellm-2027",
       "id": "9a8fb37976c2",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: mellm-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:coling-iccl.org/COLING/2027/Workshop/MeLLM"
@@ -3036,7 +3227,7 @@
       "edition_id": "midl-bf9f-2027",
       "id": "f87be470a964",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: midl-bf9f-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:MIDL.io/2027/Clinical_Translation_and_Validation"
@@ -3057,7 +3248,7 @@
       "edition_id": "naacl-c5be-2027",
       "id": "2a05eceb20a8",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: naacl-c5be-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:aclweb.org/NAACL/2027/SRW"
@@ -3078,7 +3269,7 @@
       "edition_id": "scia-2027",
       "id": "dcfbfacc63d2",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: scia-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "wikicfp:200328"
@@ -3099,7 +3290,7 @@
       "edition_id": "spelll-2026",
       "id": "85a52fc5f7e7",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: spelll-2026\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:SPELLL.org/2026/Tutorial"
@@ -3120,7 +3311,7 @@
       "edition_id": "spiecsitc-2027",
       "id": "e83cba6108f0",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: spiecsitc-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "wikicfp:127474"
@@ -3141,7 +3332,7 @@
       "edition_id": "stab-2027",
       "id": "ca831c87573d",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: stab-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:slads.scichina.com/STAB/2027/Conference"
@@ -3162,7 +3353,7 @@
       "edition_id": "wassa-2027",
       "id": "45cbf5cc09c9",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: wassa-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:coling-iccl.org/COLING/2027/Workshop/WASSA"
@@ -3183,7 +3374,7 @@
       "edition_id": "wikiworkshop-2027",
       "id": "81129ef473f4",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: wikiworkshop-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:wikimedia.org/Wiki_Workshop/2027/Research_Track"
@@ -3204,7 +3395,7 @@
       "edition_id": "xgimpactonitandsystems-2022",
       "id": "b39379d8a611",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: xgimpactonitandsystems-2022\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "wikicfp:165116"
@@ -3446,6 +3637,22 @@
       "summary": "ACM MM (aideadlines:acm26) and MMSys (ccfddl:mmsys26) share only the name signal"
     },
     {
+      "id": "b53d47de1881",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM International Conference on Multimedia",
+        "ACM International Conference on Multimedia Systems"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:mm27, official:mmsys-2027]\n# or, when they are different events:\n- different: [ccfddl:mm27, official:mmsys-2027]",
+      "refs": [
+        "ccfddl:mm27",
+        "official:mmsys-2027"
+      ],
+      "signal": "name",
+      "summary": "ACM MM (ccfddl:mm27) and MMSys (official:mmsys-2027) share only the name signal"
+    },
+    {
       "id": "e5779f19c422",
       "kind": "possible_duplicate",
       "names": [
@@ -3476,6 +3683,38 @@
       ],
       "signal": "name",
       "summary": "AISTATS (ccfddl:aistats26) and AI (wikicfp:192129) share only the name signal"
+    },
+    {
+      "id": "581f1cfea485",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE/ACM International Conference on Automated Software Engineering",
+        "4th ACM/IEEE International Conference on AI-powered Software"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:ase-2027, openreview:ACM.org/AIware/2027/Conference]\n# or, when they are different events:\n- different: [official:ase-2027, openreview:ACM.org/AIware/2027/Conference]",
+      "refs": [
+        "official:ase-2027",
+        "openreview:ACM.org/AIware/2027/Conference"
+      ],
+      "signal": "host",
+      "summary": "ASE (official:ase-2027) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "26d5634aa72a",
+      "kind": "possible_duplicate",
+      "names": [
+        "Asia Conference on Computer and Communications Security",
+        "ACM Conference on Computer and Communications Security"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:asiaccs27, official:ccs-2027]\n# or, when they are different events:\n- different: [ccfddl:asiaccs27, official:ccs-2027]",
+      "refs": [
+        "ccfddl:asiaccs27",
+        "official:ccs-2027"
+      ],
+      "signal": "name",
+      "summary": "AsiaCCS (ccfddl:asiaccs27) and CCS (official:ccs-2027) share only the name signal"
     },
     {
       "id": "03aa1e27ac67",
@@ -3510,6 +3749,54 @@
       "summary": "CC (ccfddl:cc27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
     },
     {
+      "id": "1a6628aace14",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Compiler Construction",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:cc27, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:cc27, official:ase-2027]",
+      "refs": [
+        "ccfddl:cc27",
+        "official:ase-2027"
+      ],
+      "signal": "host",
+      "summary": "CC (ccfddl:cc27) and ASE (official:ase-2027) share only the host signal"
+    },
+    {
+      "id": "469986ab835f",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Compiler Construction",
+        "International Symposium on Software Reliability Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:cc27, official:issre-2027]\n# or, when they are different events:\n- different: [ccfddl:cc27, official:issre-2027]",
+      "refs": [
+        "ccfddl:cc27",
+        "official:issre-2027"
+      ],
+      "signal": "host",
+      "summary": "CC (ccfddl:cc27) and ISSRE (official:issre-2027) share only the host signal"
+    },
+    {
+      "id": "b68b52846fc8",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Compiler Construction",
+        "International Conference on Verification, Model Checking, and Abstract Interpretation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:cc27, official:vmcai-2027]\n# or, when they are different events:\n- different: [ccfddl:cc27, official:vmcai-2027]",
+      "refs": [
+        "ccfddl:cc27",
+        "official:vmcai-2027"
+      ],
+      "signal": "host",
+      "summary": "CC (ccfddl:cc27) and VMCAI (official:vmcai-2027) share only the host signal"
+    },
+    {
       "id": "ed3e3cb8eafe",
       "kind": "possible_duplicate",
       "names": [
@@ -3524,6 +3811,22 @@
       ],
       "signal": "acronym_year",
       "summary": "CCS (ccfddl:ccs26) and CCS (openreview:cssociety.org/CCS/2026/CSS) share only the acronym_year signal"
+    },
+    {
+      "id": "028a581ad84c",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM Conference on Computer and Communications Security",
+        "Asia Conference on Computer and Communications Security"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:ccs27, official:asiaccs-2027]\n# or, when they are different events:\n- different: [ccfddl:ccs27, official:asiaccs-2027]",
+      "refs": [
+        "ccfddl:ccs27",
+        "official:asiaccs-2027"
+      ],
+      "signal": "name",
+      "summary": "CCS (ccfddl:ccs27) and AsiaCCS (official:asiaccs-2027) share only the name signal"
     },
     {
       "id": "40d6302b1b46",
@@ -3574,20 +3877,20 @@
       "summary": "COMPSAC (ccfddl:compsac26) and ICCA (edas:35014) share only the name signal"
     },
     {
-      "id": "d7dcf8001e37",
+      "id": "5c6cf282e4b5",
       "kind": "possible_duplicate",
       "names": [
         "2027 IEEE 45th Central America and Panama Convention (CONCAPAN XLV)",
-        "2027 Conference on Gulf Coast - Energy, Communications & Automation (GECA)"
+        "2027 IEEE International Conference on Development and Learning"
       ],
-      "new": false,
-      "override_yaml": "- same: [edas:35882, official:geca-2027]\n# or, when they are different events:\n- different: [edas:35882, official:geca-2027]",
+      "new": true,
+      "override_yaml": "- same: [edas:35882, official:icdl-2027]\n# or, when they are different events:\n- different: [edas:35882, official:icdl-2027]",
       "refs": [
         "edas:35882",
-        "official:geca-2027"
+        "official:icdl-2027"
       ],
       "signal": "host",
-      "summary": "CONCAPAN (edas:35882) and GECA (official:geca-2027) share only the host signal"
+      "summary": "CONCAPAN (edas:35882) and ICDL (official:icdl-2027) share only the host signal"
     },
     {
       "id": "88a84d274935",
@@ -3606,6 +3909,22 @@
       "summary": "CONCAPAN (edas:35882) and ICDL (openreview:IEEE.org/ICDL/2027/Conference) share only the host signal"
     },
     {
+      "id": "9c2748841841",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM Conference on Computer Supported Cooperative Work and Social Computing",
+        "European Conference on Computer Supported Cooperative Work"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:cscw27, official:ecscw-2027]\n# or, when they are different events:\n- different: [ccfddl:cscw27, official:ecscw-2027]",
+      "refs": [
+        "ccfddl:cscw27",
+        "official:ecscw-2027"
+      ],
+      "signal": "name",
+      "summary": "CSCW (ccfddl:cscw27) and ECSCW (official:ecscw-2027) share only the name signal"
+    },
+    {
       "id": "09d8284145f8",
       "kind": "possible_duplicate",
       "names": [
@@ -3620,6 +3939,102 @@
       ],
       "signal": "name",
       "summary": "CVC (ccfddl:cvc27) and CVCI (wikicfp:194353) share only the name signal"
+    },
+    {
+      "id": "a3fd9d2295d3",
+      "kind": "possible_duplicate",
+      "names": [
+        "Computer Vision Conference",
+        "Future Technologies Conference"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:cvc27, official:ftc-2027]\n# or, when they are different events:\n- different: [ccfddl:cvc27, official:ftc-2027]",
+      "refs": [
+        "ccfddl:cvc27",
+        "official:ftc-2027"
+      ],
+      "signal": "host",
+      "summary": "CVC (ccfddl:cvc27) and FTC (official:ftc-2027) share only the host signal"
+    },
+    {
+      "id": "09002a3bfcca",
+      "kind": "possible_duplicate",
+      "names": [
+        "Computer Vision Conference",
+        "https://saiconference.com/IntelliSys"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:cvc27, official:intellisys-2027]\n# or, when they are different events:\n- different: [ccfddl:cvc27, official:intellisys-2027]",
+      "refs": [
+        "ccfddl:cvc27",
+        "official:intellisys-2027"
+      ],
+      "signal": "host",
+      "summary": "CVC (ccfddl:cvc27) and IntelliSys (official:intellisys-2027) share only the host signal"
+    },
+    {
+      "id": "da68745aa7d2",
+      "kind": "possible_duplicate",
+      "names": [
+        "Computer Vision Conference",
+        "Computing Conference (SAI)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:cvc27, official:sai-2027]\n# or, when they are different events:\n- different: [ccfddl:cvc27, official:sai-2027]",
+      "refs": [
+        "ccfddl:cvc27",
+        "official:sai-2027"
+      ],
+      "signal": "host",
+      "summary": "CVC (ccfddl:cvc27) and SAI (official:sai-2027) share only the host signal"
+    },
+    {
+      "id": "c4d2d68942ce",
+      "kind": "possible_duplicate",
+      "names": [
+        "Computer Vision Conference",
+        "SPIE--2027 8th International Conference on Computer Vision and Computational Intelligence (CVCI 2027)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:cvc-2027, wikicfp:194353]\n# or, when they are different events:\n- different: [official:cvc-2027, wikicfp:194353]",
+      "refs": [
+        "official:cvc-2027",
+        "wikicfp:194353"
+      ],
+      "signal": "name",
+      "summary": "CVC (official:cvc-2027) and CVCI (wikicfp:194353) share only the name signal"
+    },
+    {
+      "id": "51c86f4b6ec0",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Emerging Networking Experiments and Technologies",
+        "ACM Workshop on Hot Topics in Networks"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:conext27, official:hotnets-2027]\n# or, when they are different events:\n- different: [ccfddl:conext27, official:hotnets-2027]",
+      "refs": [
+        "ccfddl:conext27",
+        "official:hotnets-2027"
+      ],
+      "signal": "host",
+      "summary": "CoNEXT (ccfddl:conext27) and HotNets (official:hotnets-2027) share only the host signal"
+    },
+    {
+      "id": "2e98d43e6675",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Emerging Networking Experiments and Technologies",
+        "ACM Internet Measurement Conference"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:conext27, official:imc-2027]\n# or, when they are different events:\n- different: [ccfddl:conext27, official:imc-2027]",
+      "refs": [
+        "ccfddl:conext27",
+        "official:imc-2027"
+      ],
+      "signal": "host",
+      "summary": "CoNEXT (ccfddl:conext27) and IMC (official:imc-2027) share only the host signal"
     },
     {
       "id": "7aa8286f5bab",
@@ -3638,6 +4053,22 @@
       "summary": "EACL (ccfddl:eacl27) and EACL (openreview:eacl.org/EACL/2027/INFW) share only the acronym_year signal"
     },
     {
+      "id": "65ae70313970",
+      "kind": "possible_duplicate",
+      "names": [
+        "EACL 2027 System Demonstrations Track",
+        "International FrameNet Workshop 2027"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:eacl-01b2-2027, openreview:eacl.org/EACL/2027/INFW]\n# or, when they are different events:\n- different: [official:eacl-01b2-2027, openreview:eacl.org/EACL/2027/INFW]",
+      "refs": [
+        "official:eacl-01b2-2027",
+        "openreview:eacl.org/EACL/2027/INFW"
+      ],
+      "signal": "acronym_year",
+      "summary": "EACL (official:eacl-01b2-2027) and EACL (openreview:eacl.org/EACL/2027/INFW) share only the acronym_year signal"
+    },
+    {
       "id": "066668e1e42a",
       "kind": "possible_duplicate",
       "names": [
@@ -3652,6 +4083,278 @@
       ],
       "signal": "host",
       "summary": "EASE (ccfddl:ease27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "c3abecceb48b",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Evaluation and Assessment in Software Engineering",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:ease27, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:ease27, official:ase-2027]",
+      "refs": [
+        "ccfddl:ease27",
+        "official:ase-2027"
+      ],
+      "signal": "host",
+      "summary": "EASE (ccfddl:ease27) and ASE (official:ase-2027) share only the host signal"
+    },
+    {
+      "id": "68de870793ef",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Evaluation and Assessment in Software Engineering",
+        "International Symposium on Software Reliability Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:ease27, official:issre-2027]\n# or, when they are different events:\n- different: [ccfddl:ease27, official:issre-2027]",
+      "refs": [
+        "ccfddl:ease27",
+        "official:issre-2027"
+      ],
+      "signal": "host",
+      "summary": "EASE (ccfddl:ease27) and ISSRE (official:issre-2027) share only the host signal"
+    },
+    {
+      "id": "0480871af0b2",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Evaluation and Assessment in Software Engineering",
+        "International Conference on Verification, Model Checking, and Abstract Interpretation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:ease27, official:vmcai-2027]\n# or, when they are different events:\n- different: [ccfddl:ease27, official:vmcai-2027]",
+      "refs": [
+        "ccfddl:ease27",
+        "official:vmcai-2027"
+      ],
+      "signal": "host",
+      "summary": "EASE (ccfddl:ease27) and VMCAI (official:vmcai-2027) share only the host signal"
+    },
+    {
+      "id": "dde2dd552b7d",
+      "kind": "possible_duplicate",
+      "names": [
+        "European Symposium on Programming",
+        "International Conference on Tools and Algorithms for the Construction and Analysis of Systems, Artifact Evaluation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:esop-2027, openreview:etaps.org/TACAS/2027/Conference_AE]\n# or, when they are different events:\n- different: [official:esop-2027, openreview:etaps.org/TACAS/2027/Conference_AE]",
+      "refs": [
+        "official:esop-2027",
+        "openreview:etaps.org/TACAS/2027/Conference_AE"
+      ],
+      "signal": "host",
+      "summary": "ESOP (official:esop-2027) and TACAS (openreview:etaps.org/TACAS/2027/Conference_AE) share only the host signal"
+    },
+    {
+      "id": "a0577a69d44f",
+      "kind": "possible_duplicate",
+      "names": [
+        "European Joint Conferences on Theory and Practice of Software",
+        "European Symposium on Programming"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:etaps27, official:esop-2027]\n# or, when they are different events:\n- different: [ccfddl:etaps27, official:esop-2027]",
+      "refs": [
+        "ccfddl:etaps27",
+        "official:esop-2027"
+      ],
+      "signal": "host",
+      "summary": "ETAPS (ccfddl:etaps27) and ESOP (official:esop-2027) share only the host signal"
+    },
+    {
+      "id": "cd4294670efc",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Conference on File and Storage Technologies",
+        "USENIX Symposium on Networked Systems Design and Implementation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:fast27, official:nsdi-2027]\n# or, when they are different events:\n- different: [ccfddl:fast27, official:nsdi-2027]",
+      "refs": [
+        "ccfddl:fast27",
+        "official:nsdi-2027"
+      ],
+      "signal": "host",
+      "summary": "FAST (ccfddl:fast27) and NSDI (official:nsdi-2027) share only the host signal"
+    },
+    {
+      "id": "1ad0ac2e1975",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Conference on File and Storage Technologies",
+        "Symposium On Usable Privacy and Security"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:fast27, official:soups-2027]\n# or, when they are different events:\n- different: [ccfddl:fast27, official:soups-2027]",
+      "refs": [
+        "ccfddl:fast27",
+        "official:soups-2027"
+      ],
+      "signal": "host",
+      "summary": "FAST (ccfddl:fast27) and SOUPS (official:soups-2027) share only the host signal"
+    },
+    {
+      "id": "a05837375739",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Conference on File and Storage Technologies",
+        "USENIX Security Symposium"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:fast27, official:usenixsecurity-2027]\n# or, when they are different events:\n- different: [ccfddl:fast27, official:usenixsecurity-2027]",
+      "refs": [
+        "ccfddl:fast27",
+        "official:usenixsecurity-2027"
+      ],
+      "signal": "host",
+      "summary": "FAST (ccfddl:fast27) and USENIX Security (official:usenixsecurity-2027) share only the host signal"
+    },
+    {
+      "id": "71d323557e82",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Conference on File and Storage Technologies",
+        "USENIX WOOT Conference on Offensive Technologies"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:fast27, official:woot-2027]\n# or, when they are different events:\n- different: [ccfddl:fast27, official:woot-2027]",
+      "refs": [
+        "ccfddl:fast27",
+        "official:woot-2027"
+      ],
+      "signal": "host",
+      "summary": "FAST (ccfddl:fast27) and WOOT (official:woot-2027) share only the host signal"
+    },
+    {
+      "id": "f3f72f64b0bf",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM International Conference on the Foundations of Software Engineering",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:fse27, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:fse27, official:ase-2027]",
+      "refs": [
+        "ccfddl:fse27",
+        "official:ase-2027"
+      ],
+      "signal": "host",
+      "summary": "FSE (ccfddl:fse27) and ASE (official:ase-2027) share only the host signal"
+    },
+    {
+      "id": "76f834cf9147",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM International Conference on the Foundations of Software Engineering",
+        "Fast Software Encryption"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:fse27, official:fse-2027]\n# or, when they are different events:\n- different: [ccfddl:fse27, official:fse-2027]",
+      "refs": [
+        "ccfddl:fse27",
+        "official:fse-2027"
+      ],
+      "signal": "acronym_year",
+      "summary": "FSE (ccfddl:fse27) and FSE (official:fse-2027) share only the acronym_year signal"
+    },
+    {
+      "id": "ad0c77c0d620",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM International Conference on the Foundations of Software Engineering",
+        "International Symposium on Software Reliability Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:fse27, official:issre-2027]\n# or, when they are different events:\n- different: [ccfddl:fse27, official:issre-2027]",
+      "refs": [
+        "ccfddl:fse27",
+        "official:issre-2027"
+      ],
+      "signal": "host",
+      "summary": "FSE (ccfddl:fse27) and ISSRE (official:issre-2027) share only the host signal"
+    },
+    {
+      "id": "14d6f25cfa8a",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM International Conference on the Foundations of Software Engineering",
+        "International Conference on Verification, Model Checking, and Abstract Interpretation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:fse27, official:vmcai-2027]\n# or, when they are different events:\n- different: [ccfddl:fse27, official:vmcai-2027]",
+      "refs": [
+        "ccfddl:fse27",
+        "official:vmcai-2027"
+      ],
+      "signal": "host",
+      "summary": "FSE (ccfddl:fse27) and VMCAI (official:vmcai-2027) share only the host signal"
+    },
+    {
+      "id": "d0571694e627",
+      "kind": "possible_duplicate",
+      "names": [
+        "Future Technologies Conference",
+        "Computer Vision Conference"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:ftc27, official:cvc-2027]\n# or, when they are different events:\n- different: [ccfddl:ftc27, official:cvc-2027]",
+      "refs": [
+        "ccfddl:ftc27",
+        "official:cvc-2027"
+      ],
+      "signal": "host",
+      "summary": "FTC (ccfddl:ftc27) and CVC (official:cvc-2027) share only the host signal"
+    },
+    {
+      "id": "e33742f6bb11",
+      "kind": "possible_duplicate",
+      "names": [
+        "Future Technologies Conference",
+        "https://saiconference.com/IntelliSys"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:ftc27, official:intellisys-2027]\n# or, when they are different events:\n- different: [ccfddl:ftc27, official:intellisys-2027]",
+      "refs": [
+        "ccfddl:ftc27",
+        "official:intellisys-2027"
+      ],
+      "signal": "host",
+      "summary": "FTC (ccfddl:ftc27) and IntelliSys (official:intellisys-2027) share only the host signal"
+    },
+    {
+      "id": "62057ca5e23a",
+      "kind": "possible_duplicate",
+      "names": [
+        "Future Technologies Conference",
+        "Computing Conference (SAI)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:ftc27, official:sai-2027]\n# or, when they are different events:\n- different: [ccfddl:ftc27, official:sai-2027]",
+      "refs": [
+        "ccfddl:ftc27",
+        "official:sai-2027"
+      ],
+      "signal": "host",
+      "summary": "FTC (ccfddl:ftc27) and SAI (official:sai-2027) share only the host signal"
+    },
+    {
+      "id": "c5fcd23f32a1",
+      "kind": "possible_duplicate",
+      "names": [
+        "2027 Conference on Gulf Coast - Energy, Communications & Automation (GECA)",
+        "2027 IEEE International Conference on Development and Learning"
+      ],
+      "new": true,
+      "override_yaml": "- same: [edas:35642, official:icdl-2027]\n# or, when they are different events:\n- different: [edas:35642, official:icdl-2027]",
+      "refs": [
+        "edas:35642",
+        "official:icdl-2027"
+      ],
+      "signal": "host",
+      "summary": "GECA (edas:35642) and ICDL (official:icdl-2027) share only the host signal"
     },
     {
       "id": "74cc99deb9a0",
@@ -3670,22 +4373,6 @@
       "summary": "GECA (edas:35642) and ICDL (openreview:IEEE.org/ICDL/2027/Conference) share only the host signal"
     },
     {
-      "id": "e30345bff58d",
-      "kind": "possible_duplicate",
-      "names": [
-        "2027 Conference on Gulf Coast - Energy, Communications & Automation (GECA)",
-        "2027 IEEE International Conference on Development and Learning"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:geca-2027, openreview:IEEE.org/ICDL/2027/Conference]\n# or, when they are different events:\n- different: [official:geca-2027, openreview:IEEE.org/ICDL/2027/Conference]",
-      "refs": [
-        "official:geca-2027",
-        "openreview:IEEE.org/ICDL/2027/Conference"
-      ],
-      "signal": "host",
-      "summary": "GECA (official:geca-2027) and ICDL (openreview:IEEE.org/ICDL/2027/Conference) share only the host signal"
-    },
-    {
       "id": "e9fe05a3cc8a",
       "kind": "possible_duplicate",
       "names": [
@@ -3700,6 +4387,54 @@
       ],
       "signal": "host",
       "summary": "HPCA (ccfddl:hpca27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "362933124e03",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Symposium on High-Performance Computer Architecture",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:hpca27, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:hpca27, official:ase-2027]",
+      "refs": [
+        "ccfddl:hpca27",
+        "official:ase-2027"
+      ],
+      "signal": "host",
+      "summary": "HPCA (ccfddl:hpca27) and ASE (official:ase-2027) share only the host signal"
+    },
+    {
+      "id": "dfef1452fbb0",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Symposium on High-Performance Computer Architecture",
+        "International Symposium on Software Reliability Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:hpca27, official:issre-2027]\n# or, when they are different events:\n- different: [ccfddl:hpca27, official:issre-2027]",
+      "refs": [
+        "ccfddl:hpca27",
+        "official:issre-2027"
+      ],
+      "signal": "host",
+      "summary": "HPCA (ccfddl:hpca27) and ISSRE (official:issre-2027) share only the host signal"
+    },
+    {
+      "id": "e4999127599d",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Symposium on High-Performance Computer Architecture",
+        "International Conference on Verification, Model Checking, and Abstract Interpretation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:hpca27, official:vmcai-2027]\n# or, when they are different events:\n- different: [ccfddl:hpca27, official:vmcai-2027]",
+      "refs": [
+        "ccfddl:hpca27",
+        "official:vmcai-2027"
+      ],
+      "signal": "host",
+      "summary": "HPCA (ccfddl:hpca27) and VMCAI (official:vmcai-2027) share only the host signal"
     },
     {
       "id": "34470ee4d5cb",
@@ -3796,6 +4531,54 @@
       ],
       "signal": "name",
       "summary": "ICC (ccfddl:icc27) and ICCCM--EI (wikicfp:203170) share only the name signal"
+    },
+    {
+      "id": "408bb27c24dd",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Communications",
+        "2027 The 15th International Conference on Computer and Communications Management (ICCCM 2027)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:icc-2027, wikicfp:203169]\n# or, when they are different events:\n- different: [official:icc-2027, wikicfp:203169]",
+      "refs": [
+        "official:icc-2027",
+        "wikicfp:203169"
+      ],
+      "signal": "name",
+      "summary": "ICC (official:icc-2027) and ICCCM (wikicfp:203169) share only the name signal"
+    },
+    {
+      "id": "f548658f0dfe",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Communications",
+        "2027 The 15th International Conference on Computer and Communications Management (ICCCM 2027)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:icc-2027, wikicfp:203170]\n# or, when they are different events:\n- different: [official:icc-2027, wikicfp:203170]",
+      "refs": [
+        "official:icc-2027",
+        "wikicfp:203170"
+      ],
+      "signal": "name",
+      "summary": "ICC (official:icc-2027) and ICCCM--EI (wikicfp:203170) share only the name signal"
+    },
+    {
+      "id": "a61129d10f99",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Computer Communications and Networks",
+        "IEEE International Conference on Communications"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icccn27, official:icc-2027]\n# or, when they are different events:\n- different: [ccfddl:icccn27, official:icc-2027]",
+      "refs": [
+        "ccfddl:icccn27",
+        "official:icc-2027"
+      ],
+      "signal": "name",
+      "summary": "ICCCN (ccfddl:icccn27) and ICC (official:icc-2027) share only the name signal"
     },
     {
       "id": "760ac6359c5d",
@@ -4022,6 +4805,54 @@
       "summary": "ICPC (ccfddl:icpc27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
     },
     {
+      "id": "b31d1534dbc0",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Program Comprehension",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icpc27, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:icpc27, official:ase-2027]",
+      "refs": [
+        "ccfddl:icpc27",
+        "official:ase-2027"
+      ],
+      "signal": "host",
+      "summary": "ICPC (ccfddl:icpc27) and ASE (official:ase-2027) share only the host signal"
+    },
+    {
+      "id": "325e5b6d084d",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Program Comprehension",
+        "International Symposium on Software Reliability Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icpc27, official:issre-2027]\n# or, when they are different events:\n- different: [ccfddl:icpc27, official:issre-2027]",
+      "refs": [
+        "ccfddl:icpc27",
+        "official:issre-2027"
+      ],
+      "signal": "host",
+      "summary": "ICPC (ccfddl:icpc27) and ISSRE (official:issre-2027) share only the host signal"
+    },
+    {
+      "id": "5186e3162f3d",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Program Comprehension",
+        "International Conference on Verification, Model Checking, and Abstract Interpretation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icpc27, official:vmcai-2027]\n# or, when they are different events:\n- different: [ccfddl:icpc27, official:vmcai-2027]",
+      "refs": [
+        "ccfddl:icpc27",
+        "official:vmcai-2027"
+      ],
+      "signal": "host",
+      "summary": "ICPC (ccfddl:icpc27) and VMCAI (official:vmcai-2027) share only the host signal"
+    },
+    {
       "id": "0ac92e227d55",
       "kind": "possible_duplicate",
       "names": [
@@ -4134,6 +4965,22 @@
       "summary": "ICSE (ccfddl:icse27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
     },
     {
+      "id": "07c1a470428e",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Software Engineering",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icse27, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:icse27, official:ase-2027]",
+      "refs": [
+        "ccfddl:icse27",
+        "official:ase-2027"
+      ],
+      "signal": "host",
+      "summary": "ICSE (ccfddl:icse27) and ASE (official:ase-2027) share only the host signal"
+    },
+    {
       "id": "8966abd6b05c",
       "kind": "possible_duplicate",
       "names": [
@@ -4148,6 +4995,38 @@
       ],
       "signal": "name",
       "summary": "ICSE (ccfddl:icse27) and ICSECS (edas:35978) share only the name signal"
+    },
+    {
+      "id": "201769469e07",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Software Engineering",
+        "International Symposium on Software Reliability Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icse27, official:issre-2027]\n# or, when they are different events:\n- different: [ccfddl:icse27, official:issre-2027]",
+      "refs": [
+        "ccfddl:icse27",
+        "official:issre-2027"
+      ],
+      "signal": "host",
+      "summary": "ICSE (ccfddl:icse27) and ISSRE (official:issre-2027) share only the host signal"
+    },
+    {
+      "id": "e8a1971afd00",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Software Engineering",
+        "International Conference on Verification, Model Checking, and Abstract Interpretation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icse27, official:vmcai-2027]\n# or, when they are different events:\n- different: [ccfddl:icse27, official:vmcai-2027]",
+      "refs": [
+        "ccfddl:icse27",
+        "official:vmcai-2027"
+      ],
+      "signal": "host",
+      "summary": "ICSE (ccfddl:icse27) and VMCAI (official:vmcai-2027) share only the host signal"
     },
     {
       "id": "f4e2992f2df5",
@@ -4166,6 +5045,54 @@
       "summary": "ICSE-CHASE (ccfddl:icse-chase27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
     },
     {
+      "id": "3d8abe91dffa",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Cooperative and Human Aspects of Software Engineering",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icse-chase27, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:icse-chase27, official:ase-2027]",
+      "refs": [
+        "ccfddl:icse-chase27",
+        "official:ase-2027"
+      ],
+      "signal": "host",
+      "summary": "ICSE-CHASE (ccfddl:icse-chase27) and ASE (official:ase-2027) share only the host signal"
+    },
+    {
+      "id": "ccd0659b80ec",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Cooperative and Human Aspects of Software Engineering",
+        "International Symposium on Software Reliability Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icse-chase27, official:issre-2027]\n# or, when they are different events:\n- different: [ccfddl:icse-chase27, official:issre-2027]",
+      "refs": [
+        "ccfddl:icse-chase27",
+        "official:issre-2027"
+      ],
+      "signal": "host",
+      "summary": "ICSE-CHASE (ccfddl:icse-chase27) and ISSRE (official:issre-2027) share only the host signal"
+    },
+    {
+      "id": "61c0456dd9ac",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Cooperative and Human Aspects of Software Engineering",
+        "International Conference on Verification, Model Checking, and Abstract Interpretation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icse-chase27, official:vmcai-2027]\n# or, when they are different events:\n- different: [ccfddl:icse-chase27, official:vmcai-2027]",
+      "refs": [
+        "ccfddl:icse-chase27",
+        "official:vmcai-2027"
+      ],
+      "signal": "host",
+      "summary": "ICSE-CHASE (ccfddl:icse-chase27) and VMCAI (official:vmcai-2027) share only the host signal"
+    },
+    {
       "id": "4767cbd2fbb6",
       "kind": "possible_duplicate",
       "names": [
@@ -4182,6 +5109,54 @@
       "summary": "ICSME (ccfddl:icsme27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
     },
     {
+      "id": "bcbdf3a8d767",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Software Maintenance and Evolution",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icsme27, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:icsme27, official:ase-2027]",
+      "refs": [
+        "ccfddl:icsme27",
+        "official:ase-2027"
+      ],
+      "signal": "host",
+      "summary": "ICSME (ccfddl:icsme27) and ASE (official:ase-2027) share only the host signal"
+    },
+    {
+      "id": "7459f90d67d2",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Software Maintenance and Evolution",
+        "International Symposium on Software Reliability Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icsme27, official:issre-2027]\n# or, when they are different events:\n- different: [ccfddl:icsme27, official:issre-2027]",
+      "refs": [
+        "ccfddl:icsme27",
+        "official:issre-2027"
+      ],
+      "signal": "host",
+      "summary": "ICSME (ccfddl:icsme27) and ISSRE (official:issre-2027) share only the host signal"
+    },
+    {
+      "id": "0b0d1145038f",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Software Maintenance and Evolution",
+        "International Conference on Verification, Model Checking, and Abstract Interpretation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icsme27, official:vmcai-2027]\n# or, when they are different events:\n- different: [ccfddl:icsme27, official:vmcai-2027]",
+      "refs": [
+        "ccfddl:icsme27",
+        "official:vmcai-2027"
+      ],
+      "signal": "host",
+      "summary": "ICSME (ccfddl:icsme27) and VMCAI (official:vmcai-2027) share only the host signal"
+    },
+    {
       "id": "cef00abbe155",
       "kind": "possible_duplicate",
       "names": [
@@ -4196,6 +5171,54 @@
       ],
       "signal": "host",
       "summary": "ICST (ccfddl:icst2027) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "a708647a459c",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Software Testing, Verification and Validation",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icst2027, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:icst2027, official:ase-2027]",
+      "refs": [
+        "ccfddl:icst2027",
+        "official:ase-2027"
+      ],
+      "signal": "host",
+      "summary": "ICST (ccfddl:icst2027) and ASE (official:ase-2027) share only the host signal"
+    },
+    {
+      "id": "c16da0e9132b",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Software Testing, Verification and Validation",
+        "International Symposium on Software Reliability Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icst2027, official:issre-2027]\n# or, when they are different events:\n- different: [ccfddl:icst2027, official:issre-2027]",
+      "refs": [
+        "ccfddl:icst2027",
+        "official:issre-2027"
+      ],
+      "signal": "host",
+      "summary": "ICST (ccfddl:icst2027) and ISSRE (official:issre-2027) share only the host signal"
+    },
+    {
+      "id": "2b6996c59dcf",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Software Testing, Verification and Validation",
+        "International Conference on Verification, Model Checking, and Abstract Interpretation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icst2027, official:vmcai-2027]\n# or, when they are different events:\n- different: [ccfddl:icst2027, official:vmcai-2027]",
+      "refs": [
+        "ccfddl:icst2027",
+        "official:vmcai-2027"
+      ],
+      "signal": "host",
+      "summary": "ICST (ccfddl:icst2027) and VMCAI (official:vmcai-2027) share only the host signal"
     },
     {
       "id": "8dd1bfc47981",
@@ -4230,6 +5253,38 @@
       "summary": "ICT (edas:35772) and ICTCE--EI (wikicfp:203769) share only the name signal"
     },
     {
+      "id": "e9b5a8f69a68",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE ICC 2027 Workshops",
+        "IEEE Consumer Communications and Networking Conference"
+      ],
+      "new": true,
+      "override_yaml": "- same: [edas:35886, official:ccnc-2027]\n# or, when they are different events:\n- different: [edas:35886, official:ccnc-2027]",
+      "refs": [
+        "edas:35886",
+        "official:ccnc-2027"
+      ],
+      "signal": "host",
+      "summary": "IEEE ICC 2027 Workshops (edas:35886) and CCNC (official:ccnc-2027) share only the host signal"
+    },
+    {
+      "id": "0ca5c0fb4c3c",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE ICC 2027 Workshops",
+        "IEEE Global Communications Conference"
+      ],
+      "new": true,
+      "override_yaml": "- same: [edas:35886, official:globecom-2027]\n# or, when they are different events:\n- different: [edas:35886, official:globecom-2027]",
+      "refs": [
+        "edas:35886",
+        "official:globecom-2027"
+      ],
+      "signal": "host",
+      "summary": "IEEE ICC 2027 Workshops (edas:35886) and GLOBECOM (official:globecom-2027) share only the host signal"
+    },
+    {
       "id": "858127feccdd",
       "kind": "possible_duplicate",
       "names": [
@@ -4244,6 +5299,54 @@
       ],
       "signal": "host",
       "summary": "IEEE/ACM CGO (ccfddl:cgo2027) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "cf390b51c225",
+      "kind": "possible_duplicate",
+      "names": [
+        "The International Symposium on Code Generation and Optimization",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:cgo2027, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:cgo2027, official:ase-2027]",
+      "refs": [
+        "ccfddl:cgo2027",
+        "official:ase-2027"
+      ],
+      "signal": "host",
+      "summary": "IEEE/ACM CGO (ccfddl:cgo2027) and ASE (official:ase-2027) share only the host signal"
+    },
+    {
+      "id": "de28bfef061b",
+      "kind": "possible_duplicate",
+      "names": [
+        "The International Symposium on Code Generation and Optimization",
+        "International Symposium on Software Reliability Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:cgo2027, official:issre-2027]\n# or, when they are different events:\n- different: [ccfddl:cgo2027, official:issre-2027]",
+      "refs": [
+        "ccfddl:cgo2027",
+        "official:issre-2027"
+      ],
+      "signal": "host",
+      "summary": "IEEE/ACM CGO (ccfddl:cgo2027) and ISSRE (official:issre-2027) share only the host signal"
+    },
+    {
+      "id": "759220217780",
+      "kind": "possible_duplicate",
+      "names": [
+        "The International Symposium on Code Generation and Optimization",
+        "International Conference on Verification, Model Checking, and Abstract Interpretation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:cgo2027, official:vmcai-2027]\n# or, when they are different events:\n- different: [ccfddl:cgo2027, official:vmcai-2027]",
+      "refs": [
+        "ccfddl:cgo2027",
+        "official:vmcai-2027"
+      ],
+      "signal": "host",
+      "summary": "IEEE/ACM CGO (ccfddl:cgo2027) and VMCAI (official:vmcai-2027) share only the host signal"
     },
     {
       "id": "075366818d68",
@@ -4326,6 +5429,38 @@
       "summary": "IJCNN (aideadlines:ijcnn26) and SLT (ccfddl:slt26) share only the host signal"
     },
     {
+      "id": "357264dd960c",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM Internet Measurement Conference",
+        "ACM Workshop on Hot Topics in Networks"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:imc27, official:hotnets-2027]\n# or, when they are different events:\n- different: [ccfddl:imc27, official:hotnets-2027]",
+      "refs": [
+        "ccfddl:imc27",
+        "official:hotnets-2027"
+      ],
+      "signal": "host",
+      "summary": "IMC (ccfddl:imc27) and HotNets (official:hotnets-2027) share only the host signal"
+    },
+    {
+      "id": "1bfd1812fbf2",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Computer Communications",
+        "IEEE International Conference on Communications"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:infocom27, official:icc-2027]\n# or, when they are different events:\n- different: [ccfddl:infocom27, official:icc-2027]",
+      "refs": [
+        "ccfddl:infocom27",
+        "official:icc-2027"
+      ],
+      "signal": "name",
+      "summary": "INFOCOM (ccfddl:infocom27) and ICC (official:icc-2027) share only the name signal"
+    },
+    {
       "id": "852f5464e425",
       "kind": "possible_duplicate",
       "names": [
@@ -4342,6 +5477,54 @@
       "summary": "ISSRE (ccfddl:issre27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
     },
     {
+      "id": "db50359e7ddf",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Symposium on Software Reliability Engineering",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:issre27, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:issre27, official:ase-2027]",
+      "refs": [
+        "ccfddl:issre27",
+        "official:ase-2027"
+      ],
+      "signal": "host",
+      "summary": "ISSRE (ccfddl:issre27) and ASE (official:ase-2027) share only the host signal"
+    },
+    {
+      "id": "1b3cf77e1e47",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Symposium on Software Reliability Engineering",
+        "International Conference on Verification, Model Checking, and Abstract Interpretation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:issre27, official:vmcai-2027]\n# or, when they are different events:\n- different: [ccfddl:issre27, official:vmcai-2027]",
+      "refs": [
+        "ccfddl:issre27",
+        "official:vmcai-2027"
+      ],
+      "signal": "host",
+      "summary": "ISSRE (ccfddl:issre27) and VMCAI (official:vmcai-2027) share only the host signal"
+    },
+    {
+      "id": "8509e709b941",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Symposium on Software Reliability Engineering",
+        "4th ACM/IEEE International Conference on AI-powered Software"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:issre-2027, openreview:ACM.org/AIware/2027/Conference]\n# or, when they are different events:\n- different: [official:issre-2027, openreview:ACM.org/AIware/2027/Conference]",
+      "refs": [
+        "official:issre-2027",
+        "openreview:ACM.org/AIware/2027/Conference"
+      ],
+      "signal": "host",
+      "summary": "ISSRE (official:issre-2027) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
       "id": "8570bde52691",
       "kind": "possible_duplicate",
       "names": [
@@ -4356,6 +5539,54 @@
       ],
       "signal": "host",
       "summary": "ISSTA (ccfddl:issta27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "b1ac31266564",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM SIGSOFT International Symposium on Software Testing and Analysis",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:issta27, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:issta27, official:ase-2027]",
+      "refs": [
+        "ccfddl:issta27",
+        "official:ase-2027"
+      ],
+      "signal": "host",
+      "summary": "ISSTA (ccfddl:issta27) and ASE (official:ase-2027) share only the host signal"
+    },
+    {
+      "id": "28ec42c3d015",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM SIGSOFT International Symposium on Software Testing and Analysis",
+        "International Symposium on Software Reliability Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:issta27, official:issre-2027]\n# or, when they are different events:\n- different: [ccfddl:issta27, official:issre-2027]",
+      "refs": [
+        "ccfddl:issta27",
+        "official:issre-2027"
+      ],
+      "signal": "host",
+      "summary": "ISSTA (ccfddl:issta27) and ISSRE (official:issre-2027) share only the host signal"
+    },
+    {
+      "id": "22bb7d8d3451",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM SIGSOFT International Symposium on Software Testing and Analysis",
+        "International Conference on Verification, Model Checking, and Abstract Interpretation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:issta27, official:vmcai-2027]\n# or, when they are different events:\n- different: [ccfddl:issta27, official:vmcai-2027]",
+      "refs": [
+        "ccfddl:issta27",
+        "official:vmcai-2027"
+      ],
+      "signal": "host",
+      "summary": "ISSTA (ccfddl:issta27) and VMCAI (official:vmcai-2027) share only the host signal"
     },
     {
       "id": "aeca24a80128",
@@ -4388,6 +5619,54 @@
       ],
       "signal": "name",
       "summary": "ITC (ccfddl:itc2026) and CITCE (wikicfp:203800) share only the name signal"
+    },
+    {
+      "id": "bc43243fc931",
+      "kind": "possible_duplicate",
+      "names": [
+        "Intelligent Systems Conference",
+        "Computer Vision Conference"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:intellisys27, official:cvc-2027]\n# or, when they are different events:\n- different: [ccfddl:intellisys27, official:cvc-2027]",
+      "refs": [
+        "ccfddl:intellisys27",
+        "official:cvc-2027"
+      ],
+      "signal": "host",
+      "summary": "IntelliSys (ccfddl:intellisys27) and CVC (official:cvc-2027) share only the host signal"
+    },
+    {
+      "id": "229d5d672154",
+      "kind": "possible_duplicate",
+      "names": [
+        "Intelligent Systems Conference",
+        "Future Technologies Conference"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:intellisys27, official:ftc-2027]\n# or, when they are different events:\n- different: [ccfddl:intellisys27, official:ftc-2027]",
+      "refs": [
+        "ccfddl:intellisys27",
+        "official:ftc-2027"
+      ],
+      "signal": "host",
+      "summary": "IntelliSys (ccfddl:intellisys27) and FTC (official:ftc-2027) share only the host signal"
+    },
+    {
+      "id": "0c4f455040db",
+      "kind": "possible_duplicate",
+      "names": [
+        "Intelligent Systems Conference",
+        "Computing Conference (SAI)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:intellisys27, official:sai-2027]\n# or, when they are different events:\n- different: [ccfddl:intellisys27, official:sai-2027]",
+      "refs": [
+        "ccfddl:intellisys27",
+        "official:sai-2027"
+      ],
+      "signal": "host",
+      "summary": "IntelliSys (ccfddl:intellisys27) and SAI (official:sai-2027) share only the host signal"
     },
     {
       "id": "850b1909381d",
@@ -4550,6 +5829,54 @@
       "summary": "MoDELS (ccfddl:models27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
     },
     {
+      "id": "54807150257b",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Model Driven Engineering Languages and Systems",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:models27, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:models27, official:ase-2027]",
+      "refs": [
+        "ccfddl:models27",
+        "official:ase-2027"
+      ],
+      "signal": "host",
+      "summary": "MoDELS (ccfddl:models27) and ASE (official:ase-2027) share only the host signal"
+    },
+    {
+      "id": "f156478e2467",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Model Driven Engineering Languages and Systems",
+        "International Symposium on Software Reliability Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:models27, official:issre-2027]\n# or, when they are different events:\n- different: [ccfddl:models27, official:issre-2027]",
+      "refs": [
+        "ccfddl:models27",
+        "official:issre-2027"
+      ],
+      "signal": "host",
+      "summary": "MoDELS (ccfddl:models27) and ISSRE (official:issre-2027) share only the host signal"
+    },
+    {
+      "id": "f913ffdf7e46",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Model Driven Engineering Languages and Systems",
+        "International Conference on Verification, Model Checking, and Abstract Interpretation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:models27, official:vmcai-2027]\n# or, when they are different events:\n- different: [ccfddl:models27, official:vmcai-2027]",
+      "refs": [
+        "ccfddl:models27",
+        "official:vmcai-2027"
+      ],
+      "signal": "host",
+      "summary": "MoDELS (ccfddl:models27) and VMCAI (official:vmcai-2027) share only the host signal"
+    },
+    {
       "id": "6924e6424304",
       "kind": "possible_duplicate",
       "names": [
@@ -4614,6 +5941,182 @@
       "summary": "NAACL (ccfddl:naacl27) and NAACL (openreview:aclweb.org/NAACL/2027/SRW) share only the acronym_year signal"
     },
     {
+      "id": "ce1b27acaeb0",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Symposium on Networked Systems Design and Implementation",
+        "USENIX Conference on File and Storage Technologies"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:nsdi27, official:fast-2027]\n# or, when they are different events:\n- different: [ccfddl:nsdi27, official:fast-2027]",
+      "refs": [
+        "ccfddl:nsdi27",
+        "official:fast-2027"
+      ],
+      "signal": "host",
+      "summary": "NSDI (ccfddl:nsdi27) and FAST (official:fast-2027) share only the host signal"
+    },
+    {
+      "id": "f3be64034147",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Symposium on Networked Systems Design and Implementation",
+        "Symposium On Usable Privacy and Security"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:nsdi27, official:soups-2027]\n# or, when they are different events:\n- different: [ccfddl:nsdi27, official:soups-2027]",
+      "refs": [
+        "ccfddl:nsdi27",
+        "official:soups-2027"
+      ],
+      "signal": "host",
+      "summary": "NSDI (ccfddl:nsdi27) and SOUPS (official:soups-2027) share only the host signal"
+    },
+    {
+      "id": "6f18c4fcfbe1",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Symposium on Networked Systems Design and Implementation",
+        "USENIX Security Symposium"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:nsdi27, official:usenixsecurity-2027]\n# or, when they are different events:\n- different: [ccfddl:nsdi27, official:usenixsecurity-2027]",
+      "refs": [
+        "ccfddl:nsdi27",
+        "official:usenixsecurity-2027"
+      ],
+      "signal": "host",
+      "summary": "NSDI (ccfddl:nsdi27) and USENIX Security (official:usenixsecurity-2027) share only the host signal"
+    },
+    {
+      "id": "b0593d13cca1",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Symposium on Networked Systems Design and Implementation",
+        "USENIX WOOT Conference on Offensive Technologies"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:nsdi27, official:woot-2027]\n# or, when they are different events:\n- different: [ccfddl:nsdi27, official:woot-2027]",
+      "refs": [
+        "ccfddl:nsdi27",
+        "official:woot-2027"
+      ],
+      "signal": "host",
+      "summary": "NSDI (ccfddl:nsdi27) and WOOT (official:woot-2027) share only the host signal"
+    },
+    {
+      "id": "6c6cd7fecf09",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Symposium on Networked Systems Design and Implementation",
+        "USENIX Conference on File and Storage Technologies"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:nsdi28, official:fast-2028]\n# or, when they are different events:\n- different: [ccfddl:nsdi28, official:fast-2028]",
+      "refs": [
+        "ccfddl:nsdi28",
+        "official:fast-2028"
+      ],
+      "signal": "host",
+      "summary": "NSDI (ccfddl:nsdi28) and FAST (official:fast-2028) share only the host signal"
+    },
+    {
+      "id": "ed9b417b7ae3",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Symposium on Operating Systems Design and Implementation",
+        "USENIX Conference on File and Storage Technologies"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:osdi2027, official:fast-2027]\n# or, when they are different events:\n- different: [ccfddl:osdi2027, official:fast-2027]",
+      "refs": [
+        "ccfddl:osdi2027",
+        "official:fast-2027"
+      ],
+      "signal": "host",
+      "summary": "OSDI (ccfddl:osdi2027) and FAST (official:fast-2027) share only the host signal"
+    },
+    {
+      "id": "a1c540f55264",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Symposium on Operating Systems Design and Implementation",
+        "USENIX Symposium on Networked Systems Design and Implementation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:osdi2027, official:nsdi-2027]\n# or, when they are different events:\n- different: [ccfddl:osdi2027, official:nsdi-2027]",
+      "refs": [
+        "ccfddl:osdi2027",
+        "official:nsdi-2027"
+      ],
+      "signal": "host",
+      "summary": "OSDI (ccfddl:osdi2027) and NSDI (official:nsdi-2027) share only the host signal"
+    },
+    {
+      "id": "3a7315bbb49e",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Symposium on Operating Systems Design and Implementation",
+        "Symposium On Usable Privacy and Security"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:osdi2027, official:soups-2027]\n# or, when they are different events:\n- different: [ccfddl:osdi2027, official:soups-2027]",
+      "refs": [
+        "ccfddl:osdi2027",
+        "official:soups-2027"
+      ],
+      "signal": "host",
+      "summary": "OSDI (ccfddl:osdi2027) and SOUPS (official:soups-2027) share only the host signal"
+    },
+    {
+      "id": "3717cc6a0a82",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Symposium on Operating Systems Design and Implementation",
+        "USENIX Security Symposium"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:osdi2027, official:usenixsecurity-2027]\n# or, when they are different events:\n- different: [ccfddl:osdi2027, official:usenixsecurity-2027]",
+      "refs": [
+        "ccfddl:osdi2027",
+        "official:usenixsecurity-2027"
+      ],
+      "signal": "host",
+      "summary": "OSDI (ccfddl:osdi2027) and USENIX Security (official:usenixsecurity-2027) share only the host signal"
+    },
+    {
+      "id": "8a16252938ba",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Symposium on Operating Systems Design and Implementation",
+        "USENIX WOOT Conference on Offensive Technologies"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:osdi2027, official:woot-2027]\n# or, when they are different events:\n- different: [ccfddl:osdi2027, official:woot-2027]",
+      "refs": [
+        "ccfddl:osdi2027",
+        "official:woot-2027"
+      ],
+      "signal": "host",
+      "summary": "OSDI (ccfddl:osdi2027) and WOOT (official:woot-2027) share only the host signal"
+    },
+    {
+      "id": "66ccd8c82c22",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM Symposium on Principles of Database Systems",
+        "ACM Conference on Management of Data"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:pods27, official:sigmod-2027]\n# or, when they are different events:\n- different: [ccfddl:pods27, official:sigmod-2027]",
+      "refs": [
+        "ccfddl:pods27",
+        "official:sigmod-2027"
+      ],
+      "signal": "host",
+      "summary": "PODS (ccfddl:pods27) and SIGMOD (official:sigmod-2027) share only the host signal"
+    },
+    {
       "id": "6264acff241d",
       "kind": "possible_duplicate",
       "names": [
@@ -4628,6 +6131,54 @@
       ],
       "signal": "host",
       "summary": "RE (ccfddl:re27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "af82dda0370b",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Requirements Engineering Conference",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:re27, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:re27, official:ase-2027]",
+      "refs": [
+        "ccfddl:re27",
+        "official:ase-2027"
+      ],
+      "signal": "host",
+      "summary": "RE (ccfddl:re27) and ASE (official:ase-2027) share only the host signal"
+    },
+    {
+      "id": "fb5039756c45",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Requirements Engineering Conference",
+        "International Symposium on Software Reliability Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:re27, official:issre-2027]\n# or, when they are different events:\n- different: [ccfddl:re27, official:issre-2027]",
+      "refs": [
+        "ccfddl:re27",
+        "official:issre-2027"
+      ],
+      "signal": "host",
+      "summary": "RE (ccfddl:re27) and ISSRE (official:issre-2027) share only the host signal"
+    },
+    {
+      "id": "c6e0c595cf68",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Requirements Engineering Conference",
+        "International Conference on Verification, Model Checking, and Abstract Interpretation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:re27, official:vmcai-2027]\n# or, when they are different events:\n- different: [ccfddl:re27, official:vmcai-2027]",
+      "refs": [
+        "ccfddl:re27",
+        "official:vmcai-2027"
+      ],
+      "signal": "host",
+      "summary": "RE (ccfddl:re27) and VMCAI (official:vmcai-2027) share only the host signal"
     },
     {
       "id": "4244c4a78193",
@@ -4646,6 +6197,134 @@
       "summary": "S&P (ccfddl:sp27) and EuroS&P (wikicfp:203220) share only the name signal"
     },
     {
+      "id": "26aca8446561",
+      "kind": "possible_duplicate",
+      "names": [
+        "Computing Conference (SAI)",
+        "Computer Vision Conference"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:computing27, official:cvc-2027]\n# or, when they are different events:\n- different: [ccfddl:computing27, official:cvc-2027]",
+      "refs": [
+        "ccfddl:computing27",
+        "official:cvc-2027"
+      ],
+      "signal": "host",
+      "summary": "SAI (ccfddl:computing27) and CVC (official:cvc-2027) share only the host signal"
+    },
+    {
+      "id": "27142cc441d2",
+      "kind": "possible_duplicate",
+      "names": [
+        "Computing Conference (SAI)",
+        "Future Technologies Conference"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:computing27, official:ftc-2027]\n# or, when they are different events:\n- different: [ccfddl:computing27, official:ftc-2027]",
+      "refs": [
+        "ccfddl:computing27",
+        "official:ftc-2027"
+      ],
+      "signal": "host",
+      "summary": "SAI (ccfddl:computing27) and FTC (official:ftc-2027) share only the host signal"
+    },
+    {
+      "id": "4033ae391a70",
+      "kind": "possible_duplicate",
+      "names": [
+        "Computing Conference (SAI)",
+        "https://saiconference.com/IntelliSys"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:computing27, official:intellisys-2027]\n# or, when they are different events:\n- different: [ccfddl:computing27, official:intellisys-2027]",
+      "refs": [
+        "ccfddl:computing27",
+        "official:intellisys-2027"
+      ],
+      "signal": "host",
+      "summary": "SAI (ccfddl:computing27) and IntelliSys (official:intellisys-2027) share only the host signal"
+    },
+    {
+      "id": "c794ea8d7442",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Conference on Secure Agentic-AI Systems",
+        "USENIX Conference on File and Storage Technologies"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:sais27, official:fast-2027]\n# or, when they are different events:\n- different: [ccfddl:sais27, official:fast-2027]",
+      "refs": [
+        "ccfddl:sais27",
+        "official:fast-2027"
+      ],
+      "signal": "host",
+      "summary": "SAIS (ccfddl:sais27) and FAST (official:fast-2027) share only the host signal"
+    },
+    {
+      "id": "214fe1c666d8",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Conference on Secure Agentic-AI Systems",
+        "USENIX Symposium on Networked Systems Design and Implementation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:sais27, official:nsdi-2027]\n# or, when they are different events:\n- different: [ccfddl:sais27, official:nsdi-2027]",
+      "refs": [
+        "ccfddl:sais27",
+        "official:nsdi-2027"
+      ],
+      "signal": "host",
+      "summary": "SAIS (ccfddl:sais27) and NSDI (official:nsdi-2027) share only the host signal"
+    },
+    {
+      "id": "04cf2039c04e",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Conference on Secure Agentic-AI Systems",
+        "Symposium On Usable Privacy and Security"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:sais27, official:soups-2027]\n# or, when they are different events:\n- different: [ccfddl:sais27, official:soups-2027]",
+      "refs": [
+        "ccfddl:sais27",
+        "official:soups-2027"
+      ],
+      "signal": "host",
+      "summary": "SAIS (ccfddl:sais27) and SOUPS (official:soups-2027) share only the host signal"
+    },
+    {
+      "id": "28abc489e81e",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Conference on Secure Agentic-AI Systems",
+        "USENIX Security Symposium"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:sais27, official:usenixsecurity-2027]\n# or, when they are different events:\n- different: [ccfddl:sais27, official:usenixsecurity-2027]",
+      "refs": [
+        "ccfddl:sais27",
+        "official:usenixsecurity-2027"
+      ],
+      "signal": "host",
+      "summary": "SAIS (ccfddl:sais27) and USENIX Security (official:usenixsecurity-2027) share only the host signal"
+    },
+    {
+      "id": "51bf038766f1",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Conference on Secure Agentic-AI Systems",
+        "USENIX WOOT Conference on Offensive Technologies"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:sais27, official:woot-2027]\n# or, when they are different events:\n- different: [ccfddl:sais27, official:woot-2027]",
+      "refs": [
+        "ccfddl:sais27",
+        "official:woot-2027"
+      ],
+      "signal": "host",
+      "summary": "SAIS (ccfddl:sais27) and WOOT (official:woot-2027) share only the host signal"
+    },
+    {
       "id": "ec1a6e033737",
       "kind": "possible_duplicate",
       "names": [
@@ -4660,6 +6339,54 @@
       ],
       "signal": "host",
       "summary": "SANER (ccfddl:saner2027) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "4134761b66d7",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Software Analysis, Evolution and Reengineering",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:saner2027, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:saner2027, official:ase-2027]",
+      "refs": [
+        "ccfddl:saner2027",
+        "official:ase-2027"
+      ],
+      "signal": "host",
+      "summary": "SANER (ccfddl:saner2027) and ASE (official:ase-2027) share only the host signal"
+    },
+    {
+      "id": "0e72bc1029cb",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Software Analysis, Evolution and Reengineering",
+        "International Symposium on Software Reliability Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:saner2027, official:issre-2027]\n# or, when they are different events:\n- different: [ccfddl:saner2027, official:issre-2027]",
+      "refs": [
+        "ccfddl:saner2027",
+        "official:issre-2027"
+      ],
+      "signal": "host",
+      "summary": "SANER (ccfddl:saner2027) and ISSRE (official:issre-2027) share only the host signal"
+    },
+    {
+      "id": "a3fbb66dfb04",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Software Analysis, Evolution and Reengineering",
+        "International Conference on Verification, Model Checking, and Abstract Interpretation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:saner2027, official:vmcai-2027]\n# or, when they are different events:\n- different: [ccfddl:saner2027, official:vmcai-2027]",
+      "refs": [
+        "ccfddl:saner2027",
+        "official:vmcai-2027"
+      ],
+      "signal": "host",
+      "summary": "SANER (ccfddl:saner2027) and VMCAI (official:vmcai-2027) share only the host signal"
     },
     {
       "id": "5c309bc26369",
@@ -4678,6 +6405,86 @@
       "summary": "SEC (ccfddl:sec26) and IOTSEC (wikicfp:191479) share only the name signal"
     },
     {
+      "id": "834fe293f19a",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM International Conference on Applications, Technologies, Architectures, and Protocols for Computer Communication",
+        "ACM Workshop on Hot Topics in Networks"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:sigcomm27, official:hotnets-2027]\n# or, when they are different events:\n- different: [ccfddl:sigcomm27, official:hotnets-2027]",
+      "refs": [
+        "ccfddl:sigcomm27",
+        "official:hotnets-2027"
+      ],
+      "signal": "host",
+      "summary": "SIGCOMM (ccfddl:sigcomm27) and HotNets (official:hotnets-2027) share only the host signal"
+    },
+    {
+      "id": "e8f7e839e192",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM International Conference on Applications, Technologies, Architectures, and Protocols for Computer Communication",
+        "ACM Internet Measurement Conference"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:sigcomm27, official:imc-2027]\n# or, when they are different events:\n- different: [ccfddl:sigcomm27, official:imc-2027]",
+      "refs": [
+        "ccfddl:sigcomm27",
+        "official:imc-2027"
+      ],
+      "signal": "host",
+      "summary": "SIGCOMM (ccfddl:sigcomm27) and IMC (official:imc-2027) share only the host signal"
+    },
+    {
+      "id": "e9e63562a583",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM Conference on Management of Data",
+        "ACM Symposium on Principles of Database Systems"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:sigmod27, official:pods-2027]\n# or, when they are different events:\n- different: [ccfddl:sigmod27, official:pods-2027]",
+      "refs": [
+        "ccfddl:sigmod27",
+        "official:pods-2027"
+      ],
+      "signal": "host",
+      "summary": "SIGMOD (ccfddl:sigmod27) and PODS (official:pods-2027) share only the host signal"
+    },
+    {
+      "id": "1d4e3f37f665",
+      "kind": "possible_duplicate",
+      "names": [
+        "Symposium On Usable Privacy and Security",
+        "USENIX Conference on File and Storage Technologies"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:soups27, official:fast-2027]\n# or, when they are different events:\n- different: [ccfddl:soups27, official:fast-2027]",
+      "refs": [
+        "ccfddl:soups27",
+        "official:fast-2027"
+      ],
+      "signal": "host",
+      "summary": "SOUPS (ccfddl:soups27) and FAST (official:fast-2027) share only the host signal"
+    },
+    {
+      "id": "469fad52df84",
+      "kind": "possible_duplicate",
+      "names": [
+        "Symposium On Usable Privacy and Security",
+        "USENIX Symposium on Networked Systems Design and Implementation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:soups27, official:nsdi-2027]\n# or, when they are different events:\n- different: [ccfddl:soups27, official:nsdi-2027]",
+      "refs": [
+        "ccfddl:soups27",
+        "official:nsdi-2027"
+      ],
+      "signal": "host",
+      "summary": "SOUPS (ccfddl:soups27) and NSDI (official:nsdi-2027) share only the host signal"
+    },
+    {
       "id": "a001bc8efa21",
       "kind": "possible_duplicate",
       "names": [
@@ -4694,6 +6501,38 @@
       "summary": "SSE (ccfddl:sse26) and CISSE (wikicfp:203864) share only the name signal"
     },
     {
+      "id": "22a8f215f5cd",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Security Symposium",
+        "USENIX Conference on File and Storage Technologies"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:uss27, official:fast-2027]\n# or, when they are different events:\n- different: [ccfddl:uss27, official:fast-2027]",
+      "refs": [
+        "ccfddl:uss27",
+        "official:fast-2027"
+      ],
+      "signal": "host",
+      "summary": "USENIX Security (ccfddl:uss27) and FAST (official:fast-2027) share only the host signal"
+    },
+    {
+      "id": "6c36fa50fea9",
+      "kind": "possible_duplicate",
+      "names": [
+        "USENIX Security Symposium",
+        "USENIX Symposium on Networked Systems Design and Implementation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:uss27, official:nsdi-2027]\n# or, when they are different events:\n- different: [ccfddl:uss27, official:nsdi-2027]",
+      "refs": [
+        "ccfddl:uss27",
+        "official:nsdi-2027"
+      ],
+      "signal": "host",
+      "summary": "USENIX Security (ccfddl:uss27) and NSDI (official:nsdi-2027) share only the host signal"
+    },
+    {
       "id": "aefa7e7a7b74",
       "kind": "possible_duplicate",
       "names": [
@@ -4708,6 +6547,54 @@
       ],
       "signal": "host",
       "summary": "VMCAI (ccfddl:vmcai27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "eec43be0bba8",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Verification, Model Checking, and Abstract Interpretation",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:vmcai27, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:vmcai27, official:ase-2027]",
+      "refs": [
+        "ccfddl:vmcai27",
+        "official:ase-2027"
+      ],
+      "signal": "host",
+      "summary": "VMCAI (ccfddl:vmcai27) and ASE (official:ase-2027) share only the host signal"
+    },
+    {
+      "id": "0ab385176fac",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Verification, Model Checking, and Abstract Interpretation",
+        "International Symposium on Software Reliability Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:vmcai27, official:issre-2027]\n# or, when they are different events:\n- different: [ccfddl:vmcai27, official:issre-2027]",
+      "refs": [
+        "ccfddl:vmcai27",
+        "official:issre-2027"
+      ],
+      "signal": "host",
+      "summary": "VMCAI (ccfddl:vmcai27) and ISSRE (official:issre-2027) share only the host signal"
+    },
+    {
+      "id": "7dfa0f117569",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Verification, Model Checking, and Abstract Interpretation",
+        "4th ACM/IEEE International Conference on AI-powered Software"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:vmcai-2027, openreview:ACM.org/AIware/2027/Conference]\n# or, when they are different events:\n- different: [official:vmcai-2027, openreview:ACM.org/AIware/2027/Conference]",
+      "refs": [
+        "official:vmcai-2027",
+        "openreview:ACM.org/AIware/2027/Conference"
+      ],
+      "signal": "host",
+      "summary": "VMCAI (official:vmcai-2027) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
     },
     {
       "id": "e27247862eba",
@@ -4774,6 +6661,22 @@
       "summary": "WWW (ccfddl:www27) and CodeMates (openreview:ACM.org/TheWebConf/2027/Workshop/CodeMates) share only the host signal"
     },
     {
+      "id": "39c3c233dd04",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM Web Conference",
+        "Next-Gen Code Development with Collaborative AI Agents"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:thewebconf-2027, openreview:ACM.org/TheWebConf/2027/Workshop/CodeMates]\n# or, when they are different events:\n- different: [official:thewebconf-2027, openreview:ACM.org/TheWebConf/2027/Workshop/CodeMates]",
+      "refs": [
+        "official:thewebconf-2027",
+        "openreview:ACM.org/TheWebConf/2027/Workshop/CodeMates"
+      ],
+      "signal": "host",
+      "summary": "WWW (official:thewebconf-2027) and CodeMates (openreview:ACM.org/TheWebConf/2027/Workshop/CodeMates) share only the host signal"
+    },
+    {
       "edition_id": "acmcgo-2025",
       "id": "9272bee726ac",
       "kind": "publisher_ambiguous",
@@ -4817,6 +6720,17 @@
         "openreview:ACM.org/AIware/2027/Conference"
       ],
       "summary": "aiware-2027: several publishers named in \"4th ACM/IEEE International Conference on AI-powered Software\""
+    },
+    {
+      "edition_id": "ase-2027",
+      "id": "902b09008ffa",
+      "kind": "publisher_ambiguous",
+      "new": true,
+      "override_yaml": "- edition: ase-2027\n  publisher: IEEE",
+      "refs": [
+        "official:ase-2027"
+      ],
+      "summary": "ase-2027: several publishers named in \"IEEE/ACM International Conference on Automated Software Engineering\""
     },
     {
       "edition_id": "chase-2025",
@@ -6463,7 +8377,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 37.2093023255814,
+              "score": 34.48275862068965,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6474,7 +8388,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 37.2093023255814,
+              "score": 34.48275862068965,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6485,7 +8399,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 37.2093023255814,
+              "score": 34.48275862068965,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6496,7 +8410,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 37.2093023255814,
+              "score": 34.48275862068965,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6507,7 +8421,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 37.2093023255814,
+              "score": 34.48275862068965,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6518,7 +8432,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 37.2093023255814,
+              "score": 34.48275862068965,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6529,7 +8443,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 37.2093023255814,
+              "score": 34.48275862068965,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6540,7 +8454,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 37.2093023255814,
+              "score": 34.48275862068965,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6551,7 +8465,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 37.2093023255814,
+              "score": 34.48275862068965,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6562,7 +8476,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 37.2093023255814,
+              "score": 34.48275862068965,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6572,10 +8486,10 @@
       "summary": "EACL (eacl) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
     },
     {
-      "id": "a022d9174903",
+      "id": "896dfc6f172c",
       "kind": "rank_ambiguous",
-      "new": false,
-      "override_yaml": "- series: eacl-01b2\n  ranking:\n    ICORE2026: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2023: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2021: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2020: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2018: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2017: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2014: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2013: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2008: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    ERA2010: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none",
+      "new": true,
+      "override_yaml": "- series: eacl-a026\n  ranking:\n    ICORE2026: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2023: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2021: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2020: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2018: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2017: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2014: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2013: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2008: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    ERA2010: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
         "CORE2023",
@@ -6588,14 +8502,14 @@
         "CORE2008",
         "ERA2010"
       ],
-      "series_id": "eacl-01b2",
+      "series_id": "eacl-a026",
       "suggestions": [
         {
           "candidates": [
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 34.48275862068965,
+              "score": 37.2093023255814,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6606,7 +8520,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 34.48275862068965,
+              "score": 37.2093023255814,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6617,7 +8531,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 34.48275862068965,
+              "score": 37.2093023255814,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6628,7 +8542,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 34.48275862068965,
+              "score": 37.2093023255814,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6639,7 +8553,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 34.48275862068965,
+              "score": 37.2093023255814,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6650,7 +8564,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 34.48275862068965,
+              "score": 37.2093023255814,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6661,7 +8575,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 34.48275862068965,
+              "score": 37.2093023255814,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6672,7 +8586,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 34.48275862068965,
+              "score": 37.2093023255814,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6683,7 +8597,7 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 34.48275862068965,
+              "score": 37.2093023255814,
               "title": "European Association for Computational Linguistics"
             }
           ],
@@ -6694,14 +8608,14 @@
             {
               "acronym": "EACL",
               "rank": "A",
-              "score": 34.48275862068965,
+              "score": 37.2093023255814,
               "title": "European Association for Computational Linguistics"
             }
           ],
           "ranking_source": "ERA2010"
         }
       ],
-      "summary": "EACL (eacl-01b2) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
+      "summary": "EACL (eacl-a026) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
     },
     {
       "id": "b71ae0ce3bdb",
@@ -10124,138 +12038,6 @@
       "summary": "TIME (time) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
     },
     {
-      "id": "a97e93e5eb87",
-      "kind": "rank_ambiguous",
-      "new": false,
-      "override_yaml": "- series: www\n  ranking:\n    ICORE2026: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    CORE2023: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    CORE2021: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    CORE2020: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    CORE2018: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    CORE2017: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    CORE2014: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    CORE2013: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    CORE2008: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none\n    ERA2010: {acronym: \"WWW\", title: \"International World Wide Web Conference\"}\n    # or: none",
-      "ranking_sources": [
-        "ICORE2026",
-        "CORE2023",
-        "CORE2021",
-        "CORE2020",
-        "CORE2018",
-        "CORE2017",
-        "CORE2014",
-        "CORE2013",
-        "CORE2008",
-        "ERA2010"
-      ],
-      "series_id": "www",
-      "suggestions": [
-        {
-          "candidates": [
-            {
-              "acronym": "WWW",
-              "rank": "A*",
-              "score": 54.90196078431372,
-              "title": "International World Wide Web Conference"
-            }
-          ],
-          "ranking_source": "ICORE2026"
-        },
-        {
-          "candidates": [
-            {
-              "acronym": "WWW",
-              "rank": "A*",
-              "score": 54.90196078431372,
-              "title": "International World Wide Web Conference"
-            }
-          ],
-          "ranking_source": "CORE2023"
-        },
-        {
-          "candidates": [
-            {
-              "acronym": "WWW",
-              "rank": "A*",
-              "score": 54.90196078431372,
-              "title": "International World Wide Web Conference"
-            }
-          ],
-          "ranking_source": "CORE2021"
-        },
-        {
-          "candidates": [
-            {
-              "acronym": "WWW",
-              "rank": "A*",
-              "score": 54.90196078431372,
-              "title": "International World Wide Web Conference"
-            }
-          ],
-          "ranking_source": "CORE2020"
-        },
-        {
-          "candidates": [
-            {
-              "acronym": "WWW",
-              "rank": "A*",
-              "score": 54.90196078431372,
-              "title": "International World Wide Web Conference"
-            }
-          ],
-          "ranking_source": "CORE2018"
-        },
-        {
-          "candidates": [
-            {
-              "acronym": "WWW",
-              "rank": "A*",
-              "score": 54.90196078431372,
-              "title": "International World Wide Web Conference"
-            }
-          ],
-          "ranking_source": "CORE2017"
-        },
-        {
-          "candidates": [
-            {
-              "acronym": "WWW",
-              "rank": "A*",
-              "score": 54.90196078431372,
-              "title": "International World Wide Web Conference"
-            }
-          ],
-          "ranking_source": "CORE2014"
-        },
-        {
-          "candidates": [
-            {
-              "acronym": "WWW",
-              "rank": "A*",
-              "score": 54.90196078431372,
-              "title": "International World Wide Web Conference"
-            }
-          ],
-          "ranking_source": "CORE2013"
-        },
-        {
-          "candidates": [
-            {
-              "acronym": "WWW",
-              "rank": "A*",
-              "score": 54.90196078431372,
-              "title": "International World Wide Web Conference"
-            }
-          ],
-          "ranking_source": "CORE2008"
-        },
-        {
-          "candidates": [
-            {
-              "acronym": "WWW",
-              "rank": "A",
-              "score": 54.90196078431372,
-              "title": "International World Wide Web Conference"
-            }
-          ],
-          "ranking_source": "ERA2010"
-        }
-      ],
-      "summary": "WWW (www) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different"
-    },
-    {
       "editions": [
         "mlnlp-2026",
         "aiown-2027"
@@ -12568,6 +14350,7 @@
       "new": false,
       "override_yaml": "- edition: act-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "official:act-2027",
         "openreview:AppliedCategoryTheory.org/ACT/2027/Conference"
       ],
       "summary": "act-2027: no topic for \"Tenth International Conference on Applied Category Theory\"",
@@ -12607,7 +14390,9 @@
       "new": false,
       "override_yaml": "- edition: aires-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "openreview:AIRES/2027/Poster_Track"
+        "official:aires-2027",
+        "openreview:AIRES/2027/Poster_Track",
+        "openreview:AIRES/2027/Symposium"
       ],
       "summary": "aires-2027: no topic for \"AIRES 2027 Poster Track\"",
       "unmapped": []
@@ -12620,8 +14405,7 @@
       "new": false,
       "override_yaml": "- edition: ajcc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "edas:35745",
-        "official:ajcc-2027"
+        "edas:35745"
       ],
       "summary": "ajcc-2027: no topic for \"The 2027 Asia Joint Conference on Computing and Electrical Technologies\"",
       "unmapped": []
@@ -12701,6 +14485,7 @@
       "new": false,
       "override_yaml": "- edition: argage-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "official:argage-2027",
         "openreview:ARGAGE/2027/Conference_Abstracts",
         "openreview:ARGAGE/2027/Conference_Panels"
       ],
@@ -13060,8 +14845,7 @@
       "new": false,
       "override_yaml": "- edition: dental-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "edas:35625",
-        "official:dental-2027"
+        "edas:35625"
       ],
       "summary": "dental-2027: no topic for \"12th Edition of International Conference on Dental Innovations and Technologies (Dental 2027)\"",
       "unmapped": []
@@ -13139,23 +14923,22 @@
       "new": false,
       "override_yaml": "- edition: eaaop8-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "edas:34445",
-        "official:eaaop8-2027"
+        "edas:34445"
       ],
       "summary": "eaaop8-2027: no topic for \"8th International Conference on Environmental Applications of Advanced Oxidation Processes (EAAOP-8) 2027\"",
       "unmapped": []
     },
     {
-      "edition_id": "eacl-2027",
-      "id": "80175600e269",
+      "edition_id": "eacl-a026-2027",
+      "id": "2f6ea01c6a89",
       "kind": "topics_unknown",
       "name": "International FrameNet Workshop 2027",
-      "new": false,
-      "override_yaml": "- edition: eacl-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "new": true,
+      "override_yaml": "- edition: eacl-a026-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:eacl.org/EACL/2027/INFW"
       ],
-      "summary": "eacl-2027: no topic for \"International FrameNet Workshop 2027\"",
+      "summary": "eacl-a026-2027: no topic for \"International FrameNet Workshop 2027\"",
       "unmapped": []
     },
     {
@@ -13283,6 +15066,7 @@
       "new": false,
       "override_yaml": "- edition: eurobioc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "official:eurobioc-2027",
         "openreview:bioconductor.org/EuroBioC/2027/Conference"
       ],
       "summary": "eurobioc-2027: no topic for \"European Bioconductor Conference 2027\"",
@@ -13431,7 +15215,8 @@
       "new": false,
       "override_yaml": "- edition: ftc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "ccfddl:ftc27"
+        "ccfddl:ftc27",
+        "official:ftc-2027"
       ],
       "summary": "ftc-2027: no topic for \"Future Technologies Conference\"",
       "unmapped": []
@@ -13522,6 +15307,7 @@
       "new": false,
       "override_yaml": "- edition: humanspatialexperience-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "official:humanspatialexperience-2027",
         "openreview:ACM.org/CHI/2027/Workshop/Human_Spatial_Experience"
       ],
       "summary": "humanspatialexperience-2027: no topic for \"CHI 2027 Workshop on Embedding Human Spatial Experience in Architectural Design Tools\"",
@@ -13535,8 +15321,7 @@
       "new": false,
       "override_yaml": "- edition: i2mtc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "edas:35663",
-        "official:i2mtc-2027"
+        "edas:35663"
       ],
       "summary": "i2mtc-2027: no topic for \"2027 IEEE International Instrumentation and Measurement Technology Conference (I2MTC)\"",
       "unmapped": []
@@ -13641,8 +15426,7 @@
       "new": false,
       "override_yaml": "- edition: iccaworkshop-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "edas:35996",
-        "official:iccaworkshop-2026"
+        "edas:35996"
       ],
       "summary": "iccaworkshop-2026: no topic for \"ICCAWORKSHOP 2026\"",
       "unmapped": []
@@ -13668,6 +15452,7 @@
       "new": false,
       "override_yaml": "- edition: icdl-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "official:icdl-2027",
         "openreview:IEEE.org/ICDL/2027/Conference"
       ],
       "summary": "icdl-2027: no topic for \"2027 IEEE International Conference on Development and Learning\"",
@@ -13812,8 +15597,7 @@
       "new": false,
       "override_yaml": "- edition: iclamp-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "edas:35747",
-        "official:iclamp-2027"
+        "edas:35747"
       ],
       "summary": "iclamp-2027: no topic for \"The 2027 International Conference on the Leadership and Management of Projects in the Digital Age\"",
       "unmapped": []
@@ -13826,8 +15610,7 @@
       "new": false,
       "override_yaml": "- edition: icmic-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "edas:35968",
-        "official:icmic-2027"
+        "edas:35968"
       ],
       "summary": "icmic-2027: no topic for \"2027 International Conference on Mobile, Military, Maritime IT Convergence (ICMIC)\"",
       "unmapped": []
@@ -14001,8 +15784,7 @@
       "new": false,
       "override_yaml": "- edition: ioc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "edas:35591",
-        "official:ioc-2027"
+        "edas:35591"
       ],
       "summary": "ioc-2027: no topic for \"5th Edition of International Ophthalmology Conference (IOC 2027)\"",
       "unmapped": []
@@ -14132,6 +15914,7 @@
       "new": false,
       "override_yaml": "- edition: iwai-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "official:iwai-2027",
         "openreview:IWAI/2027/Workshop"
       ],
       "summary": "iwai-2027: no topic for \"8th International Workshop on Active Inference\"",
@@ -14632,6 +16415,7 @@
       "new": false,
       "override_yaml": "- edition: ner-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "official:ner-2027",
         "openreview:IEEE.org/EMBS/NER/2027/Abstracts"
       ],
       "summary": "ner-2027: no topic for \"IEEE EMBS NER 2027 Abstracts\"",
@@ -14723,8 +16507,7 @@
       "new": false,
       "override_yaml": "- edition: nursing-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "edas:35493",
-        "official:nursing-2027"
+        "edas:35493"
       ],
       "summary": "nursing-2027: no topic for \"7th Edition of Singapore Nursing Research Conference 2027\"",
       "unmapped": []
@@ -15054,7 +16837,8 @@
       "new": false,
       "override_yaml": "- edition: sai-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "ccfddl:computing27"
+        "ccfddl:computing27",
+        "official:sai-2027"
       ],
       "summary": "sai-2027: no topic for \"Computing Conference (SAI)\"",
       "unmapped": []
@@ -15080,8 +16864,7 @@
       "new": false,
       "override_yaml": "- edition: sas-1e41-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "edas:35706",
-        "official:sas-2027"
+        "edas:35706"
       ],
       "summary": "sas-1e41-2027: no topic for \"2027 IEEE Sensors Applications Symposium (SAS)\"",
       "unmapped": []
@@ -15107,6 +16890,7 @@
       "new": false,
       "override_yaml": "- edition: scil-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "official:scil-2027",
         "openreview:SCiL/2027/Meeting"
       ],
       "summary": "scil-2027: no topic for \"Society for Computation in Linguistics 2027\"",
@@ -15185,6 +16969,7 @@
       "new": false,
       "override_yaml": "- edition: semeval-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "official:semeval-2027",
         "openreview:aclweb.org/ACL/2027/Workshop/SemEval_Task-6"
       ],
       "summary": "semeval-2027: no topic for \"2027 Task 6: MMCultureQA – Multilingual and Multimodal Culturally Grounded Question Answering\"",
@@ -15380,6 +17165,7 @@
       "new": false,
       "override_yaml": "- edition: syntaxfest-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "official:syntaxfest-2027",
         "openreview:SyntaxFest/2027/Conference"
       ],
       "summary": "syntaxfest-2027: no topic for \"SyntaxFest 2027\"",
@@ -15432,8 +17218,7 @@
       "new": false,
       "override_yaml": "- edition: tensymp-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "edas:35167",
-        "official:tensymp-2027"
+        "edas:35167"
       ],
       "summary": "tensymp-2027: no topic for \"2027 IEEE Region 10 Symposium (TENSYMP)\"",
       "unmapped": []

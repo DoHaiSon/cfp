@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-15T17:53:55Z",
+ "data_generated_at": "2026-12-15T18:10:40Z",
  "year": 2026,
- "editions": 2250,
+ "editions": 2263,
  "errors": 0,
- "errors_hidden_or_flagged": 34,
- "warnings": 393,
+ "errors_hidden_or_flagged": 35,
+ "warnings": 403,
  "max_errors": 0,
  "failed": false,
  "checks": {
@@ -33,7 +33,7 @@
   "deadline_after_end": {
    "severity": "error",
    "description": "Abstract or submission deadline after the event ended",
-   "count": 34,
+   "count": 35,
    "open": 0,
    "items": [
     {
@@ -311,6 +311,15 @@
      "at": "2037-12-31T23:59:00-12:00"
     },
     {
+     "id": "vcc-2027",
+     "hidden": true,
+     "flagged": "deadline_after_event",
+     "end": "2027-03-04",
+     "track": "main",
+     "type": "submission",
+     "at": "2037-12-31T23:59:00-12:00"
+    },
+    {
      "id": "wcnc-2028",
      "hidden": true,
      "flagged": "deadline_after_event",
@@ -338,9 +347,17 @@
   "deadline_after_start": {
    "severity": "warning",
    "description": "Main submission deadline after the event started",
-   "count": 0,
-   "open": 0,
-   "items": []
+   "count": 1,
+   "open": 1,
+   "items": [
+    {
+     "id": "isca-2027",
+     "start": "2027-06-05",
+     "track": "main",
+     "type": "submission",
+     "at": "2027-06-09T23:59:00-12:00"
+    }
+   ]
   },
   "notification_after_start": {
    "severity": "warning",
@@ -369,8 +386,8 @@
   "milestone_order": {
    "severity": "warning",
    "description": "Milestones of one track in an impossible order",
-   "count": 11,
-   "open": 11,
+   "count": 8,
+   "open": 8,
    "items": [
     {
      "id": "acl-2025",
@@ -388,44 +405,29 @@
      "problem": "notification before submission"
     },
     {
-     "id": "eaaop8-2027",
-     "track": "main",
-     "problem": "abstract after submission"
-    },
-    {
      "id": "eccv-2026",
      "track": "main",
      "problem": "camera-ready before notification"
     },
     {
-     "id": "etltc-2027",
+     "id": "ecoop-2027",
      "track": "main",
      "problem": "notification before submission"
     },
     {
-     "id": "i2mtc-2027",
+     "id": "ner-2027",
+     "track": "main",
+     "problem": "abstract after submission"
+    },
+    {
+     "id": "oopsla-2027",
      "track": "main",
      "problem": "notification before submission"
     },
     {
-     "id": "icedtfsdia-2027",
+     "id": "waspaa-2027",
      "track": "main",
-     "problem": "notification before submission"
-    },
-    {
-     "id": "memea-2027",
-     "track": "main",
-     "problem": "notification before submission"
-    },
-    {
-     "id": "ondm-2027",
-     "track": "main",
-     "problem": "notification before submission"
-    },
-    {
-     "id": "scc-2027",
-     "track": "main",
-     "problem": "notification before submission"
+     "problem": "camera-ready before notification"
     }
    ]
   },
@@ -632,7 +634,7 @@
      "status": "unknown"
     },
     {
-     "id": "eacl-2027",
+     "id": "eacl-a026-2027",
      "status": "unknown"
     },
     {
@@ -1462,8 +1464,8 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 108,
-   "open": 108,
+   "count": 112,
+   "open": 112,
    "items": [
     {
      "id": "acmmm-2027",
@@ -1656,6 +1658,11 @@
      "status": "ambiguous"
     },
     {
+     "id": "globecom-2027",
+     "location": "New South Wales, Australia",
+     "status": "ambiguous"
+    },
+    {
      "id": "group-2027",
      "location": "St Simons Island, Georgia, USA",
      "status": "ambiguous"
@@ -1673,6 +1680,11 @@
     {
      "id": "iccd-2026",
      "location": "Hong Kong SAR, China",
+     "status": "ambiguous"
+    },
+    {
+     "id": "icdar-2027",
+     "location": "Shivakumara Palaiahnakote, UK",
      "status": "ambiguous"
     },
     {
@@ -1701,6 +1713,11 @@
      "status": "unknown"
     },
     {
+     "id": "icmic-2027",
+     "location": "Sydney",
+     "status": "ambiguous"
+    },
+    {
      "id": "icngn-2026",
      "location": "Hong Kong, China",
      "status": "ambiguous"
@@ -1726,6 +1743,11 @@
      "status": "unknown"
     },
     {
+     "id": "imc-2027",
+     "location": "Georgia, USA",
+     "status": "ambiguous"
+    },
+    {
      "id": "inscrypt-2026",
      "location": "Hong Kong SAR, China",
      "status": "ambiguous"
@@ -1733,11 +1755,6 @@
     {
      "id": "isbra-2026",
      "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "isca-2027",
-     "location": "Atlanta, Georgia, USA",
      "status": "ambiguous"
     },
     {
@@ -1833,6 +1850,11 @@
     {
      "id": "nemo-fffd-2026",
      "location": "Sydney",
+     "status": "ambiguous"
+    },
+    {
+     "id": "networking-a9a7-2027",
+     "location": "Dublin",
      "status": "ambiguous"
     },
     {
@@ -1937,7 +1959,7 @@
     },
     {
      "id": "sigmetrics-2027",
-     "location": "Atlanta, Georgia, USA",
+     "location": "Georgia, USA",
      "status": "ambiguous"
     },
     {
@@ -2010,9 +2032,14 @@
   "city_missing": {
    "severity": "warning",
    "description": "Location with several parts and a resolved country but no city",
-   "count": 12,
-   "open": 12,
+   "count": 22,
+   "open": 22,
    "items": [
+    {
+     "id": "acc-2027",
+     "location": "PA, USA",
+     "country": "US"
+    },
     {
      "id": "acns-2026",
      "location": "New York, United States",
@@ -2029,8 +2056,28 @@
      "country": "CN"
     },
     {
+     "id": "ase-2027",
+     "location": "Texas, USA",
+     "country": "US"
+    },
+    {
      "id": "assureai-2027",
      "location": "Virginia, USA",
+     "country": "US"
+    },
+    {
+     "id": "ccnc-2027",
+     "location": "Nevada, United States",
+     "country": "US"
+    },
+    {
+     "id": "fast-2027",
+     "location": "WA, USA",
+     "country": "US"
+    },
+    {
+     "id": "fast-2028",
+     "location": "WA, USA",
      "country": "US"
     },
     {
@@ -2044,13 +2091,13 @@
      "country": "US"
     },
     {
-     "id": "icc-2027",
-     "location": "Washington, DC, USA",
+     "id": "icdf2c-2027",
+     "location": "New York, USA",
      "country": "US"
     },
     {
-     "id": "icdf2c-2027",
-     "location": "New York, USA",
+     "id": "icer-2027",
+     "location": "California, United States",
      "country": "US"
     },
     {
@@ -2059,8 +2106,28 @@
      "country": "US"
     },
     {
+     "id": "nsdi-2027",
+     "location": "RI, USA",
+     "country": "US"
+    },
+    {
+     "id": "scil-2027",
+     "location": "OR, USA",
+     "country": "US"
+    },
+    {
+     "id": "sensys-2027",
+     "location": "CO, USA",
+     "country": "US"
+    },
+    {
      "id": "socg-2026",
      "location": "New Brunswick, New Jersey, USA",
+     "country": "US"
+    },
+    {
+     "id": "sstd-2027",
+     "location": "North Carolina, United States of America",
      "country": "US"
     },
     {
@@ -2072,26 +2139,20 @@
      "id": "wine-2025",
      "location": "New Brunswick, USA",
      "country": "US"
+    },
+    {
+     "id": "woot-2027",
+     "location": "CO, USA",
+     "country": "US"
     }
    ]
   },
   "possible_duplicate": {
    "severity": "warning",
    "description": "Same acronym and year in two editions with different dates",
-   "count": 10,
-   "open": 10,
+   "count": 8,
+   "open": 8,
    "items": [
-    {
-     "id": "aires-2027",
-     "editions": [
-      "aires-2027",
-      "aires-aea9-2027"
-     ],
-     "starts": [
-      "2027-03-21",
-      "2027-03-22"
-     ]
-    },
     {
      "id": "ccs-2026",
      "editions": [
@@ -2162,17 +2223,6 @@
       "2026-05-21",
       "2026-07-02",
       "2026-09-27"
-     ]
-    },
-    {
-     "id": "safe-1826-2027",
-     "editions": [
-      "safe-1826-2027",
-      "safe-2027"
-     ],
-     "starts": [
-      "2027-02-22",
-      "2027-06-29"
      ]
     },
     {
