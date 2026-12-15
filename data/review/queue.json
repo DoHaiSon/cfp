@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T19:54:11Z",
+  "generated_at": "2026-12-15T20:07:01Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -202,7 +202,7 @@
       "id": "f071fac5ebab",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: bpm-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:bpm-2027"
@@ -215,7 +215,7 @@
       "id": "fe3f11ca24e0",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cgo-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:cgo-2027"
@@ -267,7 +267,7 @@
       "id": "3bf35c48198f",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ec-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:ec-2027"
@@ -280,7 +280,7 @@
       "id": "dd2ea7b40562",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ecc-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:ecc-2027"
@@ -362,7 +362,7 @@
       "id": "6aa9b5a32c05",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: hri-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:hri-2027"
@@ -1165,7 +1165,7 @@
       "id": "177b23a67be1",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: seams-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:seams-2027"
@@ -1217,7 +1217,7 @@
       "id": "839794bb1846",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: spawc-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:spawc-2027"
@@ -1839,7 +1839,7 @@
         "AAAI Conference on Artificial Intelligence",
         "International Conference on Artificial Intelligence and Applications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [aideadlines:aaai26, official:ai-2026]\n# or, when they are different events:\n- different: [aideadlines:aaai26, official:ai-2026]",
       "refs": [
         "aideadlines:aaai26",
@@ -1871,7 +1871,7 @@
         "AAAI Conference on Artificial Intelligence",
         "2nd Streaming Continual Learning AAAI Bridge 2027"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [aideadlines:aaai27, official:aaai-8120-2027]\n# or, when they are different events:\n- different: [aideadlines:aaai27, official:aaai-8120-2027]",
       "refs": [
         "aideadlines:aaai27",
@@ -1903,7 +1903,7 @@
         "AAAI Conference on Artificial Intelligence",
         "International Conference on Artificial Intelligence and Applications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:aaai26, official:ai-2026]\n# or, when they are different events:\n- different: [ccfddl:aaai26, official:ai-2026]",
       "refs": [
         "ccfddl:aaai26",
@@ -1935,7 +1935,7 @@
         "AAAI Conference on Artificial Intelligence",
         "2nd Streaming Continual Learning AAAI Bridge 2027"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:aaai27, official:aaai-8120-2027]\n# or, when they are different events:\n- different: [ccfddl:aaai27, official:aaai-8120-2027]",
       "refs": [
         "ccfddl:aaai27",
@@ -1967,7 +1967,7 @@
         "2nd Streaming Continual Learning AAAI Bridge 2027",
         "The Forty-First AAAI Conference on Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aaai-8120-2027, openreview:AAAI.org/2027/AI_Alignment_Track]\n# or, when they are different events:\n- different: [official:aaai-8120-2027, openreview:AAAI.org/2027/AI_Alignment_Track]",
       "refs": [
         "official:aaai-8120-2027",
@@ -1983,7 +1983,7 @@
         "2nd Streaming Continual Learning AAAI Bridge 2027",
         "Modeling and Simulating Human Behavior in the Age of AI: From Cognition to Society"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aaai-8120-2027, openreview:AAAI.org/2027/Bridge/ClimateSignal]\n# or, when they are different events:\n- different: [official:aaai-8120-2027, openreview:AAAI.org/2027/Bridge/ClimateSignal]",
       "refs": [
         "official:aaai-8120-2027",
@@ -1999,7 +1999,7 @@
         "2nd Streaming Continual Learning AAAI Bridge 2027",
         "Thirty-Ninth Annual Conference on Innovative Applications of Artificial Intelligence (IAAI-27)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aaai-8120-2027, openreview:AAAI.org/2027/Innovative_Applications_of_AI]\n# or, when they are different events:\n- different: [official:aaai-8120-2027, openreview:AAAI.org/2027/Innovative_Applications_of_AI]",
       "refs": [
         "official:aaai-8120-2027",
@@ -2175,7 +2175,7 @@
         "ACM International Conference on Multimedia",
         "International Conference on Multimedia Modeling"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:mm27, official:mmm-2027]\n# or, when they are different events:\n- different: [ccfddl:mm27, official:mmm-2027]",
       "refs": [
         "ccfddl:mm27",
@@ -2191,7 +2191,7 @@
         "15th International Conference of Advanced Computer Science & Information Technology",
         "15th International Conference of Advanced Computer Science & Information Technology"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:acsit-2027, wikicfp:202738]\n# or, when they are different events:\n- different: [official:acsit-2027, wikicfp:202738]",
       "refs": [
         "official:acsit-2027",
@@ -2207,7 +2207,7 @@
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:acvra-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:acvra-2027, wikicfp:204872]",
       "refs": [
         "official:acvra-2027",
@@ -2223,7 +2223,7 @@
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications",
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:acvra-2027, wikicfp:204805]\n# or, when they are different events:\n- different: [official:acvra-2027, wikicfp:204805]",
       "refs": [
         "official:acvra-2027",
@@ -2239,7 +2239,7 @@
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:acvra-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:acvra-2027, wikicfp:204817]",
       "refs": [
         "official:acvra-2027",
@@ -2255,7 +2255,7 @@
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:acvra-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:acvra-2027, wikicfp:204816]",
       "refs": [
         "official:acvra-2027",
@@ -2271,7 +2271,7 @@
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications",
         "2027 2nd International Conference on Computer Vision and Neural Networks"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:acvra-2027, wikicfp:204795]\n# or, when they are different events:\n- different: [official:acvra-2027, wikicfp:204795]",
       "refs": [
         "official:acvra-2027",
@@ -2287,7 +2287,7 @@
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:acvra-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:acvra-2027, wikicfp:204853]",
       "refs": [
         "official:acvra-2027",
@@ -2303,7 +2303,7 @@
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications",
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:acvra-2027, wikicfp:204487]\n# or, when they are different events:\n- different: [official:acvra-2027, wikicfp:204487]",
       "refs": [
         "official:acvra-2027",
@@ -2319,7 +2319,7 @@
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:acvra-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:acvra-2027, wikicfp:195048]",
       "refs": [
         "official:acvra-2027",
@@ -2335,7 +2335,7 @@
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications",
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:acvra-2027, wikicfp:204464]\n# or, when they are different events:\n- different: [official:acvra-2027, wikicfp:204464]",
       "refs": [
         "official:acvra-2027",
@@ -2351,7 +2351,7 @@
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications",
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:acvra-2027, wikicfp:204423]\n# or, when they are different events:\n- different: [official:acvra-2027, wikicfp:204423]",
       "refs": [
         "official:acvra-2027",
@@ -2367,7 +2367,7 @@
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications",
         "2027 6th International Conference on Information Technology and Contemporary Sports"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:acvra-2027, wikicfp:204415]\n# or, when they are different events:\n- different: [official:acvra-2027, wikicfp:204415]",
       "refs": [
         "official:acvra-2027",
@@ -2383,7 +2383,7 @@
         "International Conference on Artificial Intelligence and Applications",
         "3rd International Conference on Education and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ai-2026, wikicfp:191434]\n# or, when they are different events:\n- different: [official:ai-2026, wikicfp:191434]",
       "refs": [
         "official:ai-2026",
@@ -2399,7 +2399,7 @@
         "International Conference on Artificial Intelligence and Applications",
         "International Journal on Soft Computing, Artificial Intelligence and Applications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ai-2026, wikicfp:199700]\n# or, when they are different events:\n- different: [official:ai-2026, wikicfp:199700]",
       "refs": [
         "official:ai-2026",
@@ -2415,7 +2415,7 @@
         "2026 International Academic Conference on Artificial Intelligence and Case Studies",
         "2026 4th International Conference on Comprehensive Art and Cultural Communication"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aics-8a3f-2026, wikicfp:190900]\n# or, when they are different events:\n- different: [official:aics-8a3f-2026, wikicfp:190900]",
       "refs": [
         "official:aics-8a3f-2026",
@@ -2431,7 +2431,7 @@
         "2026 International Academic Conference on Artificial Intelligence and Case Studies",
         "IEEE 2026 2nd International Conference on Computational Intelligence and Robotics"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aics-8a3f-2026, wikicfp:204170]\n# or, when they are different events:\n- different: [official:aics-8a3f-2026, wikicfp:204170]",
       "refs": [
         "official:aics-8a3f-2026",
@@ -2447,7 +2447,7 @@
         "2026 International Academic Conference on Artificial Intelligence and Case Studies",
         "2026 5th International Conference on Artificial Intelligence, Internet and Digital Economy"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aics-8a3f-2026, wikicfp:192334]\n# or, when they are different events:\n- different: [official:aics-8a3f-2026, wikicfp:192334]",
       "refs": [
         "official:aics-8a3f-2026",
@@ -2463,7 +2463,7 @@
         "2026 International Academic Conference on Artificial Intelligence and Case Studies",
         "2026 2nd International Conference on Computer Vision and Digital Art"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aics-8a3f-2026, wikicfp:202910]\n# or, when they are different events:\n- different: [official:aics-8a3f-2026, wikicfp:202910]",
       "refs": [
         "official:aics-8a3f-2026",
@@ -2479,7 +2479,7 @@
         "2026 International Academic Conference on Artificial Intelligence and Case Studies",
         "2026 2nd International Conference on Medical Image Processing and Recognition"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aics-8a3f-2026, wikicfp:202870]\n# or, when they are different events:\n- different: [official:aics-8a3f-2026, wikicfp:202870]",
       "refs": [
         "official:aics-8a3f-2026",
@@ -2495,7 +2495,7 @@
         "2026 International Academic Conference on Artificial Intelligence and Case Studies",
         "2026 3rd International Conference on Machine Learning, Computational Intelligence and Pattern Recognition"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aics-8a3f-2026, wikicfp:204234]\n# or, when they are different events:\n- different: [official:aics-8a3f-2026, wikicfp:204234]",
       "refs": [
         "official:aics-8a3f-2026",
@@ -2511,7 +2511,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204751]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204751]",
       "refs": [
         "official:aisis-2027",
@@ -2527,7 +2527,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204872]",
       "refs": [
         "official:aisis-2027",
@@ -2543,7 +2543,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204817]",
       "refs": [
         "official:aisis-2027",
@@ -2559,7 +2559,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 6th International Conference on Big Data, Information and Computer Network"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204663]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204663]",
       "refs": [
         "official:aisis-2027",
@@ -2575,7 +2575,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204816]",
       "refs": [
         "official:aisis-2027",
@@ -2591,7 +2591,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 2nd International Conference on Artificial Intelligence and Control"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204731]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204731]",
       "refs": [
         "official:aisis-2027",
@@ -2607,7 +2607,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204641]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204641]",
       "refs": [
         "official:aisis-2027",
@@ -2623,7 +2623,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204853]",
       "refs": [
         "official:aisis-2027",
@@ -2639,7 +2639,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 6th International Conference on Electronic Information and Communication Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204683]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204683]",
       "refs": [
         "official:aisis-2027",
@@ -2655,7 +2655,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204487]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204487]",
       "refs": [
         "official:aisis-2027",
@@ -2671,7 +2671,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:195048]",
       "refs": [
         "official:aisis-2027",
@@ -2687,7 +2687,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204464]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204464]",
       "refs": [
         "official:aisis-2027",
@@ -2703,7 +2703,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 7th International Conference on Consumer Electronics and Computer Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204632]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204632]",
       "refs": [
         "official:aisis-2027",
@@ -2719,7 +2719,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204631]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204631]",
       "refs": [
         "official:aisis-2027",
@@ -2735,7 +2735,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 4th International Conference on Smart City and Information System"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204353]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204353]",
       "refs": [
         "official:aisis-2027",
@@ -2751,7 +2751,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 6th International Symposium on Computer Applications and Information Technology"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204547]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204547]",
       "refs": [
         "official:aisis-2027",
@@ -2767,7 +2767,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 International Conference on IoT, Smart Communications, and Big Data"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204304]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204304]",
       "refs": [
         "official:aisis-2027",
@@ -2783,7 +2783,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 2nd International Conference on Intelligent Signal and Image Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204546]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204546]",
       "refs": [
         "official:aisis-2027",
@@ -2799,7 +2799,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204423]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204423]",
       "refs": [
         "official:aisis-2027",
@@ -2815,7 +2815,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 2nd International Conference on Robot Perception and Intelligent Control"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204351]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204351]",
       "refs": [
         "official:aisis-2027",
@@ -2831,7 +2831,7 @@
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security",
         "2027 6th International Conference on Information Technology and Contemporary Sports"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:aisis-2027, wikicfp:204415]\n# or, when they are different events:\n- different: [official:aisis-2027, wikicfp:204415]",
       "refs": [
         "official:aisis-2027",
@@ -2847,7 +2847,7 @@
         "International Conference on Artificial Intelligence and Statistics",
         "International Conference on Artificial Intelligence and Applications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [aideadlines:aistats26, official:ai-2026]\n# or, when they are different events:\n- different: [aideadlines:aistats26, official:ai-2026]",
       "refs": [
         "aideadlines:aistats26",
@@ -2879,7 +2879,7 @@
         "International Conference on Artificial Intelligence and Statistics",
         "International Conference on Artificial Intelligence and Applications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:aistats26, official:ai-2026]\n# or, when they are different events:\n- different: [ccfddl:aistats26, official:ai-2026]",
       "refs": [
         "ccfddl:aistats26",
@@ -2943,7 +2943,7 @@
         "2027 6th International Conference on Big Data, Information and Computer Network",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:bdicn-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:bdicn-2027, wikicfp:204872]",
       "refs": [
         "official:bdicn-2027",
@@ -2959,7 +2959,7 @@
         "2027 6th International Conference on Big Data, Information and Computer Network",
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:bdicn-2027, wikicfp:204805]\n# or, when they are different events:\n- different: [official:bdicn-2027, wikicfp:204805]",
       "refs": [
         "official:bdicn-2027",
@@ -2975,7 +2975,7 @@
         "2027 6th International Conference on Big Data, Information and Computer Network",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:bdicn-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:bdicn-2027, wikicfp:204817]",
       "refs": [
         "official:bdicn-2027",
@@ -2991,7 +2991,7 @@
         "2027 6th International Conference on Big Data, Information and Computer Network",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:bdicn-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:bdicn-2027, wikicfp:204816]",
       "refs": [
         "official:bdicn-2027",
@@ -3007,7 +3007,7 @@
         "2027 6th International Conference on Big Data, Information and Computer Network",
         "2027 2nd International Conference on Computer Vision and Neural Networks"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:bdicn-2027, wikicfp:204795]\n# or, when they are different events:\n- different: [official:bdicn-2027, wikicfp:204795]",
       "refs": [
         "official:bdicn-2027",
@@ -3023,7 +3023,7 @@
         "2027 6th International Conference on Big Data, Information and Computer Network",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:bdicn-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:bdicn-2027, wikicfp:204853]",
       "refs": [
         "official:bdicn-2027",
@@ -3039,7 +3039,7 @@
         "2027 6th International Conference on Big Data, Information and Computer Network",
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:bdicn-2027, wikicfp:204487]\n# or, when they are different events:\n- different: [official:bdicn-2027, wikicfp:204487]",
       "refs": [
         "official:bdicn-2027",
@@ -3055,7 +3055,7 @@
         "2027 6th International Conference on Big Data, Information and Computer Network",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:bdicn-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:bdicn-2027, wikicfp:195048]",
       "refs": [
         "official:bdicn-2027",
@@ -3071,7 +3071,7 @@
         "2027 6th International Conference on Big Data, Information and Computer Network",
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:bdicn-2027, wikicfp:204464]\n# or, when they are different events:\n- different: [official:bdicn-2027, wikicfp:204464]",
       "refs": [
         "official:bdicn-2027",
@@ -3087,7 +3087,7 @@
         "2027 6th International Conference on Big Data, Information and Computer Network",
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:bdicn-2027, wikicfp:204423]\n# or, when they are different events:\n- different: [official:bdicn-2027, wikicfp:204423]",
       "refs": [
         "official:bdicn-2027",
@@ -3103,7 +3103,7 @@
         "2027 6th International Conference on Big Data, Information and Computer Network",
         "2027 6th International Conference on Information Technology and Contemporary Sports"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:bdicn-2027, wikicfp:204415]\n# or, when they are different events:\n- different: [official:bdicn-2027, wikicfp:204415]",
       "refs": [
         "official:bdicn-2027",
@@ -3135,7 +3135,7 @@
         "2027 2nd International Conference on Artificial Intelligence and Control",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caic-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:caic-2027, wikicfp:204872]",
       "refs": [
         "official:caic-2027",
@@ -3151,7 +3151,7 @@
         "2027 2nd International Conference on Artificial Intelligence and Control",
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caic-2027, wikicfp:204805]\n# or, when they are different events:\n- different: [official:caic-2027, wikicfp:204805]",
       "refs": [
         "official:caic-2027",
@@ -3167,7 +3167,7 @@
         "2027 2nd International Conference on Artificial Intelligence and Control",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caic-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:caic-2027, wikicfp:204817]",
       "refs": [
         "official:caic-2027",
@@ -3183,7 +3183,7 @@
         "2027 2nd International Conference on Artificial Intelligence and Control",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caic-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:caic-2027, wikicfp:204816]",
       "refs": [
         "official:caic-2027",
@@ -3199,7 +3199,7 @@
         "2027 2nd International Conference on Artificial Intelligence and Control",
         "2027 2nd International Conference on Computer Vision and Neural Networks"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caic-2027, wikicfp:204795]\n# or, when they are different events:\n- different: [official:caic-2027, wikicfp:204795]",
       "refs": [
         "official:caic-2027",
@@ -3215,7 +3215,7 @@
         "2027 2nd International Conference on Artificial Intelligence and Control",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caic-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:caic-2027, wikicfp:204853]",
       "refs": [
         "official:caic-2027",
@@ -3231,7 +3231,7 @@
         "2027 2nd International Conference on Artificial Intelligence and Control",
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caic-2027, wikicfp:204487]\n# or, when they are different events:\n- different: [official:caic-2027, wikicfp:204487]",
       "refs": [
         "official:caic-2027",
@@ -3247,7 +3247,7 @@
         "2027 2nd International Conference on Artificial Intelligence and Control",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caic-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:caic-2027, wikicfp:195048]",
       "refs": [
         "official:caic-2027",
@@ -3263,7 +3263,7 @@
         "2027 2nd International Conference on Artificial Intelligence and Control",
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caic-2027, wikicfp:204464]\n# or, when they are different events:\n- different: [official:caic-2027, wikicfp:204464]",
       "refs": [
         "official:caic-2027",
@@ -3279,7 +3279,7 @@
         "2027 2nd International Conference on Artificial Intelligence and Control",
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caic-2027, wikicfp:204423]\n# or, when they are different events:\n- different: [official:caic-2027, wikicfp:204423]",
       "refs": [
         "official:caic-2027",
@@ -3295,7 +3295,7 @@
         "2027 2nd International Conference on Artificial Intelligence and Control",
         "2027 6th International Conference on Information Technology and Contemporary Sports"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caic-2027, wikicfp:204415]\n# or, when they are different events:\n- different: [official:caic-2027, wikicfp:204415]",
       "refs": [
         "official:caic-2027",
@@ -3311,7 +3311,7 @@
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caice-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:caice-2027, wikicfp:204872]",
       "refs": [
         "official:caice-2027",
@@ -3327,7 +3327,7 @@
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering",
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caice-2027, wikicfp:204805]\n# or, when they are different events:\n- different: [official:caice-2027, wikicfp:204805]",
       "refs": [
         "official:caice-2027",
@@ -3343,7 +3343,7 @@
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caice-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:caice-2027, wikicfp:204817]",
       "refs": [
         "official:caice-2027",
@@ -3359,7 +3359,7 @@
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caice-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:caice-2027, wikicfp:204816]",
       "refs": [
         "official:caice-2027",
@@ -3375,7 +3375,7 @@
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering",
         "2027 2nd International Conference on Computer Vision and Neural Networks"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caice-2027, wikicfp:204795]\n# or, when they are different events:\n- different: [official:caice-2027, wikicfp:204795]",
       "refs": [
         "official:caice-2027",
@@ -3391,7 +3391,7 @@
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caice-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:caice-2027, wikicfp:204853]",
       "refs": [
         "official:caice-2027",
@@ -3407,7 +3407,7 @@
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering",
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caice-2027, wikicfp:204487]\n# or, when they are different events:\n- different: [official:caice-2027, wikicfp:204487]",
       "refs": [
         "official:caice-2027",
@@ -3423,7 +3423,7 @@
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caice-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:caice-2027, wikicfp:195048]",
       "refs": [
         "official:caice-2027",
@@ -3439,7 +3439,7 @@
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering",
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caice-2027, wikicfp:204464]\n# or, when they are different events:\n- different: [official:caice-2027, wikicfp:204464]",
       "refs": [
         "official:caice-2027",
@@ -3455,7 +3455,7 @@
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering",
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caice-2027, wikicfp:204423]\n# or, when they are different events:\n- different: [official:caice-2027, wikicfp:204423]",
       "refs": [
         "official:caice-2027",
@@ -3471,7 +3471,7 @@
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering",
         "2027 6th International Conference on Information Technology and Contemporary Sports"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:caice-2027, wikicfp:204415]\n# or, when they are different events:\n- different: [official:caice-2027, wikicfp:204415]",
       "refs": [
         "official:caice-2027",
@@ -3519,7 +3519,7 @@
         "International Conference on Compiler Construction",
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:cc27, official:seams-2027]\n# or, when they are different events:\n- different: [ccfddl:cc27, official:seams-2027]",
       "refs": [
         "ccfddl:cc27",
@@ -3599,7 +3599,7 @@
         "CAAI International Conference on Artificial Intelligence",
         "International Conference on Artificial Intelligence and Applications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:cicai26, official:ai-2026]\n# or, when they are different events:\n- different: [ccfddl:cicai26, official:ai-2026]",
       "refs": [
         "ccfddl:cicai26",
@@ -3631,7 +3631,7 @@
         "IEEE 2026 2nd International Conference on Computational Intelligence and Robotics",
         "2026 International Academic Conference on Artificial Intelligence and Case Studies"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cir-2026, wikicfp:203632]\n# or, when they are different events:\n- different: [official:cir-2026, wikicfp:203632]",
       "refs": [
         "official:cir-2026",
@@ -3647,7 +3647,7 @@
         "IEEE 2026 2nd International Conference on Computational Intelligence and Robotics",
         "2026 4th International Conference on Comprehensive Art and Cultural Communication"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cir-2026, wikicfp:190900]\n# or, when they are different events:\n- different: [official:cir-2026, wikicfp:190900]",
       "refs": [
         "official:cir-2026",
@@ -3663,7 +3663,7 @@
         "IEEE 2026 2nd International Conference on Computational Intelligence and Robotics",
         "IEEE 2026 3rd International Conference on Computer Vision, Image Processing and Computational Imaging"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cir-2026, wikicfp:203994]\n# or, when they are different events:\n- different: [official:cir-2026, wikicfp:203994]",
       "refs": [
         "official:cir-2026",
@@ -3679,7 +3679,7 @@
         "IEEE 2026 2nd International Conference on Computational Intelligence and Robotics",
         "2026 2nd International Conference on Computer Vision and Digital Art"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cir-2026, wikicfp:202910]\n# or, when they are different events:\n- different: [official:cir-2026, wikicfp:202910]",
       "refs": [
         "official:cir-2026",
@@ -3695,7 +3695,7 @@
         "IEEE 2026 2nd International Conference on Computational Intelligence and Robotics",
         "2026 2nd International Conference on Medical Image Processing and Recognition"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cir-2026, wikicfp:202870]\n# or, when they are different events:\n- different: [official:cir-2026, wikicfp:202870]",
       "refs": [
         "official:cir-2026",
@@ -3759,7 +3759,7 @@
         "2027 IEEE 45th Central America and Panama Convention (CONCAPAN XLV)",
         "2027 IEEE Symposium Series on Computational Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [edas:35882, official:ssci-2027]\n# or, when they are different events:\n- different: [edas:35882, official:ssci-2027]",
       "refs": [
         "edas:35882",
@@ -3791,7 +3791,7 @@
         "12th International Conference on Computer Science, Engineering and Applications",
         "3rd International Conference on Computer Science, Engineering and AI"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:csea-2026, wikicfp:191506]\n# or, when they are different events:\n- different: [official:csea-2026, wikicfp:191506]",
       "refs": [
         "official:csea-2026",
@@ -3807,7 +3807,7 @@
         "12th International Conference on Computer Science, Engineering and Applications",
         "International Journal of Computer Science, Engineering and Applications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:csea-2026, wikicfp:191359]\n# or, when they are different events:\n- different: [official:csea-2026, wikicfp:191359]",
       "refs": [
         "official:csea-2026",
@@ -3823,7 +3823,7 @@
         "Computer Vision Conference",
         "SPIE--2027 8th International Conference on Computer Vision and Computational Intelligence (CVCI 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:cvc27, official:cvci-2027]\n# or, when they are different events:\n- different: [ccfddl:cvc27, official:cvci-2027]",
       "refs": [
         "ccfddl:cvc27",
@@ -3871,7 +3871,7 @@
         "IEEE 2026 3rd International Conference on Computer Vision, Image Processing and Computational Imaging",
         "2026 4th International Conference on Comprehensive Art and Cultural Communication"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvip-2026, wikicfp:190900]\n# or, when they are different events:\n- different: [official:cvip-2026, wikicfp:190900]",
       "refs": [
         "official:cvip-2026",
@@ -3887,7 +3887,7 @@
         "IEEE 2026 3rd International Conference on Computer Vision, Image Processing and Computational Imaging",
         "IEEE 2026 2nd International Conference on Computational Intelligence and Robotics"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvip-2026, wikicfp:204170]\n# or, when they are different events:\n- different: [official:cvip-2026, wikicfp:204170]",
       "refs": [
         "official:cvip-2026",
@@ -3903,7 +3903,7 @@
         "IEEE 2026 3rd International Conference on Computer Vision, Image Processing and Computational Imaging",
         "2026 5th International Conference on Artificial Intelligence, Internet and Digital Economy"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvip-2026, wikicfp:192334]\n# or, when they are different events:\n- different: [official:cvip-2026, wikicfp:192334]",
       "refs": [
         "official:cvip-2026",
@@ -3919,7 +3919,7 @@
         "IEEE 2026 3rd International Conference on Computer Vision, Image Processing and Computational Imaging",
         "2026 2nd International Conference on Computer Vision and Digital Art"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvip-2026, wikicfp:202910]\n# or, when they are different events:\n- different: [official:cvip-2026, wikicfp:202910]",
       "refs": [
         "official:cvip-2026",
@@ -3935,7 +3935,7 @@
         "IEEE 2026 3rd International Conference on Computer Vision, Image Processing and Computational Imaging",
         "2026 2nd International Conference on Medical Image Processing and Recognition"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvip-2026, wikicfp:202870]\n# or, when they are different events:\n- different: [official:cvip-2026, wikicfp:202870]",
       "refs": [
         "official:cvip-2026",
@@ -3951,7 +3951,7 @@
         "IEEE 2026 3rd International Conference on Computer Vision, Image Processing and Computational Imaging",
         "2026 3rd International Conference on Machine Learning, Computational Intelligence and Pattern Recognition"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvip-2026, wikicfp:204234]\n# or, when they are different events:\n- different: [official:cvip-2026, wikicfp:204234]",
       "refs": [
         "official:cvip-2026",
@@ -3967,7 +3967,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204751]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204751]",
       "refs": [
         "official:cvnn-2027",
@@ -3983,7 +3983,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204872]",
       "refs": [
         "official:cvnn-2027",
@@ -3999,7 +3999,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204817]",
       "refs": [
         "official:cvnn-2027",
@@ -4015,7 +4015,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 6th International Conference on Big Data, Information and Computer Network"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204663]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204663]",
       "refs": [
         "official:cvnn-2027",
@@ -4031,7 +4031,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204816]",
       "refs": [
         "official:cvnn-2027",
@@ -4047,7 +4047,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 2nd International Conference on Artificial Intelligence and Control"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204731]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204731]",
       "refs": [
         "official:cvnn-2027",
@@ -4063,7 +4063,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204641]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204641]",
       "refs": [
         "official:cvnn-2027",
@@ -4079,7 +4079,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204853]",
       "refs": [
         "official:cvnn-2027",
@@ -4095,7 +4095,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 6th International Conference on Electronic Information and Communication Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204683]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204683]",
       "refs": [
         "official:cvnn-2027",
@@ -4111,7 +4111,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204487]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204487]",
       "refs": [
         "official:cvnn-2027",
@@ -4127,7 +4127,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:195048]",
       "refs": [
         "official:cvnn-2027",
@@ -4143,7 +4143,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204464]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204464]",
       "refs": [
         "official:cvnn-2027",
@@ -4159,7 +4159,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 7th International Conference on Consumer Electronics and Computer Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204632]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204632]",
       "refs": [
         "official:cvnn-2027",
@@ -4175,7 +4175,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204631]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204631]",
       "refs": [
         "official:cvnn-2027",
@@ -4191,7 +4191,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 4th International Conference on Smart City and Information System"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204353]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204353]",
       "refs": [
         "official:cvnn-2027",
@@ -4207,7 +4207,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 6th International Symposium on Computer Applications and Information Technology"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204547]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204547]",
       "refs": [
         "official:cvnn-2027",
@@ -4223,7 +4223,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 International Conference on IoT, Smart Communications, and Big Data"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204304]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204304]",
       "refs": [
         "official:cvnn-2027",
@@ -4239,7 +4239,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 2nd International Conference on Intelligent Signal and Image Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204546]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204546]",
       "refs": [
         "official:cvnn-2027",
@@ -4255,7 +4255,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204423]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204423]",
       "refs": [
         "official:cvnn-2027",
@@ -4271,7 +4271,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 2nd International Conference on Robot Perception and Intelligent Control"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204351]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204351]",
       "refs": [
         "official:cvnn-2027",
@@ -4287,7 +4287,7 @@
         "2027 2nd International Conference on Computer Vision and Neural Networks",
         "2027 6th International Conference on Information Technology and Contemporary Sports"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cvnn-2027, wikicfp:204415]\n# or, when they are different events:\n- different: [official:cvnn-2027, wikicfp:204415]",
       "refs": [
         "official:cvnn-2027",
@@ -4335,7 +4335,7 @@
         "Design Automation Conference",
         "Asia and South Pacific Design Automation Conference"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:dac27, official:aspdac-2027]\n# or, when they are different events:\n- different: [ccfddl:dac27, official:aspdac-2027]",
       "refs": [
         "ccfddl:dac27",
@@ -4351,7 +4351,7 @@
         "The Annual Conference of the European Chapter of the Association for Computational Linguistics",
         "International FrameNet Workshop 2027"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:eacl27, official:eacl-37e4-2027]\n# or, when they are different events:\n- different: [ccfddl:eacl27, official:eacl-37e4-2027]",
       "refs": [
         "ccfddl:eacl27",
@@ -4383,7 +4383,7 @@
         "International FrameNet Workshop 2027",
         "The 2nd Workshop on NLP for the Iranian Language Family"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:eacl-37e4-2027, openreview:eacl.org/EACL/2027/Demo]\n# or, when they are different events:\n- different: [official:eacl-37e4-2027, openreview:eacl.org/EACL/2027/Demo]",
       "refs": [
         "official:eacl-37e4-2027",
@@ -4399,7 +4399,7 @@
         "International FrameNet Workshop 2027",
         "EACL 2027 Student Research Workshop Direct Submission"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:eacl-37e4-2027, openreview:eacl.org/EACL/2027/SRW]\n# or, when they are different events:\n- different: [official:eacl-37e4-2027, openreview:eacl.org/EACL/2027/SRW]",
       "refs": [
         "official:eacl-37e4-2027",
@@ -4447,7 +4447,7 @@
         "International Conference on Evaluation and Assessment in Software Engineering",
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:ease27, official:seams-2027]\n# or, when they are different events:\n- different: [ccfddl:ease27, official:seams-2027]",
       "refs": [
         "ccfddl:ease27",
@@ -4495,7 +4495,7 @@
         "2027 6th International Conference on Electronic Information and Communication Engineering",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:eice-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:eice-2027, wikicfp:204872]",
       "refs": [
         "official:eice-2027",
@@ -4511,7 +4511,7 @@
         "2027 6th International Conference on Electronic Information and Communication Engineering",
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:eice-2027, wikicfp:204805]\n# or, when they are different events:\n- different: [official:eice-2027, wikicfp:204805]",
       "refs": [
         "official:eice-2027",
@@ -4527,7 +4527,7 @@
         "2027 6th International Conference on Electronic Information and Communication Engineering",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:eice-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:eice-2027, wikicfp:204817]",
       "refs": [
         "official:eice-2027",
@@ -4543,7 +4543,7 @@
         "2027 6th International Conference on Electronic Information and Communication Engineering",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:eice-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:eice-2027, wikicfp:204816]",
       "refs": [
         "official:eice-2027",
@@ -4559,7 +4559,7 @@
         "2027 6th International Conference on Electronic Information and Communication Engineering",
         "2027 2nd International Conference on Computer Vision and Neural Networks"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:eice-2027, wikicfp:204795]\n# or, when they are different events:\n- different: [official:eice-2027, wikicfp:204795]",
       "refs": [
         "official:eice-2027",
@@ -4575,7 +4575,7 @@
         "2027 6th International Conference on Electronic Information and Communication Engineering",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:eice-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:eice-2027, wikicfp:204853]",
       "refs": [
         "official:eice-2027",
@@ -4591,7 +4591,7 @@
         "2027 6th International Conference on Electronic Information and Communication Engineering",
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:eice-2027, wikicfp:204487]\n# or, when they are different events:\n- different: [official:eice-2027, wikicfp:204487]",
       "refs": [
         "official:eice-2027",
@@ -4607,7 +4607,7 @@
         "2027 6th International Conference on Electronic Information and Communication Engineering",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:eice-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:eice-2027, wikicfp:195048]",
       "refs": [
         "official:eice-2027",
@@ -4623,7 +4623,7 @@
         "2027 6th International Conference on Electronic Information and Communication Engineering",
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:eice-2027, wikicfp:204464]\n# or, when they are different events:\n- different: [official:eice-2027, wikicfp:204464]",
       "refs": [
         "official:eice-2027",
@@ -4639,7 +4639,7 @@
         "2027 6th International Conference on Electronic Information and Communication Engineering",
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:eice-2027, wikicfp:204423]\n# or, when they are different events:\n- different: [official:eice-2027, wikicfp:204423]",
       "refs": [
         "official:eice-2027",
@@ -4655,7 +4655,7 @@
         "2027 6th International Conference on Electronic Information and Communication Engineering",
         "2027 6th International Conference on Information Technology and Contemporary Sports"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:eice-2027, wikicfp:204415]\n# or, when they are different events:\n- different: [official:eice-2027, wikicfp:204415]",
       "refs": [
         "official:eice-2027",
@@ -4671,7 +4671,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204751]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204751]",
       "refs": [
         "official:emc2-2027",
@@ -4687,7 +4687,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204872]",
       "refs": [
         "official:emc2-2027",
@@ -4703,7 +4703,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204805]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204805]",
       "refs": [
         "official:emc2-2027",
@@ -4719,7 +4719,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204817]",
       "refs": [
         "official:emc2-2027",
@@ -4735,7 +4735,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 6th International Conference on Big Data, Information and Computer Network"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204663]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204663]",
       "refs": [
         "official:emc2-2027",
@@ -4751,7 +4751,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204816]",
       "refs": [
         "official:emc2-2027",
@@ -4767,7 +4767,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 2nd International Conference on Artificial Intelligence and Control"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204731]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204731]",
       "refs": [
         "official:emc2-2027",
@@ -4783,7 +4783,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204641]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204641]",
       "refs": [
         "official:emc2-2027",
@@ -4799,7 +4799,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 2nd International Conference on Computer Vision and Neural Networks"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204795]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204795]",
       "refs": [
         "official:emc2-2027",
@@ -4815,7 +4815,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204853]",
       "refs": [
         "official:emc2-2027",
@@ -4831,7 +4831,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 6th International Conference on Electronic Information and Communication Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204683]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204683]",
       "refs": [
         "official:emc2-2027",
@@ -4847,7 +4847,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:195048]",
       "refs": [
         "official:emc2-2027",
@@ -4863,7 +4863,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 7th International Conference on Consumer Electronics and Computer Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204632]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204632]",
       "refs": [
         "official:emc2-2027",
@@ -4879,7 +4879,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204631]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204631]",
       "refs": [
         "official:emc2-2027",
@@ -4895,7 +4895,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 4th International Conference on Smart City and Information System"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204353]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204353]",
       "refs": [
         "official:emc2-2027",
@@ -4911,7 +4911,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 6th International Symposium on Computer Applications and Information Technology"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204547]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204547]",
       "refs": [
         "official:emc2-2027",
@@ -4927,7 +4927,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 International Conference on IoT, Smart Communications, and Big Data"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204304]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204304]",
       "refs": [
         "official:emc2-2027",
@@ -4943,7 +4943,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 2nd International Conference on Intelligent Signal and Image Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204546]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204546]",
       "refs": [
         "official:emc2-2027",
@@ -4959,7 +4959,7 @@
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing",
         "2027 2nd International Conference on Robot Perception and Intelligent Control"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:emc2-2027, wikicfp:204351]\n# or, when they are different events:\n- different: [official:emc2-2027, wikicfp:204351]",
       "refs": [
         "official:emc2-2027",
@@ -4991,7 +4991,7 @@
         "ACM International Conference on the Foundations of Software Engineering",
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:fse27, official:seams-2027]\n# or, when they are different events:\n- different: [ccfddl:fse27, official:seams-2027]",
       "refs": [
         "ccfddl:fse27",
@@ -5071,7 +5071,7 @@
         "2027 Conference on Gulf Coast - Energy, Communications & Automation (GECA)",
         "2027 IEEE Symposium Series on Computational Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [edas:35642, official:ssci-2027]\n# or, when they are different events:\n- different: [edas:35642, official:ssci-2027]",
       "refs": [
         "edas:35642",
@@ -5135,7 +5135,7 @@
         "IEEE International Symposium on High-Performance Computer Architecture",
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:hpca27, official:seams-2027]\n# or, when they are different events:\n- different: [ccfddl:hpca27, official:seams-2027]",
       "refs": [
         "ccfddl:hpca27",
@@ -5183,7 +5183,7 @@
         "2026 5th International Conference on Artificial Intelligence, Internet and Digital Economy",
         "2026 International Academic Conference on Artificial Intelligence and Case Studies"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icaid-d4e5-2026, wikicfp:203632]\n# or, when they are different events:\n- different: [official:icaid-d4e5-2026, wikicfp:203632]",
       "refs": [
         "official:icaid-d4e5-2026",
@@ -5199,7 +5199,7 @@
         "2026 5th International Conference on Artificial Intelligence, Internet and Digital Economy",
         "2026 4th International Conference on Comprehensive Art and Cultural Communication"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icaid-d4e5-2026, wikicfp:190900]\n# or, when they are different events:\n- different: [official:icaid-d4e5-2026, wikicfp:190900]",
       "refs": [
         "official:icaid-d4e5-2026",
@@ -5215,7 +5215,7 @@
         "2026 5th International Conference on Artificial Intelligence, Internet and Digital Economy",
         "IEEE 2026 3rd International Conference on Computer Vision, Image Processing and Computational Imaging"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icaid-d4e5-2026, wikicfp:203994]\n# or, when they are different events:\n- different: [official:icaid-d4e5-2026, wikicfp:203994]",
       "refs": [
         "official:icaid-d4e5-2026",
@@ -5231,7 +5231,7 @@
         "2026 5th International Conference on Artificial Intelligence, Internet and Digital Economy",
         "2026 2nd International Conference on Computer Vision and Digital Art"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icaid-d4e5-2026, wikicfp:202910]\n# or, when they are different events:\n- different: [official:icaid-d4e5-2026, wikicfp:202910]",
       "refs": [
         "official:icaid-d4e5-2026",
@@ -5247,7 +5247,7 @@
         "2026 5th International Conference on Artificial Intelligence, Internet and Digital Economy",
         "2026 2nd International Conference on Medical Image Processing and Recognition"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icaid-d4e5-2026, wikicfp:202870]\n# or, when they are different events:\n- different: [official:icaid-d4e5-2026, wikicfp:202870]",
       "refs": [
         "official:icaid-d4e5-2026",
@@ -5263,7 +5263,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204751]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204751]",
       "refs": [
         "official:icbemd-2027",
@@ -5279,7 +5279,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204872]",
       "refs": [
         "official:icbemd-2027",
@@ -5295,7 +5295,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204805]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204805]",
       "refs": [
         "official:icbemd-2027",
@@ -5311,7 +5311,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204817]",
       "refs": [
         "official:icbemd-2027",
@@ -5327,7 +5327,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 6th International Conference on Big Data, Information and Computer Network"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204663]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204663]",
       "refs": [
         "official:icbemd-2027",
@@ -5343,7 +5343,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204816]",
       "refs": [
         "official:icbemd-2027",
@@ -5359,7 +5359,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 2nd International Conference on Artificial Intelligence and Control"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204731]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204731]",
       "refs": [
         "official:icbemd-2027",
@@ -5375,7 +5375,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204641]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204641]",
       "refs": [
         "official:icbemd-2027",
@@ -5391,7 +5391,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 2nd International Conference on Computer Vision and Neural Networks"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204795]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204795]",
       "refs": [
         "official:icbemd-2027",
@@ -5407,7 +5407,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204853]",
       "refs": [
         "official:icbemd-2027",
@@ -5423,7 +5423,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 6th International Conference on Electronic Information and Communication Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204683]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204683]",
       "refs": [
         "official:icbemd-2027",
@@ -5439,7 +5439,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:195048]",
       "refs": [
         "official:icbemd-2027",
@@ -5455,7 +5455,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 7th International Conference on Consumer Electronics and Computer Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204632]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204632]",
       "refs": [
         "official:icbemd-2027",
@@ -5471,7 +5471,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204631]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204631]",
       "refs": [
         "official:icbemd-2027",
@@ -5487,7 +5487,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 4th International Conference on Smart City and Information System"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204353]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204353]",
       "refs": [
         "official:icbemd-2027",
@@ -5503,7 +5503,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 6th International Symposium on Computer Applications and Information Technology"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204547]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204547]",
       "refs": [
         "official:icbemd-2027",
@@ -5519,7 +5519,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 International Conference on IoT, Smart Communications, and Big Data"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204304]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204304]",
       "refs": [
         "official:icbemd-2027",
@@ -5535,7 +5535,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 2nd International Conference on Intelligent Signal and Image Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204546]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204546]",
       "refs": [
         "official:icbemd-2027",
@@ -5551,7 +5551,7 @@
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices",
         "2027 2nd International Conference on Robot Perception and Intelligent Control"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icbemd-2027, wikicfp:204351]\n# or, when they are different events:\n- different: [official:icbemd-2027, wikicfp:204351]",
       "refs": [
         "official:icbemd-2027",
@@ -5663,7 +5663,7 @@
         "2027 7th International Conference on Consumer Electronics and Computer Engineering",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccece-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:iccece-2027, wikicfp:204872]",
       "refs": [
         "official:iccece-2027",
@@ -5679,7 +5679,7 @@
         "2027 7th International Conference on Consumer Electronics and Computer Engineering",
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccece-2027, wikicfp:204805]\n# or, when they are different events:\n- different: [official:iccece-2027, wikicfp:204805]",
       "refs": [
         "official:iccece-2027",
@@ -5695,7 +5695,7 @@
         "2027 7th International Conference on Consumer Electronics and Computer Engineering",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccece-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:iccece-2027, wikicfp:204817]",
       "refs": [
         "official:iccece-2027",
@@ -5711,7 +5711,7 @@
         "2027 7th International Conference on Consumer Electronics and Computer Engineering",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccece-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:iccece-2027, wikicfp:204816]",
       "refs": [
         "official:iccece-2027",
@@ -5727,7 +5727,7 @@
         "2027 7th International Conference on Consumer Electronics and Computer Engineering",
         "2027 2nd International Conference on Computer Vision and Neural Networks"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccece-2027, wikicfp:204795]\n# or, when they are different events:\n- different: [official:iccece-2027, wikicfp:204795]",
       "refs": [
         "official:iccece-2027",
@@ -5743,7 +5743,7 @@
         "2027 7th International Conference on Consumer Electronics and Computer Engineering",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccece-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:iccece-2027, wikicfp:204853]",
       "refs": [
         "official:iccece-2027",
@@ -5759,7 +5759,7 @@
         "2027 7th International Conference on Consumer Electronics and Computer Engineering",
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccece-2027, wikicfp:204487]\n# or, when they are different events:\n- different: [official:iccece-2027, wikicfp:204487]",
       "refs": [
         "official:iccece-2027",
@@ -5775,7 +5775,7 @@
         "2027 7th International Conference on Consumer Electronics and Computer Engineering",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccece-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:iccece-2027, wikicfp:195048]",
       "refs": [
         "official:iccece-2027",
@@ -5791,7 +5791,7 @@
         "2027 7th International Conference on Consumer Electronics and Computer Engineering",
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccece-2027, wikicfp:204464]\n# or, when they are different events:\n- different: [official:iccece-2027, wikicfp:204464]",
       "refs": [
         "official:iccece-2027",
@@ -5807,7 +5807,7 @@
         "2027 7th International Conference on Consumer Electronics and Computer Engineering",
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccece-2027, wikicfp:204423]\n# or, when they are different events:\n- different: [official:iccece-2027, wikicfp:204423]",
       "refs": [
         "official:iccece-2027",
@@ -5823,7 +5823,7 @@
         "2027 7th International Conference on Consumer Electronics and Computer Engineering",
         "2027 6th International Conference on Information Technology and Contemporary Sports"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccece-2027, wikicfp:204415]\n# or, when they are different events:\n- different: [official:iccece-2027, wikicfp:204415]",
       "refs": [
         "official:iccece-2027",
@@ -5903,7 +5903,7 @@
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iceaai-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:iceaai-2027, wikicfp:204872]",
       "refs": [
         "official:iceaai-2027",
@@ -5919,7 +5919,7 @@
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence",
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iceaai-2027, wikicfp:204805]\n# or, when they are different events:\n- different: [official:iceaai-2027, wikicfp:204805]",
       "refs": [
         "official:iceaai-2027",
@@ -5935,7 +5935,7 @@
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iceaai-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:iceaai-2027, wikicfp:204817]",
       "refs": [
         "official:iceaai-2027",
@@ -5951,7 +5951,7 @@
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iceaai-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:iceaai-2027, wikicfp:204816]",
       "refs": [
         "official:iceaai-2027",
@@ -5967,7 +5967,7 @@
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence",
         "2027 2nd International Conference on Computer Vision and Neural Networks"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iceaai-2027, wikicfp:204795]\n# or, when they are different events:\n- different: [official:iceaai-2027, wikicfp:204795]",
       "refs": [
         "official:iceaai-2027",
@@ -5983,7 +5983,7 @@
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iceaai-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:iceaai-2027, wikicfp:204853]",
       "refs": [
         "official:iceaai-2027",
@@ -5999,7 +5999,7 @@
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence",
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iceaai-2027, wikicfp:204487]\n# or, when they are different events:\n- different: [official:iceaai-2027, wikicfp:204487]",
       "refs": [
         "official:iceaai-2027",
@@ -6015,7 +6015,7 @@
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iceaai-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:iceaai-2027, wikicfp:195048]",
       "refs": [
         "official:iceaai-2027",
@@ -6031,7 +6031,7 @@
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence",
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iceaai-2027, wikicfp:204464]\n# or, when they are different events:\n- different: [official:iceaai-2027, wikicfp:204464]",
       "refs": [
         "official:iceaai-2027",
@@ -6047,7 +6047,7 @@
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence",
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iceaai-2027, wikicfp:204423]\n# or, when they are different events:\n- different: [official:iceaai-2027, wikicfp:204423]",
       "refs": [
         "official:iceaai-2027",
@@ -6063,7 +6063,7 @@
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence",
         "2027 6th International Conference on Information Technology and Contemporary Sports"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iceaai-2027, wikicfp:204415]\n# or, when they are different events:\n- different: [official:iceaai-2027, wikicfp:204415]",
       "refs": [
         "official:iceaai-2027",
@@ -6207,7 +6207,7 @@
         "International Conference on Machine Learning",
         "Springer--2027 The 11th International Conference on Machine Learning and Soft Computing (ICMLSC 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icml27, official:icmlsc-2027]\n# or, when they are different events:\n- different: [ccfddl:icml27, official:icmlsc-2027]",
       "refs": [
         "ccfddl:icml27",
@@ -6255,7 +6255,7 @@
         "International Conference on Machine Learning",
         "Springer--2027 The 11th International Conference on Machine Learning and Soft Computing (ICMLSC 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icml27, official:springericmlsc-2027]\n# or, when they are different events:\n- different: [ccfddl:icml27, official:springericmlsc-2027]",
       "refs": [
         "ccfddl:icml27",
@@ -6287,7 +6287,7 @@
         "Springer--2027 The 11th International Conference on Machine Learning and Soft Computing (ICMLSC 2027)",
         "8th International Conference on Machine Learning and Soft Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icmlsc-2027, wikicfp:191787]\n# or, when they are different events:\n- different: [official:icmlsc-2027, wikicfp:191787]",
       "refs": [
         "official:icmlsc-2027",
@@ -6335,7 +6335,7 @@
         "IEEE International Conference on Program Comprehension",
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icpc27, official:seams-2027]\n# or, when they are different events:\n- different: [ccfddl:icpc27, official:seams-2027]",
       "refs": [
         "ccfddl:icpc27",
@@ -6447,7 +6447,7 @@
         "2027 4th International Conference on Smart City and Information System",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icscis-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:icscis-2027, wikicfp:204872]",
       "refs": [
         "official:icscis-2027",
@@ -6463,7 +6463,7 @@
         "2027 4th International Conference on Smart City and Information System",
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icscis-2027, wikicfp:204805]\n# or, when they are different events:\n- different: [official:icscis-2027, wikicfp:204805]",
       "refs": [
         "official:icscis-2027",
@@ -6479,7 +6479,7 @@
         "2027 4th International Conference on Smart City and Information System",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icscis-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:icscis-2027, wikicfp:204817]",
       "refs": [
         "official:icscis-2027",
@@ -6495,7 +6495,7 @@
         "2027 4th International Conference on Smart City and Information System",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icscis-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:icscis-2027, wikicfp:204816]",
       "refs": [
         "official:icscis-2027",
@@ -6511,7 +6511,7 @@
         "2027 4th International Conference on Smart City and Information System",
         "2027 2nd International Conference on Computer Vision and Neural Networks"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icscis-2027, wikicfp:204795]\n# or, when they are different events:\n- different: [official:icscis-2027, wikicfp:204795]",
       "refs": [
         "official:icscis-2027",
@@ -6527,7 +6527,7 @@
         "2027 4th International Conference on Smart City and Information System",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icscis-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:icscis-2027, wikicfp:204853]",
       "refs": [
         "official:icscis-2027",
@@ -6543,7 +6543,7 @@
         "2027 4th International Conference on Smart City and Information System",
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icscis-2027, wikicfp:204487]\n# or, when they are different events:\n- different: [official:icscis-2027, wikicfp:204487]",
       "refs": [
         "official:icscis-2027",
@@ -6559,7 +6559,7 @@
         "2027 4th International Conference on Smart City and Information System",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icscis-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:icscis-2027, wikicfp:195048]",
       "refs": [
         "official:icscis-2027",
@@ -6575,7 +6575,7 @@
         "2027 4th International Conference on Smart City and Information System",
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icscis-2027, wikicfp:204464]\n# or, when they are different events:\n- different: [official:icscis-2027, wikicfp:204464]",
       "refs": [
         "official:icscis-2027",
@@ -6591,7 +6591,7 @@
         "2027 4th International Conference on Smart City and Information System",
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icscis-2027, wikicfp:204423]\n# or, when they are different events:\n- different: [official:icscis-2027, wikicfp:204423]",
       "refs": [
         "official:icscis-2027",
@@ -6607,7 +6607,7 @@
         "2027 4th International Conference on Smart City and Information System",
         "2027 6th International Conference on Information Technology and Contemporary Sports"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icscis-2027, wikicfp:204415]\n# or, when they are different events:\n- different: [official:icscis-2027, wikicfp:204415]",
       "refs": [
         "official:icscis-2027",
@@ -6703,7 +6703,7 @@
         "International Conference on Software Engineering",
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icse27, official:seams-2027]\n# or, when they are different events:\n- different: [ccfddl:icse27, official:seams-2027]",
       "refs": [
         "ccfddl:icse27",
@@ -6783,7 +6783,7 @@
         "International Conference on Cooperative and Human Aspects of Software Engineering",
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icse-chase27, official:seams-2027]\n# or, when they are different events:\n- different: [ccfddl:icse-chase27, official:seams-2027]",
       "refs": [
         "ccfddl:icse-chase27",
@@ -6863,7 +6863,7 @@
         "International Conference on Software Maintenance and Evolution",
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icsme27, official:seams-2027]\n# or, when they are different events:\n- different: [ccfddl:icsme27, official:seams-2027]",
       "refs": [
         "ccfddl:icsme27",
@@ -6927,7 +6927,7 @@
         "IEEE International Conference on Software Testing, Verification and Validation",
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icst2027, official:seams-2027]\n# or, when they are different events:\n- different: [ccfddl:icst2027, official:seams-2027]",
       "refs": [
         "ccfddl:icst2027",
@@ -7039,7 +7039,7 @@
         "IEEE--2027 the 13th International Conference on Mechatronics and Robotics Engineering (ICMRE 2027)",
         "IEEE--2027 the 11th International Conference on Mechanical Engineering and Robotics Research (ICMERR 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icmre-2027, wikicfp:203680]\n# or, when they are different events:\n- different: [official:icmre-2027, wikicfp:203680]",
       "refs": [
         "official:icmre-2027",
@@ -7055,7 +7055,7 @@
         "2027 IEEE Symposium Series on Computational Intelligence",
         "2027 IEEE International Conference on Development and Learning"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ssci-2027, openreview:IEEE.org/ICDL/2027/Conference]\n# or, when they are different events:\n- different: [official:ssci-2027, openreview:IEEE.org/ICDL/2027/Conference]",
       "refs": [
         "official:ssci-2027",
@@ -7087,7 +7087,7 @@
         "The International Symposium on Code Generation and Optimization",
         "IEEE/ACM International Symposium on Code Generation and Optimization"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:cgo2027, official:cgo-2027]\n# or, when they are different events:\n- different: [ccfddl:cgo2027, official:cgo-2027]",
       "refs": [
         "ccfddl:cgo2027",
@@ -7119,7 +7119,7 @@
         "The International Symposium on Code Generation and Optimization",
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:cgo2027, official:seams-2027]\n# or, when they are different events:\n- different: [ccfddl:cgo2027, official:seams-2027]",
       "refs": [
         "ccfddl:cgo2027",
@@ -7167,7 +7167,7 @@
         "International Joint Conference on Artificial Intelligence",
         "International Conference on Artificial Intelligence and Applications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [aideadlines:ijcai26, official:ai-2026]\n# or, when they are different events:\n- different: [aideadlines:ijcai26, official:ai-2026]",
       "refs": [
         "aideadlines:ijcai26",
@@ -7215,7 +7215,7 @@
         "International Joint Conference on Artificial Intelligence",
         "International Conference on Artificial Intelligence and Applications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:ijcai26, official:ai-2026]\n# or, when they are different events:\n- different: [ccfddl:ijcai26, official:ai-2026]",
       "refs": [
         "ccfddl:ijcai26",
@@ -7279,7 +7279,7 @@
         "2027 6th International Symposium on Computer Applications and Information Technology",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscait-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:iscait-2027, wikicfp:204872]",
       "refs": [
         "official:iscait-2027",
@@ -7295,7 +7295,7 @@
         "2027 6th International Symposium on Computer Applications and Information Technology",
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscait-2027, wikicfp:204805]\n# or, when they are different events:\n- different: [official:iscait-2027, wikicfp:204805]",
       "refs": [
         "official:iscait-2027",
@@ -7311,7 +7311,7 @@
         "2027 6th International Symposium on Computer Applications and Information Technology",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscait-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:iscait-2027, wikicfp:204817]",
       "refs": [
         "official:iscait-2027",
@@ -7327,7 +7327,7 @@
         "2027 6th International Symposium on Computer Applications and Information Technology",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscait-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:iscait-2027, wikicfp:204816]",
       "refs": [
         "official:iscait-2027",
@@ -7343,7 +7343,7 @@
         "2027 6th International Symposium on Computer Applications and Information Technology",
         "2027 2nd International Conference on Computer Vision and Neural Networks"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscait-2027, wikicfp:204795]\n# or, when they are different events:\n- different: [official:iscait-2027, wikicfp:204795]",
       "refs": [
         "official:iscait-2027",
@@ -7359,7 +7359,7 @@
         "2027 6th International Symposium on Computer Applications and Information Technology",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscait-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:iscait-2027, wikicfp:204853]",
       "refs": [
         "official:iscait-2027",
@@ -7375,7 +7375,7 @@
         "2027 6th International Symposium on Computer Applications and Information Technology",
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscait-2027, wikicfp:204487]\n# or, when they are different events:\n- different: [official:iscait-2027, wikicfp:204487]",
       "refs": [
         "official:iscait-2027",
@@ -7391,7 +7391,7 @@
         "2027 6th International Symposium on Computer Applications and Information Technology",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscait-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:iscait-2027, wikicfp:195048]",
       "refs": [
         "official:iscait-2027",
@@ -7407,7 +7407,7 @@
         "2027 6th International Symposium on Computer Applications and Information Technology",
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscait-2027, wikicfp:204464]\n# or, when they are different events:\n- different: [official:iscait-2027, wikicfp:204464]",
       "refs": [
         "official:iscait-2027",
@@ -7423,7 +7423,7 @@
         "2027 6th International Symposium on Computer Applications and Information Technology",
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscait-2027, wikicfp:204423]\n# or, when they are different events:\n- different: [official:iscait-2027, wikicfp:204423]",
       "refs": [
         "official:iscait-2027",
@@ -7439,7 +7439,7 @@
         "2027 6th International Symposium on Computer Applications and Information Technology",
         "2027 6th International Conference on Information Technology and Contemporary Sports"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscait-2027, wikicfp:204415]\n# or, when they are different events:\n- different: [official:iscait-2027, wikicfp:204415]",
       "refs": [
         "official:iscait-2027",
@@ -7455,7 +7455,7 @@
         "2027 International Conference on IoT, Smart Communications, and Big Data",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscd-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:iscd-2027, wikicfp:204872]",
       "refs": [
         "official:iscd-2027",
@@ -7471,7 +7471,7 @@
         "2027 International Conference on IoT, Smart Communications, and Big Data",
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscd-2027, wikicfp:204805]\n# or, when they are different events:\n- different: [official:iscd-2027, wikicfp:204805]",
       "refs": [
         "official:iscd-2027",
@@ -7487,7 +7487,7 @@
         "2027 International Conference on IoT, Smart Communications, and Big Data",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscd-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:iscd-2027, wikicfp:204817]",
       "refs": [
         "official:iscd-2027",
@@ -7503,7 +7503,7 @@
         "2027 International Conference on IoT, Smart Communications, and Big Data",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscd-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:iscd-2027, wikicfp:204816]",
       "refs": [
         "official:iscd-2027",
@@ -7519,7 +7519,7 @@
         "2027 International Conference on IoT, Smart Communications, and Big Data",
         "2027 2nd International Conference on Computer Vision and Neural Networks"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscd-2027, wikicfp:204795]\n# or, when they are different events:\n- different: [official:iscd-2027, wikicfp:204795]",
       "refs": [
         "official:iscd-2027",
@@ -7535,7 +7535,7 @@
         "2027 International Conference on IoT, Smart Communications, and Big Data",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscd-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:iscd-2027, wikicfp:204853]",
       "refs": [
         "official:iscd-2027",
@@ -7551,7 +7551,7 @@
         "2027 International Conference on IoT, Smart Communications, and Big Data",
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscd-2027, wikicfp:204487]\n# or, when they are different events:\n- different: [official:iscd-2027, wikicfp:204487]",
       "refs": [
         "official:iscd-2027",
@@ -7567,7 +7567,7 @@
         "2027 International Conference on IoT, Smart Communications, and Big Data",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscd-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:iscd-2027, wikicfp:195048]",
       "refs": [
         "official:iscd-2027",
@@ -7583,7 +7583,7 @@
         "2027 International Conference on IoT, Smart Communications, and Big Data",
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscd-2027, wikicfp:204464]\n# or, when they are different events:\n- different: [official:iscd-2027, wikicfp:204464]",
       "refs": [
         "official:iscd-2027",
@@ -7599,7 +7599,7 @@
         "2027 International Conference on IoT, Smart Communications, and Big Data",
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscd-2027, wikicfp:204423]\n# or, when they are different events:\n- different: [official:iscd-2027, wikicfp:204423]",
       "refs": [
         "official:iscd-2027",
@@ -7615,7 +7615,7 @@
         "2027 International Conference on IoT, Smart Communications, and Big Data",
         "2027 6th International Conference on Information Technology and Contemporary Sports"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iscd-2027, wikicfp:204415]\n# or, when they are different events:\n- different: [official:iscd-2027, wikicfp:204415]",
       "refs": [
         "official:iscd-2027",
@@ -7631,7 +7631,7 @@
         "2027 2nd International Conference on Intelligent Signal and Image Processing",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:isip-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:isip-2027, wikicfp:204872]",
       "refs": [
         "official:isip-2027",
@@ -7647,7 +7647,7 @@
         "2027 2nd International Conference on Intelligent Signal and Image Processing",
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:isip-2027, wikicfp:204805]\n# or, when they are different events:\n- different: [official:isip-2027, wikicfp:204805]",
       "refs": [
         "official:isip-2027",
@@ -7663,7 +7663,7 @@
         "2027 2nd International Conference on Intelligent Signal and Image Processing",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:isip-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:isip-2027, wikicfp:204817]",
       "refs": [
         "official:isip-2027",
@@ -7679,7 +7679,7 @@
         "2027 2nd International Conference on Intelligent Signal and Image Processing",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:isip-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:isip-2027, wikicfp:204816]",
       "refs": [
         "official:isip-2027",
@@ -7695,7 +7695,7 @@
         "2027 2nd International Conference on Intelligent Signal and Image Processing",
         "2027 2nd International Conference on Computer Vision and Neural Networks"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:isip-2027, wikicfp:204795]\n# or, when they are different events:\n- different: [official:isip-2027, wikicfp:204795]",
       "refs": [
         "official:isip-2027",
@@ -7711,7 +7711,7 @@
         "2027 2nd International Conference on Intelligent Signal and Image Processing",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:isip-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:isip-2027, wikicfp:204853]",
       "refs": [
         "official:isip-2027",
@@ -7727,7 +7727,7 @@
         "2027 2nd International Conference on Intelligent Signal and Image Processing",
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:isip-2027, wikicfp:204487]\n# or, when they are different events:\n- different: [official:isip-2027, wikicfp:204487]",
       "refs": [
         "official:isip-2027",
@@ -7743,7 +7743,7 @@
         "2027 2nd International Conference on Intelligent Signal and Image Processing",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:isip-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:isip-2027, wikicfp:195048]",
       "refs": [
         "official:isip-2027",
@@ -7759,7 +7759,7 @@
         "2027 2nd International Conference on Intelligent Signal and Image Processing",
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:isip-2027, wikicfp:204464]\n# or, when they are different events:\n- different: [official:isip-2027, wikicfp:204464]",
       "refs": [
         "official:isip-2027",
@@ -7775,7 +7775,7 @@
         "2027 2nd International Conference on Intelligent Signal and Image Processing",
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:isip-2027, wikicfp:204423]\n# or, when they are different events:\n- different: [official:isip-2027, wikicfp:204423]",
       "refs": [
         "official:isip-2027",
@@ -7791,7 +7791,7 @@
         "2027 2nd International Conference on Intelligent Signal and Image Processing",
         "2027 6th International Conference on Information Technology and Contemporary Sports"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:isip-2027, wikicfp:204415]\n# or, when they are different events:\n- different: [official:isip-2027, wikicfp:204415]",
       "refs": [
         "official:isip-2027",
@@ -7839,7 +7839,7 @@
         "International Symposium on Software Reliability Engineering",
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:issre27, official:seams-2027]\n# or, when they are different events:\n- different: [ccfddl:issre27, official:seams-2027]",
       "refs": [
         "ccfddl:issre27",
@@ -7919,7 +7919,7 @@
         "ACM SIGSOFT International Symposium on Software Testing and Analysis",
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:issta27, official:seams-2027]\n# or, when they are different events:\n- different: [ccfddl:issta27, official:seams-2027]",
       "refs": [
         "ccfddl:issta27",
@@ -8143,7 +8143,7 @@
         "2026 3rd International Conference on Machine Learning, Computational Intelligence and Pattern Recognition",
         "2026 International Academic Conference on Artificial Intelligence and Case Studies"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:mlcipr-2026, wikicfp:203632]\n# or, when they are different events:\n- different: [official:mlcipr-2026, wikicfp:203632]",
       "refs": [
         "official:mlcipr-2026",
@@ -8159,7 +8159,7 @@
         "2026 3rd International Conference on Machine Learning, Computational Intelligence and Pattern Recognition",
         "2026 4th International Conference on Comprehensive Art and Cultural Communication"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:mlcipr-2026, wikicfp:190900]\n# or, when they are different events:\n- different: [official:mlcipr-2026, wikicfp:190900]",
       "refs": [
         "official:mlcipr-2026",
@@ -8175,7 +8175,7 @@
         "2026 3rd International Conference on Machine Learning, Computational Intelligence and Pattern Recognition",
         "IEEE 2026 3rd International Conference on Computer Vision, Image Processing and Computational Imaging"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:mlcipr-2026, wikicfp:203994]\n# or, when they are different events:\n- different: [official:mlcipr-2026, wikicfp:203994]",
       "refs": [
         "official:mlcipr-2026",
@@ -8191,7 +8191,7 @@
         "2026 3rd International Conference on Machine Learning, Computational Intelligence and Pattern Recognition",
         "2026 2nd International Conference on Computer Vision and Digital Art"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:mlcipr-2026, wikicfp:202910]\n# or, when they are different events:\n- different: [official:mlcipr-2026, wikicfp:202910]",
       "refs": [
         "official:mlcipr-2026",
@@ -8207,7 +8207,7 @@
         "2026 3rd International Conference on Machine Learning, Computational Intelligence and Pattern Recognition",
         "2026 2nd International Conference on Medical Image Processing and Recognition"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:mlcipr-2026, wikicfp:202870]\n# or, when they are different events:\n- different: [official:mlcipr-2026, wikicfp:202870]",
       "refs": [
         "official:mlcipr-2026",
@@ -8255,7 +8255,7 @@
         "International Conference on Model Driven Engineering Languages and Systems",
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:models27, official:seams-2027]\n# or, when they are different events:\n- different: [ccfddl:models27, official:seams-2027]",
       "refs": [
         "ccfddl:models27",
@@ -8335,7 +8335,7 @@
         "11th International Conference on Networks and Communications",
         "IEEE Wireless Communications and Networking Conference (WCNC) | International Workshop on AI Methods for Secure and Resilient Mobile Networks (AI4SecureNets)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:net-2027, wikicfp:204188]\n# or, when they are different events:\n- different: [official:net-2027, wikicfp:204188]",
       "refs": [
         "official:net-2027",
@@ -8351,7 +8351,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204751]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204751]",
       "refs": [
         "official:ocspoe-2027",
@@ -8367,7 +8367,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204872]",
       "refs": [
         "official:ocspoe-2027",
@@ -8383,7 +8383,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204805]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204805]",
       "refs": [
         "official:ocspoe-2027",
@@ -8399,7 +8399,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204817]",
       "refs": [
         "official:ocspoe-2027",
@@ -8415,7 +8415,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 6th International Conference on Big Data, Information and Computer Network"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204663]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204663]",
       "refs": [
         "official:ocspoe-2027",
@@ -8431,7 +8431,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204816]",
       "refs": [
         "official:ocspoe-2027",
@@ -8447,7 +8447,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 2nd International Conference on Artificial Intelligence and Control"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204731]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204731]",
       "refs": [
         "official:ocspoe-2027",
@@ -8463,7 +8463,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204641]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204641]",
       "refs": [
         "official:ocspoe-2027",
@@ -8479,7 +8479,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 2nd International Conference on Computer Vision and Neural Networks"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204795]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204795]",
       "refs": [
         "official:ocspoe-2027",
@@ -8495,7 +8495,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204853]",
       "refs": [
         "official:ocspoe-2027",
@@ -8511,7 +8511,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 6th International Conference on Electronic Information and Communication Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204683]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204683]",
       "refs": [
         "official:ocspoe-2027",
@@ -8527,7 +8527,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:195048]",
       "refs": [
         "official:ocspoe-2027",
@@ -8543,7 +8543,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 7th International Conference on Consumer Electronics and Computer Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204632]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204632]",
       "refs": [
         "official:ocspoe-2027",
@@ -8559,7 +8559,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204631]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204631]",
       "refs": [
         "official:ocspoe-2027",
@@ -8575,7 +8575,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 4th International Conference on Smart City and Information System"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204353]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204353]",
       "refs": [
         "official:ocspoe-2027",
@@ -8591,7 +8591,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 6th International Symposium on Computer Applications and Information Technology"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204547]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204547]",
       "refs": [
         "official:ocspoe-2027",
@@ -8607,7 +8607,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 International Conference on IoT, Smart Communications, and Big Data"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204304]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204304]",
       "refs": [
         "official:ocspoe-2027",
@@ -8623,7 +8623,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 2nd International Conference on Intelligent Signal and Image Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204546]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204546]",
       "refs": [
         "official:ocspoe-2027",
@@ -8639,7 +8639,7 @@
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering",
         "2027 2nd International Conference on Robot Perception and Intelligent Control"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ocspoe-2027, wikicfp:204351]\n# or, when they are different events:\n- different: [official:ocspoe-2027, wikicfp:204351]",
       "refs": [
         "official:ocspoe-2027",
@@ -8687,7 +8687,7 @@
         "IEEE International Requirements Engineering Conference",
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:re27, official:seams-2027]\n# or, when they are different events:\n- different: [ccfddl:re27, official:seams-2027]",
       "refs": [
         "ccfddl:re27",
@@ -8735,7 +8735,7 @@
         "2027 2nd International Conference on Robot Perception and Intelligent Control",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:rpic-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:rpic-2027, wikicfp:204872]",
       "refs": [
         "official:rpic-2027",
@@ -8751,7 +8751,7 @@
         "2027 2nd International Conference on Robot Perception and Intelligent Control",
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:rpic-2027, wikicfp:204805]\n# or, when they are different events:\n- different: [official:rpic-2027, wikicfp:204805]",
       "refs": [
         "official:rpic-2027",
@@ -8767,7 +8767,7 @@
         "2027 2nd International Conference on Robot Perception and Intelligent Control",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:rpic-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:rpic-2027, wikicfp:204817]",
       "refs": [
         "official:rpic-2027",
@@ -8783,7 +8783,7 @@
         "2027 2nd International Conference on Robot Perception and Intelligent Control",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:rpic-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:rpic-2027, wikicfp:204816]",
       "refs": [
         "official:rpic-2027",
@@ -8799,7 +8799,7 @@
         "2027 2nd International Conference on Robot Perception and Intelligent Control",
         "2027 2nd International Conference on Computer Vision and Neural Networks"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:rpic-2027, wikicfp:204795]\n# or, when they are different events:\n- different: [official:rpic-2027, wikicfp:204795]",
       "refs": [
         "official:rpic-2027",
@@ -8815,7 +8815,7 @@
         "2027 2nd International Conference on Robot Perception and Intelligent Control",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:rpic-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:rpic-2027, wikicfp:204853]",
       "refs": [
         "official:rpic-2027",
@@ -8831,7 +8831,7 @@
         "2027 2nd International Conference on Robot Perception and Intelligent Control",
         "2027 2nd International Conference on Embedded Systems, Mobile Communication and Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:rpic-2027, wikicfp:204487]\n# or, when they are different events:\n- different: [official:rpic-2027, wikicfp:204487]",
       "refs": [
         "official:rpic-2027",
@@ -8847,7 +8847,7 @@
         "2027 2nd International Conference on Robot Perception and Intelligent Control",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:rpic-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:rpic-2027, wikicfp:195048]",
       "refs": [
         "official:rpic-2027",
@@ -8863,7 +8863,7 @@
         "2027 2nd International Conference on Robot Perception and Intelligent Control",
         "2027 3rd International Conference on Biomedical Engineering and Medical Devices"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:rpic-2027, wikicfp:204464]\n# or, when they are different events:\n- different: [official:rpic-2027, wikicfp:204464]",
       "refs": [
         "official:rpic-2027",
@@ -8879,7 +8879,7 @@
         "2027 2nd International Conference on Robot Perception and Intelligent Control",
         "2027 3rd International Conference on Optical Communication, Signal Processing and Optical Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:rpic-2027, wikicfp:204423]\n# or, when they are different events:\n- different: [official:rpic-2027, wikicfp:204423]",
       "refs": [
         "official:rpic-2027",
@@ -8895,7 +8895,7 @@
         "2027 2nd International Conference on Robot Perception and Intelligent Control",
         "2027 6th International Conference on Information Technology and Contemporary Sports"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:rpic-2027, wikicfp:204415]\n# or, when they are different events:\n- different: [official:rpic-2027, wikicfp:204415]",
       "refs": [
         "official:rpic-2027",
@@ -8975,7 +8975,7 @@
         "IEEE International Conference on Software Analysis, Evolution and Reengineering",
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:saner2027, official:seams-2027]\n# or, when they are different events:\n- different: [ccfddl:saner2027, official:seams-2027]",
       "refs": [
         "ccfddl:saner2027",
@@ -9039,7 +9039,7 @@
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems",
         "4th ACM/IEEE International Conference on AI-powered Software"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:seams-2027, openreview:ACM.org/AIware/2027/Conference]\n# or, when they are different events:\n- different: [official:seams-2027, openreview:ACM.org/AIware/2027/Conference]",
       "refs": [
         "official:seams-2027",
@@ -9055,7 +9055,7 @@
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems",
         "3rd International Workshop on Secure, Accountable, and Verifiable Machine Learning"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:seams-2027, wikicfp:204638]\n# or, when they are different events:\n- different: [official:seams-2027, wikicfp:204638]",
       "refs": [
         "official:seams-2027",
@@ -9071,7 +9071,7 @@
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems",
         "ACM Secure Development Conference (SecDev)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:seams-2027, wikicfp:204811]\n# or, when they are different events:\n- different: [official:seams-2027, wikicfp:204811]",
       "refs": [
         "official:seams-2027",
@@ -9119,7 +9119,7 @@
         "15th International Conference on Signal Image Processing and Multimedia",
         "13th International Conference on Image and Signal Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:sipm-2027, wikicfp:192361]\n# or, when they are different events:\n- different: [official:sipm-2027, wikicfp:192361]",
       "refs": [
         "official:sipm-2027",
@@ -9135,7 +9135,7 @@
         "11th International Conference on Signal, Image Processing",
         "13th International Conference on Image and Signal Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:sipo-2027, wikicfp:192361]\n# or, when they are different events:\n- different: [official:sipo-2027, wikicfp:192361]",
       "refs": [
         "official:sipo-2027",
@@ -9167,7 +9167,7 @@
         "Springer--2027 The 11th International Conference on Machine Learning and Soft Computing (ICMLSC 2027)",
         "8th International Conference on Machine Learning and Soft Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:springericmlsc-2027, wikicfp:191787]\n# or, when they are different events:\n- different: [official:springericmlsc-2027, wikicfp:191787]",
       "refs": [
         "official:springericmlsc-2027",
@@ -9183,7 +9183,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 3rd International Conference on Advances in Computer Vision Research and Applications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204751]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204751]",
       "refs": [
         "official:tcs-2027",
@@ -9199,7 +9199,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 International Conference on Artificial Intelligence, Data Science, and Network Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204872]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204872]",
       "refs": [
         "official:tcs-2027",
@@ -9215,7 +9215,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 2nd International Conference on Artificial Intelligence, Intelligent Systems and Information Security"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204805]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204805]",
       "refs": [
         "official:tcs-2027",
@@ -9231,7 +9231,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 3rd International Conference on Artificial Intelligence, Virtual Reality and Interaction Design"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204817]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204817]",
       "refs": [
         "official:tcs-2027",
@@ -9247,7 +9247,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 6th International Conference on Big Data, Information and Computer Network"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204663]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204663]",
       "refs": [
         "official:tcs-2027",
@@ -9263,7 +9263,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 International Conference on Consumer Electronics and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204816]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204816]",
       "refs": [
         "official:tcs-2027",
@@ -9279,7 +9279,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 2nd International Conference on Artificial Intelligence and Control"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204731]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204731]",
       "refs": [
         "official:tcs-2027",
@@ -9295,7 +9295,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 6th International Conference on Computer, Artificial Intelligence and Control Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204641]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204641]",
       "refs": [
         "official:tcs-2027",
@@ -9311,7 +9311,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 2nd International Conference on Computer Vision and Neural Networks"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204795]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204795]",
       "refs": [
         "official:tcs-2027",
@@ -9327,7 +9327,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 International Conference on Education Future and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204853]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204853]",
       "refs": [
         "official:tcs-2027",
@@ -9343,7 +9343,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 6th International Conference on Electronic Information and Communication Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204683]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204683]",
       "refs": [
         "official:tcs-2027",
@@ -9359,7 +9359,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2026 International Conference on Green Intelligent Manufacturing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:195048]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:195048]",
       "refs": [
         "official:tcs-2027",
@@ -9375,7 +9375,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 7th International Conference on Consumer Electronics and Computer Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204632]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204632]",
       "refs": [
         "official:tcs-2027",
@@ -9391,7 +9391,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 3rd International Conference on Electrical, Automation and Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204631]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204631]",
       "refs": [
         "official:tcs-2027",
@@ -9407,7 +9407,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 4th International Conference on Smart City and Information System"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204353]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204353]",
       "refs": [
         "official:tcs-2027",
@@ -9423,7 +9423,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 6th International Symposium on Computer Applications and Information Technology"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204547]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204547]",
       "refs": [
         "official:tcs-2027",
@@ -9439,7 +9439,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 International Conference on IoT, Smart Communications, and Big Data"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204304]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204304]",
       "refs": [
         "official:tcs-2027",
@@ -9455,7 +9455,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 2nd International Conference on Intelligent Signal and Image Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204546]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204546]",
       "refs": [
         "official:tcs-2027",
@@ -9471,7 +9471,7 @@
         "2027 6th International Conference on Information Technology and Contemporary Sports",
         "2027 2nd International Conference on Robot Perception and Intelligent Control"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tcs-2027, wikicfp:204351]\n# or, when they are different events:\n- different: [official:tcs-2027, wikicfp:204351]",
       "refs": [
         "official:tcs-2027",
@@ -9519,7 +9519,7 @@
         "International Conference on Verification, Model Checking, and Abstract Interpretation",
         "International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:vmcai27, official:seams-2027]\n# or, when they are different events:\n- different: [ccfddl:vmcai27, official:seams-2027]",
       "refs": [
         "ccfddl:vmcai27",
@@ -9722,7 +9722,7 @@
       "edition_id": "cgo-2027",
       "id": "89037015525f",
       "kind": "publisher_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cgo-2027\n  publisher: IEEE",
       "refs": [
         "official:cgo-2027"
@@ -9821,7 +9821,7 @@
       "edition_id": "hri-2027",
       "id": "2efd72821503",
       "kind": "publisher_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: hri-2027\n  publisher: IEEE",
       "refs": [
         "official:hri-2027"
@@ -11173,7 +11173,7 @@
     {
       "id": "ef9d5617e3a2",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: ecc\n  ranking:\n    CORE2018: {acronym: \"ECC\", title: \"European Computing Conference\"}\n    # or {acronym: \"ECC\", title: \"Workshop on Elliptic Curve Cryptography\"}\n    # or: none\n    CORE2017: {acronym: \"ECC\", title: \"European Computing Conference\"}\n    # or {acronym: \"ECC\", title: \"Workshop on Elliptic Curve Cryptography\"}\n    # or: none\n    CORE2014: {acronym: \"ECC\", title: \"European Computing Conference\"}\n    # or {acronym: \"ECC\", title: \"Workshop on Elliptic Curve Cryptography\"}\n    # or: none\n    CORE2013: {acronym: \"ECC\", title: \"European Computing Conference\"}\n    # or {acronym: \"ECC\", title: \"Workshop on Elliptic Curve Cryptography\"}\n    # or: none\n    ERA2010: {acronym: \"ECC\", title: \"European Computing Conference\"}\n    # or {acronym: \"ECC\", title: \"Workshop on Elliptic Curve Cryptography\"}\n    # or: none",
       "ranking_sources": [
         "CORE2018",
@@ -19503,7 +19503,7 @@
       "id": "0c1d0ad0138b",
       "kind": "topics_unknown",
       "name": "IEEE International Workshop on Computational Advances in Multi-Sensor Adaptive Processing",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: camsap-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "official:camsap-2027"
