@@ -1,0 +1,133 @@
+# Recurring conference series held in Vietnam, read by
+# pipeline/adapters/official_pages.py (source "official").
+#
+# Each entry was checked by hand on the series' own website; the comment above
+# it says which page was seen and when. Only series whose own homepage was seen
+# are listed. Fields:
+#   slug          id of the series, the raw source_id is "<slug>-<year>"
+#   acronym       acronym as the series writes it
+#   name          full name (English, and Vietnamese for national events)
+#   organiser     who runs it, as its pages say
+#   kind          international or national
+#   url_template  homepage of one edition, "{year}" is replaced by the year
+#   homepage      stable homepage that always shows the current edition
+#   topics        topic labels, matched through data/taxonomy/source_topic_map.yaml
+#   note          anything a reviewer should know
+#
+# Checked and left out (see docs/sources/official.md): NICS (nafosted-nics.org
+# did not answer), SoICT (only EasyChair pages found), RIVF (one host per year,
+# for example rivf2024.duytan.edu.vn, no stable address found for 2026),
+# ComManTel (2026 edition held in Cyprus), ICISN (no own website found),
+# ISDS (Can Tho University, 2026 edition held in Taiwan), ISEE, SigTelCom,
+# ICAIT, ICT.rda, ICMLC (no current website found).
+
+# Seen 2026-12: https://atc-conf.org/ shows ATC 2026, 15-17 October 2026,
+# Quy Nhon, under /atc-2026/ paths. Run by REV (Radio and Electronics
+# Association of Vietnam), IEEE technical co-sponsorship.
+- slug: atc
+  acronym: ATC
+  name: International Conference on Advanced Technologies for Communications
+  organiser: Radio and Electronics Association of Vietnam (REV), IEEE ComSoc
+  kind: international
+  homepage: https://atc-conf.org/
+  topics: [Communications, Signal Processing, Wireless Communications]
+
+# Seen 2026-12: https://kse2025.kse-conferences.org/ (KSE 2025, 6-8 November
+# 2025, Da Lat), linked from the EasyChair CFP KSE-2025.
+- slug: kse
+  acronym: KSE
+  name: International Conference on Knowledge and Systems Engineering
+  organiser: VNU University of Engineering and Technology with a host university, endorsed by JAIST and FISU
+  kind: international
+  url_template: https://kse{year}.kse-conferences.org/
+  topics: [Artificial Intelligence, Machine Learning, Data Mining, Software Engineering]
+
+# Seen 2026-12: https://mapr.uit.edu.vn/mapr-2026 (MAPR 2026, 13-14 August 2026,
+# Hue) and https://mapr.uit.edu.vn/mapr-2025.
+- slug: mapr
+  acronym: MAPR
+  name: International Conference on Multimedia Analysis and Pattern Recognition
+  organiser: Vietnamese Association on Pattern Recognition (VAPR), University of Information Technology VNU-HCM
+  kind: international
+  url_template: https://mapr.uit.edu.vn/mapr-{year}
+  topics: [Computer Vision, Multimedia, Pattern Recognition]
+
+# Seen 2026-12: http://www.ieee-icce.org shows the 11th IEEE ICCE 2026,
+# 29-31 July 2026, Nha Trang. Not the Las Vegas "Consumer Electronics" ICCE.
+- slug: icce-vietnam
+  acronym: ICCE
+  name: IEEE International Conference on Communications and Electronics
+  organiser: IEEE Vietnam Section, host university
+  kind: international
+  homepage: http://www.ieee-icce.org
+  topics: [Communications, Electronics]
+
+# Seen 2026-12: https://iccies.tdtu.edu.vn/2026/ (2-4 April 2026, Nha Trang)
+# and https://iccies.tdtu.edu.vn/2027/ (13-15 April 2027, Ho Chi Minh City).
+- slug: iccies
+  acronym: ICCIES
+  name: International Conference on Computational Intelligence in Engineering Science
+  organiser: Ton Duc Thang University (TDTU)
+  kind: international
+  url_template: https://iccies.tdtu.edu.vn/{year}/
+  topics: [Artificial Intelligence, Machine Learning, Internet of Things]
+
+# Seen 2026-12: https://www.hutech.edu.vn/gsets2027 (GSETS 2027, 8-10 April
+# 2027, HUTECH Thu Duc campus, Ho Chi Minh City).
+- slug: gsets
+  acronym: GSETS
+  name: International Conference on Green Solutions and Emerging Technologies for Sustainability
+  organiser: HUTECH University
+  kind: international
+  url_template: https://www.hutech.edu.vn/gsets{year}
+  topics: [Sustainability, Artificial Intelligence, Materials Science]
+  note: Held every two years since 2025 (2025, 2027). The page is very large (about 16 MB).
+
+# Seen 2026-12: https://atmae2027.udn.vn/ (ATMAE 2027, 16-17 July 2027, Da Nang).
+- slug: atmae
+  acronym: ATMAE
+  name: International Conference on Advanced Technologies in Mechanical, Automotive and Energy Engineering
+  organiser: The University of Danang - University of Science and Technology (DUT)
+  kind: international
+  url_template: https://atmae{year}.udn.vn/
+  topics: [Mechanical Engineering, Automotive, Power Systems]
+
+# Seen 2026-12: https://icta-conf.com/ redirects to https://ictu.icta-conf.com/,
+# which shows ICTA 2027, 3-4 December 2027, Nha Trang University.
+- slug: icta
+  acronym: ICTA
+  name: International Conference on Advances in Information and Communication Technology
+  organiser: Thai Nguyen University of ICT (ICTU), VNU Information Technology Institute
+  kind: international
+  homepage: https://icta-conf.com/
+  topics: [Artificial Intelligence, Communications, Networking]
+
+# Seen 2026-12: https://fair.conf.vn shows FAIR'2026, 8-9 October 2026,
+# HCMC University of Industry and Trade.
+- slug: fair
+  acronym: FAIR
+  name: Hội nghị Quốc gia về Nghiên cứu cơ bản và ứng dụng Công nghệ thông tin (National Conference on Fundamental and Applied IT Research)
+  organiser: Vietnam Academy of Science and Technology, VNU Information Technology Institute and a host university
+  kind: national
+  homepage: https://fair.conf.vn
+  topics: [Artificial Intelligence, Software Engineering, Networking]
+
+# Seen 2026-12: https://vnict.vn shows the 29th VNICT 2026, 7-8 November 2026,
+# Hanoi University. The series is also written "@".
+- slug: vnict
+  acronym: VNICT
+  name: Hội thảo Quốc gia "Một số vấn đề chọn lọc của Công nghệ thông tin và Truyền thông" (Vietnam Conference of Selected ICT Problems)
+  organiser: Institute of Information Technology (VAST), FISU Vietnam and a host university
+  kind: national
+  homepage: https://vnict.vn
+  topics: [Artificial Intelligence, Communications, Software Engineering]
+
+# Seen 2026-12: https://rev-ecit.vn/ shows REV-ECIT 2026, conference day
+# 19/12/2026, Hanoi.
+- slug: rev-ecit
+  acronym: REV-ECIT
+  name: Hội nghị Quốc gia về Điện tử, Truyền thông và Công nghệ Thông tin (National Conference on Electronics, Communications and Information Technology)
+  organiser: Radio and Electronics Association of Vietnam (REV)
+  kind: national
+  homepage: https://rev-ecit.vn/
+  topics: [Electronics, Communications, Signal Processing]

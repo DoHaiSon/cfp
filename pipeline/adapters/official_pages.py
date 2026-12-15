@@ -1,0 +1,1244 @@
+"""Read important dates, event dates and place from conference homepages.
+
+Source name ``official``. The adapter does two jobs and writes their raw
+records to ``data/raw/official/<YYYY-MM-DD>.jsonl``:
+
+A. Fill gaps of published editions. It reads ``data/public/editions/*.json``
+   and picks editions that are upcoming (or have no start date), have a
+   homepage that is not a submission system or aggregator, and miss
+   something: no main submission deadline, no start/end, no country, or only
+   tentative or time-assumed deadlines. It downloads the homepage and, when the
+   homepage shows no important dates, at most two links of the same site whose
+   text or address suggests dates or a call for papers.
+
+B. Cover conferences held in Vietnam. ``pipeline/adapters/config/
+   vietnam_series.yaml`` lists recurring series verified by hand. For each
+   series the edition page of the current and the next year (or its stable
+   homepage) is downloaded and, when it answers 200 and mentions that year, a
+   record ``<slug>-<year>`` is written with ``country`` "Vietnam".
+
+Pages are parsed with :mod:`html.parser` only. The parser is precise rather
+than greedy: a date is kept only when a recognised label (submission,
+abstract, notification, camera-ready, registration, conference dates, in
+English or Vietnamese) stands on the same row or right next to it, inside an
+"Important dates" block or on a ``label: date`` line. Struck-through dates
+(``<del>``, ``<s>``, ``<strike>``, ``line-through``) and dates written as
+"extended from" go into ``previous``. Event dates and place are taken only
+when the page states them next to the event title, on a labelled line
+(``Conference dates:``, ``Venue:``) or in a sentence such as "<event> will be
+held at <place>" ending with a country name. Dates stay as the page writes
+them; the normalizer parses them.
+
+Every download goes through :class:`pipeline.adapters.http.PoliteClient`
+(robots.txt, at least 3 s between two requests to one host, cache of 6
+days). A page that fails is logged with its status code and not retried
+another way.
+
+Usage::
+
+    python -m pipeline.adapters.official_pages fetch [--limit N] [--max-requests 200]
+"""
+
+import argparse
+import json
+import re
+import sys
+import urllib.parse
+from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+
+import yaml
+
+from pipeline.adapters.http import PoliteClient, milestone, now_iso, raw_record, write_jsonl
+from pipeline.normalize import dates as date_parser
+from pipeline.normalize.country import build_country_index
+from pipeline.normalize.text import fold, host_of
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = "official"
+OUT_DIR = ROOT / "data" / "raw" / SOURCE
+EDITIONS_DIR = ROOT / "data" / "public" / "editions"
+SERIES_FILE = Path(__file__).resolve().parent / "config" / "vietnam_series.yaml"
+COUNTRY_ALIASES = ROOT / "data" / "taxonomy" / "country_aliases.yaml"
+DEFAULT_MAX_REQUESTS = 200
+MAX_FOLLOW = 2
+# Only the start of a very large page is parsed (the GSETS page is 16 MB).
+MAX_PARSE_CHARS = 3_000_000
+
+# Hosts of submission systems and aggregators. Their pages are read by their
+# own adapters, not here. General hosting (sites.google.com, github.io,
+# attend.ieee.org) is kept: many conferences have their homepage there.
+SUBMISSION_HOSTS = (
+    "edas.info", "easychair.org", "openreview.net", "wikicfp.com", "cmt3.research.microsoft.com",
+    "softconf.com", "conftool.net", "conftool.org", "conftool.com", "linklings.net",
+    "precisionconference.com", "openconf.org", "myreview.lri.fr", "confmaster.net",
+    "editorialmanager.com", "manuscriptcentral.com", "papercept.net", "hotcrp.com",
+    "conference-service.com", "myhuiban.com", "conferenceindex.org", "10times.com",
+    "events.vtools.ieee.org", "researchgate.net", "linkedin.com", "facebook.com",
+)
+
+MONTH = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?"
+         r"|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?")
+ORD = r"(?:st|nd|rd|th)?"
+YEAR = r"(?:19|20)\d\d"
+DAY = r"\d{1,2}" + ORD
+# One calendar date as pages write it, always with a year. A date without a
+# year is ignored on purpose: it cannot be placed safely.
+DATE_TEXT = (
+    rf"(?:{MONTH}\s+{DAY},?\s+{YEAR}"
+    rf"|{DAY}\s+(?:of\s+)?{MONTH},?\s+{YEAR}"
+    rf"|{YEAR}-\d{{1,2}}-\d{{1,2}}"
+    rf"|\d{{1,2}}([/.-])\d{{1,2}}\1{YEAR}"
+    rf"|(?:ngày\s+)?\d{{1,2}}\s+tháng\s+\d{{1,2}}\s*(?:,|năm)\s*{YEAR})"
+)
+DATE_RE = re.compile(rf"(?<![\w/.-]){DATE_TEXT}(?![\w/])", re.I)
+DASH = r"\s*[-–—~]\s*|\s+to\s+|\s+đến\s+"
+# A range of event days: "July 16-17, 2027", "13 - 15 April 2027",
+# "June 30 - July 2, 2027", "2027, April 13-15", "13-15/04/2027",
+# "ngày 7 - 8 tháng 11 năm 2026".
+WHEN_TEXT = (
+    rf"(?:{MONTH}\s+{DAY}(?:{DASH})(?:{MONTH}\s+)?{DAY},?\s+{YEAR}"
+    rf"|{DAY}(?:\s+{MONTH})?(?:{DASH}){DAY}\s+{MONTH},?\s+{YEAR}"
+    rf"|{YEAR},?\s+{MONTH}\s+{DAY}(?:{DASH})(?:{MONTH}\s+)?{DAY}"
+    rf"|\d{{1,2}}(?:{DASH})\d{{1,2}}[/.]\d{{1,2}}[/.]{YEAR}"
+    rf"|\d{{1,2}}[/.]\d{{1,2}}(?:{DASH})\d{{1,2}}[/.]\d{{1,2}}[/.]{YEAR}"
+    rf"|(?:ngày\s+)?\d{{1,2}}(?:{DASH})\d{{1,2}}\s+tháng\s+\d{{1,2}}\s*(?:,|năm)\s*{YEAR})"
+)
+WHEN_RE = re.compile(rf"(?<![\w/.-]){WHEN_TEXT}(?![\w/])", re.I)
+TIME_ZONE_RE = re.compile(
+    r"^\s*(?:,|at|@)?\s*(?P<time>\d{1,2}[:.h]\d{2}\s*(?:[ap]\.?m\.?)?)?\s*\(?\s*"
+    r"(?P<tz>AoE|anywhere\s+on\s+earth|(?:UTC|GMT)\s*[+\-−–]\s*\d{1,2}(?::?\d{2})?h?|UTC|GMT"
+    r"|PST|PDT|EST|EDT|CET|CEST|ICT|JST|KST|BST)?\s*\)?",
+    re.I,
+)
+ZONE_IN_TEXT_RE = re.compile(r"\b(AoE|anywhere\s+on\s+earth|(?:UTC|GMT)\s*[+\-−–]\s*\d{1,2}(?::?\d{2})?)h?\b", re.I)
+
+# Heading of an important dates block.
+SECTION_RE = re.compile(
+    r"^\W*(?:important\s+dates?|key\s+dates|important\s+deadlines|deadlines|dates\s+(?:and|&)\s+deadlines"
+    r"|submission\s+deadlines|các\s+mốc\s+thời\s+gian(?:\s+quan\s+trọng)?|thời\s+hạn(?:\s+quan\s+trọng)?"
+    r"|thời\s+gian\s+quan\s+trọng|ngày\s+quan\s+trọng|hạn\s+chót)\b(?P<rest>.{0,40})$",
+    re.I,
+)
+SECTION_LINES = 30
+# Labels of the event's own dates.
+CONFERENCE_LABEL_RE = re.compile(
+    r"^\W*(?:conference\s+dates?|dates?\s+of\s+(?:the\s+)?conference|conference\s+days?|event\s+dates?"
+    r"|ngày\s+diễn\s+ra(?:\s+hội\s+(?:nghị|thảo))?|ngày\s+tổ\s+chức(?:\s+hội\s+(?:nghị|thảo))?"
+    r"|thời\s+gian\s+(?:tổ\s+chức|diễn\s+ra)(?:\s+hội\s+(?:nghị|thảo))?)\W*$",
+    re.I,
+)
+CONFERENCE_SHORT_RE = re.compile(r"^\W*(?:conference|main\s+conference|hội\s+nghị|hội\s+thảo)\W*$", re.I)
+VENUE_RE = re.compile(
+    r"^\W*(?:conference\s+)?(?:venue|location|place|địa\s+điểm(?:\s+tổ\s+chức)?)s?\b\s*[:：]?\s*(?P<rest>.*)$",
+    re.I,
+)
+HELD_RE = re.compile(
+    r"\b(?:will\s+be\s+held|is\s+held|be\s+held|will\s+take\s+place|takes\s+place|take\s+place|will\s+be\s+organi[sz]ed"
+    r"|is\s+organi[sz]ed|được\s+tổ\s+chức|diễn\s+ra)\b[^.;]*?\b(?:in|at|tại)\s+(?P<place>[^.;!?]+)",
+    re.I,
+)
+EXTEND_RE = re.compile(r"extend|postpone|new\s+deadline|firm|moved|deferred|gia\s+hạn|→|->", re.I)
+PREVIOUS_BEFORE_RE = re.compile(r"(?:from|was|originally|old|previously|trước\s+đây)\s*[:(]?\s*$", re.I)
+CURRENT_BEFORE_RE = re.compile(r"(?:extended\s+to|postponed\s+to|moved\s+to|to|until|now|gia\s+hạn\s+(?:đến|tới))\s*[:(]?\s*$", re.I)
+LABELLED_LINE_RE = re.compile(r"^[\s+\-•*–·►▪◦>]*(?P<label>[^:：\d|]{3,80}?)\s*[:：–-]\s*$")
+# Words that show a sentence or a heading, not a place.
+NOT_PLACE_RE = re.compile(
+    r"\b(?:will|held|take|takes|place|organi[sz]ed|conference|symposium|welcome|copyright|rights|reserved"
+    r"|email|e-mail|phone|tel|fax|contact|deadline|submission|tổ\s+chức|hội\s+nghị|hội\s+thảo)\b",
+    re.I,
+)
+BULLETS = " \t|:：-–—•*+·►▪◦>()[]"
+
+# Words that make a label a milestone of the main track. Checked in order;
+# the first type whose words appear wins. Labels with an EXCLUDE word belong
+# to other tracks or are not deadlines, so they are dropped.
+EXCLUDE_WORDS = (
+    "workshop", "tutorial", "special session", "proposal", "demo", "poster", "doctoral", "phd forum",
+    "competition", "challenge", "panel", "industry", "student", "review", "revision", "rebuttal",
+    "open", "opening", "start", "begin", "available", "program", "accommodation", "hotel", "visa",
+    "journal", "special issue", "keynote", "late breaking", "late-breaking", "short paper", "position paper",
+    "phiên đặc biệt", "mở cổng",
+)
+TYPE_WORDS = (
+    ("camera_ready", ("camera", "final version", "final paper", "final manuscript", "final submission",
+                      "bản cuối", "bản in", "bản hoàn chỉnh", "bản chỉnh sửa")),
+    ("notification", ("notification", "acceptance", "notify", "decision", "thông báo kết quả",
+                      "thông báo chấp nhận", "chấp nhận")),
+    ("abstract", ("abstract", "tóm tắt")),
+    ("registration", ("registration", "early bird", "early-bird", "đăng ký")),
+    ("submission", ("submission", "paper due", "full paper", "manuscript", "paper deadline", "papers due",
+                    "deadline for papers", "full-text", "full text", "hạn nộp", "nộp bài", "toàn văn",
+                    "nộp báo cáo")),
+)
+DATE_LINK_RE = re.compile(
+    r"important[\s_-]*dates?|key[\s_-]*dates|\bdates?\b|deadlines?|call[\s_-]*for[\s_-]*papers?|\bcfp\b"
+    r"|submission|thời[\s_-]*hạn|mốc[\s_-]*thời[\s_-]*gian|thư[\s_-]*mời|nộp[\s_-]*bài",
+    re.I,
+)
+SKIP_LINK_RE = re.compile(r"\.(?:pdf|docx?|xlsx?|pptx?|zip|jpe?g|png|gif)(?:$|\?)|^mailto:|^javascript:|^tel:", re.I)
+
+BLOCK_TAGS = {
+    "p", "div", "section", "article", "header", "footer", "main", "aside", "nav", "ul", "ol", "table",
+    "tbody", "thead", "blockquote", "form", "h1", "h2", "h3", "h4", "h5", "h6", "dl", "figure",
+    "figcaption", "title", "address", "center", "hr", "pre",
+}
+ROW_TAGS = {"li", "tr", "dt"}
+CELL_TAGS = {"td", "th", "dd", "time", "span", "small", "b", "strong", "em", "i", "label"}
+STRIKE_TAGS = {"del", "s", "strike"}
+SKIP_TAGS = {"script", "style", "noscript", "template", "svg"}
+VOID_TAGS = {"br", "img", "meta", "input", "hr", "link", "source", "wbr", "area", "col", "embed", "param", "track", "base"}
+
+
+class PageText(HTMLParser):
+    """Lines of visible text of an HTML page, with struck-through characters.
+
+    Block elements start a new line. A list item, a table row or a ``<dt>``
+    stays on one line, its cells joined by `` | ``, so that a date and its
+    label written in two cells of one row are read together. ``<br>`` starts
+    a new line outside rows. Characters inside ``<del>``, ``<s>``,
+    ``<strike>`` or an element styled ``line-through`` are marked as struck.
+
+    Attributes
+    ----------
+    lines
+        List of dicts ``{"text", "struck", "heading"}``. ``struck`` has one
+        bool per character, ``heading`` is the heading level or 0.
+    links
+        List of ``(href, text)`` in page order.
+    title
+        Text of ``<title>``.
+    """
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.lines = []
+        self.links = []
+        self.title = ""
+        self._chars = []
+        self._marks = []
+        self._stack = []
+        self._skip = 0
+        self._rows = 0
+        self._heading = 0
+        self._line_heading = 0
+        self._link = None
+        self._in_title = False
+
+    def _struck(self):
+        return any(entry[1] for entry in self._stack)
+
+    def _break(self):
+        text, marks = _collapse(self._chars, self._marks)
+        if text:
+            self.lines.append({"text": text, "struck": marks, "heading": self._line_heading})
+        self._chars, self._marks = [], []
+        self._line_heading = self._heading
+
+    def _separate(self):
+        if self._chars and self._chars[-1] not in (" ", "|"):
+            self._chars.extend(" | ")
+            self._marks.extend([False, False, False])
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == "title":
+            self._in_title = True
+        if tag in SKIP_TAGS:
+            self._skip += 1
+            return
+        if tag == "a":
+            self._link = [attributes.get("href") or "", []]
+        if tag not in VOID_TAGS:
+            style = (attributes.get("style") or "").replace(" ", "").lower()
+            self._stack.append((tag, tag in STRIKE_TAGS or "line-through" in style))
+        if self._skip:
+            return
+        if tag in ROW_TAGS:
+            self._break()
+            self._rows += 1
+        elif tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            self._break()
+            self._heading = int(tag[1])
+            self._line_heading = self._heading
+        elif tag in BLOCK_TAGS or tag == "br":
+            if self._rows:
+                self._separate()
+            else:
+                self._break()
+        elif tag in CELL_TAGS and self._rows and tag in ("td", "th", "dd", "time"):
+            self._separate()
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self._in_title = False
+        if tag in SKIP_TAGS:
+            self._skip = max(0, self._skip - 1)
+            return
+        if tag == "a" and self._link is not None:
+            self.links.append((self._link[0], re.sub(r"\s+", " ", "".join(self._link[1])).strip()))
+            self._link = None
+        for position in range(len(self._stack) - 1, -1, -1):
+            if self._stack[position][0] == tag:
+                del self._stack[position:]
+                break
+        if self._skip:
+            return
+        if tag in ROW_TAGS:
+            self._break()
+            self._rows = max(0, self._rows - 1)
+        elif tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            self._break()
+            self._heading = 0
+            self._line_heading = 0
+        elif tag in BLOCK_TAGS:
+            if self._rows:
+                self._separate()
+            else:
+                self._break()
+
+    def handle_data(self, data):
+        if self._in_title:
+            self.title += data
+        if self._skip:
+            return
+        if self._link is not None:
+            self._link[1].append(data)
+        struck = self._struck()
+        self._chars.extend(data)
+        self._marks.extend([struck] * len(data))
+
+    def close(self):
+        super().close()
+        self._break()
+
+
+def _collapse(chars, marks):
+    """Collapse white space of a line and keep the struck marks aligned.
+
+    Parameters
+    ----------
+    chars
+        Characters of the line.
+    marks
+        One bool per character.
+
+    Returns
+    -------
+    A tuple ``(text, marks)``.
+    """
+    out_chars, out_marks = [], []
+    for char, mark in zip(chars, marks):
+        if char.isspace() or char == "​":
+            if out_chars and out_chars[-1] != " ":
+                out_chars.append(" ")
+                out_marks.append(mark)
+            continue
+        out_chars.append(char)
+        out_marks.append(mark)
+    while out_chars and out_chars[-1] in " |":
+        out_chars.pop()
+        out_marks.pop()
+    while out_chars and out_chars[0] in " |":
+        out_chars.pop(0)
+        out_marks.pop(0)
+    return "".join(out_chars), out_marks
+
+
+def page_text(html_text):
+    """Parse an HTML page into lines and links.
+
+    Parameters
+    ----------
+    html_text
+        Page source.
+
+    Returns
+    -------
+    A :class:`PageText` after parsing.
+    """
+    parser = PageText()
+    parser.feed(html_text[:MAX_PARSE_CHARS])
+    parser.close()
+    return parser
+
+
+def milestone_type(label):
+    """Milestone type of a main-track label, or ``None`` when unsure.
+
+    Parameters
+    ----------
+    label
+        Label as the page writes it, for example ``Manuscript submission
+        deadline`` or ``Hạn nộp bản in``.
+
+    Returns
+    -------
+    ``submission``, ``abstract``, ``notification``, ``camera_ready``,
+    ``registration`` or ``None``.
+    """
+    text = " " + re.sub(r"\s+", " ", (label or "").lower().replace("_", " ")) + " "
+    if not re.search(r"[^\W\d_]", text):
+        return None
+    if any(word in text for word in EXCLUDE_WORDS):
+        return None
+    for name, words in TYPE_WORDS:
+        if any(word in text for word in words):
+            if name == "notification" and ("abstract" in text or "tóm tắt" in text):
+                return None
+            if name == "registration" and re.search(r"paper registration|abstract registration|đăng ký (?:bài|tóm tắt)", text):
+                return "abstract" if "abstract" in text else "submission"
+            return name
+    return None
+
+
+def find_dates(line):
+    """Dates written in one line.
+
+    Parameters
+    ----------
+    line
+        Line dict from :class:`PageText`.
+
+    Returns
+    -------
+    A list of dicts ``{"text", "start", "end", "struck", "time", "tz"}``.
+    ``text`` holds the date and its time when one follows it.
+    """
+    text = line["text"]
+    found = []
+    for match in DATE_RE.finditer(text):
+        marks = [mark for char, mark in zip(text[match.start():match.end()], line["struck"][match.start():match.end()])
+                 if not char.isspace() and char not in ",."]
+        struck = bool(marks) and sum(marks) * 2 >= len(marks)
+        after = TIME_ZONE_RE.match(text[match.end():match.end() + 40])
+        value = match.group(0).strip()
+        zone = None
+        end = match.end()
+        if after:
+            if after.group("time"):
+                value = f"{value} {after.group('time').strip()}"
+            if after.group("tz"):
+                zone = re.sub(r"\s+", "", after.group("tz"))
+                zone = "AoE" if zone.lower() in ("aoe", "anywhereonearth") else zone.rstrip("hH")
+            if after.group("time") or after.group("tz"):
+                end = match.end() + after.end()
+        found.append({"text": value, "start": match.start(), "end": end, "struck": struck, "zone": zone})
+    return found
+
+
+def label_of(text, found):
+    """Line text without its dates, times, zones and bullets.
+
+    Parameters
+    ----------
+    text
+        Line text.
+    found
+        Dates of the line from :func:`find_dates`.
+
+    Returns
+    -------
+    The remaining words, stripped.
+    """
+    pieces, position = [], 0
+    for item in found:
+        pieces.append(text[position:item["start"]])
+        position = item["end"]
+    pieces.append(text[position:])
+    rest = " ".join(pieces)
+    rest = re.sub(r"\((?:[^()]*?)\)", " ", rest)
+    rest = re.sub(r"\b(?:extended|postponed|moved|firm|hard|closed|new|to|from|was|on|by|until|before|deadline extended)\b\s*$", " ", rest, flags=re.I)
+    rest = re.sub(r"\b(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?\b\.?,?", " ", rest, flags=re.I)
+    rest = re.sub(r"\s+", " ", rest)
+    return rest.strip(BULLETS + " .,;")
+
+
+def resolve_dates(text, found):
+    """Pick the current date of a line and the earlier dates it shows.
+
+    Parameters
+    ----------
+    text
+        Line text.
+    found
+        Dates of the line from :func:`find_dates`.
+
+    Returns
+    -------
+    A tuple ``(current, previous)`` where ``current`` is a date dict and
+    ``previous`` a list of date texts, or ``(None, [])`` when the line is
+    ambiguous (several dates and nothing that says which one holds).
+    """
+    if not found:
+        return None, []
+    current = []
+    previous = []
+    for item in found:
+        before = text[max(0, item["start"] - 30):item["start"]]
+        if item["struck"] or PREVIOUS_BEFORE_RE.search(before):
+            previous.append(item)
+        else:
+            current.append(item)
+    if not current:
+        # Every date is struck (for example a closed, extended deadline):
+        # the last one is the latest value the page shows.
+        return previous[-1], [item["text"] for item in previous[:-1]]
+    if len(current) == 1:
+        return current[0], [item["text"] for item in previous]
+    chosen = [item for item in current if CURRENT_BEFORE_RE.search(text[max(0, item["start"] - 30):item["start"]])]
+    if len(chosen) == 1:
+        others = [item for item in found if item is not chosen[0]]
+        return chosen[0], [item["text"] for item in others]
+    if EXTEND_RE.search(text):
+        return current[-1], [item["text"] for item in found if item is not current[-1]]
+    return None, []
+
+
+def is_place(text, countries):
+    """The text as a place when it ends with a country name.
+
+    Parameters
+    ----------
+    text
+        Candidate text such as ``Da Nang, Vietnam``.
+    countries
+        Folded country names, from :func:`country_names`.
+
+    Returns
+    -------
+    The cleaned place text, or ``None``.
+    """
+    value = re.sub(r"\s+", " ", (text or "")).strip(BULLETS + " .,;")
+    if not value or len(value) > 140 or "@" in value or "http" in value.lower():
+        return None
+    if NOT_PLACE_RE.search(value):
+        return None
+    parts = [part.strip(" .") for part in value.split(",") if part.strip(" .")]
+    if len(parts) < 2:
+        return None
+    if fold(parts[-1]) not in countries:
+        return None
+    if DATE_RE.search(value) or WHEN_RE.search(value):
+        return None
+    return value
+
+
+def city_tail(text):
+    """The place name at the end of a phrase.
+
+    A place found in running text can carry the words before it
+    ("Transportation in Quy Nhon", "welcoming the community to Ho Chi Minh
+    City"). When the phrase has a lower-case word, only the run of words after
+    the last one is kept.
+
+    Parameters
+    ----------
+    text
+        First part of a place, before the country.
+
+    Returns
+    -------
+    The place name, or the text unchanged when it has no lower-case word.
+    """
+    words = text.split()
+    lower = [index for index, word in enumerate(words) if word[:1].islower()]
+    if not lower or lower[-1] == len(words) - 1:
+        return text
+    return " ".join(words[lower[-1] + 1:])
+
+
+def country_names(path=COUNTRY_ALIASES):
+    """Folded country names known to the normalizer.
+
+    Parameters
+    ----------
+    path
+        Country alias file of the taxonomy.
+
+    Returns
+    -------
+    A set of folded names.
+    """
+    aliases = {}
+    if Path(path).exists():
+        aliases = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    names, _ = build_country_index(aliases)
+    return set(names)
+
+
+def title_pattern(acronym, year, name):
+    """Regular expression for lines that carry the event's title.
+
+    Parameters
+    ----------
+    acronym
+        Acronym of the edition.
+    year
+        Edition year.
+    name
+        Full name or ``None``.
+
+    Returns
+    -------
+    A function ``line_text -> bool``.
+    """
+    patterns = []
+    if acronym and year:
+        patterns.append(re.compile(rf"(?<![\w-]){re.escape(acronym)}\s*['’\-]?\s*(?:{year}|'{str(year)[2:]})(?!\d)", re.I))
+    core = None
+    if name:
+        core = fold(re.sub(r"\b(?:19|20)\d\d\b|\([^)]*\)|^\s*(?:the\s+)?\d+(?:st|nd|rd|th)\s+", " ", name))
+        core = re.sub(r"^(?:the|ieee|acm)\s+", "", core.strip()).strip()
+        if len(core) < 20:
+            core = None
+
+    def matches(text):
+        if any(pattern.search(text) for pattern in patterns):
+            return True
+        return bool(core) and core in fold(text)
+    return matches
+
+
+def _year_ok(text, year, allowed):
+    """Whether every year written in ``text`` is in ``allowed``.
+
+    Parameters
+    ----------
+    text
+        Date text.
+    year
+        Edition year, or ``None`` to accept anything.
+    allowed
+        Accepted offsets from the edition year.
+
+    Returns
+    -------
+    True when the date fits the edition.
+    """
+    if not year:
+        return True
+    years = [int(value) for value in re.findall(r"(?<!\d)((?:19|20)\d\d)(?!\d)", text)]
+    return bool(years) and all(value - year in allowed for value in years)
+
+
+def _when_candidate(text, year):
+    """An event date range written in ``text`` that fits the edition year."""
+    match = WHEN_RE.search(text)
+    if match and _year_ok(match.group(0), year, (0,)):
+        return match.group(0).strip()
+    return None
+
+
+def _full_range(text):
+    start, end = date_parser.parse_range(text)
+    return bool(start and end)
+
+
+def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
+    """Read important dates, event dates and place from one page.
+
+    Parameters
+    ----------
+    html_text
+        Page source.
+    acronym, year, name
+        Edition the page belongs to. They locate the title and reject dates
+        of other years: deadlines must be in the edition year or the year
+        before, event dates in the edition year.
+    countries
+        Folded country names, see :func:`country_names`.
+
+    Returns
+    -------
+    A dict with ``milestones`` (raw milestone dicts), ``when``, ``location``,
+    ``found`` (names of what was found), ``links`` and ``text`` (all
+    visible text, for year checks).
+    """
+    countries = countries if countries is not None else country_names()
+    parsed = page_text(html_text)
+    lines = parsed.lines
+    result = {"milestones": [], "when": None, "location": None, "venue": None, "found": [], "links": parsed.links,
+              "text": "\n".join(line["text"] for line in lines), "title": parsed.title.strip()}
+    deadline_years = (-1, 0) if year else None
+    by_type = {}
+    when_labelled = []
+
+    def add(mtype, label, found, text):
+        current, previous = resolve_dates(text, found)
+        if current is None:
+            return
+        if deadline_years and not _year_ok(current["text"], year, deadline_years):
+            return
+        if mtype in by_type:
+            return
+        previous = [value for value in previous if not deadline_years or _year_ok(value, year, (-1, 0))]
+        by_type[mtype] = milestone(mtype, label, current["text"], timezone_name=current["zone"] or section_zone[0],
+                                   previous=previous)
+
+    section_zone = [None]
+    # 1. Important dates blocks.
+    starts = [index for index, line in enumerate(lines) if len(line["text"]) <= 60 and SECTION_RE.match(line["text"])]
+    for start in starts:
+        rest = SECTION_RE.match(lines[start]["text"]).group("rest")
+        zone = ZONE_IN_TEXT_RE.search(rest or "")
+        section_zone[0] = re.sub(r"\s+", "", zone.group(1)) if zone else None
+        level = lines[start]["heading"]
+        block = []
+        for index in range(start + 1, min(len(lines), start + 1 + SECTION_LINES)):
+            heading = lines[index]["heading"]
+            if heading and (not level or heading <= level):
+                break
+            if SECTION_RE.match(lines[index]["text"]) and len(lines[index]["text"]) <= 60:
+                break
+            block.append(lines[index])
+        for position, line in enumerate(block):
+            found = find_dates(line)
+            when = _when_candidate(line["text"], year)
+            if not found and not when:
+                continue
+            label = label_of(line["text"], found)
+            if when and (CONFERENCE_LABEL_RE.match(label_of(line["text"].replace(when, " "), []))
+                         or CONFERENCE_SHORT_RE.match(label_of(line["text"].replace(when, " "), []))):
+                when_labelled.append(when)
+                continue
+            if CONFERENCE_LABEL_RE.match(label) or CONFERENCE_SHORT_RE.match(label):
+                current, _ = resolve_dates(line["text"], found)
+                if current and _year_ok(current["text"], year, (0,)):
+                    when_labelled.append(current["text"])
+                continue
+            mtype = milestone_type(label)
+            if mtype is None and not re.search(r"[^\W\d_]{3,}", label):
+                for neighbour in (position + 1, position - 1):
+                    if 0 <= neighbour < len(block) and not find_dates(block[neighbour]):
+                        candidate = block[neighbour]["text"].strip(BULLETS + " .")
+                        if len(candidate) <= 80 and milestone_type(candidate):
+                            label, mtype = candidate, milestone_type(candidate)
+                            break
+            if mtype:
+                add(mtype, label, found, line["text"])
+        section_zone[0] = None
+    if by_type:
+        result["found"].append("important_dates")
+    # 2. "Label: date" lines anywhere, only when no block gave anything.
+    if not by_type:
+        for line in lines:
+            if len(line["text"]) > 240:
+                continue
+            found = find_dates(line)
+            if not found:
+                continue
+            match = LABELLED_LINE_RE.match(line["text"][:found[0]["start"]])
+            if not match:
+                continue
+            label = match.group("label").strip(BULLETS + " .")
+            mtype = milestone_type(label)
+            if mtype:
+                add(mtype, label, found, line["text"])
+        if by_type:
+            result["found"].append("labelled_dates")
+    order = ("abstract", "submission", "notification", "camera_ready", "registration")
+    result["milestones"] = [by_type[key] for key in order if key in by_type]
+    # 3. Event dates on a labelled line.
+    for line in lines:
+        if when_labelled:
+            break
+        if len(line["text"]) > 200:
+            continue
+        when = _when_candidate(line["text"], year)
+        found = find_dates(line)
+        if not when and not found:
+            continue
+        cut = line["text"].find(when) if when else found[0]["start"]
+        head = line["text"][:cut]
+        if CONFERENCE_LABEL_RE.match(head.rstrip(" :：–-") + ":") or CONFERENCE_LABEL_RE.match(head):
+            if when:
+                when_labelled.append(when)
+            else:
+                current, _ = resolve_dates(line["text"], found)
+                if current and _year_ok(current["text"], year, (0,)):
+                    when_labelled.append(current["text"])
+    # 4. Event dates and place right after the title.
+    matches_title = title_pattern(acronym, year, name)
+    when_near, place_near = [], None
+    for index, line in enumerate(lines):
+        if not matches_title(line["text"]):
+            continue
+        for following in lines[index + 1:index + 4]:
+            text = following["text"]
+            when = _when_candidate(text, year)
+            rest = text.replace(when, " ") if when else text
+            # Inline elements can put the dates and the place on one line:
+            # "July 16–17, 2027 Da Nang, Vietnam".
+            if when and (len(when) >= 0.6 * len(text.strip(BULLETS + " .")) or is_place(rest, countries)):
+                when_near.append(when)
+            if place_near is None:
+                place_near = is_place(rest, countries)
+    if when_labelled:
+        result["when"] = when_labelled[0]
+        result["found"].append("when_labelled")
+    elif when_near:
+        full = [value for value in when_near if _full_range(value)]
+        result["when"] = (full or when_near)[0]
+        result["found"].append("when_title")
+    # 5. Place: next to the title, in a venue block, or "will be held at".
+    place, how = place_near, "place_title" if place_near else None
+    if not place:
+        for index, line in enumerate(lines):
+            match = VENUE_RE.match(line["text"]) if len(line["text"]) <= 160 else None
+            if not match:
+                continue
+            rest = match.group("rest").strip()
+            candidate = is_place(rest, countries) if rest else None
+            if not candidate and len(rest) <= 3:
+                for following in lines[index + 1:index + 3]:
+                    candidate = is_place(following["text"], countries)
+                    if candidate:
+                        break
+            if candidate:
+                place, how = candidate, "place_venue"
+                break
+    if not place:
+        for line in lines:
+            text = line["text"]
+            if len(text) > 600 or not (matches_title(text) or re.search(r"conference|symposium|hội\s+(?:nghị|thảo)", text, re.I)):
+                continue
+            match = HELD_RE.search(text)
+            if match:
+                candidate = is_place(match.group("place"), countries)
+                if candidate:
+                    place, how = candidate, "place_sentence"
+                    break
+    if place:
+        # The normalizer reads the first part of a location as the city, so a
+        # full venue address keeps only its last two parts ("Da Nang City,
+        # Vietnam"); the address as written goes to ``venue``.
+        parts = [part.strip() for part in re.sub(r"\([^)]*\)", " ", place).split(",") if part.strip()]
+        kept = parts[-2:] if len(parts) > 2 else parts
+        kept[0] = city_tail(kept[0])
+        result["location"] = ", ".join(kept)
+        result["venue"] = place
+        result["found"].append(how)
+    return result
+
+
+def same_site(left, right):
+    """Whether two URLs are on the same host, ignoring ``www.``."""
+    return bool(host_of(left)) and host_of(left) == host_of(right)
+
+
+def date_links(page_url, links, limit=MAX_FOLLOW):
+    """Links of the same site that may lead to important dates.
+
+    Parameters
+    ----------
+    page_url
+        Address of the page the links were read on.
+    links
+        ``(href, text)`` pairs from :class:`PageText`.
+    limit
+        Most links to return.
+
+    Returns
+    -------
+    Absolute URLs, best first: "important dates" before "dates" before
+    "call for papers" before "submission".
+    """
+    ranked = []
+    seen = {page_url.split("#")[0].rstrip("/")}
+    for href, text in links:
+        if not href or href.startswith("#") or SKIP_LINK_RE.search(href):
+            continue
+        url = urllib.parse.urljoin(page_url, href).split("#")[0]
+        if not url.startswith(("http://", "https://")) or not same_site(url, page_url):
+            continue
+        if url.rstrip("/") in seen:
+            continue
+        haystack = f"{text} {urllib.parse.unquote(urllib.parse.urlsplit(url).path)}"
+        if not DATE_LINK_RE.search(haystack):
+            continue
+        low = haystack.lower()
+        if re.search(r"important[\s_-]*dates?|key[\s_-]*dates|thời[\s_-]*hạn|mốc", low):
+            score = 0
+        elif re.search(r"\bdates?\b|deadline", low):
+            score = 1
+        elif re.search(r"call[\s_-]*for[\s_-]*papers?|\bcfp\b", low):
+            score = 2
+        else:
+            score = 3
+        seen.add(url.rstrip("/"))
+        ranked.append((score, len(ranked), url))
+    return [url for _, _, url in sorted(ranked)[:limit]]
+
+
+def is_submission_host(url):
+    """Whether a URL is on a submission system or an aggregator."""
+    host = host_of(url)
+    if not host:
+        return True
+    return any(host == item or host.endswith("." + item) for item in SUBMISSION_HOSTS)
+
+
+def read_site(client, url, acronym, year, name, countries, budget):
+    """Download a homepage, and up to two date pages, and extract from them.
+
+    Parameters
+    ----------
+    client
+        :class:`PoliteClient` or a test double with ``get``.
+    url
+        Homepage address.
+    acronym, year, name
+        Edition the site belongs to.
+    countries
+        Folded country names.
+    budget
+        Function returning False once the request cap is reached.
+
+    Returns
+    -------
+    A dict with ``status`` (of the homepage), ``pages`` (list of
+    ``{url, status}``), ``source_url``, ``milestones``, ``when``,
+    ``location``, ``found`` and ``text`` (visible text of the homepage), or
+    ``None`` when the cap stopped it before any download.
+    """
+    if not budget():
+        return None
+    response = client.get(url)
+    pages = [{"url": url, "status": response.status}]
+    result = {"status": response.status, "pages": pages, "source_url": url, "milestones": [], "when": None,
+              "location": None, "venue": None, "found": [], "text": ""}
+    if not response.ok:
+        return result
+    first = extract_page(response.text, acronym, year, name, countries)
+    result.update({key: first[key] for key in ("milestones", "when", "location", "venue", "text")})
+    result["found"] = list(first["found"])
+    if not first["milestones"]:
+        for link in date_links(url, first["links"]):
+            if not budget():
+                break
+            answer = client.get(link)
+            pages.append({"url": link, "status": answer.status})
+            if not answer.ok:
+                continue
+            more = extract_page(answer.text, acronym, year, name, countries)
+            if more["milestones"] and not result["milestones"]:
+                result["milestones"] = more["milestones"]
+                result["source_url"] = link
+                result["found"] += [item for item in more["found"] if item in ("important_dates", "labelled_dates")]
+            if not result["location"] and more["location"]:
+                result["venue"] = more["venue"]
+            for key in ("when", "location"):
+                if not result[key] and more[key]:
+                    result[key] = more[key]
+                    result["found"] += [item for item in more["found"] if item.startswith(key[:4]) or
+                                        (key == "location" and item.startswith("place"))]
+            if result["milestones"]:
+                break
+    result["found"] = sorted(set(result["found"]))
+    return result
+
+
+def load_editions(folder=EDITIONS_DIR):
+    """Published editions, one dict per ``editions/<id>.json`` file."""
+    editions = []
+    for path in sorted(Path(folder).glob("*.json")):
+        try:
+            editions.append(json.loads(path.read_text(encoding="utf-8")))
+        except ValueError:
+            continue
+    return editions
+
+
+def missing_parts(edition):
+    """What an edition lacks that an official page could give.
+
+    Parameters
+    ----------
+    edition
+        Edition dict from ``data/public/editions``.
+
+    Returns
+    -------
+    A list among ``submission``, ``dates``, ``country`` and ``confirmed``.
+    """
+    milestones = edition.get("milestones") or []
+    main = [item for item in milestones if (item.get("track") or "main") == "main"]
+    missing = []
+    if not any(item.get("type") == "submission" and item.get("at") for item in main):
+        missing.append("submission")
+    if not edition.get("start") or not edition.get("end"):
+        missing.append("dates")
+    country = edition.get("country") or {}
+    if not country.get("value") or country.get("status") not in ("resolved", None):
+        missing.append("country")
+    if main and all(item.get("status") == "tentative" or item.get("time_assumed") for item in main):
+        missing.append("confirmed")
+    return missing
+
+
+def select_editions(editions, today):
+    """Editions worth a visit to their homepage, most useful first.
+
+    Parameters
+    ----------
+    editions
+        Edition dicts.
+    today
+        :class:`datetime.date` of the run.
+
+    Returns
+    -------
+    A list of ``(edition, missing)`` pairs. Editions that lack a submission
+    deadline come first, then by start date.
+    """
+    chosen = []
+    for edition in editions:
+        if any("test" in str(flag) for flag in edition.get("flags") or []):
+            continue
+        start = edition.get("start")
+        if start and start < today.isoformat():
+            continue
+        homepage = edition.get("homepage")
+        if not homepage or not str(homepage).startswith(("http://", "https://")) or is_submission_host(homepage):
+            continue
+        missing = missing_parts(edition)
+        if missing:
+            chosen.append((edition, missing))
+    chosen.sort(key=lambda pair: ("submission" not in pair[1], pair[0].get("start") or "9999", pair[0].get("id") or ""))
+    return chosen
+
+
+def load_series(path=SERIES_FILE):
+    """Vietnam series from the config file."""
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or []
+
+
+def mentions_edition(text, acronym, year):
+    """Whether a page names the edition, as ``ACRONYM 2027`` or ``ACRONYM'2027``."""
+    return bool(re.search(rf"(?<![\w-]){re.escape(acronym)}\s*['’\-]?\s*{year}(?!\d)", text or "", re.I))
+
+
+def series_targets(series, today):
+    """Pages to read for the Vietnam series.
+
+    Parameters
+    ----------
+    series
+        Entries of ``vietnam_series.yaml``.
+    today
+        Date of the run.
+
+    Returns
+    -------
+    A list of dicts ``{series, url, years}``: a template gives one target per
+    year (current and next), a stable homepage one target with both years.
+    """
+    years = [today.year, today.year + 1]
+    targets = []
+    for entry in series:
+        if entry.get("url_template"):
+            for year in years:
+                targets.append({"series": entry, "url": entry["url_template"].format(year=year), "years": [year]})
+        elif entry.get("homepage"):
+            targets.append({"series": entry, "url": entry["homepage"], "years": list(years)})
+    return targets
+
+
+def series_record(target, result, fetched_at):
+    """Raw record for a Vietnam series page, or ``None``.
+
+    Parameters
+    ----------
+    target
+        Target from :func:`series_targets`.
+    result
+        Output of :func:`read_site` for the target's year.
+    fetched_at
+        ISO time of the run.
+
+    Returns
+    -------
+    A ``cfp.raw/1`` dict.
+    """
+    entry = target["series"]
+    year = target["year"]
+    return raw_record(
+        SOURCE, f"{entry['slug']}-{year}", fetched_at,
+        source_url=result["source_url"], title=f"{entry['acronym']} {year}", acronym=entry["acronym"], year=year,
+        name=entry.get("name"), kind="conference", location=result["location"], country="Vietnam",
+        when=result["when"], homepage=target["url"], milestones=result["milestones"],
+        topics=list(entry.get("topics") or []),
+        extra={"series": entry["slug"], "series_kind": entry.get("kind"), "organiser": entry.get("organiser"),
+               "venue": result.get("venue"), "pages_read": result["pages"], "found": result["found"]},
+    )
+
+
+def edition_record(edition, result, fetched_at):
+    """Raw record that fills gaps of a published edition.
+
+    Parameters
+    ----------
+    edition
+        Edition dict.
+    result
+        Output of :func:`read_site`.
+    fetched_at
+        ISO time of the run.
+
+    Returns
+    -------
+    A ``cfp.raw/1`` dict.
+    """
+    return raw_record(
+        SOURCE, edition["id"], fetched_at,
+        source_url=result["source_url"], acronym=edition.get("acronym"), year=edition.get("year"),
+        name=edition.get("name"), location=result["location"], when=result["when"],
+        homepage=edition.get("homepage"), milestones=result["milestones"],
+        extra={"edition_id": edition["id"], "venue": result.get("venue"), "pages_read": result["pages"],
+               "found": result["found"]},
+    )
+
+
+def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_REQUESTS, limit=None, log=print):
+    """Fetch every target and build the raw records.
+
+    Parameters
+    ----------
+    client
+        :class:`PoliteClient`.
+    today
+        Date of the run.
+    editions
+        Published edition dicts.
+    series
+        Vietnam series entries.
+    fetched_at
+        ISO time written into the records.
+    max_requests
+        Cap on network requests (robots.txt included).
+    limit
+        Most sites to visit, for test runs.
+    log
+        Function that prints one run log line.
+
+    Returns
+    -------
+    A tuple ``(records, visits)``. ``visits`` lists ``{target, url, status,
+    found}`` for the run log.
+    """
+    records, visits = [], []
+    count = [0]
+
+    def budget():
+        return len(client.log) < max_requests and (limit is None or count[0] <= limit)
+
+    countries = country_names()
+    done_ids = set()
+    # B. Vietnam series first: few requests, and their records take
+    # precedence over the gap filling of the same edition.
+    for target in series_targets(series, today):
+        entry = target["series"]
+        count[0] += 1
+        if limit is not None and count[0] > limit:
+            break
+        result = read_site(client, target["url"], entry["acronym"], max(target["years"]), entry.get("name"),
+                           countries, budget)
+        if result is None:
+            log(f"stop: request cap reached before {target['url']}")
+            break
+        if result["status"] not in (200, 304):
+            visits.append({"target": entry["slug"], "url": target["url"], "status": result["status"], "found": []})
+            log(f"{entry['slug']}: {target['url']} -> HTTP {result['status']}")
+            continue
+        if len(target["years"]) == 1:
+            year = target["years"][0]
+            mentioned = [year] if str(year) in result["text"] else []
+        else:
+            mentioned = [year for year in target["years"] if mentions_edition(result["text"], entry["acronym"], year)]
+            mentioned = mentioned[-1:]
+        if not mentioned:
+            visits.append({"target": entry["slug"], "url": target["url"], "status": result["status"],
+                           "found": ["year_not_mentioned"]})
+            log(f"{entry['slug']}: {target['url']} -> HTTP {result['status']}, no edition of {target['years']} named")
+            continue
+        year = mentioned[0]
+        if year != max(target["years"]):
+            result = read_site(client, target["url"], entry["acronym"], year, entry.get("name"), countries, budget) or result
+        source_id = f"{entry['slug']}-{year}"
+        record = series_record(dict(target, year=year), result, fetched_at)
+        records.append(record)
+        done_ids.add(f"{record['acronym']}-{year}".lower())
+        visits.append({"target": source_id, "url": target["url"], "status": result["status"], "found": result["found"]})
+        log(f"{source_id}: {target['url']} -> HTTP {result['status']}, found {', '.join(result['found']) or 'nothing'}")
+    # A. Gap filling of published editions.
+    for edition, missing in select_editions(editions, today):
+        if f"{edition.get('acronym')}-{edition.get('year')}".lower() in done_ids:
+            continue
+        count[0] += 1
+        if limit is not None and count[0] > limit:
+            break
+        result = read_site(client, edition["homepage"], edition.get("acronym"), edition.get("year"),
+                           edition.get("name"), countries, budget)
+        if result is None:
+            log(f"stop: request cap reached before {edition['id']}")
+            break
+        visits.append({"target": edition["id"], "url": edition["homepage"], "status": result["status"],
+                       "found": result["found"], "missing": missing})
+        statuses = ", ".join(f"{page['status']}" for page in result["pages"])
+        log(f"{edition['id']}: {edition['homepage']} -> HTTP {statuses}; missing {', '.join(missing)}; "
+            f"found {', '.join(result['found']) or 'nothing'}")
+        if result["milestones"] or result["when"] or result["location"]:
+            records.append(edition_record(edition, result, fetched_at))
+    return records, visits
+
+
+def main(argv=None):
+    """Command line entry point.
+
+    Parameters
+    ----------
+    argv
+        Arguments, defaults to ``sys.argv[1:]``.
+
+    Returns
+    -------
+    Process exit code: 0 when at least one site answered, 1 when every
+    request failed or was refused.
+    """
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = parser.add_subparsers(dest="command", required=True)
+    fetch = sub.add_parser("fetch", help="download official pages and write raw records")
+    fetch.add_argument("--limit", type=int, default=None, help="most sites to visit")
+    fetch.add_argument("--max-requests", type=int, default=DEFAULT_MAX_REQUESTS, help="cap on network requests")
+    fetch.add_argument("--editions", default=str(EDITIONS_DIR), help="folder of published editions")
+    fetch.add_argument("--series", default=str(SERIES_FILE), help="Vietnam series file")
+    fetch.add_argument("--no-series", action="store_true", help="skip the Vietnam series")
+    fetch.add_argument("--no-editions", action="store_true", help="skip the gap filling of editions")
+    args = parser.parse_args(argv)
+    client = PoliteClient(min_delay=3.0, max_age=timedelta(days=6), timeout=40, retries=1)
+    today = datetime.now(timezone.utc).date()
+    fetched_at = now_iso()
+    editions = [] if args.no_editions else load_editions(args.editions)
+    series = [] if args.no_series else load_series(args.series)
+    records, visits = run(client, today, editions, series, fetched_at, args.max_requests, args.limit)
+    target = OUT_DIR / f"{today.isoformat()}.jsonl"
+    write_jsonl(records, target)
+    run_log = OUT_DIR / "runs" / f"{today.isoformat()}.json"
+    run_log.parent.mkdir(parents=True, exist_ok=True)
+    run_log.write_text(json.dumps({"fetched_at": fetched_at, "status_counts": client.summary(), "visits": visits},
+                                  ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    summary = client.summary()
+    print(f"sites visited: {len(visits)}, records: {len(records)}, requests: {len(client.log)}, "
+          f"status counts: {json.dumps(summary, sort_keys=True)}")
+    print(f"wrote {target.relative_to(ROOT)}")
+    answered = any(visit["status"] in (200, 304) for visit in visits)
+    if visits and not answered:
+        print("no site answered", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

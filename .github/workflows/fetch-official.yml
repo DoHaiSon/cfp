@@ -1,0 +1,66 @@
+name: Fetch official pages
+
+# Reads the homepages of upcoming editions that miss deadlines, event dates or
+# a place, and the edition pages of the conference series held in Vietnam
+# (pipeline/adapters/config/vietnam_series.yaml). Runs after the other
+# fetchers so that it works on the latest published editions. At most 200
+# requests per run, 3 s between two requests to one host, pages cached 6 days.
+on:
+  schedule:
+    - cron: "7 4 * * *"
+  workflow_dispatch:
+    inputs:
+      max_requests:
+        description: "Cap on network requests"
+        required: false
+        default: "200"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # The repository uses SHA-256 object ids, which actions/checkout cannot
+      # fetch, so the clone is done with plain git.
+      - name: Check out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r pipeline/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: data/cache/http
+          key: http-official-${{ github.run_id }}
+          restore-keys: http-official-
+      - name: Fetch official pages
+        timeout-minutes: 45
+        run: python -m pipeline.adapters.official_pages fetch --max-requests "${{ github.event.inputs.max_requests || '200' }}"
+      - name: Commit
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/official
+          if git diff --cached --quiet; then echo "No change"; echo "committed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "data: official pages $(date -u +%F)"
+          git pull --rebase --autostash
+          git push
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+      - name: Start normalization
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/normalize.yml/dispatches" -f ref=master
