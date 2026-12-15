@@ -921,17 +921,6 @@
       }
     ]
   },
-  "emnlp-2026": {
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T17:07:10Z",
-        "kind": "source_change",
-        "new": "2026-08-03T11:59:00+00:00",
-        "old": "2026-07-10T23:59:59-12:00",
-        "source": "openreview"
-      }
-    ]
-  },
   "esann-2025": {
     "main/submission": [
       {
@@ -1815,17 +1804,6 @@
         "kind": "extended",
         "new": "2027-01-16T11:59:00+00:00",
         "old": "2026-12-24T11:59:00+00:00",
-        "source": "openreview"
-      }
-    ]
-  },
-  "naacl-2027": {
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T17:07:10Z",
-        "kind": "source_change",
-        "new": "2026-12-24T11:59:00+00:00",
-        "old": "2026-10-12T23:59:59-12:00",
         "source": "openreview"
       }
     ]
