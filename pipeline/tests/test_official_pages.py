@@ -624,3 +624,19 @@ def test_review_rounds_reach_the_record_extra():
     result = {"dropped": [], "review_rounds": [{"at": "Mar 28, 2027", "type": "notification"}]}
     assert official.dropped_extra(result) == {"review_rounds": result["review_rounds"]}
     assert official.dropped_extra({"dropped": [], "review_rounds": []}) == {}
+
+
+def test_review_round_replaces_a_main_date_out_of_order(countries):
+    # I2MTC 2027: a stray "Accept/Reject Notification" before the paper
+    # deadline breaks the order and is left out; the "1st Round
+    # Notification" then is the notification.
+    html = _dates_list([
+        ("Nov 15, 2026", "Accept/Reject Notification"),
+        ("Dec 18, 2026", "Paper submission deadline"),
+        ("Jan 22, 2027", "1st Round Notification"),
+        ("Mar 19, 2027", "Final paper submission"),
+    ])
+    result = official.extract_page(html, "I2MTC", 2027, None, countries)
+    assert ("main", "notification", "Jan 22, 2027") in tracked(result["milestones"])
+    assert [item["at"] for item in result["dropped"]] == ["Nov 15, 2026"]
+    assert result["review_rounds"] == []
