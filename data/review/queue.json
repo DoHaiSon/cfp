@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T18:24:01Z",
+  "generated_at": "2026-12-15T18:26:01Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -22,7 +22,7 @@
       "id": "8c7333cebd3d",
       "kind": "country_ambiguous",
       "location": "Lucca, Tuscany",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ecir-2025\n  country:   # CA, IT\n  city: Lucca",
       "refs": [
         "aideadlines:ecir25",
@@ -57,7 +57,7 @@
       "id": "2679f5e1582d",
       "kind": "country_ambiguous",
       "location": "Bogota, Colombia and Tianjin, China (Hybrid)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icvrv-2025\n  country:   # CN, CO\n  city: Bogota",
       "refs": [
         "ccfddl:icvrv25"
@@ -1488,7 +1488,7 @@
       "edition_id": "aaai-8120-2027",
       "id": "70c14674b7f2",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: aaai-8120-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:AAAI.org/2027/Bridge/StreamingCL"
@@ -1530,7 +1530,7 @@
       "edition_id": "aics-2027",
       "id": "2261fbbf823d",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: aics-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:AAAI.org/2027/Workshop/AICS"
@@ -1677,7 +1677,7 @@
       "edition_id": "dai-708a-2027",
       "id": "c0b4959b0e21",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: dai-708a-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:AAAI.org/2027/Workshop/DAI"
@@ -1719,7 +1719,7 @@
       "edition_id": "eacl-37e4-2027",
       "id": "b2f47f2343a3",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: eacl-37e4-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:eacl.org/EACL/2027/INFW"
@@ -1887,7 +1887,7 @@
       "edition_id": "midl-2027-92ac",
       "id": "690adc229b04",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: midl-2027-92ac\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:MIDL.io/2027/Clinical_Translation_and_Validation"
@@ -1908,7 +1908,7 @@
       "edition_id": "naacl-c4ea-2027",
       "id": "32e744a7f3b3",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: naacl-c4ea-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "openreview:aclweb.org/NAACL/2027/SRW"
@@ -6343,7 +6343,7 @@
       "edition_id": "sec-1fbe-2025",
       "id": "c5fc00a618ff",
       "kind": "publisher_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: sec-1fbe-2025\n  publisher: IEEE",
       "refs": [
         "ccfddl:sec2025"
@@ -6354,7 +6354,7 @@
       "edition_id": "sec-1fbe-2026",
       "id": "86373818065b",
       "kind": "publisher_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: sec-1fbe-2026\n  publisher: IEEE",
       "refs": [
         "ccfddl:sec2026"
@@ -6397,7 +6397,7 @@
     {
       "id": "d2f1973da623",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: aaai-8120\n  ranking:\n    ICORE2026: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2023: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2021: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2020: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2018: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2017: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2014: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2013: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    CORE2008: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none\n    ERA2010: {acronym: \"AAAI\", title: \"National Conference of the American Association for Artificial Intelligence\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -6673,7 +6673,7 @@
     {
       "id": "bef29c993e08",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: aitc-d90a\n  ranking:\n    CORE2018: {acronym: \"AITC\", title: \"Advances in the Theory of Computing\"}\n    # or: none\n    CORE2017: {acronym: \"AITC\", title: \"Advances in the Theory of Computing\"}\n    # or: none\n    CORE2014: {acronym: \"AITC\", title: \"Advances in the Theory of Computing\"}\n    # or: none\n    CORE2013: {acronym: \"AITC\", title: \"Advances in the Theory of Computing\"}\n    # or: none\n    ERA2010: {acronym: \"AITC\", title: \"Advances in the Theory of Computing\"}\n    # or: none",
       "ranking_sources": [
         "CORE2018",
@@ -7063,7 +7063,7 @@
     {
       "id": "b0fda2c70872",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: ccs-299e\n  ranking:\n    ICORE2026: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    CORE2023: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    CORE2021: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    CORE2020: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    CORE2018: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    CORE2017: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    CORE2014: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    CORE2013: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    CORE2008: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none\n    ERA2010: {acronym: \"CCS\", title: \"ACM Conference on Computer and Communications Security\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -7195,7 +7195,7 @@
     {
       "id": "909c3fe400ab",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: coling-49f5\n  ranking:\n    ICORE2026: {acronym: \"COLING\", title: \"International Conference on Computational Linguistics\"}\n    # or: none\n    CORE2023: {acronym: \"COLING\", title: \"International Conference on Computational Linguistics\"}\n    # or: none\n    CORE2021: {acronym: \"COLING\", title: \"International Conference on Computational Linguistics\"}\n    # or: none\n    CORE2020: {acronym: \"COLING\", title: \"International Conference on Computational Linguistics\"}\n    # or: none\n    CORE2018: {acronym: \"COLING\", title: \"International Conference on Computational Linguistics\"}\n    # or: none\n    CORE2017: {acronym: \"COLING\", title: \"International Conference on Computational Linguistics\"}\n    # or: none\n    CORE2014: {acronym: \"COLING\", title: \"International Conference on Computational Linguistics\"}\n    # or: none\n    CORE2013: {acronym: \"COLING\", title: \"International Conference on Computational Linguistics\"}\n    # or: none\n    CORE2008: {acronym: \"COLING\", title: \"International Conference on Computational Linguistics\"}\n    # or: none\n    ERA2010: {acronym: \"COLING\", title: \"International Conference on Computational Linguistics\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -7633,7 +7633,7 @@
     {
       "id": "9d03555e0f1e",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: eacl-37e4\n  ranking:\n    ICORE2026: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2023: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2021: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2020: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2018: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2017: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2014: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2013: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    CORE2008: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none\n    ERA2010: {acronym: \"EACL\", title: \"European Association for Computational Linguistics\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -8005,7 +8005,7 @@
     {
       "id": "737bb2610d77",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: fse-f39d\n  ranking:\n    CORE2008: {acronym: \"FSE\", title: \"ACM International Conference on the Foundations of Software Engineering (was ESEC/FSE, changed 2024; duplicate previously listed as ESEC, removed from DB)\"}\n    # or: none",
       "ranking_sources": [
         "CORE2008"
@@ -8221,7 +8221,7 @@
     {
       "id": "8b415ee98391",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: iccci-f0f6\n  ranking:\n    ICORE2026: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2023: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2021: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2020: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2018: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2017: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2014: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2013: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    ERA2010: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -8773,7 +8773,7 @@
     {
       "id": "36c5c6a03f79",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: icse-0c1f\n  ranking:\n    ICORE2026: {acronym: \"ICSE\", title: \"International Conference on Software Engineering\"}\n    # or: none\n    CORE2023: {acronym: \"ICSE\", title: \"International Conference on Software Engineering\"}\n    # or: none\n    CORE2021: {acronym: \"ICSE\", title: \"International Conference on Software Engineering\"}\n    # or: none\n    CORE2020: {acronym: \"ICSE\", title: \"International Conference on Software Engineering\"}\n    # or: none\n    CORE2018: {acronym: \"ICSE\", title: \"International Conference on Software Engineering\"}\n    # or: none\n    CORE2017: {acronym: \"ICSE\", title: \"International Conference on Software Engineering\"}\n    # or: none\n    CORE2014: {acronym: \"ICSE\", title: \"International Conference on Software Engineering\"}\n    # or: none\n    CORE2013: {acronym: \"ICSE\", title: \"International Conference on Software Engineering\"}\n    # or: none\n    CORE2008: {acronym: \"ICSE\", title: \"International Conference on Software Engineering\"}\n    # or: none\n    ERA2010: {acronym: \"ICSE\", title: \"International Conference on Software Engineering\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -9307,7 +9307,7 @@
     {
       "id": "7cf67b13e4a1",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: ispr-069f\n  ranking:\n    ICORE2026: {acronym: \"ISPR\", title: \"Annual International Workshop on Presence\"}\n    # or: none\n    CORE2023: {acronym: \"ISPR\", title: \"Annual International Workshop on Presence\"}\n    # or: none\n    CORE2021: {acronym: \"ISPR\", title: \"Annual International Workshop on Presence\"}\n    # or: none\n    CORE2020: {acronym: \"ISPR\", title: \"Annual International Workshop on Presence\"}\n    # or: none\n    CORE2018: {acronym: \"ISPR\", title: \"Annual International Workshop on Presence\"}\n    # or: none\n    CORE2017: {acronym: \"ISPR\", title: \"Annual International Workshop on Presence\"}\n    # or: none\n    CORE2014: {acronym: \"ISPR\", title: \"Annual International Workshop on Presence\"}\n    # or: none\n    CORE2013: {acronym: \"ISPR\", title: \"Annual International Workshop on Presence\"}\n    # or: none\n    ERA2010: {acronym: \"ISPR\", title: \"Annual International Workshop on Presence\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -9511,7 +9511,7 @@
     {
       "id": "5d976b69e81e",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: miccai-1369\n  ranking:\n    ICORE2026: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2023: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2021: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2020: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2018: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2017: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2014: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2013: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    ERA2010: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -9631,7 +9631,7 @@
     {
       "id": "85f5aa80734f",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: miccai-242a\n  ranking:\n    ICORE2026: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2023: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2021: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2020: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2018: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2017: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2014: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2013: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    ERA2010: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -9751,7 +9751,7 @@
     {
       "id": "67d3373d81c4",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: miccai-4095\n  ranking:\n    ICORE2026: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2023: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2021: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2020: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2018: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2017: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2014: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2013: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    ERA2010: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -9871,7 +9871,7 @@
     {
       "id": "8860add83908",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: miccai-5ba7\n  ranking:\n    ICORE2026: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2023: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2021: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2020: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2018: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2017: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2014: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    CORE2013: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none\n    ERA2010: {acronym: \"MICCAI\", title: \"Medical Image Computing and Computer-Assisted Intervention\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -10075,7 +10075,7 @@
     {
       "id": "b8d8cddebc45",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: naacl-c4ea\n  ranking:\n    ICORE2026: {acronym: \"NAACL\", title: \"North American Association for Computational Linguistics\"}\n    # or: none\n    CORE2023: {acronym: \"NAACL\", title: \"North American Association for Computational Linguistics\"}\n    # or: none\n    CORE2021: {acronym: \"NAACL\", title: \"North American Association for Computational Linguistics\"}\n    # or: none\n    CORE2020: {acronym: \"NAACL\", title: \"North American Association for Computational Linguistics\"}\n    # or: none\n    CORE2018: {acronym: \"NAACL\", title: \"North American Association for Computational Linguistics\"}\n    # or: none\n    CORE2017: {acronym: \"NAACL\", title: \"North American Association for Computational Linguistics\"}\n    # or: none\n    CORE2014: {acronym: \"NAACL\", title: \"North American Association for Computational Linguistics\"}\n    # or: none\n    CORE2013: {acronym: \"NAACL\", title: \"North American Association for Computational Linguistics\"}\n    # or: none\n    CORE2008: {acronym: \"NAACL\", title: \"North American Association for Computational Linguistics\"}\n    # or: none\n    ERA2010: {acronym: \"NAACL\", title: \"North American Association for Computational Linguistics\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -10339,7 +10339,7 @@
     {
       "id": "5e20c0ec2860",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: sas-ce8c\n  ranking:\n    ICORE2026: {acronym: \"SAS\", title: \"Static Analysis Symposium\"}\n    # or: none\n    CORE2023: {acronym: \"SAS\", title: \"Static Analysis Symposium\"}\n    # or: none\n    CORE2021: {acronym: \"SAS\", title: \"Static Analysis Symposium\"}\n    # or: none\n    CORE2020: {acronym: \"SAS\", title: \"Static Analysis Symposium\"}\n    # or: none\n    CORE2018: {acronym: \"SAS\", title: \"Static Analysis Symposium\"}\n    # or: none\n    CORE2017: {acronym: \"SAS\", title: \"Static Analysis Symposium\"}\n    # or: none\n    CORE2014: {acronym: \"SAS\", title: \"Static Analysis Symposium\"}\n    # or: none\n    CORE2013: {acronym: \"SAS\", title: \"Static Analysis Symposium\"}\n    # or: none\n    CORE2008: {acronym: \"SAS\", title: \"Static Analysis Symposium\"}\n    # or: none\n    ERA2010: {acronym: \"SAS\", title: \"Static Analysis Symposium\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -10471,7 +10471,7 @@
     {
       "id": "dcd01f08c7cf",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: sec-1fbe\n  ranking:\n    CORE2020: {acronym: \"IFIP SEC\", title: \"IFIP Information Security & Privacy Conference\"}\n    # or: none\n    CORE2018: {acronym: \"IFIP SEC\", title: \"IFIP Information Security & Privacy Conference\"}\n    # or: none\n    CORE2017: {acronym: \"IFIP SEC\", title: \"IFIP Information Security & Privacy Conference\"}\n    # or: none\n    CORE2014: {acronym: \"IFIP SEC\", title: \"IFIP Information Security & Privacy Conference\"}\n    # or: none\n    CORE2013: {acronym: \"IFIP SEC\", title: \"IFIP Information Security & Privacy Conference\"}\n    # or: none\n    ERA2010: {acronym: \"IFIP SEC\", title: \"IFIP Information Security & Privacy Conference\"}\n    # or: none",
       "ranking_sources": [
         "CORE2020",
@@ -14953,7 +14953,7 @@
       "id": "61557d149305",
       "kind": "topics_unknown",
       "name": "International FrameNet Workshop 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: eacl-37e4-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:eacl.org/EACL/2027/INFW"
@@ -14979,7 +14979,7 @@
       "id": "e9199eec1591",
       "kind": "topics_unknown",
       "name": "WiMob - eHPWAS'26 - last call - firm extended deadline July 31",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ehpwas-e63c-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "wikicfp:200028"
@@ -15351,7 +15351,7 @@
       "id": "7cf8e75eddf5",
       "kind": "topics_unknown",
       "name": "Special Session on Critical Systems and Infrastructure, IEEE International Symposium on Systems Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: isse-f9a8-2021\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "wikicfp:133365"
@@ -15421,7 +15421,7 @@
       "id": "7c9ec4ddf3b1",
       "kind": "topics_unknown",
       "name": "SynthOCT Challenge 2026",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: miccai-1369-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:MICCAI.org/2026/Challenge/SynthOCT"
@@ -15434,7 +15434,7 @@
       "id": "c7020055c164",
       "kind": "topics_unknown",
       "name": "NAACL Student Research Workshop",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: naacl-c4ea-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:aclweb.org/NAACL/2027/SRW"

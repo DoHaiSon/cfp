@@ -1,4 +1,4 @@
-# Data quality (2026-12-15T18:24:01Z)
+# Data quality (2026-12-15T18:26:01Z)
 
 | Metric | Value | Warning when |
 |---|---|---|
@@ -15,6 +15,6 @@
 | Editions with flags | 140 |
 | Records not parsed (in queue) | 0 |
 | Review queue entries | 862 |
-| New review entries | 31 |
+| New review entries | 0 |
 | City table | geonames |
 | Ranking tables loaded | CORE2008, CORE2013, CORE2014, CORE2017, CORE2018, CORE2020, CORE2021, CORE2023, ERA2010, ICORE2026 |
