@@ -1,0 +1,87 @@
+"""Tests for the polite HTTP client used by the source fetchers."""
+
+import io
+import urllib.error
+from email.message import Message
+
+from pipeline.adapters.http import PoliteClient, USER_AGENT, milestone, raw_record
+
+
+class FakeAnswer:
+    """Minimal stand-in for an ``urlopen`` answer."""
+
+    def __init__(self, body, status=200, headers=None):
+        self.status = status
+        self.headers = Message()
+        for key, value in (headers or {}).items():
+            self.headers[key] = value
+        self.headers["Content-Type"] = "text/plain; charset=utf-8"
+        self._body = body.encode("utf-8")
+
+    def read(self):
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+
+def make_opener(pages, seen):
+    """Opener that answers from a dict ``{url: (status, body, headers)}``."""
+
+    def opener(request, timeout):
+        seen.append((request.full_url, dict(request.header_items())))
+        status, body, headers = pages.get(request.full_url, (404, "", {}))
+        if status >= 400 or status == 304:
+            message = Message()
+            raise urllib.error.HTTPError(request.full_url, status, "x", message, io.BytesIO(b""))
+        return FakeAnswer(body, status, headers)
+
+    return opener
+
+
+def test_robots_disallow_and_crawl_delay(tmp_path):
+    pages = {
+        "https://a.test/robots.txt": (200, "User-agent: *\nDisallow: /private\nCrawl-delay: 5\n", {}),
+        "https://a.test/one": (200, "one", {}),
+        "https://a.test/two": (200, "two", {}),
+    }
+    seen, waits = [], []
+    client = PoliteClient(cache_dir=None, min_delay=1, sleep=waits.append, opener=make_opener(pages, seen))
+    assert client.get("https://a.test/private/x").status == -1
+    assert client.get("https://a.test/one").text == "one"
+    assert client.get("https://a.test/two").text == "two"
+    assert waits and max(waits) > 4
+    assert all(headers.get("User-agent") == USER_AGENT for _, headers in seen)
+
+
+def test_cache_and_conditional_request(tmp_path):
+    pages = {
+        "https://b.test/robots.txt": (404, "", {}),
+        "https://b.test/feed": (200, "body", {"ETag": '"v1"'}),
+    }
+    seen = []
+    client = PoliteClient(cache_dir=tmp_path, min_delay=0, sleep=lambda s: None, opener=make_opener(pages, seen))
+    assert client.get("https://b.test/feed").text == "body"
+    assert client.get("https://b.test/feed").from_cache
+    pages["https://b.test/feed"] = (304, "", {})
+    again = client.get("https://b.test/feed", max_age=__import__("datetime").timedelta(0))
+    assert again.ok and again.text == "body"
+    assert seen[-1][1].get("If-none-match") == '"v1"'
+
+
+def test_no_retry_on_403(tmp_path):
+    pages = {"https://c.test/robots.txt": (404, "", {}), "https://c.test/x": (403, "", {})}
+    seen = []
+    client = PoliteClient(cache_dir=None, min_delay=0, sleep=lambda s: None, opener=make_opener(pages, seen))
+    assert client.get("https://c.test/x").status == 403
+    assert sum(1 for url, _ in seen if url.endswith("/x")) == 1
+
+
+def test_raw_record_shape():
+    record = raw_record("wikicfp", 12, "2026-12-15T00:00:00Z", title="X 2027", wiki_id=5,
+                        milestones=[milestone("submission", "Submission Deadline", "Mar 1, 2027")])
+    assert record["source_id"] == "12" and record["extra"] == {"wiki_id": 5}
+    assert record["milestones"][0]["track"] == "main"
