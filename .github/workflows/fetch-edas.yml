@@ -1,0 +1,46 @@
+name: Fetch EDAS
+
+# Downloads the EDAS list of conferences accepting submissions once a day,
+# keeps the RSS file as it came, converts it to raw records and commits both.
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download feed
+        run: |
+          set -euo pipefail
+          day=$(date -u +%F)
+          mkdir -p data/raw/edas/rss
+          curl -fsSL --retry 3 --retry-delay 10 --max-time 60 \
+            -A "cfp-tracker/1.0 (+https://github.com/${GITHUB_REPOSITORY})" \
+            -o "data/raw/edas/rss/${day}.xml" https://edas.info/rssConferences.php
+          python -c "import sys, xml.etree.ElementTree as E; r = E.parse(sys.argv[1]).getroot(); n = len(list(r.iter('item'))); print(n, 'items'); sys.exit(0 if n else 1)" "data/raw/edas/rss/${day}.xml"
+      - name: Convert to raw records
+        run: python -m pipeline.adapters.edas_rss --all
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/edas
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "data: EDAS feed $(date -u +%F)"
+          git pull --rebase --autostash
+          git push

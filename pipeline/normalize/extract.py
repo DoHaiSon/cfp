@@ -1,0 +1,292 @@
+"""Turn raw source records into candidate records with common field names.
+
+Each source writes its own field names (section 4.1). This module reads the
+usual names for every field, so a new source works as long as it uses one of
+them, and only needs code here when its records are unusual.
+"""
+
+import re
+
+from . import dates
+from .text import find_year, host_of, normalize_acronym
+
+MILESTONE_TYPES = (
+    "abstract", "submission", "notification", "rebuttal", "camera_ready",
+    "registration", "conference", "other",
+)
+
+# Field names that carry a single deadline, mapped to a milestone type.
+DEADLINE_KEYS = {
+    "abstract_deadline": "abstract", "abstract": "abstract",
+    "abstract_registration": "abstract", "submission_deadline": "submission",
+    "paper_deadline": "submission", "deadline": "submission", "submission": "submission",
+    "notification": "notification", "notification_date": "notification",
+    "notification_due": "notification", "acceptance_notification": "notification",
+    "rebuttal": "rebuttal", "rebuttal_period": "rebuttal",
+    "camera_ready": "camera_ready", "camera_ready_deadline": "camera_ready",
+    "final_version": "camera_ready", "final_version_due": "camera_ready",
+    "registration_deadline": "registration", "author_registration": "registration",
+}
+
+# Words in a milestone label that tell its type.
+TYPE_WORDS = (
+    ("camera_ready", ("camera", "final version", "final paper", "final manuscript")),
+    ("notification", ("notification", "acceptance", "decision")),
+    ("rebuttal", ("rebuttal", "author response")),
+    ("registration", ("registration deadline", "author registration", "early registration", "registration")),
+    ("abstract", ("abstract",)),
+    ("submission", ("submission", "paper due", "full paper", "deadline", "paper")),
+)
+
+TITLE_ACRONYM_RE = re.compile(
+    r"^\s*(?P<acr>[A-Za-z][A-Za-z0-9&+\-*/@.]{1,24}(?:[\s-]?(?:19|20)\d\d|['’]\d\d)?)\s*[:\-–]\s*(?P<name>.+)$"
+)
+PAREN_ACRONYM_RE = re.compile(r"\((?P<acr>[A-Za-z][A-Za-z0-9&+\-*/@. ]{1,24}?)(?:\s*['’]?\d{2,4})?\)\s*$")
+
+
+def first(raw, *keys):
+    """First non-empty value among several keys of a dict.
+
+    Parameters
+    ----------
+    raw
+        Raw record.
+    *keys
+        Keys to try in order.
+
+    Returns
+    -------
+    The value, or ``None`` when every key is missing or empty.
+    """
+    for key in keys:
+        value = raw.get(key)
+        if value not in (None, "", [], {}):
+            return value
+    return None
+
+
+def classify_milestone(label):
+    """Milestone type for a free-text label such as ``Paper submission``.
+
+    Parameters
+    ----------
+    label
+        Label written by the source.
+
+    Returns
+    -------
+    One of :data:`MILESTONE_TYPES`. Unknown labels give ``other``.
+    """
+    text = (label or "").strip().lower().replace("-", " ").replace("_", " ")
+    if text in MILESTONE_TYPES:
+        return text
+    if text.replace(" ", "_") in MILESTONE_TYPES:
+        return text.replace(" ", "_")
+    for milestone_type, words in TYPE_WORDS:
+        if any(word in text for word in words):
+            return milestone_type
+    return "other"
+
+
+def split_title(title):
+    """Split a listing title into acronym and full name.
+
+    Parameters
+    ----------
+    title
+        Title such as ``ICASSP 2027: IEEE International Conference on ...`` or
+        ``International Conference on ... (ICCA 2026)``.
+
+    Returns
+    -------
+    A tuple ``(acronym, name)``. Either part can be ``None``.
+    """
+    if not title:
+        return None, None
+    title = re.sub(r"\s+", " ", str(title)).strip()
+    match = TITLE_ACRONYM_RE.match(title)
+    if match:
+        acronym = match.group("acr").strip()
+        if len(acronym.split()) <= 2 and not acronym.lower().startswith(("the ", "call ")):
+            return acronym, match.group("name").strip()
+    match = PAREN_ACRONYM_RE.search(title)
+    if match:
+        acronym = match.group("acr").strip()
+        name = title[: match.start()].strip(" -:")
+        return acronym, name
+    return None, title
+
+
+def read_milestones(raw, official):
+    """Collect deadlines from a raw record.
+
+    Parameters
+    ----------
+    raw
+        Raw record. Deadlines can be a ``milestones`` or ``deadlines`` list of
+        dicts, a dict from label to date, or separate fields such as
+        ``submission_deadline``.
+    official
+        Whether the source is the event's own page or submission system, which
+        makes its dates ``confirmed``. Otherwise they are ``tentative``.
+
+    Returns
+    -------
+    A list of milestone dicts with ``type``, ``raw_type``, ``track``, ``at``,
+    ``time_assumed``, ``zone_assumed``, ``status`` and ``previous``.
+    """
+    default_status = "confirmed" if official else "tentative"
+    zone = first(raw, "timezone", "time_zone", "tz")
+    items = []
+    listed = first(raw, "milestones", "deadlines", "important_dates", "dates")
+    if isinstance(listed, dict):
+        listed = [{"label": key, "date": value} for key, value in listed.items()]
+    if isinstance(listed, list):
+        for entry in listed:
+            if not isinstance(entry, dict):
+                continue
+            label = first(entry, "type", "label", "name", "what") or ""
+            items.append({
+                "label": label,
+                "value": first(entry, "at", "date", "deadline", "when", "value"),
+                "track": first(entry, "track") or "main",
+                "status": entry.get("status"),
+                "zone": first(entry, "timezone", "tz") or zone,
+                "previous": entry.get("previous") or entry.get("extended_from"),
+            })
+    for key, milestone_type in DEADLINE_KEYS.items():
+        if key in raw and raw[key] not in (None, "") and not isinstance(raw[key], (list, dict)):
+            items.append({"label": milestone_type, "value": raw[key], "track": "main",
+                          "status": None, "zone": zone, "previous": raw.get(key + "_previous")})
+    milestones = []
+    seen = set()
+    for item in items:
+        raw_type = str(item["label"])
+        milestone_type = classify_milestone(raw_type)
+        if milestone_type == "conference":
+            continue
+        status = item["status"] if item["status"] in ("confirmed", "tentative", "predicted", "tbd") else default_status
+        parsed = dates.parse_deadline(item["value"], item["zone"]) if item["value"] else None
+        if parsed is None:
+            if str(item["value"] or "").strip().lower() in ("tbd", "tba", ""):
+                status = "tbd"
+            else:
+                continue
+        previous = item["previous"]
+        if previous and not isinstance(previous, list):
+            previous = [previous]
+        previous_parsed = []
+        for old in previous or []:
+            old_parsed = dates.parse_deadline(old, item["zone"])
+            if old_parsed:
+                previous_parsed.append(old_parsed["at"])
+        track = str(item["track"]).strip().lower() or "main"
+        key = (track, milestone_type, parsed["at"] if parsed else None)
+        if key in seen:
+            continue
+        seen.add(key)
+        milestones.append({
+            "type": milestone_type,
+            "raw_type": raw_type,
+            "track": track,
+            "at": parsed["at"] if parsed else None,
+            "time_assumed": bool(parsed and parsed["time_assumed"]),
+            "zone_assumed": bool(parsed and parsed["zone_assumed"]),
+            "status": status,
+            "previous": previous_parsed,
+        })
+    return milestones
+
+
+def extract(raw, source_info):
+    """Build a candidate record from one raw record.
+
+    Parameters
+    ----------
+    raw
+        Raw record with ``source``, ``source_id``, ``fetched_at`` and the
+        source's own fields.
+    source_info
+        Entry for this source from ``data/taxonomy/sources.yaml``.
+
+    Returns
+    -------
+    A candidate dict. ``acronym`` or ``year`` is ``None`` when the record does
+    not say, and the record then goes to the review queue as unparsed.
+    """
+    source = str(raw.get("source") or "unknown")
+    source_id = str(raw.get("source_id") or "")
+    title = first(raw, "title", "event_title", "summary")
+    acronym = first(raw, "acronym", "short_name", "abbreviation", "abbr")
+    name = first(raw, "name", "full_name", "long_name", "fullname")
+    title_acronym, title_name = split_title(title)
+    if not acronym:
+        acronym = title_acronym
+    if not name:
+        name = title_name if title_acronym else (title_name or title)
+    if name and acronym:
+        name = re.sub(r"^\s*" + re.escape(str(acronym)) + r"\s*[:\-–]\s*", "", str(name)).strip()
+    start_raw = first(raw, "start", "start_date", "begin", "from")
+    end_raw = first(raw, "end", "end_date", "to", "until")
+    start = dates.parse_date(start_raw) if start_raw else None
+    end = dates.parse_date(end_raw) if end_raw else None
+    when = first(raw, "when", "event_dates", "conference_dates", "date_range")
+    if (start is None or end is None) and when:
+        range_start, range_end = dates.parse_range(when)
+        start = start or range_start
+        end = end or range_end
+    if start and end is None:
+        end = start
+    if end and start is None:
+        start = end
+    year = first(raw, "year")
+    try:
+        year = int(year) if year not in (None, "") else None
+    except (TypeError, ValueError):
+        year = None
+    if year is None:
+        year = find_year(acronym) or find_year(source_id if re.search(r"(19|20)\d\d", source_id) else None)
+    if year is None and start:
+        year = start.year
+    if year is None:
+        year = find_year(name)
+    location = first(raw, "location", "where", "venue", "place")
+    city = first(raw, "city")
+    country = first(raw, "country", "country_code")
+    if not location and (city or country):
+        location = ", ".join(str(part) for part in (city, country) if part)
+    homepage = first(raw, "homepage", "website", "web", "conference_url", "event_url")
+    source_url = first(raw, "source_url", "link", "url", "cfp_url")
+    if not homepage and source_url and not host_of(source_url).endswith(("edas.info", "easychair.org", "wikicfp.com")):
+        homepage = source_url
+    topics = first(raw, "topics", "categories", "tags", "keywords") or []
+    if isinstance(topics, str):
+        topics = [part.strip() for part in re.split(r"[;,|]", topics) if part.strip()]
+    proceedings = first(raw, "proceedings", "proceedings_url")
+    official = bool(source_info.get("official", False))
+    return {
+        "ref": f"{source}:{source_id}",
+        "source": source,
+        "source_id": source_id,
+        "fetched_at": str(raw.get("fetched_at") or ""),
+        "source_url": source_url,
+        "acronym": str(acronym).strip() if acronym else None,
+        "acronym_norm": normalize_acronym(acronym) if acronym else "",
+        "year": year,
+        "name": str(name).strip() if name else None,
+        "location": str(location).strip() if location else None,
+        "city_hint": str(city).strip() if city else None,
+        "country_hint": str(country).strip() if country else None,
+        "start": start.isoformat() if start else None,
+        "end": end.isoformat() if end else None,
+        "homepage": str(homepage).strip() if homepage else None,
+        "host": host_of(homepage),
+        "milestones": read_milestones(raw, official),
+        "topics_raw": [str(topic) for topic in topics],
+        "publisher_raw": first(raw, "publisher", "sponsor"),
+        "kind_raw": first(raw, "kind", "event_type", "type"),
+        "parent_raw": first(raw, "parent", "colocated_with", "co_located_with", "in_conjunction_with"),
+        "proceedings": proceedings,
+        "official": official,
+        "raw": raw,
+    }

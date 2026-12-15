@@ -1,0 +1,307 @@
+"""Convert the EDAS "conferences accepting submissions" RSS feed to raw records.
+
+The feed is ``https://edas.info/rssConferences.php``. The fetch workflow keeps
+every download as ``data/raw/edas/rss/<YYYY-MM-DD>.xml`` and this module turns
+each one into ``data/raw/edas/<YYYY-MM-DD>.jsonl`` in the raw record format of
+``docs/DATA_MODEL.md``. Running it again over all kept files applies parser
+fixes to past downloads too.
+
+The feed only carries a short title, a link and one sentence of description,
+so most fields of the raw format stay ``null``. Nothing is invented: the
+normalization step sends what is missing to the review queue.
+
+Usage::
+
+    python -m pipeline.adapters.edas_rss data/raw/edas/rss/2026-12-15.xml
+    python -m pipeline.adapters.edas_rss --all
+"""
+
+import argparse
+import html
+import json
+import re
+import sys
+import xml.etree.ElementTree as ElementTree
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+RSS_DIR = ROOT / "data" / "raw" / "edas" / "rss"
+OUT_DIR = ROOT / "data" / "raw" / "edas"
+FEED_URL = "https://edas.info/rssConferences.php"
+SCHEMA_ID = "cfp.raw/1"
+
+MONTH = r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
+DATE_TEXT = rf"{MONTH}\.?\s+\d{{1,2}}(?:\s*[-–]\s*(?:{MONTH}\.?\s+)?\d{{1,2}})?(?:,?\s*\d{{4}})?"
+TAKES_PLACE_RE = re.compile(
+    rf"^(?P<name>.*?)\s+takes place\s+(?:in|at)\s+(?P<place>.+?)\s+(?:from\s+|on\s+)?(?P<when>{DATE_TEXT})\b(?P<rest>.*)$",
+    re.I | re.S,
+)
+TAKES_PLACE_NO_DATE_RE = re.compile(r"^(?P<name>.*?)\s+takes place\s+(?:in|at)\s+(?P<place>[^.]+)\.?(?P<rest>.*)$", re.I | re.S)
+DEADLINE_RE = re.compile(
+    rf"(?P<label>[A-Za-z][A-Za-z -]{{2,40}}?)\s+(?:is|are)\s+due\s+(?:on\s+|by\s+)?(?P<date>{DATE_TEXT}(?:\s+\d{{1,2}}:\d{{2}})?(?:\s*\(?[A-Za-z]{{2,5}}(?:[+-]\d{{1,2}})?\)?)?)",
+    re.I,
+)
+TITLE_RE = re.compile(r"^(?P<prefix>Non-IEEE\s+)?(?P<acronym>.+?)\s*(?:['’](?P<yy>\d\d)|[\s-]?(?P<yyyy>(?:19|20)\d\d))?\s*$")
+
+
+def text_of(item, tag):
+    """Text of a child element, unescaped and stripped.
+
+    Parameters
+    ----------
+    item
+        RSS ``item`` element.
+    tag
+        Child tag name.
+
+    Returns
+    -------
+    The text, or ``None`` when the child is missing or empty.
+    """
+    node = item.find(tag)
+    if node is None or node.text is None:
+        return None
+    value = html.unescape(node.text).strip()
+    value = re.sub(r"<[^>]+>", " ", value)
+    value = re.sub(r"\s+", " ", value).strip()
+    return value or None
+
+
+def parse_title(title):
+    """Acronym and year from an EDAS listing title.
+
+    Parameters
+    ----------
+    title
+        Title such as ``ACICST 2027``, ``Non-IEEE IWSC'27`` or ``BEAD-MD-CP2027``.
+
+    Returns
+    -------
+    A tuple ``(acronym, year, non_ieee)``. ``year`` is ``None`` when the title
+    has none.
+    """
+    if not title:
+        return None, None, False
+    match = TITLE_RE.match(title.strip())
+    if not match:
+        return title.strip(), None, False
+    acronym = match.group("acronym").strip(" -")
+    year = None
+    if match.group("yyyy"):
+        year = int(match.group("yyyy"))
+    elif match.group("yy"):
+        year = 2000 + int(match.group("yy"))
+    return acronym, year, bool(match.group("prefix"))
+
+
+def parse_description(description):
+    """Read name, place, dates and deadlines from an item description.
+
+    Parameters
+    ----------
+    description
+        Description text, usually ``<name> takes place in <place> <dates>.``
+        and sometimes followed by sentences about deadlines.
+
+    Returns
+    -------
+    A dict with ``name``, ``location``, ``when`` and ``milestones``. Missing
+    parts are ``None`` or empty.
+    """
+    result = {"name": None, "location": None, "when": None, "milestones": []}
+    if not description:
+        return result
+    text = description.strip()
+    match = TAKES_PLACE_RE.match(text) or TAKES_PLACE_NO_DATE_RE.match(text)
+    rest = text
+    if match:
+        result["name"] = match.group("name").strip(" .") or None
+        result["location"] = match.group("place").strip(" .,") or None
+        result["when"] = (match.groupdict().get("when") or "").strip() or None
+        rest = match.group("rest") or ""
+    else:
+        result["name"] = text.split(".")[0].strip() or None
+    for deadline in DEADLINE_RE.finditer(rest):
+        result["milestones"].append({
+            "type": None,
+            "label": deadline.group("label").strip(),
+            "track": "main",
+            "at": deadline.group("date").strip(),
+            "timezone": None,
+            "status": None,
+            "previous": [],
+        })
+    return result
+
+
+def year_hint(when, published):
+    """Add a year to a date range that has none, from the item's own data.
+
+    EDAS descriptions often write ``June 15-18`` without a year. The year is
+    taken from the title when it has one, which the caller does first. Here
+    the publication date is used only to say that the event is not earlier
+    than the listing.
+
+    Parameters
+    ----------
+    when
+        Date text without a year.
+    published
+        Publication date of the item, or ``None``.
+
+    Returns
+    -------
+    The year as an int, or ``None``.
+    """
+    if not when or not published:
+        return None
+    return published.year
+
+
+def convert(xml_text, fetched_at):
+    """Convert one RSS download into raw records.
+
+    Parameters
+    ----------
+    xml_text
+        RSS document.
+    fetched_at
+        ISO time of the download, written into every record.
+
+    Returns
+    -------
+    A list of raw record dicts in the ``cfp.raw/1`` format.
+    """
+    root = ElementTree.fromstring(xml_text)
+    records = []
+    for item in root.iter("item"):
+        original = {child.tag: (child.text or "").strip() for child in item}
+        title = text_of(item, "title")
+        link = text_of(item, "link")
+        description = text_of(item, "description")
+        guid = text_of(item, "guid")
+        published = None
+        if text_of(item, "pubDate"):
+            try:
+                published = parsedate_to_datetime(text_of(item, "pubDate"))
+            except (TypeError, ValueError):
+                published = None
+        conference_id = None
+        for candidate in (link, guid):
+            match = re.search(r"[?&]c=(\d+)", candidate or "")
+            if match:
+                conference_id = match.group(1)
+                break
+        acronym, year, non_ieee = parse_title(title)
+        parsed = parse_description(description)
+        when = parsed["when"]
+        if when and not re.search(r"(19|20)\d\d", when):
+            hint = year or year_hint(when, published)
+            when = f"{when}, {hint}" if hint else when
+        kind = None
+        if parsed["name"] and re.search(r"\bworkshops?\b", parsed["name"], re.I):
+            kind = "workshop"
+        records.append({
+            "schema": SCHEMA_ID,
+            "source": "edas",
+            "source_id": conference_id or guid or link or title,
+            "fetched_at": fetched_at,
+            "source_url": link,
+            "title": title,
+            "acronym": acronym,
+            "year": year,
+            "name": parsed["name"],
+            "kind": kind,
+            "parent": None,
+            "location": parsed["location"],
+            "city": None,
+            "country": None,
+            "start": None,
+            "end": None,
+            "when": when,
+            "homepage": None,
+            "milestones": parsed["milestones"],
+            "topics": [],
+            "publisher": None,
+            "sponsors": [],
+            "proceedings": [],
+            "extra": {"non_ieee": non_ieee, "published": published.isoformat() if published else None},
+            "original": original,
+        })
+    return records
+
+
+def fetched_at_for(path):
+    """Download time for a kept RSS file, from its name.
+
+    Parameters
+    ----------
+    path
+        Path named ``<YYYY-MM-DD>.xml``.
+
+    Returns
+    -------
+    ISO time at midnight UTC of that day.
+    """
+    day = datetime.strptime(path.stem[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    return day.isoformat().replace("+00:00", "Z")
+
+
+def convert_file(path, out_dir=OUT_DIR):
+    """Convert one kept RSS file and write its JSONL next to it.
+
+    Parameters
+    ----------
+    path
+        Path to ``data/raw/edas/rss/<YYYY-MM-DD>.xml``.
+    out_dir
+        Folder for the JSONL output.
+
+    Returns
+    -------
+    The path of the JSONL file written.
+    """
+    path = Path(path)
+    records = convert(path.read_text(encoding="utf-8"), fetched_at_for(path))
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / f"{path.stem[:10]}.jsonl"
+    with open(target, "w", encoding="utf-8") as handle:
+        for record in records:
+            handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+    return target
+
+
+def main(argv=None):
+    """Command line entry point.
+
+    Parameters
+    ----------
+    argv
+        Arguments, defaults to ``sys.argv[1:]``.
+
+    Returns
+    -------
+    Process exit code.
+    """
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("files", nargs="*", help="RSS files to convert")
+    parser.add_argument("--all", action="store_true", help="convert every file in data/raw/edas/rss")
+    args = parser.parse_args(argv)
+    files = [Path(name) for name in args.files]
+    if args.all:
+        files = sorted(RSS_DIR.glob("*.xml"))
+    if not files:
+        print("no RSS files to convert", file=sys.stderr)
+        return 0
+    for path in files:
+        target = convert_file(path)
+        count = sum(1 for _ in open(target, encoding="utf-8"))
+        print(f"{path.name}: {count} records -> {target.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
