@@ -21,8 +21,8 @@
    "total": 9
   },
   {
-   "between": 3,
-   "covered": 4,
+   "between": 2,
+   "covered": 5,
    "field": "computer-vision",
    "label": "Computer vision",
    "missing": 1,
@@ -2019,8 +2019,10 @@
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "accv-2026"
+   ]
   },
   {
    "acronym": "ICPR",

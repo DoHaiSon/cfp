@@ -6,7 +6,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 |---|---|---|---|---|---|---|
 | Artificial intelligence | 13 | 10 | 2 | 0 | 1 | 92% |
 | Machine learning | 9 | 5 | 4 | 0 | 0 | 100% |
-| Computer vision | 8 | 4 | 3 | 0 | 1 | 88% |
+| Computer vision | 8 | 5 | 2 | 0 | 1 | 88% |
 | NLP and speech | 13 | 4 | 5 | 2 | 2 | 69% |
 | Data, databases and IR | 19 | 16 | 3 | 0 | 0 | 100% |
 | Multimedia | 3 | 3 | 0 | 0 | 0 | 100% |
@@ -29,7 +29,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Computing education | 6 | 1 | 0 | 0 | 5 | 17% |
 | Applied computing | 7 | 3 | 2 | 0 | 2 | 71% |
 | Information systems | 1 | 0 | 0 | 0 | 1 | 0% |
-| **All** | 254 | 146 | 47 | 2 | 59 | 76% |
+| **All** | 254 | 147 | 46 | 2 | 59 | 76% |
 
 ## Missing (59)
 
