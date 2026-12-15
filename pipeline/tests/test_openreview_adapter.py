@@ -1,5 +1,6 @@
 """Tests of the OpenReview adapter on answers saved from the real API."""
 
+import copy
 import io
 import json
 import urllib.error
@@ -333,3 +334,16 @@ def test_open_invitations_give_venues():
     assert openreview.venue_from_invitation({"id": "auai.org/UAI/2027/Conference/Reviewers/-/Bid"}) is None
     error = load("open_invitations_error.json")
     assert error["status"] == 400
+
+
+def test_start_date_before_the_deadline_is_not_the_event_start():
+    # OpenReview's start_date of many venues is the day submissions opened.
+    venue = copy.deepcopy(group("group_iclr_2027.json"))
+    venue["content"]["start_date"] = {"value": 1791867600000}  # 2026-10-13, deadline 2026-09-19 is earlier
+    record = openreview.build_record("ICLR.cc/2027/Conference", venue, iclr_invitation(), None, "2026-12-15T01:53:00Z")
+    assert record["start"] == "2026-10-13"
+    venue["content"]["start_date"] = {"value": 1787000000000}  # 2026-08-17, before the 2026-09-19 deadline
+    record = openreview.build_record("ICLR.cc/2027/Conference", venue, iclr_invitation(), None, "2026-12-15T01:53:00Z")
+    jsonschema.validate(record, SCHEMA)
+    assert record["start"] is None
+    assert record["extra"]["start_date_before_deadline"] == "2026-08-17"

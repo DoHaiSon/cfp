@@ -612,13 +612,19 @@ def country_index():
     return names
 
 
-def ai_milestones(entry):
+TRACK_TITLE_RE = re.compile(r"^(?P<acr>[^()]+?)\s*\((?P<track>[^()]*?)\s+track\)\s*$", re.I)
+
+
+def ai_milestones(entry, track=None):
     """Milestones of one ai-deadlines edition.
 
     Parameters
     ----------
     entry
         The edition's YAML dict.
+    track
+        Track the whole entry belongs to (``industry`` for ``EMNLP
+        (Industry Track)``), or ``None`` for the main track.
 
     Returns
     -------
@@ -638,7 +644,7 @@ def ai_milestones(entry):
         raw_type = text(deadline.get("type"))
         label = text(deadline.get("label")) or raw_type
         item = milestone(AI_TYPES.get((raw_type or "").lower()), label, at,
-                         track=round_track(label) or "main",
+                         track=round_track(label) or track or "main",
                          timezone_name=zone_text(deadline.get("timezone")) or zone)
         item["source_type"] = raw_type
         items.append(item)
@@ -646,7 +652,7 @@ def ai_milestones(entry):
     for key, milestone_type in (("abstract_deadline", "abstract"), ("deadline", "submission")):
         at = text(entry.get(key))
         if at and not isinstance(entry.get(key), (list, dict)):
-            items.append(milestone(milestone_type, key, at, timezone_name=zone))
+            items.append(milestone(milestone_type, key, at, track=track or "main", timezone_name=zone))
     return items
 
 
@@ -687,6 +693,13 @@ def aideadlines_records(files, fetched_at, settings, min_year=None, commit=None,
             if not keep_year(year, min_year):
                 continue
             title = text(entry.get("title"))
+            # "EMNLP (Industry Track)" is a track of EMNLP: same edition,
+            # its own deadlines. Kept apart, it hid the main EMNLP 2026.
+            track = None
+            track_match = TRACK_TITLE_RE.match(title or "")
+            if track_match:
+                title = track_match.group("acr").strip()
+                track = re.sub(r"[^a-z0-9]+", "-", track_match.group("track").lower()).strip("-") or None
             city = text(entry.get("city"))
             country_name = text(entry.get("country"))
             # "country" is sometimes a state or region ("Pennsylvania"):
@@ -709,7 +722,7 @@ def aideadlines_records(files, fetched_at, settings, min_year=None, commit=None,
                 end=text(entry.get("end")),
                 when=when_with_year(text(entry.get("date")), year),
                 homepage=text(entry.get("link")),
-                milestones=ai_milestones(entry),
+                milestones=ai_milestones(entry, track),
                 topics=tags,
                 extra={
                     "rankings": text(entry.get("rankings")),

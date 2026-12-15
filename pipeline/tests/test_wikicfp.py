@@ -264,3 +264,16 @@ def test_cli_reports_refusal(tmp_path, monkeypatch, capsys):
     config_path.write_text(json.dumps(CONFIG), encoding="utf-8")
     assert wikicfp.main(["fetch", "--config", str(config_path)]) == 1
     assert "403" in capsys.readouterr().out
+
+
+def test_dates_of_another_year_are_dropped():
+    assert wikicfp.dates_fit_year(2027, start="2027-05-02")
+    assert wikicfp.dates_fit_year(2027, start="2026-12-14")
+    assert not wikicfp.dates_fit_year(2027, start="2022-02-27")
+    assert not wikicfp.dates_fit_year(2027, when="Feb 27, 2022 - Feb 28, 2022")
+    assert wikicfp.dates_fit_year(2027, when="N/A")
+    assert wikicfp.dates_fit_year(None, start="2022-02-27")
+    record = wikicfp.record_from_listing("1", {"title": "FCST 2027", "when": "Feb 27, 2022 - Feb 28, 2022"},
+                                         "2026-12-15T00:00:00Z")
+    assert record["when"] is None
+    assert record["extra"]["dates_other_year"] == "Feb 27, 2022 - Feb 28, 2022"

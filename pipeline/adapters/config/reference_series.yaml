@@ -1,0 +1,1820 @@
+# Well-known and long-running conferences and workshops, per field.
+#
+# Read by pipeline/coverage.py, which checks that the database holds each of
+# them, and by pipeline/adapters/official_pages.py (source "official"), which
+# reads the official page of every series here that has no edition of the
+# current or next year in the database yet.
+#
+# Built on 2026-12-15 by hand-checked web lookups. Each homepage, url_template
+# or edition_url was opened that day; "checked" says what the page showed.
+# Entries without an address are kept so that coverage still counts them.
+#
+# Fields:
+#   acronym       acronym as the series writes it
+#   name          full name
+#   field         coverage field, see FIELDS in pipeline/coverage.py
+#   kind          conference or workshop
+#   since         first year, when known
+#   aliases       other acronyms the series goes by
+#   homepage      stable page that always shows the current or next edition
+#   url_template  page of one edition: {year} is the year (2027), {yy} its
+#                 last two digits (27)
+#   edition_url   page of one edition, for series whose host changes yearly
+#   openreview    true when submissions run on openreview.net
+#   why           why the series counts as well known
+#   checked       what the page showed when it was checked
+#
+# The CORE/ICORE A* and A conferences are added to the reference by
+# pipeline/coverage.py from data/raw/rankings, so they need no entry here.
+
+- acronym: NDSS
+  name: Network and Distributed System Security Symposium
+  field: security
+  kind: conference
+  since: 1993
+  aliases:
+  - ISOC NDSS
+  url_template: https://www.ndss-symposium.org/ndss{year}/
+  why: one of the "big four" security venues, run by the Internet Society
+  checked: '2026-12-15: ndss2027 page names NDSS Symposium 2027, 22-26 Mar 2027, Seoul'
+
+- acronym: CCS
+  name: ACM Conference on Computer and Communications Security
+  field: security
+  kind: conference
+  since: 1993
+  aliases:
+  - ACM CCS
+  url_template: https://www.sigsac.org/ccs/CCS{year}/
+  why: ACM SIGSAC flagship, one of the "big four" security venues
+  checked: '2026-12-15: CCS2026 page names ACM CCS 2026, 15-19 Nov 2026, The Hague; CCS2027 page names CCS 2027, 11-15 Oct 2027, Atlanta'
+
+- acronym: S&P
+  name: IEEE Symposium on Security and Privacy
+  field: security
+  kind: conference
+  since: 1980
+  aliases:
+  - Oakland
+  - IEEE S&P
+  - SP
+  url_template: https://www.ieee-security.org/TC/SP{year}/
+  why: oldest of the "big four" security venues ("Oakland")
+  checked: '2026-12-15: TC/SP2027 names 48th IEEE S&P, 17-19 May 2027 (workshops 20 May), Montreal; also served at sp2027.ieee-security.org'
+
+- acronym: USENIX Security
+  name: USENIX Security Symposium
+  field: security
+  kind: conference
+  since: 1990
+  aliases:
+  - USENIX Sec
+  - SEC
+  - Sec
+  url_template: https://www.usenix.org/conference/usenixsecurity{yy}
+  why: one of the "big four" security venues
+  checked: '2026-12-15: usenixsecurity27 call-for-papers names 36th USENIX Security, 11-13 Aug 2027, Denver. Note {yy} = 2-digit year'
+
+- acronym: CRYPTO
+  name: International Cryptology Conference
+  field: security
+  kind: conference
+  since: 1981
+  aliases:
+  - Crypto
+  - IACR Crypto
+  url_template: https://crypto.iacr.org/{year}/
+  why: IACR flagship cryptography conference, Santa Barbara every August
+  checked: '2026-12-15: crypto.iacr.org/2026 names 46th Crypto 2026, 17-20 Aug 2026, Santa Barbara; the 2027 page did not load yet'
+
+- acronym: EUROCRYPT
+  name: International Conference on the Theory and Applications of Cryptographic Techniques
+  field: security
+  kind: conference
+  since: 1982
+  aliases:
+  - Eurocrypt
+  homepage: https://www.iacr.org/meetings/eurocrypt/
+  why: IACR flagship cryptography conference in Europe
+  checked: '2026-12-15: IACR Eurocrypt series page lists Eurocrypt 2027, Eindhoven (no dates); edition page eurocrypt.iacr.org/2027/ exists in search results but refused our fetcher'
+
+- acronym: ASIACRYPT
+  name: International Conference on the Theory and Application of Cryptology and Information Security
+  field: security
+  kind: conference
+  aliases:
+  - Asiacrypt
+  why: IACR flagship cryptography conference in Asia-Pacific
+  checked: '2026-12-15: not verified. asiacrypt.iacr.org/2026/ (Asiacrypt 2026, Hong Kong per IACR list) refused our fetcher; IACR series page iacr.org/meetings/asiacrypt/ lists only up to 2025. Likely
+    pattern https://asiacrypt.iacr.org/{year}/'
+
+- acronym: CHES
+  name: Conference on Cryptographic Hardware and Embedded Systems
+  field: security
+  kind: conference
+  since: 1999
+  aliases:
+  - TCHES
+  url_template: https://ches.iacr.org/{year}/
+  why: IACR's leading venue for side channels and hardware cryptography
+  checked: '2026-12-15: ches.iacr.org/2026 names CHES 2026, 11-15 Oct 2026, Antalya, Turkiye'
+
+- acronym: ESORICS
+  name: European Symposium on Research in Computer Security
+  field: security
+  kind: conference
+  since: 1990
+  edition_url: https://sites.google.com/di.uniroma1.it/esorics2026/call-for/papers
+  why: main long-running European computer security conference
+  checked: '2026-12-15: 2026 site (Google Sites, host changes yearly) names 31st ESORICS, from 14 Sep 2026, Rome; no stable series homepage verified'
+
+- acronym: ACSAC
+  name: Annual Computer Security Applications Conference
+  field: security
+  kind: conference
+  since: 1985
+  homepage: https://www.acsac.org/
+  why: long-running applied security conference
+  checked: '2026-12-15: homepage fetched but its text shows no edition; /2026/ pages are blocked by robots.txt for our fetcher. IEEE Cipher calendar lists ACSAC 2026, 7-11 Dec 2026, Los Angeles at acsac.org.
+    Edition pages follow https://www.acsac.org/{year}/'
+
+- acronym: RAID
+  name: International Symposium on Research in Attacks, Intrusions and Defenses
+  field: security
+  kind: conference
+  since: 1998
+  why: long-running intrusion detection / systems security symposium
+  checked: '2026-12-15: not verified; no official 2026/2027 site found (only mailing-list CFP for 29th RAID 2026 and aggregators). 2025 site was raid2025.github.io, so host changes yearly'
+
+- acronym: PETS
+  name: Privacy Enhancing Technologies Symposium
+  field: security
+  kind: conference
+  since: 2000
+  aliases:
+  - PoPETs
+  - PETS Symposium
+  homepage: https://petsymposium.org/
+  why: main privacy research venue; publishes the PoPETs journal
+  checked: '2026-12-15: homepage names 27th PETS, 19-24 Jul 2027, Delft'
+
+- acronym: AsiaCCS
+  name: ACM Asia Conference on Computer and Communications Security
+  field: security
+  kind: conference
+  since: 2006
+  aliases:
+  - ASIACCS
+  - ASIA CCS
+  edition_url: https://asiaccs2027.cityu.edu.mo/
+  why: ACM SIGSAC's Asian sister of CCS
+  checked: '2026-12-15: page names ACM ASIACCS 2027, 12-16 Jul 2027, Macau; host changes yearly, no stable series homepage verified'
+
+- acronym: EuroS&P
+  name: IEEE European Symposium on Security and Privacy
+  field: security
+  kind: conference
+  since: 2016
+  aliases:
+  - EuroSP
+  - Euro S&P
+  url_template: https://eurosp{year}.ieee-security.org/
+  why: European sister of IEEE S&P
+  checked: '2026-12-15: eurosp2027 page names 12th EuroS&P 2027, 5-9 Jul 2027, Madrid'
+
+- acronym: CSF
+  name: IEEE Computer Security Foundations Symposium
+  field: security
+  kind: conference
+  since: 1988
+  aliases:
+  - CSFW
+  url_template: https://www.ieee-security.org/TC/CSF{year}/
+  why: main venue for formal foundations of security
+  checked: '2026-12-15: TC/CSF2027 names 40th CSF 2027, 13-17 Sep 2027, Tokyo; also csf{year}.ieee-security.org'
+
+- acronym: WiSec
+  name: ACM Conference on Security and Privacy in Wireless and Mobile Networks
+  field: security
+  kind: conference
+  since: 2008
+  aliases:
+  - ACM WiSec
+  homepage: https://www.sigsac.org/wisec/
+  why: main venue for wireless and mobile security
+  checked: '2026-12-15: SIGSAC WiSec page lists WiSec ''26 (wisec26.scy-phy.net) and 20th WiSec ''27 (ntu-dtc.github.io/wisec2027), no dates; edition hosts change yearly'
+
+- acronym: WOOT
+  name: USENIX WOOT Conference on Offensive Technologies
+  field: security
+  kind: workshop
+  since: 2007
+  url_template: https://www.usenix.org/conference/woot{yy}
+  why: long-running offensive security venue co-located with USENIX Security
+  checked: '2026-12-15: woot27 names 21st WOOT ''27, 9-10 Aug 2027, Denver. Note {yy} = 2-digit year'
+
+- acronym: SIGCOMM
+  name: ACM SIGCOMM Conference
+  field: networking
+  kind: conference
+  aliases:
+  - ACM SIGCOMM
+  url_template: https://conferences.sigcomm.org/sigcomm/{year}/
+  why: ACM SIGCOMM flagship, top networking conference
+  checked: '2026-12-15: sigcomm/2026 names ACM SIGCOMM 2026, 17-21 Aug 2026, Denver; SIGCOMM 2027 not yet listed on sigcomm.org'
+
+- acronym: NSDI
+  name: USENIX Symposium on Networked Systems Design and Implementation
+  field: networking
+  kind: conference
+  since: 2004
+  url_template: https://www.usenix.org/conference/nsdi{yy}
+  why: top venue for networked and distributed systems
+  checked: '2026-12-15: nsdi27 names 24th NSDI ''27, 11-13 May 2027, Providence. Note {yy} = 2-digit year'
+
+- acronym: INFOCOM
+  name: IEEE International Conference on Computer Communications
+  field: networking
+  kind: conference
+  since: 1982
+  aliases:
+  - IEEE INFOCOM
+  url_template: https://www.comsoc.org/conferences-events/ieee-international-conference-computer-communications-{year}
+  why: IEEE ComSoc flagship networking conference
+  checked: '2026-12-15: ComSoc 2027 page names INFOCOM 2027, 24-27 May 2027, Honolulu, site https://infocom2027.ieee-infocom.org/ (that site refused our fetcher)'
+
+- acronym: IMC
+  name: ACM Internet Measurement Conference
+  field: networking
+  kind: conference
+  since: 2001
+  aliases:
+  - IMW
+  url_template: https://conferences.sigcomm.org/imc/{year}/
+  why: main venue for Internet measurement
+  checked: '2026-12-15: imc/2026 names 26th ACM IMC 2026, 12-16 Oct 2026, Karlsruhe'
+
+- acronym: CoNEXT
+  name: ACM International Conference on emerging Networking EXperiments and Technologies
+  field: networking
+  kind: conference
+  since: 2005
+  aliases:
+  - CoNEXT
+  homepage: https://www.sigcomm.org/events/conext-conference
+  url_template: https://conferences.sigcomm.org/co-next/{year}/
+  why: ACM SIGCOMM-sponsored second flagship
+  checked: '2026-12-15: SIGCOMM CoNEXT page lists CoNEXT''26, 7-11 Dec 2026, Utrecht and CoNEXT''27, 6-9 Dec 2027, Rio de Janeiro (tbc); edition pages under conferences.sigcomm.org/co-next/{year} (not fetched
+    directly)'
+
+- acronym: HotNets
+  name: ACM Workshop on Hot Topics in Networks
+  field: networking
+  kind: workshop
+  since: 2002
+  url_template: https://conferences.sigcomm.org/hotnets/{year}/
+  why: best-known networking workshop for early ideas
+  checked: '2026-12-15: hotnets/2026 names 25th HotNets 2026, 16-17 Nov 2026, Salt Lake City'
+
+- acronym: ICNP
+  name: IEEE International Conference on Network Protocols
+  field: networking
+  kind: conference
+  since: 1993
+  edition_url: https://icnp26.cs.ucr.edu/
+  why: long-running IEEE networking protocols conference
+  checked: '2026-12-15: page names 34th ICNP 2026, 5-8 Oct 2026, Tempe AZ; host changes yearly, no stable series homepage verified'
+
+- acronym: Networking
+  name: IFIP Networking Conference
+  field: networking
+  kind: conference
+  since: 2000
+  aliases:
+  - IFIP Networking
+  homepage: https://networking.ifip.org/
+  url_template: https://networking.ifip.org/{year}/
+  why: IFIP TC6 flagship networking conference
+  checked: '2026-12-15: homepage lists IFIP Networking 2026, 24-27 May 2026, Lugano and 2027, 13-16 Jun 2027, Dublin'
+
+- acronym: PODC
+  name: ACM Symposium on Principles of Distributed Computing
+  field: networking
+  kind: conference
+  since: 1982
+  url_template: https://www.podc.org/podc{year}/
+  why: top theory venue for distributed computing
+  checked: '2026-12-15: podc2027 names ACM PODC 2027, 21-25 Jun 2027, Reykjavik'
+
+- acronym: ICDCS
+  name: IEEE International Conference on Distributed Computing Systems
+  field: networking
+  kind: conference
+  since: 1979
+  why: oldest IEEE distributed systems conference
+  checked: '2026-12-15: not verified; search found only aggregator pages for ICDCS 2027 (47th); host changes yearly'
+
+- acronym: Middleware
+  name: ACM/IFIP International Middleware Conference
+  field: networking
+  kind: conference
+  since: 1998
+  url_template: https://middleware-conf.github.io/{year}
+  why: main venue for middleware and distributed systems platforms
+  checked: '2026-12-15: middleware-conf.github.io/2026 names 27th Middleware 2026, 14-18 Dec 2026, Tarragona'
+
+- acronym: DSN
+  name: IEEE/IFIP International Conference on Dependable Systems and Networks
+  field: networking
+  kind: conference
+  url_template: https://dsn{year}.github.io/
+  why: main dependability conference (successor of FTCS)
+  checked: '2026-12-15: dsn2026.github.io names 56th DSN, 22-25 Jun 2026, Charlotte and says DSN 2027 will be in Berlin; dsn2027.github.io did not load, and dsn.org still shows DSN 2025, so 2027 host is
+    unconfirmed'
+
+- acronym: ICC
+  name: IEEE International Conference on Communications
+  field: communications
+  kind: conference
+  aliases:
+  - IEEE ICC
+  url_template: https://www.comsoc.org/conferences-events/ieee-international-conference-communications-{year}
+  why: IEEE ComSoc flagship conference
+  checked: '2026-12-15: ComSoc 2027 page names ICC 2027, 30 May-3 Jun 2027, Washington DC, site https://icc2027.ieee-icc.org/ (that site refused our fetcher)'
+
+- acronym: GLOBECOM
+  name: IEEE Global Communications Conference
+  field: communications
+  kind: conference
+  aliases:
+  - IEEE GLOBECOM
+  - Globecom
+  url_template: https://www.comsoc.org/conferences-events/ieee-global-communications-conference-{year}
+  why: IEEE ComSoc flagship conference
+  checked: '2026-12-15: ComSoc 2027 page names GLOBECOM 2027, 12-16 Dec 2027, Sydney, site https://www.ieee-globecom.org/ (that site refused our fetcher)'
+
+- acronym: WCNC
+  name: IEEE Wireless Communications and Networking Conference
+  field: communications
+  kind: conference
+  since: 1999
+  aliases:
+  - IEEE WCNC
+  url_template: https://www.comsoc.org/conferences-events/ieee-wireless-communications-and-networking-conference-{year}
+  why: IEEE ComSoc premier wireless conference
+  checked: '2026-12-15: ComSoc 2027 page names WCNC 2027, 5-8 Apr 2027, Panama, site https://wcnc2027.ieee-wcnc.org/'
+
+- acronym: VTC
+  name: IEEE Vehicular Technology Conference
+  field: communications
+  kind: conference
+  aliases:
+  - VTC-Spring
+  - VTC-Fall
+  - VTC2027-Spring
+  url_template: https://events.vtsociety.org/vtc{year}-spring/
+  why: IEEE VTS flagship, held twice a year (Spring and Fall)
+  checked: '2026-12-15: vtc2027-spring names 105th VTC2027-Spring, 20-23 Jun 2027, Hamburg. Fall edition uses vtc{year}-fall (not fetched)'
+
+- acronym: PIMRC
+  name: IEEE International Symposium on Personal, Indoor and Mobile Radio Communications
+  field: communications
+  kind: conference
+  aliases:
+  - IEEE PIMRC
+  url_template: https://www.comsoc.org/conferences-events/ieee-international-symposium-personal-indoor-and-mobile-radio-communications-{year}
+  why: long-running IEEE ComSoc wireless symposium
+  checked: '2026-12-15: ComSoc 2027 page names PIMRC 2027, 7-10 Sep 2027, Lisbon, site https://pimrc2027.ieee-pimrc.org/ (that site refused our fetcher)'
+
+- acronym: SPAWC
+  name: IEEE International Workshop on Signal Processing Advances in Wireless Communications
+  field: signal-processing
+  kind: workshop
+  since: 1997
+  why: annual IEEE SPS workshop on SP for wireless (27th edition 2026, now "Signal Processing and Artificial Intelligence in Wireless Communications")
+  checked: '2026-12-15: SPS event page names SPAWC 2026, 7-9 Sep 2026, Athens, site 2026.ieeespawc.org; that site failed to load (client error), so not verified'
+
+- acronym: ISIT
+  name: IEEE International Symposium on Information Theory
+  field: information-theory
+  kind: conference
+  homepage: https://www.itsoc.org/conferences/isit
+  url_template: https://{year}.ieee-isit.org/
+  why: flagship of the IEEE Information Theory Society
+  checked: '2026-12-15: itsoc.org ISIT page lists ISIT 2027 Sorrento (27 Jun-2 Jul 2027); 2027.ieee-isit.org loads with ISIT 2027'
+
+- acronym: CCNC
+  name: IEEE Consumer Communications and Networking Conference
+  field: communications
+  kind: conference
+  since: 2004
+  aliases:
+  - IEEE CCNC
+  url_template: https://www.comsoc.org/conferences-events/ieee-consumer-communications-and-networking-conference-{year}
+  why: IEEE ComSoc annual consumer networking conference, Las Vegas every January
+  checked: '2026-12-15: ComSoc 2027 page names CCNC 2027, 9-12 Jan 2027, Las Vegas, site https://ccnc2027.ieee-ccnc.org/'
+
+- acronym: MobiCom
+  name: ACM Annual International Conference on Mobile Computing and Networking
+  field: mobile
+  kind: conference
+  since: 1995
+  aliases:
+  - ACM MobiCom
+  url_template: https://www.sigmobile.org/mobicom/{year}/
+  why: ACM SIGMOBILE flagship
+  checked: '2026-12-15: mobicom/2027 names 33rd MobiCom 2027, 18-22 Oct 2027, Athens'
+
+- acronym: MobiSys
+  name: ACM International Conference on Mobile Systems, Applications, and Services
+  field: mobile
+  kind: conference
+  since: 2003
+  aliases:
+  - ACM MobiSys
+  url_template: https://www.sigmobile.org/mobisys/{year}/
+  why: ACM SIGMOBILE flagship for mobile systems
+  checked: '2026-12-15: mobisys/2027 names 25th MobiSys 2027, 21-25 Jun 2027, Ho Chi Minh City'
+
+- acronym: MobiHoc
+  name: ACM International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing
+  field: mobile
+  kind: conference
+  since: 2000
+  aliases:
+  - ACM MobiHoc
+  url_template: https://www.sigmobile.org/mobihoc/{year}/
+  why: ACM SIGMOBILE symposium for mobile networking theory
+  checked: '2026-12-15: mobihoc/2026/cfp.html names 27th MobiHoc 2026, 23-26 Nov 2026 (location not shown on that page)'
+
+- acronym: SenSys
+  name: ACM/IEEE Conference on Embedded Artificial Intelligence and Sensing Systems
+  field: mobile
+  kind: conference
+  since: 2003
+  aliases:
+  - ACM SenSys
+  url_template: https://sensys.acm.org/{year}/
+  why: top venue for sensor networks and IoT systems (formerly Conference on Embedded Networked Sensor Systems)
+  checked: '2026-12-15: sensys.acm.org/2027 names SenSys 2027, 17-20 May 2027, Boulder CO'
+
+- acronym: PerCom
+  name: IEEE International Conference on Pervasive Computing and Communications
+  field: mobile
+  kind: conference
+  since: 2003
+  aliases:
+  - IEEE PerCom
+  homepage: https://percom.org/
+  why: IEEE flagship for pervasive and ubiquitous computing
+  checked: '2026-12-15: homepage names 25th PerCom 2027, 8-12 Mar 2027, Goa'
+
+- acronym: SECON
+  name: IEEE International Conference on Sensing, Communication, and Networking
+  field: mobile
+  kind: conference
+  since: 2004
+  aliases:
+  - IEEE SECON
+  url_template: https://www.comsoc.org/conferences-events/ieee-international-conference-sensing-communication-and-networking-{year}
+  why: IEEE ComSoc conference on sensor and IoT networking
+  checked: '2026-12-15: ComSoc 2027 page names SECON 2027, 5-7 May 2027, Lisbon, site https://secon2027.ieee-secon.org/'
+
+- acronym: HotMobile
+  name: ACM International Workshop on Mobile Computing Systems and Applications
+  field: mobile
+  kind: workshop
+  since: 1994
+  aliases:
+  - WMCSA
+  why: oldest mobile computing workshop (formerly WMCSA), ACM SIGMOBILE
+  checked: '2026-12-15: not verified; search found only an aggregator and a news item that HotMobile 2027 has a named general chair; official site not found before the search limit was reached'
+
+- acronym: UbiComp
+  name: ACM International Joint Conference on Pervasive and Ubiquitous Computing
+  field: mobile
+  kind: conference
+  since: 1999
+  aliases:
+  - UbiComp/ISWC
+  - IMWUT
+  why: main ubiquitous computing venue (papers in IMWUT), co-located with ISWC
+  checked: '2026-12-15: not verified; search limit was reached before the official site could be looked up'
+
+- acronym: ICASSP
+  name: IEEE International Conference on Acoustics, Speech and Signal Processing
+  field: signal-processing
+  kind: conference
+  since: 1976
+  url_template: https://{year}.ieeeicassp.org/
+  why: flagship of the IEEE Signal Processing Society
+  checked: '2026-12-15: 2027.ieeeicassp.org shows ICASSP 2027, 16-21 May 2027, Toronto, Canada'
+
+- acronym: ICIP
+  name: IEEE International Conference on Image Processing
+  field: signal-processing
+  kind: conference
+  since: 1994
+  homepage: https://ieeeicip.org/
+  url_template: https://{year}.ieeeicip.org/
+  why: flagship image-processing conference of IEEE SPS
+  checked: '2026-12-15: ieeeicip.org lists ICIP 2027 (Singapore, 29 Nov-3 Dec 2027) and ICIP 2028; 2027.ieeeicip.org loads with ICIP 2027'
+
+- acronym: EUSIPCO
+  name: European Signal Processing Conference
+  field: signal-processing
+  kind: conference
+  since: 1980
+  homepage: https://eurasip.org/eusipco-conferences/
+  why: EURASIP flagship conference
+  checked: '2026-12-15: EURASIP page lists EUSIPCO 2027, Darmstadt, 30 Aug-3 Sep 2027, edition site eusipco2027.de (loaded, official); 2026 site was eusipco2026.org, so no fixed edition pattern'
+
+- acronym: Asilomar
+  name: Asilomar Conference on Signals, Systems, and Computers
+  field: signal-processing
+  kind: conference
+  since: 1967
+  aliases:
+  - ACSSC
+  homepage: https://www.asilomarsscconf.org/
+  why: long-running annual SP conference (60th edition in 2026), IEEE SPS sponsored
+  checked: '2026-12-15: homepage announces 2026 Asilomar Conference, Oct 25-28, 2026; no 2027 info yet'
+
+- acronym: SSP
+  name: IEEE Statistical Signal Processing Workshop
+  field: signal-processing
+  kind: workshop
+  why: long-running IEEE SPS workshop on statistical SP (24th edition in 2027)
+  checked: '2026-12-15: edition site https://ssp27.ieeesps.org/ shows 24th SSP 2027, 28 Jun-1 Jul 2027, Annecy, France; pattern is ssp{yy}.ieeesps.org (2-digit year), no stable homepage found'
+
+- acronym: MLSP
+  name: IEEE International Workshop on Machine Learning for Signal Processing
+  field: signal-processing
+  kind: workshop
+  why: annual IEEE SPS workshop on ML for signal processing
+  checked: '2026-12-15: edition site https://mlsp26.ieeesps.org/ shows MLSP 2026, 28 Sep-1 Oct 2026, Atlanta; pattern mlsp{yy}.ieeesps.org (2-digit year); SPS site mentions MLSP 2027 but no 2027 site found'
+
+- acronym: SAM
+  name: IEEE Sensor Array and Multichannel Signal Processing Workshop
+  field: signal-processing
+  kind: workshop
+  since: 2000
+  url_template: https://attend.ieee.org/sam-{year}
+  why: main IEEE SPS workshop on sensor arrays, biennial (even years)
+  checked: '2026-12-15: attend.ieee.org/sam-2026 shows SAM 2026 (14th), Westin Shenzhen, China (submission deadline 28 Jan 2026); next expected 2028'
+
+- acronym: CAMSAP
+  name: IEEE International Workshop on Computational Advances in Multi-Sensor Adaptive Processing
+  field: signal-processing
+  kind: workshop
+  since: 2005
+  why: biennial (odd years) IEEE SPS SAM-TC workshop on multi-sensor processing
+  checked: '2026-12-15: only the SPS call for proposals for CAMSAP 2027 found (venue/dates not yet chosen, usually December); no official edition site to verify'
+
+- acronym: WASPAA
+  name: IEEE Workshop on Applications of Signal Processing to Audio and Acoustics
+  field: signal-processing
+  kind: workshop
+  homepage: https://waspaa.com/
+  why: well-known biennial (odd years) audio SP workshop of IEEE SPS AASP TC
+  checked: '2026-12-15: waspaa.com announces WASPAA 2027, Levi, Finland, 19-22 Sep 2027 (tentative)'
+
+- acronym: RadarConf
+  name: IEEE Radar Conference
+  field: signal-processing
+  kind: conference
+  aliases:
+  - IEEE Radar Conference
+  url_template: https://{year}.ieee-radarconf.org/
+  why: main IEEE AESS radar conference (US-based years)
+  checked: '2026-12-15: 2026.ieee-radarconf.org shows RadarConf''26, 11-15 May 2026, Phoenix AZ; AESS is soliciting hosts for RadarConf''27 (Apr/May 2027), no 2027 site yet'
+
+- acronym: RADAR
+  name: IEEE International Radar Conference
+  field: signal-processing
+  kind: conference
+  aliases:
+  - International Radar Conference
+  why: IEEE AESS international radar conference (international edition of the radar conference series)
+  checked: '2026-12-15: last edition site 2025.ieee-radar.org (5-9 May 2025, Atlanta) loads; no 2026/2027 edition found (it links a RadarConf''28 call), so no url_template confirmed for 2026/2027'
+
+- acronym: RADAR (IET)
+  name: IET International Conference on Radar Systems
+  field: signal-processing
+  kind: conference
+  aliases:
+  - Radar 2027
+  homepage: https://radar.theiet.org/
+  why: long-running IET radar conference, held in the UK every five years and part of the international radar series
+  checked: '2026-12-15: page names Radar 2027, International Conference on Radar Systems, 25-28 Oct 2027, Glasgow, UK'
+
+- acronym: EuRAD
+  name: European Radar Conference
+  field: signal-processing
+  kind: conference
+  since: 2004
+  homepage: https://www.eumw.eu/?p=310
+  why: annual European radar conference, part of European Microwave Week
+  checked: '2026-12-15: EuMW page describes 24th EuRAD 2027, 6-8 Oct 2027, Milan, Italy'
+
+- acronym: GRCon
+  name: GNU Radio Conference
+  field: signal-processing
+  kind: conference
+  homepage: https://www.gnuradio.org/categories/grcon/
+  why: main annual conference of the software-defined radio (GNU Radio) community
+  checked: '2026-12-15: gnuradio.org GRCon news shows GRCon26, 21-24 Sep 2026, Raleigh NC; event page events.gnuradio.org/e/grcon26 loads; no GRCon27 announcement yet'
+
+- acronym: ITW
+  name: IEEE Information Theory Workshop
+  field: information-theory
+  kind: workshop
+  homepage: https://itsoc.org/page/ieee-information-theory-workshop
+  url_template: https://{year}.ieee-itw.org/
+  why: main IEEE IT Society workshop, held yearly (sometimes twice a year)
+  checked: '2026-12-15: itsoc ITW page lists ITW 2026 Tempe (10-13 Nov 2026) and ITW 2027 Munich (5-8 Apr 2027); 2027.ieee-itw.org loads with ITW''27'
+
+- acronym: Allerton
+  name: Annual Allerton Conference on Communication, Control, and Computing
+  field: information-theory
+  kind: conference
+  homepage: https://allerton.csl.illinois.edu/
+  why: very long-running annual conference at UIUC (62nd edition in 2026)
+  checked: '2026-12-15: homepage announces 62nd Allerton Conference, 15-18 Sep 2026, NCSA/UIUC; 2027 not yet announced'
+
+- acronym: CISS
+  name: Conference on Information Sciences and Systems
+  field: information-theory
+  kind: conference
+  homepage: https://www.ciss.jhu.edu
+  why: long-running annual conference, alternating between Johns Hopkins (odd years) and Princeton (even years)
+  checked: '2026-12-15: ciss.jhu.edu announces 60th CISS 2027, 24-26 Mar 2027, Baltimore; even-year editions are at ee-ciss.princeton.edu (not fetched)'
+
+- acronym: ISITA
+  name: International Symposium on Information Theory and Its Applications
+  field: information-theory
+  kind: conference
+  url_template: https://isita.ieice.org/{year}/
+  why: long-running biennial (even years) IEICE information-theory symposium
+  checked: '2026-12-15: isita.ieice.org/2026/ shows ISITA2026, 1-4 Nov 2026, Okinawa, Japan'
+
+- acronym: ITA
+  name: Information Theory and Applications Workshop
+  field: information-theory
+  kind: workshop
+  why: well-known annual workshop at UC San Diego
+  checked: '2026-12-15: ita.ucsd.edu/workshop/{year} pages exist but render only via JavaScript, so no 2026/2027 edition could be confirmed'
+
+- acronym: IZS
+  name: International Zurich Seminar on Information and Communication
+  field: information-theory
+  kind: workshop
+  why: long-running biennial (even years) information/communication theory seminar at ETH Zurich
+  checked: '2026-12-15: only past editions (2020, 2024) found via IEEE vTools listings; official site not confirmed (search budget exhausted)'
+
+- acronym: CDC
+  name: IEEE Conference on Decision and Control
+  field: control
+  kind: conference
+  since: 1962
+  url_template: https://cdc{year}.ieeecss.org/
+  why: flagship of the IEEE Control Systems Society
+  checked: '2026-12-15: cdc2026.ieeecss.org shows 65th CDC 2026, 15-18 Dec 2026, Honolulu; no CDC 2027 link yet'
+
+- acronym: ACC
+  name: American Control Conference
+  field: control
+  kind: conference
+  since: 1982
+  url_template: https://www.acc{year}.a2c2.org/
+  why: annual flagship of the American Automatic Control Council (AACC)
+  checked: '2026-12-15: www.acc2027.a2c2.org shows ACC 2027, 7-9 Jul 2027, Philadelphia'
+
+- acronym: ECC
+  name: European Control Conference
+  field: control
+  kind: conference
+  since: 1991
+  why: annual flagship of the European Control Association (EUCA)
+  checked: '2026-12-15: ecc27.euca-ecc.org shows 25th ECC27, 13-16 Jul 2027, Brussels; ecc26.euca-ecc.org (Reykjavik, 7-10 Jul 2026) also loads; pattern ecc{yy}.euca-ecc.org (2-digit year)'
+
+- acronym: IFAC WC
+  name: IFAC World Congress
+  field: control
+  kind: conference
+  since: 1960
+  aliases:
+  - IFAC World Congress
+  why: triennial flagship of the International Federation of Automatic Control
+  checked: '2026-12-15: IFAC page ifac-control.org/conferences/ifac-world-congress-23rd-wc-2026tm shows 23rd WC, 23-28 Aug 2026, Busan; no own official site link and no 2029 info, so no stable homepage/url_template
+    confirmed'
+
+- acronym: CCTA
+  name: IEEE Conference on Control Technology and Applications
+  field: control
+  kind: conference
+  since: 2017
+  aliases:
+  - CCA
+  url_template: https://ccta{year}.ieeecss.org/
+  why: annual IEEE CSS conference on control applications (successor of CCA)
+  checked: '2026-12-15: ccta2027.ieeecss.org shows 11th CCTA 2027, 23-25 Aug 2027, Hiroshima'
+
+- acronym: CASE
+  name: IEEE International Conference on Automation Science and Engineering
+  field: control
+  kind: conference
+  since: 2005
+  homepage: https://www.ieee-ras.org/conferences-workshops/fully-sponsored/case/
+  why: flagship automation conference of IEEE RAS
+  checked: '2026-12-15: RAS CASE page lists CASE 2026 (22nd, 17-21 Aug 2026, Shenyang) and links CASE 2027 at 2027.ieeecase.org, which failed to load (client error)'
+
+- acronym: HSCC
+  name: ACM International Conference on Hybrid Systems - Computation and Control
+  field: control
+  kind: conference
+  since: 1998
+  aliases:
+  - HSCC+ICCPS
+  homepage: https://hscc.acm.org/
+  why: main hybrid-systems venue, at CPS-IoT Week (joint with ICCPS since 2026)
+  checked: '2026-12-15: hscc.acm.org redirects to HSCC+ICCPS''27 site, 17-20 May 2027, Boulder CO, CPS-IoT Week'
+
+- acronym: L4DC
+  name: Learning for Dynamics and Control Conference
+  field: control
+  kind: conference
+  since: 2019
+  why: annual well-known conference on learning and control
+  checked: '2026-12-15: only the 2019 site l4dc.lids.mit.edu found; no 2026/2027 official site confirmed'
+
+- acronym: MTNS
+  name: International Symposium on Mathematical Theory of Networks and Systems
+  field: control
+  kind: conference
+  why: long-running biennial systems-theory symposium
+  checked: '2026-12-15: not verified, search budget exhausted before the official site could be found'
+
+- acronym: ICRA
+  name: IEEE International Conference on Robotics and Automation
+  field: robotics
+  kind: conference
+  since: 1984
+  url_template: https://{year}.ieee-icra.org/
+  why: flagship of the IEEE Robotics and Automation Society
+  checked: '2026-12-15: 2027.ieee-icra.org shows ICRA 2027, 24-28 May 2027, COEX Seoul'
+
+- acronym: IROS
+  name: IEEE/RSJ International Conference on Intelligent Robots and Systems
+  field: robotics
+  kind: conference
+  since: 1988
+  homepage: https://www.ieee-ras.org/conferences-workshops/financially-co-sponsored/iros/
+  why: one of the two flagship robotics conferences
+  checked: '2026-12-15: RAS IROS page lists IROS 2026 Pittsburgh with site 2026.ieee-iros.org (that site failed to load, client error); IROS 2027 not listed'
+
+- acronym: RSS
+  name: Robotics - Science and Systems
+  field: robotics
+  kind: conference
+  since: 2005
+  homepage: https://roboticsconference.org/
+  why: top selective single-track robotics conference
+  checked: '2026-12-15: homepage announces 23rd RSS, 6-11 Jul 2027, Athens, Greece'
+
+- acronym: CoRL
+  name: Conference on Robot Learning
+  field: robotics
+  kind: conference
+  since: 2017
+  url_template: https://{year}.corl.org/
+  why: leading annual robot-learning conference
+  checked: '2026-12-15: 2026.corl.org shows CoRL 2026, 9-12 Nov 2026, Austin TX; 2027 not yet found'
+
+- acronym: Humanoids
+  name: IEEE-RAS International Conference on Humanoid Robots
+  field: robotics
+  kind: conference
+  since: 2000
+  why: main annual humanoid-robotics conference of IEEE RAS (25th edition 2026)
+  checked: '2026-12-15: MassRobotics listing names Humanoids 2026, 6-9 Dec 2026, Santa Clara CA, site 2026.ieee-humanoids.org; that site failed to load (client error), so not verified'
+
+- acronym: ISRR
+  name: International Symposium of Robotics Research
+  field: robotics
+  kind: conference
+  why: long-running biennial IFRR symposium
+  checked: '2026-12-15: not verified, search budget exhausted before the official site could be found'
+
+- acronym: ISER
+  name: International Symposium on Experimental Robotics
+  field: robotics
+  kind: conference
+  why: long-running biennial IFRR symposium on experimental robotics
+  checked: '2026-12-15: not verified, search budget exhausted before the official site could be found'
+
+- acronym: WAFR
+  name: Workshop on the Algorithmic Foundations of Robotics
+  field: robotics
+  kind: workshop
+  why: long-running biennial workshop on robotics algorithms
+  checked: '2026-12-15: not verified, search budget exhausted before the official site could be found'
+
+- acronym: FUSION
+  name: International Conference on Information Fusion
+  field: fusion-tracking
+  kind: conference
+  since: 1998
+  url_template: https://www.fusion{year}.org/
+  why: flagship of the International Society of Information Fusion (ISIF), main venue for multi-target tracking
+  checked: '2026-12-15: www.fusion2027.org shows 30th FUSION 2027, 28 Jun-2 Jul 2027, Buffalo-Niagara Falls (ISIF announcement isif.org/post/announcement/fusion-2027 links it); note the 2026 site was www.ntnu.edu/fusion2026/,
+    so the pattern is not guaranteed'
+
+- acronym: SDF
+  name: Symposium Sensor Data Fusion - Trends, Solutions, Applications
+  field: fusion-tracking
+  kind: workshop
+  aliases:
+  - Sensor Data Fusion
+  url_template: https://www.fkie.fraunhofer.de/en/events/sdf{year}.html
+  why: annual IEEE/ISIF sensor data fusion symposium (formerly workshop) hosted by Fraunhofer FKIE, Bonn
+  checked: '2026-12-15: sdf2026.html shows 18th Symposium Sensor Data Fusion, 23-25 Nov 2026, Bonn'
+
+- acronym: MFI
+  name: IEEE International Conference on Multisensor Fusion and Integration for Intelligent Systems
+  field: fusion-tracking
+  kind: conference
+  url_template: https://www.mfi{year}.org/
+  why: long-running IEEE RAS/AESS sensor-fusion conference
+  checked: '2026-12-15: www.mfi2026.org shows MFI 2026, 2-4 Sep 2026, Pilsen, Czechia; pattern from one edition only'
+
+- acronym: AAAI
+  name: AAAI Conference on Artificial Intelligence
+  field: ai
+  kind: conference
+  since: 1980
+  aliases:
+  - AAAI-27
+  url_template: https://aaai.org/conference/aaai/aaai-{yy}/
+  why: flagship general AI conference of the Association for the Advancement of AI
+  checked: '2026-12-15: aaai.org/conference/aaai/aaai-27/ names the 41st AAAI (AAAI-27), Feb 16-23 2027, Montreal. Path uses two-digit year (aaai-27), so {yy} not {year}.'
+  openreview: true
+
+- acronym: IJCAI
+  name: International Joint Conference on Artificial Intelligence
+  field: ai
+  kind: conference
+  since: 1969
+  aliases:
+  - IJCAI-ECAI
+  homepage: https://ijcai.org/
+  url_template: https://{year}.ijcai.org/
+  why: oldest general AI conference, annual since 2016
+  checked: '2026-12-15: ijcai.org lists IJCAI-27 Kyoto, Japan (Aug 7-13 2027) and Hengqin, China (Aug 15-17 2027); 2026.ijcai.org also loads (IJCAI-ECAI 2026).'
+
+- acronym: ECAI
+  name: European Conference on Artificial Intelligence
+  field: ai
+  kind: conference
+  homepage: https://eurai.org/ecai
+  url_template: https://ecai{year}.org/
+  why: main European general AI conference (EurAI); merges with IJCAI in some years
+  checked: '2026-12-15: eurai.org/ecai names ECAI 2027, Athens, Oct 2-7 2027, site ecai2027.org; ecai2027.org/index.html confirms the 30th ECAI, 2-7 Oct 2027, Athens.'
+
+- acronym: AAMAS
+  name: International Conference on Autonomous Agents and Multiagent Systems
+  field: ai
+  kind: conference
+  since: 2002
+  homepage: https://www.ifaamas.org/
+  why: top venue for agents and multi-agent systems (IFAAMAS)
+  checked: '2026-12-15: ifaamas.org only points to AAMAS 2026 (cyprusconferences.org/aamas2026/, 25th AAMAS, 25-29 May 2026, Paphos); no 2027 edition named yet. Edition sites change host every year, so
+    no url_template.'
+
+- acronym: ICAPS
+  name: International Conference on Automated Planning and Scheduling
+  field: ai
+  kind: conference
+  since: 2003
+  homepage: https://icaps-conference.org/
+  why: main venue for AI planning and scheduling
+  checked: '2026-12-15: icaps-conference.org names ICAPS 2027, Columbia, USA, June 27 - July 2 2027, edition site icaps27.icaps-conference.org (two-digit year).'
+
+- acronym: KR
+  name: International Conference on Principles of Knowledge Representation and Reasoning
+  field: ai
+  kind: conference
+  since: 1989
+  why: main venue for knowledge representation and reasoning
+  checked: '2026-12-15: kr.org and kr.org/conferences.html load but render no upcoming edition (content is loaded by script). Not verified; no homepage given.'
+
+- acronym: UAI
+  name: Conference on Uncertainty in Artificial Intelligence
+  field: ai
+  kind: conference
+  since: 1985
+  url_template: https://auai.org/uai{year}/
+  why: long-running venue for probabilistic reasoning and uncertainty in AI
+  checked: '2026-12-15: auai.org/uai2026/ names the 42nd UAI, Aug 17-21 2026, Amsterdam (past edition; 2027 page not checked). OpenReview not mentioned on page.'
+  openreview: true
+
+- acronym: NeurIPS
+  name: Conference on Neural Information Processing Systems
+  field: machine-learning
+  kind: conference
+  since: 1987
+  aliases:
+  - NIPS
+  homepage: https://neurips.cc/
+  why: largest and top machine learning conference
+  checked: '2026-12-15: neurips.cc names NeurIPS 2026 (40th), main site Sydney Dec 6-12, satellites Atlanta and Paris Dec 9-13.'
+  openreview: true
+
+- acronym: ICML
+  name: International Conference on Machine Learning
+  field: machine-learning
+  kind: conference
+  since: 1980
+  homepage: https://icml.cc/
+  why: top machine learning conference
+  checked: '2026-12-15: icml.cc names ICML 2027 (44th), Rio de Janeiro, Jul 31 - Aug 6 2027.'
+  openreview: true
+
+- acronym: ICLR
+  name: International Conference on Learning Representations
+  field: machine-learning
+  kind: conference
+  since: 2013
+  homepage: https://iclr.cc/
+  url_template: https://iclr.cc/Conferences/{year}/index.html
+  why: top deep learning conference, fully open review
+  checked: '2026-12-15: iclr.cc/Conferences/2027/index.html names ICLR 2027 (15th), Apr 26-30 2027, California; mentions OpenReview.'
+  openreview: true
+
+- acronym: AISTATS
+  name: International Conference on Artificial Intelligence and Statistics
+  field: machine-learning
+  kind: conference
+  since: 1985
+  url_template: https://aistats.org/aistats{year}/
+  why: leading venue at the interface of ML and statistics
+  checked: '2026-12-15: aistats.org/aistats2027/ names the 30th AISTATS, 2027, Montreal; dates on a separate Key Dates page; OpenReview not mentioned on the page.'
+
+- acronym: COLT
+  name: Conference on Learning Theory
+  field: machine-learning
+  kind: conference
+  since: 1988
+  url_template: https://learningtheory.org/colt{year}/
+  why: top venue for learning theory
+  checked: '2026-12-15: learningtheory.org/colt2027/ names COLT 2027 (40th), Jun 28 - Jul 2 2027, Tokyo.'
+
+- acronym: ECML-PKDD
+  name: European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases
+  field: machine-learning
+  kind: conference
+  since: 2001
+  aliases:
+  - ECML PKDD
+  - ECMLPKDD
+  homepage: https://ecmlpkdd.org/
+  url_template: https://ecmlpkdd.org/{year}/
+  why: main European ML and data mining conference
+  checked: '2026-12-15: ecmlpkdd.org/2027/ names ECML PKDD 2027, Eindhoven, 30 Aug - 3 Sep 2027.'
+
+- acronym: ACML
+  name: Asian Conference on Machine Learning
+  field: machine-learning
+  kind: conference
+  since: 2009
+  homepage: https://www.acml-conf.org/
+  url_template: https://www.acml-conf.org/{year}/
+  why: main Asia-Pacific ML conference
+  checked: '2026-12-15: acml-conf.org names ACML 2026 (18th), Melbourne, December 2026; acml-conf.org/2026/ gives Dec 1-4 2026.'
+  openreview: true
+
+- acronym: IJCNN
+  name: International Joint Conference on Neural Networks
+  field: machine-learning
+  kind: conference
+  since: 1989
+  homepage: https://www.ijcnn.org/
+  why: long-running IEEE CIS / INNS neural networks conference
+  checked: '2026-12-15: ijcnn.org names IJCNN 2027, Jun 14-18 2027, Cape Town. In WCCI years (e.g. 2026) it runs inside IEEE WCCI.'
+
+- acronym: CVPR
+  name: IEEE/CVF Conference on Computer Vision and Pattern Recognition
+  field: computer-vision
+  kind: conference
+  since: 1983
+  homepage: https://cvpr.thecvf.com/
+  url_template: https://cvpr.thecvf.com/Conferences/{year}
+  why: top venue of the computer vision community
+  checked: '2026-12-15: cvpr.thecvf.com/Conferences/2027/Dates names CVPR 2027, main conference Jun 22-24 2027 (workshops Jun 20-21); location not on that page.'
+  openreview: true
+
+- acronym: ICCV
+  name: IEEE/CVF International Conference on Computer Vision
+  field: computer-vision
+  kind: conference
+  since: 1987
+  homepage: https://iccv.thecvf.com/
+  url_template: https://iccv.thecvf.com/Conferences/{year}
+  why: top biennial computer vision conference (odd years)
+  checked: '2026-12-15: iccv.thecvf.com names ICCV 2027, Hong Kong Convention and Exhibition Centre, Oct 3-7 2027 (venue section says Oct 2-8).'
+  openreview: true
+
+- acronym: ECCV
+  name: European Conference on Computer Vision
+  field: computer-vision
+  kind: conference
+  since: 1990
+  homepage: https://eccv.ecva.net/
+  why: top biennial computer vision conference (even years)
+  checked: '2026-12-15: eccv.ecva.net names the 19th ECCV 2026, Sep 8-12 2026, Malmo (latest edition; next is 2028).'
+  openreview: true
+
+- acronym: BMVC
+  name: British Machine Vision Conference
+  field: computer-vision
+  kind: conference
+  since: 1990
+  url_template: https://bmvc{year}.bmva.org/
+  why: long-running well-known second-tier vision conference
+  checked: '2026-12-15: bmvc2026.bmva.org names the 37th BMVC, 23-26 Nov 2026, Lancaster; OpenReview not mentioned on the front page.'
+  openreview: true
+
+- acronym: WACV
+  name: IEEE/CVF Winter Conference on Applications of Computer Vision
+  field: computer-vision
+  kind: conference
+  since: 1992
+  homepage: https://wacv.thecvf.com/
+  url_template: https://wacv.thecvf.com/Conferences/{year}
+  why: main applied computer vision conference
+  checked: '2026-12-15: wacv.thecvf.com names WACV 2027, Jan 4-8 2027, Disney Springs, FL; links to an OpenReview profile.'
+  openreview: true
+
+- acronym: ACCV
+  name: Asian Conference on Computer Vision
+  field: computer-vision
+  kind: conference
+  since: 1993
+  url_template: https://accv{year}.org/
+  why: main Asian computer vision conference (biennial, even years)
+  checked: '2026-12-15: accv2026.org names the 18th ACCV, Dec 14-18 2026, Osaka; OpenReview not mentioned on the page (search shows an afcv.org/ACCV OpenReview venue).'
+  openreview: true
+
+- acronym: ICPR
+  name: International Conference on Pattern Recognition
+  field: computer-vision
+  kind: conference
+  since: 1973
+  url_template: https://icpr{year}.org/
+  why: flagship biennial IAPR pattern recognition conference
+  checked: '2026-12-15: iapr.org/icpr2026 redirects to icpr2026.org, which names the 28th ICPR, 17-22 Aug 2026, Lyon (latest edition; next is 2028).'
+
+- acronym: ACL
+  name: Annual Meeting of the Association for Computational Linguistics
+  field: nlp-speech
+  kind: conference
+  since: 1963
+  url_template: https://{year}.aclweb.org/
+  why: flagship NLP conference
+  checked: '2026-12-15: 2027.aclweb.org names the 65th ACL (ACL 2027), Aug 17-22 2027, Kyoto. Reviewing via ACL Rolling Review on OpenReview.'
+  openreview: true
+
+- acronym: EMNLP
+  name: Conference on Empirical Methods in Natural Language Processing
+  field: nlp-speech
+  kind: conference
+  since: 1996
+  url_template: https://{year}.emnlp.org/
+  why: top NLP conference
+  checked: '2026-12-15: 2026.emnlp.org names EMNLP 2026, Oct 24-29 2026, Budapest.'
+  openreview: true
+
+- acronym: NAACL
+  name: Annual Conference of the Nations of the Americas Chapter of the ACL
+  field: nlp-speech
+  kind: conference
+  since: 2000
+  aliases:
+  - NAACL-HLT
+  url_template: https://{year}.naacl.org/
+  why: major ACL chapter conference
+  checked: '2026-12-15: 2027.naacl.org names NAACL 2027, Jun 1-5 2027, San Francisco.'
+  openreview: true
+
+- acronym: EACL
+  name: Conference of the European Chapter of the ACL
+  field: nlp-speech
+  kind: conference
+  since: 1983
+  url_template: https://{year}.eacl.org/
+  why: European ACL chapter conference
+  checked: '2026-12-15: 2027.eacl.org names the 20th EACL, Mar 9-14 2027, Athens.'
+  openreview: true
+
+- acronym: AACL
+  name: Conference of the Asia-Pacific Chapter of the ACL (with IJCNLP)
+  field: nlp-speech
+  kind: conference
+  since: 2020
+  aliases:
+  - AACL-IJCNLP
+  - IJCNLP-AACL
+  - IJCNLP
+  url_template: https://{year}.aaclnet.org/
+  why: Asia-Pacific ACL chapter conference, usually joint with IJCNLP
+  checked: '2026-12-15: 2026.aaclnet.org names AACL-IJCNLP 2026 (5th AACL, 15th IJCNLP), Nov 6-10 2026, Hengqin, China.'
+  openreview: true
+
+- acronym: COLING
+  name: International Conference on Computational Linguistics
+  field: nlp-speech
+  kind: conference
+  since: 1965
+  url_template: https://{year}.coling-iccl.org/
+  why: long-running ICCL computational linguistics conference
+  checked: '2026-12-15: 2027.coling-iccl.org names the 32nd COLING (COLING 2027), May 9-14 2027, Macau (URL taken from the ACL portal announcement).'
+
+- acronym: LREC
+  name: International Conference on Language Resources and Evaluation
+  field: nlp-speech
+  kind: conference
+  since: 1998
+  aliases:
+  - LREC-COLING
+  url_template: https://lrec{year}.info/
+  why: main venue for language resources and evaluation (ELRA), biennial
+  checked: '2026-12-15: lrec2026.info names LREC 2026 (15th), main conference 13-15 May 2026, Palma de Mallorca (latest edition). URL found via elra.info/lrec2026/; 2024 edition was joint LREC-COLING, so
+    the template may not hold for every year.'
+
+- acronym: CoNLL
+  name: Conference on Computational Natural Language Learning
+  field: nlp-speech
+  kind: conference
+  since: 1997
+  url_template: https://www.conll.org/{year}
+  why: long-running SIGNLL conference, co-located with ACL events
+  checked: '2026-12-15: conll.org/2026 names CoNLL 2026, Jul 3-4 2026, San Diego, co-located with ACL.'
+  openreview: true
+
+- acronym: INTERSPEECH
+  name: Annual Conference of the International Speech Communication Association
+  field: nlp-speech
+  kind: conference
+  since: 2000
+  aliases:
+  - Interspeech
+  homepage: https://isca-speech.org/Upcoming-Interspeech
+  url_template: https://interspeech{year}.org/
+  why: flagship speech science and technology conference (ISCA)
+  checked: '2026-12-15: isca-speech.org/Upcoming-Interspeech lists 2026 Sydney, 2027 Sao Paulo (29 Aug - 2 Sep, interspeech2027.org), 2028 San Antonio; interspeech2027.org loads and names Interspeech 2027.'
+
+- acronym: ASRU
+  name: IEEE Automatic Speech Recognition and Understanding Workshop
+  field: nlp-speech
+  kind: workshop
+  why: famous long-running biennial IEEE speech workshop (odd years)
+  checked: '2026-12-15: signalprocessingsociety.org/event-names/asru lists 2025 Honolulu, 2023 Taipei, 2021, 2019 only; no 2027 site found (web search budget ran out). Not verified.'
+
+- acronym: SLT
+  name: IEEE Spoken Language Technology Workshop
+  field: nlp-speech
+  kind: workshop
+  since: 2006
+  why: famous biennial IEEE speech workshop (even years), alternates with ASRU
+  checked: '2026-12-15: not checked; web search budget ran out before its site could be found.'
+
+- acronym: SemEval
+  name: International Workshop on Semantic Evaluation
+  field: nlp-speech
+  kind: workshop
+  since: 2007
+  homepage: https://semeval.github.io/
+  why: famous long-running shared-task workshop (successor of Senseval, 1998)
+  checked: '2026-12-15: semeval.github.io names SemEval-2027 with its call for task proposals open; co-location and dates not yet given.'
+
+- acronym: WMT
+  name: Conference on Machine Translation
+  field: nlp-speech
+  kind: workshop
+  since: 2006
+  url_template: https://www2.statmt.org/wmt{yy}/
+  why: famous long-running MT shared-task workshop/conference, co-located with ACL events
+  checked: '2026-12-15: www2.statmt.org/wmt26/ names WMT26 (11th Conference on Machine Translation), 28-29 Oct 2026, Budapest, with EMNLP 2026. Path uses two-digit year (wmt26), so {yy} not {year}.'
+
+- acronym: KDD
+  name: ACM SIGKDD Conference on Knowledge Discovery and Data Mining
+  field: data
+  kind: conference
+  since: 1995
+  aliases:
+  - SIGKDD
+  homepage: https://kdd.org/
+  url_template: https://kdd{year}.kdd.org/
+  why: flagship data mining conference
+  checked: '2026-12-15: kdd.org still points to KDD 2026 Jeju (kdd2026.kdd.org); kdd2027.kdd.org loads and names KDD 2027, Aug 1-5 2027, San Jose.'
+  openreview: true
+
+- acronym: WWW
+  name: ACM Web Conference
+  field: data
+  kind: conference
+  since: 1994
+  aliases:
+  - TheWebConf
+  - WebConf
+  url_template: https://www{year}.thewebconf.org/
+  why: flagship web research conference
+  checked: '2026-12-15: www2027.thewebconf.org/?p=17 names The Web Conference 2027, Dublin; dates on its Important Dates page.'
+  openreview: true
+
+- acronym: SIGIR
+  name: ACM SIGIR Conference on Research and Development in Information Retrieval
+  field: data
+  kind: conference
+  since: 1978
+  url_template: https://sigir{year}.org/
+  why: flagship information retrieval conference
+  checked: '2026-12-15: sigir2027.org names the 50th SIGIR, Jul 19-24 2027, San Jose; sigir2026.org names SIGIR 2026, Melbourne. sigir.org itself lists no current edition.'
+
+- acronym: WSDM
+  name: ACM International Conference on Web Search and Data Mining
+  field: data
+  kind: conference
+  since: 2008
+  homepage: https://wsdm-conference.org/
+  url_template: https://wsdm-conference.org/{year}/
+  why: top web search and data mining conference
+  checked: '2026-12-15: wsdm-conference.org/2027/ names the 20th WSDM, Feb 15-19 2027, Hong Kong. Series page: wsdm.hosting.acm.org.'
+
+- acronym: CIKM
+  name: ACM International Conference on Information and Knowledge Management
+  field: data
+  kind: conference
+  since: 1992
+  why: major IR, knowledge management and databases conference
+  checked: '2026-12-15: cikm2026.diag.uniroma1.it names the 35th CIKM, Nov 7-11 2026, Rome. Edition sites change host each year, so no stable homepage or template.'
+
+- acronym: ICDM
+  name: IEEE International Conference on Data Mining
+  field: data
+  kind: conference
+  since: 2001
+  url_template: https://www3.cs.stonybrook.edu/~icdm{year}/
+  why: flagship IEEE data mining conference
+  checked: '2026-12-15: www3.cs.stonybrook.edu/~icdm2026/ names IEEE ICDM 2026, Nov 12-15 2026, Shenyang (mirror at icdm2026.neu.edu.cn); search also shows ~icdm2025, so the pattern has held two years.'
+
+- acronym: SDM
+  name: SIAM International Conference on Data Mining
+  field: data
+  kind: conference
+  since: 2001
+  url_template: https://www.siam.org/conferences-events/siam-conferences/sdm{yy}/
+  why: long-running SIAM data mining conference
+  checked: '2026-12-15: siam.org/conferences-events/siam-conferences/sdm26/ names SDM26, Nov 19-20 2026, Salt Lake City. Path uses two-digit year (sdm26), so {yy} not {year}.'
+
+- acronym: VLDB
+  name: International Conference on Very Large Data Bases
+  field: data
+  kind: conference
+  since: 1975
+  url_template: https://www.vldb.org/{year}/
+  why: flagship database conference
+  checked: '2026-12-15: vldb.org/2027/ names the 53rd VLDB, Aug 23-27 2027, Athens.'
+
+- acronym: SIGMOD
+  name: ACM SIGMOD/PODS International Conference on Management of Data
+  field: data
+  kind: conference
+  since: 1975
+  aliases:
+  - SIGMOD/PODS
+  - PODS
+  url_template: https://{year}.sigmodconf.hosting.acm.org/
+  why: flagship database conference
+  checked: '2026-12-15: 2027.sigmodconf.hosting.acm.org names SIGMOD/PODS 2027, Jun 13-18 2027, Huntington Beach, CA.'
+
+- acronym: ICDE
+  name: IEEE International Conference on Data Engineering
+  field: data
+  kind: conference
+  since: 1984
+  homepage: https://ieee-icde.org/
+  why: flagship IEEE database conference
+  checked: '2026-12-15: ieee-icde.org names ICDE 2027, Copenhagen (ieee-icde.org/2027), no dates on that page; edition site icde2027.github.io also listed by search.'
+
+- acronym: RecSys
+  name: ACM Conference on Recommender Systems
+  field: data
+  kind: conference
+  since: 2007
+  homepage: https://recsys.acm.org/
+  url_template: https://recsys.acm.org/recsys{yy}/
+  why: flagship recommender systems conference
+  checked: '2026-12-15: recsys.acm.org (stored copy of 2026-10-24) names RecSys 2026 Minneapolis; recsys.acm.org/recsys27/ names RecSys 2027, Honolulu, main conference Aug 24-26 2027. Two-digit year in
+    path.'
+
+- acronym: ECIR
+  name: European Conference on Information Retrieval
+  field: data
+  kind: conference
+  since: 1979
+  why: main European IR conference
+  checked: '2026-12-15: tried ecir2027.org, fetch failed (robots.txt unreachable / site may not exist); no search budget left. Not verified.'
+
+- acronym: PAKDD
+  name: Pacific-Asia Conference on Knowledge Discovery and Data Mining
+  field: data
+  kind: conference
+  since: 1997
+  why: main Asia-Pacific data mining conference
+  checked: '2026-12-15: tried pakdd.org, fetch failed (robots.txt unreachable); no search budget left. Not verified.'
+
+- acronym: ACM MM
+  name: ACM International Conference on Multimedia
+  field: multimedia
+  kind: conference
+  since: 1993
+  aliases:
+  - ACMMM
+  - MM
+  homepage: https://acmmm.org/
+  url_template: https://{year}.acmmm.org/
+  why: flagship multimedia conference
+  checked: '2026-12-15: acmmm.org names MM 2027, Hong Kong, Nov 8-12 2027 (2027.acmmm.org) and MM 2028, London; 2026.acmmm.org names the 34th ACM MM.'
+  openreview: true
+
+- acronym: ICME
+  name: IEEE International Conference on Multimedia and Expo
+  field: multimedia
+  kind: conference
+  since: 2000
+  url_template: https://{year}.ieeeicme.org/
+  why: flagship IEEE multimedia conference
+  checked: '2026-12-15: 2027.ieeeicme.org names ICME 2027, Jul 13-17 2027, Xiamen (URL from IEEE SPS announcement).'
+
+- acronym: ICMR
+  name: ACM International Conference on Multimedia Retrieval
+  field: multimedia
+  kind: conference
+  since: 2011
+  homepage: https://sites.google.com/view/www-acmicmr-org
+  why: main ACM multimedia retrieval conference
+  checked: '2026-12-15: ICMR steering committee series page names ICMR 2027, Singapore, Jun 7-10 (tentative), and ICMR 2028, Dublin; no edition URLs given.'
+
+- acronym: STOC
+  name: ACM Symposium on Theory of Computing
+  field: theory
+  kind: conference
+  since: 1969
+  homepage: https://acm-stoc.org/
+  why: flagship of ACM SIGACT
+  checked: '2026-12-15: page lists past STOCs and upcoming STOC 2027 (ACM FCRC, Atlanta, June 6-11, 2027) at acm-stoc.org/stoc2027; editions live at acm-stoc.org/stoc{year}'
+
+- acronym: FOCS
+  name: IEEE Symposium on Foundations of Computer Science
+  field: theory
+  kind: conference
+  since: 1960
+  homepage: https://focs.computer.org/
+  why: flagship of IEEE TCMF; top theory venue alongside STOC
+  checked: '2026-12-15: page shows 67th FOCS 2026, Nov 8-11, 2026, NYU New York (edition path focs.computer.org/2026/); FOCS 2027 not yet named'
+
+- acronym: SODA
+  name: ACM-SIAM Symposium on Discrete Algorithms
+  field: theory
+  kind: conference
+  since: 1990
+  url_template: https://www.siam.org/conferences-events/siam-conferences/soda{yy}/
+  why: premier algorithms conference (ACM SIGACT + SIAM)
+  checked: '2026-12-15: siam.org/.../soda27/ shows SODA27, Jan 24-27, 2027, Philadelphia; path uses 2-digit year'
+
+- acronym: ICALP
+  name: International Colloquium on Automata, Languages and Programming
+  field: theory
+  kind: conference
+  since: 1972
+  homepage: https://eatcs.org/index.php/future-icalps
+  why: flagship conference of EATCS
+  checked: '2026-12-15: EATCS page lists ICALP 2026 (Egham UK, 7-10 July 2026, with PODC/SPAA) and ICALP 2027 (Krakow, 5-9 July 2027, icalp.uj.edu.pl); edition sites change host every year'
+
+- acronym: ITCS
+  name: Innovations in Theoretical Computer Science
+  field: theory
+  kind: conference
+  since: 2010
+  homepage: https://itcs-conf.org/
+  why: major SIGACT-sponsored theory conference for conceptual work
+  checked: '2026-12-15: page shows ITCS 2027 (18th), Jan 12-15, 2027, Simons Institute, Berkeley'
+
+- acronym: SoCG
+  name: International Symposium on Computational Geometry
+  field: theory
+  kind: conference
+  since: 1985
+  aliases:
+  - CG Week
+  url_template: https://cgweek{yy}.computational-geometry.org/
+  why: flagship computational geometry venue (CG Week)
+  checked: '2026-12-15: cgweek26.computational-geometry.org shows SoCG 2026 (42nd), June 2-5, 2026, Rutgers, New Brunswick NJ; host uses 2-digit year'
+
+- acronym: SPAA
+  name: ACM Symposium on Parallelism in Algorithms and Architectures
+  field: theory
+  kind: conference
+  since: 1989
+  why: leading venue for parallel algorithms and architectures theory
+  checked: '2026-12-15: joint site icalppodcspaa2026.cs.rhul.ac.uk shows SPAA 2026 with ICALP/PODC, 7-10 July 2026, Royal Holloway; no stable series homepage confirmed'
+
+- acronym: PLDI
+  name: ACM SIGPLAN Conference on Programming Language Design and Implementation
+  field: programming-languages
+  kind: conference
+  since: 1979
+  url_template: https://conf.researchr.org/home/pldi-{year}
+  why: flagship SIGPLAN conference
+  checked: '2026-12-15: page shows 47th PLDI 2026, June 17-19, 2026, Boulder CO; series menu links PLDI 2027 (pldi27.sigplan.org)'
+
+- acronym: POPL
+  name: ACM SIGPLAN Symposium on Principles of Programming Languages
+  field: programming-languages
+  kind: conference
+  since: 1973
+  url_template: https://conf.researchr.org/home/POPL-{year}
+  why: flagship SIGPLAN conference on PL foundations
+  checked: '2026-12-15: page shows POPL 2027, Jan 10-16, 2027, Mexico City'
+
+- acronym: SPLASH
+  name: ACM SIGPLAN Conference on Systems, Programming, Languages, and Applications (hosts OOPSLA)
+  field: programming-languages
+  kind: conference
+  since: 1986
+  aliases:
+  - OOPSLA
+  - SPLASH/OOPSLA
+  url_template: https://conf.researchr.org/home/splash-{year}
+  why: OOPSLA is a flagship SIGPLAN venue; since 1986 as OOPSLA, umbrella SPLASH since 2010
+  checked: '2026-12-15: page shows SPLASH 2026, Oct 4-9, 2026, Oakland CA, with OOPSLA track (co-located with ISSTA)'
+
+- acronym: ICFP
+  name: ACM SIGPLAN International Conference on Functional Programming
+  field: programming-languages
+  kind: conference
+  since: 1996
+  url_template: https://conf.researchr.org/home/icfp-{year}
+  why: flagship functional programming conference
+  checked: '2026-12-15: page shows ICFP 2026, Aug 24-29, 2026, Indianapolis'
+
+- acronym: ESOP
+  name: European Symposium on Programming
+  field: programming-languages
+  kind: conference
+  since: 1986
+  url_template: https://etaps.org/{year}/conferences/esop/
+  why: main PL conference of ETAPS
+  checked: '2026-12-15: page shows ESOP 2027 (36th) within ETAPS 2027; round-2 deadline Oct 15, 2026 (ETAPS 2027 is 10-15 April 2027, Copenhagen per search results)'
+
+- acronym: ECOOP
+  name: European Conference on Object-Oriented Programming
+  field: programming-languages
+  kind: conference
+  since: 1987
+  url_template: https://conf.researchr.org/home/ecoop-{year}
+  why: leading European PL conference (AITO)
+  checked: '2026-12-15: page shows ECOOP 2026, 29 June-3 July 2026, Brussels; series menu links ECOOP 2027'
+
+- acronym: CAV
+  name: International Conference on Computer Aided Verification
+  field: programming-languages
+  kind: conference
+  since: 1989
+  url_template: https://conferences.i-cav.org/{year}/
+  why: flagship formal verification conference
+  checked: '2026-12-15: page shows CAV 2026 (38th), July 26-29, 2026, Lisbon (FLoC 2026); CAV 2027 not yet named'
+
+- acronym: ICSE
+  name: IEEE/ACM International Conference on Software Engineering
+  field: software-engineering
+  kind: conference
+  since: 1975
+  url_template: https://conf.researchr.org/home/icse-{year}
+  why: flagship software engineering conference
+  checked: '2026-12-15: page shows ICSE 2027, 25 April-1 May 2027, Dublin'
+
+- acronym: FSE
+  name: ACM International Conference on the Foundations of Software Engineering
+  field: software-engineering
+  kind: conference
+  since: 1993
+  aliases:
+  - ESEC/FSE
+  url_template: https://conf.researchr.org/home/fse-{year}
+  why: flagship ACM SIGSOFT conference
+  checked: '2026-12-15: page shows FSE 2027, 12-16 July 2027, Shenzhen'
+
+- acronym: ASE
+  name: IEEE/ACM International Conference on Automated Software Engineering
+  field: software-engineering
+  kind: conference
+  since: 1986
+  url_template: https://conf.researchr.org/home/ase-{year}
+  why: top-tier SE conference on automation
+  checked: '2026-12-15: page shows 41st ASE 2026, Oct 12-16, 2026, Munich; series menu links ase-2027'
+
+- acronym: ISSTA
+  name: ACM SIGSOFT International Symposium on Software Testing and Analysis
+  field: software-engineering
+  kind: conference
+  url_template: https://conf.researchr.org/dates/issta-{year}
+  why: flagship testing and analysis conference
+  checked: '2026-12-15: page shows 35th ISSTA 2026, Oct 4-9, 2026, Oakland CA, co-located with SPLASH'
+
+- acronym: MSR
+  name: International Conference on Mining Software Repositories
+  field: software-engineering
+  kind: conference
+  since: 2004
+  homepage: https://www.msrconf.org/
+  url_template: https://{year}.msrconf.org/
+  why: main venue for empirical SE on software data
+  checked: '2026-12-15: msrconf.org lists MSR 2027 (Dublin, 2027.msrconf.org), MSR 2026 (Rio de Janeiro)'
+
+- acronym: ISCA
+  name: International Symposium on Computer Architecture
+  field: architecture-eda
+  kind: conference
+  since: 1973
+  url_template: https://iscaconf.org/isca{year}/
+  why: flagship computer architecture conference (ACM SIGARCH / IEEE TCCA)
+  checked: '2026-12-15: iscaconf.org/isca2026/ shows 53rd ISCA 2026, June 27-July 1, 2026, Raleigh; ISCA 2027 not yet named'
+
+- acronym: MICRO
+  name: IEEE/ACM International Symposium on Microarchitecture
+  field: architecture-eda
+  kind: conference
+  since: 1968
+  homepage: https://microarch.org/
+  why: top microarchitecture conference
+  checked: '2026-12-15: page shows MICRO-59, Oct 31-Nov 4, 2026, Athens; edition pages at microarch.org/micro{N} (ordinal, not year); MICRO-60 not yet named'
+
+- acronym: ASPLOS
+  name: ACM International Conference on Architectural Support for Programming Languages and Operating Systems
+  field: architecture-eda
+  kind: conference
+  since: 1982
+  homepage: https://asplos-conference.org/
+  why: premier cross-layer architecture/PL/OS conference
+  checked: '2026-12-15: page shows ASPLOS 2027, April 11-15, 2027, Heraklion, Crete'
+
+- acronym: HPCA
+  name: IEEE International Symposium on High-Performance Computer Architecture
+  field: architecture-eda
+  kind: conference
+  since: 1995
+  url_template: https://conf.researchr.org/home/hpca-{year}/
+  why: top-4 computer architecture conference
+  checked: '2026-12-15: page shows HPCA 2027, 20-24 March 2027, Salt Lake City, co-located with CGO/PPoPP/CC'
+
+- acronym: DAC
+  name: Design Automation Conference
+  field: architecture-eda
+  kind: conference
+  since: 1964
+  url_template: https://dac.com/{year}
+  why: flagship EDA conference and exhibition
+  checked: '2026-12-15: dac.com/2026 shows 63rd DAC, July 26-29, 2026, Long Beach; save-the-date DAC 2027, July 11-14, 2027, San Jose'
+
+- acronym: ICCAD
+  name: IEEE/ACM International Conference on Computer-Aided Design
+  field: architecture-eda
+  kind: conference
+  since: 1983
+  homepage: https://iccad.com/
+  why: premier EDA research conference
+  checked: '2026-12-15: page shows ICCAD 2026, Nov 8-12, 2026, San Jose; edition paths iccad.com/{year}/...; 2027 not yet named'
+
+- acronym: DATE
+  name: Design, Automation and Test in Europe Conference
+  field: architecture-eda
+  kind: conference
+  since: 1998
+  homepage: https://www.date-conference.com/call-for-papers
+  why: leading European EDA conference
+  checked: '2026-12-15: page shows DATE 2027 (30th), 22-24 March 2027, Dresden; per-edition subdomains like date27.date-conference.com also exist'
+
+- acronym: Hot Chips
+  name: Hot Chips - A Symposium on High Performance Chips
+  field: architecture-eda
+  kind: workshop
+  since: 1989
+  aliases:
+  - HotChips
+  - HC
+  homepage: https://www.hotchips.org/
+  why: long-running industry/academic chip symposium (IEEE TCMM)
+  checked: '2026-12-15: page shows Hot Chips 2026 (HC2026, content at hc2026.hotchips.org); HC2027 not yet named'
+
+- acronym: SOSP
+  name: ACM Symposium on Operating Systems Principles
+  field: systems
+  kind: conference
+  since: 1967
+  url_template: https://www.sigops.org/s/conferences/sosp/{year}/
+  why: flagship ACM SIGOPS conference
+  checked: '2026-12-15: page shows 32nd SOSP 2026, Sept 29-Oct 2, 2026, Prague'
+
+- acronym: OSDI
+  name: USENIX Symposium on Operating Systems Design and Implementation
+  field: systems
+  kind: conference
+  since: 1994
+  url_template: https://www.usenix.org/conference/osdi{yy}
+  why: flagship USENIX systems conference
+  checked: '2026-12-15: usenix.org/conference/osdi26 shows 20th OSDI ''26, July 13-15, 2026, Seattle (post-event); OSDI ''27 not seen; path uses 2-digit year'
+
+- acronym: EuroSys
+  name: European Conference on Computer Systems
+  field: systems
+  kind: conference
+  since: 2006
+  why: flagship European systems conference (ACM SIGOPS / EuroSys society)
+  checked: '2026-12-15: NOT VERIFIED - searches returned only aggregators and a eurosys27 HotCRP; no official EuroSys 2027 site found before search budget ran out'
+
+- acronym: ATC
+  name: ACM SIGOPS Annual Technical Conference
+  field: systems
+  kind: conference
+  aliases:
+  - USENIX ATC
+  - ATC
+  url_template: https://sigops.org/s/conferences/atc/{year}/
+  why: continues the USENIX ATC series (USENIX discontinued ATC after 2025; SIGOPS took over the name)
+  checked: '2026-12-15: page shows 2026 ACM SIGOPS Annual Technical Conference, Nov 15-18, 2026, Hong Kong; usenix.org blog confirms USENIX ATC was discontinued'
+
+- acronym: HotOS
+  name: Workshop on Hot Topics in Operating Systems
+  field: systems
+  kind: workshop
+  since: 1987
+  url_template: https://www.sigops.org/s/conferences/hotos/{year}
+  why: best-known systems workshop (ACM SIGOPS), biennial
+  checked: '2026-12-15: page shows HotOS XXI (2027), May 24-26, 2027, Burghausen, Germany; runs in odd years'
+
+- acronym: FAST
+  name: USENIX Conference on File and Storage Technologies
+  field: systems
+  kind: conference
+  since: 2002
+  url_template: https://www.usenix.org/conference/fast{yy}
+  why: flagship storage systems conference
+  checked: '2026-12-15: usenix.org/conference/fast27/call-for-papers shows 25th FAST ''27, Feb 23-25, 2027, Renton WA; path uses 2-digit year'
+
+- acronym: CHI
+  name: ACM CHI Conference on Human Factors in Computing Systems
+  field: hci
+  kind: conference
+  since: 1982
+  url_template: https://chi{year}.acm.org/
+  why: flagship SIGCHI conference
+  checked: '2026-12-15: chi2027.acm.org shows CHI 2027, 10-14 May 2027, Pittsburgh'
+
+- acronym: UIST
+  name: ACM Symposium on User Interface Software and Technology
+  field: hci
+  kind: conference
+  since: 1988
+  homepage: https://uist.acm.org/
+  why: premier SIGCHI venue for interface technology
+  checked: '2026-12-15: page shows UIST 2027 (40th), Oct 26-29, 2027, Vienna; edition paths uist.acm.org/{year}/'
+
+- acronym: CSCW
+  name: ACM Conference on Computer-Supported Cooperative Work and Social Computing
+  field: hci
+  kind: conference
+  since: 1986
+  homepage: https://cscw.acm.org/
+  url_template: https://cscw.acm.org/{year}/
+  why: flagship SIGCHI conference on collaboration and social computing
+  checked: '2026-12-15: cscw.acm.org lists CSCW 2026 (Salt Lake City) and CSCW 2027; cscw.acm.org/2027/ shows 30th CSCW ''27, Oct 16-20, 2027, Philadelphia'
+
+- acronym: IUI
+  name: ACM Conference on Intelligent User Interfaces
+  field: hci
+  kind: conference
+  url_template: https://iui.acm.org/{year}/
+  why: main venue at the HCI/AI intersection (SIGCHI/SIGAI)
+  checked: '2026-12-15: iui.acm.org/2027/ shows IUI 2027, Feb 8-11, 2027, Helsinki'
+
+- acronym: DIS
+  name: ACM Designing Interactive Systems Conference
+  field: hci
+  kind: conference
+  since: 1995
+  url_template: https://dis.acm.org/{year}/
+  why: main SIGCHI conference for interaction design
+  checked: '2026-12-15: dis.acm.org/2027/ shows DIS 2027, June 28-July 2, 2027, Stockholm (KTH)'
+
+- acronym: SIGGRAPH
+  name: ACM SIGGRAPH Conference on Computer Graphics and Interactive Techniques
+  field: graphics
+  kind: conference
+  since: 1974
+  url_template: https://s{year}.siggraph.org/
+  why: flagship computer graphics conference
+  checked: '2026-12-15: s2026.siggraph.org shows SIGGRAPH 2026, 19-23 July 2026, Los Angeles, and ''see you 8-12 August 2027 for SIGGRAPH 2027''; siggraph.org names SIGGRAPH 2027 in Anaheim (s2027 site
+    not fetched)'
+
+- acronym: SIGGRAPH Asia
+  name: ACM SIGGRAPH Conference and Exhibition on Computer Graphics and Interactive Techniques in Asia
+  field: graphics
+  kind: conference
+  since: 2008
+  aliases:
+  - SA
+  url_template: https://asia.siggraph.org/{year}/
+  why: SIGGRAPH's Asian flagship
+  checked: '2026-12-15: asia.siggraph.org/2026/ shows 19th SIGGRAPH Asia 2026, 1-4 Dec 2026, Kuala Lumpur'
+
+- acronym: EG
+  name: Eurographics Annual Conference
+  field: graphics
+  kind: conference
+  since: 1980
+  aliases:
+  - Eurographics
+  url_template: https://conferences.eg.org/eg{year}/
+  why: flagship European graphics conference
+  checked: '2026-12-15: conferences.eg.org/eg2027/ redirects to eg2027.isti.cnr.it, which shows 48th Eurographics 2027, May 10-14, 2027, Lucca'
+
+- acronym: IEEE VIS
+  name: IEEE Visualization and Visual Analytics Conference
+  field: graphics
+  kind: conference
+  since: 1990
+  aliases:
+  - VIS
+  url_template: https://ieeevis.org/year/{year}/welcome
+  why: flagship visualization conference (IEEE VGTC)
+  checked: '2026-12-15: ieeevis.org/year/2026/welcome shows IEEE VIS 2026, Nov 9-13, 2026, Boston'
+
+- acronym: ISMAR
+  name: IEEE International Symposium on Mixed and Augmented Reality
+  field: graphics
+  kind: conference
+  since: 2002
+  homepage: https://www.ismar.net
+  why: flagship AR/MR conference
+  checked: '2026-12-15: ismar.net shows ISMAR 2027, Oct 11-15, 2027, Kobe, with edition site www.ieeeismar.net/2027 (not fetched)'
+
+- acronym: IEEE VR
+  name: IEEE Conference on Virtual Reality and 3D User Interfaces
+  field: graphics
+  kind: conference
+  since: 1993
+  aliases:
+  - VR
+  why: flagship VR conference (IEEE VGTC)
+  checked: '2026-12-15: NOT VERIFIED - official site not reached; an ieee_vis mailing-list CFP says IEEE VR 2027 is Feb 27-Mar 3, 2027, Melbourne, with pages under ieeevr.org/2027/ (link found in a mailing
+    list, so not opened; search budget ran out)'
+
+- acronym: SIGCSE TS
+  name: ACM SIGCSE Technical Symposium on Computer Science Education
+  field: education
+  kind: conference
+  since: 1970
+  aliases:
+  - SIGCSE
+  url_template: https://{year}.sigcse-ts.acm.org/
+  why: flagship computing education conference
+  checked: '2026-12-15: sigcse-ts.acm.org/2027/ redirects to 2027.sigcse-ts.acm.org, which shows SIGCSE TS 2027, 17-20 Feb 2027, Sacramento'
+
+- acronym: ICER
+  name: ACM Conference on International Computing Education Research
+  field: education
+  kind: conference
+  since: 2005
+  url_template: https://{year}.icer.acm.org/
+  why: premier computing education research conference
+  checked: '2026-12-15: 2027.icer.acm.org shows 23rd ICER 2027, Aug 2-5, 2027, Sacramento; ICER 2026 was Aug 11-14, 2026, Uppsala'
+
+- acronym: ITiCSE
+  name: ACM Conference on Innovation and Technology in Computer Science Education
+  field: education
+  kind: conference
+  since: 1996
+  why: SIGCSE's European flagship conference
+  checked: '2026-12-15: NOT VERIFIED - search budget ran out before the official site could be found'
+
+- acronym: Koli Calling
+  name: Koli Calling International Conference on Computing Education Research
+  field: education
+  kind: conference
+  since: 2001
+  aliases:
+  - Koli
+  why: long-running computing education research conference in Finland
+  checked: '2026-12-15: NOT VERIFIED - search budget ran out before the official site could be found'

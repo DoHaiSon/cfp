@@ -13,7 +13,7 @@ on:
       max_requests:
         description: "Cap on network requests"
         required: false
-        default: "200"
+        default: "400"
 
 permissions:
   contents: write
@@ -46,7 +46,7 @@ jobs:
           restore-keys: http-official-
       - name: Fetch official pages
         timeout-minutes: 45
-        run: python -m pipeline.adapters.official_pages fetch --max-requests "${{ github.event.inputs.max_requests || '200' }}"
+        run: python -m pipeline.adapters.official_pages fetch --max-requests "${{ github.event.inputs.max_requests || '400' }}"
       - name: Commit
         id: commit
         run: |
