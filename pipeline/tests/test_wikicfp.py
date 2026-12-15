@@ -376,3 +376,17 @@ def test_older_posting_keeps_dates_that_fit():
                                ("notification", "Notification Due", "Oct 20, 2024")])
     assert wikicfp.reconcile_postings([older, newer]) == 0
     assert len(older["milestones"]) == 2
+
+
+def test_december_posting_takes_the_year_of_its_dates():
+    """TOCS 2024 held Dec 15, 2023 is the 2023 edition when another TOCS 2024 is held in 2024."""
+    december = posting("175600", [("camera_ready", "Final Version Due", "Oct 15, 2023")],
+                       start="2023-12-15", end="2023-12-16")
+    in_year = posting("182084", [("notification", "Notification Due", "Oct 20, 2024")])
+    alone = wikicfp.raw_record("wikicfp", "1", "2026-12-15T00:00:00Z", acronym="WSC", year=2027,
+                               start="2026-12-28", end="2026-12-30")
+    assert wikicfp.settle_december_years([december, in_year, alone]) == 1
+    assert december["year"] == 2023 and december["extra"]["title_year"] == 2024
+    assert in_year["year"] == 2024
+    # Held in December with no posting in the title's year: the title's year stays.
+    assert alone["year"] == 2027 and "title_year" not in alone["extra"]

@@ -538,6 +538,51 @@ def is_proposal_call(*texts):
     return bool(PROPOSAL_CALL_RE.search(joined)) and not re.search(r"\bpapers?\b", joined, re.I)
 
 
+def event_year(record):
+    """Year the event starts in, from ``start`` or the first year of ``when``."""
+    match = re.match(r"((?:19|20)\d\d)-", str(record.get("start") or ""))
+    if match:
+        return int(match.group(1))
+    years = re.findall(r"(?<!\d)((?:19|20)\d\d)(?!\d)", str(record.get("when") or ""))
+    return int(years[0]) if years else None
+
+
+def settle_december_years(records):
+    """Give a December posting the year of its dates when the title's year is taken.
+
+    :func:`dates_fit_year` lets an event in the December before the title's
+    year keep that year (a conference on Dec 28, 2026 can be called 2027).
+    When another posting of the same acronym and title year is held in the
+    title's year itself, the December posting is the edition before it,
+    typed with the next year's title: TOCS 2024 has a posting held Dec 15,
+    2023 with 2023 deadlines and one held Dec 5, 2024. The December posting
+    then takes the year of its dates, noted in ``extra.title_year``.
+
+    Parameters
+    ----------
+    records
+        Raw records of one run, changed in place.
+
+    Returns
+    -------
+    The number of records given another year.
+    """
+    groups = {}
+    for record in records:
+        if record.get("acronym") and record.get("year"):
+            groups.setdefault((re.sub(r"\W+", "", record["acronym"]).lower(), record["year"]), []).append(record)
+    changed = 0
+    for (_, year), postings in groups.items():
+        if not any(event_year(record) == year for record in postings):
+            continue
+        for record in postings:
+            if event_year(record) == year - 1:
+                record["extra"]["title_year"] = year
+                record["year"] = year - 1
+                changed += 1
+    return changed
+
+
 def reconcile_postings(records):
     """Make several postings of one edition agree with the newest one.
 
@@ -974,7 +1019,7 @@ def fetch(config, client, max_events=None, out_dir=OUT_DIR, today=None):
     """
     log = {"rss": 0, "searches": 0, "search_hits": {}, "series_hits": {}, "listing_pages": 0, "listing_skipped": 0,
            "event_pages": 0, "event_requests": 0, "event_skipped": 0, "partial": 0, "proposal_calls": 0,
-           "postings_reconciled": 0, "errors": []}
+           "december_years": 0, "postings_reconciled": 0, "errors": []}
     deadline = time.monotonic() + 60 * float(config.get("max_minutes", 35))
     today = today or datetime.now(timezone.utc).date()
     events = discover(client, config, deadline, log, today)
@@ -1003,6 +1048,7 @@ def fetch(config, client, max_events=None, out_dir=OUT_DIR, today=None):
         else:
             log["partial"] += 1
             records.append(record_from_listing(eventid, entry, fetched_at))
+    log["december_years"] = settle_december_years(records)
     log["postings_reconciled"] = reconcile_postings(records)
     log["event_requests"] = limit - budget.left
     log["event_skipped"] = budget.skipped
