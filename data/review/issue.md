@@ -1,662 +1,664 @@
-Updated 2026-12-15T16:52:41Z.
+Updated 2026-12-15T16:58:03Z.
 
 > [!WARNING]
-> Quality limits crossed: New possible duplicates (188)
+> Quality limits crossed: New possible duplicates (856)
 
-**782** entries in the queue, **327** new since the last run. The full list is in `data/review/queue.json`.
+**1970** entries in the queue, **1192** new since the last run. The full list is in `data/review/queue.json`.
 
 To fix an entry, add its YAML block to a file in `data/overrides/` in a pull request. The next run applies it and the entry leaves the queue.
 
-### Country ambiguous (23 new)
+### Country ambiguous (14 new)
 
-- acmmm-2027: country ambiguous for "Hong Kong SAR, China" (the location names more than one country)
+- ai6g-2022: country ambiguous for "Padua" (Padua exists in several countries)
 
   ```yaml
-  - edition: acmmm-2027
+  - edition: ai6g-2022
+    country:   # CO, IT
+    city: Padua
+  ```
+
+- aiih-2027: country ambiguous for "Oxford" (Oxford exists in several countries)
+
+  ```yaml
+  - edition: aiih-2027
+    country:   # GB, US
+    city: Oxford
+  ```
+
+- apcc-2023: country ambiguous for "Sydney" (Sydney exists in several countries)
+
+  ```yaml
+  - edition: apcc-2023
+    country:   # AU, CA, US
+    city: Sydney
+  ```
+
+- atoms-2024: country ambiguous for "Constanta" (Constanta exists in several countries)
+
+  ```yaml
+  - edition: atoms-2024
+    country:   # DE, RO
+    city: Constanta
+  ```
+
+- cbdcom-2026: country ambiguous for "RMIT University, Melbourne, Australia" (the location names more than one country)
+
+  ```yaml
+  - edition: cbdcom-2026
+    country:   # AU, CN
+    city: RMIT University
+  ```
+
+- ch-2027: country ambiguous for "Rome" (Rome exists in several countries)
+
+  ```yaml
+  - edition: ch-2027
+    country:   # IT, TG, US
+    city: Rome
+  ```
+
+- cvic-2026: country ambiguous for "Hong Kong, China" (the location names more than one country)
+
+  ```yaml
+  - edition: cvic-2026
     country:   # CN, HK
     city: 
   ```
 
-- agents4docdata-2027: country ambiguous for "Macau, China" (the location names more than one country)
+- eucnc-6gsummit-2026: country ambiguous for "Málaga" (Málaga exists in several countries)
 
   ```yaml
-  - edition: agents4docdata-2027
-    country:   # CN, MO
-    city: 
+  - edition: eucnc-6gsummit-2026
+    country:   # CO, ES
+    city: Málaga
   ```
 
-- aigctrustdetect-2027: country ambiguous for "Macau, China" (the location names more than one country)
+- icngn-2026: country ambiguous for "Hong Kong, China" (the location names more than one country)
 
   ```yaml
-  - edition: aigctrustdetect-2027
-    country:   # CN, MO
-    city: 
-  ```
-
-- bilinglm-2027: country ambiguous for "Macau, China" (the location names more than one country)
-
-  ```yaml
-  - edition: bilinglm-2027
-    country:   # CN, MO
-    city: 
-  ```
-
-- cmcl-2027: country ambiguous for "Macau, China" (the location names more than one country)
-
-  ```yaml
-  - edition: cmcl-2027
-    country:   # CN, MO
-    city: 
-  ```
-
-- coling-2027: country ambiguous for "Macau, China" (the location names more than one country)
-
-  ```yaml
-  - edition: coling-2027
-    country:   # CN, MO
-    city: 
-  ```
-
-- craft-2027: country ambiguous for "Macau, China" (the location names more than one country)
-
-  ```yaml
-  - edition: craft-2027
-    country:   # CN, MO
-    city: 
-  ```
-
-- emmental-2027: country ambiguous for "Paris" (Paris exists in several countries)
-
-  ```yaml
-  - edition: emmental-2027
-    country:   # FR, US, ZA
-    city: Paris
-  ```
-
-- fata-2027: country ambiguous for "Macau, China" (the location names more than one country)
-
-  ```yaml
-  - edition: fata-2027
-    country:   # CN, MO
-    city: 
-  ```
-
-- flores-2027: country ambiguous for "Macau, China" (the location names more than one country)
-
-  ```yaml
-  - edition: flores-2027
-    country:   # CN, MO
-    city: 
-  ```
-
-- ismo-2027: country ambiguous for "Paris" (Paris exists in several countries)
-
-  ```yaml
-  - edition: ismo-2027
-    country:   # FR, US, ZA
-    city: Paris
-  ```
-
-- lamos-2027: country ambiguous for "Macau, China" (the location names more than one country)
-
-  ```yaml
-  - edition: lamos-2027
-    country:   # CN, MO
-    city: 
-  ```
-
-- llm4ecommerce-2027: country ambiguous for "Hong Kong, China" (the location names more than one country)
-
-  ```yaml
-  - edition: llm4ecommerce-2027
+  - edition: icngn-2026
     country:   # CN, HK
     city: 
   ```
 
-- loresmt-2027: country ambiguous for "Macau, China" (the location names more than one country)
+- itng-2027: country ambiguous for "Las Vegas" (Las Vegas exists in several countries)
 
   ```yaml
-  - edition: loresmt-2027
-    country:   # CN, MO
-    city: 
-  ```
-
-- mellm-2027: country ambiguous for "Macau, China" (the location names more than one country)
-
-  ```yaml
-  - edition: mellm-2027
-    country:   # CN, MO
-    city: 
-  ```
-
-- nlp4ecology-2027: country ambiguous for "Macau, China" (the location names more than one country)
-
-  ```yaml
-  - edition: nlp4ecology-2027
-    country:   # CN, MO
-    city: 
-  ```
-
-- oracle-2027: country ambiguous for "Athens" (Athens exists in several countries)
-
-  ```yaml
-  - edition: oracle-2027
-    country:   # GR, US
-    city: Athens
-  ```
-
-- sam-2027: country ambiguous for "Las Vegas" (Las Vegas exists in several countries)
-
-  ```yaml
-  - edition: sam-2027
+  - edition: itng-2027
     country:   # US, VE
     city: Las Vegas
   ```
 
-- sigtyp-2027: country ambiguous for "Macau, China" (the location names more than one country)
+- latincom-2019: country ambiguous for "Salvador, Bahia" (Salvador exists in several countries)
 
   ```yaml
-  - edition: sigtyp-2027
-    country:   # CN, MO
+  - edition: latincom-2019
+    country:   # BR, SV
+    city: Salvador
+  ```
+
+- prai-2026: country ambiguous for "Shanghai, China" (the location names more than one country)
+
+  ```yaml
+  - edition: prai-2026
+    country:   # CN, DE
+    city: Shanghai
+  ```
+
+- ucom-2026: country ambiguous for "Hong Kong, China" (the location names more than one country)
+
+  ```yaml
+  - edition: ucom-2026
+    country:   # CN, HK
     city: 
   ```
 
-- slteval-2027: country ambiguous for "Macau, China" (the location names more than one country)
+- wcncai4securenets-2027: country ambiguous for "Panama City" (Panama City exists in several countries)
 
   ```yaml
-  - edition: slteval-2027
-    country:   # CN, MO
-    city: 
+  - edition: wcncai4securenets-2027
+    country:   # PA, US
+    city: Panama City
   ```
 
-- trustnlp-2027: country ambiguous for "Macau, China" (the location names more than one country)
+### Country unknown (74 new)
+
+- aptwarfare-2027: country unknown for "Springer Nature" (no country or known city in the location)
 
   ```yaml
-  - edition: trustnlp-2027
-    country:   # CN, MO
-    city: 
+  - edition: aptwarfare-2027
+    country:   # ?
+    city: Springer Nature
   ```
 
-- userplural-2027: country ambiguous for "Macau, China" (the location names more than one country)
+- atn-2019: country unknown for "" (no location given)
 
   ```yaml
-  - edition: userplural-2027
-    country:   # CN, MO
-    city: 
-  ```
-
-- wassa-2027: country ambiguous for "Macau, China" (the location names more than one country)
-
-  ```yaml
-  - edition: wassa-2027
-    country:   # CN, MO
-    city: 
-  ```
-
-### Country unknown (9 new)
-
-- advancingsustainablefutures-2026: country unknown for "" (no location given)
-
-  ```yaml
-  - edition: advancingsustainablefutures-2026
+  - edition: atn-2019
     country:   # ?
     city: 
   ```
 
-- daseai-2026: country unknown for "N/A" (no location given)
+- avc-2026: country unknown for "" (no location given)
 
   ```yaml
-  - edition: daseai-2026
+  - edition: avc-2026
     country:   # ?
     city: 
   ```
 
-- fasal-2027: country unknown for "UMass Amherst" (no country or known city in the location)
+- bdami-2026: country unknown for "Full online" (no country or known city in the location)
 
   ```yaml
-  - edition: fasal-2027
+  - edition: bdami-2026
     country:   # ?
-    city: UMass Amherst
+    city: Full online
   ```
 
-- ichi-2027: country unknown for "Washington, D.C." (no country or known city in the location (homepage domain suggests IO, not used alone))
+- bdami-2027: country unknown for "Full online" (no country or known city in the location)
 
   ```yaml
-  - edition: ichi-2027
-    country:   # IO
-    city: D.C
-  ```
-
-- icicip-2027: country unknown for "Vientiane and Luang Prabang" (no country or known city in the location (homepage domain suggests HK, not used alone))
-
-  ```yaml
-  - edition: icicip-2027
-    country:   # HK
-    city: Vientiane and Luang Prabang
-  ```
-
-- igg-2027: country unknown for "University of Enna "Kore" (Siracusa venue)" (no country or known city in the location)
-
-  ```yaml
-  - edition: igg-2027
+  - edition: bdami-2027
     country:   # ?
-    city: University of Enna "Kore"
+    city: Full online
   ```
 
-- phystat-2027: country unknown for "Stanford University" (no country or known city in the location)
+- cissecybersecurityeducationcon-2026: country unknown for "Sheraton Indianapolis City Centre Hotel" (no country or known city in the location)
 
   ```yaml
-  - edition: phystat-2027
+  - edition: cissecybersecurityeducationcon-2026
     country:   # ?
-    city: Stanford University
+    city: Sheraton Indianapolis City Centre Hotel
   ```
 
-- sepln-2027: country unknown for "distributed" (no country or known city in the location)
+- dtrsj-2026: country unknown for "" (no location given)
 
   ```yaml
-  - edition: sepln-2027
+  - edition: dtrsj-2026
     country:   # ?
-    city: distributed
+    city: 
   ```
 
-- wcmnm-2027: country unknown for "Arizona State University" (no country or known city in the location)
+- eaismartgift-2020: country unknown for "N/A, Cyberspace" (no country or known city in the location)
 
   ```yaml
-  - edition: wcmnm-2027
+  - edition: eaismartgift-2020
     country:   # ?
-    city: Arizona State University
+    city: N
   ```
 
-### Possible duplicate (188 new)
-
-- AAAI (aideadlines:aaai27) and CPAIOR (openreview:cpaior.org/CPAIOR/2027/Conference) share only the name signal
+- hiij-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [aideadlines:aaai27, openreview:cpaior.org/CPAIOR/2027/Conference]
-  # or, when they are different events:
-  - different: [aideadlines:aaai27, openreview:cpaior.org/CPAIOR/2027/Conference]
+  - edition: hiij-2026
+    country:   # ?
+    city: 
   ```
 
-- AAAI (aideadlines:aaai27) and MathAI (openreview:mathai.club/MathAI/2027/Conference) share only the name signal
+- icact-2024: country unknown for "Phoenix PyeongChang" (no country or known city in the location)
 
   ```yaml
-  - same: [aideadlines:aaai27, openreview:mathai.club/MathAI/2027/Conference]
-  # or, when they are different events:
-  - different: [aideadlines:aaai27, openreview:mathai.club/MathAI/2027/Conference]
+  - edition: icact-2024
+    country:   # ?
+    city: Phoenix PyeongChang
   ```
 
-- AAAI (aideadlines:aaai27) and UAI (openreview:auai.org/UAI/2027/Conference) share only the name signal
+- icadcml-2027: country unknown for "NIT Puducherry" (no country or known city in the location)
 
   ```yaml
-  - same: [aideadlines:aaai27, openreview:auai.org/UAI/2027/Conference]
-  # or, when they are different events:
-  - different: [aideadlines:aaai27, openreview:auai.org/UAI/2027/Conference]
+  - edition: icadcml-2027
+    country:   # ?
+    city: NIT Puducherry
   ```
 
-- AAAI (ccfddl:aaai27) and CPAIOR (openreview:cpaior.org/CPAIOR/2027/Conference) share only the name signal
+- ici3ds-2027: country unknown for "Casablanca-Morocco" (no country or known city in the location)
 
   ```yaml
-  - same: [ccfddl:aaai27, openreview:cpaior.org/CPAIOR/2027/Conference]
-  # or, when they are different events:
-  - different: [ccfddl:aaai27, openreview:cpaior.org/CPAIOR/2027/Conference]
+  - edition: ici3ds-2027
+    country:   # ?
+    city: Casablanca-Morocco
   ```
 
-- AAAI (ccfddl:aaai27) and MathAI (openreview:mathai.club/MathAI/2027/Conference) share only the name signal
+- iciar-2027: country unknown for "Le Harve and Online" (no country or known city in the location)
 
   ```yaml
-  - same: [ccfddl:aaai27, openreview:mathai.club/MathAI/2027/Conference]
-  # or, when they are different events:
-  - different: [ccfddl:aaai27, openreview:mathai.club/MathAI/2027/Conference]
+  - edition: iciar-2027
+    country:   # ?
+    city: Le Harve and Online
   ```
 
-- AAAI (ccfddl:aaai27) and UAI (openreview:auai.org/UAI/2027/Conference) share only the name signal
+- icramcs-2027: country unknown for "Marrakech-Morocco" (no country or known city in the location)
 
   ```yaml
-  - same: [ccfddl:aaai27, openreview:auai.org/UAI/2027/Conference]
-  # or, when they are different events:
-  - different: [ccfddl:aaai27, openreview:auai.org/UAI/2027/Conference]
+  - edition: icramcs-2027
+    country:   # ?
+    city: Marrakech-Morocco
   ```
 
-- ACM MM (ccfddl:mm27) and MIPR (openreview:IEEE.org/MIPR/2027/Conference) share only the name signal
+- ieicescis-2028: country unknown for "" (no location given)
 
   ```yaml
-  - same: [ccfddl:mm27, openreview:IEEE.org/MIPR/2027/Conference]
-  # or, when they are different events:
-  - different: [ccfddl:mm27, openreview:IEEE.org/MIPR/2027/Conference]
+  - edition: ieicescis-2028
+    country:   # ?
+    city: 
   ```
 
-- AECT (edas:34482) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijaia-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:34482, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:34482, openreview:AI4X.cc/2027/Conference]
+  - edition: ijaia-2026
+    country:   # ?
+    city: 
   ```
 
-- AEIT HVDC (edas:35979) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijait-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35979, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35979, openreview:AI4X.cc/2027/Conference]
+  - edition: ijait-2026
+    country:   # ?
+    city: 
   ```
 
-- AIMCO-MED (edas:35915) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijbb-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35915, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35915, openreview:AI4X.cc/2027/Conference]
+  - edition: ijbb-2026
+    country:   # ?
+    city: 
   ```
 
-- AIMCO-MED (official:aimcomed-2027) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijccms-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [official:aimcomed-2027, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [official:aimcomed-2027, openreview:AI4X.cc/2027/Conference]
+  - edition: ijccms-2026
+    country:   # ?
+    city: 
   ```
 
-- AINA (edas:35435) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijccsa-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35435, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35435, openreview:AI4X.cc/2027/Conference]
+  - edition: ijccsa-2026
+    country:   # ?
+    city: 
   ```
 
-- AIRoSIP (edas:36047) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijcga-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:36047, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:36047, openreview:AI4X.cc/2027/Conference]
+  - edition: ijcga-2026
+    country:   # ?
+    city: 
   ```
 
-- AISTATS (ccfddl:aistats27) and CPAIOR (openreview:cpaior.org/CPAIOR/2027/Conference) share only the name signal
+- ijci-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [ccfddl:aistats27, openreview:cpaior.org/CPAIOR/2027/Conference]
-  # or, when they are different events:
-  - different: [ccfddl:aistats27, openreview:cpaior.org/CPAIOR/2027/Conference]
+  - edition: ijci-2026
+    country:   # ?
+    city: 
   ```
 
-- AORORA (edas:35237) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijcis-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35237, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35237, openreview:AI4X.cc/2027/Conference]
+  - edition: ijcis-2026
+    country:   # ?
+    city: 
   ```
 
-- BIS (ccfddl:bis2027) and NLDB (openreview:NLDB/2027/Conference) share only the name signal
+- ijcnc-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [ccfddl:bis2027, openreview:NLDB/2027/Conference]
-  # or, when they are different events:
-  - different: [ccfddl:bis2027, openreview:NLDB/2027/Conference]
+  - edition: ijcnc-2026
+    country:   # ?
+    city: 
   ```
 
-- BalkanCom (edas:36004) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijcsa-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:36004, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:36004, openreview:AI4X.cc/2027/Conference]
+  - edition: ijcsa-2026
+    country:   # ?
+    city: 
   ```
 
-- BalkanCom (official:balkancom-2027) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijcsea-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [official:balkancom-2027, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [official:balkancom-2027, openreview:AI4X.cc/2027/Conference]
+  - edition: ijcsea-2026
+    country:   # ?
+    city: 
   ```
 
-- BioSMART (edas:36062) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijcseit-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:36062, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:36062, openreview:AI4X.cc/2027/Conference]
+  - edition: ijcseit-2026
+    country:   # ?
+    city: 
   ```
 
-- BlackSeaCom (edas:35780) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijcses-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35780, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35780, openreview:AI4X.cc/2027/Conference]
+  - edition: ijcses-2026
+    country:   # ?
+    city: 
   ```
 
-- CC (ccfddl:cc27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal
+- ijcsit-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [ccfddl:cc27, openreview:ACM.org/AIware/2027/Conference]
-  # or, when they are different events:
-  - different: [ccfddl:cc27, openreview:ACM.org/AIware/2027/Conference]
+  - edition: ijcsit-2026
+    country:   # ?
+    city: 
   ```
 
-- CCCI (edas:35873) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijcsitce-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35873, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35873, openreview:AI4X.cc/2027/Conference]
+  - edition: ijcsitce-2026
+    country:   # ?
+    city: 
   ```
 
-- CICN (edas:35832) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijcsity-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35832, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35832, openreview:AI4X.cc/2027/Conference]
+  - edition: ijcsity-2026
+    country:   # ?
+    city: 
   ```
 
-- CISIS (edas:35681) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijdkp-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35681, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35681, openreview:AI4X.cc/2027/Conference]
+  - edition: ijdkp-2026
+    country:   # ?
+    city: 
   ```
 
-- CONCAPAN (edas:35882) and ICDL (openreview:IEEE.org/ICDL/2027/Conference) share only the host signal
+- ijdms-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35882, openreview:IEEE.org/ICDL/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35882, openreview:IEEE.org/ICDL/2027/Conference]
+  - edition: ijdms-2026
+    country:   # ?
+    city: 
   ```
 
-- COSITE (edas:36019) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijdps-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:36019, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:36019, openreview:AI4X.cc/2027/Conference]
+  - edition: ijdps-2026
+    country:   # ?
+    city: 
   ```
 
-- CSNT (edas:35561) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ije-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35561, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35561, openreview:AI4X.cc/2027/Conference]
+  - edition: ije-2026
+    country:   # ?
+    city: 
   ```
 
-- CSNT (official:csnt-2027) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijesa-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [official:csnt-2027, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [official:csnt-2027, openreview:AI4X.cc/2027/Conference]
+  - edition: ijesa-2026
+    country:   # ?
+    city: 
   ```
 
-- Conf-IRM (edas:35940) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijfcst-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35940, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35940, openreview:AI4X.cc/2027/Conference]
+  - edition: ijfcst-2026
+    country:   # ?
+    city: 
   ```
 
-- DASET (edas:35976) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijgca-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35976, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35976, openreview:AI4X.cc/2027/Conference]
+  - edition: ijgca-2026
+    country:   # ?
+    city: 
   ```
 
-- DEMOcon (edas:35970) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijgtt-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35970, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35970, openreview:AI4X.cc/2027/Conference]
+  - edition: ijgtt-2026
+    country:   # ?
+    city: 
   ```
 
-- EAAOP-8 (edas:34445) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijist-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:34445, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:34445, openreview:AI4X.cc/2027/Conference]
+  - edition: ijist-2026
+    country:   # ?
+    city: 
   ```
 
-- EAAOP-8 (official:eaaop8-2027) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijitcs-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [official:eaaop8-2027, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [official:eaaop8-2027, openreview:AI4X.cc/2027/Conference]
+  - edition: ijitcs-2026
+    country:   # ?
+    city: 
   ```
 
-- EACL (ccfddl:eacl27) and EACL (openreview:eacl.org/EACL/2027/INFW) share only the acronym_year signal
+- ijite-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [ccfddl:eacl27, openreview:eacl.org/EACL/2027/INFW]
-  # or, when they are different events:
-  - different: [ccfddl:eacl27, openreview:eacl.org/EACL/2027/INFW]
+  - edition: ijite-2026
+    country:   # ?
+    city: 
   ```
 
-- EASE (ccfddl:ease27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal
+- ijma-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [ccfddl:ease27, openreview:ACM.org/AIware/2027/Conference]
-  # or, when they are different events:
-  - different: [ccfddl:ease27, openreview:ACM.org/AIware/2027/Conference]
+  - edition: ijma-2026
+    country:   # ?
+    city: 
   ```
 
-- ECTI DAMT and NCON (edas:35636) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijmnct-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35636, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35636, openreview:AI4X.cc/2027/Conference]
+  - edition: ijmnct-2026
+    country:   # ?
+    city: 
   ```
 
-- ECTI-CON (edas:36030) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijmpict-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:36030, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:36030, openreview:AI4X.cc/2027/Conference]
+  - edition: ijmpict-2026
+    country:   # ?
+    city: 
   ```
 
-- EECSI (edas:36033) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijmvsc-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:36033, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:36033, openreview:AI4X.cc/2027/Conference]
+  - edition: ijmvsc-2026
+    country:   # ?
+    city: 
   ```
 
-- EIDT (edas:36003) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijngn-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:36003, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:36003, openreview:AI4X.cc/2027/Conference]
+  - edition: ijngn-2026
+    country:   # ?
+    city: 
   ```
 
-- EIER (edas:36012) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijnlc-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:36012, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:36012, openreview:AI4X.cc/2027/Conference]
+  - edition: ijnlc-2026
+    country:   # ?
+    city: 
   ```
 
-- ETECOM (edas:36060) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijnsa-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:36060, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:36060, openreview:AI4X.cc/2027/Conference]
+  - edition: ijnsa-2026
+    country:   # ?
+    city: 
   ```
 
-- GECA (edas:35642) and ICDL (openreview:IEEE.org/ICDL/2027/Conference) share only the host signal
+- ijsc-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35642, openreview:IEEE.org/ICDL/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35642, openreview:IEEE.org/ICDL/2027/Conference]
+  - edition: ijsc-2026
+    country:   # ?
+    city: 
   ```
 
-- GECA (official:geca-2027) and ICDL (openreview:IEEE.org/ICDL/2027/Conference) share only the host signal
+- ijscai-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [official:geca-2027, openreview:IEEE.org/ICDL/2027/Conference]
-  # or, when they are different events:
-  - different: [official:geca-2027, openreview:IEEE.org/ICDL/2027/Conference]
+  - edition: ijscai-2026
+    country:   # ?
+    city: 
   ```
 
-- HPCA (ccfddl:hpca27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal
+- ijsea-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [ccfddl:hpca27, openreview:ACM.org/AIware/2027/Conference]
-  # or, when they are different events:
-  - different: [ccfddl:hpca27, openreview:ACM.org/AIware/2027/Conference]
+  - edition: ijsea-2026
+    country:   # ?
+    city: 
   ```
 
-- I2MTC (edas:35663) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijsptm-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35663, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35663, openreview:AI4X.cc/2027/Conference]
+  - edition: ijsptm-2026
+    country:   # ?
+    city: 
   ```
 
-- I2MTC (official:i2mtc-2027) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- iju-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [official:i2mtc-2027, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [official:i2mtc-2027, openreview:AI4X.cc/2027/Conference]
+  - edition: iju-2026
+    country:   # ?
+    city: 
   ```
 
-- IAAA (edas:36002) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijwest-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:36002, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:36002, openreview:AI4X.cc/2027/Conference]
+  - edition: ijwest-2026
+    country:   # ?
+    city: 
   ```
 
-- IAICT (edas:35973) and AI4X (openreview:AI4X.cc/2027/Conference) share only the name signal
+- ijwmn-2026: country unknown for "" (no location given)
 
   ```yaml
-  - same: [edas:35973, openreview:AI4X.cc/2027/Conference]
-  # or, when they are different events:
-  - different: [edas:35973, openreview:AI4X.cc/2027/Conference]
+  - edition: ijwmn-2026
+    country:   # ?
+    city: 
   ```
 
-### Publisher ambiguous (1 new)
+- ijwsc-2026: country unknown for "" (no location given)
 
-### Rank ambiguous (16 new)
+  ```yaml
+  - edition: ijwsc-2026
+    country:   # ?
+    city: 
+  ```
 
-### Topics unknown (90 new)
+- intellisys-2027: country unknown for "Mercure Amsterdam City Hotel" (no country or known city in the location)
 
-…and 247 more new entries in `data/review/queue.json`.
+  ```yaml
+  - edition: intellisys-2027
+    country:   # ?
+    city: Mercure Amsterdam City Hotel
+  ```
+
+- ivw6g-2024: country unknown for "Niterói-RJ" (no country or known city in the location)
+
+  ```yaml
+  - edition: ivw6g-2024
+    country:   # ?
+    city: Niterói-RJ
+  ```
+
+- iwbf-2026: country unknown for "Sophia Antipolis" (no country or known city in the location)
+
+  ```yaml
+  - edition: iwbf-2026
+    country:   # ?
+    city: Sophia Antipolis
+  ```
+
+- jictstd-2023: country unknown for "" (no location given)
+
+  ```yaml
+  - edition: jictstd-2023
+    country:   # ?
+    city: 
+  ```
+
+- lcsai-2026: country unknown for "" (no location given)
+
+  ```yaml
+  - edition: lcsai-2026
+    country:   # ?
+    city: 
+  ```
+
+- mdpielectronicsnanonets-2021: country unknown for "" (no location given)
+
+  ```yaml
+  - edition: mdpielectronicsnanonets-2021
+    country:   # ?
+    city: 
+  ```
+
+- mlaij-2026: country unknown for "" (no location given)
+
+  ```yaml
+  - edition: mlaij-2026
+    country:   # ?
+    city: 
+  ```
+
+- mobilecloud-2022: country unknown for "Virtual Online" (no country or known city in the location)
+
+  ```yaml
+  - edition: mobilecloud-2022
+    country:   # ?
+    city: Virtual Online
+  ```
+
+- prcvip-2026: country unknown for "" (no location given)
+
+  ```yaml
+  - edition: prcvip-2026
+    country:   # ?
+    city: 
+  ```
+
+### Possible duplicate (856 new)
+
+### Publisher ambiguous (5 new)
+
+### Rank ambiguous (12 new)
+
+### Source topic unmapped (159 new)
+
+### Topics unknown (72 new)
+
+…and 1112 more new entries in `data/review/queue.json`.
