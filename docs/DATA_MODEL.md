@@ -160,10 +160,20 @@ Vietnamese labels from `data/taxonomy/topics.yaml`. Country names come from
 
 ## 3. Ids
 
-- Series id: slug of the normalized acronym (`icassp`). When two different
-  series share an acronym, the larger keeps the plain slug and the other gets a
-  short hash (`wcnc-8817`).
-- Edition id: `<series_id>-<year>`.
+- Series id: slug of the normalized acronym (`icassp`). Editions with one
+  acronym are one series when their names share distinctive words (years,
+  ordinals and words like "International Conference on" left out) or their
+  sites match once the year is taken out of the host (`www2025.thewebconf.org`,
+  `www2026.thewebconf.org`). When different series share an acronym, the one a
+  ranking table lists under it with a matching title keeps the plain slug, the
+  best ranked first (`fse` is ACM FSE, not Fast Software Encryption); among
+  unranked series the larger keeps it. The others get a short hash of their
+  distinctive words (`wcnc-8817`), which does not change from one edition to
+  the next.
+- Edition id: `<series_id>-<year>`. When one series has two editions in a
+  year (a workshop held at two conferences), the second gets a short hash of
+  its first source ref (`safe-2027-95b5`); the plain id goes to the event
+  rather than a track, then to the smallest source ref.
 - Milestone identity, used for history and for the `.ics` UID:
   `edition_id + track + type`.
 

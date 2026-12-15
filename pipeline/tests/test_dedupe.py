@@ -98,3 +98,178 @@ def test_main_conference_record_represents_its_tracks():
         assert dedupe.latest(cluster)["ref"] == "openreview:NeurIPS.cc/2026/Conference"
         assert pick(cluster, "name") == "The Fortieth Annual Conference on Neural Information Processing Systems"
         assert pick(cluster, "start") == "2026-12-06"
+
+
+def series_of(records, tables=None, sources=None):
+    """Clusters and series ids of a list of candidate records."""
+    clusters, _ = dedupe.merge_across_sources(dedupe.merge_within_source(records))
+    return clusters, dedupe.assign_series(clusters, tables, sources)
+
+
+def edition_ids(records, tables=None, sources=None):
+    """Edition id of each cluster, with the cluster's shown name."""
+    clusters, series = series_of(records, tables, sources)
+    ids = dedupe.assign_edition_ids(series, clusters)
+    return sorted((dedupe.representative(cluster)["name"], edition_id) for cluster, edition_id in zip(clusters, ids))
+
+
+def ids_by_name(records, tables=None, sources=None):
+    """Edition id of each cluster, keyed by the cluster's shown name."""
+    return dict(edition_ids(records, tables, sources))
+
+
+def test_record_track_comes_from_the_openreview_venue_id():
+    poster = candidate(source="openreview", source_id="AIRES/2027/Poster_Track", acronym="AIRES", year=2027)
+    challenge = candidate(source="openreview", source_id="MICCAI.org/2026/Challenge/SynthOCT", acronym="MICCAI")
+    symposium = candidate(source="openreview", source_id="AIRES/2027/Symposium", acronym="AIRES", year=2027)
+    workshop = candidate(source="openreview", source_id="AAAI.org/2027/Workshop/SAFE", acronym="SAFE")
+    edas = candidate(source_id="1", acronym="ICC", year=2027)
+    assert [dedupe.track_only(item) for item in (poster, challenge, symposium, workshop, edas)] == [
+        True, True, False, False, False]
+
+
+def test_tracks_of_one_event_on_one_site_merge_within_a_source():
+    """AIRES 2027 was published as a symposium and a poster track a day apart."""
+    poster = candidate(source="openreview", source_id="AIRES/2027/Poster_Track", acronym="AIRES", year=2027,
+                       start="2027-03-21", homepage="https://2027.aires-symposium.org/",
+                       name="AIRES 2027 Poster Track")
+    symposium = candidate(source="openreview", source_id="AIRES/2027/Symposium", acronym="AIRES", year=2027,
+                          start="2027-03-22", homepage="https://2027.aires-symposium.org/", kind="symposium",
+                          name="The First International Symposium on AI Risks in Education and Safeguards")
+    assert ids_by_name([poster, symposium]) == {
+        "The First International Symposium on AI Risks in Education and Safeguards": "aires-2027"}
+
+
+def test_one_workshop_series_at_two_conferences_stays_two_editions():
+    """SAFE ran at AAAI and at ICAD in 2027: one series, two events, stable ids."""
+    aaai = candidate(source="openreview", source_id="AAAI.org/2027/Workshop/SAFE", acronym="SAFE", year=2027,
+                     start="2027-02-22", homepage="https://www.safeworkshop.org/aaai-2027/",
+                     name="Third Workshop on Synthetic & Adversarial ForEnsics")
+    icad = candidate(source="openreview", source_id="IEEE.org/ICAD/2027/Workshop/SAFE", acronym="SAFE", year=2027,
+                     start="2027-06-29", homepage="https://www.safeworkshop.org/",
+                     name="Synthetic & Adversarial ForEnsics (ICAD AI Assurance Track)")
+    first = ids_by_name([aaai, icad])
+    assert first == ids_by_name([icad, aaai])
+    assert first["Third Workshop on Synthetic & Adversarial ForEnsics"] == "safe-2027"
+    assert first["Synthetic & Adversarial ForEnsics (ICAD AI Assurance Track)"].startswith("safe-2027-")
+
+
+def test_same_series_name_ignores_years_ordinals_and_generic_words():
+    assert dedupe.same_series_name("2027 IFIP Networking Conference (IFIP Networking 2027)",
+                                   "IFIP International Conference on Networking")
+    assert dedupe.same_series_name("The Forty-First AAAI Conference on Artificial Intelligence",
+                                   "AAAI Conference on Artificial Intelligence", "AAAI")
+    assert not dedupe.same_series_name("International Conference on Software Engineering",
+                                       "2026 3rd International Conference on Intelligent Communication, "
+                                       "Sensing and Electromagnetics", "ICSE")
+    assert not dedupe.same_series_name("Interspeech", "Conference of the International Speech Communication "
+                                       "Association", "INTERSPEECH")
+
+
+FSE_TABLES = {"ICORE2026": [
+    {"title": "ACM International Conference on the Foundations of Software Engineering (was ESEC/FSE)",
+     "acronym": "FSE", "acronym_norm": "FSE", "rank": "A*", "for_codes": []},
+    {"title": "International Workshop on Fast Software Encryption", "acronym": "FSE", "acronym_norm": "FSE",
+     "rank": "B", "for_codes": []},
+]}
+SOURCES = [{"id": "ICORE2026", "latest": True}]
+
+
+def fse_records(acm_years=(2025, 2026), fast_years=(2025, 2026, 2027)):
+    """ccfddl records of ACM FSE and of Fast Software Encryption."""
+    records = []
+    for year in acm_years:
+        records.append(candidate(source="ccfddl", official=False, source_id=f"fse{year % 100}", acronym="FSE",
+                                 year=year, start=f"{year}-06-23",
+                                 homepage=f"https://conf.researchr.org/home/fse-{year}",
+                                 name="ACM International Conference on the Foundations of Software Engineering"))
+    for year in fast_years:
+        records.append(candidate(source="ccfddl", official=False, source_id=f"iacr-fse{year % 100}",
+                                 acronym="FSE", year=year, start=f"{year}-03-17",
+                                 homepage=f"https://fse.iacr.org/{year}/", name="Fast Software Encryption"))
+    return records
+
+
+def test_plain_acronym_goes_to_the_best_ranked_series_whatever_the_counts():
+    """ACM FSE (A*) keeps ``fse`` though Fast Software Encryption has more editions."""
+    ids = edition_ids(fse_records(), FSE_TABLES, SOURCES)
+    acm = [edition_id for name, edition_id in ids if name.startswith("ACM")]
+    fast = [edition_id for name, edition_id in ids if name.startswith("Fast")]
+    assert acm == ["fse-2025", "fse-2026"]
+    assert len({edition_id.rsplit("-", 1)[0] for edition_id in fast}) == 1 and "fse-2025" not in fast
+    # The same ids next year, with one more edition of each, read in another order.
+    later = edition_ids(list(reversed(fse_records((2025, 2026, 2027), (2025, 2026, 2027, 2028)))),
+                        FSE_TABLES, SOURCES)
+    assert set(ids) < set(later)
+
+
+ICSE_TABLES = {"ICORE2026": [{"title": "International Conference on Software Engineering", "acronym": "ICSE",
+                               "acronym_norm": "ICSE", "rank": "A*", "for_codes": []}]}
+
+
+def test_ranked_series_keeps_the_plain_acronym_over_an_unranked_one():
+    tables = ICSE_TABLES
+    icse = candidate(source="ccfddl", official=False, source_id="icse26", acronym="ICSE", year=2026,
+                     start="2026-04-15", name="International Conference on Software Engineering")
+    others = [candidate(source="wikicfp", official=False, source_id=str(9000 + year), acronym="ICSE", year=year,
+                        start=f"{year}-12-11",
+                        name=f"{year} {year - 2023}rd International Conference on Intelligent Communication, "
+                             "Sensing and Electromagnetics")
+              for year in (2025, 2026)]
+    ids = ids_by_name([icse, *others], tables, SOURCES)
+    assert ids["International Conference on Software Engineering"] == "icse-2026"
+    hashed = {edition_id for name, edition_id in ids.items() if "Electromagnetics" in name}
+    assert len(hashed) == 2 and all(edition_id.startswith("icse-") and edition_id.count("-") == 2
+                                    for edition_id in hashed)
+
+
+def test_hashed_series_id_does_not_depend_on_year_or_ordinal():
+    """The hash of a series is the same whichever edition comes first."""
+    def hashed_series(*years):
+        icse = candidate(source="ccfddl", official=False, source_id="icse26", acronym="ICSE", year=2026,
+                         name="International Conference on Software Engineering")
+        icse_too = candidate(source="ccfddl", official=False, source_id="icse27", acronym="ICSE", year=2027,
+                             name="International Conference on Software Engineering")
+        others = [candidate(source="wikicfp", official=False, source_id=str(year), acronym="ICSE", year=year,
+                            name=f"{year} {year - 2023}rd International Conference on Intelligent "
+                                 f"Communication, Sensing and Electromagnetics (ICSE {year})")
+                  for year in years]
+        _, series = series_of([icse, icse_too, *others], ICSE_TABLES, SOURCES)
+        return {series_id for series_id in series if series_id != "icse"}
+    assert hashed_series(2026) == hashed_series(2027) == hashed_series(2025, 2026, 2027)
+
+
+def test_series_follows_its_site_across_a_rename():
+    """WWW became The Web Conference; its site keeps the series together."""
+    old = candidate(source="ccfddl", official=False, source_id="www25", acronym="WWW", year=2025,
+                    homepage="https://www2025.thewebconf.org/", name="International World Wide Web Conferences")
+    new = candidate(source="ccfddl", official=False, source_id="www26", acronym="WWW", year=2026,
+                    homepage="https://www2026.thewebconf.org/", name="The Web Conference")
+    _, series = series_of([old, new])
+    assert series == ["www", "www"]
+
+
+def test_name_without_distinctive_words_joins_the_main_series():
+    full = candidate(source="ccfddl", official=False, source_id="is25", acronym="Interspeech", year=2025,
+                     name="Conference of the International Speech Communication Association")
+    bare = candidate(source="aideadlines", official=False, source_id="is26", acronym="Interspeech", year=2026,
+                     name="Interspeech")
+    _, series = series_of([full, bare])
+    assert series == ["interspeech", "interspeech"]
+
+
+def test_challenge_listed_under_the_host_does_not_name_the_conference():
+    """An official OpenReview challenge of MICCAI is not what the edition is called."""
+    from pipeline.normalize.build import pick
+
+    challenge = candidate(source="openreview", source_id="MICCAI.org/2026/Challenge/BraTS-PEDs", acronym="MICCAI",
+                          year=2026, start="2026-09-27", homepage="https://challenges.synapse.org/x",
+                          name="BraTS 2026 Challenge: Pre- and Post-Treatment Pediatric Tumor Patients")
+    main = candidate(source="ccfddl", official=False, source_id="miccai26", acronym="MICCAI", year=2026,
+                     start="2026-09-27", homepage="https://conferences.miccai.org/2026/en/",
+                     name="International Conference on Medical Image Computing and Computer Assisted Intervention")
+    for cluster in ([challenge, main], [main, challenge]):
+        assert dedupe.latest(cluster)["ref"] == challenge["ref"]
+        assert dedupe.representative(cluster)["ref"] == main["ref"]
+        assert pick(cluster, "name") == main["name"]
+        assert pick(cluster, "homepage") == main["homepage"]

@@ -95,8 +95,10 @@ def load_raw(folder):
 def pick(cluster, field):
     """First non-empty value of a field, best record first.
 
-    Official sources come first, then a record marked as a conference, then
-    the most recent snapshot (see :func:`dedupe.preference`).
+    Records with the edition's own acronym come first, then a record of the
+    event before one of its tracks, then official sources, then a record
+    marked as a conference, then the most recent snapshot (see
+    :func:`dedupe.display_order`).
 
     Parameters
     ----------
@@ -109,7 +111,7 @@ def pick(cluster, field):
     -------
     The value or ``None``.
     """
-    ordered = sorted(cluster, key=dedupe.preference, reverse=True)
+    ordered = dedupe.display_order(cluster)
     for candidate in ordered:
         value = candidate.get(field)
         if value not in (None, "", []):
@@ -129,7 +131,7 @@ def pick_homepage(cluster):
     -------
     A URL or ``None``.
     """
-    ordered = sorted(cluster, key=dedupe.preference, reverse=True)
+    ordered = dedupe.display_order(cluster)
     for candidate in ordered:
         if candidate.get("homepage") and not is_shared_host(host_of(candidate["homepage"])):
             return candidate["homepage"]
@@ -306,7 +308,8 @@ def run(root, generated_at=None, geonames=None, write=True):
 
     groups = dedupe.merge_within_source(parsed)
     clusters, possible = dedupe.merge_across_sources(groups, overrides["same"], overrides["different"])
-    series_ids = dedupe.assign_series(clusters)
+    tables = ranking.load_tables(data / "raw" / "rankings", ranking_sources)
+    series_ids = dedupe.assign_series(clusters, tables, ranking_sources)
     edition_ids = dedupe.assign_edition_ids(series_ids, clusters)
 
     for entry in possible:
@@ -425,8 +428,8 @@ def run(root, generated_at=None, geonames=None, write=True):
     for series_id, members in sorted(by_series.items()):
         newest = members[-1]
         series_list.append({"id": series_id, "acronym_norm": newest["acronym_norm"], "name": newest["name"],
-                            "acronym": newest["acronym"]})
-    tables = ranking.load_tables(data / "raw" / "rankings", ranking_sources)
+                            "acronym": newest["acronym"],
+                            "names": list(dict.fromkeys(member["name"] for member in reversed(members) if member["name"]))})
     ranks = ranking.rank_series(series_list, tables, ranking_sources, overrides["series"])
     latest_sources = [source for source in ranking_sources if source.get("latest")]
     newest_icore = next((source["id"] for source in latest_sources if source["id"] in tables), None)

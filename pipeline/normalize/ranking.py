@@ -6,7 +6,8 @@ from pathlib import Path
 
 from rapidfuzz import fuzz
 
-from .text import fold, normalize_acronym
+from .dedupe import same_series_name
+from .text import fold, normalize_acronym, slugify
 
 TITLE_MATCH = 92
 MARGIN = 3
@@ -186,7 +187,7 @@ def load_tables(folder, sources):
     return tables
 
 
-def match_series(acronym_norm, name, rows, override=None):
+def match_series(acronym_norm, name, rows, override=None, strict=False):
     """Find the ranking row of one series in one table.
 
     Parameters
@@ -201,6 +202,12 @@ def match_series(acronym_norm, name, rows, override=None):
         Reviewer decision for this table: ``"none"``, or a dict with
         ``acronym`` and/or ``title`` pointing at a row, or with ``rank`` to set
         the rank directly.
+    strict
+        True for a series that shares its acronym with another series and
+        does not keep the plain acronym as its id: the acronym alone then
+        does not say which row is its own, so a lone row with that acronym
+        counts only when its title matches the name on distinctive words
+        (:func:`~pipeline.normalize.dedupe.same_series_name`).
 
     Returns
     -------
@@ -226,7 +233,8 @@ def match_series(acronym_norm, name, rows, override=None):
     if len(same_acronym) == 1:
         row = same_acronym[0]
         score = fuzz.token_set_ratio(folded_name, fold(row["title"])) if folded_name else 100
-        if score >= ACRONYM_SANITY:
+        trusted = same_series_name(name, row["title"], acronym_norm) if strict else score >= ACRONYM_SANITY
+        if trusted:
             return {"rank": row["rank"], "match": "exact_acronym", "title": row["title"], "score": score, "candidates": []}
         return {"rank": None, "match": "ambiguous", "title": None, "score": score,
                 "candidates": [{"title": row["title"], "acronym": row["acronym"], "rank": row["rank"], "score": score}],
@@ -269,7 +277,10 @@ def rank_series(series_list, tables, sources, overrides):
     Parameters
     ----------
     series_list
-        List of dicts with ``id``, ``acronym_norm`` and ``name``.
+        List of dicts with ``id``, ``acronym_norm``, ``name`` (the newest
+        edition's) and optionally ``names``, the names of all editions,
+        newest first. When the newest name finds no row in a table, the
+        older names are tried in turn.
     tables
         Output of :func:`load_tables`.
     sources
@@ -281,15 +292,30 @@ def rank_series(series_list, tables, sources, overrides):
     -------
     A dict from series id to a dict from table id to a match result.
     """
+    sharing = {}
+    for series in series_list:
+        sharing[series["acronym_norm"]] = sharing.get(series["acronym_norm"], 0) + 1
     result = {}
     for series in series_list:
+        strict = sharing[series["acronym_norm"]] > 1 and series["id"] != slugify(series["acronym_norm"] or "")
         per_table = {}
         for source in sources:
             rows = tables.get(source["id"])
             if rows is None:
                 continue
             override = overrides.get(series["id"], {}).get(source["id"])
-            per_table[source["id"]] = match_series(series["acronym_norm"], series["name"], rows, override)
+            result_here = match_series(series["acronym_norm"], series["name"], rows, override, strict)
+            if override is None and result_here["match"] in ("none", "ambiguous"):
+                # A renamed series ("International World Wide Web Conference",
+                # now "The Web Conference") is found by an older edition's name.
+                for other in series.get("names") or []:
+                    if other == series["name"]:
+                        continue
+                    found = match_series(series["acronym_norm"], other, rows, None, strict)
+                    if found["match"] in ("exact_acronym", "fuzzy_title"):
+                        result_here = found
+                        break
+            per_table[source["id"]] = result_here
         result[series["id"]] = per_table
     return result
 
