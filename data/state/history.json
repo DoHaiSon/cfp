@@ -5272,6 +5272,26 @@
       }
     ]
   },
+  "spieicdip-2027": {
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T22:01:37Z",
+        "kind": "changed",
+        "new": "2027-01-30T23:59:00-12:00",
+        "old": "2026-12-30T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/registration": [
+      {
+        "detected_at": "2026-12-15T22:01:37Z",
+        "kind": "extended",
+        "new": "2027-02-15T23:59:00-12:00",
+        "old": "2027-01-30T23:59:00-12:00",
+        "source": "official"
+      }
+    ]
+  },
   "spm-2027": {
     "main/abstract": [
       {

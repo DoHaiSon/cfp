@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T22:38:21Z",
+  "generated_at": "2026-12-15T22:41:56Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -39,7 +39,7 @@
       "id": "1247ce6e1527",
       "kind": "country_ambiguous",
       "location": "Shivakumara Palaiahnakote, UK",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icdar-2027\n  country:   # GB, MY\n  city: Shivakumara Palaiahnakote",
       "refs": [
         "aideadlines:icdar2027",
@@ -250,7 +250,7 @@
       "id": "8816a98de76f",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: case-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:case-2027"
@@ -263,7 +263,7 @@
       "id": "ab7e5900a1d9",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ccta-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:ccta-2027"
@@ -367,7 +367,7 @@
       "id": "fcd76b3e6095",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: esop-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:esop-2027"
@@ -408,7 +408,7 @@
       "id": "f229a4ca7816",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: fusion-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:fusion-2027"
@@ -447,7 +447,7 @@
       "id": "a7f7c75c0a43",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: hotnets-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:hotnets-2027"
@@ -499,7 +499,7 @@
       "id": "0c435f381879",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccs-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:iccs-2027"
@@ -527,7 +527,7 @@
       "id": "93ccf74141a1",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icsa-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:icsa-2027"
@@ -1128,7 +1128,7 @@
       "id": "d692ef751caa",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: itcs-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:itcs-2027"
@@ -1141,7 +1141,7 @@
       "id": "f5d4b4e90e0a",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: itw-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:itw-2027"
@@ -1312,7 +1312,7 @@
       "id": "a053d2c9b024",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: radariet-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:radariet-2027"
@@ -1754,7 +1754,7 @@
         "13th International Conference on Artificial Intelligence",
         "International Conference on Data Mining and Applications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:arin-2027, wikicfp:195438]\n# or, when they are different events:\n- different: [official:arin-2027, wikicfp:195438]",
       "refs": [
         "official:arin-2027",
@@ -1770,7 +1770,7 @@
         "13th International Conference on Artificial Intelligence",
         "8th International Conference on Artificial Intelligence Research"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:arin-2027, wikicfp:204895]\n# or, when they are different events:\n- different: [official:arin-2027, wikicfp:204895]",
       "refs": [
         "official:arin-2027",
@@ -1786,7 +1786,7 @@
         "13th International Conference on Artificial Intelligence",
         "2027 The 14th International Conference on Artificial Intelligence (ICOAI 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:arin-2027, wikicfp:204771]\n# or, when they are different events:\n- different: [official:arin-2027, wikicfp:204771]",
       "refs": [
         "official:arin-2027",
@@ -1802,7 +1802,7 @@
         "13th International Conference on Artificial Intelligence",
         "2027 The 14th International Conference on Artificial Intelligence (ICOAI 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:arin-2027, wikicfp:204770]\n# or, when they are different events:\n- different: [official:arin-2027, wikicfp:204770]",
       "refs": [
         "official:arin-2027",
@@ -1914,7 +1914,7 @@
         "Computer Graphics International",
         "International Conference on Computer Animation and Social Agents"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:cgi27, official:casa-2027]\n# or, when they are different events:\n- different: [ccfddl:cgi27, official:casa-2027]",
       "refs": [
         "ccfddl:cgi27",
@@ -1994,7 +1994,7 @@
         "Computer Vision Conference",
         "Future Technologies Conference"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:cvc27, official:ftc-2027]\n# or, when they are different events:\n- different: [ccfddl:cvc27, official:ftc-2027]",
       "refs": [
         "ccfddl:cvc27",
@@ -2074,7 +2074,7 @@
         "International Conference on Data Mining and Applications",
         "13th International Conference on Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:dmap-2027, wikicfp:191883]\n# or, when they are different events:\n- different: [official:dmap-2027, wikicfp:191883]",
       "refs": [
         "official:dmap-2027",
@@ -2234,7 +2234,7 @@
         "European Symposium on Programming",
         "International Conference on Tools and Algorithms for the Construction and Analysis of Systems, Artifact Evaluation"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:esop-2027, openreview:etaps.org/TACAS/2027/Conference_AE]\n# or, when they are different events:\n- different: [official:esop-2027, openreview:etaps.org/TACAS/2027/Conference_AE]",
       "refs": [
         "official:esop-2027",
@@ -2250,7 +2250,7 @@
         "European Joint Conferences on Theory and Practice of Software",
         "European Symposium on Programming"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:etaps27, official:esop-2027]\n# or, when they are different events:\n- different: [ccfddl:etaps27, official:esop-2027]",
       "refs": [
         "ccfddl:etaps27",
@@ -2362,7 +2362,7 @@
         "Future Technologies Conference",
         "https://saiconference.com/IntelliSys"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ftc-2027, wikicfp:203996]\n# or, when they are different events:\n- different: [official:ftc-2027, wikicfp:203996]",
       "refs": [
         "official:ftc-2027",
@@ -2378,7 +2378,7 @@
         "2027 The 10th International Conference on Artificial Intelligence and Big Data (ICAIBD 2027)",
         "8th International Conference on Artificial Intelligence and Big Data"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icaibd-2027, wikicfp:194249]\n# or, when they are different events:\n- different: [official:icaibd-2027, wikicfp:194249]",
       "refs": [
         "official:icaibd-2027",
@@ -2394,7 +2394,7 @@
         "IEEE International Conference on Communications",
         "IEEE International Conference on Communications (ICC) 2027 | Hidden Costs of AI-Native Next-Gen Networks: Workshop on Trade-offs in Sovereignty, Security, reSilience, and Sustainab"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icc27, official:iccws4snet-2027]\n# or, when they are different events:\n- different: [ccfddl:icc27, official:iccws4snet-2027]",
       "refs": [
         "ccfddl:icc27",
@@ -2410,7 +2410,7 @@
         "IEEE International Conference on Communications",
         "IEEE International Conference on Computer Communications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icc27, official:infocom-2027]\n# or, when they are different events:\n- different: [ccfddl:icc27, official:infocom-2027]",
       "refs": [
         "ccfddl:icc27",
@@ -2442,7 +2442,7 @@
         "2027 9th International Conference on Computer Communication and the Internet (ICCCI 2027)",
         "19th International Conference on Computational Collective Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccci-f0f6-2027, wikicfp:204350]\n# or, when they are different events:\n- different: [official:iccci-f0f6-2027, wikicfp:204350]",
       "refs": [
         "official:iccci-f0f6-2027",
@@ -2458,7 +2458,7 @@
         "2027 9th International Conference on Computer Communication and the Internet (ICCCI 2027)",
         "2027 The 15th International Conference on Computer and Communications Management (ICCCM 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccci-f0f6-2027, wikicfp:203169]\n# or, when they are different events:\n- different: [official:iccci-f0f6-2027, wikicfp:203169]",
       "refs": [
         "official:iccci-f0f6-2027",
@@ -2474,7 +2474,7 @@
         "2027 9th International Conference on Computer Communication and the Internet (ICCCI 2027)",
         "2027 The 15th International Conference on Computer and Communications Management (ICCCM 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccci-f0f6-2027, wikicfp:203170]\n# or, when they are different events:\n- different: [official:iccci-f0f6-2027, wikicfp:203170]",
       "refs": [
         "official:iccci-f0f6-2027",
@@ -2490,7 +2490,7 @@
         "2027 9th International Conference on Computer Communication and the Internet (ICCCI 2027)",
         "2027 The 15th International Conference on Computer and Communications Management (ICCCM 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccciei-2027, wikicfp:203169]\n# or, when they are different events:\n- different: [official:iccciei-2027, wikicfp:203169]",
       "refs": [
         "official:iccciei-2027",
@@ -2506,7 +2506,7 @@
         "2027 9th International Conference on Computer Communication and the Internet (ICCCI 2027)",
         "2027 The 15th International Conference on Computer and Communications Management (ICCCM 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccciei-2027, wikicfp:203170]\n# or, when they are different events:\n- different: [official:iccciei-2027, wikicfp:203170]",
       "refs": [
         "official:iccciei-2027",
@@ -2538,7 +2538,7 @@
         "International Conference on Computational Science",
         "13th International Conference on Computational Social Science"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iccs-2027, openreview:IC2S2.org/2027/Conference]\n# or, when they are different events:\n- different: [official:iccs-2027, openreview:IC2S2.org/2027/Conference]",
       "refs": [
         "official:iccs-2027",
@@ -2666,7 +2666,7 @@
         "International Conference on Sustainable Energy Engineering and Applications 2027",
         "2027 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [edas:35483, official:icramet-2027]\n# or, when they are different events:\n- different: [edas:35483, official:icramet-2027]",
       "refs": [
         "edas:35483",
@@ -2746,7 +2746,7 @@
         "International Joint Conference on Artificial Intelligence",
         "13th International Conference on Artificial Intelligence"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:ijcai27, official:arin-2027]\n# or, when they are different events:\n- different: [ccfddl:ijcai27, official:arin-2027]",
       "refs": [
         "ccfddl:ijcai27",
@@ -2794,7 +2794,7 @@
         "IEEE International Conference on Computer Communications",
         "IEEE International Conference on Communications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:infocom27, official:icc-2027]\n# or, when they are different events:\n- different: [ccfddl:infocom27, official:icc-2027]",
       "refs": [
         "ccfddl:infocom27",
@@ -2826,7 +2826,7 @@
         "13th International Conference on Image and Signal Processing",
         "IEEE--2027 12th International Conference on Signal and Image Processing (ICSIP 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ispr-2027, wikicfp:203042]\n# or, when they are different events:\n- different: [official:ispr-2027, wikicfp:203042]",
       "refs": [
         "official:ispr-2027",
@@ -2842,7 +2842,7 @@
         "13th International Conference on Image and Signal Processing",
         "2027 2nd International Conference on Intelligent Signal and Image Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ispr-2027, wikicfp:204546]\n# or, when they are different events:\n- different: [official:ispr-2027, wikicfp:204546]",
       "refs": [
         "official:ispr-2027",
@@ -2858,7 +2858,7 @@
         "13th International Conference on Image and Signal Processing",
         "15th International Conference on Signal Image Processing and Multimedia"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ispr-2027, wikicfp:194359]\n# or, when they are different events:\n- different: [official:ispr-2027, wikicfp:194359]",
       "refs": [
         "official:ispr-2027",
@@ -2874,7 +2874,7 @@
         "13th International Conference on Image and Signal Processing",
         "11th International Conference on Signal, Image Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ispr-2027, wikicfp:199836]\n# or, when they are different events:\n- different: [official:ispr-2027, wikicfp:199836]",
       "refs": [
         "official:ispr-2027",
@@ -2906,7 +2906,7 @@
         "Intelligent Systems Conference",
         "Future Technologies Conference"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:intellisys27, official:ftc-2027]\n# or, when they are different events:\n- different: [ccfddl:intellisys27, official:ftc-2027]",
       "refs": [
         "ccfddl:intellisys27",
@@ -3114,7 +3114,7 @@
         "10th International Conference on Natural Language Processing and Trends",
         "13th International Conference on Natural Language Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:natap-2027, wikicfp:192618]\n# or, when they are different events:\n- different: [official:natap-2027, wikicfp:192618]",
       "refs": [
         "official:natap-2027",
@@ -3130,7 +3130,7 @@
         "8th International Conference on Networks, Blockchain and Internet of Things",
         "13th International Conference on Networks, Mobile Communication"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:nbiot-2027, wikicfp:194910]\n# or, when they are different events:\n- different: [official:nbiot-2027, wikicfp:194910]",
       "refs": [
         "official:nbiot-2027",
@@ -3146,7 +3146,7 @@
         "13th International Conference on Networks, Mobile Communication",
         "8th International Conference on Networks, Blockchain and Internet of Things"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:nmco-2027, wikicfp:191267]\n# or, when they are different events:\n- different: [official:nmco-2027, wikicfp:191267]",
       "refs": [
         "official:nmco-2027",
@@ -3210,7 +3210,7 @@
         "Computing Conference (SAI)",
         "Future Technologies Conference"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:computing27, official:ftc-2027]\n# or, when they are different events:\n- different: [ccfddl:computing27, official:ftc-2027]",
       "refs": [
         "ccfddl:computing27",
@@ -3475,7 +3475,7 @@
       "edition_id": "ase-2027",
       "id": "902b09008ffa",
       "kind": "publisher_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ase-2027\n  publisher: IEEE",
       "refs": [
         "official:ase-2027"
@@ -3618,7 +3618,7 @@
       "edition_id": "icse-2027",
       "id": "4964fb4d545c",
       "kind": "publisher_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icse-2027\n  publisher: IEEE",
       "refs": [
         "ccfddl:icse27",
@@ -8838,10 +8838,10 @@
         "arci-2027",
         "icccv-2027",
         "iceaai-2027",
+        "springericiea-2027",
         "icmre-2027",
         "icricei-2027",
         "mereei-2027",
-        "springericiea-2027",
         "eiscopuscpciicrpa-2027",
         "aisra-2026",
         "auen-2027",
@@ -9345,8 +9345,8 @@
         "asip-2026",
         "ccgiv-2027",
         "icccv-2027",
-        "spieicmva-2027",
         "spieicdip-2027",
+        "spieicmva-2027",
         "spieivsp-2027",
         "wscg-2027",
         "spt-2026",
@@ -10330,6 +10330,7 @@
         "eleg-2026",
         "iceccesci-2027",
         "icece-2026",
+        "springericiea-2027",
         "icmre-2027",
         "icras-2027",
         "icrca-2027",
@@ -10337,7 +10338,6 @@
         "mereei-2027",
         "natap-2027",
         "soea-2027",
-        "springericiea-2027",
         "ieet-2021",
         "iccgreennetworkshop-2024",
         "ijcsea-2026",
@@ -10959,6 +10959,7 @@
         "iccciei-2027",
         "iccnsei-2026",
         "iccri-2027",
+        "spieicdip-2027",
         "icicse-2026",
         "icint-2027",
         "icitsei-2027",
@@ -10966,8 +10967,7 @@
         "icsieei-2027",
         "ictcsci-2027",
         "iscait-2027",
-        "isse-2026",
-        "pcs-2027"
+        "isse-2026"
       ],
       "id": "35b11921da88",
       "kind": "source_topic_unmapped",
@@ -11101,6 +11101,7 @@
     {
       "editions": [
         "aitcei-2027",
+        "aivrid-2027",
         "cvci-2027",
         "fcceei-2027",
         "icaid-2027",
@@ -11118,8 +11119,7 @@
         "aisra-2026",
         "aipr-2026",
         "csml-2027",
-        "ijaia-2026",
-        "mlise-2026"
+        "ijaia-2026"
       ],
       "id": "88ded26754c8",
       "kind": "source_topic_unmapped",
@@ -11444,9 +11444,9 @@
     },
     {
       "editions": [
+        "springericiea-2027",
         "icmimt-2027",
         "ieaiei-2027",
-        "springericiea-2027",
         "gim-2027",
         "ifacincomsimca-2027",
         "icdma-2027"
@@ -13550,14 +13550,14 @@
     },
     {
       "editions": [
+        "aivrid-2027",
         "cvnn-2027",
         "namsp-2026",
         "spiemcvr-2026",
         "spieiccgv-2027",
         "aivrv-2026",
         "explora-2027",
-        "namsp-2027",
-        "aivrid-2027"
+        "namsp-2027"
       ],
       "id": "fcb1ce76477f",
       "kind": "source_topic_unmapped",
@@ -14896,7 +14896,7 @@
       "id": "8f5e61151c6c",
       "kind": "topics_unknown",
       "name": "USENIX WOOT Conference on Offensive Technologies",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: woot-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "official:woot-2027"
