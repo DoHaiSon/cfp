@@ -61,18 +61,18 @@
    "total": 3
   },
   {
-   "between": 5,
-   "covered": 12,
+   "between": 4,
+   "covered": 14,
    "field": "security",
    "label": "Security, privacy and cryptography",
-   "missing": 1,
-   "share": 0.944,
+   "missing": 0,
+   "share": 1.0,
    "stale": 0,
    "total": 18
   },
   {
-   "between": 2,
-   "covered": 10,
+   "between": 1,
+   "covered": 11,
    "field": "networking",
    "label": "Networking",
    "missing": 0,
@@ -102,41 +102,41 @@
   },
   {
    "between": 0,
-   "covered": 11,
+   "covered": 12,
    "field": "signal-processing",
    "label": "Signal processing",
-   "missing": 4,
-   "share": 0.733,
+   "missing": 3,
+   "share": 0.8,
    "stale": 0,
    "total": 15
   },
   {
    "between": 0,
-   "covered": 1,
+   "covered": 2,
    "field": "information-theory",
    "label": "Information theory",
-   "missing": 6,
-   "share": 0.143,
+   "missing": 5,
+   "share": 0.286,
    "stale": 0,
    "total": 7
   },
   {
    "between": 0,
-   "covered": 0,
+   "covered": 1,
    "field": "fusion-tracking",
    "label": "Information fusion and tracking",
-   "missing": 3,
-   "share": 0.0,
+   "missing": 2,
+   "share": 0.333,
    "stale": 0,
    "total": 3
   },
   {
-   "between": 1,
-   "covered": 3,
+   "between": 0,
+   "covered": 7,
    "field": "control",
    "label": "Control",
-   "missing": 5,
-   "share": 0.444,
+   "missing": 2,
+   "share": 0.778,
    "stale": 0,
    "total": 9
   },
@@ -152,31 +152,31 @@
   },
   {
    "between": 2,
-   "covered": 11,
+   "covered": 12,
    "field": "theory",
    "label": "Theory and algorithms",
-   "missing": 2,
-   "share": 0.812,
+   "missing": 1,
+   "share": 0.875,
    "stale": 1,
    "total": 16
   },
   {
    "between": 0,
-   "covered": 7,
+   "covered": 8,
    "field": "programming-languages",
    "label": "Programming languages",
-   "missing": 2,
-   "share": 0.778,
+   "missing": 1,
+   "share": 0.889,
    "stale": 0,
    "total": 9
   },
   {
-   "between": 2,
-   "covered": 15,
+   "between": 1,
+   "covered": 17,
    "field": "software-engineering",
    "label": "Software engineering",
-   "missing": 1,
-   "share": 0.944,
+   "missing": 0,
+   "share": 1.0,
    "stale": 0,
    "total": 18
   },
@@ -222,21 +222,21 @@
   },
   {
    "between": 0,
-   "covered": 2,
+   "covered": 4,
    "field": "education",
    "label": "Computing education",
-   "missing": 4,
-   "share": 0.333,
+   "missing": 2,
+   "share": 0.667,
    "stale": 0,
    "total": 6
   },
   {
    "between": 1,
-   "covered": 3,
+   "covered": 4,
    "field": "applied-computing",
    "label": "Applied computing",
-   "missing": 2,
-   "share": 0.667,
+   "missing": 1,
+   "share": 0.833,
    "stale": 0,
    "total": 6
   },
@@ -341,7 +341,8 @@
    "address": "https://crypto.iacr.org/{year}/",
    "editions": [
     "crypto-2025",
-    "crypto-2026"
+    "crypto-2026",
+    "crypto-2027"
    ],
    "field": "security",
    "kind": "conference",
@@ -349,8 +350,10 @@
    "name_mismatch": false,
    "rank": "A*",
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "crypto-2027"
+   ]
   },
   {
    "acronym": "EUROCRYPT",
@@ -553,15 +556,19 @@
   {
    "acronym": "WOOT",
    "address": "https://www.usenix.org/conference/woot{yy}",
-   "editions": [],
+   "editions": [
+    "woot-2027"
+   ],
    "field": "security",
    "kind": "workshop",
    "name": "USENIX WOOT Conference on Offensive Technologies",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "woot-2027"
+   ]
   },
   {
    "acronym": "SIGCOMM",
@@ -665,7 +672,8 @@
    "address": "https://conferences.sigcomm.org/hotnets/{year}/",
    "editions": [
     "hotnets-2025",
-    "hotnets-2026"
+    "hotnets-2026",
+    "hotnets-2027"
    ],
    "field": "networking",
    "kind": "workshop",
@@ -673,8 +681,10 @@
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "hotnets-2027"
+   ]
   },
   {
    "acronym": "ICNP",
@@ -1266,15 +1276,19 @@
   {
    "acronym": "RADAR (IET)",
    "address": "https://radar.theiet.org/",
-   "editions": [],
+   "editions": [
+    "radariet-2027"
+   ],
    "field": "signal-processing",
    "kind": "conference",
    "name": "IET International Conference on Radar Systems",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "radariet-2027"
+   ]
   },
   {
    "acronym": "EuRAD",
@@ -1309,15 +1323,19 @@
   {
    "acronym": "ITW",
    "address": "https://itsoc.org/page/ieee-information-theory-workshop",
-   "editions": [],
+   "editions": [
+    "itw-2027"
+   ],
    "field": "information-theory",
    "kind": "workshop",
    "name": "IEEE Information Theory Workshop",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "itw-2027"
+   ]
   },
   {
    "acronym": "Allerton",
@@ -1387,28 +1405,36 @@
   {
    "acronym": "CDC",
    "address": "https://cdc{year}.ieeecss.org/",
-   "editions": [],
+   "editions": [
+    "cdc-2027"
+   ],
    "field": "control",
    "kind": "conference",
    "name": "IEEE Conference on Decision and Control",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "cdc-2027"
+   ]
   },
   {
    "acronym": "ACC",
    "address": "https://www.acc{year}.a2c2.org/",
-   "editions": [],
+   "editions": [
+    "acc-2027"
+   ],
    "field": "control",
    "kind": "conference",
    "name": "American Control Conference",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "acc-2027"
+   ]
   },
   {
    "acronym": "ECC",
@@ -1444,7 +1470,8 @@
    "acronym": "CCTA",
    "address": "https://ccta{year}.ieeecss.org/",
    "editions": [
-    "cca-2026"
+    "cca-2026",
+    "ccta-2027"
    ],
    "field": "control",
    "kind": "conference",
@@ -1452,21 +1479,27 @@
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "ccta-2027"
+   ]
   },
   {
    "acronym": "CASE",
    "address": "https://www.ieee-ras.org/conferences-workshops/fully-sponsored/case/",
-   "editions": [],
+   "editions": [
+    "case-2027"
+   ],
    "field": "control",
    "kind": "conference",
    "name": "IEEE International Conference on Automation Science and Engineering",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "case-2027"
+   ]
   },
   {
    "acronym": "HSCC",
@@ -1645,15 +1678,19 @@
   {
    "acronym": "FUSION",
    "address": "https://www.fusion{year}.org/",
-   "editions": [],
+   "editions": [
+    "fusion-2027"
+   ],
    "field": "fusion-tracking",
    "kind": "conference",
    "name": "International Conference on Information Fusion",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "fusion-2027"
+   ]
   },
   {
    "acronym": "SDF",
@@ -2679,15 +2716,19 @@
   {
    "acronym": "ITCS",
    "address": "https://itcs-conf.org/",
-   "editions": [],
+   "editions": [
+    "itcs-2027"
+   ],
    "field": "theory",
    "kind": "conference",
    "name": "Innovations in Theoretical Computer Science",
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "itcs-2027"
+   ]
   },
   {
    "acronym": "SoCG",
@@ -2806,15 +2847,19 @@
   {
    "acronym": "ESOP",
    "address": "https://etaps.org/{year}/conferences/esop/",
-   "editions": [],
+   "editions": [
+    "esop-2027"
+   ],
    "field": "programming-languages",
    "kind": "conference",
    "name": "European Symposium on Programming",
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "esop-2027"
+   ]
   },
   {
    "acronym": "ECOOP",
@@ -2902,7 +2947,8 @@
    "address": "https://conf.researchr.org/home/ase-{year}",
    "editions": [
     "ase-2025",
-    "ase-2026"
+    "ase-2026",
+    "ase-2027"
    ],
    "field": "software-engineering",
    "kind": "conference",
@@ -2910,8 +2956,10 @@
    "name_mismatch": false,
    "rank": "A*",
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "ase-2027"
+   ]
   },
   {
    "acronym": "ISSTA",
@@ -3435,15 +3483,19 @@
   {
    "acronym": "ICER",
    "address": "https://{year}.icer.acm.org/",
-   "editions": [],
+   "editions": [
+    "icer-2027"
+   ],
    "field": "education",
    "kind": "conference",
    "name": "ACM Conference on International Computing Education Research",
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "icer-2027"
+   ]
   },
   {
    "acronym": "ITiCSE",
@@ -3508,15 +3560,19 @@
   {
    "acronym": "LAK",
    "address": "https://www.solaresearch.org/events/lak/lak{yy}/",
-   "editions": [],
+   "editions": [
+    "lak-2027"
+   ],
    "field": "education",
    "kind": "conference",
    "name": "International Learning Analytics and Knowledge Conference",
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "lak-2027"
+   ]
   },
   {
    "acronym": "ALENEX",
@@ -3660,15 +3716,19 @@
   {
    "acronym": "ICSA",
    "address": "https://conf.researchr.org/home/icsa-{year}",
-   "editions": [],
+   "editions": [
+    "icsa-2027"
+   ],
    "field": "software-engineering",
    "kind": "conference",
    "name": "IEEE International Conference on Software Architecture",
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "icsa-2027"
+   ]
   },
   {
    "acronym": "SEAMS",
@@ -3784,15 +3844,19 @@
   {
    "acronym": "ICCS",
    "address": "https://iccs-meeting.org/",
-   "editions": [],
+   "editions": [
+    "iccs-2027"
+   ],
    "field": "applied-computing",
    "kind": "conference",
    "name": "International Conference on Computational Science",
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "iccs-2027"
+   ]
   },
   {
    "acronym": "ASSETS",
@@ -4592,5 +4656,5 @@
    ]
   }
  ],
- "share": 0.839
+ "share": 0.892
 }
