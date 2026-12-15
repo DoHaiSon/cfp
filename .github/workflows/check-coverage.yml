@@ -6,10 +6,17 @@ name: Check series coverage
 # are read from their official page by the next "Fetch official pages" run.
 # The run fails when fewer than half of the series are in the database, which
 # points at a broken fetcher rather than at a gap in one field.
+#
+# A "Normalize data" run that another workflow dispatched with GITHUB_TOKEN
+# (every fetch does) does not start workflow_run here, so a daily schedule
+# after the morning fetches keeps the report current for the next day's
+# WikiCFP and official-pages runs, which read it.
 on:
   workflow_run:
     workflows: ["Normalize data"]
     types: [completed]
+  schedule:
+    - cron: "37 5 * * *"
   workflow_dispatch:
 
 permissions:
