@@ -152,6 +152,11 @@ HELD_RE = re.compile(
 EXTEND_RE = re.compile(r"extend|postpone|new\s+deadline|firm|moved|deferred|gia\s+hạn|→|->", re.I)
 PREVIOUS_BEFORE_RE = re.compile(r"(?:from|was|originally|old|previously|trước\s+đây)\s*[:(]?\s*$", re.I)
 CURRENT_BEFORE_RE = re.compile(r"(?:extended\s+to|postponed\s+to|moved\s+to|to|until|now|gia\s+hạn\s+(?:đến|tới))\s*[:(]?\s*$", re.I)
+# A day and month without a year right after a full date (see _follower).
+FOLLOWER_RE = re.compile(
+    rf"^\s*(?:→|->|/|,|;|\bthen\b)?\s*(?P<day>{DAY}\s+(?:of\s+)?{MONTH}|{MONTH}\s+{DAY})(?![\w/])(?!,?\s+{YEAR})",
+    re.I)
+FOLLOWER_DAYS = 120
 LABELLED_LINE_RE = re.compile(r"^[\s+\-•*–·►▪◦>]*(?P<label>[^:：\d|]{3,80}?)\s*[:：–-]\s*$")
 # Words that show a sentence or a heading, not a place.
 NOT_PLACE_RE = re.compile(
@@ -186,9 +191,19 @@ TYPE_WORDS = (
 # A round or cycle of the main track ("Round 1 Notification", "Submission
 # (Round 2)", "Second cycle"): its dates go to the track ``cycle N``, the name
 # the deadline lists use.
+#
+# Some pages number their deadlines instead ("1st deadline", "Notification
+# (2nd Deadline)"): each numbered deadline is a cycle too. "IST DEADLINE" at
+# the start of a line is "1ST DEADLINE" typed with a capital I (ETLTC).
 ROUND_RE = re.compile(r"\b(?:round|cycle)\s*(\d+|one|two|three|four)\b"
-                      r"|\b(first|second|third|fourth)\s+(?:round|cycle)\b", re.I)
-ROUND_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "first": 1, "second": 2, "third": 3, "fourth": 4}
+                      r"|\b(first|second|third|fourth|1st|2nd|3rd|4th)\s+(?:round|cycle|deadline)\b"
+                      r"|^\W*(ist)\s+(?:round|cycle|deadline)\b", re.I)
+ROUND_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "first": 1, "second": 2, "third": 3, "fourth": 4,
+                 "1st": 1, "2nd": 2, "3rd": 3, "4th": 4, "ist": 1}
+# A label that is only a numbered deadline ("2ND DEADLINE") is the paper
+# deadline of that cycle.
+NUMBERED_DEADLINE_RE = re.compile(
+    r"^\W*(?:first|second|third|fourth|1st|2nd|3rd|4th|ist)\s+(?:paper\s+|submission\s+)?deadline\W*$", re.I)
 # A call for short abstracts only ("1-page abstract submission deadline"),
 # apart from the paper deadline: its own track.
 ABSTRACT_CALL_RE = re.compile(
@@ -433,7 +448,7 @@ def round_track(text):
     match = ROUND_RE.search(text or "")
     if not match:
         return None
-    word = (match.group(1) or match.group(2)).lower()
+    word = next(group for group in match.groups() if group).lower()
     return f"cycle {ROUND_NUMBERS.get(word) or int(word)}"
 
 
@@ -476,6 +491,8 @@ def read_label(label, line_text, acronym=None):
             return "abstracts", kind, label
         return track, None, label
     kind = milestone_type(label)
+    if kind is None and NUMBERED_DEADLINE_RE.match(label):
+        kind = "submission"
     if (kind in ("camera_ready", "submission") and FINAL_SUBMISSION_RE.search(label)
             and not re.search(r"camera|version", label, re.I)):
         kind = "final"
@@ -568,7 +585,36 @@ def find_dates(line):
             if after.group("time") or after.group("tz"):
                 end = match.end() + after.end()
         found.append({"text": value, "start": match.start(), "end": end, "struck": struck, "zone": zone})
+        follower = _follower(text, end, value, line["struck"])
+        if follower:
+            found.append(follower)
     return found
+
+
+def _follower(text, position, value, struck_marks):
+    """A later day written right after a full date without its year.
+
+    "2ND DEADLINE: 22nd December 2026 30th December" moves the deadline to
+    December 30 without striking the old date. A day and month (no year)
+    that follows a full date directly, and falls after it in the same year
+    and less than :data:`FOLLOWER_DAYS` later, is that new date. It is
+    returned with ``follows`` set, so :func:`resolve_dates` takes it as the
+    current date and the full date as the previous one.
+    """
+    match = FOLLOWER_RE.match(text[position:position + 60])
+    if not match:
+        return None
+    first = as_day(value)
+    if first is None:
+        return None
+    candidate = f"{match.group('day').strip()} {first.year}"
+    later = as_day(candidate)
+    if later is None or not timedelta(0) < later - first <= timedelta(days=FOLLOWER_DAYS):
+        return None
+    start, end = position + match.start("day"), position + match.end("day")
+    marks = [mark for char, mark in zip(text[start:end], struck_marks[start:end]) if not char.isspace()]
+    struck = bool(marks) and sum(marks) * 2 >= len(marks)
+    return {"text": candidate, "start": start, "end": end, "struck": struck, "zone": None, "follows": True}
 
 
 def label_of(text, found):
@@ -630,6 +676,8 @@ def resolve_dates(text, found):
         return previous[-1], [item["text"] for item in previous[:-1]]
     if len(current) == 1:
         return current[0], [item["text"] for item in previous]
+    if len(current) == 2 and current[1].get("follows"):
+        return current[1], [item["text"] for item in previous] + [current[0]["text"]]
     chosen = [item for item in current if CURRENT_BEFORE_RE.search(text[max(0, item["start"] - 30):item["start"]])]
     if len(chosen) == 1:
         others = [item for item in found if item is not chosen[0]]

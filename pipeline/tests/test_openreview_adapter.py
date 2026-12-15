@@ -357,3 +357,48 @@ def test_year_follows_the_event_dates():
     assert openreview.dated_year(None, None, ["2026-10-01"], 2027) is None
     assert openreview.dated_year(None, None, [], 2026) is None
     assert openreview.dated_year("2026-12-14", None, [], 2027) == 2027
+
+
+def track_record(venue_id, name, at):
+    return openreview.raw_record(
+        "openreview", venue_id, "2026-12-15T00:00:00Z", acronym=venue_id.rsplit("/", 1)[-1], year=2027, name=name,
+        milestones=[openreview.milestone("submission", "Submission deadline (OpenReview)", at)],
+        venue_id=venue_id)
+
+
+CVPATH = "thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro"
+
+
+def test_track_venue_joins_its_workshop():
+    """A short-papers venue named after its workshop is a track of it, not another event."""
+    main = track_record(CVPATH, "Vision for Biomedical Discovery (CVPath+Vision4Neuro)", "2026-10-17T11:59:00Z")
+    short = track_record(CVPATH + "-Short-Papers-And-Abstracts",
+                         "Vision for Biomedical Discovery (CVPath+Vision4Neuro) - Short Papers and Extended Abstracts",
+                         "2026-11-14T11:59:00Z")
+    records = openreview.fold_tracks([main, short], [CVPATH, CVPATH + "-Short-Papers-And-Abstracts"])
+    assert records == [main]
+    assert [(m["track"], m["at"]) for m in main["milestones"]] == [
+        ("main", "2026-10-17T11:59:00Z"), ("short papers and abstracts", "2026-11-14T11:59:00Z")]
+
+
+def test_track_venue_without_its_workshop_record():
+    """When only the track was read, it keeps the workshop's acronym and the track name."""
+    short = track_record(CVPATH + "-Short-Papers-And-Abstracts",
+                         "Vision for Biomedical Discovery (CVPath+Vision4Neuro) - Short Papers and Extended Abstracts",
+                         "2026-11-14T11:59:00Z")
+    (record,) = openreview.fold_tracks([short], [CVPATH, CVPATH + "-Short-Papers-And-Abstracts"])
+    assert record["acronym"] == "CVPath-Vision4Neuro"
+    assert record["name"] == "Vision for Biomedical Discovery (CVPath+Vision4Neuro)"
+    assert record["milestones"][0]["track"] == "short papers and abstracts"
+    assert record["extra"]["track_of"] == CVPATH
+
+
+def test_main_track_venue_is_not_folded():
+    """Conference_Regular_Track is the main track itself; other ids are left alone."""
+    venues = ["IEEE.org/ICHI/2027/Conference", "IEEE.org/ICHI/2027/Conference_Regular_Track",
+              "ICLR.cc/2027/Conference", "ICLR.cc/2026/Conference-Extra"]
+    assert openreview.track_parent("IEEE.org/ICHI/2027/Conference_Regular_Track", venues) is None
+    assert openreview.track_parent("ICLR.cc/2027/Conference", venues) is None
+    assert openreview.track_parent("NeurIPS.cc/2026/Workshop/PhysWorldAI_Poster",
+                                   ["NeurIPS.cc/2026/Workshop/PhysWorldAI"]) == (
+        "NeurIPS.cc/2026/Workshop/PhysWorldAI", "poster")

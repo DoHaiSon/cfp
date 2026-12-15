@@ -330,3 +330,49 @@ def test_missing_series_are_searched(tmp_path):
     assert log["series_hits"] == {"ACC": 1}
     assert [record["source_id"] for record in records] == ["1"]
     assert records[0]["extra"]["listed_in"] == ["series:ACC"]
+
+
+@pytest.mark.parametrize("title, expected", [
+    ("EuroS&P 2027 Workshops 2027 : IEEE EuroS&P 2027 - Call for Workshop Proposals", True),
+    ("CFW ICIN 2026 : Call For Workshop Proposals - 29th Conference on Innovation in Clouds", True),
+    ("Call for Tutorial and Workshop Proposals", True),
+    ("Call for Papers and Proposals", False),
+    ("ICASSP 2027 : Call for Papers, Tutorial and Workshop Proposals", False),
+    ("ICPR 2026 : International Conference on Pattern Recognition", False),
+])
+def test_proposal_calls(title, expected):
+    """A call for workshop or tutorial proposals is not a call for papers."""
+    assert wikicfp.is_proposal_call(title) is expected
+
+
+def posting(eventid, milestones, start="2024-12-05", end="2024-12-07"):
+    return wikicfp.raw_record(
+        "wikicfp", eventid, "2026-12-15T00:00:00Z", acronym="TOCS", year=2024, start=start, end=end,
+        when="Dec 5, 2024 - Dec 7, 2024",
+        milestones=[wikicfp.milestone(kind, label, at) for kind, label, at in milestones])
+
+
+def test_older_posting_follows_the_newest():
+    """TOCS 2024: the newer posting moved the notification past the old camera-ready date."""
+    older = posting("181865", [("submission", "Submission Deadline", "Aug 15, 2024"),
+                               ("notification", "Notification Due", "Sep 15, 2024"),
+                               ("camera_ready", "Final Version Due", "Oct 15, 2024")])
+    newer = posting("182084", [("submission", "Submission Deadline", "Sep 30, 2024"),
+                               ("notification", "Notification Due", "Oct 20, 2024")])
+    other_year = posting("175600", [("camera_ready", "Final Version Due", "Oct 15, 2023")],
+                         start="2023-12-15", end="2023-12-16")
+    assert wikicfp.reconcile_postings([newer, older, other_year]) == 1
+    assert [m["type"] for m in older["milestones"]] == ["submission", "notification"]
+    assert older["extra"]["dates_out_of_order"] == [
+        {"type": "camera_ready", "at": "Oct 15, 2024", "label": "Final Version Due", "newer_posting": "182084"}]
+    assert len(newer["milestones"]) == 2 and len(other_year["milestones"]) == 1
+
+
+def test_older_posting_keeps_dates_that_fit():
+    """A camera-ready the newer posting leaves out stays when it still fits."""
+    older = posting("181865", [("submission", "Submission Deadline", "Aug 15, 2024"),
+                               ("camera_ready", "Final Version Due", "Nov 15, 2024")])
+    newer = posting("182084", [("submission", "Submission Deadline", "Sep 30, 2024"),
+                               ("notification", "Notification Due", "Oct 20, 2024")])
+    assert wikicfp.reconcile_postings([older, newer]) == 0
+    assert len(older["milestones"]) == 2

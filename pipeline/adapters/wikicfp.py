@@ -77,6 +77,14 @@ STRUCK_RE = re.compile(
     r"<(?P<tag>s|strike|del)\b[^>]*>(?P<a>.*?)</(?P=tag)>|<span[^>]*line-through[^>]*>(?P<b>.*?)</span>", re.S | re.I)
 RSS_DESCRIPTION_RE = re.compile(r"^(?P<name>.*?)\s*\[(?P<where>[^\]]*)\]\s*\[(?P<when>[^\]]*)\]\s*$", re.S)
 MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+# A call for workshop, tutorial or other proposals is no call for papers:
+# its dates are the proposal deadlines, and it would carry the parent
+# conference's name onto the wrong edition (EuroS&P 2027 Workshops).
+PROPOSAL_CALL_RE = re.compile(
+    r"\bcall\s+for\s+(?:(?!papers?\b|contributions?\b|abstracts?\b)\w+\s+){0,3}proposals?\b"
+    r"|\b(?:workshop|tutorial|special[\s-]+session|panel|demo|competition|challenge)s?"
+    r"(?:\s+(?:and|&|/)\s+\w+)?\s+proposals?\b",
+    re.I)
 YEAR_TAIL_RE = re.compile(r"(?:[\s'’-]*((?:19|20)\d\d))+\s*$")
 
 
@@ -520,6 +528,72 @@ def dates_fit_year(year, start=None, when=None):
     return found == year or (found == year - 1 and month == 12)
 
 
+def is_proposal_call(*texts):
+    """Whether a title or name announces a call for proposals, not papers.
+
+    A call that also asks for papers ("Call for Papers, Tutorial and
+    Workshop Proposals") stays a call for papers.
+    """
+    joined = " ".join(text for text in texts if text)
+    return bool(PROPOSAL_CALL_RE.search(joined)) and not re.search(r"\bpapers?\b", joined, re.I)
+
+
+def reconcile_postings(records):
+    """Make several postings of one edition agree with the newest one.
+
+    WikiCFP often holds a second posting of the same edition (same acronym,
+    year and event dates), typed when the deadlines were extended. Each
+    posting is in order on its own, but a date that the newer posting
+    leaves out can contradict it: TOCS 2024 has an older posting with
+    camera-ready Oct 15 and a newer one with the notification moved to
+    Oct 20. A date of an older posting whose type the newest posting lacks
+    is kept only when it fits the newest posting's dates; it is taken out
+    otherwise and noted in ``extra.dates_out_of_order``. Dates of a type
+    that the newest posting also has stay: they are the earlier values the
+    normalizer counts as extensions.
+
+    Parameters
+    ----------
+    records
+        Raw records of one run, changed in place.
+
+    Returns
+    -------
+    The number of dates taken out.
+    """
+    groups = {}
+    for record in records:
+        if not record.get("acronym") or not record.get("year") or not (record.get("when") or record.get("start")):
+            continue
+        key = (re.sub(r"\W+", "", record["acronym"]).lower(), record["year"],
+               record.get("start") or re.sub(r"\s+", " ", record["when"]).strip().lower())
+        groups.setdefault(key, []).append(record)
+    removed = 0
+    for postings in groups.values():
+        if len(postings) < 2:
+            continue
+        postings.sort(key=lambda record: int(record["source_id"]) if str(record["source_id"]).isdigit() else 0)
+        newest = postings[-1]
+        dates = {entry["type"]: to_day(entry.get("at")) for entry in newest["milestones"]
+                 if entry.get("type") in milestone_order.ORDER and to_day(entry.get("at"))}
+        start = date.fromisoformat(newest["start"]) if newest.get("start") else None
+        end = date.fromisoformat(newest["end"]) if newest.get("end") else None
+        for record in postings[:-1]:
+            kept = []
+            for entry in record["milestones"]:
+                kind, day = entry.get("type"), to_day(entry.get("at"))
+                if (kind in milestone_order.ORDER and kind not in dates and day
+                        and not milestone_order.fits(kind, day, dates, start, end)):
+                    record["extra"].setdefault("dates_out_of_order", []).append(
+                        {"type": kind, "at": entry.get("at"), "label": entry.get("label"),
+                         "newer_posting": str(newest["source_id"])})
+                    removed += 1
+                    continue
+                kept.append(entry)
+            record["milestones"] = kept
+    return removed
+
+
 def record_from_listing(eventid, listing, fetched_at):
     """Raw record from the listing fields alone, for an event page not read.
 
@@ -899,7 +973,8 @@ def fetch(config, client, max_events=None, out_dir=OUT_DIR, today=None):
     A tuple ``(records, log)``.
     """
     log = {"rss": 0, "searches": 0, "search_hits": {}, "series_hits": {}, "listing_pages": 0, "listing_skipped": 0,
-           "event_pages": 0, "event_requests": 0, "event_skipped": 0, "partial": 0, "errors": []}
+           "event_pages": 0, "event_requests": 0, "event_skipped": 0, "partial": 0, "proposal_calls": 0,
+           "postings_reconciled": 0, "errors": []}
     deadline = time.monotonic() + 60 * float(config.get("max_minutes", 35))
     today = today or datetime.now(timezone.utc).date()
     events = discover(client, config, deadline, log, today)
@@ -913,16 +988,22 @@ def fetch(config, client, max_events=None, out_dir=OUT_DIR, today=None):
     records = []
     for eventid in order:
         entry = events[eventid]
+        if is_proposal_call(entry.get("title"), entry.get("name")):
+            log["proposal_calls"] += 1
+            continue
         response = budget.get(event_url(eventid), event_age)
         parsed = parse_event(response.text) if response is not None and response.ok else None
         if response is not None and not response.ok:
             log["errors"].append(f"event {eventid}: HTTP {response.status}")
-        if parsed:
+        if parsed and is_proposal_call(parsed["title"], parsed["name"]):
+            log["proposal_calls"] += 1
+        elif parsed:
             log["event_pages"] += 1
             records.append(record_from_event(eventid, parsed, entry, fetched_at))
         else:
             log["partial"] += 1
             records.append(record_from_listing(eventid, entry, fetched_at))
+    log["postings_reconciled"] = reconcile_postings(records)
     log["event_requests"] = limit - budget.left
     log["event_skipped"] = budget.skipped
     if out_dir is not None and records:
