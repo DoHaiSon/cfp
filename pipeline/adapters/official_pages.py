@@ -525,6 +525,30 @@ def is_place(text, countries):
     return value
 
 
+def city_tail(text):
+    """The place name at the end of a phrase.
+
+    A place found in running text can carry the words before it
+    ("Transportation in Quy Nhon", "welcoming the community to Ho Chi Minh
+    City"). When the phrase has a lower-case word, only the run of words after
+    the last one is kept.
+
+    Parameters
+    ----------
+    text
+        First part of a place, before the country.
+
+    Returns
+    -------
+    The place name, or the text unchanged when it has no lower-case word.
+    """
+    words = text.split()
+    lower = [index for index, word in enumerate(words) if word[:1].islower()]
+    if not lower or lower[-1] == len(words) - 1:
+        return text
+    return " ".join(words[lower[-1] + 1:])
+
+
 def country_names(path=COUNTRY_ALIASES):
     """Folded country names known to the normalizer.
 
@@ -791,7 +815,9 @@ def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
         # full venue address keeps only its last two parts ("Da Nang City,
         # Vietnam"); the address as written goes to ``venue``.
         parts = [part.strip() for part in re.sub(r"\([^)]*\)", " ", place).split(",") if part.strip()]
-        result["location"] = ", ".join(parts[-2:]) if len(parts) > 2 else place
+        kept = parts[-2:] if len(parts) > 2 else parts
+        kept[0] = city_tail(kept[0])
+        result["location"] = ", ".join(kept)
         result["venue"] = place
         result["found"].append(how)
     return result

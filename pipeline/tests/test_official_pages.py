@@ -287,3 +287,11 @@ def test_request_cap_stops_the_run():
     official.run(client, date(2026, 12, 15), [], series, "2026-12-15T04:07:00Z", max_requests=2,
                  log=lambda line: None)
     assert len(client.log) == 2
+
+
+def test_city_tail_drops_leading_words():
+    from pipeline.adapters.official_pages import city_tail
+    assert city_tail("Transportation in Quy Nhon") == "Quy Nhon"
+    assert city_tail("We look forward to welcoming the community to Ho Chi Minh City") == "Ho Chi Minh City"
+    assert city_tail("Da Nang City") == "Da Nang City"
+    assert city_tail("VinUniversity") == "VinUniversity"
