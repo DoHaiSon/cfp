@@ -1,32 +1,36 @@
 /**
  * Start the site: load the data, build the views and keep them, the filters,
  * the search and the address bar in step.
+ *
+ * The page has a top bar (logo, search, theme), a calendar head (title,
+ * arrows, Today, Filters, Month or Year) and the calendar under it. On
+ * phones the month is a compact grid with the dates of the picked day under
+ * it, and Today, Filters and the view switch sit in a bar at the bottom.
  */
 import "./styles/main.css";
 import { createAgenda } from "./agenda.js";
 import { createCalendar } from "./calendar.js";
-import { calendarItems, exportMilestones, placeText } from "./calendar_items.js";
-import { mainParts, pressedView, shownView } from "./calendar_view.js";
+import { placeText } from "./calendar_items.js";
+import { mainParts, shownView } from "./calendar_view.js";
 import { loadAll, loadCatalog, rankSources } from "./data.js";
-import { createDetail, downloadText } from "./detail.js";
+import { createDayList } from "./day_list.js";
+import { createDetail } from "./detail.js";
 import { toEvents } from "./events.js";
-import {
-  UNKNOWN, UNRANKED, activeFilterCount, applyFilters, defaultFilters, rankBucket, rankFamily, rankIn, withKnownRankSource,
-} from "./filters.js";
-import { createFilterBar } from "./filters_ui.js";
+import { UNKNOWN, UNRANKED, applyFilters, defaultFilters, rankBucket, rankFamily, rankIn, withKnownRankSource } from "./filters.js";
+import { createFilters } from "./filters_ui.js";
 import { sheetRelease } from "./gestures.js";
-import { buildIcs } from "./ics.js";
 import { countryName, t, typeLabels } from "./i18n.js";
 import { shortName } from "./model.js";
-import { createMiniCalendar, createMonthGrid, formatDayWith } from "./month_grid.js";
-import { eventsByDay, localToday, nextSelection, sameMonth } from "./month_math.js";
+import { createMonthGrid, formatDayWith } from "./month_grid.js";
+import { eventsByDay, localToday, monthStart, nextSelection, sameMonth } from "./month_math.js";
+import { isPhone } from "./screen.js";
 import { createSearch } from "./search_ui.js";
-import { isPhone, saveSidebar, sidebarLayout, storedSidebar } from "./sidebar_state.js";
-import { createTable } from "./table.js";
 import { applyTheme, nextTheme, storedTheme } from "./theme.js";
 import { formatDay } from "./timefmt.js";
 import { daysUntil, jumpTarget, upcomingDeadlines } from "./upcoming.js";
 import { decodeState, encodeState } from "./url_state.js";
+import { addYears, yearOf } from "./year_math.js";
+import { createYearView } from "./year_view.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -42,95 +46,21 @@ function translatePage() {
   document.title = `${t("app.title")} · ${t("app.tagline")}`;
 }
 
-/** Wire the theme buttons: the one in the bar and the one in the drawer. */
+/** Wire the theme button of the bar. */
 function setupTheme() {
-  const buttons = document.querySelectorAll(".theme-toggle");
+  const button = $("theme-toggle");
   let theme = storedTheme(window.localStorage);
   const show = () => {
-    for (const button of buttons) {
-      const text = button.querySelector(".theme-row-text");
-      if (text) text.textContent = t("theme.row", { name: t(`theme.${theme}`) });
-      else {
-        button.setAttribute("aria-label", t("theme.label", { name: t(`theme.${theme}`) }));
-        button.title = t(`theme.${theme}`);
-      }
-    }
+    button.setAttribute("aria-label", t("theme.label", { name: t(`theme.${theme}`) }));
+    button.title = t(`theme.${theme}`);
   };
   applyTheme(theme, document.documentElement, window.localStorage);
   show();
-  for (const button of buttons) {
-    button.addEventListener("click", () => {
-      theme = nextTheme(theme);
-      applyTheme(theme, document.documentElement, window.localStorage);
-      show();
-    });
-  }
-}
-
-/**
- * Wire the menu button: it folds the sidebar on wide screens and opens it
- * as a drawer from the left on phones.
- *
- * Parameters
- * ----------
- * onResize
- *     Called after the sidebar was folded or shown beside the calendar.
- *
- * Returns
- * -------
- * An object with ``apply()``, to call when the window changes size, and
- * ``close()``, which closes the phone drawer.
- */
-function setupSidebar(onResize) {
-  const root = document.documentElement;
-  const sidebar = $("sidebar");
-  const toggle = $("menu-toggle");
-  const scrim = $("scrim");
-  let docked = storedSidebar(window.localStorage);
-  let sheetOpen = false;
-  let mode = "";
-
-  const apply = () => {
-    let layout = sidebarLayout(window.innerWidth, docked, sheetOpen);
-    // A drawer left open on a phone should not come back after a trip
-    // through the wide layout.
-    if (mode && layout.mode !== mode && sheetOpen) {
-      sheetOpen = false;
-      layout = sidebarLayout(window.innerWidth, docked, sheetOpen);
-    }
-    mode = layout.mode;
-    const sheet = layout.mode === "sheet";
-    root.classList.toggle("sidebar-collapsed", docked === "closed");
-    sidebar.classList.toggle("open", sheet && layout.visible);
-    scrim.hidden = !(sheet && layout.visible);
-    toggle.setAttribute("aria-expanded", String(layout.visible));
-  };
-
-  const setSheet = (open, focus = true) => {
-    sheetOpen = open;
-    apply();
-    if (!focus) return;
-    if (open) $("sidebar-close").focus();
-    else toggle.focus();
-  };
-
-  toggle.addEventListener("click", () => {
-    if (isPhone(window.innerWidth)) {
-      setSheet(!sheetOpen);
-      return;
-    }
-    docked = docked === "closed" ? "open" : "closed";
-    saveSidebar(window.localStorage, docked);
-    apply();
-    onResize();
+  button.addEventListener("click", () => {
+    theme = nextTheme(theme);
+    applyTheme(theme, document.documentElement, window.localStorage);
+    show();
   });
-  $("sidebar-close").addEventListener("click", () => setSheet(false));
-  scrim.addEventListener("click", () => setSheet(false));
-  sidebar.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && sheetOpen && isPhone(window.innerWidth)) setSheet(false);
-  });
-  apply();
-  return { apply, close: (focus = false) => sheetOpen && setSheet(false, focus) };
 }
 
 /**
@@ -174,62 +104,46 @@ function setupSheetDrag(panel, close) {
 }
 
 /**
- * Draw the upcoming deadlines of the sidebar.
+ * Rows of the next deadlines, listed in the search panel before anything
+ * is typed.
  *
  * Parameters
  * ----------
- * list
- *     The ``ol`` that takes the rows.
- * empty
- *     The note shown when there is no row.
  * rows
  *     Rows from ``upcomingDeadlines``.
- * onOpen
- *     Called with an edition and its day when a row is pressed.
+ * placeOf
+ *     Function from an edition to its place text.
+ *
+ * Returns
+ * -------
+ * Rows for the search panel.
  */
-function drawUpcoming(list, empty, rows, onOpen) {
+function upcomingRows(rows, placeOf) {
   const now = new Date();
-  list.replaceChildren();
-  empty.hidden = rows.length > 0;
-  for (const row of rows) {
-    const item = document.createElement("li");
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = `up-row ev-${row.type}`;
-    button.dataset.edition = row.edition.id;
-    const date = document.createElement("span");
-    date.className = "up-date";
-    const month = document.createElement("span");
-    month.className = "up-month";
-    month.textContent = formatDayWith(row.day, { month: "short" });
-    const day = document.createElement("span");
-    day.className = "up-day";
-    day.textContent = String(Number(row.day.slice(8)));
-    date.append(month, day);
-    const text = document.createElement("span");
-    text.className = "up-text";
-    const name = document.createElement("span");
-    name.className = "up-name";
-    name.textContent = shortName(row.edition);
-    const meta = document.createElement("span");
-    meta.className = "up-meta";
+  return rows.map((row) => {
     const left = daysUntil(row.at, now);
     const when = left === 0 ? t("upcoming.today") : left === 1 ? t("upcoming.tomorrow") : t("upcoming.in_days", { count: left });
-    meta.textContent = `${t(`type.${row.type}`)} · ${when}`;
-    text.append(name, meta);
-    button.append(date, text);
-    button.addEventListener("click", () => onOpen(row.edition, row.day, button));
-    item.append(button);
-    list.append(item);
-  }
+    return {
+      id: `upcoming:${row.edition.id}`,
+      kind: "upcoming",
+      edition: row.edition,
+      day: row.day,
+      type: row.type,
+      month: formatDayWith(row.day, { month: "short" }),
+      dayNumber: String(Number(row.day.slice(8))),
+      title: shortName(row.edition),
+      titleMarks: [],
+      name: "",
+      nameMarks: [],
+      when: `${t(`type.${row.type}`)} ${when}`,
+      place: placeOf(row.edition),
+    };
+  });
 }
 
 async function start() {
   translatePage();
   setupTheme();
-  // Set up the sidebar first, so the layout is right before the data comes.
-  let onSidebarResize = () => {};
-  const sidebar = setupSidebar(() => onSidebarResize());
   const status = $("status");
   status.textContent = t("app.loading");
 
@@ -249,7 +163,10 @@ async function start() {
     banner.hidden = false;
   }
   const updated = data.generatedAt ? formatDay(String(data.generatedAt).slice(0, 10)) : null;
-  if (updated) $("updated").textContent = ` · ${t("app.updated", { date: updated })}`;
+  if (updated) {
+    $("updated").textContent = t("app.updated", { date: updated });
+    $("updated").hidden = false;
+  }
 
   const sources = rankSources(data.rankings);
   const defaultRank = sources[0] ? sources[0].id : null;
@@ -261,8 +178,8 @@ async function start() {
   const searchable = applyFilters(data.editions, defaultFilters(defaultRank), { rankings: data.rankings });
 
   const sourceIds = sources.map((source) => source.id);
-  // A link may name a ranking that is not loaded. The bar cannot show it,
-  // so use the default one, or the bar and the results would disagree.
+  // A link may name a ranking that is not loaded. The panel cannot show it,
+  // so use the default one, or the panel and the calendar would disagree.
   const readUrl = () => {
     const next = decodeState(window.location.hash, defaultRank);
     return { ...next, filters: withKnownRankSource(next.filters, sourceIds, defaultRank) };
@@ -273,12 +190,12 @@ async function start() {
   let byDay = new Map();
   let writing = false;
   let today = localToday(new Date());
-  // The day picked in the phone grid or the mini calendar, and a day of the
-  // period the calendar shows.
+  // The day picked in the phone grid, and a day of the month or year shown.
   let selected = page.date || today;
   let shown = selected;
 
   const context = () => ({ rankings: data.rankings, rankSource: page.filters.rankSource, now: new Date() });
+  const view = () => shownView(page.view);
   const parts = () => mainParts(page.view, window.innerWidth);
 
   const writeUrl = () => {
@@ -291,8 +208,8 @@ async function start() {
   };
 
   /**
-   * Keep a day in the address, except a day of the current month, where
-   * the calendar opens anyway.
+   * Keep a day in the address, except one of the month or the year that
+   * opens anyway.
    *
    * Parameters
    * ----------
@@ -300,7 +217,8 @@ async function start() {
    *     Day as ``YYYY-MM-DD``.
    */
   const keepDate = (day) => {
-    page = { ...page, date: sameMonth(day, today) ? "" : day };
+    const current = view() === "year" ? yearOf(day) === yearOf(today) : sameMonth(day, today);
+    page = { ...page, date: current ? "" : day };
     writeUrl();
   };
 
@@ -322,7 +240,8 @@ async function start() {
     },
     findOpener(id) {
       const where = parts();
-      const root = where.table ? $("table-view") : where.phoneMonth ? $("agenda") : $("calendar");
+      if (where.year) return $("year-view").querySelector('td[tabindex="0"]') || $("main");
+      const root = where.phoneMonth ? $("agenda") : $("calendar");
       const hit = id ? root.querySelector(`[data-edition="${CSS.escape(id)}"]`) : null;
       if (hit && (hit.matches("button") || hit.hasAttribute("tabindex"))) return hit;
       return (hit && hit.querySelector("button")) || $("main");
@@ -332,6 +251,75 @@ async function start() {
   setupSheetDrag($("detail"), () => detail.close());
 
   const openEdition = (id, from) => detail.open(id, from);
+  const dayList = createDayList($("day-popover"), openEdition);
+
+  /** Name of the month or the year shown, in the calendar head. */
+  const drawTitle = () => {
+    $("range-title").textContent = view() === "year"
+      ? String(yearOf(shown))
+      : formatDayWith(monthStart(shown), { month: "long", year: "numeric" });
+  };
+
+  const phoneGrid = createMonthGrid($("phone-grid"), {
+    labelledBy: "range-title",
+    weeks: "auto",
+    selectOnFocus: true,
+    onPick: (day) => pickDay(day),
+    onLeave: (day) => pickDay(day),
+    onSwipe(direction) {
+      move(direction === "next" ? 1 : -1);
+      phoneGrid.slide(direction);
+    },
+  });
+  const agenda = createAgenda($("agenda"), openEdition);
+
+  const yearView = createYearView($("year-view"), {
+    onPickDay(day, cell) {
+      dayList.open(day, byDay.get(day) || [], cell);
+    },
+    onPickMonth(day) {
+      setView("month");
+      pickDay(sameMonth(day, today) ? today : day);
+      $("main").focus();
+    },
+    onSwipe(direction) {
+      move(direction === "next" ? 1 : -1);
+    },
+  });
+
+  /** Draw the parts drawn by the site itself: the phone month and the year. */
+  function drawDays() {
+    const where = parts();
+    if (where.phoneMonth) {
+      phoneGrid.render({ selected, today, byDay, month: shown });
+      agenda.render(selected, byDay.get(selected) || []);
+    }
+    if (where.year) yearView.render({ shown, today, byDay });
+  }
+
+  const calendar = createCalendar($("calendar"), {
+    date: page.date,
+    onEventClick: openEdition,
+    onDatesChange({ date }) {
+      today = localToday(new Date());
+      // In the year view the month calendar only follows along, hidden.
+      if (view() === "year") return;
+      shown = date;
+      selected = nextSelection(selected, date, today);
+      keepDate(selected);
+      drawTitle();
+      drawDays();
+    },
+  });
+  // The calendar fills its area, so measure it again when the area changes,
+  // for example when the banner or the row of filters shows.
+  if ("ResizeObserver" in window) {
+    let frame = 0;
+    new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => calendar.resize());
+    }).observe($("calendar"));
+  }
 
   /**
    * Select a day and move the calendar to it.
@@ -341,16 +329,17 @@ async function start() {
    * day
    *     Day as ``YYYY-MM-DD``.
    */
-  const pickDay = (day) => {
+  function pickDay(day) {
     selected = day;
-    if (!sameMonth(day, shown)) shown = day;
+    shown = day;
     calendar.gotoDate(day);
     keepDate(day);
+    drawTitle();
     drawDays();
-  };
+  }
 
   /**
-   * Show an edition: move the calendar to its next date and open it.
+   * Show an edition: move the calendar to a date of it and open it.
    *
    * Parameters
    * ----------
@@ -358,76 +347,48 @@ async function start() {
    *     Edition summary.
    * day
    *     Day to show, or empty to use the edition's next date.
-   * from
-   *     Element that gets the focus back when the details close, or null.
    */
-  const showEdition = (edition, day = "", from = null) => {
+  function showEdition(edition, day = "") {
     const target = day || (jumpTarget(edition, new Date()) || {}).day;
-    if (target && !parts().table) pickDay(target);
-    sidebar.close();
-    detail.open(edition.id, from);
-  };
-
-  const mini = createMiniCalendar($("mini-cal"), { onPick: pickDay });
-  const phoneGrid = createMonthGrid($("phone-grid"), {
-    variant: "phone",
-    labelledBy: "range-title",
-    weeks: "auto",
-    selectOnFocus: true,
-    onPick: pickDay,
-    onLeave: pickDay,
-    onSwipe(direction) {
-      if (direction === "next") calendar.next();
-      else calendar.prev();
-      phoneGrid.slide(direction);
-    },
-  });
-  const agenda = createAgenda($("agenda"), openEdition);
-
-  /** Draw the mini calendar, and the phone grid and agenda when shown. */
-  function drawDays() {
-    const state = { selected, today, byDay };
-    mini.sync({ ...state, shown });
-    if (!parts().phoneMonth) return;
-    phoneGrid.render({ ...state, month: shown });
-    agenda.render(selected, byDay.get(selected) || []);
+    if (target) pickDay(target);
+    detail.open(edition.id, null);
   }
 
-  const calendar = createCalendar($("calendar"), {
-    view: page.view === "table" ? "month" : page.view,
-    date: page.date,
-    onEventClick: openEdition,
-    onDatesChange({ title, date }) {
-      $("range-title").textContent = title;
-      today = localToday(new Date());
-      $("today-day").textContent = String(Number(today.slice(8)));
-      shown = date;
-      selected = nextSelection(selected, date, today);
-      // A week is kept by the calendar's own day, a month by the day picked
-      // in it, so a link opens on the same selection.
-      keepDate(shownView(page.view, window.innerWidth) === "week" ? date : selected);
+  /**
+   * Go to the next or the previous month or year.
+   *
+   * Parameters
+   * ----------
+   * step
+   *     1 for the next, -1 for the previous.
+   */
+  function move(step) {
+    if (view() === "year") {
+      dayList.close(false);
+      shown = addYears(shown, step);
+      selected = shown;
+      calendar.gotoDate(shown);
+      keepDate(shown);
+      drawTitle();
       drawDays();
-    },
-  });
-  onSidebarResize = () => calendar.resize();
-  // The calendar fills its area, so measure it again when the area changes,
-  // for example when the sidebar folds or the banner shows.
-  if ("ResizeObserver" in window) {
-    let frame = 0;
-    new ResizeObserver(() => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => calendar.resize());
-    }).observe($("calendar"));
+      return;
+    }
+    if (step > 0) calendar.next();
+    else calendar.prev();
   }
-  const table = createTable($("table-view"), openEdition);
 
-  const filterBar = createFilterBar($("filterbar"), $("filter-popover"), {
+  const filters = createFilters({
+    button: $("filter-button"),
+    badge: $("filter-badge"),
+    panel: $("filter-panel"),
+    chips: $("active-filters"),
+  }, {
     editions: data.editions,
     topics: data.topics,
     rankSources: sources,
     rankings: data.rankings,
-  }, (filters) => {
-    page = { ...page, filters };
+  }, (next) => {
+    page = { ...page, filters: next };
     refresh();
   });
 
@@ -443,6 +404,7 @@ async function start() {
     const bucket = rankBucket(rank, family);
     return bucket === UNKNOWN || bucket === UNRANKED ? null : bucket;
   };
+  const placeOf = (edition) => placeText(edition, countryName);
 
   const searchBox = createSearch({
     box: $("search-box"),
@@ -455,94 +417,76 @@ async function start() {
     editions: () => searchable,
     loadCatalog: () => loadCatalog(),
     rankOf: rankText,
-    placeOf: (edition) => placeText(edition, countryName),
-    sourceLabel: (id) => filterBar.sourceLabel(id),
+    placeOf,
+    sourceLabel: (id) => filters.sourceLabel(id),
     countFor: (query) => applyFilters(data.editions, { ...page.filters, q: query }, context()).length,
     currentQuery: () => page.filters.q,
+    suggestions: () => upcomingRows(upcomingDeadlines(filtered, new Date(), 6), placeOf),
     onApply(query) {
       page = { ...page, filters: { ...page.filters, q: query } };
-      filterBar.sync(page.filters);
+      filters.sync(page.filters);
       refresh();
     },
-    onChoose(edition) {
+    onChoose(edition, day) {
       // A choice shows that conference, so a text filter from before goes.
       if (page.filters.q) {
         page = { ...page, filters: { ...page.filters, q: "" } };
-        filterBar.sync(page.filters);
+        filters.sync(page.filters);
         refresh();
       }
-      showEdition(edition);
+      showEdition(edition, day);
     },
   });
 
-  const viewButtons = document.querySelectorAll("#view-switch [data-view], #drawer-views [data-view]");
+  const viewButtons = document.querySelectorAll("#view-switch [data-view]");
+
+  /**
+   * Switch between the month and the year.
+   *
+   * Parameters
+   * ----------
+   * next
+   *     ``month`` or ``year``.
+   */
+  function setView(next) {
+    page = { ...page, view: shownView(next) };
+    dayList.close(false);
+    showView();
+    keepDate(view() === "year" ? shown : selected);
+  }
 
   function showView() {
     const where = parts();
     $("calendar").hidden = !where.calendar;
     $("phone-month").hidden = !where.phoneMonth;
-    $("table-view").hidden = !where.table;
-    for (const id of ["nav-prev", "nav-today", "nav-next"]) $(id).disabled = where.table;
-    $("range-title").hidden = where.table;
-    document.body.dataset.view = shownView(page.view, window.innerWidth);
-    const pressed = pressedView(page.view, window.innerWidth);
+    $("year-view").hidden = !where.year;
+    document.body.dataset.view = view();
     for (const button of viewButtons) {
-      button.setAttribute("aria-pressed", String(button.dataset.view === pressed));
+      button.setAttribute("aria-pressed", String(button.dataset.view === view()));
     }
-    if (!where.table) calendar.setView(page.view);
+    if (where.calendar) calendar.resize();
+    drawTitle();
     drawDays();
   }
 
   function refresh() {
     filtered = applyFilters(data.editions, page.filters, context());
-    const events = toEvents(filtered, { labels, types: page.filters.types });
+    const events = toEvents(filtered, { labels, types: [] });
     byDay = eventsByDay(events);
     calendar.setEvents(events);
-    if (page.view === "table") table.render(filtered, context());
     drawDays();
-    drawUpcoming($("upcoming-list"), $("upcoming-empty"), upcomingDeadlines(filtered, new Date(), 6), showEdition);
-    const count = filtered.length;
-    $("result-count").textContent = count === 1 ? t("filter.results_one") : t("filter.results", { count: count.toLocaleString() });
-    $("clear-filters").hidden = activeFilterCount(page.filters) === 0;
-    $("export-ics").disabled = count === 0;
     searchBox.sync(page.filters.q);
     writeUrl();
   }
 
   for (const button of viewButtons) {
-    button.addEventListener("click", () => {
-      page = { ...page, view: button.dataset.view };
-      showView();
-      refresh();
-      // Back to the menu button, as the drawer closes over the new view.
-      if (button.closest("#drawer-views")) sidebar.close(true);
-    });
+    button.addEventListener("click", () => setView(button.dataset.view));
   }
-  $("nav-prev").addEventListener("click", () => calendar.prev());
-  $("nav-next").addEventListener("click", () => calendar.next());
+  $("nav-prev").addEventListener("click", () => move(-1));
+  $("nav-next").addEventListener("click", () => move(1));
   $("nav-today").addEventListener("click", () => {
     today = localToday(new Date());
-    selected = today;
-    shown = today;
-    calendar.today();
-    keepDate(today);
-    drawDays();
-  });
-  $("clear-filters").addEventListener("click", () => {
-    page = { ...page, filters: defaultFilters(defaultRank) };
-    filterBar.sync(page.filters);
-    refresh();
-    // The button hides itself, so give focus to the next control.
-    const next = $("export-ics");
-    (next.disabled ? $("main") : next).focus();
-  });
-  $("export-ics").addEventListener("click", () => {
-    const items = [];
-    for (const edition of filtered) {
-      const milestones = exportMilestones(edition, page.filters.types);
-      items.push(...calendarItems(edition, milestones, { labels, siteUrl: window.location.href, countryName }));
-    }
-    if (items.length) downloadText(buildIcs(items, { name: t("app.title") }), "cfp-tracker.ics");
+    pickDay(today);
   });
 
   // "/" focuses the search, as in many web apps.
@@ -556,12 +500,16 @@ async function start() {
   });
 
   let resizeTimer = null;
+  let wasPhone = isPhone(window.innerWidth);
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      sidebar.apply();
+      // Only a change of layout needs the views drawn again.
+      if (isPhone(window.innerWidth) !== wasPhone) {
+        wasPhone = isPhone(window.innerWidth);
+        showView();
+      }
       calendar.resize();
-      showView();
     }, 150);
   });
 
@@ -570,18 +518,20 @@ async function start() {
     const next = readUrl();
     const viewChanged = next.view !== page.view;
     page = { ...next, date: next.date || page.date };
-    filterBar.sync(page.filters);
+    filters.sync(page.filters);
     if (next.date) {
       selected = next.date;
+      shown = next.date;
       calendar.gotoDate(next.date);
     }
     if (viewChanged) showView();
+    else drawTitle();
     refresh();
     if (next.edition && next.edition !== detail.currentId()) detail.open(next.edition);
     if (!next.edition && detail.isOpen()) detail.close();
   });
 
-  filterBar.sync(page.filters);
+  filters.sync(page.filters);
   showView();
   refresh();
   if (page.edition) detail.open(page.edition);

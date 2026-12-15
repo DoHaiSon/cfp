@@ -1,72 +1,27 @@
 /**
- * Which view to draw for a site view and a screen width. Pure functions,
- * no DOM.
+ * The two views of the site, month and year, and which parts of the main
+ * area each one draws. Pure functions, no DOM.
  */
-import { isPhone } from "./sidebar_state.js";
+import { isPhone } from "./screen.js";
 
-/** FullCalendar view name for each calendar view of the site. */
-export const FC_VIEWS = { month: "dayGridMonth", week: "dayGridWeek", list: "listMonth" };
-
-/** Views offered on a phone. The week has no room there. */
-export const PHONE_VIEWS = ["month", "list", "table"];
+/** Views the site offers. The month is the default. */
+export const VIEWS = ["month", "year"];
 
 /**
- * Site view that is drawn.
+ * View to draw for a view named in a link or by a button.
  *
  * Parameters
  * ----------
  * view
- *     Site view asked for, as in the address.
- * width
- *     Width of the window in CSS pixels.
+ *     View asked for, such as ``year``. Views the site no longer has, such
+ *     as ``week``, ``list`` and ``table``, and unknown text give the month.
  *
  * Returns
  * -------
- * The view itself, or ``month`` for the week on a phone and for an unknown
- * view.
+ * ``month`` or ``year``.
  */
-export function shownView(view, width) {
-  if (!["month", "week", "list", "table"].includes(view)) return "month";
-  if (isPhone(width) && !PHONE_VIEWS.includes(view)) return "month";
-  return view;
-}
-
-/**
- * FullCalendar view for a site view.
- *
- * Parameters
- * ----------
- * view
- *     Site view: ``month``, ``week``, ``list`` or ``table``.
- * width
- *     Width of the window in CSS pixels.
- *
- * Returns
- * -------
- * The FullCalendar view name. The table and unknown views keep the month,
- * so the calendar is ready when the user comes back to it. Phones show the
- * week as a month.
- */
-export function fcViewFor(view, width = Infinity) {
-  return FC_VIEWS[shownView(view, width)] || FC_VIEWS.month;
-}
-
-/**
- * Site view whose button shows as pressed.
- *
- * Parameters
- * ----------
- * view
- *     Site view: ``month``, ``week``, ``list`` or ``table``.
- * width
- *     Width of the window in CSS pixels.
- *
- * Returns
- * -------
- * The view that is drawn, see ``shownView``.
- */
-export function pressedView(view, width) {
-  return shownView(view, width);
+export function shownView(view) {
+  return VIEWS.includes(view) ? view : "month";
 }
 
 /**
@@ -75,17 +30,18 @@ export function pressedView(view, width) {
  * Parameters
  * ----------
  * view
- *     Site view asked for.
+ *     View asked for.
  * width
  *     Width of the window in CSS pixels.
  *
  * Returns
  * -------
- * An object with ``calendar`` (FullCalendar shown), ``phoneMonth`` (the
- * phone month grid and the day agenda shown) and ``table``.
+ * An object with ``calendar`` (the FullCalendar month grid of wide
+ * screens), ``phoneMonth`` (the phone month grid with the agenda of the
+ * picked day) and ``year`` (the twelve month overview).
  */
 export function mainParts(view, width) {
-  const shown = shownView(view, width);
-  const phoneMonth = shown === "month" && isPhone(width);
-  return { calendar: shown !== "table" && !phoneMonth, phoneMonth, table: shown === "table" };
+  const shown = shownView(view);
+  const phone = isPhone(width);
+  return { calendar: shown === "month" && !phone, phoneMonth: shown === "month" && phone, year: shown === "year" };
 }

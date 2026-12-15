@@ -1,9 +1,8 @@
 /**
  * Light, dark or system theme.
  *
- * The choice is kept in ``localStorage`` under ``cfp.theme``. Besides it the
- * site stores only whether the sidebar is folded, see sidebar_state.js.
- * "system" removes the attribute so the
+ * The choice is kept in ``localStorage`` under ``cfp.theme``, the only
+ * thing the site stores. "system" removes the attribute so the
  * ``prefers-color-scheme`` rules in the CSS apply and follow the device.
  */
 

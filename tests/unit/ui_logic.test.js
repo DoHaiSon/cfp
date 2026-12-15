@@ -3,37 +3,28 @@ import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import en from "../../web/locales/en.json";
 import { calendarItems, exportMilestones } from "../../web/src/calendar_items.js";
-import { fcViewFor, mainParts, pressedView, shownView } from "../../web/src/calendar_view.js";
+import { VIEWS, mainParts, shownView } from "../../web/src/calendar_view.js";
 import { defaultFilters, withKnownRankSource } from "../../web/src/filters.js";
 import { MILESTONE_TYPES, sourceName } from "../../web/src/model.js";
 import { edition } from "./helpers.js";
 
 describe("view switch", () => {
-  it("shows the month by default on every screen size", () => {
-    for (const width of [320, 390, 768, 1024, 1440]) {
-      expect(shownView("month", width)).toBe("month");
-      expect(fcViewFor("month", width)).toBe("dayGridMonth");
-      expect(shownView("nope", width)).toBe("month");
-    }
+  it("offers only the month and the year", () => {
+    expect(VIEWS).toEqual(["month", "year"]);
+    expect(shownView("year")).toBe("year");
+    expect(shownView("month")).toBe("month");
   });
 
-  it("keeps list and table on a phone and shows the week as a month there", () => {
-    expect(pressedView("week", 1200)).toBe("week");
-    expect(pressedView("week", 768)).toBe("month");
-    expect(pressedView("list", 390)).toBe("list");
-    expect(pressedView("table", 390)).toBe("table");
-    expect(fcViewFor("week", 390)).toBe("dayGridMonth");
-    expect(fcViewFor("week", 1200)).toBe("dayGridWeek");
-    expect(fcViewFor("list", 390)).toBe("listMonth");
-    expect(fcViewFor("table", 1200)).toBe("dayGridMonth");
+  it("opens the month for the week, list and table views that are gone", () => {
+    for (const view of ["week", "list", "table", "nope", "", undefined]) expect(shownView(view)).toBe("month");
   });
 
   it("puts the phone month grid in place of the calendar only on phones", () => {
-    expect(mainParts("month", 390)).toEqual({ calendar: false, phoneMonth: true, table: false });
-    expect(mainParts("month", 769)).toEqual({ calendar: true, phoneMonth: false, table: false });
-    expect(mainParts("list", 390)).toEqual({ calendar: true, phoneMonth: false, table: false });
-    expect(mainParts("table", 390)).toEqual({ calendar: false, phoneMonth: false, table: true });
-    expect(mainParts("week", 390)).toEqual({ calendar: false, phoneMonth: true, table: false });
+    expect(mainParts("month", 390)).toEqual({ calendar: false, phoneMonth: true, year: false });
+    expect(mainParts("month", 769)).toEqual({ calendar: true, phoneMonth: false, year: false });
+    expect(mainParts("year", 390)).toEqual({ calendar: false, phoneMonth: false, year: true });
+    expect(mainParts("year", 1440)).toEqual({ calendar: false, phoneMonth: false, year: true });
+    expect(mainParts("table", 1440)).toEqual({ calendar: true, phoneMonth: false, year: false });
   });
 });
 

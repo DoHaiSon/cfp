@@ -1,27 +1,26 @@
 /**
- * The chips of the filter bar: which filter keys each one holds, what its
- * label says and how it is cleared. Pure functions, no DOM.
+ * The filters the page offers and the removable chips that show the active
+ * ones: which filter keys each holds, what its chip says and how it is
+ * cleared. Pure functions, no DOM.
  */
 import { defaultFilters } from "./filters.js";
 import { t } from "./i18n.js";
 
-/** Chips in the order of the bar, with the filter keys each one sets. */
+/** Filters in the order of the filter panel, with the keys each one sets. */
 export const FILTER_CHIPS = [
+  { id: "open", keys: ["open"] },
   { id: "rank", keys: ["ranks"] },
   { id: "topic", keys: ["topics"] },
-  { id: "place", keys: ["continents", "countries"] },
-  { id: "kind", keys: ["kinds", "publishers"] },
-  { id: "status", keys: ["open", "extended", "hideFlagged", "from", "to"] },
-  { id: "types", keys: ["types"] },
+  { id: "country", keys: ["countries"] },
 ];
 
 /**
- * Values a chip has chosen, as short labels.
+ * Values a filter has chosen, as short labels.
  *
  * Parameters
  * ----------
  * id
- *     Chip id from ``FILTER_CHIPS``.
+ *     Filter id from ``FILTER_CHIPS``.
  * state
  *     Filter state.
  * labelOf
@@ -29,31 +28,24 @@ export const FILTER_CHIPS = [
  *
  * Returns
  * -------
- * A list of labels, empty when the chip filters nothing.
+ * A list of labels, empty when the filter is off.
  */
 export function chipValues(id, state, labelOf = (key, value) => value) {
   const chip = FILTER_CHIPS.find((item) => item.id === id);
   if (!chip) return [];
-  if (id === "status") {
-    const values = [];
-    if (state.open) values.push(t("chip.status_open"));
-    if (state.extended) values.push(t("chip.status_extended"));
-    if (!state.hideFlagged) values.push(t("chip.status_flagged"));
-    if (state.from || state.to) values.push(t("chip.status_period"));
-    return values;
-  }
+  if (id === "open") return state.open ? [t("chip.open")] : [];
   const values = [];
   for (const key of chip.keys) for (const value of state[key] || []) values.push(labelOf(key, value));
   return values;
 }
 
 /**
- * Text of a chip.
+ * Text of the chip of an active filter.
  *
  * Parameters
  * ----------
  * id
- *     Chip id.
+ *     Filter id.
  * state
  *     Filter state.
  * labelOf
@@ -61,31 +53,48 @@ export function chipValues(id, state, labelOf = (key, value) => value) {
  *
  * Returns
  * -------
- * ``{ label, active, count }``. The label is the chip name alone when
- * nothing is chosen, "Rank: A*, A" for one or two values and "Place · 3"
- * for more.
+ * ``{ label, active, count }``. The label is the filter name alone when
+ * nothing is chosen, "Rank: A*, A" for one or two values and
+ * "Country · 3" for more. The switch reads as its own short name.
  */
 export function chipSummary(id, state, labelOf) {
   const name = t(`chip.${id}`);
   const values = chipValues(id, state, labelOf);
   if (!values.length) return { label: name, active: false, count: 0 };
+  if (id === "open") return { label: values[0], active: true, count: 1 };
   const label = values.length <= 2 ? `${name}: ${values.join(", ")}` : `${name} · ${values.length}`;
   return { label, active: true, count: values.length };
 }
 
 /**
- * Filter state with one chip set back to its default.
+ * Ids of the filters that are on.
  *
  * Parameters
  * ----------
- * id
- *     Chip id.
  * state
  *     Filter state.
  *
  * Returns
  * -------
- * A new state. The ranking source is kept.
+ * Ids from ``FILTER_CHIPS``, in their order. The search text is not one.
+ */
+export function activeChips(state) {
+  return FILTER_CHIPS.filter(({ id }) => chipValues(id, state).length > 0).map(({ id }) => id);
+}
+
+/**
+ * Filter state with one filter set back to its default.
+ *
+ * Parameters
+ * ----------
+ * id
+ *     Filter id.
+ * state
+ *     Filter state.
+ *
+ * Returns
+ * -------
+ * A new state. The ranking table is kept.
  */
 export function clearChip(id, state) {
   const chip = FILTER_CHIPS.find((item) => item.id === id);
@@ -97,32 +106,17 @@ export function clearChip(id, state) {
 }
 
 /**
- * New list of milestone types to show after one is switched.
- *
- * An empty list shows every type, so switching one off from there keeps all
- * the others, and switching the last one back on empties the list again.
+ * Filter state with every filter off, the search text included.
  *
  * Parameters
  * ----------
- * types
- *     Types shown now, empty for all.
- * all
- *     Every type.
- * type
- *     Type switched.
- * shown
- *     Whether it should be shown.
+ * state
+ *     Filter state.
  *
  * Returns
  * -------
- * The new list. The last shown type stays shown.
+ * The default state on the same ranking table.
  */
-export function toggleType(types, all, type, shown) {
-  const set = new Set(types && types.length ? types : all);
-  if (shown) set.add(type);
-  else set.delete(type);
-  // Something must stay on the calendar, so the last type cannot go.
-  if (!set.size) return [type];
-  if (all.every((item) => set.has(item))) return [];
-  return all.filter((item) => set.has(item));
+export function clearAll(state) {
+  return defaultFilters(state.rankSource);
 }

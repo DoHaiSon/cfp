@@ -1,11 +1,11 @@
 /**
- * Month grids drawn by the site itself: the mini calendar in the sidebar and
- * the month of the phone layout. Both are ARIA grids with one focusable day
- * that the arrow keys move. The day arithmetic is in month_math.js.
+ * The month grid of the phone layout, drawn by the site itself: an ARIA
+ * grid with one focusable day that the arrow keys move. The day arithmetic
+ * is in month_math.js.
  */
 import { swipeDecision } from "./gestures.js";
 import { lang, t } from "./i18n.js";
-import { dayMarks, monthMatrix, monthStart, moveDay, sameMonth, addMonths } from "./month_math.js";
+import { dayMarks, monthMatrix, monthStart, moveDay, sameMonth } from "./month_math.js";
 
 /** Day the week starts on, as in the main calendar. */
 const FIRST_DAY = 1;
@@ -59,7 +59,7 @@ export function formatDayWith(day, options) {
  * -------
  * Text such as "Tuesday, March 9, 2027, 4 events".
  */
-function dayLabel(day, count) {
+export function dayLabel(day, count) {
   const name = formatDayWith(day, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
   if (!count) return name;
   return `${name}, ${count === 1 ? t("calendar.events_one") : t("calendar.events", { count })}`;
@@ -73,7 +73,7 @@ function dayLabel(day, count) {
  * container
  *     Element to draw into.
  * options
- *     Object with ``variant`` (``"mini"`` or ``"phone"``), ``labelledBy``
+ *     Object with ``labelledBy``
  *     (id of the element that names the grid), ``weeks`` (6 or ``"auto"``),
  *     ``selectOnFocus`` (the arrow keys also pick the day), ``onPick(day)``,
  *     ``onLeave(day)``, called when the keys move to a day of another month,
@@ -86,9 +86,8 @@ function dayLabel(day, count) {
  * to its events), ``focus(day)`` and ``slide(direction)``.
  */
 export function createMonthGrid(container, options) {
-  const variant = options.variant || "mini";
   const table = document.createElement("table");
-  table.className = `mgrid mgrid-${variant}`;
+  table.className = "mgrid mgrid-phone";
   table.setAttribute("role", "grid");
   if (options.labelledBy) table.setAttribute("aria-labelledby", options.labelledBy);
   container.append(table);
@@ -146,32 +145,23 @@ export function createMonthGrid(container, options) {
         number.setAttribute("aria-hidden", "true");
         number.textContent = String(Number(day.slice(8)));
         td.append(number);
-        if (variant === "mini") {
-          if (list.length) {
-            const dot = document.createElement("span");
-            dot.className = "mg-dot";
-            dot.setAttribute("aria-hidden", "true");
-            td.append(dot);
-          }
-        } else {
-          const marks = document.createElement("span");
-          marks.className = "mg-marks";
-          marks.setAttribute("aria-hidden", "true");
-          const { types, more } = dayMarks(list, 3);
-          for (const type of types) {
-            const bar = document.createElement("span");
-            bar.className = "mg-bar";
-            bar.style.setProperty("--ev", `var(--c-${type})`);
-            marks.append(bar);
-          }
-          if (more) {
-            const extra = document.createElement("span");
-            extra.className = "mg-more";
-            extra.textContent = `+${more}`;
-            marks.append(extra);
-          }
-          td.append(marks);
+        const marks = document.createElement("span");
+        marks.className = "mg-marks";
+        marks.setAttribute("aria-hidden", "true");
+        const { types, more } = dayMarks(list, 3);
+        for (const type of types) {
+          const bar = document.createElement("span");
+          bar.className = "mg-bar";
+          bar.style.setProperty("--ev", `var(--c-${type})`);
+          marks.append(bar);
         }
+        if (more) {
+          const extra = document.createElement("span");
+          extra.className = "mg-more";
+          extra.textContent = `+${more}`;
+          marks.append(extra);
+        }
+        td.append(marks);
       }
     }
     if (hadFocus) cell(focusDay)?.focus();
@@ -244,80 +234,4 @@ export function createMonthGrid(container, options) {
   }
 
   return { render, focus, slide };
-}
-
-/**
- * Create the mini calendar of the sidebar, with its own month buttons.
- *
- * Parameters
- * ----------
- * container
- *     Element to draw into.
- * options
- *     Object with ``onPick(day)``.
- *
- * Returns
- * -------
- * An object with ``sync(state)``, where state has ``shown`` (a day of the
- * month the main calendar shows), ``selected``, ``today`` and ``byDay``.
- */
-export function createMiniCalendar(container, options) {
-  container.replaceChildren();
-  container.classList.add("mini");
-  const head = document.createElement("div");
-  head.className = "mini-head";
-  const title = document.createElement("h2");
-  title.className = "mini-title";
-  title.id = "mini-title";
-  title.setAttribute("aria-live", "polite");
-  const button = (label, path, step) => {
-    const element = document.createElement("button");
-    element.type = "button";
-    element.className = "btn icon plain";
-    element.setAttribute("aria-label", label);
-    element.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}" /></svg>`;
-    element.addEventListener("click", () => {
-      month = addMonths(month, step);
-      draw();
-    });
-    return element;
-  };
-  head.append(
-    title,
-    button(t("mini.prev"), "M15 6l-6 6 6 6", -1),
-    button(t("mini.next"), "M9 6l6 6-6 6", 1),
-  );
-  container.append(head);
-  const gridHost = document.createElement("div");
-  container.append(gridHost);
-
-  let month = "";
-  let lastShown = "";
-  let state = null;
-  const grid = createMonthGrid(gridHost, {
-    variant: "mini",
-    labelledBy: title.id,
-    weeks: 6,
-    onPick: (day) => options.onPick(day),
-    onLeave(day) {
-      month = monthStart(day);
-      draw();
-    },
-  });
-
-  function draw() {
-    title.textContent = formatDayWith(month, { month: "long", year: "numeric" });
-    grid.render({ ...state, month });
-  }
-
-  return {
-    sync(next) {
-      state = next;
-      // Follow the main calendar when it moves, but keep a month the user
-      // browsed to while only the filters change.
-      if (!month || monthStart(next.shown) !== lastShown) month = monthStart(next.shown);
-      lastShown = monthStart(next.shown);
-      draw();
-    },
-  };
 }

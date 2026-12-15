@@ -2,7 +2,9 @@
  * The search field and its results panel, in the style of Spotlight.
  *
  * Typing shows the best conferences at once, under the field on wide
- * screens and as a full screen sheet on phones. Arrow keys move through the
+ * screens and as a full screen sheet on phones. Before anything is typed,
+ * the panel lists the next deadlines, so the field is also the way to see
+ * what is coming. Arrow keys move through the
  * rows, Enter opens one, and Enter on the field itself filters the calendar
  * by the text. The list of known conferences from the ranking tables is
  * loaded the first time the field gets focus, not with the page.
@@ -75,8 +77,10 @@ const SEARCH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11"
  *     known conference list. ``rankOf(edition)``, ``placeOf(edition)`` and
  *     ``sourceLabel(id)``: text for the rows. ``countFor(query)``: how many
  *     editions the calendar would keep. ``currentQuery()``: the query that
- *     filters the calendar now. ``onChoose(edition)`` and
- *     ``onApply(query)``.
+ *     filters the calendar now. ``suggestions()``: rows to list before
+ *     anything is typed, each with ``kind``, ``edition``, ``day``,
+ *     ``title``, ``name`` and ``when``. ``onChoose(edition, day)``, where
+ *     day is empty for a search result, and ``onApply(query)``.
  *
  * Returns
  * -------
@@ -148,6 +152,12 @@ export function createSearch(parts, options) {
     element.setAttribute("role", "option");
     element.setAttribute("aria-selected", "false");
     if (row.disabled) element.setAttribute("aria-disabled", "true");
+    if (row.kind === "upcoming") {
+      const date = make("span", "sr-date");
+      date.style.setProperty("--ev", `var(--c-${row.type})`);
+      date.append(make("span", "sr-date-month", row.month), make("span", "sr-date-day", row.dayNumber));
+      element.append(date);
+    }
     if (row.kind === "all") {
       const icon = make("span", "sr-icon");
       icon.innerHTML = SEARCH_ICON;
@@ -176,19 +186,24 @@ export function createSearch(parts, options) {
   function render() {
     const query = input.value.trim();
     if (!query) {
-      setOpen(false);
-      return;
+      const rows = options.suggestions ? options.suggestions() : [];
+      if (!rows.length) {
+        setOpen(false);
+        return;
+      }
+      view = { groups: [{ id: "upcoming", title: t("upcoming.title"), rows }], rows, empty: false };
+    } else {
+      if (!index) buildIndex();
+      const results = search(index, query, { limit: 8, now: new Date() });
+      view = resultView(results, {
+        query,
+        now: new Date(),
+        rankOf: options.rankOf,
+        placeOf: options.placeOf,
+        sourceLabel: options.sourceLabel,
+        matchCount: options.countFor(query),
+      });
     }
-    if (!index) buildIndex();
-    const results = search(index, query, { limit: 8, now: new Date() });
-    view = resultView(results, {
-      query,
-      now: new Date(),
-      rankOf: options.rankOf,
-      placeOf: options.placeOf,
-      sourceLabel: options.sourceLabel,
-      matchCount: options.countFor(query),
-    });
     panel.replaceChildren();
     let number = 0;
     const choosable = new Map();
@@ -244,7 +259,7 @@ export function createSearch(parts, options) {
     input.value = "";
     updateClear();
     close();
-    options.onChoose(row.edition);
+    options.onChoose(row.edition, row.kind === "upcoming" ? row.day : "");
   }
 
   function close() {
@@ -262,7 +277,7 @@ export function createSearch(parts, options) {
 
   input.addEventListener("focus", () => {
     loadCatalog();
-    if (input.value.trim() && !open) render();
+    if (!open) render();
   });
   input.addEventListener("input", () => {
     updateClear();
@@ -296,7 +311,7 @@ export function createSearch(parts, options) {
       return;
     }
     if (!open) {
-      if (event.key === "ArrowDown" && input.value.trim()) {
+      if (event.key === "ArrowDown") {
         event.preventDefault();
         render();
       }

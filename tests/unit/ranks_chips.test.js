@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { FILTER_CHIPS, chipSummary, clearChip, toggleType } from "../../web/src/filter_chips.js";
+import { FILTER_CHIPS, activeChips, chipSummary, clearAll, clearChip } from "../../web/src/filter_chips.js";
 import {
   UNKNOWN, UNRANKED, applyFilters, compareRanks, defaultFilters, rankBucket, rankFamily, rankValues, usesLetterScale,
 } from "../../web/src/filters.js";
-import { MILESTONE_TYPES } from "../../web/src/model.js";
 import { dateSummary, daysUntil, jumpTarget, upcomingDeadlines } from "../../web/src/upcoming.js";
 import { localDay } from "../../web/src/events.js";
 import { edition } from "./helpers.js";
@@ -86,39 +85,38 @@ describe("rankValues", () => {
 describe("filter chips", () => {
   const labelOf = (key, value) => `${key}:${value}`;
 
+  it("offers only the switch, rank, topic and country", () => {
+    expect(FILTER_CHIPS.map((chip) => chip.id)).toEqual(["open", "rank", "topic", "country"]);
+  });
+
   it("names the chip alone when nothing is chosen", () => {
     expect(chipSummary("topic", defaultFilters("ICORE2026"), labelOf)).toEqual({ label: "Topic", active: false, count: 0 });
-    expect(chipSummary("status", defaultFilters("ICORE2026"), labelOf).active).toBe(false);
+    expect(chipSummary("open", defaultFilters("ICORE2026"), labelOf).active).toBe(false);
+    expect(activeChips(defaultFilters("ICORE2026"))).toEqual([]);
   });
 
   it("lists up to two values, then counts them", () => {
     const state = { ...defaultFilters("ICORE2026"), ranks: ["A*", "A"] };
     expect(chipSummary("rank", state, labelOf).label).toBe("Rank: ranks:A*, ranks:A");
-    const place = { ...defaultFilters("ICORE2026"), continents: ["EU"], countries: ["VN", "JP"] };
-    expect(chipSummary("place", place, labelOf)).toEqual({ label: "Place · 3", active: true, count: 3 });
+    const place = { ...defaultFilters("ICORE2026"), countries: ["VN", "JP", "FR"] };
+    expect(chipSummary("country", place, labelOf)).toEqual({ label: "Country · 3", active: true, count: 3 });
   });
 
-  it("describes the status switches", () => {
-    const state = { ...defaultFilters("ICORE2026"), open: true, hideFlagged: false, from: "2027-01-01" };
-    expect(chipSummary("status", state, labelOf).label).toBe("Status · 3");
-    expect(chipSummary("status", { ...defaultFilters(null), open: true }, labelOf).label).toBe("Status: Open");
+  it("names the switch by itself", () => {
+    expect(chipSummary("open", { ...defaultFilters(null), open: true }, labelOf)).toEqual({ label: "Accepting papers", active: true, count: 1 });
   });
 
-  it("clears only the keys of one chip and keeps the ranking table", () => {
-    const state = { ...defaultFilters("Qualis2012"), ranks: ["A1"], topics: ["ml"], open: true, from: "2027-01-01" };
+  it("lists the filters that are on, without the search text", () => {
+    const state = { ...defaultFilters("ICORE2026"), q: "icassp", topics: ["ml"], open: true };
+    expect(activeChips(state)).toEqual(["open", "topic"]);
+  });
+
+  it("clears one filter or all and keeps the ranking table", () => {
+    const state = { ...defaultFilters("Qualis2012"), q: "x", ranks: ["A1"], topics: ["ml"], open: true };
     expect(clearChip("rank", state)).toEqual({ ...state, ranks: [] });
-    expect(clearChip("status", state)).toEqual({ ...state, open: false, from: "" });
+    expect(clearChip("open", state)).toEqual({ ...state, open: false });
     expect(clearChip("nope", state)).toBe(state);
-    expect(FILTER_CHIPS.map((chip) => chip.id)).toEqual(["rank", "topic", "place", "kind", "status", "types"]);
-  });
-
-  it("toggles milestone types, with an empty list meaning all", () => {
-    const all = MILESTONE_TYPES;
-    const without = toggleType([], all, "rebuttal", false);
-    expect(without).toEqual(all.filter((type) => type !== "rebuttal"));
-    expect(toggleType(without, all, "rebuttal", true)).toEqual([]);
-    expect(toggleType(["submission"], all, "submission", false)).toEqual(["submission"]);
-    expect(toggleType(["submission"], all, "conference", true)).toEqual(all.filter((type) => ["submission", "conference"].includes(type)));
+    expect(clearAll(state)).toEqual(defaultFilters("Qualis2012"));
   });
 });
 

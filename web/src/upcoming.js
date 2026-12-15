@@ -5,7 +5,7 @@
 import { localDay } from "./events.js";
 import { milestoneType, milestonesOf, submissionDates } from "./model.js";
 
-/** Milestone types listed as deadlines in the sidebar. */
+/** Milestone types listed as the next deadlines in the search panel. */
 export const DEADLINE_TYPES = ["abstract", "submission"];
 
 /**
