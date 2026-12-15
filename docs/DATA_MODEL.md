@@ -89,6 +89,26 @@ plan section 3.1: `series_id`, `name`, `kind`, `parent_id`, `country`,
   are plain values here and full `{value, status, method}` objects in the
   detail file.
 - `country.value` is an ISO 3166-1 alpha-2 code or `ONLINE`.
+- `rank_latest` is `{source, rank, match}`: the rank of the series in the
+  newest ranking table that gives a verdict on it, and `source` names that
+  table. The tables marked `latest: true` in
+  `data/taxonomy/ranking_sources.yaml` are walked in file order, newest first.
+  A matched row whose label is not a verdict on quality (`Multiconference`,
+  `TBR`) is passed over for the next older table, so ICASSP, listed as
+  `Multiconference` in ICORE 2026, gets `{source: CORE2023, rank: B}`. When no
+  table has a verdict, the newest matched table is kept with its label. When
+  no table matched, `rank` is `null` and `source` is the newest loaded table.
+- Rank labels are folded to one spelling by pattern when the tables are read
+  (`normalize_rank` in `pipeline/normalize/ranking.py`), in `rank_latest` and
+  in `rankings` alike: `A*`, `A`, `B`, `C` (a note such as
+  `B (needs review)` is dropped); `National` for anything starting with
+  "national" (`National: China`, `National:China`, `National(Spain)`,
+  `National/Regional`; the country is dropped); `Regional` for anything
+  starting with "regional" (`Regional - Baltic`); `Australasian` with or
+  without its letter (`Australasian B`); `Unranked` for "unranked" with any
+  reason (`unranked: merged`); `TBR` for `TBR`, `NEW` and `unranked: NEW`;
+  `Journal Published`; `Multiconference` (also `Multi-conference`). Labels of
+  other schemes, such as Qualis `A1` or CORE 2008 `L`, are kept as written.
 
 ### `editions/<id>.json`
 
