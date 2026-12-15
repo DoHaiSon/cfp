@@ -1,5 +1,5 @@
 /**
- * Theme, narrow screens and the table view.
+ * Theme, the Month and Year switch, the year overview and old links.
  */
 import { expect, test } from "@playwright/test";
 import { SAMPLE_MONTH, openSite, waitReady } from "./helpers.js";
@@ -35,65 +35,111 @@ test("theme button cycles system, light, dark and the choice survives a reload",
   expect(await stored()).toBeNull();
 });
 
-test.describe("narrow screen", () => {
-  test.use({ viewport: { width: 390, height: 844 } });
+test("only Month and Year are offered", async ({ page }) => {
+  await openSite(page, `date=${SAMPLE_MONTH}`);
+  const views = page.getByRole("group", { name: "View", exact: true }).getByRole("button");
+  await expect(views).toHaveText(["Month", "Year"]);
+  await expect(page.getByRole("button", { name: "Month", exact: true })).toHaveAttribute("aria-pressed", "true");
+});
 
-  test("a 390 px wide screen shows the month grid, not the list", async ({ page }) => {
+test.describe("year view", () => {
+  test("Year shows twelve small months with marked days", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
-    await expect(page.locator("#phone-grid [role=grid]")).toBeVisible();
-    await expect(page.locator("#calendar .fc-listMonth-view")).toHaveCount(0);
-    await expect(page.locator('#view-switch [data-view="month"]')).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator('#view-switch [data-view="week"]')).toBeHidden();
-    await expect(page.locator("#menu-toggle")).toBeVisible();
+    await page.getByRole("button", { name: "Year", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Year", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await expect(page).toHaveURL(/view=year/);
+    await expect(page.locator("#range-title")).toHaveText("2027");
+    const year = page.getByRole("region", { name: "Year overview" });
+    await expect(year).toBeVisible();
+    await expect(page.locator("#calendar")).toBeHidden();
+    await expect(year.getByRole("grid")).toHaveCount(12);
+    await expect(year.getByRole("button", { name: "Open January 2027" })).toBeVisible();
+    await expect(year.getByRole("button", { name: "Open December 2027" })).toBeAttached();
+    // Deadlines show as dots and conference days as a band.
+    await expect(year.locator('[data-day="2027-03-08"] .yd-dot').first()).toBeVisible();
+    await expect(year.locator('[data-day="2027-03-15"]')).toHaveClass(/yd-conf/);
+    await expect(year.locator('[data-day="2027-03-03"]')).not.toHaveClass(/yd-has/);
   });
 
-  test("the list view is in the menu drawer", async ({ page }) => {
-    await openSite(page, `date=${SAMPLE_MONTH}`);
-    await page.getByRole("button", { name: "Main menu" }).click();
-    const drawer = page.locator("#sidebar");
-    await expect(drawer).toHaveClass(/open/);
-    await drawer.getByRole("button", { name: "List" }).click();
-    await expect(drawer).not.toHaveClass(/open/);
-    await expect(drawer.getByRole("button", { name: "List", includeHidden: true })).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("#calendar .fc-listMonth-view")).toBeVisible();
-    // The list moves by month with the arrows of the bar.
-    await expect(page.getByRole("button", { name: "Next", exact: true })).toBeVisible();
-    await expect(page.locator("#menu-toggle")).toBeFocused();
-    await expect(page.locator("#phone-month")).toBeHidden();
-    await expect(page.locator("#calendar .fc-list-event").first()).toBeVisible();
-    await expect(page).toHaveURL(/view=list/);
+  test("a day opens its list, a row opens the details and Escape goes back", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}&view=year`);
+    const year = page.getByRole("region", { name: "Year overview" });
+    const day = year.locator('[data-day="2027-03-09"]');
+    await expect(day).toHaveAttribute("aria-label", /^Tuesday, March 9, 2027, 4 events$/);
+    await day.click();
+    const list = page.getByRole("dialog", { name: "Tuesday, March 9" });
+    await expect(list).toBeVisible();
+    const rows = list.locator(".agenda-row");
+    await expect(rows).toHaveCount(4);
+    await expect(rows.first()).toBeFocused();
+
+    await page.keyboard.press("Escape");
+    await expect(list).toBeHidden();
+    await expect(day).toBeFocused();
+
+    await page.keyboard.press("Enter");
+    await expect(list).toBeVisible();
+    await rows.first().click();
+    await expect(list).toBeHidden();
+    const detail = page.locator("#detail");
+    await expect(detail).toBeVisible();
+    await expect(page).toHaveURL(/edition=/);
+    await expect(detail.getByRole("button", { name: "Close details" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(detail).toBeHidden();
+  });
+
+  test("the arrow keys move between days and the arrows of the bar change the year", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}&view=year`);
+    const year = page.getByRole("region", { name: "Year overview" });
+    await year.locator('[data-day="2027-03-09"]').click();
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("ArrowRight");
+    await expect(year.locator('[data-day="2027-03-10"]')).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(year.locator('[data-day="2027-03-17"]')).toBeFocused();
+
+    await page.getByRole("button", { name: "Next", exact: true }).click();
+    await expect(page.locator("#range-title")).toHaveText("2028");
+    await page.getByRole("button", { name: "Previous", exact: true }).click();
+    await expect(page.locator("#range-title")).toHaveText("2027");
+  });
+
+  test("a month title opens that month", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}&view=year`);
+    await page.getByRole("button", { name: "Open May 2027" }).click();
+    await expect(page.locator("#range-title")).toHaveText("May 2027");
+    await expect(page.getByRole("button", { name: "Month", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#calendar .fc-dayGridMonth-view")).toBeVisible();
+    await expect(page).not.toHaveURL(/view=/);
+    await expect(page).toHaveURL(/date=2027-05-01/);
   });
 });
 
-test("the table view sorts when a header button is pressed", async ({ page }) => {
-  await openSite(page);
-  await page.locator('#view-switch [data-view="table"]').click();
-  const view = page.locator("#table-view");
-  await expect(view).toBeVisible();
-  await expect(page.locator("#calendar")).toBeHidden();
-  await expect(page).toHaveURL(/view=table/);
-  const table = view.locator("table.cfp-table");
-  await expect(table).toBeVisible();
-
-  const header = table.locator("th").filter({ has: page.getByRole("button", { name: "Sort by Acronym" }) });
-  await expect(header).not.toHaveAttribute("aria-sort");
-  const names = () => table.locator("tbody td.acr button").allTextContents();
-  const inOrder = (values, sign) => values.every((value, index) => {
-    if (index === 0) return true;
-    const a = values[index - 1].toLowerCase();
-    const b = value.toLowerCase();
-    return sign > 0 ? a <= b : a >= b;
+for (const old of ["week", "list", "table"]) {
+  test(`an old link with view=${old} opens the month`, async ({ page }) => {
+    await openSite(page, `view=${old}&date=${SAMPLE_MONTH}`);
+    await expect(page.locator("#range-title")).toHaveText("March 2027");
+    await expect(page.locator("#calendar .fc-dayGridMonth-view")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Month", exact: true })).toHaveAttribute("aria-pressed", "true");
   });
+}
 
-  await page.getByRole("button", { name: "Sort by Acronym" }).click();
-  await expect(header).toHaveAttribute("aria-sort", "ascending");
-  const ascending = await names();
-  expect(ascending.length).toBeGreaterThan(1);
-  expect(inOrder(ascending, 1)).toBe(true);
+test.describe("phone year view", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
-  await page.getByRole("button", { name: "Sort by Acronym" }).click();
-  await expect(header).toHaveAttribute("aria-sort", "descending");
-  const descending = await names();
-  expect(inOrder(descending, -1)).toBe(true);
-  expect(descending[0]).toBe(ascending[ascending.length - 1]);
+  test("a day opens its list as a bottom sheet", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}&view=year`);
+    const year = page.getByRole("region", { name: "Year overview" });
+    await expect(year.getByRole("grid")).toHaveCount(12);
+    await year.locator('[data-day="2027-03-09"]').tap();
+    const list = page.getByRole("dialog", { name: "Tuesday, March 9" });
+    await expect(list).toBeVisible();
+    await list.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)));
+    const box = await list.boundingBox();
+    expect(box.x).toBeLessThanOrEqual(1);
+    expect(Math.round(box.y + box.height)).toBeGreaterThanOrEqual(843);
+    await list.getByRole("button", { name: "Close" }).click();
+    await expect(list).toBeHidden();
+  });
 });

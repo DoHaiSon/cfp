@@ -16,9 +16,22 @@ test("page loads and shows the sample data banner", async ({ page }) => {
 test("month view shows events", async ({ page }) => {
   await openSite(page, `date=${SAMPLE_MONTH}`);
   await expect(page.locator("#calendar .fc-dayGridMonth-view")).toBeVisible();
-  await expect(page.locator("#range-title")).toHaveText(/March 2027/);
+  await expect(page.locator("#range-title")).toHaveText("March 2027");
   await expect(visibleEvents(page).first()).toBeVisible();
   expect(await visibleEvents(page).count()).toBeGreaterThan(3);
+});
+
+test("the arrows and Today move the month", async ({ page }) => {
+  await openSite(page, `date=${SAMPLE_MONTH}`);
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.locator("#range-title")).toHaveText("April 2027");
+  await expect(page).toHaveURL(/date=2027-04-01/);
+  await page.getByRole("button", { name: "Previous", exact: true }).click();
+  await page.getByRole("button", { name: "Previous", exact: true }).click();
+  await expect(page.locator("#range-title")).toHaveText("February 2027");
+  await page.getByRole("button", { name: "Today", exact: true }).click();
+  await expect(page.locator("#range-title")).not.toHaveText("February 2027");
+  await expect(page).not.toHaveURL(/date=/);
 });
 
 test("conferences show as bars beside the deadline events", async ({ page }) => {
@@ -44,8 +57,7 @@ test.describe("detail panel", () => {
     await expect(tiles.first()).toContainText("ICORE 2026");
   });
 
-
-  test("clicking an event opens the details with a Deadlines section", async ({ page }) => {
+  test("clicking an event opens the details with a Deadlines section and add to calendar", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
     const event = visibleEvents(page).first();
     await event.click();
@@ -54,6 +66,7 @@ test.describe("detail panel", () => {
     await expect(page.getByRole("dialog")).toBeVisible();
     await expect(detail.locator("#detail-title")).not.toBeEmpty();
     await expect(detail.locator("h3", { hasText: /^deadlines$/i })).toBeVisible();
+    await expect(detail.locator("h3", { hasText: /^add to calendar$/i })).toBeVisible();
     await expect(page).toHaveURL(/edition=/);
   });
 

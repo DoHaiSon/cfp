@@ -22,7 +22,7 @@ export const SAMPLE_TOPIC = { id: "signal-processing", name: "Signal processing"
  *
  * Returns
  * -------
- * A promise that resolves once the result count is shown.
+ * A promise that resolves once the calendar title is shown.
  */
 export async function openSite(page, hash = "") {
   await page.goto(hash ? `./#${hash}` : "./");
@@ -39,32 +39,16 @@ export async function openSite(page, hash = "") {
  *
  * Returns
  * -------
- * A promise that resolves once the result count holds a number.
+ * A promise that resolves once the title of the calendar holds a year,
+ * which is drawn only after the data came, and the loading note is gone.
  */
 export async function waitReady(page) {
-  await expect(page.locator("#result-count")).toHaveText(/\d/);
+  await expect(page.locator("#range-title")).toHaveText(/\d{4}/);
+  await expect(page.locator("#status")).toHaveText("");
 }
 
 /**
- * The number in the result count, such as 47 in "47 conferences".
- *
- * Parameters
- * ----------
- * page
- *     Playwright page.
- *
- * Returns
- * -------
- * A promise of the number.
- */
-export async function resultCount(page) {
-  const text = await page.locator("#result-count").textContent();
-  const match = String(text).match(/\d[\d,.\s]*/);
-  return match ? Number(match[0].replace(/[^\d]/g, "")) : Number.NaN;
-}
-
-/**
- * Events drawn by the calendar that can be seen on screen.
+ * Events drawn by the month calendar of wide screens that can be seen.
  *
  * Parameters
  * ----------
@@ -77,4 +61,37 @@ export async function resultCount(page) {
  */
 export function visibleEvents(page) {
   return page.locator("#calendar .fc-event").filter({ visible: true });
+}
+
+/**
+ * The button that opens the filter panel.
+ *
+ * Parameters
+ * ----------
+ * page
+ *     Playwright page.
+ *
+ * Returns
+ * -------
+ * A locator of the button, whose name is "Filters" or "Filters, N on".
+ */
+export function filterButton(page) {
+  return page.getByRole("button", { name: /^Filters/ });
+}
+
+/**
+ * Whether the page can be scrolled sideways.
+ *
+ * Parameters
+ * ----------
+ * page
+ *     Playwright page.
+ *
+ * Returns
+ * -------
+ * A promise of ``true`` when the document is wider than the window.
+ */
+export function scrollsSideways(page) {
+  return page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    || document.body.scrollWidth > document.body.clientWidth);
 }

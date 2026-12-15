@@ -3,7 +3,7 @@
  * of the page.
  */
 import { expect, test } from "@playwright/test";
-import { SAMPLE_MONTH, openSite, visibleEvents } from "./helpers.js";
+import { SAMPLE_MONTH, filterButton, openSite, visibleEvents } from "./helpers.js";
 
 /**
  * Check the accessible name of each visible button.
@@ -41,17 +41,34 @@ test("every visible button has an accessible name", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.locator("#detail")).toBeHidden();
 
-  for (const chip of ["Rank", "Status", "Milestones"]) {
-    await page.getByRole("button", { name: new RegExp(`^${chip}`) }).click();
-    await expect(page.getByRole("dialog", { name: chip })).toBeVisible();
-    await expectNamedButtons(page, `${chip} popover`);
-    await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog", { name: chip })).toBeHidden();
-  }
+  await filterButton(page).click();
+  const filters = page.getByRole("dialog", { name: "Filters" });
+  await expect(filters).toBeVisible();
+  await expectNamedButtons(page, "filter panel");
+  await page.keyboard.press("Escape");
+  await expect(filters).toBeHidden();
 
-  await page.locator('#view-switch [data-view="table"]').click();
-  await expect(page.locator("#table-view table")).toBeVisible();
-  await expectNamedButtons(page, "table view");
+  await page.getByRole("combobox", { name: "Search conferences" }).fill("ic");
+  await expect(page.locator("#search-panel")).toBeVisible();
+  await expectNamedButtons(page, "search panel");
+  await page.keyboard.press("Escape");
+
+  await page.getByRole("button", { name: "Year", exact: true }).click();
+  await expect(page.getByRole("region", { name: "Year overview" }).getByRole("grid")).toHaveCount(12);
+  await expectNamedButtons(page, "year view");
+  await page.locator('#year-view [data-day="2027-03-09"]').click();
+  await expect(page.getByRole("dialog", { name: "Tuesday, March 9" })).toBeVisible();
+  await expectNamedButtons(page, "day list");
+});
+
+test("every day of the year view has a name", async ({ page }) => {
+  await openSite(page, `date=${SAMPLE_MONTH}&view=year`);
+  const days = page.locator("#year-view td[data-day]");
+  await expect(days.first()).toBeVisible();
+  const unnamed = await days.evaluateAll((cells) => cells.filter((cell) => !/\d{4}/.test(cell.getAttribute("aria-label") || "")).length);
+  expect(unnamed).toBe(0);
+  // One day only is in the tab order.
+  await expect(page.locator('#year-view td[tabindex="0"]')).toHaveCount(1);
 });
 
 test.describe("narrow screen", () => {
@@ -60,16 +77,12 @@ test.describe("narrow screen", () => {
   test("every visible button has an accessible name", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
     await expectNamedButtons(page, "phone month view");
-    await page.locator("#menu-toggle").click();
-    await expect(page.locator("#sidebar")).toHaveClass(/open/);
-    await expectNamedButtons(page, "menu drawer");
-    await page.keyboard.press("Escape");
-    await expect(page.locator("#sidebar")).not.toHaveClass(/open/);
-    await page.getByRole("button", { name: /^Place/ }).click();
-    await expect(page.getByRole("dialog", { name: "Place" })).toBeVisible();
+    await filterButton(page).click();
+    const filters = page.getByRole("dialog", { name: "Filters" });
+    await expect(filters).toBeVisible();
     await expectNamedButtons(page, "filter sheet");
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog", { name: "Place" })).toBeHidden();
+    await expect(filters).toBeHidden();
     await page.locator("#search-toggle").click();
     await page.getByRole("combobox", { name: "Search conferences" }).fill("ic");
     await expect(page.locator("#search-panel")).toBeVisible();

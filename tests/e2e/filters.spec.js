@@ -1,10 +1,28 @@
 /**
- * Search, the filter chips, filters kept in the URL, and the calendar
- * export of the results.
+ * Search, the filter panel, the chips of active filters and filters kept in
+ * the URL.
  */
-import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { SAMPLE_MONTH, SAMPLE_TOPIC, openSite, resultCount } from "./helpers.js";
+import { SAMPLE_MONTH, SAMPLE_TOPIC, filterButton, openSite } from "./helpers.js";
+
+/**
+ * Events of one edition in the month calendar of wide screens.
+ *
+ * Parameters
+ * ----------
+ * page
+ *     Playwright page.
+ * id
+ *     Edition id.
+ *
+ * Returns
+ * -------
+ * A locator of the events of that edition, shown or folded under a more
+ * link.
+ */
+function eventsOf(page, id) {
+  return page.locator(`#calendar [data-edition="${id}"]`);
+}
 
 /**
  * The search field.
@@ -97,33 +115,46 @@ test("a search with no match says so", async ({ page }) => {
   await expect(panel.getByRole("option")).toHaveCount(0);
 });
 
+test("an empty field shows the next deadlines", async ({ page }) => {
+  test.skip(Date.now() > Date.parse("2027-10-01"), "the sample dates are past");
+  await openSite(page, `date=${SAMPLE_MONTH}`);
+  const search = searchField(page);
+  await search.focus();
+  const group = page.locator("#search-panel").getByRole("group", { name: "Next deadlines" });
+  await expect(group).toBeVisible();
+  await expect(group.getByRole("option").first()).toBeVisible();
+  await search.press("Escape");
+  await expect(page.locator("#search-panel")).toBeHidden();
+});
+
 test("Enter on the text filters the calendar, and the chip removes it", async ({ page }) => {
-  await openSite(page);
-  const before = await resultCount(page);
-  expect(before).toBeGreaterThan(1);
+  // December 2026 holds ICASSP and other conferences.
+  await openSite(page, "date=2026-12-01");
+  await expect(eventsOf(page, "globecom-2027").first()).toBeAttached();
   const search = searchField(page);
   await search.fill("ICASSP");
   await search.press("Enter");
   await expect(page).toHaveURL(/#.*q=ICASSP/);
-  await expect.poll(() => resultCount(page)).toBeLessThan(before);
-  expect(await resultCount(page)).toBeGreaterThan(0);
+  await expect(eventsOf(page, "globecom-2027")).toHaveCount(0);
+  await expect(eventsOf(page, "icassp-2027").first()).toBeAttached();
   await expect(page.locator("#search-panel")).toBeHidden();
   const remove = page.getByRole("button", { name: "Remove search for ICASSP" });
   await expect(remove).toBeVisible();
   await expect(page.locator("#clear-filters")).toBeVisible();
 
   await remove.click();
-  await expect.poll(() => resultCount(page)).toBe(before);
+  await expect(eventsOf(page, "globecom-2027").first()).toBeAttached();
   await expect(page).not.toHaveURL(/q=/);
   await expect(remove).toBeHidden();
   await expect(search).toHaveValue("");
 });
 
 test("a query in the URL fills the field and filters the calendar", async ({ page }) => {
-  await openSite(page, "q=ICASSP");
+  await openSite(page, "q=ICASSP&date=2026-12-01");
   await expect(searchField(page)).toHaveValue("ICASSP");
   await expect(page.getByRole("button", { name: "Remove search for ICASSP" })).toBeVisible();
-  expect(await resultCount(page)).toBeGreaterThan(0);
+  await expect(eventsOf(page, "icassp-2027").first()).toBeAttached();
+  await expect(eventsOf(page, "globecom-2027")).toHaveCount(0);
 });
 
 test("a topic in the URL restores that filter", async ({ page }) => {
@@ -131,15 +162,15 @@ test("a topic in the URL restores that filter", async ({ page }) => {
   await openSite(page, `topic=${SAMPLE_TOPIC.id}`);
   await expect(page).toHaveURL(new RegExp(`#.*topic=${SAMPLE_TOPIC.id}`));
   await expect(page.locator("#clear-filters")).toBeVisible();
-  const chip = page.getByRole("button", { name: /^Topic/ });
+  const chips = page.getByRole("group", { name: "Active filters" });
+  const chip = chips.getByRole("button", { name: /^Topic/ });
   await expect(chip).toContainText(SAMPLE_TOPIC.name);
   await expect(page.getByRole("button", { name: "Remove Topic filter" })).toBeVisible();
-  const filtered = await resultCount(page);
-  expect(filtered).toBeGreaterThan(0);
+  await expect(page.getByRole("button", { name: "Filters, 1 on" })).toBeVisible();
 
+  // The chip opens the panel at its filter, and Escape gives the focus back.
   await chip.click();
-  await expect(chip).toHaveAttribute("aria-expanded", "true");
-  const dialog = page.getByRole("dialog", { name: "Topic" });
+  const dialog = page.getByRole("dialog", { name: "Filters" });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("checkbox", { name: new RegExp(SAMPLE_TOPIC.name) })).toBeChecked();
   await page.keyboard.press("Escape");
@@ -147,20 +178,36 @@ test("a topic in the URL restores that filter", async ({ page }) => {
   await expect(chip).toBeFocused();
 
   await page.locator("#clear-filters").click();
-  await expect.poll(() => resultCount(page)).toBeGreaterThan(filtered);
   await expect(page).not.toHaveURL(/topic=/);
   await expect(page.getByRole("button", { name: "Remove Topic filter" })).toBeHidden();
+  await expect(page.locator("#active-filters")).toBeHidden();
+  await expect(filterButton(page)).toHaveAccessibleName("Filters");
 });
 
-test("the rank popover lists the ranks of the chosen table", async ({ page }) => {
-  await openSite(page);
-  const before = await resultCount(page);
-  const chip = page.getByRole("button", { name: /^Rank/ });
-  await expect(chip).toHaveText("Rank");
-  await chip.click();
-  const dialog = page.getByRole("dialog", { name: "Rank" });
+test("the filter panel has only rank, topic, country and the open switch", async ({ page }) => {
+  await openSite(page, `date=${SAMPLE_MONTH}`);
+  const button = filterButton(page);
+  await expect(button).toHaveAccessibleName("Filters");
+  await button.click();
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  const dialog = page.getByRole("dialog", { name: "Filters" });
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("switch", { name: "Still accepting papers" })).toBeVisible();
   await expect(dialog.getByRole("combobox", { name: "Ranking table" })).toBeVisible();
+  await expect(dialog.getByRole("group", { name: "Topic" })).toBeAttached();
+  await expect(dialog.getByRole("group", { name: "Country" })).toBeAttached();
+  await expect(dialog.getByText(/Continent|Event kind/)).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
+test("the rank buttons list the ranks of the chosen table and filter the calendar", async ({ page }) => {
+  await openSite(page, `date=${SAMPLE_MONTH}`);
+  await expect(eventsOf(page, "globecom-2027").first()).toBeAttached();
+  await filterButton(page).click();
+  const dialog = page.getByRole("dialog", { name: "Filters" });
+  await expect(dialog).toBeVisible();
   for (const rank of ["A\\*", "A", "B", "C"]) {
     await expect(dialog.getByRole("button", { name: new RegExp(`^${rank},`) })).toBeVisible();
   }
@@ -168,24 +215,14 @@ test("the rank popover lists the ranks of the chosen table", async ({ page }) =>
   await top.click();
   await expect(top).toHaveAttribute("aria-pressed", "true");
   await expect(page).toHaveURL(/rank=/);
-  await expect(chip).toContainText("Rank: A*");
-  await expect.poll(() => resultCount(page)).toBeLessThan(before);
+  // GLOBECOM is rank B, CCS is A*.
+  await expect(eventsOf(page, "globecom-2027")).toHaveCount(0);
+  await expect(eventsOf(page, "ccs-2027").first()).toBeAttached();
 
   await dialog.getByRole("button", { name: "Done" }).click();
   await expect(dialog).toBeHidden();
+  await expect(page.getByRole("group", { name: "Active filters" })).toContainText("Rank: A*");
   await page.getByRole("button", { name: "Remove Rank filter" }).click();
-  await expect.poll(() => resultCount(page)).toBe(before);
+  await expect(eventsOf(page, "globecom-2027").first()).toBeAttached();
   await expect(page).not.toHaveURL(/rank=/);
-});
-
-test("Export results downloads an .ics file", async ({ page }) => {
-  await openSite(page);
-  const button = page.getByRole("button", { name: "Export results as .ics" });
-  await expect(button).toBeEnabled();
-  const [download] = await Promise.all([page.waitForEvent("download"), button.click()]);
-  expect(download.suggestedFilename()).toMatch(/\.ics$/);
-  const file = await download.path();
-  const text = readFileSync(file, "utf8");
-  expect(text).toContain("BEGIN:VCALENDAR");
-  expect(text).toContain("BEGIN:VEVENT");
 });
