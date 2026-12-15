@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-15T20:31:34Z",
+ "data_generated_at": "2026-12-15T20:41:36Z",
  "year": 2026,
  "editions": 2362,
  "errors": 0,
  "errors_hidden_or_flagged": 8,
- "warnings": 117,
+ "warnings": 121,
  "max_errors": 0,
  "failed": false,
  "checks": {
@@ -119,9 +119,17 @@
   "deadline_after_start": {
    "severity": "warning",
    "description": "Main submission deadline after the event started",
-   "count": 0,
-   "open": 0,
-   "items": []
+   "count": 1,
+   "open": 1,
+   "items": [
+    {
+     "id": "ci2a-2027",
+     "start": "2027-03-19",
+     "track": "main",
+     "type": "submission",
+     "at": "2027-03-21T23:59:00-12:00"
+    }
+   ]
   },
   "notification_after_start": {
    "severity": "warning",
@@ -140,18 +148,38 @@
   "milestone_order": {
    "severity": "warning",
    "description": "Milestones of one track in an impossible order",
-   "count": 2,
-   "open": 2,
+   "count": 6,
+   "open": 6,
    "items": [
     {
-     "id": "etltc-2027",
+     "id": "blocksys-2027",
+     "track": "cycle 1",
+     "problem": "notification before submission"
+    },
+    {
+     "id": "ci2a-2027",
      "track": "main",
      "problem": "notification before submission"
+    },
+    {
+     "id": "eaaop8-2027",
+     "track": "main",
+     "problem": "abstract after submission"
+    },
+    {
+     "id": "imiss-2027",
+     "track": "main",
+     "problem": "camera-ready before notification"
     },
     {
      "id": "tocs-2024",
      "track": "main",
      "problem": "camera-ready before notification"
+    },
+    {
+     "id": "wons-2027",
+     "track": "main",
+     "problem": "notification before submission"
     }
    ]
   },
@@ -165,8 +193,8 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 88,
-   "open": 84,
+   "count": 89,
+   "open": 85,
    "items": [
     {
      "id": "act-2027",
@@ -205,15 +233,15 @@
      "status": "unknown"
     },
     {
-     "id": "camsap-2027",
-     "status": "unknown"
-    },
-    {
      "id": "ccn-2027",
      "status": "unknown"
     },
     {
      "id": "ceu-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "chum-2027",
      "status": "unknown"
     },
     {
@@ -359,6 +387,10 @@
     },
     {
      "id": "multilll-2026",
+     "status": "unknown"
+    },
+    {
+     "id": "naacl-c4ea-2027",
      "status": "unknown"
     },
     {
@@ -529,8 +561,8 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 27,
-   "open": 27,
+   "count": 25,
+   "open": 25,
    "items": [
     {
      "id": "aiih-2027",
@@ -553,18 +585,8 @@
      "status": "ambiguous"
     },
     {
-     "id": "fasal-2027",
-     "location": "UMass Amherst",
-     "status": "unknown"
-    },
-    {
      "id": "fc-2026",
      "location": "St. Kitts",
-     "status": "unknown"
-    },
-    {
-     "id": "fods-2027",
-     "location": "University of Konstanz",
      "status": "unknown"
     },
     {
@@ -573,9 +595,9 @@
      "status": "unknown"
     },
     {
-     "id": "icadcml-2027",
-     "location": "NIT Puducherry",
-     "status": "unknown"
+     "id": "icdar-2027",
+     "location": "Shivakumara Palaiahnakote, UK",
+     "status": "ambiguous"
     },
     {
      "id": "icicip-2027",

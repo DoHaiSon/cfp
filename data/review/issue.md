@@ -1,291 +1,662 @@
-Updated 2026-12-15T20:31:34Z.
+Updated 2026-12-15T20:41:36Z.
 
-**1246** entries in the queue, **33** new since the last run. The full list is in `data/review/queue.json`.
+> [!WARNING]
+> Quality limits crossed: New possible duplicates (334)
+
+**1323** entries in the queue, **346** new since the last run. The full list is in `data/review/queue.json`.
 
 To fix an entry, add its YAML block to a file in `data/overrides/` in a pull request. The next run applies it and the entry leaves the queue.
 
 ### Country ambiguous (1 new)
 
-- wimlneurips-2026: country ambiguous for "Sydney, Paris, Atlanta" (the location names cities in more than one country)
+- icdar-2027: country ambiguous for "Shivakumara Palaiahnakote, UK" (the location names more than one country)
 
   ```yaml
-  - edition: wimlneurips-2026
-    country:   # AU, FR, US
-    city: Sydney
+  - edition: icdar-2027
+    country:   # GB, MY
+    city: Shivakumara Palaiahnakote
   ```
 
-### Country unknown (6 new)
+### Country unknown (7 new)
 
-- efficientreasoning-2026: country unknown for "" (no location given)
+- case-2027: country unknown for "" (no location given)
 
   ```yaml
-  - edition: efficientreasoning-2026
+  - edition: case-2027
     country:   # ?
     city: 
   ```
 
-- gebnlp-2026: country unknown for "" (no location given)
+- ccta-2027: country unknown for "" (no location given)
 
   ```yaml
-  - edition: gebnlp-2026
+  - edition: ccta-2027
     country:   # ?
     city: 
   ```
 
-- pnu-2026: country unknown for "" (no location given)
+- esop-2027: country unknown for "" (no location given)
 
   ```yaml
-  - edition: pnu-2026
+  - edition: esop-2027
     country:   # ?
     city: 
   ```
 
-- poleval-2027: country unknown for "TBA" (no location given)
+- fusion-2027: country unknown for "" (no location given)
 
   ```yaml
-  - edition: poleval-2027
+  - edition: fusion-2027
     country:   # ?
     city: 
   ```
 
-- socalnlp-2026: country unknown for "USC" (no country or known city in the location (homepage domain suggests IO, not used alone))
+- hotnets-2027: country unknown for "" (no location given)
 
   ```yaml
-  - edition: socalnlp-2026
-    country:   # IO
-    city: USC
-  ```
-
-- tau-2026: country unknown for "" (no location given)
-
-  ```yaml
-  - edition: tau-2026
+  - edition: hotnets-2027
     country:   # ?
     city: 
   ```
 
-### Event dates dropped (1 new)
-
-- tau-2026: no plausible event dates for 2026 (openreview:tau.ac.il/TAU/2026/Horvathfest 2027-01-01..2027-01-01 (wrong_year))
+- itw-2027: country unknown for "" (no location given)
 
   ```yaml
-  - edition: tau-2026
-    start:   # YYYY-MM-DD
-    end: 
+  - edition: itw-2027
+    country:   # ?
+    city: 
   ```
 
-### Possible duplicate (2 new)
-
-- ECCV (aideadlines:eccv26) and ECCV (openreview:thecvf.com/ECCV/2026/Challenge/SHOW3D) share only the acronym_year signal
+- radariet-2027: country unknown for "" (no location given)
 
   ```yaml
-  - same: [aideadlines:eccv26, openreview:thecvf.com/ECCV/2026/Challenge/SHOW3D]
+  - edition: radariet-2027
+    country:   # ?
+    city: 
+  ```
+
+### Possible duplicate (334 new)
+
+- ACL (ccfddl:acl27) and EACL (official:eacl-2027) share only the name signal
+
+  ```yaml
+  - same: [ccfddl:acl27, official:eacl-2027]
   # or, when they are different events:
-  - different: [aideadlines:eccv26, openreview:thecvf.com/ECCV/2026/Challenge/SHOW3D]
+  - different: [ccfddl:acl27, official:eacl-2027]
   ```
 
-- ECCV (ccfddl:eccv26) and ECCV (openreview:thecvf.com/ECCV/2026/Challenge/SHOW3D) share only the acronym_year signal
+- ACM MM (ccfddl:mm27) and MMSys (official:mmsys-2027) share only the name signal
 
   ```yaml
-  - same: [ccfddl:eccv26, openreview:thecvf.com/ECCV/2026/Challenge/SHOW3D]
+  - same: [ccfddl:mm27, official:mmsys-2027]
   # or, when they are different events:
-  - different: [ccfddl:eccv26, openreview:thecvf.com/ECCV/2026/Challenge/SHOW3D]
+  - different: [ccfddl:mm27, official:mmsys-2027]
   ```
 
-### Rank ambiguous (3 new)
-
-- ECCV (eccv-20c7) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different
+- ADNS (official:adns-2027) and ACVRA (wikicfp:204751) share only the host signal
 
   ```yaml
-  - series: eccv-20c7
-    ranking:
-      ICORE2026: {acronym: "ECCV", title: "European Conference on Computer Vision"}
-      # or: none
-      CORE2023: {acronym: "ECCV", title: "European Conference on Computer Vision"}
-      # or: none
-      CORE2021: {acronym: "ECCV", title: "European Conference on Computer Vision"}
-      # or: none
-      CORE2020: {acronym: "ECCV", title: "European Conference on Computer Vision"}
-      # or: none
-      CORE2018: {acronym: "ECCV", title: "European Conference on Computer Vision"}
-      # or: none
-      CORE2017: {acronym: "ECCV", title: "European Conference on Computer Vision"}
-      # or: none
-      CORE2014: {acronym: "ECCV", title: "European Conference on Computer Vision"}
-      # or: none
-      CORE2013: {acronym: "ECCV", title: "European Conference on Computer Vision"}
-      # or: none
-      CORE2008: {acronym: "ECCV", title: "European Conference on Computer Vision"}
-      # or: none
-      ERA2010: {acronym: "ECCV", title: "European Conference on Computer Vision"}
-      # or: none
+  - same: [official:adns-2027, wikicfp:204751]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204751]
   ```
 
-- IMS (ims) in CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different
+- ADNS (official:adns-2027) and AISIS (wikicfp:204805) share only the host signal
 
   ```yaml
-  - series: ims
-    ranking:
-      CORE2018: {acronym: "IMS", title: "International Conference on Advanced Information Management"}
-      # or: none
-      CORE2017: {acronym: "IMS", title: "International Conference on Advanced Information Management"}
-      # or: none
-      CORE2014: {acronym: "IMS", title: "International Conference on Advanced Information Management"}
-      # or: none
-      CORE2013: {acronym: "IMS", title: "International Conference on Advanced Information Management"}
-      # or: none
-      ERA2010: {acronym: "IMS", title: "International Conference on Advanced Information Management"}
-      # or: none
+  - same: [official:adns-2027, wikicfp:204805]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204805]
   ```
 
-- WASP (wasp) in ERA2010: the acronym matches but the titles are very different
+- ADNS (official:adns-2027) and AIVRID (wikicfp:204817) share only the host signal
 
   ```yaml
-  - series: wasp
-    ranking:
-      ERA2010: {acronym: "WASP", title: "Workshop on Application Specific Processors"}
-      # or: none
+  - same: [official:adns-2027, wikicfp:204817]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204817]
   ```
 
-### Topics unknown (20 new)
-
-- agentevalsci-2026: no topic for "Agent Evaluation Science Symposium 2026"
+- ADNS (official:adns-2027) and BDICN (wikicfp:204663) share only the host signal
 
   ```yaml
-  - edition: agentevalsci-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204663]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204663]
   ```
 
-- arabicnlp-c531-2026: no topic for "Daleel 2026: Arabic Argumentative Discourse Mining Shared Task"
+- ADNS (official:adns-2027) and CACE (wikicfp:204816) share only the host signal
 
   ```yaml
-  - edition: arabicnlp-c531-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204816]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204816]
   ```
 
-- arrsi-2026: no topic for "First Workshop on Autonomous Research and Recursive Self-Improvement (ARRSI 2026)"
+- ADNS (official:adns-2027) and CAIC (wikicfp:204731) share only the host signal
 
   ```yaml
-  - edition: arrsi-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204731]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204731]
   ```
 
-- automl-2026: no topic for "AutoML 2026 ABCD Track"
+- ADNS (official:adns-2027) and CAICE (wikicfp:204641) share only the host signal
 
   ```yaml
-  - edition: automl-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204641]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204641]
   ```
 
-- eccv-20c7-2026: no topic for "SHOW3D Challenge at Observing and Acting as Dexterous Hands"
+- ADNS (official:adns-2027) and CVNN (wikicfp:204795) share only the host signal
 
   ```yaml
-  - edition: eccv-20c7-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204795]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204795]
   ```
 
-- ihm-2026: no topic for "Travaux en cours de la 37ème conférence internationale francophone sur l'Interaction Humain-Machine"
+- ADNS (official:adns-2027) and EFAI (wikicfp:204853) share only the host signal
 
   ```yaml
-  - edition: ihm-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204853]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204853]
   ```
 
-- imps-2027: no topic for "Proceedings of the 91st Annual Meeting of the Psychometric Society, Seoul, South Korea, 2026"
+- ADNS (official:adns-2027) and EICE (wikicfp:204683) share only the host signal
 
   ```yaml
-  - edition: imps-2027
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204683]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204683]
   ```
 
-- multilll-2026: no topic for "AACL-IJCNLP 2026 Workshop Multi-LLL"
+- ADNS (official:adns-2027) and EMC² (wikicfp:204487) share only the host signal
 
   ```yaml
-  - edition: multilll-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204487]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204487]
   ```
 
-- norsk-2026: no topic for "Norsk Språkteknologikonferanse 2026 – NorSK 1"
+- ADNS (official:adns-2027) and GIM (wikicfp:195048) share only the host signal
 
   ```yaml
-  - edition: norsk-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:195048]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:195048]
   ```
 
-- poleval-2027: no topic for "PolEval 2026 Workshop"
+- ADNS (official:adns-2027) and ICBEMD (wikicfp:204464) share only the host signal
 
   ```yaml
-  - edition: poleval-2027
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204464]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204464]
   ```
 
-- sois-2026: no topic for "Summer of Independent Scholarship, Ronin Institute"
+- ADNS (official:adns-2027) and ICCECE (wikicfp:204632) share only the host signal
 
   ```yaml
-  - edition: sois-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204632]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204632]
   ```
 
-- sspp-2026: no topic for "Smiles School Projects Proceedings 2026"
+- ADNS (official:adns-2027) and ICEAAI (wikicfp:204631) share only the host signal
 
   ```yaml
-  - edition: sspp-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204631]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204631]
   ```
 
-- sumac-2026: no topic for "The 8th workshop on analySis, Understanding and proMotion of heritAge Contents"
+- ADNS (official:adns-2027) and ICSCIS (wikicfp:204353) share only the host signal
 
   ```yaml
-  - edition: sumac-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204353]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204353]
   ```
 
-- taasp-2026: no topic for "Ninth Workshop on Trends and Applications of Answer Set Programming"
+- ADNS (official:adns-2027) and ISCAIT (wikicfp:204547) share only the host signal
 
   ```yaml
-  - edition: taasp-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204547]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204547]
   ```
 
-- tau-2026: no topic for "Papers in honor of Julia Horvath"
+- ADNS (official:adns-2027) and ISCD (wikicfp:204304) share only the host signal
 
   ```yaml
-  - edition: tau-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204304]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204304]
   ```
 
-- ucberkeley-2026: no topic for "New Directions in Analyzing Text as Data 2026"
+- ADNS (official:adns-2027) and ISIP (wikicfp:204546) share only the host signal
 
   ```yaml
-  - edition: ucberkeley-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204546]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204546]
   ```
 
-- ufms-2026: no topic for "Workshop de Pesquisa da Pós-Graduação da FACOM 2026"
+- ADNS (official:adns-2027) and OCSPOE (wikicfp:204423) share only the host signal
 
   ```yaml
-  - edition: ufms-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204423]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204423]
   ```
 
-- unicornsummit-2026: no topic for "Unicorn Summit - South America"
+- ADNS (official:adns-2027) and RPIC (wikicfp:204351) share only the host signal
 
   ```yaml
-  - edition: unicornsummit-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204351]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204351]
   ```
 
-- wat-2026: no topic for "The 13th Workshop on Asian Translation"
+- ADNS (official:adns-2027) and TCS (wikicfp:204415) share only the host signal
 
   ```yaml
-  - edition: wat-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:adns-2027, wikicfp:204415]
+  # or, when they are different events:
+  - different: [official:adns-2027, wikicfp:204415]
   ```
 
-- ysda-2026: no topic for "AI4Science YSDA 2026"
+- AICT (official:aict-2027) and EMERGING (wikicfp:204439) share only the host signal
 
   ```yaml
-  - edition: ysda-2026
-    topics: []   # ids from data/taxonomy/topics.yaml
+  - same: [official:aict-2027, wikicfp:204439]
+  # or, when they are different events:
+  - different: [official:aict-2027, wikicfp:204439]
   ```
 
+- AICT (official:aict-2027) and IARIA Congress (wikicfp:204271) share only the host signal
+
+  ```yaml
+  - same: [official:aict-2027, wikicfp:204271]
+  # or, when they are different events:
+  - different: [official:aict-2027, wikicfp:204271]
+  ```
+
+- AICT (official:aict-2027) and ICN (wikicfp:204120) share only the host signal
+
+  ```yaml
+  - same: [official:aict-2027, wikicfp:204120]
+  # or, when they are different events:
+  - different: [official:aict-2027, wikicfp:204120]
+  ```
+
+- AICT (official:aict-2027) and ICNS (wikicfp:204253) share only the host signal
+
+  ```yaml
+  - same: [official:aict-2027, wikicfp:204253]
+  # or, when they are different events:
+  - different: [official:aict-2027, wikicfp:204253]
+  ```
+
+- AICT (official:aict-2027) and ICONS (wikicfp:204121) share only the host signal
+
+  ```yaml
+  - same: [official:aict-2027, wikicfp:204121]
+  # or, when they are different events:
+  - different: [official:aict-2027, wikicfp:204121]
+  ```
+
+- AICT (official:aict-2027) and ICSNC (wikicfp:204445) share only the host signal
+
+  ```yaml
+  - same: [official:aict-2027, wikicfp:204445]
+  # or, when they are different events:
+  - different: [official:aict-2027, wikicfp:204445]
+  ```
+
+- AICT (official:aict-2027) and ICWMC (wikicfp:204263) share only the host signal
+
+  ```yaml
+  - same: [official:aict-2027, wikicfp:204263]
+  # or, when they are different events:
+  - different: [official:aict-2027, wikicfp:204263]
+  ```
+
+- AICT (official:aict-2027) and INNOV (wikicfp:204449) share only the host signal
+
+  ```yaml
+  - same: [official:aict-2027, wikicfp:204449]
+  # or, when they are different events:
+  - different: [official:aict-2027, wikicfp:204449]
+  ```
+
+- AICT (official:aict-2027) and INTERNET (wikicfp:204265) share only the host signal
+
+  ```yaml
+  - same: [official:aict-2027, wikicfp:204265]
+  # or, when they are different events:
+  - different: [official:aict-2027, wikicfp:204265]
+  ```
+
+- AICT (official:aict-2027) and SEMAPRO (wikicfp:204438) share only the host signal
+
+  ```yaml
+  - same: [official:aict-2027, wikicfp:204438]
+  # or, when they are different events:
+  - different: [official:aict-2027, wikicfp:204438]
+  ```
+
+- AICT (official:aict-2027) and SIGNAL (wikicfp:204258) share only the host signal
+
+  ```yaml
+  - same: [official:aict-2027, wikicfp:204258]
+  # or, when they are different events:
+  - different: [official:aict-2027, wikicfp:204258]
+  ```
+
+- AICT (official:aict-2027) and SPACOMM (wikicfp:204119) share only the host signal
+
+  ```yaml
+  - same: [official:aict-2027, wikicfp:204119]
+  # or, when they are different events:
+  - different: [official:aict-2027, wikicfp:204119]
+  ```
+
+- AICT (official:aict-2027) and WIRELESS ANALYTICS (wikicfp:204453) share only the host signal
+
+  ```yaml
+  - same: [official:aict-2027, wikicfp:204453]
+  # or, when they are different events:
+  - different: [official:aict-2027, wikicfp:204453]
+  ```
+
+- AIVRID (official:aivrid-2027) and ACVRA (wikicfp:204751) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204751]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204751]
+  ```
+
+- AIVRID (official:aivrid-2027) and ADNS (wikicfp:204872) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204872]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204872]
+  ```
+
+- AIVRID (official:aivrid-2027) and AISIS (wikicfp:204805) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204805]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204805]
+  ```
+
+- AIVRID (official:aivrid-2027) and BDICN (wikicfp:204663) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204663]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204663]
+  ```
+
+- AIVRID (official:aivrid-2027) and CACE (wikicfp:204816) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204816]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204816]
+  ```
+
+- AIVRID (official:aivrid-2027) and CAIC (wikicfp:204731) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204731]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204731]
+  ```
+
+- AIVRID (official:aivrid-2027) and CAICE (wikicfp:204641) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204641]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204641]
+  ```
+
+- AIVRID (official:aivrid-2027) and CVNN (wikicfp:204795) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204795]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204795]
+  ```
+
+- AIVRID (official:aivrid-2027) and EICE (wikicfp:204683) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204683]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204683]
+  ```
+
+- AIVRID (official:aivrid-2027) and EMC² (wikicfp:204487) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204487]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204487]
+  ```
+
+- AIVRID (official:aivrid-2027) and GIM (wikicfp:195048) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:195048]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:195048]
+  ```
+
+- AIVRID (official:aivrid-2027) and ICBEMD (wikicfp:204464) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204464]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204464]
+  ```
+
+- AIVRID (official:aivrid-2027) and ICCECE (wikicfp:204632) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204632]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204632]
+  ```
+
+- AIVRID (official:aivrid-2027) and ICEAAI (wikicfp:204631) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204631]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204631]
+  ```
+
+- AIVRID (official:aivrid-2027) and ICSCIS (wikicfp:204353) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204353]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204353]
+  ```
+
+- AIVRID (official:aivrid-2027) and ISCAIT (wikicfp:204547) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204547]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204547]
+  ```
+
+- AIVRID (official:aivrid-2027) and ISCD (wikicfp:204304) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204304]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204304]
+  ```
+
+- AIVRID (official:aivrid-2027) and ISIP (wikicfp:204546) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204546]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204546]
+  ```
+
+- AIVRID (official:aivrid-2027) and OCSPOE (wikicfp:204423) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204423]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204423]
+  ```
+
+- AIVRID (official:aivrid-2027) and RPIC (wikicfp:204351) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204351]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204351]
+  ```
+
+- AIVRID (official:aivrid-2027) and TCS (wikicfp:204415) share only the host signal
+
+  ```yaml
+  - same: [official:aivrid-2027, wikicfp:204415]
+  # or, when they are different events:
+  - different: [official:aivrid-2027, wikicfp:204415]
+  ```
+
+- ASE (official:ase-2027) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal
+
+  ```yaml
+  - same: [official:ase-2027, openreview:ACM.org/AIware/2027/Conference]
+  # or, when they are different events:
+  - different: [official:ase-2027, openreview:ACM.org/AIware/2027/Conference]
+  ```
+
+- ASE (official:ase-2027) and ICSA (wikicfp:194261) share only the host signal
+
+  ```yaml
+  - same: [official:ase-2027, wikicfp:194261]
+  # or, when they are different events:
+  - different: [official:ase-2027, wikicfp:194261]
+  ```
+
+- ASE (official:ase-2027) and SAFE-ML (wikicfp:204638) share only the host signal
+
+  ```yaml
+  - same: [official:ase-2027, wikicfp:204638]
+  # or, when they are different events:
+  - different: [official:ase-2027, wikicfp:204638]
+  ```
+
+- ASE (official:ase-2027) and SecDev (wikicfp:204811) share only the host signal
+
+  ```yaml
+  - same: [official:ase-2027, wikicfp:204811]
+  # or, when they are different events:
+  - different: [official:ase-2027, wikicfp:204811]
+  ```
+
+- CACE (official:cace-2027) and ACVRA (wikicfp:204751) share only the host signal
+
+  ```yaml
+  - same: [official:cace-2027, wikicfp:204751]
+  # or, when they are different events:
+  - different: [official:cace-2027, wikicfp:204751]
+  ```
+
+- CACE (official:cace-2027) and ADNS (wikicfp:204872) share only the host signal
+
+  ```yaml
+  - same: [official:cace-2027, wikicfp:204872]
+  # or, when they are different events:
+  - different: [official:cace-2027, wikicfp:204872]
+  ```
+
+- CACE (official:cace-2027) and AISIS (wikicfp:204805) share only the host signal
+
+  ```yaml
+  - same: [official:cace-2027, wikicfp:204805]
+  # or, when they are different events:
+  - different: [official:cace-2027, wikicfp:204805]
+  ```
+
+- CACE (official:cace-2027) and AIVRID (wikicfp:204817) share only the host signal
+
+  ```yaml
+  - same: [official:cace-2027, wikicfp:204817]
+  # or, when they are different events:
+  - different: [official:cace-2027, wikicfp:204817]
+  ```
+
+- CACE (official:cace-2027) and BDICN (wikicfp:204663) share only the host signal
+
+  ```yaml
+  - same: [official:cace-2027, wikicfp:204663]
+  # or, when they are different events:
+  - different: [official:cace-2027, wikicfp:204663]
+  ```
+
+- CACE (official:cace-2027) and CAIC (wikicfp:204731) share only the host signal
+
+  ```yaml
+  - same: [official:cace-2027, wikicfp:204731]
+  # or, when they are different events:
+  - different: [official:cace-2027, wikicfp:204731]
+  ```
+
+- CACE (official:cace-2027) and CAICE (wikicfp:204641) share only the host signal
+
+  ```yaml
+  - same: [official:cace-2027, wikicfp:204641]
+  # or, when they are different events:
+  - different: [official:cace-2027, wikicfp:204641]
+  ```
+
+- CACE (official:cace-2027) and CVNN (wikicfp:204795) share only the host signal
+
+  ```yaml
+  - same: [official:cace-2027, wikicfp:204795]
+  # or, when they are different events:
+  - different: [official:cace-2027, wikicfp:204795]
+  ```
+
+- CACE (official:cace-2027) and EFAI (wikicfp:204853) share only the host signal
+
+  ```yaml
+  - same: [official:cace-2027, wikicfp:204853]
+  # or, when they are different events:
+  - different: [official:cace-2027, wikicfp:204853]
+  ```
+
+- CACE (official:cace-2027) and EICE (wikicfp:204683) share only the host signal
+
+  ```yaml
+  - same: [official:cace-2027, wikicfp:204683]
+  # or, when they are different events:
+  - different: [official:cace-2027, wikicfp:204683]
+  ```
+
+### Publisher ambiguous (1 new)
+
+### Rank ambiguous (1 new)
+
+### Topics unknown (2 new)
+
+…and 266 more new entries in `data/review/queue.json`.
