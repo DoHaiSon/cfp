@@ -193,7 +193,6 @@ export function createDetail(panel, context) {
   }
 
   function render(edition, state) {
-    const focusClose = !panel.contains(document.activeElement);
     panel.replaceChildren();
     const head = make("div", "detail-head");
     const titles = make("div");
@@ -209,7 +208,10 @@ export function createDetail(panel, context) {
     head.append(titles, closeButton);
     const body = make("div", "detail-body");
     panel.append(head, body);
-    if (focusClose) closeButton.focus();
+    // Focus the close button on a fresh open, and also on the rebuild after
+    // the full record loads: rebuilding removes the focused element, and
+    // focus would fall back to the page, out of reach of Escape.
+    closeButton.focus();
     if (edition.missing) return;
 
     if (state === "loading") body.append(make("p", "note", t("detail.loading")));
