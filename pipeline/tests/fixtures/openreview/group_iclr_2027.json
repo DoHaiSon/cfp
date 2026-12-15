@@ -1,0 +1,48 @@
+{
+ "groups": [
+  {
+   "id": "ICLR.cc/2027/Conference",
+   "content": {
+    "submission_id": {
+     "value": "ICLR.cc/2027/Conference/-/Submission"
+    },
+    "full_submission_invitation_id": {
+     "value": "ICLR.cc/2027/Conference/-/Full_Submission"
+    },
+    "title": {
+     "value": "The Fifteenth International Conference on Learning Representations"
+    },
+    "subtitle": {
+     "value": "ICLR 2027"
+    },
+    "website": {
+     "value": "https://iclr.cc/Conferences/2027"
+    },
+    "contact": {
+     "value": "program-chairs@example.org"
+    },
+    "location": {
+     "value": "San Francisco, CA, USA"
+    },
+    "start_date": {
+     "value": 1808769600000
+    },
+    "date": {
+     "value": ""
+    },
+    "program_chairs_id": {
+     "value": "ICLR.cc/2027/Conference/Program_Chairs"
+    }
+   },
+   "readers": [
+    "everyone"
+   ],
+   "domain": "ICLR.cc/2027/Conference",
+   "parent": "ICLR.cc/2027",
+   "host": "ICLR.cc",
+   "cdate": 1784583115231,
+   "mdate": 1796777148184
+  }
+ ],
+ "count": 1
+}

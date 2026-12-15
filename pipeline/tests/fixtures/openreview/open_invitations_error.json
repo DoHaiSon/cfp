@@ -1,0 +1,1 @@
+{"name":"ValidationError","message":"details must contain allowed values: all, replytoNote, repliedNotes, repliedEdits, repliedTags, repliedEdges, writable, writableWith (2026-12-15-7796988)","status":400,"details":{"path":"details","invalidValue":"none","reqId":"2026-12-15-7796988"}}
