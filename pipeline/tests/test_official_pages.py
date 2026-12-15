@@ -461,3 +461,56 @@ def test_dates_out_of_order_are_dropped(countries):
     assert tracked(result["milestones"]) == [("main", "submission", "March 1, 2027")]
     assert result["dropped"] == [{"track": "main", "type": "notification", "at": "February 1, 2027",
                                   "label": "Notification of acceptance"}]
+
+
+ETLTC_PAGE = """<html><head><title>ETLTC 2027</title></head><body>
+<h1>ETLTC Winter Conference Series 2027</h1>
+<h2>Deadlines 2027</h2>
+<p>Extended Abstract (500-800 words approx.) OR Full Paper Submission</p>
+<ul><li>IST DEADLINE: 20th November 2026&#8203; (preferred for attendees travelling to Japan)</li></ul>
+<p>We will NOT be able to accommodate any request for a visa invitation letter after 25th November.</p>
+<ul><li>2ND DEADLINE: 22nd December 2026 30th December (Regular FINAL deadline for virtual and local presenters)</li>
+<li>Acceptance/Rejection Notification (1st Deadline): 19th December 2026</li>
+<li>Acceptance/Rejection Notification (2nd Deadline): 4th January 2027</li>
+<li>FINAL Registration Deadline: 12th January 2027</li></ul>
+<p>Conference: 25-30 January 2027</p>
+<p>Full Paper Submission (Camera Ready):</p><p>1st March 2027</p>
+</body></html>"""
+
+
+def test_numbered_deadlines_are_cycles():
+    """ETLTC numbers its deadlines: each one is a cycle with its notification."""
+    from pipeline.adapters.official_pages import extract_page
+
+    result = extract_page(ETLTC_PAGE, "ETLTC", 2027, "ETLTC Winter Conference Series 2027", countries=set())
+    got = {(m["track"], m["type"]): (m["at"], m["previous"]) for m in result["milestones"]}
+    assert got[("cycle 1", "submission")] == ("20th November 2026", [])
+    assert got[("cycle 1", "notification")] == ("19th December 2026", [])
+    # "22nd December 2026 30th December": the later day without a year is the new deadline.
+    assert got[("cycle 2", "submission")] == ("30th December 2026", ["22nd December 2026"])
+    assert got[("cycle 2", "notification")] == ("4th January 2027", [])
+    assert ("main", "notification") not in got
+    assert ("main", "submission") not in got
+    assert got[("main", "camera_ready")][0] == "1st March 2027"
+    assert result["dropped"] == []
+
+
+def test_yearless_day_before_the_date_is_not_an_update():
+    """An earlier day after a full date is something else, not a new deadline."""
+    from pipeline.adapters.official_pages import find_dates, resolve_dates
+
+    line = {"text": "Paper submission: 22nd December 2026 10th December", "struck": [False] * 60}
+    found = find_dates(line)
+    assert [item["text"] for item in found] == ["22nd December 2026"]
+    current, previous = resolve_dates(line["text"], found)
+    assert current["text"] == "22nd December 2026" and previous == []
+
+
+def test_ordinal_day_is_not_a_cycle():
+    """"1st March 2027" is a day, not the first cycle."""
+    from pipeline.adapters.official_pages import read_label, round_track
+
+    assert round_track("Camera-ready: 1st March 2027") is None
+    assert round_track("Notification (2nd Deadline): 4th January 2027") == "cycle 2"
+    assert read_label("2ND DEADLINE", "2ND DEADLINE: 22nd December 2026") == ("cycle 2", "submission", "2ND DEADLINE")
+    assert read_label("Submission deadline (IST)", "Submission deadline (IST): 1 May 2027")[0] == "main"

@@ -73,5 +73,16 @@ Milestones, all in UTC (`timezone: UTC`, `at` like `2026-09-19T11:59:00Z`):
   no date of that type; the opening of the form (`Submission Start`) is skipped.
 
 `expdate` is not a milestone: it is the form's hard close, usually 30 minutes after
-the announced deadline. No email address is stored: `contact` and
+the announced deadline.
+
+Some workshops open one venue per call, named after the workshop with a
+suffix: `thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro` takes full papers
+and `.../CVPath-Vision4Neuro-Short-Papers-And-Abstracts` short papers. A venue
+whose id is another listed venue's id plus `-<words>` or `_<words>` (same
+year) is a track of it: its milestones get the track `<words>` in lower case
+(`short papers and abstracts`, `shared task`, `poster`). When the parent
+venue's record is in the same run they join it (`extra.tracks_from`);
+otherwise the record keeps them under the parent's acronym, drops the track
+suffix from its name and notes `extra.track_of`. A main-track suffix
+(`Conference_Regular_Track`) is not folded. No email address is stored: `contact` and
 `message_sender` are never read, and any address in a kept text is removed.

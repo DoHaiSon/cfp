@@ -921,6 +921,96 @@ def discover(budget, use_open=True):
     return venues, open_invitations, info
 
 
+def track_parent(venue_id, venues):
+    """The venue that ``venue_id`` is a track of, or ``None``.
+
+    Some workshops open one OpenReview venue per call, named after the
+    workshop with a suffix:
+    ``thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro`` takes full papers
+    and ``.../CVPath-Vision4Neuro-Short-Papers-And-Abstracts`` short papers.
+    Read alone, the second looks like an event of its own and takes the
+    workshop's other dates from other sources. A venue whose id is another
+    listed venue's id plus ``-<words>`` or ``_<words>`` is that venue's
+    track.
+
+    Parameters
+    ----------
+    venue_id
+        Venue id.
+    venues
+        All venue ids listed in this run.
+
+    Returns
+    -------
+    A tuple ``(parent_id, track)`` with the track in lower-case words, or
+    ``None``.
+    """
+    if venue_id.rsplit("/", 1)[-1].lower() in MAIN_SUFFIXES:
+        # Conference_Regular_Track is the main track, not a track of Conference.
+        return None
+    best = None
+    for other in venues:
+        if other == venue_id or len(other) >= len(venue_id) or not venue_id.startswith(other):
+            continue
+        rest = venue_id[len(other):]
+        if rest[0] not in "-_" or "/" in rest or not re.search(r"[A-Za-z]{3}", rest):
+            continue
+        if best is None or len(other) > len(best):
+            best = other
+    if best is None or parse_venue_id(best)["year"] != parse_venue_id(venue_id)["year"]:
+        return None
+    track = re.sub(r"[\s_-]+", " ", venue_id[len(best):]).strip().lower()
+    return best, track
+
+
+def fold_tracks(records, venues):
+    """Turn the records of track venues into tracks of their event.
+
+    A record whose venue is a track of another venue (see
+    :func:`track_parent`) has its milestones moved to that track. When the
+    parent's record is in the same run, they join it and the track record
+    goes; otherwise the track record keeps them under the parent's acronym
+    and venue, so the normalizer joins them to the event.
+
+    Parameters
+    ----------
+    records
+        Raw records of the run.
+    venues
+        All venue ids listed in this run.
+
+    Returns
+    -------
+    The records to write.
+    """
+    by_venue = {record["extra"].get("venue_id"): record for record in records}
+    result = []
+    for record in records:
+        venue_id = record["extra"].get("venue_id")
+        found = track_parent(venue_id, set(venues) | set(by_venue)) if venue_id else None
+        if not found:
+            result.append(record)
+            continue
+        parent_id, track = found
+        milestones = [dict(entry, track=track if entry.get("track") in (None, "main") else
+                           f"{track} {entry['track']}") for entry in record["milestones"]]
+        parent = by_venue.get(parent_id)
+        if parent is not None and parent is not record:
+            parent["milestones"].extend(milestones)
+            parent["extra"].setdefault("tracks_from", []).append(venue_id)
+            continue
+        parsed = parse_venue_id(parent_id)
+        record["milestones"] = milestones
+        record["acronym"] = parsed["acronym"] or record["acronym"]
+        name = record.get("name") or ""
+        cut = name.rfind(" - ")
+        if cut > 0 and re.sub(r"\W+", "", name[cut + 3:]).lower().startswith(re.sub(r"\W+", "", track)[:10]):
+            record["name"] = name[:cut].strip()
+        record["extra"]["track_of"] = parent_id
+        result.append(record)
+    return result
+
+
 def fetch(client, today=None, cap=REQUEST_CAP, limit=None, use_open=True, fetched_at=None, ranked=None):
     """Download venues and build raw records.
 
@@ -996,6 +1086,7 @@ def fetch(client, today=None, cap=REQUEST_CAP, limit=None, use_open=True, fetche
             log["no_invitation"] += 1
         records.append(build_record(venue, group, invitation, full_invitation, fetched_at,
                                     open_now=submission_id in open_invitations))
+    records = fold_tracks(records, listed)
     log["records"] = len(records)
     log["stopped"] = budget.stopped
     log["requests"] = len(client.log)

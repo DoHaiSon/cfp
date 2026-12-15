@@ -78,6 +78,14 @@ two links of the same host whose text or address says "important dates",
   main or regular papers). A round or cycle (`Round 2`, `(Round 1)`,
   `second cycle`) puts the date on track `cycle N`, the name ccfddl uses.
   Artifact evaluation and author response rows are dropped.
+- Numbered deadlines (`1st deadline`, `Notification (2nd Deadline)`) are
+  cycles too. A label that is only a numbered deadline (`2ND DEADLINE`) is the
+  paper deadline of that cycle. `IST DEADLINE` at the start of a line is read
+  as `1ST DEADLINE` (ETLTC types it with a capital I). An ordinal day
+  (`1st March 2027`) is never a cycle.
+- A day and month without a year right after a full date ("22nd December
+  2026 30th December"), later than it in the same year and at most 120 days
+  after it, is the new deadline; the full date goes to `previous`.
 - A call for short abstracts only ("1-page abstract submission deadline",
   "extended abstracts") goes to track `abstracts`.
 - "Final submission" (or "final paper", "final 6-page paper submission")

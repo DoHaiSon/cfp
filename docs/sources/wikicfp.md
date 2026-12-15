@@ -93,6 +93,18 @@ an abstract at most 90 days before the paper), and the change is kept in
 is taken out and kept in `extra.dates_out_of_order` (`type`, `at`,
 `label`). See `pipeline/adapters/milestone_order.py`.
 
+A call for workshop, tutorial or other proposals ("Call for Workshop
+Proposals") is no call for papers: it is skipped (counted as
+`proposal_calls` in the run log), unless its title also asks for papers.
+
+Several postings of one edition (same acronym, year and event dates, often a
+second posting typed when the deadlines were extended) must agree with the
+newest one (highest `eventid`). A date of an older posting whose type the
+newest posting does not give is kept only when it fits the newest posting's
+dates; otherwise it is taken out and kept in `extra.dates_out_of_order` with
+`newer_posting`. Dates of a type the newest posting also gives stay, as the
+earlier values the normalizer counts as extensions.
+
 ## Known limits
 
 - Anyone can post on WikiCFP, so there are duplicates (the same call posted
