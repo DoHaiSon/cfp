@@ -29,8 +29,11 @@ jobs:
             -A "cfp-tracker/1.0 (+https://github.com/${GITHUB_REPOSITORY})" \
             -H "Accept: application/rss+xml, application/xml;q=0.9, */*;q=0.8" \
             -H "Accept-Language: en-US,en;q=0.9" https://edas.info/rssConferences.php
-          probe "3 plain curl HEAD, EDAS home page" -I https://edas.info/
+          probe "3 compatible bot UA, feed" \
+            -A "Mozilla/5.0 (compatible; CFPTracker/1.0; +https://github.com/DoHaiSon/cfp)" https://edas.info/rssConferences.php
+          probe "5 plain curl HEAD, EDAS home page" -I https://edas.info/
           probe "4 plain curl HEAD, control site" -I https://www.ietf.org/
+          echo "runner address $(curl -sS --max-time 20 https://api.ipify.org)" >> /tmp/summary.txt
           echo "### Results" >> "$GITHUB_STEP_SUMMARY"
           sed 's/^/- /' /tmp/summary.txt >> "$GITHUB_STEP_SUMMARY"
           cat /tmp/summary.txt
