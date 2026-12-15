@@ -1,0 +1,53 @@
+# Discovery settings for the WikiCFP fetcher (pipeline/adapters/wikicfp.py).
+#
+# WikiCFP asks for 5 seconds between requests (robots.txt Crawl-delay), so a
+# run makes about 12 requests a minute. Pages read from the cache cost nothing.
+#
+# categories: WikiCFP category names, as in http://www.wikicfp.com/cfp/allcat.
+#   pages: how many pages (20 rows each, ordered by deadline) of
+#          call?conference=<name>&page=N to read. Default: listing_pages.
+#   rss:   also read rss?cat=<name> (the 20 newest CFPs). Default: true.
+# searches: queries for servlet/tool.search?q=<q>&year=<search_year>.
+
+listing_pages: 3          # default page cap per category
+fresh_pages: 2            # pages 1..fresh_pages are refreshed every run
+listing_max_age_hours: 20 # cache age for RSS, search and fresh listing pages
+deep_page_max_age_hours: 72  # cache age for listing pages after fresh_pages
+event_max_age_hours: 144  # cache age for event pages (6 days)
+max_listing_requests: 100 # network requests for RSS, search and listing pages
+max_event_requests: 250   # network requests for event pages
+max_minutes: 35           # no new request after this many minutes
+search_year: f            # t = this year, n = next year, f = this year and later, a = all
+all_feed: true            # also read the site-wide rss (50 newest CFPs of every field)
+# Items of the site-wide feed are kept only when their place or title names
+# one of these (events held in Vietnam); everything else comes from categories.
+all_feed_places: [vietnam, viet nam, hanoi, ha noi, ho chi minh, saigon, da nang, hue, nha trang,
+                  can tho, hai phong, quy nhon, vung tau, ha long, phu quoc]
+
+categories:
+  - {name: computer science}
+  - {name: artificial intelligence}
+  - {name: machine learning}
+  - {name: computer vision, pages: 4}
+  - {name: signal processing, pages: 6}
+  - {name: image processing}
+  - {name: pattern recognition}
+  - {name: wireless communications, pages: 6}
+  - {name: wireless networks, pages: 4}
+  - {name: wireless}
+  - {name: communications, pages: 4}
+  - {name: telecommunications}
+  - {name: networking}
+  - {name: 5g, pages: 2}
+  - {name: security}
+  - {name: cybersecurity}
+  - {name: internet of things}
+  - {name: robotics}
+  - {name: data mining}
+
+searches:
+  - vietnam
+  - viet nam
+  - hanoi
+  - ho chi minh
+  - da nang

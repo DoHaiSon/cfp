@@ -1,0 +1,94 @@
+# WikiCFP
+
+- Site: http://www.wikicfp.com/cfp/
+- Adapter: `pipeline/adapters/wikicfp.py`, settings in `pipeline/adapters/config/wikicfp.yaml`
+- Workflow: `.github/workflows/fetch-wikicfp.yml`, daily at 02:41 UTC
+- Output: `data/raw/wikicfp/<YYYY-MM-DD>.jsonl` (`cfp.raw/1`)
+- Trust: aggregator, `official: false` in `data/taxonomy/sources.yaml`, so its dates are `tentative`
+
+## License and attribution
+
+WikiCFP content is licensed under the
+[Creative Commons Attribution-Share Alike 3.0 License](http://creativecommons.org/licenses/by-sa/3.0/)
+(footer of every WikiCFP page). Data derived from it is credited to "WikiCFP
+contributors": every record keeps `source_url`, the WikiCFP event page it
+came from, and `extra.license` says "CC BY-SA 3.0, WikiCFP contributors". The
+website shows that link in the sources of each edition. Shared or adapted
+WikiCFP data must stay under CC BY-SA 3.0 (or a compatible license).
+
+## Access rules
+
+`robots.txt` allows every path for `*` and asks for `Crawl-delay: 5`. All
+requests go through `PoliteClient` (honest User-Agent, robots.txt, 5 seconds
+between requests, cache). A refused source (403, 429) is reported in the run
+log and the run exits with code 1; it is never retried with other headers.
+
+## What a run fetches
+
+1. Discovery
+   - `rss?cat=<category>`: the 20 newest calls of each configured category.
+   - `rss`: the 50 newest calls of the whole site. Only items whose place or
+     title names a place in Vietnam (`all_feed_places`) are kept, because
+     this feed covers every field.
+   - `servlet/tool.search?q=<query>&year=f`: searches (`vietnam`, `hanoi`,
+     ...). `year=f` means this year and later; `year=t` is this year only and
+     finds nothing for next year's events.
+   - `call?conference=<category>&page=N`: category listings, 20 rows per
+     page, ordered by deadline from today on. Pages 1-2 are read every day,
+     deeper pages (up to the category's `pages`) are kept in the cache for 3
+     days. A category stops at an empty page, its last page, or a page whose
+     deadlines are all past. Pages are read breadth first (page 1 of every
+     category, then page 2...), so a used up budget drops deep pages first.
+   - Events are deduplicated by `eventid`; `extra.listed_in` says where each
+     was found (`category:signal processing`, `rss:all`, `search:vietnam`).
+2. Event pages, `servlet/event.showcfp?eventid=N` (without the
+   `copyownerid` of a user's list). At most `max_event_requests` (250) are
+   downloaded per run; a page stays in the cache for 6 days, so a daily run
+   refreshes a rolling subset. Events never fetched come first, then those
+   with the nearest upcoming deadline.
+
+Budget: about 90 requests for discovery and up to 250 for event pages, which
+is about 28 minutes at one request every 5 seconds. `max_minutes` (35) stops
+new requests in time for the step timeout (40 minutes).
+
+## Field mapping
+
+| WikiCFP | Raw record |
+|---|---|
+| `eventid` | `source_id` |
+| event page URL without `copyownerid` | `source_url` |
+| heading `ACR 2027 : Full name` | `title`; `acronym` and `year` from the part before ` : ` (trailing years and `[...]` notes removed) |
+| `dc:description` | `name` |
+| `When` | `when`; the page's `v:startDate`/`v:endDate` give `start`, `end` |
+| `Where` | `location` (`N/A` becomes null) |
+| `Link` | `homepage` |
+| `Abstract Registration Due` | milestone `abstract` |
+| `Submission Deadline` | milestone `submission` |
+| `Notification Due` | milestone `notification` |
+| `Final Version Due` | milestone `camera_ready` |
+| other date rows | milestone with the WikiCFP label and no type |
+| struck-through or bracketed older date in a date cell | milestone `previous` |
+| `Categories` | `topics` (WikiCFP category names, unmapped) |
+| `copyownerid`, where it was listed, `v:eventType` | `extra.copyownerid`, `extra.listed_in`, `extra.event_type` |
+| parsed label/value table of the event page | `original` |
+
+WikiCFP gives no time zone, so `timezone` is null and the normalizer reads
+dates as 23:59 AoE with `time_assumed`.
+
+An event whose page was not read in this run (budget, time or an error)
+still gets a record from its listing row or RSS item: `title`, `name`,
+`when`, `location` and the listing's `Deadline` as one milestone without a
+type (label `Deadline`), with `extra.partial: true`. The original HTML is not
+kept in the repository; the HTTP cache (`data/cache/http`, kept between runs
+by `actions/cache`) holds the last downloads.
+
+## Known limits
+
+- Anyone can post on WikiCFP, so there are duplicates (the same call posted
+  twice under two event ids), journals and special issues (`When`/`Where`
+  `N/A`), and some typos in dates (a 2027 event with a 2026 final version
+  date). The normalizer flags journals and odd dates.
+- The listing column `Deadline` does not say which deadline it is.
+- No sample page showed an extended deadline; the parser takes the date in
+  the page's `v:startDate` markup as current and any other date in the cell
+  (struck through or in brackets) as `previous`.
