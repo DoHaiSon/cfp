@@ -16,3 +16,15 @@ official:
 sample:
   label: Sample data
   official: false
+openreview:
+  label: OpenReview
+  official: true
+ccfddl:
+  label: CCF Deadlines (ccfddl)
+  official: false
+aideadlines:
+  label: Hugging Face AI Deadlines
+  official: false
+secdeadlines:
+  label: Security and Privacy Deadlines
+  official: false
