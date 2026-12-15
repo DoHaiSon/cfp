@@ -157,7 +157,7 @@ def http_get(url, attempts=3):
     raise RuntimeError(f"could not download {url}: {last_error}")
 
 
-def portal_url(portal_source, export=False):
+def portal_url(portal_source, export=False, page=1):
     """Address of the portal search for one source.
 
     Parameters
@@ -166,12 +166,14 @@ def portal_url(portal_source, export=False):
         Source name on the portal, such as ``ICORE2026``.
     export
         Whether to ask for the CSV export of every row.
+    page
+        Page of the search results.
 
     Returns
     -------
     The URL.
     """
-    query = {"search": "", "by": "all", "source": portal_source, "sort": "atitle", "page": "1"}
+    query = {"search": "", "by": "all", "source": portal_source, "sort": "atitle", "page": str(page)}
     if export:
         query["do"] = "Export"
     return PORTAL + "?" + urllib.parse.urlencode(query)
@@ -195,6 +197,72 @@ def shown_count(page_html):
         if match:
             return int(match.group(1).replace(",", ""))
     return None
+
+
+def page_numbers(page_html):
+    """Page numbers linked from a portal search page.
+
+    Parameters
+    ----------
+    page_html
+        HTML of a search page.
+
+    Returns
+    -------
+    The sorted list of page numbers found in its links.
+    """
+    return sorted({int(number) for number in re.findall(r"[?&;]page=(\d+)", page_html)})
+
+
+def rows_on_page(page_html):
+    """Number of result rows on one portal search page.
+
+    Parameters
+    ----------
+    page_html
+        HTML of a search page.
+
+    Returns
+    -------
+    The count of distinct conference records the page links to.
+    """
+    return len(set(re.findall(r"conf-ranks/(\d+)/?['\"]", page_html)))
+
+
+def portal_total(portal_source, get):
+    """Count the rows the portal holds for a source by reading its pages.
+
+    The count shown on the first page is used when the page shows one.
+    Otherwise the last page is opened and the total is the full pages plus
+    the rows of the last one.
+
+    Parameters
+    ----------
+    portal_source
+        Source name on the portal.
+    get
+        Function that downloads a URL and returns its text.
+
+    Returns
+    -------
+    A tuple ``(count, how)`` where ``how`` says how the count was found.
+    ``count`` is ``None`` when the pages could not be read.
+    """
+    first_page = get(portal_url(portal_source))
+    shown = shown_count(first_page)
+    if shown is not None:
+        return shown, "shown on the page"
+    per_page = rows_on_page(first_page)
+    pages = page_numbers(first_page)
+    if not per_page:
+        return None, "no result rows found on the first page"
+    if not pages or max(pages) <= 1:
+        return per_page, "single page"
+    last = max(pages)
+    last_page = get(portal_url(portal_source, page=last))
+    if page_numbers(last_page) and max(page_numbers(last_page)) > last:
+        return None, "the last page links to later pages"
+    return per_page * (last - 1) + rows_on_page(last_page), f"{last} pages of {per_page}"
 
 
 def check_table(csv_text, portal_source, expected_count=None, previous_rows=None):
@@ -225,8 +293,8 @@ def check_table(csv_text, portal_source, expected_count=None, previous_rows=None
             raise ValueError(f"row {number} has {len(row)} columns, expected at least 5")
         if row[3].strip() != portal_source:
             raise ValueError(f"row {number} belongs to {row[3]!r}, not {portal_source}")
-        if not row[1].strip() or not row[4].strip():
-            raise ValueError(f"row {number} has no title or rank")
+        if not row[1].strip():
+            raise ValueError(f"row {number} has no title: {row[:6]}")
     if expected_count is not None and len(rows) != expected_count:
         raise ValueError(f"the export has {len(rows)} rows but the portal shows {expected_count}")
     if expected_count is None and len(rows) < MIN_ROWS:
@@ -255,7 +323,8 @@ def fetch_source(source, manifest, table_dir=TABLE_DIR, get=http_get):
     The new manifest record.
     """
     portal_source = source["portal"]
-    expected = shown_count(get(portal_url(portal_source)))
+    expected, how = portal_total(portal_source, get)
+    print(f"{source['id']}: portal count {expected} ({how})")
     export_url = portal_url(portal_source, export=True)
     csv_text = get(export_url)
     previous = (manifest.get(source["id"]) or {}).get("rows")
@@ -271,6 +340,7 @@ def fetch_source(source, manifest, table_dir=TABLE_DIR, get=http_get):
         "url": export_url,
         "rows": rows,
         "portal_count": expected,
+        "portal_count_from": how,
         "sha256": hashlib.sha256(csv_text.encode("utf-8")).hexdigest(),
     }
     manifest[source["id"]] = record

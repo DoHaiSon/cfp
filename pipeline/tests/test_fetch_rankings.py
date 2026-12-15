@@ -42,6 +42,7 @@ def test_whole_table_passes():
     (table("ICORE2026", 50), 987, None),
     (table("ICORE2026", 50), None, None),
     (table("CORE2023", 400), None, None),
+    ('"1","","C1","ICORE2026","A"\n' * 400, None, None),
     (table("ICORE2026", 400), None, 900),
     ("<!DOCTYPE html><html>sign in</html>", None, None),
 ])
@@ -72,3 +73,18 @@ def test_download_is_kept_with_its_record(tmp_path):
     assert record["rows"] == 987 and record["portal_count"] == 987
     assert (tmp_path / "ICORE2026.csv").exists()
     assert manifest["ICORE2026"]["sha256"]
+
+
+def search_page(rows, last_page):
+    links = "".join(f'<a href="/conf-ranks/{n}/">x</a>' for n in rows)
+    pages = "".join(f'<a href="?search=&page={p}">{p}</a>' for p in range(1, last_page + 1))
+    return f"<table>{links}</table>{pages}"
+
+
+def test_total_counted_from_pages():
+    def get(url):
+        if "page=20" in url:
+            return search_page(range(1, 38), 20)
+        return search_page(range(1, 51), 20)
+
+    assert fr.portal_total("ICORE2026", get) == (50 * 19 + 37, "20 pages of 50")
