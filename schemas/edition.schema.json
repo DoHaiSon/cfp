@@ -122,9 +122,15 @@
           ]
         },
         "method": {
-          "type": [
-            "string",
-            "null"
+          "description": "How the topics were set: reviewer override, Field of Research codes of the matched ranking row (data/taxonomy/for_topic_map.yaml), source labels, keyword rules on the name, the previous edition, or none.",
+          "enum": [
+            "override",
+            "ranking_for",
+            "source_topic",
+            "keyword_rule",
+            "inherited",
+            "none",
+            null
           ]
         }
       }

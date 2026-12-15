@@ -1,0 +1,156 @@
+# Maps ANZSRC Field of Research (FoR) codes to topic ids from topics.yaml.
+#
+# The CORE and ICORE ranking tables give every conference one to three FoR
+# codes, primary first. When a series is matched to a ranking row (the match of
+# rankings in data/review and rankings.json, newest table with codes first),
+# its topics come from these codes (method ranking_for), before source labels
+# and keyword rules. A code says which field a conference belongs to; it does
+# not say which topic inside that field, so each entry has:
+#
+#   allowed   topic ids the code allows. One is assigned when the edition name
+#             (keyword rules of topics.yaml) or a source label names it.
+#             "all" allows every topic: the code only says "this is computing"
+#             or "this is engineering".
+#   fallback  topic ids assigned when no allowed topic is named. Only the
+#             first code of a row that has a fallback gives one, so a
+#             secondary code never adds a topic the name does not support.
+#
+# fallback ids count as allowed. cross_cutting topics are application areas
+# (a medical imaging or an education conference); they are kept whenever the
+# name or a source label names them, whatever the code.
+#
+# Lookup: the code as written (4603, 0801, CSE), then its two-digit division
+# (46, 08). A code with no entry is ignored. When no code gives a topic, the
+# next methods (source labels, keyword rules) decide as before.
+#
+# Both code families appear: ANZSRC 2020 (46xx computing, 40xx engineering) in
+# CORE2020 and newer, ANZSRC 2008 (08xx computing, 09xx engineering, 10xx
+# technology) in CORE2018 and older and ERA2010. The 2008 tables used some
+# codes loosely (CORE put SIGMOD under 0804 "data format" and wireless
+# conferences under 1006 "computer hardware"), so those entries follow how
+# the tables use the code, not only its official title.
+
+cross_cutting: [health, education, bioinformatics, transportation, remote-sensing]
+
+codes:
+  # ANZSRC 2020, division 46: Information and computing sciences
+  "46": {allowed: all}
+  "4601": {allowed: all}  # Applied computing: the name says which application
+  "4602":  # Artificial intelligence
+    allowed: [machine-learning, nlp, speech, computer-vision, image-processing, robotics, control, optimization,
+              data-mining, information-retrieval, formal-methods, computational-science]
+    fallback: [artificial-intelligence]
+  "4603":  # Computer vision and multimedia computation (incl. audio, image and video processing, pattern recognition)
+    allowed: [image-processing, multimedia, speech, signal-processing, machine-learning, remote-sensing]
+    fallback: [computer-vision]
+  "4604":  # Cybersecurity and privacy
+    allowed: [privacy, cryptography, blockchain, networking, iot]
+    fallback: [security]
+  "4605":  # Data management and data science
+    allowed: [information-retrieval, machine-learning, business-informatics, multimedia]
+    fallback: [databases, data-mining]
+  "4606":  # Distributed computing and systems software (incl. networking, mobile, cloud, HPC, operating systems)
+    allowed: [networking, communications, wireless, cloud, hpc, iot, embedded-systems, blockchain,
+              computer-architecture, information-retrieval]
+    fallback: [distributed-systems]
+  "4607":  # Graphics, augmented reality and games
+    allowed: [multimedia, hci, computer-vision, image-processing, computational-science]
+    fallback: [graphics]
+  "4608":  # Human-centred computing
+    allowed: [graphics, multimedia, information-retrieval, iot, artificial-intelligence]
+    fallback: [hci]
+  "4609":  # Information systems
+    allowed: [databases, data-mining, information-retrieval, hci, security, cloud]
+    fallback: [business-informatics]
+  "4610":  # Library and information studies
+    allowed: [databases]
+    fallback: [information-retrieval]
+  "4611":  # Machine learning
+    allowed: [artificial-intelligence, data-mining, computer-vision, nlp, speech, optimization, theory]
+    fallback: [machine-learning]
+  "4612":  # Software engineering
+    allowed: [programming-languages, formal-methods, embedded-systems, distributed-systems, cloud]
+    fallback: [software-engineering]
+  "4613":  # Theory of computation
+    allowed: [algorithms, formal-methods, programming-languages, cryptography, quantum, information-theory,
+              optimization, computational-science]
+    fallback: [theory]
+  "4699": {allowed: all}
+  # Not an ANZSRC code: ICORE marks computer systems engineering venues (architecture,
+  # EDA, FPGA, test, robotics, HPC) and a few education venues with CSE.
+  "CSE":
+    allowed: [computer-architecture, vlsi-circuits, embedded-systems, hpc, distributed-systems, robotics, control,
+              quantum, iot, power-energy, networking, communications, signal-processing, image-processing]
+
+  # ANZSRC 2020, division 40: Engineering
+  "40": {allowed: all}
+  "4001": {allowed: [control, communications, remote-sensing], fallback: [aerospace]}
+  "4002": {allowed: [control, embedded-systems], fallback: [transportation]}
+  "4003": {allowed: [signal-processing, image-processing, bioinformatics], fallback: [health]}
+  "4006":  # Communications engineering (incl. antennas, networks, optical, satellite, signal processing, wireless)
+    allowed: [wireless, networking, antennas-electromagnetics, signal-processing, information-theory, photonics, iot,
+              aerospace]
+    fallback: [communications]
+  "4007": {allowed: [robotics, embedded-systems, aerospace], fallback: [control]}  # Control engineering, mechatronics and robotics
+  "4008": {allowed: [control, vlsi-circuits], fallback: [power-energy]}  # Electrical engineering
+  "4009":  # Electronics, sensors and digital hardware
+    allowed: [computer-architecture, embedded-systems, iot, photonics, quantum, antennas-electromagnetics, signal-processing]
+    fallback: [vlsi-circuits]
+  "4010": {fallback: [education]}  # Engineering practice and education
+  "4013": {fallback: [remote-sensing]}  # Geomatic engineering
+  "4018": {allowed: [vlsi-circuits, photonics, quantum]}  # Nanotechnology
+  "4099": {allowed: all}
+
+  # ANZSRC 2008, division 08: Information and computing sciences
+  "08": {allowed: all}
+  "0801":  # Artificial intelligence and image processing
+    allowed: [machine-learning, computer-vision, image-processing, nlp, speech, robotics, optimization, data-mining,
+              multimedia, signal-processing, information-retrieval, formal-methods, computational-science]
+    fallback: [artificial-intelligence]
+  "0802":  # Computation theory and mathematics
+    allowed: [algorithms, formal-methods, programming-languages, cryptography, quantum, information-theory,
+              optimization, computational-science]
+    fallback: [theory]
+  "0803":  # Computer software (incl. architecture, security, concurrency, operating systems, languages)
+    allowed: [programming-languages, formal-methods, computer-architecture, security, distributed-systems,
+              embedded-systems, multimedia, hpc, cloud]
+    fallback: [software-engineering]
+  "0804":  # Data format; CORE used it for databases, retrieval and coding
+    allowed: [data-mining, information-retrieval, information-theory, cryptography, multimedia, algorithms]
+    fallback: [databases]
+  "0805":  # Distributed computing (incl. grid, mobile, networking, ubiquitous, web)
+    allowed: [networking, communications, wireless, cloud, hpc, iot, embedded-systems, information-retrieval, hci]
+    fallback: [distributed-systems]
+  "0806":  # Information systems (incl. HCI, databases, decision support)
+    allowed: [hci, databases, data-mining, information-retrieval, security, cloud, multimedia]
+    fallback: [business-informatics]
+  "0807": {allowed: [databases], fallback: [information-retrieval]}  # Library and information studies
+  "0899": {allowed: all}
+
+  # ANZSRC 2008, division 09: Engineering
+  "09": {allowed: all}
+  "0901": {allowed: [control, communications, remote-sensing], fallback: [aerospace]}
+  "0902": {allowed: [control, embedded-systems, wireless], fallback: [transportation]}
+  "0903": {allowed: [signal-processing, image-processing, bioinformatics], fallback: [health]}
+  "0906":  # Electrical and electronic engineering (incl. circuits, control, power, photonics, signal processing)
+    allowed: [signal-processing, vlsi-circuits, power-energy, control, robotics, photonics, communications,
+              embedded-systems, antennas-electromagnetics]
+  "0909": {allowed: [databases, computational-science], fallback: [remote-sensing]}  # Geomatic engineering
+  "0910": {allowed: [robotics, control, computer-vision]}  # Manufacturing engineering
+  "0913": {allowed: [robotics, control]}  # Mechanical engineering
+  "0999": {allowed: all}
+
+  # ANZSRC 2008, division 10: Technology
+  "10": {allowed: all}
+  "1005":  # Communications technologies
+    allowed: [wireless, networking, antennas-electromagnetics, signal-processing, information-theory, photonics, iot]
+    fallback: [communications]
+  "1006":  # Computer hardware; CORE also used it for networking and wireless venues
+    allowed: [computer-architecture, vlsi-circuits, embedded-systems, hpc, networking, wireless, communications,
+              signal-processing, iot, quantum, distributed-systems]
+
+  # Other divisions seen in the 2008 tables
+  "11": {fallback: [health]}  # Medical and health sciences
+  "12": {allowed: [hci, graphics, iot]}  # Built environment and design
+  "15": {fallback: [business-informatics]}  # Commerce, management, tourism and services
+  "17": {allowed: [artificial-intelligence, hci, nlp, speech, machine-learning]}  # Psychology and cognitive sciences

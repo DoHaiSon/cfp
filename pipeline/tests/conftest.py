@@ -51,7 +51,8 @@ def country_index():
 def taxonomy():
     """Topic taxonomy of the repository."""
     return Taxonomy(build.load_yaml(TAXONOMY / "topics.yaml", []),
-                    build.load_yaml(TAXONOMY / "source_topic_map.yaml", {}))
+                    build.load_yaml(TAXONOMY / "source_topic_map.yaml", {}),
+                    build.load_yaml(TAXONOMY / "for_topic_map.yaml", {}))
 
 
 @pytest.fixture()

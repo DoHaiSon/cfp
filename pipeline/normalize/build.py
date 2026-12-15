@@ -13,7 +13,7 @@ from . import dedupe, history, overrides as overrides_mod, ranking, review
 from .extract import extract
 from .flags import compute_flags
 from .text import fold, host_of, is_shared_host, normalize_acronym
-from .topics import Taxonomy, assign_topics
+from .topics import Taxonomy, assign_topics, ranking_codes
 
 SCHEMA_VERSION = 1
 RAW_SCHEMA = "cfp.raw/1"
@@ -255,7 +255,8 @@ def run(root, generated_at=None, geonames=None, write=True):
     generated_at = generated_at or utc_now()
     sources_info = load_yaml(taxonomy_dir / "sources.yaml", {})
     topic_list = load_yaml(taxonomy_dir / "topics.yaml", [])
-    taxonomy = Taxonomy(topic_list, load_yaml(taxonomy_dir / "source_topic_map.yaml", {}))
+    taxonomy = Taxonomy(topic_list, load_yaml(taxonomy_dir / "source_topic_map.yaml", {}),
+                        load_yaml(taxonomy_dir / "for_topic_map.yaml", {}))
     aliases = load_yaml(taxonomy_dir / "country_aliases.yaml", {})
     blocked = load_yaml(taxonomy_dir / "blocked_domains.yaml", []) or []
     flag_rules = load_yaml(taxonomy_dir / "flag_rules.yaml", {})
@@ -371,17 +372,6 @@ def run(root, generated_at=None, geonames=None, write=True):
                     parent_id = matches[0]
         edition["parent_id"] = parent_id
 
-    for members in by_series.values():
-        previous_topics = None
-        for edition in members:
-            labels = sorted({label for candidate in edition["cluster"] for label in candidate["topics_raw"]})
-            result = assign_topics(edition["name"], labels, taxonomy, previous_topics, edition["fix"].get("topics"))
-            edition["topics"] = {"value": result["value"], "status": result["status"], "method": result["method"]}
-            edition["topics_reason"] = result["reason"]
-            edition["topics_unmapped"] = result["unmapped"]
-            if result["value"]:
-                previous_topics = result["value"]
-
     new_state = {}
     for edition in editions:
         grouped = history.observations(edition["cluster"])
@@ -441,6 +431,22 @@ def run(root, generated_at=None, geonames=None, write=True):
             eligible += 1
             if per_table.get(newest_icore, {}).get("match") in ("exact_acronym", "fuzzy_title", "override"):
                 joined += 1
+
+    # Topics come after the ranking join: the Field of Research codes of the
+    # matched ranking row are the first automatic signal (section 4.4).
+    for series_id, members in by_series.items():
+        codes = ranking_codes(ranks.get(series_id, {}), tables, ranking_sources, members[-1]["acronym_norm"])
+        previous_topics = None
+        for edition in members:
+            labels = sorted({label for candidate in edition["cluster"] for label in candidate["topics_raw"]})
+            result = assign_topics(edition["name"], labels, taxonomy, previous_topics, edition["fix"].get("topics"),
+                                   codes["codes"] if codes else None)
+            edition["topics"] = {"value": result["value"], "status": result["status"], "method": result["method"]}
+            edition["topics_reason"] = result["reason"]
+            edition["topics_unmapped"] = result["unmapped"]
+            edition["topics_for"] = codes
+            if result["value"]:
+                previous_topics = result["value"]
 
     for series in series_list:
         unsure = [(table_id, result) for table_id, result in ranks.get(series["id"], {}).items()
@@ -569,7 +575,8 @@ def run(root, generated_at=None, geonames=None, write=True):
             "provenance": {
                 "country": {"reason": edition.get("country_reason"), "candidates": edition.get("country_candidates"),
                             "corrected_city": edition.get("corrected_city")},
-                "topics": {"reason": edition["topics_reason"], "unmapped_source_topics": edition["topics_unmapped"]},
+                "topics": {"reason": edition["topics_reason"], "unmapped_source_topics": edition["topics_unmapped"],
+                           "field_of_research": edition["topics_for"]},
             },
             "review": open_items,
             "topic_labels": {topic: topic_by_id[topic]["en"] for topic in edition["topics"]["value"] if topic in topic_by_id},

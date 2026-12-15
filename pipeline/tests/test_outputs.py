@@ -57,6 +57,11 @@ def test_expected_editions(fixture_run):
     assert submission == {"type": "submission", "track": "main", "at": "2026-09-23T23:59:00-12:00",
                           "status": "confirmed", "extended_count": 1}
     assert icassp["rank_latest"] == {"source": "ICORE2026", "rank": "B", "match": "exact_acronym"}
+    # Topics come from the FoR code of the matched ICORE row (4006).
+    assert icassp["topics"]["method"] == "ranking_for"
+    assert "signal-processing" in icassp["topics"]["value"] and "graphics" not in icassp["topics"]["value"]
+    provenance = fixture_run["editions"]["icassp-2027"]["provenance"]["topics"]
+    assert provenance["field_of_research"] == {"source": "ICORE2026", "codes": ["4006"]}
     assert editions["icca-2026"]["country"]["value"] == "TR"
     assert editions["wcnc-2027"]["country"] == {"value": "US", "status": "resolved", "method": "override"}
     assert editions["euspico-2027"]["country"]["status"] == "ambiguous"

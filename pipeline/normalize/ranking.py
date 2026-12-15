@@ -1,6 +1,7 @@
 """Join series with ranking tables such as ICORE and CORE (section 4.5)."""
 
 import csv
+import re
 from pathlib import Path
 
 from rapidfuzz import fuzz
@@ -52,7 +53,12 @@ def load_table(path):
 
     Returns
     -------
-    A list of dicts with ``title``, ``acronym``, ``acronym_norm`` and ``rank``.
+    A list of dicts with ``title``, ``acronym``, ``acronym_norm``, ``rank``
+    and ``for_codes``: the Field of Research codes of the row, as written
+    (``4603``, ``0801``, ``46``, ``CSE``), primary first. A header table
+    gives them in columns named ``for``, ``for1``, ``primary for`` and the
+    like; the CORE export has them in the three columns after the has-data
+    flag.
     """
     rows = []
     with open(path, encoding="utf-8-sig", newline="") as handle:
@@ -64,9 +70,13 @@ def load_table(path):
         if "title" in lowered and "rank" in lowered:
             title_at, rank_at = lowered.index("title"), lowered.index("rank")
             acronym_at = lowered.index("acronym") if "acronym" in lowered else None
+            # Field of Research columns: for, for1, primary for, for code and the like.
+            for_at = [index for index, cell in enumerate(lowered)
+                      if re.match(r"^(?:primary |secondary |third )?for(?: ?code)?(?: ?\d)?$", cell)]
             body = reader
         else:
             title_at, acronym_at, rank_at = 1, 2, 4
+            for_at = [6, 7, 8]
             body = [first_row] + list(reader)
         for row in body:
             if len(row) <= max(title_at, rank_at):
@@ -77,6 +87,7 @@ def load_table(path):
                 "acronym": acronym,
                 "acronym_norm": normalize_acronym(acronym),
                 "rank": normalize_rank(row[rank_at]),
+                "for_codes": [row[index].strip() for index in for_at if index < len(row) and row[index].strip()],
             })
     return rows
 

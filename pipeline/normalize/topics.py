@@ -8,7 +8,7 @@ from .text import fold
 class Taxonomy:
     """Topic ids, labels and keyword rules loaded from ``topics.yaml``."""
 
-    def __init__(self, topics, source_map=None):
+    def __init__(self, topics, source_map=None, for_map=None):
         """Build the keyword patterns.
 
         Parameters
@@ -18,8 +18,14 @@ class Taxonomy:
             optional ``exclude`` list of phrases removed before matching, so
             that ``neural networks`` does not count as networking.
         source_map
-            Dict from a source's topic label to a list of topic ids, read from
-            ``source_topic_map.yaml``. Labels are compared folded.
+            Dict from a source's topic label to a list of topic ids, or to a
+            dict with ``topics``, ``allowed`` and ``fallback`` for a coarse
+            category, read from ``source_topic_map.yaml``. Labels are
+            compared folded.
+        for_map
+            Dict with ``codes`` (Field of Research code to a dict with
+            ``allowed`` and ``fallback``) and ``cross_cutting`` (topic ids),
+            read from ``for_topic_map.yaml``.
         """
         self.topics = topics
         self.ids = [topic["id"] for topic in topics]
@@ -31,35 +37,118 @@ class Taxonomy:
             pattern = r"\b(?:" + "|".join(re.escape(word) for word in sorted(words, key=len, reverse=True)) + r")\b"
             excluded = [fold(phrase) for phrase in topic.get("exclude", []) if phrase]
             self.patterns.append((topic["id"], re.compile(pattern), excluded))
-        self.source_map = {}
-        for label, ids in (source_map or {}).items():
-            ids = [ids] if isinstance(ids, str) else list(ids or [])
-            self.source_map[fold(label)] = [item for item in ids if item in self.ids]
+        self.source_map = {fold(label): self._entry(value) for label, value in (source_map or {}).items()}
+        for_map = for_map or {}
+        self.for_codes = {str(code).strip().upper(): self._entry(value)
+                          for code, value in (for_map.get("codes") or {}).items()}
+        self.cross_cutting = set(self._ids(for_map.get("cross_cutting")))
 
-    def from_source(self, labels):
+    def _ids(self, value):
+        """Known topic ids of a list, a single id or ``all``."""
+        if value == "all":
+            return list(self.ids)
+        value = [value] if isinstance(value, str) else list(value or [])
+        return [item for item in value if item in self.ids]
+
+    def _entry(self, value):
+        """A mapping entry as a dict of id sets ``topics``, ``allowed`` and ``fallback``.
+
+        A plain list means ids that are always assigned. ``fallback`` ids are
+        also ``allowed``.
+        """
+        if not isinstance(value, dict):
+            return {"topics": set(self._ids(value)), "allowed": set(), "fallback": set()}
+        fallback = set(self._ids(value.get("fallback")))
+        return {"topics": set(self._ids(value.get("topics"))),
+                "allowed": set(self._ids(value.get("allowed"))) | fallback, "fallback": fallback}
+
+    def ordered(self, found):
+        """Topic ids of a set in taxonomy order."""
+        return [topic for topic in self.ids if topic in found]
+
+    def from_source(self, labels, named=()):
         """Topic ids for topic labels given by a source.
 
         Parameters
         ----------
         labels
             Labels as written by the source.
+        named
+            Topic ids named by the edition name (:meth:`from_name`). A coarse
+            category gives those of its ``allowed`` ids, or its ``fallback``
+            when the name names none of them.
 
         Returns
         -------
         A tuple ``(ids, unmapped)``: mapped topic ids in taxonomy order and the
         labels that have no mapping yet.
         """
-        found = set()
+        found, _, unmapped = self.source_topics(labels, named)
+        return self.ordered(found), unmapped
+
+    def source_topics(self, labels, named):
+        """Source topics as ``(all ids, ids not taken from a fallback, unmapped labels)``."""
+        named = set(named)
+        found, firm = set(), set()
         unmapped = []
         for label in labels or []:
             key = fold(label)
             if key in self.source_map:
-                found.update(self.source_map[key])
+                entry = self.source_map[key]
+                hits = named & entry["allowed"]
+                firm |= entry["topics"] | hits
+                found |= entry["topics"] | hits | (set() if hits else entry["fallback"])
             elif key in self.ids:
                 found.add(key)
+                firm.add(key)
             else:
                 unmapped.append(label)
-        return [topic for topic in self.ids if topic in found], unmapped
+        return found, firm, unmapped
+
+    def from_codes(self, codes, named, by_name=()):
+        """Topic ids for the Field of Research codes of a ranking row.
+
+        Parameters
+        ----------
+        codes
+            Codes as written in the table, primary first (``4603``, ``0801``,
+            ``46``, ``CSE``).
+        named
+            Topic ids named by the edition name or by source labels.
+        by_name
+            Topic ids named by the edition name alone. When the name names
+            topics (other than cross-cutting ones) and no code allows any of
+            them, the row is not trusted and nothing is returned: the ranking
+            match is then often a different series with the same acronym, or
+            the code is too far from what the conference is about.
+
+        Returns
+        -------
+        Topic ids in taxonomy order: the named ids that some code allows, or,
+        when none is named, the fallback of the first code that has one; plus
+        named cross-cutting ids. Empty when no code is known, none gives a
+        topic or the codes disagree with the name.
+        """
+        named = set(named)
+        entries = []
+        for code in codes or []:
+            code = str(code).strip().upper()
+            entry = self.for_codes.get(code) or (self.for_codes.get(code[:2]) if code[:2].isdigit() else None)
+            if entry is not None:
+                entries.append(entry)
+        if not entries:
+            return []
+        allowed = set().union(*(entry["topics"] | entry["allowed"] for entry in entries))
+        field_by_name = set(by_name) - self.cross_cutting
+        if field_by_name and not field_by_name & allowed:
+            return []
+        found = (named & allowed) - self.cross_cutting
+        if not found:
+            found = set(next((entry["fallback"] for entry in entries if entry["fallback"]), ()))
+        found |= set().union(*(entry["topics"] for entry in entries))
+        if found:
+            found |= named & self.cross_cutting
+        return self.ordered(found)
 
     def from_name(self, name):
         """Topic ids whose keywords appear as whole words in a name.
@@ -86,8 +175,16 @@ class Taxonomy:
         return found
 
 
-def assign_topics(name, source_labels, taxonomy, previous=None, override=None):
+def assign_topics(name, source_labels, taxonomy, previous=None, override=None, for_codes=None):
     """Topics for one edition, following the order of section 4.4.
+
+    The order is: reviewer override, Field of Research codes of the series'
+    ranking row, source labels, keyword rules on the name, the previous
+    edition of the series. Ranking codes come first because aggregator
+    categories are coarse and sometimes wrong (ccfddl files ICASSP under
+    graphics), while CORE gives each conference its own field. A code names
+    a field, not a topic, so the name and the source labels pick topics
+    inside the field (see ``data/taxonomy/for_topic_map.yaml``).
 
     Parameters
     ----------
@@ -101,19 +198,29 @@ def assign_topics(name, source_labels, taxonomy, previous=None, override=None):
         Resolved topic ids of the previous edition of the same series.
     override
         Topic ids set by a reviewer, or ``None``.
+    for_codes
+        Field of Research codes of the ranking row matched to the series, or
+        ``None``.
 
     Returns
     -------
-    A dict with ``value`` (list of ids), ``status``, ``method``, ``reason``
-    and ``unmapped`` (source labels without a mapping).
+    A dict with ``value`` (list of ids), ``status``, ``method``
+    (``override``, ``ranking_for``, ``source_topic``, ``keyword_rule``,
+    ``inherited`` or ``none``), ``reason`` and ``unmapped`` (source labels
+    without a mapping).
     """
     if override is not None:
         ids = [topic for topic in override if topic in taxonomy.ids]
         return {"value": ids, "status": "resolved", "method": "override", "reason": None, "unmapped": []}
-    mapped, unmapped = taxonomy.from_source(source_labels)
-    if mapped:
-        return {"value": mapped, "status": "resolved", "method": "source_topic", "reason": None, "unmapped": unmapped}
     by_name = taxonomy.from_name(name)
+    found, firm, unmapped = taxonomy.source_topics(source_labels, by_name)
+    if for_codes:
+        by_code = taxonomy.from_codes(for_codes, set(by_name) | firm, by_name)
+        if by_code:
+            return {"value": by_code, "status": "resolved", "method": "ranking_for", "reason": None, "unmapped": unmapped}
+    if found:
+        return {"value": taxonomy.ordered(found), "status": "resolved", "method": "source_topic", "reason": None,
+                "unmapped": unmapped}
     if by_name:
         return {"value": by_name, "status": "resolved", "method": "keyword_rule", "reason": None, "unmapped": unmapped}
     if previous:
@@ -122,3 +229,39 @@ def assign_topics(name, source_labels, taxonomy, previous=None, override=None):
     if unmapped:
         reason += ". Source topics without a mapping: " + ", ".join(unmapped[:5])
     return {"value": [], "status": "unknown", "method": "none", "reason": reason, "unmapped": unmapped}
+
+
+def ranking_codes(per_table, tables, sources, acronym_norm):
+    """Field of Research codes of the ranking row matched to a series.
+
+    The match is the one :func:`ranking.rank_series` already made; this only
+    finds the matched row again by its title. The newest table whose matched
+    row has codes wins.
+
+    Parameters
+    ----------
+    per_table
+        Results of ``ranking.rank_series`` for the series (table id to match).
+    tables
+        Output of ``ranking.load_tables``.
+    sources
+        Ranking sources from ``ranking_sources.yaml`` with ``id`` and ``year``.
+    acronym_norm
+        Normalized acronym of the series, to choose between rows with the same
+        title.
+
+    Returns
+    -------
+    A dict with ``source`` and ``codes``, or ``None``.
+    """
+    order = sorted(sources, key=lambda source: -int(source.get("year") or 0))
+    for source in order:
+        result = per_table.get(source["id"])
+        if not result or result["match"] not in ("exact_acronym", "fuzzy_title", "override") or not result.get("title"):
+            continue
+        title = fold(result["title"])
+        rows = [row for row in tables.get(source["id"], []) if fold(row["title"]) == title]
+        rows = [row for row in rows if row["acronym_norm"] == acronym_norm] or rows
+        if rows and rows[0].get("for_codes"):
+            return {"source": source["id"], "codes": list(rows[0]["for_codes"])}
+    return None
