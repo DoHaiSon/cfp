@@ -127,7 +127,7 @@
       }
     ]
   },
-  "aamas-392c-2027": {
+  "aamas-2027": {
     "main/abstract": [
       {
         "detected_at": "2026-12-15T17:07:10Z",
@@ -255,7 +255,7 @@
       }
     ]
   },
-  "aistats-c29b-2027": {
+  "aistats-2027": {
     "main/submission": [
       {
         "detected_at": "2026-12-15T17:07:10Z",
@@ -2662,63 +2662,6 @@
       }
     ]
   },
-  "webandthecity-2027": {
-    "main/abstract": [
-      {
-        "detected_at": "2026-12-15T17:07:10Z",
-        "kind": "source_change",
-        "new": "2026-10-19T13:00:00+00:00",
-        "old": "2026-10-18T23:59:59-12:00",
-        "source": "openreview"
-      }
-    ],
-    "main/rebuttal": [
-      {
-        "detected_at": "2026-12-15T16:31:13Z",
-        "kind": "source_change",
-        "new": "2026-12-21T00:00:00-12:00",
-        "old": "2026-12-20T23:59:59-12:00",
-        "source": "aideadlines"
-      },
-      {
-        "detected_at": "2026-12-15T16:31:13Z",
-        "kind": "extended",
-        "new": "2026-12-31T23:59:59-12:00",
-        "old": "2026-12-21T00:00:00-12:00",
-        "source": "aideadlines"
-      }
-    ],
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T17:07:10Z",
-        "kind": "source_change",
-        "new": "2026-10-19T13:00:00+00:00",
-        "old": "2026-10-25T23:59:59-12:00",
-        "source": "openreview"
-      },
-      {
-        "detected_at": "2026-12-15T17:07:10Z",
-        "kind": "extended",
-        "new": "2027-01-04T00:00:00+00:00",
-        "old": "2026-10-19T13:00:00+00:00",
-        "source": "openreview"
-      },
-      {
-        "detected_at": "2026-12-15T17:07:10Z",
-        "kind": "extended",
-        "new": "2027-01-05T11:59:00+00:00",
-        "old": "2027-01-04T00:00:00+00:00",
-        "source": "openreview"
-      },
-      {
-        "detected_at": "2026-12-15T17:07:10Z",
-        "kind": "moved_earlier",
-        "new": "2027-01-04T00:00:00+00:00",
-        "old": "2027-01-05T11:59:00+00:00",
-        "source": "openreview"
-      }
-    ]
-  },
   "whc-2027": {
     "main/submission": [
       {
@@ -2935,7 +2878,7 @@
       }
     ]
   },
-  "www-5e87-2026": {
+  "www-2026": {
     "main/rebuttal": [
       {
         "detected_at": "2026-12-15T16:31:13Z",
@@ -2943,6 +2886,63 @@
         "new": "2025-12-01T23:59:59-12:00",
         "old": "2025-11-24T00:00:00-12:00",
         "source": "aideadlines"
+      }
+    ]
+  },
+  "www-2027": {
+    "main/abstract": [
+      {
+        "detected_at": "2026-12-15T17:07:10Z",
+        "kind": "source_change",
+        "new": "2026-10-19T13:00:00+00:00",
+        "old": "2026-10-18T23:59:59-12:00",
+        "source": "openreview"
+      }
+    ],
+    "main/rebuttal": [
+      {
+        "detected_at": "2026-12-15T16:31:13Z",
+        "kind": "source_change",
+        "new": "2026-12-21T00:00:00-12:00",
+        "old": "2026-12-20T23:59:59-12:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-15T16:31:13Z",
+        "kind": "extended",
+        "new": "2026-12-31T23:59:59-12:00",
+        "old": "2026-12-21T00:00:00-12:00",
+        "source": "aideadlines"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T17:07:10Z",
+        "kind": "source_change",
+        "new": "2026-10-19T13:00:00+00:00",
+        "old": "2026-10-25T23:59:59-12:00",
+        "source": "openreview"
+      },
+      {
+        "detected_at": "2026-12-15T17:07:10Z",
+        "kind": "extended",
+        "new": "2027-01-04T00:00:00+00:00",
+        "old": "2026-10-19T13:00:00+00:00",
+        "source": "openreview"
+      },
+      {
+        "detected_at": "2026-12-15T17:07:10Z",
+        "kind": "extended",
+        "new": "2027-01-05T11:59:00+00:00",
+        "old": "2027-01-04T00:00:00+00:00",
+        "source": "openreview"
+      },
+      {
+        "detected_at": "2026-12-15T17:07:10Z",
+        "kind": "moved_earlier",
+        "new": "2027-01-04T00:00:00+00:00",
+        "old": "2027-01-05T11:59:00+00:00",
+        "source": "openreview"
       }
     ]
   }
