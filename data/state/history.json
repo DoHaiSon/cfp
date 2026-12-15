@@ -250,7 +250,7 @@
   "argage-2027": {
     "main/abstract": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "extended",
         "new": "2026-12-31T23:59:00-12:00",
         "old": "2026-12-15T23:59:00-12:00",
@@ -258,7 +258,7 @@
         "source": "official"
       },
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "source_change",
         "new": "2026-12-31T23:59:00-12:00",
         "old": "2026-12-31T22:59:00+00:00",
@@ -267,7 +267,7 @@
     ],
     "main/notification": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "changed",
         "new": "2027-01-31T23:59:00-12:00",
         "old": "2027-01-20T23:59:00-12:00",
@@ -309,7 +309,7 @@
   "atc-2026": {
     "main/camera_ready": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "extended",
         "new": "2026-09-05T23:59:00-12:00",
         "old": "2026-08-15T23:59:00-12:00",
@@ -319,7 +319,7 @@
     ],
     "main/notification": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "changed",
         "new": "2026-08-20T23:59:00-12:00",
         "old": "2026-07-30T23:59:00-12:00",
@@ -329,7 +329,7 @@
     ],
     "main/submission": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "extended",
         "new": "2026-07-15T23:59:00-12:00",
         "old": "2026-05-30T23:59:00-12:00",
@@ -337,11 +337,31 @@
         "source": "official"
       },
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "extended",
         "new": "2026-07-15T23:59:00-12:00",
         "old": "2026-06-30T23:59:00-12:00",
         "reported_by_source": true,
+        "source": "official"
+      }
+    ]
+  },
+  "binlp-2026": {
+    "main/camera_ready": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-12-24T23:59:00-12:00",
+        "old": "2026-12-21T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "changed",
+        "new": "2026-12-22T23:59:00-12:00",
+        "old": "2026-12-19T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -388,18 +408,6 @@
         "new": "2027-04-15T23:59:00-12:00",
         "old": "2027-01-31T23:59:59-12:00",
         "source": "wikicfp"
-      }
-    ]
-  },
-  "blocksys-2027": {
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T17:40:02Z",
-        "kind": "extended",
-        "new": "2027-01-31T23:59:00-12:00",
-        "old": "2026-11-30T23:59:00-12:00",
-        "reported_by_source": true,
-        "source": "official"
       }
     ]
   },
@@ -591,6 +599,26 @@
       }
     ]
   },
+  "cidr-2027": {
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-10-06T23:59:00-12:00",
+        "old": "2026-10-06T23:59:59-07:00",
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-08-04T23:59:00-12:00",
+        "old": "2026-08-04T23:59:59-07:00",
+        "source": "official"
+      }
+    ]
+  },
   "cikm-2025": {
     "main/abstract": [
       {
@@ -767,6 +795,55 @@
         "kind": "source_change",
         "new": "2026-09-25T23:59:00-12:00",
         "old": "2026-12-16T23:59:00-12:00",
+        "source": "official"
+      }
+    ]
+  },
+  "cvip-2026": {
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-11-03T23:59:00-12:00",
+        "old": "2026-11-24T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/registration": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-12-03T23:59:00-12:00",
+        "old": "2026-12-08T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-10-03T23:59:00-12:00",
+        "old": "2026-11-04T23:59:00-12:00",
+        "source": "official"
+      }
+    ]
+  },
+  "cvnn-2027": {
+    "main/camera_ready": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-12-20T23:59:00-12:00",
+        "old": "2027-01-09T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-10-21T23:59:00-12:00",
+        "old": "2026-11-08T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -1146,6 +1223,42 @@
       }
     ]
   },
+  "fc-2027": {
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "changed",
+        "new": "2026-11-12T23:59:00-12:00",
+        "old": "2026-11-05T23:59:00-12:00",
+        "reported_by_source": true,
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-11-12T23:59:00-12:00",
+        "old": "2026-11-12T23:59:59-12:00",
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-09-24T23:59:00-12:00",
+        "old": "2026-09-17T23:59:00-12:00",
+        "reported_by_source": true,
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-09-24T23:59:00-12:00",
+        "old": "2026-09-24T23:59:59-12:00",
+        "source": "official"
+      }
+    ]
+  },
   "fg-2026": {
     "cycle 2/abstract": [
       {
@@ -1183,7 +1296,7 @@
   "gsets-2027": {
     "main/abstract": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "extended",
         "new": "2026-11-23T23:59:00-12:00",
         "old": "2026-11-07T23:59:00-12:00",
@@ -1193,6 +1306,15 @@
     ]
   },
   "hicss-2027": {
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-12-09T23:59:00-12:00",
+        "old": "2026-09-11T23:59:59-10:00",
+        "source": "official"
+      }
+    ],
     "main/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
@@ -1224,7 +1346,7 @@
   "icaiic-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-15T16:30:36Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "source_change",
         "new": "2026-12-10T23:59:00-12:00",
         "old": "2026-12-17T23:59:00-12:00",
@@ -1301,17 +1423,6 @@
       }
     ]
   },
-  "icc-2027": {
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T17:40:06Z",
-        "kind": "source_change",
-        "new": "2026-10-30T23:59:59-07:00",
-        "old": "2027-01-17T23:59:00-12:00",
-        "source": "ccfddl"
-      }
-    ]
-  },
   "iccaid-2026": {
     "main/submission": [
       {
@@ -1326,7 +1437,7 @@
   "iccies-2026": {
     "main/registration": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "extended",
         "new": "2026-01-20T23:59:00-12:00",
         "old": "2026-01-12T23:59:00-12:00",
@@ -1336,7 +1447,7 @@
     ],
     "main/submission": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "extended",
         "new": "2025-12-10T23:59:00-12:00",
         "old": "2025-10-30T23:59:00-12:00",
@@ -1344,7 +1455,7 @@
         "source": "official"
       },
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "extended",
         "new": "2025-12-10T23:59:00-12:00",
         "old": "2025-11-20T23:59:00-12:00",
@@ -1356,12 +1467,23 @@
   "iccies-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "extended",
         "new": "2026-11-15T23:59:00-12:00",
         "old": "2026-11-01T23:59:00-12:00",
         "reported_by_source": true,
         "source": "official"
+      }
+    ]
+  },
+  "iccws4snet-2027": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:25:31Z",
+        "kind": "source_change",
+        "new": "2027-01-17T23:59:00-12:00",
+        "old": "2026-10-30T23:59:59-07:00",
+        "source": "wikicfp"
       }
     ]
   },
@@ -1426,7 +1548,7 @@
   "icetisi-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-15T16:30:36Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "source_change",
         "new": "2026-12-18T23:59:00-12:00",
         "old": "2026-12-15T23:59:00-12:00",
@@ -1542,6 +1664,54 @@
       }
     ]
   },
+  "icvrv-2026": {
+    "main/abstract": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-08-15T23:59:00-12:00",
+        "old": "2026-08-15T23:59:59-12:00",
+        "source": "official"
+      }
+    ],
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-09-15T23:59:00-12:00",
+        "old": "2026-09-15T23:59:59-12:00",
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-08-22T23:59:00-12:00",
+        "old": "2026-08-22T23:59:59-12:00",
+        "source": "official"
+      }
+    ]
+  },
+  "igg-2027": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-11-20T23:59:00-12:00",
+        "old": "2026-11-15T23:59:00-12:00",
+        "reported_by_source": true,
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-11-20T23:59:00-12:00",
+        "old": "2026-11-20T22:59:00+00:00",
+        "source": "official"
+      }
+    ]
+  },
   "ijcai-2026": {
     "main/notification": [
       {
@@ -1621,13 +1791,36 @@
       }
     ]
   },
+  "ispa-2026": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-08-15T23:59:00-12:00",
+        "old": "2026-09-30T23:59:59-12:00",
+        "source": "official"
+      }
+    ]
+  },
   "isriti-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-15T16:30:36Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "source_change",
         "new": "2026-11-25T23:59:00-12:00",
         "old": "2026-12-20T23:59:00-12:00",
+        "source": "official"
+      }
+    ]
+  },
+  "isse-2026": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-12-15T23:59:00-12:00",
+        "old": "2026-11-30T23:59:00-12:00",
+        "reported_by_source": true,
         "source": "official"
       }
     ]
@@ -1671,7 +1864,7 @@
   "mapr-2026": {
     "main/camera_ready": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "extended",
         "new": "2026-07-12T23:59:00-12:00",
         "old": "2026-07-06T23:59:00-12:00",
@@ -1681,7 +1874,7 @@
     ],
     "main/notification": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "changed",
         "new": "2026-07-06T23:59:00-12:00",
         "old": "2026-06-30T23:59:00-12:00",
@@ -1691,11 +1884,58 @@
     ],
     "main/registration": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "extended",
         "new": "2026-07-12T23:59:00-12:00",
         "old": "2026-07-06T23:59:00-12:00",
         "reported_by_source": true,
+        "source": "official"
+      }
+    ]
+  },
+  "midl-2027": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-12-11T23:59:00-12:00",
+        "old": "2026-12-01T11:59:00+00:00",
+        "source": "official"
+      }
+    ]
+  },
+  "mlcipr-2026": {
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-11-05T23:59:00-12:00",
+        "old": "2026-12-14T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/registration": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-12-18T23:59:00-12:00",
+        "old": "2026-11-05T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-12-11T23:59:00-12:00",
+        "old": "2026-10-01T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-10-05T23:59:00-12:00",
+        "old": "2026-12-11T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -1722,6 +1962,35 @@
       }
     ]
   },
+  "mmm-2027": {
+    "main/camera_ready": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-11-01T23:59:00-12:00",
+        "old": "2026-10-28T23:59:00-12:00",
+        "reported_by_source": true,
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-08-30T23:59:00-12:00",
+        "old": "2026-08-16T23:59:00-12:00",
+        "reported_by_source": true,
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-08-30T23:59:00-12:00",
+        "old": "2026-08-30T23:59:59-12:00",
+        "source": "official"
+      }
+    ]
+  },
   "mobilecloud-2022": {
     "main/submission": [
       {
@@ -1744,11 +2013,11 @@
         "source": "ccfddl"
       },
       {
-        "detected_at": "2026-12-15T19:25:31Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "source_change",
         "new": "2026-08-20T23:59:00-12:00",
         "old": "2026-08-30T23:59:59-12:00",
-        "source": "wikicfp"
+        "source": "official"
       }
     ]
   },
@@ -1865,6 +2134,26 @@
       }
     ]
   },
+  "ngnct-2026": {
+    "main/camera_ready": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-12-24T23:59:00-12:00",
+        "old": "2026-12-21T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "changed",
+        "new": "2026-12-22T23:59:00-12:00",
+        "old": "2026-12-19T23:59:00-12:00",
+        "source": "official"
+      }
+    ]
+  },
   "pakdd-2027": {
     "main/notification": [
       {
@@ -1882,6 +2171,60 @@
         "new": "2026-12-04T23:59:00-12:00",
         "old": "2026-12-04T23:59:59-12:00",
         "source": "wikicfp"
+      }
+    ]
+  },
+  "pkc-2027": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-08-16T23:59:00-12:00",
+        "old": "2026-08-16T23:59:59-12:00",
+        "source": "official"
+      }
+    ]
+  },
+  "popl-2027": {
+    "main/camera_ready": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-11-30T23:59:00-12:00",
+        "old": "2026-12-04T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-11-27T23:59:00-12:00",
+        "old": "2026-11-09T23:59:59-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-11-09T23:59:00-12:00",
+        "old": "2026-11-27T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:23:25Z",
+        "kind": "moved_earlier",
+        "new": "2026-07-09T23:59:59-12:00",
+        "old": "2026-10-23T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-10-23T23:59:00-12:00",
+        "old": "2026-07-09T23:59:59-12:00",
+        "source": "official"
       }
     ]
   },
@@ -1922,37 +2265,10 @@
       }
     ]
   },
-  "prisc-2027": {
-    "main/notification": [
-      {
-        "detected_at": "2026-12-15T19:25:31Z",
-        "kind": "source_change",
-        "new": "2026-12-03T23:59:00-12:00",
-        "old": "2026-11-09T23:59:59-12:00",
-        "source": "wikicfp"
-      }
-    ],
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T19:23:25Z",
-        "kind": "moved_earlier",
-        "new": "2026-07-09T23:59:59-12:00",
-        "old": "2026-10-23T23:59:59-12:00",
-        "source": "ccfddl"
-      },
-      {
-        "detected_at": "2026-12-15T19:25:31Z",
-        "kind": "source_change",
-        "new": "2026-10-15T23:59:00-12:00",
-        "old": "2026-07-09T23:59:59-12:00",
-        "source": "wikicfp"
-      }
-    ]
-  },
   "revecit-2026": {
     "main/notification": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "changed",
         "new": "2026-11-20T23:59:00-12:00",
         "old": "2026-11-05T23:59:00-12:00",
@@ -1962,11 +2278,196 @@
     ],
     "main/submission": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "extended",
         "new": "2026-10-15T23:59:00-12:00",
         "old": "2026-09-30T23:59:00-12:00",
         "reported_by_source": true,
+        "source": "official"
+      }
+    ]
+  },
+  "rpic-2027": {
+    "main/camera_ready": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2027-01-08T23:59:00-12:00",
+        "old": "2026-12-20T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2027-01-02T23:59:00-12:00",
+        "old": "2027-01-08T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-12-24T23:59:00-12:00",
+        "old": "2027-01-02T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-12-15T23:59:00-12:00",
+        "old": "2026-12-24T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-12-16T23:59:00-12:00",
+        "old": "2026-12-15T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-12-15T23:59:00-12:00",
+        "old": "2026-12-16T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-12-26T23:59:00-12:00",
+        "old": "2026-12-15T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-12-22T23:59:00-12:00",
+        "old": "2026-12-26T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-12-18T23:59:00-12:00",
+        "old": "2027-01-04T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-12-10T23:59:00-12:00",
+        "old": "2026-12-18T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-12-01T23:59:00-12:00",
+        "old": "2026-12-10T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "changed",
+        "new": "2026-12-11T23:59:00-12:00",
+        "old": "2026-12-01T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/registration": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2027-01-08T23:59:00-12:00",
+        "old": "2027-01-01T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-12-31T23:59:00-12:00",
+        "old": "2027-01-08T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-11-20T23:59:00-12:00",
+        "old": "2026-12-31T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2027-01-07T23:59:00-12:00",
+        "old": "2026-11-20T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-12-01T23:59:00-12:00",
+        "old": "2027-01-07T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2027-01-01T23:59:00-12:00",
+        "old": "2026-12-05T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-11-13T23:59:00-12:00",
+        "old": "2027-01-01T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-11-10T23:59:00-12:00",
+        "old": "2026-11-13T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-10-30T23:59:00-12:00",
+        "old": "2026-11-10T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-11-01T23:59:00-12:00",
+        "old": "2026-10-30T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-12-22T23:59:00-12:00",
+        "old": "2026-11-01T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-11-06T23:59:00-12:00",
+        "old": "2026-12-22T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-11-08T23:59:00-12:00",
+        "old": "2026-11-06T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -2005,7 +2506,7 @@
   "safe-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "source_change",
         "new": "2027-01-31T23:59:00-12:00",
         "old": "2026-11-05T04:59:00+00:00",
@@ -2030,6 +2531,28 @@
         "new": "2027-02-04T23:59:00-12:00",
         "old": "2026-11-02T23:59:59-12:00",
         "source": "wikicfp"
+      }
+    ]
+  },
+  "scsnai-2027": {
+    "main/abstract": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-12-10T23:59:00-12:00",
+        "old": "2026-11-16T23:59:00-12:00",
+        "reported_by_source": true,
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-12-10T23:59:00-12:00",
+        "old": "2026-11-23T23:59:00-12:00",
+        "reported_by_source": true,
+        "source": "official"
       }
     ]
   },
@@ -2197,6 +2720,17 @@
       }
     ]
   },
+  "sigcse-2027": {
+    "main/abstract": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-06-26T23:59:00-12:00",
+        "old": "2026-06-26T23:59:59-12:00",
+        "source": "official"
+      }
+    ]
+  },
   "siggraph-2025": {
     "main/submission": [
       {
@@ -2219,6 +2753,26 @@
       }
     ]
   },
+  "sigi-2026": {
+    "main/camera_ready": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-12-24T23:59:00-12:00",
+        "old": "2026-12-21T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "changed",
+        "new": "2026-12-22T23:59:00-12:00",
+        "old": "2026-12-19T23:59:00-12:00",
+        "source": "official"
+      }
+    ]
+  },
   "sigir-2027": {
     "main/submission": [
       {
@@ -2227,6 +2781,38 @@
         "new": "2027-01-15T12:00:00+00:00",
         "old": "2027-01-21T23:59:59-12:00",
         "source": "openreview"
+      }
+    ]
+  },
+  "ssci-2027": {
+    "main/camera_ready": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-11-24T23:59:00-12:00",
+        "old": "2026-11-10T23:59:00-12:00",
+        "reported_by_source": true,
+        "source": "official"
+      }
+    ],
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "changed",
+        "new": "2026-11-10T23:59:00-12:00",
+        "old": "2026-10-26T23:59:00-12:00",
+        "reported_by_source": true,
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "extended",
+        "new": "2026-09-10T23:59:00-12:00",
+        "old": "2026-08-10T23:59:00-12:00",
+        "reported_by_source": true,
+        "source": "official"
       }
     ]
   },
@@ -2242,24 +2828,68 @@
       }
     ]
   },
-  "sstd-2027": {
-    "main/abstract": [
+  "tcs-2027": {
+    "main/camera_ready": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-12-25T23:59:00-12:00",
+        "old": "2027-01-01T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-12-08T23:59:00-12:00",
+        "old": "2026-12-25T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-12-08T23:59:00-12:00",
+        "old": "2026-12-26T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/registration": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-12-10T23:59:00-12:00",
+        "old": "2027-01-01T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "extended",
-        "new": "2026-12-13T23:59:00-12:00",
-        "old": "2026-11-29T23:59:00-12:00",
-        "reported_by_source": true,
+        "new": "2026-12-24T23:59:00-12:00",
+        "old": "2026-12-10T23:59:00-12:00",
         "source": "official"
       }
     ],
     "main/submission": [
       {
-        "detected_at": "2026-12-15T17:40:02Z",
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-11-09T23:59:00-12:00",
+        "old": "2026-12-23T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "moved_earlier",
+        "new": "2026-10-25T23:59:00-12:00",
+        "old": "2026-11-09T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
         "kind": "extended",
-        "new": "2026-12-19T23:59:00-12:00",
-        "old": "2026-12-06T23:59:00-12:00",
-        "reported_by_source": true,
+        "new": "2026-11-04T23:59:00-12:00",
+        "old": "2026-10-25T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -2338,16 +2968,6 @@
         "source": "official"
       }
     ],
-    "main/registration": [
-      {
-        "detected_at": "2026-12-15T17:40:02Z",
-        "kind": "extended",
-        "new": "2026-09-25T23:59:00-12:00",
-        "old": "2026-09-18T23:59:00-12:00",
-        "reported_by_source": true,
-        "source": "official"
-      }
-    ],
     "main/submission": [
       {
         "detected_at": "2026-12-15T17:40:02Z",
@@ -2355,6 +2975,35 @@
         "new": "2026-09-30T23:59:00-12:00",
         "old": "2026-09-23T23:59:00-12:00",
         "reported_by_source": true,
+        "source": "official"
+      }
+    ]
+  },
+  "vr-2027": {
+    "main/abstract": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-08-24T23:59:00-12:00",
+        "old": "2026-08-24T23:59:59-12:00",
+        "source": "official"
+      }
+    ],
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-11-30T23:59:00-12:00",
+        "old": "2027-01-07T23:59:59-12:00",
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-08-31T23:59:00-12:00",
+        "old": "2026-08-31T23:59:59-12:00",
         "source": "official"
       }
     ]
@@ -2376,6 +3025,15 @@
         "new": "2026-10-09T23:59:59-12:00",
         "old": "2026-10-14T23:59:59-12:00",
         "source": "aideadlines"
+      }
+    ],
+    "main/camera_ready": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-11-02T23:59:00-12:00",
+        "old": "2026-11-02T23:59:59-12:00",
+        "source": "official"
       }
     ]
   },
@@ -2574,6 +3232,17 @@
         "new": "2025-08-14T23:59:00-12:00",
         "old": "2025-08-14T23:59:59-12:00",
         "source": "aideadlines"
+      }
+    ]
+  },
+  "wsdm-2027": {
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T19:24:22Z",
+        "kind": "source_change",
+        "new": "2026-11-30T23:59:00-12:00",
+        "old": "2026-11-02T23:59:59-12:00",
+        "source": "official"
       }
     ]
   },

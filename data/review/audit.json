@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-15T19:50:25Z",
+ "data_generated_at": "2026-12-15T19:54:11Z",
  "year": 2026,
- "editions": 2249,
+ "editions": 2214,
  "errors": 0,
  "errors_hidden_or_flagged": 16,
- "warnings": 106,
+ "warnings": 100,
  "max_errors": 0,
  "failed": false,
  "checks": {
@@ -183,17 +183,9 @@
   "deadline_after_start": {
    "severity": "warning",
    "description": "Main submission deadline after the event started",
-   "count": 1,
-   "open": 1,
-   "items": [
-    {
-     "id": "isca-2027",
-     "start": "2027-06-05",
-     "track": "main",
-     "type": "submission",
-     "at": "2027-06-09T23:59:00-12:00"
-    }
-   ]
+   "count": 0,
+   "open": 0,
+   "items": []
   },
   "notification_after_start": {
    "severity": "warning",
@@ -212,8 +204,8 @@
   "milestone_order": {
    "severity": "warning",
    "description": "Milestones of one track in an impossible order",
-   "count": 7,
-   "open": 7,
+   "count": 4,
+   "open": 4,
    "items": [
     {
      "id": "cvpathvision4neuroshortpapersandabstracts-2027",
@@ -221,7 +213,7 @@
      "problem": "notification before submission"
     },
     {
-     "id": "ecoop-2027",
+     "id": "etltc-2027",
      "track": "main",
      "problem": "notification before submission"
     },
@@ -231,22 +223,7 @@
      "problem": "abstract after submission"
     },
     {
-     "id": "ner-2027",
-     "track": "main",
-     "problem": "abstract after submission"
-    },
-    {
-     "id": "oopsla-2027",
-     "track": "main",
-     "problem": "notification before submission"
-    },
-    {
      "id": "tocs-2024",
-     "track": "main",
-     "problem": "camera-ready before notification"
-    },
-    {
-     "id": "waspaa-2027",
      "track": "main",
      "problem": "camera-ready before notification"
     }
@@ -262,8 +239,8 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 72,
-   "open": 68,
+   "count": 71,
+   "open": 67,
    "items": [
     {
      "id": "act-2027",
@@ -286,15 +263,15 @@
      "status": "unknown"
     },
     {
+     "id": "camsap-2027",
+     "status": "unknown"
+    },
+    {
      "id": "ccn-2027",
      "status": "unknown"
     },
     {
      "id": "ceu-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "chum-2027",
      "status": "unknown"
     },
     {
@@ -439,10 +416,6 @@
      "status": "unknown"
     },
     {
-     "id": "naacl-c4ea-2027",
-     "status": "unknown"
-    },
-    {
      "id": "pac-2027",
      "status": "unknown"
     },
@@ -562,8 +535,8 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 26,
-   "open": 26,
+   "count": 25,
+   "open": 25,
    "items": [
     {
      "id": "aiih-2027",
@@ -609,11 +582,6 @@
      "id": "icadcml-2027",
      "location": "NIT Puducherry",
      "status": "unknown"
-    },
-    {
-     "id": "icdar-2027",
-     "location": "Shivakumara Palaiahnakote, UK",
-     "status": "ambiguous"
     },
     {
      "id": "icicip-2027",
