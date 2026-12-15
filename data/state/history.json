@@ -670,6 +670,17 @@
       }
     ]
   },
+  "cdivp-2027": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T22:01:37Z",
+        "kind": "source_change",
+        "new": "2026-12-30T23:59:00-12:00",
+        "old": "2027-02-26T23:59:00-12:00",
+        "source": "official"
+      }
+    ]
+  },
   "cec-2027": {
     "main/submission": [
       {
@@ -1758,45 +1769,6 @@
         "new": "2027-01-26T23:59:00-12:00",
         "old": "2027-03-12T23:59:00-12:00",
         "source": "wikicfp"
-      }
-    ]
-  },
-  "eiscopuscdivp-2027": {
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T22:01:37Z",
-        "kind": "source_change",
-        "new": "2026-12-30T23:59:00-12:00",
-        "old": "2027-02-26T23:59:00-12:00",
-        "source": "official"
-      }
-    ]
-  },
-  "eiscopusprdm-2026": {
-    "main/notification": [
-      {
-        "detected_at": "2026-12-15T22:01:37Z",
-        "kind": "source_change",
-        "new": "2026-12-14T23:59:00-12:00",
-        "old": "2026-12-04T23:59:00-12:00",
-        "source": "official"
-      }
-    ],
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T17:54:17Z",
-        "kind": "moved_earlier",
-        "new": "2026-11-20T23:59:00-12:00",
-        "old": "2026-12-01T23:59:00-12:00",
-        "reported_by_source": true,
-        "source": "wikicfp"
-      },
-      {
-        "detected_at": "2026-12-15T22:01:37Z",
-        "kind": "source_change",
-        "new": "2026-11-25T23:59:00-12:00",
-        "old": "2026-11-20T23:59:00-12:00",
-        "source": "official"
       }
     ]
   },
@@ -4490,6 +4462,26 @@
         "old": "2026-11-20T23:59:00-12:00",
         "reported_by_source": true,
         "source": "wikicfp"
+      }
+    ]
+  },
+  "prdm-2026": {
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T22:01:37Z",
+        "kind": "source_change",
+        "new": "2026-12-14T23:59:00-12:00",
+        "old": "2026-12-04T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T22:01:37Z",
+        "kind": "source_change",
+        "new": "2026-11-25T23:59:00-12:00",
+        "old": "2026-11-20T23:59:00-12:00",
+        "source": "official"
       }
     ]
   },

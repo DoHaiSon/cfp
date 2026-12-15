@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T22:50:26Z",
+  "generated_at": "2026-12-15T23:01:18Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -1748,6 +1748,54 @@
       "summary": "ACM MM (ccfddl:mm27) and MMSys (official:mmsys-2027) share only the name signal"
     },
     {
+      "id": "eb89dd0d2a28",
+      "kind": "possible_duplicate",
+      "names": [
+        "2027 7th International Conference on Robotics and Control Engineering (RobCE 2027)",
+        "2027 12th International Conference on Control and Robotics Engineering (ICCRE 2027)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:cfprobce-2027, wikicfp:201690]\n# or, when they are different events:\n- different: [official:cfprobce-2027, wikicfp:201690]",
+      "refs": [
+        "official:cfprobce-2027",
+        "wikicfp:201690"
+      ],
+      "signal": "name",
+      "summary": "ACM--CFP--RobCE (official:cfprobce-2027) and ICCRE (wikicfp:201690) share only the name signal"
+    },
+    {
+      "id": "1290ff720f32",
+      "kind": "possible_duplicate",
+      "names": [
+        "2027 9th International Artificial Intelligence Technology Conference (AITC 2027)",
+        "MAIN TRACK - Second international conference on transparent and human-compatible AI"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:aitcei-2027, openreview:AITC/2027/Auto_Track]\n# or, when they are different events:\n- different: [official:aitcei-2027, openreview:AITC/2027/Auto_Track]",
+      "refs": [
+        "official:aitcei-2027",
+        "openreview:AITC/2027/Auto_Track"
+      ],
+      "signal": "acronym_year",
+      "summary": "AITC (official:aitcei-2027) and AITC (openreview:AITC/2027/Auto_Track) share only the acronym_year signal"
+    },
+    {
+      "id": "364740d1bdce",
+      "kind": "possible_duplicate",
+      "names": [
+        "MAIN TRACK - Second international conference on transparent and human-compatible AI",
+        "2027 9th International Artificial Intelligence Technology Conference (AITC 2027)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [openreview:AITC/2027/Auto_Track, wikicfp:202562]\n# or, when they are different events:\n- different: [openreview:AITC/2027/Auto_Track, wikicfp:202562]",
+      "refs": [
+        "openreview:AITC/2027/Auto_Track",
+        "wikicfp:202562"
+      ],
+      "signal": "acronym_year",
+      "summary": "AITC (openreview:AITC/2027/Auto_Track) and AITC (wikicfp:202562) share only the acronym_year signal"
+    },
+    {
       "id": "24902fe6b8a6",
       "kind": "possible_duplicate",
       "names": [
@@ -1780,22 +1828,6 @@
       "summary": "ARIN (official:arin-2027) and ICIAR (wikicfp:204895) share only the name signal"
     },
     {
-      "id": "6c888aa3a828",
-      "kind": "possible_duplicate",
-      "names": [
-        "13th International Conference on Artificial Intelligence",
-        "2027 The 14th International Conference on Artificial Intelligence (ICOAI 2027)"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:arin-2027, wikicfp:204771]\n# or, when they are different events:\n- different: [official:arin-2027, wikicfp:204771]",
-      "refs": [
-        "official:arin-2027",
-        "wikicfp:204771"
-      ],
-      "signal": "name",
-      "summary": "ARIN (official:arin-2027) and ICOAI (wikicfp:204771) share only the name signal"
-    },
-    {
       "id": "5a05105fe524",
       "kind": "possible_duplicate",
       "names": [
@@ -1809,7 +1841,7 @@
         "wikicfp:204770"
       ],
       "signal": "name",
-      "summary": "ARIN (official:arin-2027) and ICOAI--ESCI (wikicfp:204770) share only the name signal"
+      "summary": "ARIN (official:arin-2027) and ICOAI (wikicfp:204770) share only the name signal"
     },
     {
       "id": "e3cb1f19ab7a",
@@ -1960,7 +1992,7 @@
       "kind": "possible_duplicate",
       "names": [
         "International Computer Software and Applications Conference",
-        "ACM--2027 16th International Conference on Software and Computer Applications (ICSCA 2027)"
+        "2027 16th International Conference on Software and Computer Applications (ICSCA 2027)"
       ],
       "new": false,
       "override_yaml": "- same: [ccfddl:compsac27, official:icsca-2027]\n# or, when they are different events:\n- different: [ccfddl:compsac27, official:icsca-2027]",
@@ -1976,7 +2008,7 @@
       "kind": "possible_duplicate",
       "names": [
         "International Computer Software and Applications Conference",
-        "ACM--2027 16th International Conference on Software and Computer Applications (ICSCA 2027)"
+        "2027 16th International Conference on Software and Computer Applications (ICSCA 2027)"
       ],
       "new": false,
       "override_yaml": "- same: [ccfddl:compsac27, wikicfp:194995]\n# or, when they are different events:\n- different: [ccfddl:compsac27, wikicfp:194995]",
@@ -2436,6 +2468,22 @@
       "summary": "ICCA (edas:35014) and ICCTA (wikicfp:202646) share only the name signal"
     },
     {
+      "id": "a26ac32d3b4f",
+      "kind": "possible_duplicate",
+      "names": [
+        "2027 the 12th International Conference on Cloud Computing and Big Data Analytics (ICCCBDA 2027)",
+        "2027 the 11th International Conference on Cloud and Big Data Computing (ICCBDC 2027)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:icccbda-2027, wikicfp:204175]\n# or, when they are different events:\n- different: [official:icccbda-2027, wikicfp:204175]",
+      "refs": [
+        "official:icccbda-2027",
+        "wikicfp:204175"
+      ],
+      "signal": "name",
+      "summary": "ICCCBDA (official:icccbda-2027) and ICCBDC (wikicfp:204175) share only the name signal"
+    },
+    {
       "id": "06f6ffe6a0d5",
       "kind": "possible_duplicate",
       "names": [
@@ -2468,54 +2516,6 @@
       "summary": "ICCCI (official:iccci-f0f6-2027) and ICCCM (wikicfp:203169) share only the name signal"
     },
     {
-      "id": "5949f58f3fd0",
-      "kind": "possible_duplicate",
-      "names": [
-        "2027 9th International Conference on Computer Communication and the Internet (ICCCI 2027)",
-        "2027 The 15th International Conference on Computer and Communications Management (ICCCM 2027)"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:iccci-f0f6-2027, wikicfp:203170]\n# or, when they are different events:\n- different: [official:iccci-f0f6-2027, wikicfp:203170]",
-      "refs": [
-        "official:iccci-f0f6-2027",
-        "wikicfp:203170"
-      ],
-      "signal": "name",
-      "summary": "ICCCI (official:iccci-f0f6-2027) and ICCCM--EI (wikicfp:203170) share only the name signal"
-    },
-    {
-      "id": "f3a413851eb5",
-      "kind": "possible_duplicate",
-      "names": [
-        "2027 9th International Conference on Computer Communication and the Internet (ICCCI 2027)",
-        "2027 The 15th International Conference on Computer and Communications Management (ICCCM 2027)"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:iccciei-2027, wikicfp:203169]\n# or, when they are different events:\n- different: [official:iccciei-2027, wikicfp:203169]",
-      "refs": [
-        "official:iccciei-2027",
-        "wikicfp:203169"
-      ],
-      "signal": "name",
-      "summary": "ICCCI--EI (official:iccciei-2027) and ICCCM (wikicfp:203169) share only the name signal"
-    },
-    {
-      "id": "d0319258f585",
-      "kind": "possible_duplicate",
-      "names": [
-        "2027 9th International Conference on Computer Communication and the Internet (ICCCI 2027)",
-        "2027 The 15th International Conference on Computer and Communications Management (ICCCM 2027)"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:iccciei-2027, wikicfp:203170]\n# or, when they are different events:\n- different: [official:iccciei-2027, wikicfp:203170]",
-      "refs": [
-        "official:iccciei-2027",
-        "wikicfp:203170"
-      ],
-      "signal": "name",
-      "summary": "ICCCI--EI (official:iccciei-2027) and ICCCM--EI (wikicfp:203170) share only the name signal"
-    },
-    {
       "id": "103afbb2d64e",
       "kind": "possible_duplicate",
       "names": [
@@ -2530,6 +2530,54 @@
       ],
       "signal": "name",
       "summary": "ICCCN (ccfddl:icccn27) and NET (wikicfp:195089) share only the name signal"
+    },
+    {
+      "id": "81abc4c5f684",
+      "kind": "possible_duplicate",
+      "names": [
+        "2027 7th International Conference on Computer, Control and Robotics (ICCCR 2027)",
+        "2027 9th International Conference on Control and Computer Vision (ICCCV 2027)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:icccrei-2027, wikicfp:201703]\n# or, when they are different events:\n- different: [official:icccrei-2027, wikicfp:201703]",
+      "refs": [
+        "official:icccrei-2027",
+        "wikicfp:201703"
+      ],
+      "signal": "name",
+      "summary": "ICCCR (official:icccrei-2027) and ICCCV (wikicfp:201703) share only the name signal"
+    },
+    {
+      "id": "2faa77acb51d",
+      "kind": "possible_duplicate",
+      "names": [
+        "2027 7th International Conference on Computer, Control and Robotics (ICCCR 2027)",
+        "2027 9th International Conference on Control and Computer Vision (ICCCV 2027)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:icccrei-2027, wikicfp:201702]\n# or, when they are different events:\n- different: [official:icccrei-2027, wikicfp:201702]",
+      "refs": [
+        "official:icccrei-2027",
+        "wikicfp:201702"
+      ],
+      "signal": "name",
+      "summary": "ICCCR (official:icccrei-2027) and SPIE ICCCV (wikicfp:201702) share only the name signal"
+    },
+    {
+      "id": "76bb8e725570",
+      "kind": "possible_duplicate",
+      "names": [
+        "2027 9th International Conference on Control and Computer Vision (ICCCV 2027)",
+        "2027 7th International Conference on Computer, Control and Robotics (ICCCR 2027)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:icccv-2027, wikicfp:201229]\n# or, when they are different events:\n- different: [official:icccv-2027, wikicfp:201229]",
+      "refs": [
+        "official:icccv-2027",
+        "wikicfp:201229"
+      ],
+      "signal": "name",
+      "summary": "ICCCV (official:icccv-2027) and ICCCR (wikicfp:201229) share only the name signal"
     },
     {
       "id": "22f7ade75c04",
@@ -2708,6 +2756,22 @@
       "summary": "ICoICT (edas:35977) and ICTA (official:icta-2027) share only the name signal"
     },
     {
+      "id": "a9337367b092",
+      "kind": "possible_duplicate",
+      "names": [
+        "2027 11th International Conference on Robotics, Control and Automation (ICRCA 2027)",
+        "2027 13th International Conference on Control, Automation and Robotics (ICCAR 2027)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:icrca-2027, wikicfp:200296]\n# or, when they are different events:\n- different: [official:icrca-2027, wikicfp:200296]",
+      "refs": [
+        "official:icrca-2027",
+        "wikicfp:200296"
+      ],
+      "signal": "name",
+      "summary": "IEEE ICRCA (official:icrca-2027) and ICCAR (wikicfp:200296) share only the name signal"
+    },
+    {
       "id": "294b5ade4dea",
       "kind": "possible_duplicate",
       "names": [
@@ -2824,7 +2888,7 @@
       "kind": "possible_duplicate",
       "names": [
         "13th International Conference on Image and Signal Processing",
-        "IEEE--2027 12th International Conference on Signal and Image Processing (ICSIP 2027)"
+        "2027 12th International Conference on Signal and Image Processing (ICSIP 2027)"
       ],
       "new": false,
       "override_yaml": "- same: [official:ispr-2027, wikicfp:203042]\n# or, when they are different events:\n- different: [official:ispr-2027, wikicfp:203042]",
@@ -3336,7 +3400,7 @@
       "kind": "possible_duplicate",
       "names": [
         "15th International Conference on Signal Image Processing and Multimedia",
-        "SPIE--2027 12th International Conference on Multimedia and Image Processing (ICMIP 2027)"
+        "2027 12th International Conference on Multimedia and Image Processing (ICMIP 2027)"
       ],
       "new": false,
       "override_yaml": "- same: [official:sipm-2027, wikicfp:199955]\n# or, when they are different events:\n- different: [official:sipm-2027, wikicfp:199955]",
@@ -3367,7 +3431,7 @@
       "id": "64719f8a82be",
       "kind": "possible_duplicate",
       "names": [
-        "SPIE--2027 12th International Conference on Multimedia and Image Processing (ICMIP 2027)",
+        "2027 12th International Conference on Multimedia and Image Processing (ICMIP 2027)",
         "15th International Conference on Signal Image Processing and Multimedia"
       ],
       "new": false,
@@ -3378,6 +3442,22 @@
       ],
       "signal": "name",
       "summary": "SPIE ICMIP (official:spieicmip-2027) and SIPM (wikicfp:194359) share only the name signal"
+    },
+    {
+      "id": "42095ea50085",
+      "kind": "possible_duplicate",
+      "names": [
+        "2027 The 11th International Conference on Machine Learning and Soft Computing (ICMLSC 2027)",
+        "8th International Conference on Machine Learning and Soft Computing"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:springericmlsc-2027, wikicfp:191787]\n# or, when they are different events:\n- different: [official:springericmlsc-2027, wikicfp:191787]",
+      "refs": [
+        "official:springericmlsc-2027",
+        "wikicfp:191787"
+      ],
+      "signal": "name",
+      "summary": "Springer ICMLSC (official:springericmlsc-2027) and MLSC (wikicfp:191787) share only the name signal"
     },
     {
       "id": "14707d88f689",
@@ -3525,61 +3605,6 @@
         "ccfddl:chase27"
       ],
       "summary": "chase-2027: several publishers named in \"IEEE/ACM Conference on Connected Health: Applications, Systems and Engineering Technologies\""
-    },
-    {
-      "edition_id": "eai6gn-2021",
-      "id": "a9978197df15",
-      "kind": "publisher_ambiguous",
-      "new": false,
-      "override_yaml": "- edition: eai6gn-2021\n  publisher: Springer",
-      "refs": [
-        "wikicfp:129048"
-      ],
-      "summary": "eai6gn-2021: several publishers named in \"4th EAI International Conference on 6G for Future Wireless Networks (Springer, Scopus, Web of Science, Ei Compendex, more)\""
-    },
-    {
-      "edition_id": "eaicrowncom-2021",
-      "id": "efe3ec3c6c69",
-      "kind": "publisher_ambiguous",
-      "new": false,
-      "override_yaml": "- edition: eaicrowncom-2021\n  publisher: Springer",
-      "refs": [
-        "wikicfp:124270"
-      ],
-      "summary": "eaicrowncom-2021: several publishers named in \"16th EAI International Conference on Cognitive Radio Oriented Wireless Networks (Springer, Scopus, ISI, Ei, more)\""
-    },
-    {
-      "edition_id": "eaiqshine-2021",
-      "id": "b36c8ea2b912",
-      "kind": "publisher_ambiguous",
-      "new": false,
-      "override_yaml": "- edition: eaiqshine-2021\n  publisher: Springer",
-      "refs": [
-        "wikicfp:124269"
-      ],
-      "summary": "eaiqshine-2021: several publishers named in \"17th EAI International Conference on Heterogeneous Networking for Quality, Reliability, Security and Robustness (Springer, Scopus, ISI, Ei, more)\""
-    },
-    {
-      "edition_id": "eaismartgift-2021",
-      "id": "4f2bc2b218aa",
-      "kind": "publisher_ambiguous",
-      "new": false,
-      "override_yaml": "- edition: eaismartgift-2021\n  publisher: Springer",
-      "refs": [
-        "wikicfp:124272"
-      ],
-      "summary": "eaismartgift-2021: several publishers named in \"6th EAI International Conference on Smart Grid and Innovative Frontiers in Telecommunications (Springer, Scopus, ISI, Ei, more)\""
-    },
-    {
-      "edition_id": "eaiwicon-2021",
-      "id": "88d290d97b09",
-      "kind": "publisher_ambiguous",
-      "new": false,
-      "override_yaml": "- edition: eaiwicon-2021\n  publisher: Springer",
-      "refs": [
-        "wikicfp:122804"
-      ],
-      "summary": "eaiwicon-2021: several publishers named in \"14th EAI International Wireless Internet Conference (Springer, Scopus, ISI, Ei, more)\""
     },
     {
       "edition_id": "hri-2027",
@@ -3994,7 +4019,7 @@
             {
               "acronym": "AITC",
               "rank": "C",
-              "score": 51.06382978723404,
+              "score": 33.04347826086956,
               "title": "Advances in the Theory of Computing"
             }
           ],
@@ -4005,7 +4030,7 @@
             {
               "acronym": "AITC",
               "rank": "C",
-              "score": 51.06382978723404,
+              "score": 33.04347826086956,
               "title": "Advances in the Theory of Computing"
             }
           ],
@@ -4016,7 +4041,7 @@
             {
               "acronym": "AITC",
               "rank": "C",
-              "score": 51.06382978723404,
+              "score": 33.04347826086956,
               "title": "Advances in the Theory of Computing"
             }
           ],
@@ -4027,7 +4052,7 @@
             {
               "acronym": "AITC",
               "rank": "C",
-              "score": 51.06382978723404,
+              "score": 33.04347826086956,
               "title": "Advances in the Theory of Computing"
             }
           ],
@@ -4038,7 +4063,7 @@
             {
               "acronym": "AITC",
               "rank": "C",
-              "score": 51.06382978723404,
+              "score": 33.04347826086956,
               "title": "Advances in the Theory of Computing"
             }
           ],
@@ -5696,6 +5721,126 @@
         }
       ],
       "summary": "ICCC (iccc) in CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: several rows share the acronym and no title is close enough"
+    },
+    {
+      "id": "8b415ee98391",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: iccci-f0f6\n  ranking:\n    ICORE2026: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2023: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2021: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2020: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2018: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2017: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2014: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    CORE2013: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none\n    ERA2010: {acronym: \"ICCCI\", title: \"International Conference on Computational Collective Intelligence\"}\n    # or: none",
+      "ranking_sources": [
+        "ICORE2026",
+        "CORE2023",
+        "CORE2021",
+        "CORE2020",
+        "CORE2018",
+        "CORE2017",
+        "CORE2014",
+        "CORE2013",
+        "ERA2010"
+      ],
+      "series_id": "iccci-f0f6",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "ICCCI",
+              "rank": "B",
+              "score": 62.33766233766234,
+              "title": "International Conference on Computational Collective Intelligence"
+            }
+          ],
+          "ranking_source": "ICORE2026"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICCCI",
+              "rank": "B",
+              "score": 62.33766233766234,
+              "title": "International Conference on Computational Collective Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2023"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICCCI",
+              "rank": "B",
+              "score": 62.33766233766234,
+              "title": "International Conference on Computational Collective Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2021"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICCCI",
+              "rank": "C",
+              "score": 62.33766233766234,
+              "title": "International Conference on Computational Collective Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2020"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICCCI",
+              "rank": "C",
+              "score": 62.33766233766234,
+              "title": "International Conference on Computational Collective Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2018"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICCCI",
+              "rank": "C",
+              "score": 62.33766233766234,
+              "title": "International Conference on Computational Collective Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2017"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICCCI",
+              "rank": "C",
+              "score": 62.33766233766234,
+              "title": "International Conference on Computational Collective Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2014"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICCCI",
+              "rank": "C",
+              "score": 62.33766233766234,
+              "title": "International Conference on Computational Collective Intelligence"
+            }
+          ],
+          "ranking_source": "CORE2013"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "ICCCI",
+              "rank": "C",
+              "score": 62.33766233766234,
+              "title": "International Conference on Computational Collective Intelligence"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "ICCCI (iccci-f0f6) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different"
     },
     {
       "id": "31e41716d958",
@@ -8834,15 +8979,15 @@
     },
     {
       "editions": [
-        "aitcei-2027",
+        "aitc-2027",
         "arci-2027",
         "icccv-2027",
         "iceaai-2027",
         "springericiea-2027",
         "icmre-2027",
-        "icricei-2027",
-        "mereei-2027",
-        "eiscopuscpciicrpa-2027",
+        "icric-2027",
+        "mere-2027",
+        "icrpa-2027",
         "aisra-2026",
         "auen-2027",
         "ceu-2027",
@@ -8853,7 +8998,7 @@
         "icdma-2027",
         "rcae-2027",
         "crc-2027",
-        "praiei-2027"
+        "prai-2027"
       ],
       "id": "c2e3f0701509",
       "kind": "source_topic_unmapped",
@@ -8925,7 +9070,7 @@
         "ijbb-2026",
         "bioimaging-2027",
         "biosignals-2027",
-        "icbipei-2027",
+        "icbip-2027",
         "icbemd-2027"
       ],
       "id": "9900303b2ea9",
@@ -8981,7 +9126,7 @@
         "icbea-2027",
         "ijbb-2026",
         "icbet-2027",
-        "icbipei-2027"
+        "icbip-2027"
       ],
       "id": "536db69bfbab",
       "kind": "source_topic_unmapped",
@@ -9313,11 +9458,11 @@
     {
       "editions": [
         "cseitt-2026",
-        "fcceei-2027",
+        "fcce-2027",
         "icccs-2027",
         "iccece-2027",
         "iccrd-2027",
-        "icfccei-2027",
+        "icfcc-2027",
         "icicse-2026",
         "icsca-2027",
         "nlaicse-2026",
@@ -9329,7 +9474,7 @@
         "mlmi-2027",
         "icccm-2027",
         "springerccce-2027",
-        "aiprei-2027"
+        "aipr-2027"
       ],
       "id": "aba838c862a0",
       "kind": "source_topic_unmapped",
@@ -9341,7 +9486,7 @@
     {
       "editions": [
         "sibgrapi-2026",
-        "aaipei-2027",
+        "aaip-2027",
         "asip-2026",
         "ccgiv-2027",
         "icccv-2027",
@@ -9470,21 +9615,21 @@
       "editions": [
         "adns-2027",
         "caice-2027",
-        "fcceei-2027",
-        "icbdtei-2027",
+        "fcce-2027",
+        "icbdt-2027",
         "icccbda-2027",
-        "iccciei-2027",
-        "icccrei-2027",
+        "iccci-f0f6-2027",
+        "icccr-2027",
         "icccs-2027",
         "iccde-2027",
-        "icceeei-2027",
+        "iccee-2027",
         "iccrd-2027",
-        "icfccei-2027",
-        "icitsei-2027",
+        "icfcc-2027",
+        "icits-2027",
         "icsca-2027",
         "natl-2026",
         "springericmlsc-2027",
-        "wccctei-2027",
+        "wccct-2027",
         "spiecsitc-2027",
         "iccc-2026",
         "icncc-2026"
@@ -9709,11 +9854,11 @@
         "eccs-2027",
         "icaibd-2027",
         "icaid-2027",
-        "icbdtei-2027",
+        "icbdt-2027",
         "bdab-2027",
         "icbda-2027",
         "dsde-2027",
-        "icccmei-2027",
+        "icccm-2027",
         "data-2027"
       ],
       "id": "c386ecd158d1",
@@ -9751,7 +9896,7 @@
         "pakdd-2027",
         "adns-2027",
         "artificialintelligence-2027",
-        "eiscopusdmnlp-2027",
+        "dmnlp-2027",
         "icadis-2027",
         "scibt-2027",
         "aimds-2026",
@@ -10128,7 +10273,7 @@
         "eecr-2027",
         "eesp-2027",
         "eleg-2026",
-        "icceeei-2027",
+        "iccee-2027",
         "icece-2026",
         "spieeect-2027",
         "wece-2026",
@@ -10171,11 +10316,11 @@
     {
       "editions": [
         "eccs-2027",
-        "icceeei-2027",
-        "iceccesci-2027",
+        "iccee-2027",
+        "icecc-2027",
         "icece-2026",
-        "icectei-2027",
-        "mereei-2027",
+        "icect-2027",
+        "mere-2027",
         "wcsa-2022",
         "wcsa-2023",
         "wcsa-2024",
@@ -10303,10 +10448,10 @@
     },
     {
       "editions": [
-        "apdspei-2027",
+        "apdsp-2027",
         "iccss-2027",
         "icece-2026",
-        "icectei-2027",
+        "icect-2027",
         "fsrannualconference-2021",
         "eaismartgift-2021",
         "wece-2026",
@@ -10325,17 +10470,17 @@
       "editions": [
         "acmme-2027",
         "airc-2027",
-        "apdspei-2027",
+        "apdsp-2027",
         "crps-2026",
         "eleg-2026",
-        "iceccesci-2027",
+        "icecc-2027",
         "icece-2026",
         "springericiea-2027",
         "icmre-2027",
         "icras-2027",
         "icrca-2027",
         "ispr-2027",
-        "mereei-2027",
+        "mere-2027",
         "natap-2027",
         "soea-2027",
         "ieet-2021",
@@ -10770,7 +10915,7 @@
       "editions": [
         "cfprobce-2027",
         "springericiea-2027",
-        "ssipei-2027"
+        "ssip-2027"
       ],
       "id": "3c712e1fe44d",
       "kind": "source_topic_unmapped",
@@ -10844,14 +10989,14 @@
         "iadisis-2027",
         "icim-2027",
         "ickea-2027",
-        "icsimei-2027",
+        "icsim-2027",
         "itet-2027",
         "ijait-2026",
-        "icicmei-2026",
+        "icicm-2026",
         "hiij-2026",
         "acsit-2027",
         "icbda-2027",
-        "icicaei-2027"
+        "icica-2027"
       ],
       "id": "d7e601855cdc",
       "kind": "source_topic_unmapped",
@@ -10884,7 +11029,7 @@
     },
     {
       "editions": [
-        "aaipei-2027",
+        "aaip-2027",
         "apit-2027",
         "asip-2026",
         "bdicn-2027",
@@ -10892,13 +11037,13 @@
         "iciit-2027",
         "icim-2027",
         "icint-2027",
-        "icitsei-2027",
-        "ictcsci-2027",
+        "icits-2027",
+        "ictc-2027",
         "iccfi-2026",
         "ijist-2026",
         "ictce-2027",
         "icicn-2027",
-        "icicaei-2027"
+        "icica-2027"
       ],
       "id": "910f0a3cee1b",
       "kind": "source_topic_unmapped",
@@ -10950,22 +11095,22 @@
       "editions": [
         "cf-2027",
         "iemtronics-2027",
-        "aaipei-2027",
+        "aaip-2027",
         "acie-2027",
-        "apdspei-2027",
+        "apdsp-2027",
         "cseitt-2026",
         "icbcb-2027",
         "icccbda-2027",
-        "iccciei-2027",
-        "iccnsei-2026",
+        "iccci-f0f6-2027",
+        "iccns-2026",
         "iccri-2027",
         "spieicdip-2027",
         "icicse-2026",
         "icint-2027",
-        "icitsei-2027",
+        "icits-2027",
         "icowc-2027",
-        "icsieei-2027",
-        "ictcsci-2027",
+        "icsie-2027",
+        "ictc-2027",
         "iscait-2027",
         "isse-2026"
       ],
@@ -11100,21 +11245,21 @@
     },
     {
       "editions": [
-        "aitcei-2027",
+        "aitc-2027",
         "aivrid-2027",
         "cvci-2027",
-        "fcceei-2027",
+        "fcce-2027",
         "icaid-2027",
-        "icccrei-2027",
+        "icccr-2027",
         "icccv-2027",
-        "icmltei-2027",
-        "icricei-2027",
-        "ieaiei-2027",
-        "isaiei-2027",
-        "pemmesci-2027",
+        "icmlt-2027",
+        "icric-2027",
+        "ieai-2027",
+        "isai-2027",
+        "pemm-2027",
         "springericmlsc-2027",
-        "ssipei-2027",
-        "wccctei-2027",
+        "ssip-2027",
+        "wccct-2027",
         "iopricas-2027",
         "aisra-2026",
         "aipr-2026",
@@ -11166,10 +11311,10 @@
     {
       "editions": [
         "icin-2027",
-        "iccciei-2027",
+        "iccci-f0f6-2027",
         "icint-2027",
-        "icitsei-2027",
-        "icsieei-2027",
+        "icits-2027",
+        "icsie-2027",
         "internet-2027",
         "wd-2025",
         "iccfi-2026",
@@ -11446,7 +11591,7 @@
       "editions": [
         "springericiea-2027",
         "icmimt-2027",
-        "ieaiei-2027",
+        "ieai-2027",
         "gim-2027",
         "ifacincomsimca-2027",
         "icdma-2027"
@@ -11553,15 +11698,15 @@
     {
       "editions": [
         "iiphdw-2027",
-        "aameei-2027",
+        "aame-2027",
         "acmme-2027",
         "icara-2027",
         "icmerr-2027",
         "icmimt-2027",
         "icmre-2027",
-        "icricei-2027",
-        "mereei-2027",
-        "pemmesci-2027",
+        "icric-2027",
+        "mere-2027",
+        "pemm-2027",
         "ame-2026",
         "rtme-2027",
         "springerisdea-2027",
@@ -11590,11 +11735,11 @@
     {
       "editions": [
         "airc-2027",
-        "mereei-2027",
+        "mere-2027",
         "iccar-2027",
         "rtme-2027",
-        "rcaeei-2027",
-        "crcei-2027"
+        "rcae-2027",
+        "crc-2027"
       ],
       "id": "587476e64056",
       "kind": "source_topic_unmapped",
@@ -11633,7 +11778,7 @@
         "cvpathvision4neuroatwacv-2027",
         "bioimaging-2027",
         "ipor-2026",
-        "icbipei-2027",
+        "icbip-2027",
         "icbemd-2027"
       ],
       "id": "97ac519e23ef",
@@ -12078,10 +12223,10 @@
       "editions": [
         "wowmom-2026",
         "icin-2027",
-        "iccnsei-2026",
+        "iccns-2026",
         "icet-2027",
         "icowc-2027",
-        "ictcsci-2027",
+        "ictc-2027",
         "m2ec-2027",
         "nbiot-2027",
         "nmco-2027",
@@ -12447,7 +12592,7 @@
         "eesp-2027",
         "iceaai-2027",
         "icece-2026",
-        "icectei-2027",
+        "icect-2027",
         "spieeect-2027",
         "aeet-2027"
       ],
@@ -12910,7 +13055,7 @@
     },
     {
       "editions": [
-        "ssipei-2027",
+        "ssip-2027",
         "iscma-2026",
         "icse-0c1f-2026"
       ],
@@ -13023,7 +13168,7 @@
     },
     {
       "editions": [
-        "iceccesci-2027",
+        "icecc-2027",
         "eaismartgift-2020",
         "eaismartgift-2021",
         "eaismartgift-2022",
@@ -13590,10 +13735,10 @@
     },
     {
       "editions": [
-        "eiscopuscdivp-2027",
+        "cdivp-2027",
         "sigi-2026",
         "sipo-2027",
-        "eiscopuscviv-2027",
+        "cviv-2027",
         "ijcga-2026",
         "aivrv-2026"
       ],
@@ -13641,7 +13786,7 @@
       "editions": [
         "www-2026",
         "www-2027",
-        "eiscopusprdm-2026"
+        "prdm-2026"
       ],
       "id": "935950f91708",
       "kind": "source_topic_unmapped",
