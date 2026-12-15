@@ -1,0 +1,151 @@
+# Security and Privacy  
+
+- name: S&P (Oakland)
+  year: 2027
+  date: May 17-20
+  description: IEEE Symposium on Security and Privacy
+  link: https://sp2027.ieee-security.org/
+  dblp: https://dblp.org/db/conf/sp/index.html
+  deadline:
+    - "2026-06-11 23:59"
+    - "2026-11-17 23:59"
+  comment: Abstract registration required (1 week before deadline AoE).
+  place: Montreal, Canada
+  tags: [SEC, PRIV, CONF, ASTAR, TOP4]
+
+- name: CCS
+  description: ACM Conference on Computer and Communications Security
+  year: 2027
+  link: https://www.sigsac.org/ccs/CCS2027/
+  dblp: https://dblp.org/db/conf/ccs/index.html
+  deadline:
+    - "2027-01-15 23:59"
+    - "2027-04-19 23:59"
+  comment: Based on draft CFP. Abstract registration required (Jan. 11 for cycle1, Apr. 12 for cycle 2). 
+  date: October 11-15
+  place: Atlanta, GA, USA
+  tags: [SEC, PRIV, CONF, ASTAR, TOP4]
+
+- name: IFIP SEC
+  description: IFIP International Information Security and Privacy Conference
+  year: 2027
+  link: https://ifipsec.org/cfp.html
+  dblp: https://dblp.org/db/conf/sec/index.html
+  deadline: ["2026-12-15 23:59"]
+  date: June 14 - 16
+  place: Linköping, Sweden
+  tags: [SEC, CONF, CORE-B]
+
+- name: TrustCom
+  description: International Conference on Trust, Security and Privacy in Computing and Communications
+  year: 2025
+  link: https://ieee-aiplus-2025.org/trustcom.html
+  dblp: https://dblp.org/db/conf/trustcom/index.html
+  deadline: ["2025-08-01 23:59"]
+  date: November 14-17
+  place: Guiyang, China
+  tags: [SEC, PRIV, CONF, CORE-B]
+
+- name: PETS
+  description: Privacy Enhancing Technologies Symposium
+  year: 2027
+  link: https://www.petsymposium.org/cfp27.php
+  dblp: https://dblp.org/db/conf/pet/index.html
+  deadline:
+    - "%Y-05-31 23:59"
+    - "%Y-08-31 23:59"
+    - "%Y-11-30 23:59"
+    - "%y-02-28 23:59"
+  comment: Rolling deadline every quarter
+  date: July 19-24
+  place: Delft, Netherlands
+  tags: [PRIV, CONF, CORE-A]
+
+- name: SAC
+  description: Selected Areas in Cryptography
+  year: 2027
+  link: https://sacworkshop.org/SAC27/
+  dblp: https://dblp.org/db/conf/sacrypt/index.html
+  deadline: ["2027-02-08 23:59", "2027-03-17 23:59"]
+  date: August 23-27
+  place: Victoria, British Columbia, Canada
+  tags: [CRYPTO, CONF, CORE-B]
+
+- name: CHES
+  description: IACR Transactions on Cryptographic Hardware and Embedded Systems
+  year: 2027
+  link: https://ches.iacr.org/2027/
+  dblp: https://dblp.org/db/journals/tches/index.html
+  deadline:
+    - "%Y-07-15 23:59"
+    - "%Y-10-15 23:59"
+    - "%y-01-15 23:59"
+    - "%y-04-15 23:59"
+  comment: Rolling deadline every quarter
+  date: September 6–9
+  place: Cancún, Mexico
+  tags: [CRYPTO, CONF, JRN, CORE-A]
+
+- name: SAC
+  description: ACM/SIGAPP Symposium On Applied Computing
+  year: 2027
+  link: https://www.sigapp.org/sac/sac2027
+  dblp: https://dblp.org/db/conf/sac/index.html
+  deadline: ["2026-10-02 23:59"]
+  date: April 5-9
+  timezone: Etc/GMT+5
+  place: Gwangju, South Korea
+  tags: [SEC, CONF, OTHERS]
+
+- name: ACM SaT-CPS
+  description: ACM Workshop on Secure and Trustworthy Cyber Physical Systems
+  year: 2027
+  comment: Co-Located with ACM Conference on Data and Application Security and Privacy (CODASPY).
+  link: https://sites.google.com/view/sat-cps2027
+  deadline: ["2027-02-01 23:59"]
+  date: June 14
+  place: 	Fort Collins, CO, USA
+  tags: [SEC, PRIV, SHOP, OTHERS]
+
+- name: Crypto
+  description: International Cryptology Conference
+  year: 2026
+  link: https://crypto.iacr.org/2026/
+  dblp: https://dblp.org/db/conf/crypto/index.html
+  deadline: ["2026-02-12 23:59"]
+  timezone: Etc/GMT+8
+  date: August 17-20
+  place: Santa Barbara, CA, USA
+  tags: [CRYPTO, CONF, ASTAR]
+
+- name: AsianHOST
+  description: Asian Hardware Oriented Security and Trust Symposium
+  year: 2026
+  link: https://www.asianhost.org/2026/
+  dblp: https://dblp.org/db/conf/asianhost/index.html
+  deadline: ["2026-07-14 23:59"]
+  date: December 11-13
+  timezone: Asia/Shanghai
+  place: Kharagpur, India
+  tags: [SEC, CONF, OTHERS]
+
+- name: ACNS-ISC
+  description: ACNS Workshop on Intelligent and Secure Computing
+  year: 2027
+  link: https://acns-isc2027.github.io/
+  deadline: ["2027-02-19 23:59"]
+  comment: In conjunction with ACNS 2027
+  date: TBA (June 28 - July 1)
+  place: Egham, United Kingdom
+  tags: [SEC, PRIV, SHOP, OTHERS]
+
+- name: ADIoT
+  description: The International Conference on Attacks and Defenses for Internet-of-Things
+  year: 2026
+  link: https://adiot.sptagelab.org/2026/
+  deadline: ["2026-11-21 23:59"]
+  timezone: Asia/Shanghai
+  date: December 18-20
+  place: Hangzhou, China
+  tags: [SEC, CONF, OTHERS]
+

@@ -1,0 +1,1171 @@
+"""Read community deadline lists kept on GitHub and write raw records.
+
+Three openly maintained lists are read, each with its own source name:
+
+- ``ccfddl``: https://github.com/ccfddl/ccf-deadlines (MIT), the files
+  ``conference/<SUB>/*.yml``, downloaded as one tarball per run.
+- ``aideadlines``: https://github.com/huggingface/ai-deadlines (MIT), the
+  files ``src/data/conferences/*.yml``, downloaded as one tarball per run.
+- ``secdeadlines``: https://github.com/sec-deadlines/sec-deadlines.github.io,
+  the file ``_data/conferences.yml``. Its license is not confirmed, so the
+  config keeps it disabled until the owner decides.
+
+Each edition of each list becomes one ``cfp.raw/1`` record in
+``data/raw/<source>/<YYYY-MM-DD>.jsonl``. The lists are aggregators, so the
+normalizer treats their dates as tentative. Tarballs are read in memory and
+never extracted; only the YAML files of the list are opened. The source YAML
+of each edition is kept in the record's ``original`` field, so no copy of the
+download is stored.
+
+Usage::
+
+    python -m pipeline.adapters.deadline_lists fetch all
+    python -m pipeline.adapters.deadline_lists fetch ccfddl --limit 20
+    python -m pipeline.adapters.deadline_lists convert aideadlines ai-deadlines.tar.gz
+"""
+
+import argparse
+import io
+import re
+import sys
+import tarfile
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+import yaml
+
+from pipeline.adapters.http import PoliteClient, milestone, now_iso, raw_record, write_jsonl
+
+ROOT = Path(__file__).resolve().parents[2]
+CONFIG_PATH = Path(__file__).resolve().parent / "config" / "deadline_lists.yaml"
+OUT_ROOT = ROOT / "data" / "raw"
+SOURCES = ("ccfddl", "aideadlines", "secdeadlines")
+# A list file larger than this is not read: the real files are a few kB.
+MAX_FILE_BYTES = 5 * 1024 * 1024
+
+# Category names of the CCF "sub" codes, from the matching table in the
+# ccfddl README. conference/types.yml in the tarball is read first when it has
+# names; this table is the fallback.
+CCF_SUB_NAMES = {
+    "DS": "Computer Architecture/Parallel Programming/Storage Technology",
+    "NW": "Network System",
+    "SC": "Network and System Security",
+    "SE": "Software Engineering/Operating System/Programming Language Design",
+    "DB": "Database/Data Mining/Information Retrieval",
+    "CT": "Computing Theory",
+    "CG": "Graphics",
+    "AI": "Artificial Intelligence",
+    "HI": "Computer-Human Interaction",
+    "MX": "Interdiscipline/Mixture/Emerging",
+}
+
+# ccfddl timeline keys, in the order they are written, with their type.
+CCF_TIMELINE_KEYS = (
+    ("abstract_deadline", "abstract"),
+    ("deadline", "submission"),
+    ("rebuttal_deadline", "rebuttal"),
+    ("decision_deadline", "notification"),
+)
+
+# ai-deadlines deadline types with a data model type. Other types keep their
+# label and get no type.
+AI_TYPES = {
+    "paper": "submission", "submission": "submission", "abstract": "abstract",
+    "notification": "notification", "camera_ready": "camera_ready",
+}
+
+# sec-deadlines tags that are not topics: kind of event, rank or list flags.
+SEC_KIND_TAGS = {"CONF": "conference", "SHOP": "workshop"}
+SEC_RANK_TAGS = {"ASTAR", "TOP4", "CORE-A", "CORE-B", "CORE-C"}
+# JRN appears on journal-backed venues (IACR Transactions); OTHERS is a catch-all tag.
+SEC_OTHER_TAGS = {"JRN", "OTHERS"}
+
+MONTH = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?"
+         r"|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)")
+# A plain date or range without a year: "May 17-20", "July 5 - 9",
+# "March 30-April 2", "September 10-September 11", "December 7".
+YEARLESS_RANGE_RE = re.compile(
+    rf"^\s*{MONTH}\.?\s+\d{{1,2}}(?:\s*[-–]\s*(?:{MONTH}\.?\s+)?\d{{1,2}})?\s*$", re.I)
+YEAR_RE = re.compile(r"(?<!\d)(?:19|20)\d\d(?!\d)")
+ROUND_RE = re.compile(r"\b(round|cycle|phase)\s*(\d+)\b", re.I)
+ETC_GMT_RE = re.compile(r"^\s*Etc/(?:GMT|UTC|UCT|Zulu|Universal)(?:([+-])(\d{1,2}))?\s*$", re.I)
+
+
+def load_config(path=CONFIG_PATH):
+    """Read the source settings.
+
+    Parameters
+    ----------
+    path
+        YAML file with one block per source.
+
+    Returns
+    -------
+    A dict from source name to its settings.
+    """
+    with open(path, encoding="utf-8") as handle:
+        return yaml.safe_load(handle) or {}
+
+
+def jsonable(value):
+    """Copy of a YAML value that ``json.dumps`` accepts.
+
+    PyYAML reads unquoted dates such as ``2025-02-25`` as ``date`` objects.
+    They are written back as ISO text, the way the file has them.
+
+    Parameters
+    ----------
+    value
+        Any value read from YAML.
+
+    Returns
+    -------
+    The value with dates and times turned into strings.
+    """
+    if isinstance(value, dict):
+        return {str(key): jsonable(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [jsonable(item) for item in value]
+    if isinstance(value, datetime):
+        return value.isoformat(sep=" ")
+    if isinstance(value, date):
+        return value.isoformat()
+    return value
+
+
+def text(value):
+    """A YAML scalar as stripped text.
+
+    Parameters
+    ----------
+    value
+        Scalar from the list.
+
+    Returns
+    -------
+    The text, or ``None`` when the value is missing or empty.
+    """
+    if value is None:
+        return None
+    value = jsonable(value)
+    if isinstance(value, (dict, list)):
+        return None
+    value = re.sub(r"\s+", " ", str(value)).strip()
+    return value or None
+
+
+def as_year(value):
+    """Edition year as an int.
+
+    Parameters
+    ----------
+    value
+        Year as the list writes it.
+
+    Returns
+    -------
+    The year, or ``None`` when it is not a number.
+    """
+    try:
+        return int(str(value).strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def zone_text(value):
+    """Time zone as the list writes it, with POSIX ``Etc/GMT`` names spelled out.
+
+    In ``Etc/GMT+5`` the sign is inverted (it means five hours behind UTC).
+    Such names are rewritten as ``UTC-5`` so that no reader takes the sign at
+    face value. Every other name is kept as written.
+
+    Parameters
+    ----------
+    value
+        Zone text such as ``AoE``, ``UTC+8``, ``Etc/GMT+8`` or ``Asia/Seoul``.
+
+    Returns
+    -------
+    The zone text, or ``None``.
+    """
+    zone = text(value)
+    if not zone:
+        return None
+    match = ETC_GMT_RE.match(zone)
+    if match:
+        if not match.group(2) or int(match.group(2)) == 0:
+            return "UTC"
+        sign = "-" if match.group(1) == "+" else "+"
+        return f"UTC{sign}{int(match.group(2))}"
+    return zone
+
+
+def when_with_year(when, year):
+    """Add the edition year to a date range written without one.
+
+    Parameters
+    ----------
+    when
+        Date text such as ``May 17-20``.
+    year
+        Edition year, or ``None``.
+
+    Returns
+    -------
+    ``May 17-20, 2027`` when the text is a plain range without a year and the
+    year is known, otherwise the text unchanged.
+    """
+    if not when or not year or YEAR_RE.search(when):
+        return when
+    if YEARLESS_RANGE_RE.match(when):
+        return f"{when.strip()}, {year}"
+    return when
+
+
+def slug(value):
+    """Lower-case ASCII slug for ids.
+
+    Parameters
+    ----------
+    value
+        Any text.
+
+    Returns
+    -------
+    Letters and digits joined by single hyphens.
+    """
+    return re.sub(r"[^a-z0-9]+", "-", str(value or "").lower()).strip("-")
+
+
+def blob_url(repo, path):
+    """GitHub page of a file in a list repository.
+
+    Parameters
+    ----------
+    repo
+        ``owner/name``.
+    path
+        Path of the file inside the repository.
+
+    Returns
+    -------
+    The URL ``https://github.com/<repo>/blob/HEAD/<path>``.
+    """
+    return f"https://github.com/{repo}/blob/HEAD/{path}"
+
+
+def unique_ids(records):
+    """Make ``source_id`` unique inside one source's records.
+
+    A repeated id gets ``-2``, ``-3`` and so on, in file order, so the first
+    one keeps its plain id from run to run.
+
+    Parameters
+    ----------
+    records
+        Raw records of one source, changed in place.
+
+    Returns
+    -------
+    The list of ids that were repeated.
+    """
+    seen = {}
+    repeated = []
+    for record in records:
+        base = record["source_id"]
+        if base in seen:
+            seen[base] += 1
+            record["source_id"] = f"{base}-{seen[base]}"
+            repeated.append(base)
+        else:
+            seen[base] = 1
+    return repeated
+
+
+def keep_year(year, min_year):
+    """Whether an edition is inside the year window.
+
+    Parameters
+    ----------
+    year
+        Edition year or ``None``.
+    min_year
+        Smallest year kept, or ``None`` to keep every edition.
+
+    Returns
+    -------
+    True when the edition is kept. Editions without a year are kept so that
+    the normalizer's review queue sees them.
+    """
+    return min_year is None or year is None or year >= min_year
+
+
+def read_yaml(content, name):
+    """Parse one list file.
+
+    The sec-deadlines file has a tab after ``place:`` in one entry, which
+    YAML does not allow there. A tab right after a key's colon is read as a
+    space; nothing else in the text is changed.
+
+    Parameters
+    ----------
+    content
+        File content as text.
+    name
+        File name, for error messages.
+
+    Returns
+    -------
+    The parsed value, or ``None`` with an error printed when the file cannot
+    be read.
+    """
+    try:
+        return yaml.safe_load(content)
+    except yaml.YAMLError:
+        pass
+    repaired = re.sub(r"(?m)^(\s*(?:-\s+)?[A-Za-z_][\w-]*:)[ \t]*\t[ \t]*", r"\1 ", content)
+    try:
+        return yaml.safe_load(repaired)
+    except yaml.YAMLError as error:
+        print(f"{name}: YAML error, file skipped: {str(error).splitlines()[0]}", file=sys.stderr)
+        return None
+
+
+def read_yaml_blocks(content, name):
+    """Parse a top-level YAML list entry by entry, keeping the entries that parse.
+
+    Used when the whole file does not parse, so that one broken entry does
+    not lose the others.
+
+    Parameters
+    ----------
+    content
+        File content as text.
+    name
+        File name, for error messages.
+
+    Returns
+    -------
+    A tuple ``(entries, skipped)``: parsed dicts and the count of entries
+    that could not be read.
+    """
+    entries, skipped = [], 0
+    for block in re.split(r"(?m)^(?=- )", content):
+        if not block.lstrip().startswith("- "):
+            continue
+        value = read_yaml(block, name)
+        if isinstance(value, list):
+            entries.extend(item for item in value if isinstance(item, dict))
+        else:
+            skipped += 1
+    return entries, skipped
+
+
+def list_entries(content, name):
+    """Entries of a list file, entry by entry when the whole file fails.
+
+    Parameters
+    ----------
+    content
+        File content as text.
+    name
+        File name, for messages.
+
+    Returns
+    -------
+    A tuple ``(entries, skipped)``.
+    """
+    value = read_yaml(content, name)
+    if isinstance(value, list):
+        return [item for item in value if isinstance(item, dict)], 0
+    if value is None and content.strip():
+        return read_yaml_blocks(content, name)
+    return [], 0
+
+
+def tar_files(data, folder, suffixes=(".yml", ".yaml")):
+    """YAML files under one folder of a GitHub tarball, read in memory.
+
+    Nothing is written to disk. Only regular files whose path, after the
+    archive's top folder, starts with ``folder/`` and ends with a YAML suffix
+    are read; links, other files and paths with ``..`` are ignored.
+
+    Parameters
+    ----------
+    data
+        The ``.tar.gz`` bytes.
+    folder
+        Folder inside the repository, such as ``conference``.
+    suffixes
+        File endings to read.
+
+    Returns
+    -------
+    A tuple ``(files, commit)``: a dict from repository path to file text,
+    and the commit id GitHub writes in the archive header, or ``None``.
+    """
+    files = {}
+    prefix = folder.strip("/") + "/"
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
+        commit = (archive.pax_headers or {}).get("comment")
+        for member in archive:
+            if not member.isfile() or member.size > MAX_FILE_BYTES:
+                continue
+            parts = member.name.split("/", 1)
+            if len(parts) != 2:
+                continue
+            path = parts[1]
+            if ".." in path.split("/") or not path.startswith(prefix) or not path.endswith(suffixes):
+                continue
+            handle = archive.extractfile(member)
+            if handle is None:
+                continue
+            files[path] = handle.read().decode("utf-8", errors="replace")
+    return files, commit
+
+
+def ccf_sub_names(types_text):
+    """Category names of the CCF ``sub`` codes.
+
+    Parameters
+    ----------
+    types_text
+        Content of ``conference/types.yml``, or ``None``.
+
+    Returns
+    -------
+    A dict from code to English name. Codes the file does not name keep the
+    README table's name.
+    """
+    names = dict(CCF_SUB_NAMES)
+    value = read_yaml(types_text, "conference/types.yml") if types_text else None
+    rows = []
+    if isinstance(value, list):
+        rows = value
+    elif isinstance(value, dict):
+        rows = [dict(item, sub=key) if isinstance(item, dict) else {"sub": key, "name_en": item}
+                for key, item in value.items()]
+    for row in rows:
+        if not isinstance(row, dict) or not text(row.get("sub")):
+            continue
+        name = text(row.get("name_en")) or text(row.get("name_english")) or text(row.get("en"))
+        if not name and text(row.get("name")) and str(row.get("name")).isascii():
+            name = text(row.get("name"))
+        if name:
+            names[text(row.get("sub"))] = name
+    return names
+
+
+def tracks_for(count):
+    """Track names for the cycles of an edition.
+
+    Parameters
+    ----------
+    count
+        Number of cycles.
+
+    Returns
+    -------
+    ``["main"]`` for one cycle, ``["cycle 1", "cycle 2", ...]`` otherwise.
+    """
+    if count <= 1:
+        return ["main"]
+    return [f"cycle {number}" for number in range(1, count + 1)]
+
+
+def ccfddl_records(files, fetched_at, settings, min_year=None, commit=None):
+    """Raw records for the ccfddl list.
+
+    Parameters
+    ----------
+    files
+        Dict from repository path to file text, ``conference/<SUB>/*.yml``
+        and ``conference/types.yml``.
+    fetched_at
+        ISO time of the download.
+    settings
+        The source's config block (``repo``).
+    min_year
+        Smallest edition year kept, or ``None``.
+    commit
+        Commit id of the download, or ``None``.
+
+    Returns
+    -------
+    A tuple ``(records, skipped)``: raw records and the count of entries or
+    files that could not be read.
+    """
+    repo = settings.get("repo", "ccfddl/ccf-deadlines")
+    names = ccf_sub_names(files.get("conference/types.yml"))
+    records, skipped = [], 0
+    for path in sorted(files):
+        if not re.match(r"^conference/[^/]+/[^/]+\.ya?ml$", path):
+            continue
+        entries, bad = list_entries(files[path], path)
+        skipped += bad
+        for series in entries:
+            title = text(series.get("title"))
+            sub = text(series.get("sub"))
+            rank = series.get("rank") if isinstance(series.get("rank"), dict) else {}
+            parent = {key: jsonable(value) for key, value in series.items() if key != "confs"}
+            for conf in series.get("confs") or []:
+                if not isinstance(conf, dict):
+                    skipped += 1
+                    continue
+                year = as_year(conf.get("year"))
+                if not keep_year(year, min_year):
+                    continue
+                zone = zone_text(conf.get("timezone"))
+                timeline = [entry for entry in (conf.get("timeline") or []) if isinstance(entry, dict)]
+                milestones = []
+                for track, entry in zip(tracks_for(len(timeline)), timeline):
+                    comment = text(entry.get("comment"))
+                    for key, milestone_type in CCF_TIMELINE_KEYS:
+                        at = text(entry.get(key))
+                        if not at:
+                            continue
+                        label = f"{key}: {comment}" if comment else key
+                        item = milestone(milestone_type, label, at, track=track, timezone_name=zone)
+                        if comment:
+                            item["comment"] = comment
+                        milestones.append(item)
+                source_id = text(conf.get("id")) or slug(f"{title}-{year}")
+                records.append(raw_record(
+                    "ccfddl", source_id, fetched_at,
+                    source_url=blob_url(repo, path),
+                    title=f"{title} {year}" if title and year else title,
+                    acronym=title,
+                    year=year,
+                    name=text(series.get("description")),
+                    location=text(conf.get("place")),
+                    when=when_with_year(text(conf.get("date")), year),
+                    homepage=text(conf.get("link")),
+                    milestones=milestones,
+                    topics=[names.get(sub, sub)] if sub else [],
+                    extra={
+                        "ranks": {key: text(rank.get(key)) for key in ("ccf", "core", "thcpl") if key in rank},
+                        "ccf_sub": sub,
+                        "dblp": text(series.get("dblp")),
+                        "timezone": zone,
+                        "commit": commit,
+                        "list": "ccfddl/ccf-deadlines",
+                    },
+                    original={"series": parent, "edition": jsonable(conf)},
+                ))
+    return records, skipped
+
+
+def round_track(label):
+    """Track named by a round or cycle number in a deadline label.
+
+    Parameters
+    ----------
+    label
+        Label such as ``Paper submission (Round 2)``.
+
+    Returns
+    -------
+    ``round 2`` and the like, or ``None`` when the label names no round.
+    """
+    match = ROUND_RE.search(label or "")
+    if not match:
+        return None
+    return f"{match.group(1).lower()} {int(match.group(2))}"
+
+
+def is_country(name, index):
+    """Whether a name is a country, by the normalizer's own country names.
+
+    Parameters
+    ----------
+    name
+        Name as the list writes it.
+    index
+        Dict of folded country names, from
+        :func:`pipeline.normalize.country.build_country_index`.
+
+    Returns
+    -------
+    True for a known country name or alias.
+    """
+    from pipeline.normalize.text import fold
+    if not name:
+        return False
+    folded = fold(name)
+    return folded in index or re.sub(r"^the\s+", "", folded) in index
+
+
+def country_index():
+    """Folded country names and aliases used by the normalizer.
+
+    Returns
+    -------
+    A dict from folded name to ISO alpha-2 code.
+    """
+    from pipeline.normalize import country
+    aliases_path = ROOT / "data" / "taxonomy" / "country_aliases.yaml"
+    aliases = {}
+    if aliases_path.exists():
+        with open(aliases_path, encoding="utf-8") as handle:
+            aliases = yaml.safe_load(handle) or {}
+    names, _ = country.build_country_index(aliases)
+    return names
+
+
+def ai_milestones(entry):
+    """Milestones of one ai-deadlines edition.
+
+    Parameters
+    ----------
+    entry
+        The edition's YAML dict.
+
+    Returns
+    -------
+    A list of raw milestones. ``paper`` and ``submission`` become
+    ``submission``; ``abstract``, ``notification`` and ``camera_ready`` keep
+    their type; other types keep the label and get no type. A label that
+    names a round (``(Round 2)``) puts the milestone on that round's track.
+    """
+    zone = zone_text(entry.get("timezone"))
+    items = []
+    for deadline in entry.get("deadlines") or []:
+        if not isinstance(deadline, dict):
+            continue
+        at = text(deadline.get("date"))
+        if not at:
+            continue
+        raw_type = text(deadline.get("type"))
+        label = text(deadline.get("label")) or raw_type
+        item = milestone(AI_TYPES.get((raw_type or "").lower()), label, at,
+                         track=round_track(label) or "main",
+                         timezone_name=zone_text(deadline.get("timezone")) or zone)
+        item["source_type"] = raw_type
+        items.append(item)
+    # Older entries of the list use single fields instead of a list.
+    for key, milestone_type in (("abstract_deadline", "abstract"), ("deadline", "submission")):
+        at = text(entry.get(key))
+        if at and not isinstance(entry.get(key), (list, dict)):
+            items.append(milestone(milestone_type, key, at, timezone_name=zone))
+    return items
+
+
+def aideadlines_records(files, fetched_at, settings, min_year=None, commit=None, countries=None):
+    """Raw records for the ai-deadlines list.
+
+    Parameters
+    ----------
+    files
+        Dict from repository path to file text, ``src/data/conferences/*.yml``.
+    fetched_at
+        ISO time of the download.
+    settings
+        The source's config block (``repo``, ``path``).
+    min_year
+        Smallest edition year kept, or ``None``.
+    commit
+        Commit id of the download, or ``None``.
+    countries
+        Folded country names, see :func:`country_index`. Loaded when
+        ``None``.
+
+    Returns
+    -------
+    A tuple ``(records, skipped)``.
+    """
+    repo = settings.get("repo", "huggingface/ai-deadlines")
+    folder = settings.get("path", "src/data/conferences").strip("/")
+    countries = country_index() if countries is None else countries
+    records, skipped = [], 0
+    for path in sorted(files):
+        if not path.startswith(folder + "/") or "/" in path[len(folder) + 1:]:
+            continue
+        entries, bad = list_entries(files[path], path)
+        skipped += bad
+        for entry in entries:
+            year = as_year(entry.get("year"))
+            if not keep_year(year, min_year):
+                continue
+            title = text(entry.get("title"))
+            city = text(entry.get("city"))
+            country_name = text(entry.get("country"))
+            # "country" is sometimes a state or region ("Pennsylvania"):
+            # such text stays in location only.
+            country_field = country_name if is_country(country_name, countries) else None
+            location = ", ".join(part for part in (city, country_name) if part) or text(entry.get("venue"))
+            tags = [text(tag) for tag in entry.get("tags") or [] if text(tag)]
+            source_id = text(entry.get("id")) or slug(f"{title}-{year}")
+            records.append(raw_record(
+                "aideadlines", source_id, fetched_at,
+                source_url=blob_url(repo, path),
+                title=f"{title} {year}" if title and year else title,
+                acronym=title,
+                year=year,
+                name=text(entry.get("full_name")),
+                location=location,
+                city=city,
+                country=country_field,
+                start=text(entry.get("start")),
+                end=text(entry.get("end")),
+                when=when_with_year(text(entry.get("date")), year),
+                homepage=text(entry.get("link")),
+                milestones=ai_milestones(entry),
+                topics=tags,
+                extra={
+                    "rankings": text(entry.get("rankings")),
+                    "era_rating": text(entry.get("era_rating")),
+                    "hindex": entry.get("hindex"),
+                    "note": text(entry.get("note")),
+                    "venue": text(entry.get("venue")),
+                    "country_as_written": country_name,
+                    "timezone": zone_text(entry.get("timezone")),
+                    "commit": commit,
+                    "list": "huggingface/ai-deadlines",
+                },
+                original=jsonable(entry),
+            ))
+    return records, skipped
+
+
+def sec_source_ids(entries):
+    """Stable ids ``<name>-<year>`` for sec-deadlines entries.
+
+    Two entries with the same name and year (two lists call their event
+    ``SAC``) get the DBLP key of their series in the id as well.
+
+    Parameters
+    ----------
+    entries
+        Parsed entries in file order.
+
+    Returns
+    -------
+    A list of ids, one per entry.
+    """
+    bases = [f"{slug(entry.get('name'))}-{as_year(entry.get('year'))}" for entry in entries]
+    counts = {}
+    for base in bases:
+        counts[base] = counts.get(base, 0) + 1
+    ids = []
+    for base, entry in zip(bases, entries):
+        if counts[base] > 1:
+            match = re.search(r"/db/(?:conf|journals)/([^/]+)/", str(entry.get("dblp") or ""))
+            if match:
+                name, year = base.rsplit("-", 1)
+                base = f"{name}-{slug(match.group(1))}-{year}"
+        ids.append(base)
+    return ids
+
+
+def secdeadlines_records(content, fetched_at, settings, min_year=None):
+    """Raw records for the sec-deadlines list.
+
+    Parameters
+    ----------
+    content
+        Text of ``_data/conferences.yml``.
+    fetched_at
+        ISO time of the download.
+    settings
+        The source's config block (``repo``, ``path``).
+    min_year
+        Smallest edition year kept, or ``None``.
+
+    Returns
+    -------
+    A tuple ``(records, skipped)``.
+    """
+    repo = settings.get("repo", "sec-deadlines/sec-deadlines.github.io")
+    path = settings.get("path", "_data/conferences.yml")
+    entries, skipped = list_entries(content, path)
+    records = []
+    for entry, source_id in zip(entries, sec_source_ids(entries)):
+        year = as_year(entry.get("year"))
+        if not keep_year(year, min_year):
+            continue
+        name = text(entry.get("name"))
+        zone = zone_text(entry.get("timezone"))
+        deadlines = entry.get("deadline")
+        deadlines = deadlines if isinstance(deadlines, list) else [deadlines]
+        dated = [text(item) for item in deadlines if text(item) and "%" not in text(item)]
+        # "%Y-05-31 23:59" marks a rolling deadline that repeats every year,
+        # not a date; it is kept in extra only.
+        rolling = [text(item) for item in deadlines if text(item) and "%" in text(item)]
+        milestones = [milestone("submission", "deadline", at, track=track, timezone_name=zone)
+                      for track, at in zip(tracks_for(len(dated)), dated)]
+        tags = [text(tag) for tag in entry.get("tags") or [] if text(tag)]
+        kinds = [SEC_KIND_TAGS[tag] for tag in tags if tag in SEC_KIND_TAGS]
+        records.append(raw_record(
+            "secdeadlines", source_id, fetched_at,
+            source_url=blob_url(repo, path),
+            title=f"{name} {year}" if name and year else name,
+            acronym=name,
+            year=year,
+            name=text(entry.get("description")),
+            kind=kinds[0] if len(set(kinds)) == 1 else None,
+            location=text(entry.get("place")),
+            when=when_with_year(text(entry.get("date")), year),
+            homepage=text(entry.get("link")),
+            milestones=milestones,
+            topics=[tag for tag in tags if tag not in SEC_KIND_TAGS and tag not in SEC_RANK_TAGS
+                    and tag not in SEC_OTHER_TAGS],
+            extra={
+                "tags": tags,
+                "ranks": [tag for tag in tags if tag in SEC_RANK_TAGS],
+                "dblp": text(entry.get("dblp")),
+                "comment": text(entry.get("comment")),
+                "note": text(entry.get("note")),
+                "rolling_deadlines": rolling,
+                "timezone": zone,
+                "list": "sec-deadlines/sec-deadlines.github.io",
+            },
+            original=jsonable(entry),
+        ))
+    return records, skipped
+
+
+def body_bytes(response):
+    """Bytes of a download made with :func:`binary_opener`.
+
+    Parameters
+    ----------
+    response
+        :class:`pipeline.adapters.http.Response`.
+
+    Returns
+    -------
+    The body as bytes.
+    """
+    return response.text.encode("latin-1")
+
+
+class _Latin1Headers:
+    """Answer headers that make the client decode the body as Latin-1.
+
+    Latin-1 maps every byte to one character, so the text the client returns
+    turns back into the exact bytes with ``encode("latin-1")``.
+    """
+
+    def __init__(self, headers):
+        self.headers = headers
+
+    def get_content_charset(self, failobj=None):
+        return "latin-1"
+
+    def items(self):
+        return self.headers.items()
+
+    def get(self, name, default=None):
+        return self.headers.get(name, default)
+
+
+class _BinaryAnswer:
+    """Wraps a urllib answer so that a binary body survives the client."""
+
+    def __init__(self, answer):
+        self.answer = answer
+        self.status = answer.status
+        self.headers = _Latin1Headers(answer.headers)
+
+    def read(self):
+        return self.answer.read()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return self.answer.__exit__(*args)
+
+
+def is_archive_url(url):
+    """Whether a URL is a GitHub tarball download.
+
+    Parameters
+    ----------
+    url
+        Requested address.
+
+    Returns
+    -------
+    True for ``codeload.github.com/.../tar.gz/...`` and ``.tar.gz`` files.
+    """
+    return "/tar.gz/" in url or url.endswith((".tar.gz", ".tgz"))
+
+
+def binary_opener(opener=None):
+    """Opener for :class:`PoliteClient` that keeps binary bodies intact.
+
+    The shared client decodes every body as text. Tarballs are binary, so
+    this opener tells it to decode them as Latin-1, which loses nothing.
+    Robots, delays, cache and retries stay those of the shared client.
+
+    Parameters
+    ----------
+    opener
+        Underlying opener, ``urllib.request.urlopen`` by default.
+
+    Returns
+    -------
+    A function ``(request, timeout) -> answer``.
+    """
+    import urllib.request
+    base = opener or urllib.request.urlopen
+
+    def open_binary(request, timeout):
+        answer = base(request, timeout=timeout)
+        if is_archive_url(request.full_url):
+            return _BinaryAnswer(answer)
+        return answer
+
+    return open_binary
+
+
+def convert(source, payload, fetched_at, settings, min_year=None):
+    """Raw records from one downloaded payload.
+
+    Parameters
+    ----------
+    source
+        ``ccfddl``, ``aideadlines`` or ``secdeadlines``.
+    payload
+        Tarball bytes for the first two, YAML text (or bytes) for the third.
+    fetched_at
+        ISO time of the download.
+    settings
+        The source's config block.
+    min_year
+        Smallest edition year kept, or ``None``.
+
+    Returns
+    -------
+    A tuple ``(records, skipped, commit)``.
+    """
+    if source == "secdeadlines":
+        content = payload.decode("utf-8", errors="replace") if isinstance(payload, bytes) else payload
+        records, skipped = secdeadlines_records(content, fetched_at, settings, min_year)
+        return records, skipped, None
+    folder = "conference" if source == "ccfddl" else settings.get("path", "src/data/conferences")
+    files, commit = tar_files(payload, folder)
+    if source == "ccfddl":
+        records, skipped = ccfddl_records(files, fetched_at, settings, min_year, commit)
+    else:
+        records, skipped = aideadlines_records(files, fetched_at, settings, min_year, commit)
+    return records, skipped, commit
+
+
+def min_year_for(settings, today=None):
+    """Smallest edition year kept for a source.
+
+    Parameters
+    ----------
+    settings
+        The source's config block (``min_year_offset``).
+    today
+        Date of the run, today in UTC by default.
+
+    Returns
+    -------
+    The year, or ``None`` when the config sets no window.
+    """
+    offset = settings.get("min_year_offset")
+    if offset is None:
+        return None
+    today = today or datetime.now(timezone.utc).date()
+    return today.year + int(offset)
+
+
+def client_for(settings):
+    """Download client for one source.
+
+    The shared client's disk cache reads bodies back as text with newline
+    translation, which would change the bytes of a tarball. Tarballs are
+    therefore downloaded without the cache (one request per run anyway);
+    the YAML file of sec-deadlines uses the cache and its conditional
+    requests.
+
+    Parameters
+    ----------
+    settings
+        The source's config block (``url``).
+
+    Returns
+    -------
+    A :class:`PoliteClient`.
+    """
+    if is_archive_url(settings["url"]):
+        return PoliteClient(cache_dir=None, opener=binary_opener(), timeout=120)
+    return PoliteClient(opener=binary_opener())
+
+
+def fetch_source(source, settings, client, out_root=OUT_ROOT, limit=None):
+    """Download one list and write its raw records.
+
+    Parameters
+    ----------
+    source
+        Source name.
+    settings
+        The source's config block.
+    client
+        :class:`PoliteClient` built by :func:`client_for`.
+    out_root
+        Folder that holds ``<source>/<YYYY-MM-DD>.jsonl``.
+    limit
+        Write at most this many records, for trials.
+
+    Returns
+    -------
+    A dict with ``status``, ``records``, ``skipped``, ``path`` and ``error``.
+    ``path`` is ``None`` when the source did not answer or gave no edition.
+    """
+    url = settings["url"]
+    response = client.get(url)
+    result = {"source": source, "url": url, "status": response.status, "records": 0,
+              "skipped": 0, "path": None, "error": response.error, "from_cache": response.from_cache}
+    if not response.ok:
+        return result
+    fetched_at = now_iso()
+    payload = response.text if source == "secdeadlines" else body_bytes(response)
+    try:
+        records, skipped, commit = convert(source, payload, fetched_at, settings, min_year_for(settings))
+    except (tarfile.TarError, OSError, EOFError) as error:
+        result["error"] = f"cannot read the download: {error}"
+        result["status"] = "unreadable"
+        return result
+    if not records:
+        # The source answered but nothing could be read: the list's layout
+        # probably changed. Nothing is written and the run is reported red.
+        result["error"] = f"no editions read ({skipped} unreadable entries); has the list format changed?"
+        result["status"] = f"{response.status}, empty"
+        return result
+    repeated = unique_ids(records)
+    if limit:
+        records = records[:limit]
+    path = Path(out_root) / source / f"{fetched_at[:10]}.jsonl"
+    write_jsonl(records, path)
+    result.update(records=len(records), skipped=skipped, path=str(path), commit=commit, repeated_ids=repeated)
+    return result
+
+
+def run_fetch(names, config, client=None, out_root=OUT_ROOT, limit=None, include_disabled=False):
+    """Fetch several sources and print a run log.
+
+    Parameters
+    ----------
+    names
+        Source names, or ``["all"]``.
+    config
+        Settings from :func:`load_config`.
+    client
+        Client used for every source; when ``None`` each source gets one
+        from :func:`client_for`.
+    out_root
+        Folder for the JSONL files.
+    limit
+        Records per source, for trials.
+    include_disabled
+        Fetch sources the config disables when they are named.
+
+    Returns
+    -------
+    Process exit code: 0 when every source that ran answered, 1 otherwise.
+    """
+    if names == ["all"]:
+        names = [name for name in SOURCES if name in config]
+        explicit = False
+    else:
+        explicit = True
+    failed = False
+    clients = []
+    for name in names:
+        settings = config.get(name)
+        if not settings:
+            print(f"{name}: unknown source", file=sys.stderr)
+            failed = True
+            continue
+        if not settings.get("enabled", True) and not (explicit and include_disabled):
+            print(f"{name}: disabled in {CONFIG_PATH.name}, skipped")
+            continue
+        source_client = client or client_for(settings)
+        clients.append(source_client)
+        result = fetch_source(name, settings, source_client, out_root, limit)
+        cache = " (from cache)" if result.get("from_cache") else ""
+        if result["path"]:
+            commit = result.get("commit")
+            print(f"{name}: HTTP {result['status']}{cache}, {result['records']} records, "
+                  f"{result['skipped']} unreadable entries, commit {commit or 'unknown'} -> {result['path']}")
+            if result.get("repeated_ids"):
+                print(f"{name}: repeated ids renamed: {', '.join(sorted(set(result['repeated_ids'])))}")
+        else:
+            failed = True
+            print(f"{name}: FAILED, status {result['status']}: {result['error'] or 'no body'} ({result['url']})")
+    log = {id(item): item for item in clients}.values()
+    counts = {}
+    for item in log:
+        for status, count in item.summary().items():
+            counts[status] = counts.get(status, 0) + count
+    print(f"requests: {sum(len(item.log) for item in log)}, status counts: {counts}")
+    return 1 if failed else 0
+
+
+def run_convert(source, path, config, out=None):
+    """Convert a local download, for tests and rebuilds.
+
+    Parameters
+    ----------
+    source
+        Source name.
+    path
+        Tarball or YAML file.
+    config
+        Settings from :func:`load_config`.
+    out
+        JSONL file to write, or ``None`` to print the record count only.
+
+    Returns
+    -------
+    Process exit code.
+    """
+    settings = config.get(source) or {}
+    payload = Path(path).read_bytes()
+    records, skipped, commit = convert(source, payload, now_iso(), settings, min_year_for(settings))
+    unique_ids(records)
+    if out:
+        write_jsonl(records, out)
+    print(f"{source}: {len(records)} records, {skipped} unreadable entries, commit {commit or 'unknown'}"
+          + (f" -> {out}" if out else ""))
+    return 0
+
+
+def main(argv=None):
+    """Command line entry point.
+
+    Parameters
+    ----------
+    argv
+        Arguments, defaults to ``sys.argv[1:]``.
+
+    Returns
+    -------
+    Process exit code.
+    """
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    commands = parser.add_subparsers(dest="command", required=True)
+    fetch = commands.add_parser("fetch", help="download lists and write data/raw/<source>/<date>.jsonl")
+    fetch.add_argument("source", choices=SOURCES + ("all",))
+    fetch.add_argument("--limit", type=int, default=None, help="write at most N records per source")
+    fetch.add_argument("--include-disabled", action="store_true",
+                       help="fetch a source the config disables, when named")
+    local = commands.add_parser("convert", help="convert a local tarball or YAML file")
+    local.add_argument("source", choices=SOURCES)
+    local.add_argument("path")
+    local.add_argument("--out", default=None, help="JSONL file to write")
+    args = parser.parse_args(argv)
+    config = load_config()
+    if args.command == "convert":
+        return run_convert(args.source, args.path, config, args.out)
+    return run_fetch([args.source], config, limit=args.limit, include_disabled=args.include_disabled)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
