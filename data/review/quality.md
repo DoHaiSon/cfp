@@ -1,4 +1,4 @@
-# Data quality (2026-12-15T18:46:30Z)
+# Data quality (2026-12-15T18:48:47Z)
 
 | Metric | Value | Warning when |
 |---|---|---|
@@ -12,7 +12,7 @@
 | Raw records read | 2702 |
 | Distinct source records | 2702 |
 | Editions published | 2272 |
-| Editions with flags | 140 |
+| Editions with flags | 128 |
 | Records not parsed (in queue) | 0 |
 | Review queue entries | 862 |
 | New review entries | 0 |

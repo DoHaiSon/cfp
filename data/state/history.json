@@ -1743,24 +1743,6 @@
       }
     ]
   },
-  "icca-2026": {
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T00:00:00Z",
-        "kind": "moved_earlier",
-        "new": "2026-12-17T23:59:00-12:00",
-        "old": "2037-12-31T23:59:00-12:00",
-        "source": "edas"
-      },
-      {
-        "detected_at": "2026-12-15T16:30:36Z",
-        "kind": "source_change",
-        "new": "2026-12-11T23:59:00-12:00",
-        "old": "2026-12-17T23:59:00-12:00",
-        "source": "official"
-      }
-    ]
-  },
   "iccaid-2026": {
     "main/submission": [
       {
@@ -1769,17 +1751,6 @@
         "new": "2026-10-02T23:59:00-12:00",
         "old": "2026-04-24T23:59:59-12:00",
         "source": "wikicfp"
-      }
-    ]
-  },
-  "iccaworkshop-2026": {
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T16:30:36Z",
-        "kind": "source_change",
-        "new": "2026-12-11T23:59:00-12:00",
-        "old": "2026-12-21T23:59:00-12:00",
-        "source": "official"
       }
     ]
   },
@@ -2175,17 +2146,6 @@
         "new": "2026-03-04T23:59:59-12:00",
         "old": "2026-02-25T23:59:59-12:00",
         "source": "aideadlines"
-      }
-    ]
-  },
-  "ioc-2027": {
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T16:30:36Z",
-        "kind": "source_change",
-        "new": "2026-12-15T23:59:00-12:00",
-        "old": "2027-03-05T23:59:00-12:00",
-        "source": "official"
       }
     ]
   },
@@ -2660,17 +2620,6 @@
       }
     ]
   },
-  "nursing-2027": {
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T16:30:36Z",
-        "kind": "source_change",
-        "new": "2026-12-15T23:59:00-12:00",
-        "old": "2027-03-01T23:59:00-12:00",
-        "source": "official"
-      }
-    ]
-  },
   "pakdd-2027": {
     "main/notification": [
       {
@@ -3107,17 +3056,6 @@
         "new": "2027-02-26T23:59:00-12:00",
         "old": "2027-02-26T23:59:59-12:00",
         "source": "wikicfp"
-      }
-    ]
-  },
-  "vcc-2027": {
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T16:30:36Z",
-        "kind": "source_change",
-        "new": "2026-12-11T23:59:00-12:00",
-        "old": "2037-12-31T23:59:00-12:00",
-        "source": "official"
       }
     ]
   },
