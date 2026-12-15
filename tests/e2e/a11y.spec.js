@@ -75,7 +75,8 @@ test.describe("narrow screen", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test("every visible button has an accessible name", async ({ page }) => {
-    await openSite(page, `date=${SAMPLE_MONTH}`);
+    // March 9 has deadlines of ranked conferences, so its agenda has rows.
+    await openSite(page, "date=2027-03-09");
     await expectNamedButtons(page, "phone month view");
     await filterButton(page).click();
     const filters = page.getByRole("dialog", { name: "Filters" });
