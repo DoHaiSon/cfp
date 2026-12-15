@@ -119,7 +119,9 @@
   "detail.history_empty": "No change seen so far.",
   "detail.history.extended": "Extended",
   "detail.history.moved_earlier": "Moved earlier",
+  "detail.history.changed": "Changed",
   "detail.history.source_change": "Changed by the source",
+  "detail.history.reported": "Reported",
   "detail.history_line": "{from} → {to}, seen {seen}",
   "detail.add": "Add to calendar",
   "detail.add_hint": "Google and Outlook add one date per button. The .ics file adds every ticked date.",
@@ -140,6 +142,7 @@
   "event.extended": "Extended {count} times",
   "event.uncertain": "Date not confirmed",
   "event.more": "+{count} more",
+  "event.none_in_range": "No dates in this period.",
   "app.skip": "Skip to calendar",
   "table.more": "Show {count} more"
 }

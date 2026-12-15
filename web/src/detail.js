@@ -9,7 +9,7 @@ import { loadEdition } from "./data.js";
 import { countryKey, rankIn } from "./filters.js";
 import { buildIcs } from "./ics.js";
 import { countryName, t, typeLabels } from "./i18n.js";
-import { isWorkshop, milestoneType, shortName, statusOf, valueOf } from "./model.js";
+import { isWorkshop, milestoneType, milestonesOf, shortName, sourceName, statusOf, valueOf } from "./model.js";
 import { countdown, formatLocal, formatOriginal, formatRange, formatDay } from "./timefmt.js";
 
 /**
@@ -130,9 +130,14 @@ export function toast(text) {
  * A list of ``{id, milestones}``.
  */
 function tracksOf(edition) {
-  if (Array.isArray(edition.tracks) && edition.tracks.length) return edition.tracks;
+  if (Array.isArray(edition.tracks) && edition.tracks.length) {
+    return edition.tracks.filter(Boolean).map((track) => ({
+      id: track.id || "main",
+      milestones: Array.isArray(track.milestones) ? track.milestones.filter(Boolean) : [],
+    }));
+  }
   const groups = new Map();
-  for (const milestone of edition.milestones || []) {
+  for (const milestone of milestonesOf(edition)) {
     const track = milestone.track || "main";
     if (!groups.has(track)) groups.set(track, []);
     groups.get(track).push(milestone);
@@ -149,24 +154,39 @@ function tracksOf(edition) {
  *     The aside that holds the panel.
  * context
  *     Object with ``rankings``, ``rankSources``, ``topics`` (id to name),
- *     ``editionsById`` and ``onClose()``.
+ *     ``editionsById``, ``onOpen(id)``, ``onClose()`` and
+ *     ``findOpener(id)``, which returns an element to focus when the one
+ *     that opened the panel is gone, or null.
  *
  * Returns
  * -------
- * An object with ``open(id, opener)``, ``close()`` and ``isOpen()``.
+ * An object with ``open(id, opener)``, ``close()``, ``isOpen()`` and
+ * ``currentId()``.
  */
 export function createDetail(panel, context) {
   let currentId = "";
   let opener = null;
+  let openerId = "";
   let token = 0;
 
   function close() {
     if (!currentId) return;
+    const active = document.activeElement;
+    const hadFocus = !active || active === document.body || panel.contains(active);
+    const closedId = currentId;
     currentId = "";
+    token += 1;
     panel.hidden = true;
     panel.replaceChildren();
-    if (opener && document.contains(opener)) opener.focus();
+    if (hadFocus) {
+      // The opener can be gone when the view was drawn again meanwhile.
+      const target = opener && document.contains(opener)
+        ? opener
+        : context.findOpener && context.findOpener(openerId || closedId);
+      if (target) target.focus();
+    }
     opener = null;
+    openerId = "";
     context.onClose();
   }
 
@@ -177,23 +197,28 @@ export function createDetail(panel, context) {
   function open(id, from = null) {
     const summary = context.editionsById.get(id);
     currentId = id;
-    if (from) opener = from;
+    if (from) {
+      opener = from;
+      openerId = id;
+    }
     token += 1;
     const mine = token;
     panel.hidden = false;
+    if (context.onOpen) context.onOpen(id);
     if (!summary) {
-      render({ id, missing: true }, null);
+      render({ id, missing: true }, null, true);
       return;
     }
-    render(summary, "loading");
+    render(summary, "loading", true);
     loadEdition(id).then(
       (full) => mine === token && render({ ...summary, ...full }, null),
       () => mine === token && render(summary, "error"),
     );
   }
 
-  function render(edition, state) {
-    const focusClose = !panel.contains(document.activeElement);
+  function render(edition, state, focus = false) {
+    // Drawing again removes the focused element, so keep focus in the panel.
+    const hadFocus = panel.contains(document.activeElement);
     panel.replaceChildren();
     const head = make("div", "detail-head");
     const titles = make("div");
@@ -209,7 +234,7 @@ export function createDetail(panel, context) {
     head.append(titles, closeButton);
     const body = make("div", "detail-body");
     panel.append(head, body);
-    if (focusClose) closeButton.focus();
+    if (focus || hadFocus) closeButton.focus();
     if (edition.missing) return;
 
     if (state === "loading") body.append(make("p", "note", t("detail.loading")));
@@ -301,7 +326,8 @@ export function createDetail(panel, context) {
     const meta = make("div", "ms-meta");
     if (milestone.time_assumed) meta.append(make("span", "", t("detail.time_assumed")));
     for (const source of milestone.sources || []) {
-      meta.append(link(source.url, t("detail.source", { name: source.source })));
+      const name = sourceName(source);
+      if (name) meta.append(link(source.url, t("detail.source", { name })));
     }
     if (meta.childNodes.length) row.append(meta);
     return row;
@@ -313,7 +339,7 @@ export function createDetail(panel, context) {
     const tracks = tracksOf(edition);
     let any = false;
     for (const track of tracks) {
-      const milestones = (track.milestones || []).slice().sort((a, b) => String(a.at).localeCompare(String(b.at)));
+      const milestones = track.milestones.slice().sort((a, b) => String(a.at).localeCompare(String(b.at)));
       if (!milestones.length) continue;
       any = true;
       if (tracks.length > 1 || track.id !== "main") element.append(make("p", "track-title", t("detail.track", { name: track.id })));
@@ -332,8 +358,9 @@ export function createDetail(panel, context) {
     const choices = [];
     if (edition.start) choices.push({ type: "conference", track: "main", checked: true });
     for (const track of tracksOf(edition)) {
-      for (const milestone of track.milestones || []) {
-        if (!milestone.at || milestone.status === "tbd") continue;
+      for (const milestone of track.milestones) {
+        // The event days are offered once above, from the start and end.
+        if (!milestone.at || milestone.status === "tbd" || milestoneType(milestone.type) === "conference") continue;
         choices.push({ ...milestone, track: milestone.track || track.id, checked: milestoneType(milestone.type) === "submission" });
       }
     }
@@ -417,8 +444,8 @@ export function createDetail(panel, context) {
   function historySection(edition) {
     const entries = [];
     for (const track of tracksOf(edition)) {
-      for (const milestone of track.milestones || []) {
-        for (const change of milestone.history || []) entries.push({ milestone, change });
+      for (const milestone of track.milestones) {
+        for (const change of milestone.history || []) if (change) entries.push({ milestone, change });
       }
     }
     if (!Array.isArray(edition.tracks)) return null;
@@ -448,8 +475,8 @@ export function createDetail(panel, context) {
   }
 
   function extraSection(edition) {
-    const proceedings = Array.isArray(edition.proceedings) ? edition.proceedings : [];
-    const sources = Array.isArray(edition.sources) ? edition.sources : [];
+    const proceedings = Array.isArray(edition.proceedings) ? edition.proceedings.filter((entry) => entry && entry.url) : [];
+    const sources = Array.isArray(edition.sources) ? edition.sources.filter((source) => sourceName(source)) : [];
     if (!proceedings.length && !sources.length) return null;
     const element = make("section", "detail-section");
     if (proceedings.length) {
@@ -469,7 +496,7 @@ export function createDetail(panel, context) {
       const list = make("ul", "tag-list");
       for (const source of sources) {
         const item = make("li");
-        item.append(link(source.url, source.source, "tag"));
+        item.append(link(source.url, sourceName(source), "tag"));
         list.append(item);
       }
       element.append(list);

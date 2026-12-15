@@ -262,6 +262,28 @@ export function applyFilters(editions, state, context = {}) {
 }
 
 /**
+ * Filter state whose ranking source is one the site can offer.
+ *
+ * Parameters
+ * ----------
+ * state
+ *     Filter state, often read from a link.
+ * sourceIds
+ *     Ids of the loaded ranking sources.
+ * fallback
+ *     Source to use instead of one that is not loaded.
+ *
+ * Returns
+ * -------
+ * The same state, or a copy with ``rankSource`` set to ``fallback``. When no
+ * source is loaded the state is kept, so ``rank_latest`` can still match.
+ */
+export function withKnownRankSource(state, sourceIds, fallback) {
+  if (!sourceIds.length || sourceIds.includes(state.rankSource)) return state;
+  return { ...state, rankSource: fallback };
+}
+
+/**
  * Number of filters that differ from the default state.
  *
  * Parameters

@@ -107,7 +107,8 @@ function chipGroup(options, onToggle) {
  *
  * Returns
  * -------
- * An object with ``element``, ``labelId`` and ``sync(selected)``.
+ * An object with ``element``, ``button``, ``summaryId`` and
+ * ``sync(selected)``.
  */
 function multiSelect(name, options, onChange) {
   const element = make("div", "multi");
@@ -117,6 +118,7 @@ function multiSelect(name, options, onChange) {
   button.setAttribute("aria-expanded", "false");
   button.setAttribute("aria-controls", panelId);
   const summary = make("span", "", t("filter.any"));
+  summary.id = newId("ms");
   button.append(summary);
   button.insertAdjacentHTML("beforeend", '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>');
   const panel = make("div", "multi-panel");
@@ -161,6 +163,8 @@ function multiSelect(name, options, onChange) {
   });
   panel.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
+      // Close only this list, not the filter drawer around it.
+      event.stopPropagation();
       panel.hidden = true;
       button.setAttribute("aria-expanded", "false");
       button.focus();
@@ -180,6 +184,7 @@ function multiSelect(name, options, onChange) {
   return {
     element,
     button,
+    summaryId: summary.id,
     sync(values) {
       selected = new Set(values);
       for (const { box, option } of rows) box.checked = selected.has(option.value);
@@ -223,7 +228,7 @@ function optionsFrom(counts, labelOf) {
  *
  * Returns
  * -------
- * An object with ``group`` (the section) and ``title`` (its heading).
+ * An object with ``section`` (the group) and ``id`` (the id of its title).
  */
 function group(label, control = null) {
   const section = make("div", "filter-group");
@@ -236,6 +241,36 @@ function group(label, control = null) {
   }
   section.append(title);
   return { section, id };
+}
+
+/**
+ * Give a set of controls the title of its group as accessible name.
+ *
+ * Parameters
+ * ----------
+ * element
+ *     Element that holds the controls.
+ * titleId
+ *     Id of the group title.
+ */
+function labelGroup(element, titleId) {
+  element.setAttribute("role", "group");
+  element.setAttribute("aria-labelledby", titleId);
+}
+
+/**
+ * Name a multi select button by its group title and what it has selected,
+ * so a screen reader says "Topic, Any" and not only one of the two.
+ *
+ * Parameters
+ * ----------
+ * select
+ *     Object from ``multiSelect``.
+ * titleId
+ *     Id of the group title.
+ */
+function labelSelect(select, titleId) {
+  select.button.setAttribute("aria-labelledby", `${titleId} ${select.summaryId}`);
 }
 
 /**
@@ -253,7 +288,8 @@ function group(label, control = null) {
  *
  * Returns
  * -------
- * An object with ``sync(state)`` and ``close()``.
+ * An object with ``sync(state)`` and ``onClose``, a function called when
+ * the close button is pressed.
  */
 export function createFilterPanel(container, data, onChange) {
   let state = defaultFilters(data.rankSources[0] ? data.rankSources[0].id : null);
@@ -310,6 +346,7 @@ export function createFilterPanel(container, data, onChange) {
   );
   rankChips.element.style.marginTop = "8px";
   if (data.rankSources.length) rankGroup.section.append(rankSelect);
+  labelGroup(rankChips.element, rankGroup.id);
   rankGroup.section.append(rankChips.element);
   container.append(rankGroup.section);
 
@@ -320,6 +357,7 @@ export function createFilterPanel(container, data, onChange) {
     optionsFrom(topicCounts, (value) => (value === UNKNOWN ? t("filter.unknown") : topicNames.get(value) || value)),
     (values) => update({ topics: values }));
   const topicGroup = group(t("filter.topic"), topicSelect.button);
+  labelSelect(topicSelect, topicGroup.id);
   topicGroup.section.append(topicSelect.element);
   container.append(topicGroup.section);
 
@@ -328,6 +366,7 @@ export function createFilterPanel(container, data, onChange) {
   const countrySelect = multiSelect(t("filter.country"), optionsFrom(countryCounts, countryName),
     (values) => update({ countries: values }));
   const countryGroup = group(t("filter.country"), countrySelect.button);
+  labelSelect(countrySelect, countryGroup.id);
   countryGroup.section.append(countrySelect.element);
   container.append(countryGroup.section);
 
@@ -343,6 +382,7 @@ export function createFilterPanel(container, data, onChange) {
     }));
   const continentChips = chipGroup(continentOptions, (value) => toggle("continents", value));
   const continentGroup = group(t("filter.continent"));
+  labelGroup(continentChips.element, continentGroup.id);
   continentGroup.section.append(continentChips.element);
   container.append(continentGroup.section);
 
@@ -352,6 +392,7 @@ export function createFilterPanel(container, data, onChange) {
     (value) => toggle("kinds", value),
   );
   const kindGroup = group(t("filter.kind"));
+  labelGroup(kindChips.element, kindGroup.id);
   kindGroup.section.append(kindChips.element);
   container.append(kindGroup.section);
 
@@ -361,6 +402,7 @@ export function createFilterPanel(container, data, onChange) {
     (value) => toggle("types", value),
   );
   const typeGroup = group(t("filter.types"));
+  labelGroup(typeChips.element, typeGroup.id);
   typeGroup.section.append(typeChips.element);
   container.append(typeGroup.section);
 
@@ -370,12 +412,14 @@ export function createFilterPanel(container, data, onChange) {
     optionsFrom(publisherCounts, (value) => (value === UNKNOWN ? t("filter.unknown") : value)),
     (values) => update({ publishers: values }));
   const publisherGroup = group(t("filter.publisher"), publisherSelect.button);
+  labelSelect(publisherSelect, publisherGroup.id);
   publisherGroup.section.append(publisherSelect.element);
   container.append(publisherGroup.section);
 
   // Submission deadline period
   const periodGroup = group(t("filter.period"));
   const row = make("div", "field-row");
+  labelGroup(row, periodGroup.id);
   const dateField = (key, label) => {
     const wrap = make("label", "", label);
     const input = make("input", "field");
@@ -392,6 +436,7 @@ export function createFilterPanel(container, data, onChange) {
 
   // Status toggles
   const statusGroup = group(t("filter.status"));
+  labelGroup(statusGroup.section, statusGroup.id);
   const checkbox = (key, label, invert = false) => {
     const wrap = make("label", "check");
     const input = make("input");
@@ -427,7 +472,10 @@ export function createFilterPanel(container, data, onChange) {
 
   const panel = {
     sync(next) {
+      // A state from outside wins over text still waiting to be applied.
+      clearTimeout(searchTimer);
       state = { ...next };
+      search.value = state.q;
       syncAll();
     },
     onClose: null,

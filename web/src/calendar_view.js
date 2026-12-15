@@ -28,3 +28,23 @@ export function fcViewFor(view, width) {
   return FC_VIEWS[view] || FC_VIEWS.month;
 }
 
+
+/**
+ * Site view whose button shows as pressed.
+ *
+ * Parameters
+ * ----------
+ * view
+ *     Site view: ``month``, ``week``, ``list`` or ``table``.
+ * width
+ *     Width of the window in CSS pixels.
+ *
+ * Returns
+ * -------
+ * The view itself, or ``list`` when a narrow screen shows the month or week
+ * as a list. The month and week buttons are hidden there.
+ */
+export function pressedView(view, width) {
+  if (width < NARROW_WIDTH && (view === "month" || view === "week")) return "list";
+  return view;
+}
