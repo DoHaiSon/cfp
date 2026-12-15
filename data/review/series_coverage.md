@@ -8,7 +8,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Machine learning | 9 | 5 | 4 | 0 | 0 | 100% |
 | Computer vision | 8 | 5 | 2 | 0 | 1 | 88% |
 | NLP and speech | 13 | 5 | 4 | 2 | 2 | 69% |
-| Data, databases and IR | 19 | 16 | 3 | 0 | 0 | 100% |
+| Data, databases and IR | 18 | 15 | 3 | 0 | 0 | 100% |
 | Multimedia | 3 | 3 | 0 | 0 | 0 | 100% |
 | Security, privacy and cryptography | 18 | 14 | 4 | 0 | 0 | 100% |
 | Networking | 12 | 11 | 1 | 0 | 0 | 100% |
@@ -23,22 +23,22 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Programming languages | 9 | 7 | 2 | 0 | 0 | 100% |
 | Software engineering | 18 | 15 | 2 | 0 | 1 | 94% |
 | Architecture and EDA | 13 | 8 | 5 | 0 | 0 | 100% |
-| Systems | 15 | 9 | 6 | 0 | 0 | 100% |
-| Human-computer interaction | 9 | 5 | 3 | 0 | 1 | 89% |
-| Graphics and VR | 8 | 8 | 0 | 0 | 0 | 100% |
+| Systems | 14 | 9 | 5 | 0 | 0 | 100% |
+| Human-computer interaction | 8 | 5 | 2 | 0 | 1 | 88% |
+| Graphics and VR | 7 | 7 | 0 | 0 | 0 | 100% |
 | Computing education | 6 | 2 | 1 | 0 | 3 | 50% |
-| Applied computing | 7 | 4 | 2 | 0 | 1 | 86% |
+| Applied computing | 6 | 4 | 1 | 0 | 1 | 83% |
 | Information systems | 1 | 0 | 0 | 0 | 1 | 0% |
-| **All** | 254 | 168 | 47 | 3 | 36 | 85% |
+| **All** | 249 | 166 | 44 | 3 | 36 | 84% |
 
 ## Missing (36)
 
 - FOGA (Artificial intelligence, A): ACM/SIGEVO Conference on Foundations of Genetic Algorithms; official page known
-- AMIA (Applied computing, A): AMIA Annual Symposium; official page known
-- IVCNZ (Computer vision, A): Image and Vision Computing New Zealand; no official page in the list
+- AMIA (Applied computing): AMIA Annual Symposium; official page known
+- IVCNZ (Computer vision): Image and Vision Computing New Zealand; no official page in the list
 - ECC (Control): European Control Conference; official page known
 - IFAC WC (Control): IFAC World Congress; official page known
-- MTNS (Control): International Symposium on Mathematical Theory of Networks and Systems; official page known
+- MTNS (Control): International Symposium on Mathematical Theory of Networks and Systems; no official page in the list
 - ITiCSE (Computing education): ACM Conference on Innovation and Technology in Computer Science Education; official page known
 - Koli Calling (Computing education): Koli Calling International Conference on Computing Education Research; official page known
 - LAK (Computing education, A): International Learning Analytics and Knowledge Conference; official page known
@@ -50,13 +50,13 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 - CISS (Information theory): Conference on Information Sciences and Systems; official page known
 - ISITA (Information theory): International Symposium on Information Theory and Its Applications; official page known
 - IZS (Information theory): International Zurich Seminar on Information and Communication; official page known
-- HotMobile (Mobile and IoT): ACM International Workshop on Mobile Computing Systems and Applications; official page known
+- HotMobile (Mobile and IoT): ACM International Workshop on Mobile Computing Systems and Applications; no official page in the list
 - ASRU (NLP and speech): IEEE Automatic Speech Recognition and Understanding Workshop; official page known
 - WMT (NLP and speech): Conference on Machine Translation; official page known
 - HRI (Robotics, A*): ACM/IEEE International Conference on Human-Robot Interaction; official page known
-- Humanoids (Robotics): IEEE-RAS International Conference on Humanoid Robots; official page known
+- Humanoids (Robotics): IEEE-RAS International Conference on Humanoid Robots; no official page in the list
 - ISER (Robotics): International Symposium on Experimental Robotics; no official page in the list
-- ISRR (Robotics): International Symposium of Robotics Research; official page known
+- ISRR (Robotics): International Symposium of Robotics Research; no official page in the list
 - WAFR (Robotics): Workshop on the Algorithmic Foundations of Robotics; official page known
 - Asilomar (Signal processing): Asilomar Conference on Signals, Systems, and Computers; official page known
 - CAMSAP (Signal processing): IEEE International Workshop on Computational Advances in Multi-Sensor Adaptive Processing; official page known
@@ -66,7 +66,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 - SPAWC (Signal processing): IEEE International Workshop on Signal Processing Advances in Wireless Communications; official page known
 - SSP (Signal processing): IEEE Statistical Signal Processing Workshop; official page known
 - SEAMS (Software engineering, A): International Symposium on Software Engineering for Adaptive and Self-Managing Systems; official page known
-- APPROX/RANDOM (Theory and algorithms, A): International Conference on Approximation Algorithms for Combinatorial Optimization Problems / Randomization and Computation; official page known
+- APPROX/RANDOM (Theory and algorithms, A): International Conference on Approximation Algorithms for Combinatorial Optimization Problems / Randomization and Computation; no official page in the list
 - EC (Theory and algorithms, A*): ACM Conference on Economics and Computation; official page known
 - STACS (Theory and algorithms, A): Symposium on Theoretical Aspects of Computer Science; official page known
 

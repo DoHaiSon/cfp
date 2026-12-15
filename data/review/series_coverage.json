@@ -42,13 +42,13 @@
   },
   {
    "between": 3,
-   "covered": 16,
+   "covered": 15,
    "field": "data",
    "label": "Data, databases and IR",
    "missing": 0,
    "share": 1.0,
    "stale": 0,
-   "total": 19
+   "total": 18
   },
   {
    "between": 0,
@@ -191,34 +191,34 @@
    "total": 13
   },
   {
-   "between": 6,
+   "between": 5,
    "covered": 9,
    "field": "systems",
    "label": "Systems",
    "missing": 0,
    "share": 1.0,
    "stale": 0,
-   "total": 15
+   "total": 14
   },
   {
-   "between": 3,
+   "between": 2,
    "covered": 5,
    "field": "hci",
    "label": "Human-computer interaction",
    "missing": 1,
-   "share": 0.889,
+   "share": 0.875,
    "stale": 0,
-   "total": 9
+   "total": 8
   },
   {
    "between": 0,
-   "covered": 8,
+   "covered": 7,
    "field": "graphics",
    "label": "Graphics and VR",
    "missing": 0,
    "share": 1.0,
    "stale": 0,
-   "total": 8
+   "total": 7
   },
   {
    "between": 1,
@@ -231,14 +231,14 @@
    "total": 6
   },
   {
-   "between": 2,
+   "between": 1,
    "covered": 4,
    "field": "applied-computing",
    "label": "Applied computing",
    "missing": 1,
-   "share": 0.857,
+   "share": 0.833,
    "stale": 0,
-   "total": 7
+   "total": 6
   },
   {
    "between": 0,
@@ -409,7 +409,7 @@
   },
   {
    "acronym": "ESORICS",
-   "address": "https://sites.google.com/di.uniroma1.it/esorics2026/call-for/papers",
+   "address": "https://conf.laas.fr/esorics",
    "editions": [
     "esorics-2025",
     "esorics-2026",
@@ -479,7 +479,7 @@
   },
   {
    "acronym": "AsiaCCS",
-   "address": "https://asiaccs2027.cityu.edu.mo/",
+   "address": null,
    "editions": [
     "asiaccs-2025",
     "asiaccs-2026",
@@ -677,7 +677,7 @@
    "kind": "workshop",
    "name": "ACM Workshop on Hot Topics in Networks",
    "name_mismatch": false,
-   "rank": "A",
+   "rank": null,
    "source": "reference_series",
    "status": "covered",
    "upcoming": [
@@ -686,7 +686,7 @@
   },
   {
    "acronym": "ICNP",
-   "address": "https://icnp26.cs.ucr.edu/",
+   "address": "https://icnp{yy}.cs.ucr.edu/",
    "editions": [
     "icnp-2025",
     "icnp-2026"
@@ -1048,7 +1048,7 @@
   },
   {
    "acronym": "HotMobile",
-   "address": "https://www.hotmobile.org/2026/",
+   "address": null,
    "editions": [],
    "field": "mobile",
    "kind": "workshop",
@@ -1071,7 +1071,7 @@
    "kind": "conference",
    "name": "ACM International Joint Conference on Pervasive and Ubiquitous Computing",
    "name_mismatch": false,
-   "rank": "A*",
+   "rank": null,
    "source": "reference_series",
    "status": "covered",
    "upcoming": [
@@ -1517,7 +1517,7 @@
   },
   {
    "acronym": "MTNS",
-   "address": "https://uwaterloo.ca/international-symposium-mathematical-theory-networks-systems/",
+   "address": null,
    "editions": [],
    "field": "control",
    "kind": "conference",
@@ -1603,7 +1603,7 @@
   },
   {
    "acronym": "Humanoids",
-   "address": "https://2026.ieee-humanoids.org/",
+   "address": null,
    "editions": [],
    "field": "robotics",
    "kind": "conference",
@@ -1616,7 +1616,7 @@
   },
   {
    "acronym": "ISRR",
-   "address": "https://isrr2026.su.domains/",
+   "address": null,
    "editions": [],
    "field": "robotics",
    "kind": "conference",
@@ -3507,7 +3507,7 @@
   },
   {
    "acronym": "AIED",
-   "address": "https://aied-conference.com/2027",
+   "address": null,
    "editions": [
     "aied-2026"
    ],
@@ -3550,7 +3550,7 @@
   },
   {
    "acronym": "APPROX/RANDOM",
-   "address": "https://cs-people.bu.edu/aene/approxrandom2026/",
+   "address": null,
    "editions": [],
    "field": "theory",
    "kind": "conference",
@@ -3658,7 +3658,7 @@
    "kind": "conference",
    "name": "International Symposium on Functional and Logic Programming",
    "name_mismatch": false,
-   "rank": "A",
+   "rank": null,
    "source": "reference_series",
    "status": "between",
    "upcoming": []
@@ -3730,7 +3730,7 @@
    "kind": "conference",
    "name": "Image and Vision Computing New Zealand",
    "name_mismatch": false,
-   "rank": "A",
+   "rank": null,
    "source": "reference_series",
    "status": "missing",
    "upcoming": []
@@ -3775,7 +3775,7 @@
    "kind": "conference",
    "name": "AMIA Annual Symposium",
    "name_mismatch": false,
-   "rank": "A",
+   "rank": null,
    "source": "reference_series",
    "status": "missing",
    "upcoming": []
@@ -3890,22 +3890,6 @@
    ]
   },
   {
-   "acronym": "COCOON",
-   "address": null,
-   "editions": [
-    "cocoon-2025",
-    "cocoon-2026"
-   ],
-   "field": "applied-computing",
-   "kind": "conference",
-   "name": "International Conference on Computing and Combinatorics",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "CORE2018",
-   "status": "between",
-   "upcoming": []
-  },
-  {
    "acronym": "CP",
    "address": null,
    "editions": [
@@ -3939,22 +3923,6 @@
    "upcoming": [
     "ease-2027"
    ]
-  },
-  {
-   "acronym": "EMSOFT",
-   "address": null,
-   "editions": [
-    "emsoft-2025",
-    "emsoft-2026"
-   ],
-   "field": "systems",
-   "kind": "conference",
-   "name": "International Conference on Embedded Software",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "CORE2020",
-   "status": "between",
-   "upcoming": []
   },
   {
    "acronym": "ER",
@@ -4295,21 +4263,6 @@
    ]
   },
   {
-   "acronym": "ISS",
-   "address": null,
-   "editions": [
-    "iss-2026"
-   ],
-   "field": "hci",
-   "kind": "conference",
-   "name": "ACM International Conference on Interactive Surfaces and Spaces (was International Workshop on Horizontal Interactive Human-Computer Systems: Tabletop)",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "CORE2020",
-   "status": "between",
-   "upcoming": []
-  },
-  {
    "acronym": "ISSRE",
    "address": null,
    "editions": [
@@ -4326,25 +4279,6 @@
    "status": "covered",
    "upcoming": [
     "issre-2027"
-   ]
-  },
-  {
-   "acronym": "ISWC",
-   "address": null,
-   "editions": [
-    "iswc-2025",
-    "iswc-2026",
-    "iswc-2027"
-   ],
-   "field": "data",
-   "kind": "conference",
-   "name": "International Semantic Web Conference",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "ICORE2026",
-   "status": "covered",
-   "upcoming": [
-    "iswc-2027"
    ]
   },
   {
@@ -4460,25 +4394,6 @@
    "source": "ICORE2026",
    "status": "between",
    "upcoming": []
-  },
-  {
-   "acronym": "PG",
-   "address": null,
-   "editions": [
-    "pg-2025",
-    "pg-2026",
-    "pg-2027"
-   ],
-   "field": "graphics",
-   "kind": "conference",
-   "name": "Pacific Conference on Computer Graphics and Applications",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "CORE2020",
-   "status": "covered",
-   "upcoming": [
-    "pg-2027"
-   ]
   },
   {
    "acronym": "PPSN",
@@ -4675,5 +4590,5 @@
    ]
   }
  ],
- "share": 0.846
+ "share": 0.843
 }
