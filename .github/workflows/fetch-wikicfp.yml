@@ -55,7 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
-      group: data-commit
+      group: commit-${{ github.workflow }}
       cancel-in-progress: false
     steps:
       - name: Check out
@@ -75,8 +75,12 @@ jobs:
           git add data/raw/wikicfp
           if git diff --cached --quiet; then echo "No change"; echo "committed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "data: WikiCFP $(date -u +%F)"
-          git pull --rebase --autostash
-          git push
+          # Other data workflows push to master too, so retry on a race.
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash && git push && break
+            if [ "$attempt" = 5 ]; then exit 1; fi
+            sleep $((attempt * 5))
+          done
           echo "committed=true" >> "$GITHUB_OUTPUT"
       - name: Start normalization
         if: steps.commit.outputs.committed == 'true'

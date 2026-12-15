@@ -15,7 +15,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: data-commit
+  group: commit-${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:
@@ -69,8 +69,12 @@ jobs:
             exit 0
           fi
           git commit -m "data: deadline lists $(date -u +%F)"
-          git pull --rebase --autostash
-          git push
+          # Other data workflows push to master too, so retry on a race.
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash && git push && break
+            if [ "$attempt" = 5 ]; then exit 1; fi
+            sleep $((attempt * 5))
+          done
           echo "committed=true" >> "$GITHUB_OUTPUT"
       - name: Start normalization
         if: steps.commit.outputs.committed == 'true'
