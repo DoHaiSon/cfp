@@ -105,6 +105,14 @@ dates; otherwise it is taken out and kept in `extra.dates_out_of_order` with
 `newer_posting`. Dates of a type the newest posting also gives stay, as the
 earlier values the normalizer counts as extensions.
 
+An event held in the December before its title's year keeps the title's
+year (a conference on Dec 28, 2026 can be called 2027), unless another
+posting of the same acronym and title year is held in that year itself: the
+December posting is then the edition before, typed with the next year's
+title (TOCS 2024 held Dec 15, 2023). It takes the year of its dates, and
+`extra.title_year` keeps the title's year. This runs before the postings
+are reconciled.
+
 ## Known limits
 
 - Anyone can post on WikiCFP, so there are duplicates (the same call posted
