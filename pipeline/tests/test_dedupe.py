@@ -68,3 +68,17 @@ def test_series_and_edition_ids():
     series = dedupe.assign_series(clusters)
     assert series == ["icca", "icca"]
     assert sorted(dedupe.assign_edition_ids(series, clusters)) == ["icca-2026", "icca-2027"]
+
+
+def test_short_name_inside_a_longer_one_does_not_merge_other_acronyms():
+    """ICML 2027 is not MLSC 2027, though its name is inside MLSC's name."""
+    icml = candidate(source="ccfddl", official=False, source_id="icml27", acronym="ICML", year=2027,
+                     when="August 2-4, 2027", name="International Conference on Machine Learning")
+    mlsc = candidate(source="wikicfp", official=False, source_id="191787", year=2027,
+                     when="Jul 30, 2027 - Jul 31, 2027",
+                     title="MLSC 2027 : 8th International Conference on Machine Learning and Soft Computing")
+    clusters, _ = dedupe.merge_across_sources(dedupe.merge_within_source([icml, mlsc]))
+    assert len(clusters) == 2
+    assert dedupe.unrelated_acronyms("ICML", "MLSC")
+    assert not dedupe.unrelated_acronyms("KDD", "SIGKDD")
+    assert not dedupe.unrelated_acronyms("ICML", "")
