@@ -65,6 +65,63 @@ def first(raw, *keys):
     return None
 
 
+def about_text(raw):
+    """Free text a record gives about the event besides its name.
+
+    The fields differ by source: a ``description`` field or one kept in the
+    source's original record (EDAS writes one sentence), or the ``subtitle``
+    of an OpenReview venue group. Web addresses are dropped, so that a word
+    in a link is not read as a topic.
+
+    Parameters
+    ----------
+    raw
+        Raw record.
+
+    Returns
+    -------
+    The text, or ``None``.
+    """
+    original = raw.get("original") if isinstance(raw.get("original"), dict) else {}
+    group = original.get("group") if isinstance(original.get("group"), dict) else {}
+    content = group.get("content") if isinstance(group.get("content"), dict) else {}
+    parts = []
+    for value in (first(raw, "description", "abstract", "cfp_text"), original.get("description"),
+                  content.get("subtitle")):
+        if isinstance(value, dict):
+            value = value.get("value")
+        if isinstance(value, str) and value.strip() and value not in parts:
+            parts.append(value)
+    text = re.sub(r"\S*(?:https?://|www\.)\S*", " ", " ".join(parts))
+    text = re.sub(r"\s+", " ", text).strip()
+    return text or None
+
+
+def listing_tags(raw):
+    """Category tags of the source listings a record was found in.
+
+    WikiCFP keeps them as ``extra.listed_in`` (``category:security``,
+    ``rss:5g``) when only the listing row was read, so the record has no
+    topics of its own.
+
+    Parameters
+    ----------
+    raw
+        Raw record.
+
+    Returns
+    -------
+    Tag names without the listing prefix, in order and without repeats.
+    """
+    extra = raw.get("extra") if isinstance(raw.get("extra"), dict) else {}
+    tags = []
+    for item in extra.get("listed_in") or []:
+        tag = str(item).split(":", 1)[-1].strip()
+        if tag and tag.lower() != "all" and tag not in tags:
+            tags.append(tag)
+    return tags
+
+
 def classify_milestone(label):
     """Milestone type for a free-text label such as ``Paper submission``.
 
@@ -303,6 +360,8 @@ def extract(raw, source_info):
         "host": host_of(homepage),
         "milestones": read_milestones(raw, official),
         "topics_raw": [str(topic) for topic in topics],
+        "listed_raw": listing_tags(raw),
+        "about_raw": about_text(raw),
         "publisher_raw": first(raw, "publisher", "sponsor"),
         "kind_raw": first(raw, "kind", "event_type", "type"),
         "parent_raw": first(raw, "parent", "colocated_with", "co_located_with", "in_conjunction_with"),

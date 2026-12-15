@@ -74,7 +74,7 @@ def test_ranking_for_multimedia_code_keeps_speech_and_signal_processing(taxonomy
     # ICORE2026 and CORE2023 give ICASSP 4603 (computer vision and multimedia computation).
     result = assign_topics(ICASSP, ["Graphics"], taxonomy, for_codes=["4603"])
     assert result == {"value": ["speech", "signal-processing"], "status": "resolved", "method": "ranking_for",
-                      "reason": None, "unmapped": []}
+                      "reason": None, "unmapped": [], "fallback": False}
 
 
 def test_ranking_for_fallback_when_the_name_names_nothing(taxonomy):
@@ -141,3 +141,119 @@ def test_ranking_for_does_not_leak_between_editions(taxonomy):
     # Cross-cutting topics of one edition must not stick to a code's fallback.
     assert assign_topics("Medical Computing Days", [], taxonomy, for_codes=["4608"])["value"] == ["hci", "health"]
     assert assign_topics("Annual Gathering", [], taxonomy, for_codes=["4608"])["value"] == ["hci"]
+
+
+# Fallbacks for editions that no stronger signal gives a topic.
+
+def test_fallback_keyword_when_nothing_else(taxonomy):
+    result = assign_topics("Formal Approaches to Slavic Linguistics 36", [], taxonomy)
+    assert result["method"] == "keyword_rule" and result["value"] == ["nlp"] and result["fallback"]
+
+
+def test_fallback_keyword_does_not_change_a_strong_result(taxonomy):
+    # "language models" is a fallback keyword of nlp; the name already names security.
+    result = assign_topics("Workshop on Security of Language Models", [], taxonomy)
+    assert result["value"] == ["security"] and not result["fallback"]
+    result = assign_topics("Workshop on Language Models", ["Machine Learning"], taxonomy)
+    assert result["method"] == "source_topic" and result["value"] == ["machine-learning"]
+
+
+def test_fallback_keywords_are_whole_words(taxonomy):
+    # "ml" must not match inside "html" and "image" not inside "imagery".
+    result = assign_topics("Symposium on HTML Imagery", [], taxonomy)
+    assert result["value"] == []
+
+
+def test_programming_language_is_not_nlp(taxonomy):
+    result = assign_topics("11th Workshop on Virtual Machines and Language Implementations", [], taxonomy)
+    assert result["value"] == ["programming-languages"]
+
+
+def test_related_edition_comes_before_fallback_keywords(taxonomy):
+    result = assign_topics("35th International Conference Radioelektronika 2025", [], taxonomy,
+                           related=["signal-processing", "antennas-electromagnetics"])
+    assert result["method"] == "inherited" and result["value"] == ["signal-processing", "antennas-electromagnetics"]
+    assert result["fallback"]
+
+
+def test_previous_edition_still_comes_before_related(taxonomy):
+    result = assign_topics("TritonNext Symposium", [], taxonomy, previous=["robotics"], related=["security"])
+    assert result["value"] == ["robotics"] and not result["fallback"]
+
+
+def test_about_text_is_read(taxonomy):
+    result = assign_topics("AIRES 2027 Poster Track", [], taxonomy,
+                           about="The First International Symposium on AI Risks in Education and Safeguards")
+    assert result["method"] == "keyword_rule"
+    assert result["value"] == ["artificial-intelligence", "education"]
+
+
+def test_parent_conference_after_keywords(taxonomy):
+    result = assign_topics("DASIP 2027 Workshop", [], taxonomy, parent=["embedded-systems"])
+    assert result["method"] == "inherited" and result["value"] == ["embedded-systems"]
+    result = assign_topics("Workshop on Language Models in Society", [], taxonomy, parent=["artificial-intelligence"])
+    assert result["value"] == ["nlp"]
+
+
+def test_listing_tags_need_an_anchor_word_in_the_name(taxonomy):
+    civil = assign_topics("10th International Conference on Civil Engineering and Urban Planning", [], taxonomy,
+                          listed=["telecommunications", "machine learning"])
+    assert civil["value"] == [] and civil["status"] == "unknown"
+    it = assign_topics("13th International Conference on Information Technology Convergence and Services", [],
+                       taxonomy, listed=["networking", "security", "computer science"])
+    assert it["method"] == "source_topic" and it["value"] == ["networking", "security"] and it["fallback"]
+
+
+def test_unmapped_labels_need_an_anchor_word_in_the_name(taxonomy):
+    civil = assign_topics("10th International Conference on Civil Engineering and Urban Planning",
+                          ["civil engineering", "automation", "communication"], taxonomy)
+    assert civil["value"] == [] and civil["unmapped"] == ["civil engineering", "automation", "communication"]
+    electrical = assign_topics("12th International Conference on Recent Trends in Electrical Engineering",
+                               ["electrical engineering", "power electronics"], taxonomy)
+    assert electrical["method"] == "keyword_rule" and "power-energy" in electrical["value"]
+
+
+def test_extract_reads_listing_tags_and_about_text():
+    from .conftest import candidate
+    record = candidate(source="wikicfp", official=False, title="ABC 2027 : Something", year=2027,
+                       extra={"listed_in": ["category:security", "rss:security", "rss:all"]},
+                       original={"description": "About security. See https://abc.example.org/security/ now."})
+    assert record["listed_raw"] == ["security"]
+    assert record["about_raw"] == "About security. See now."
+
+
+def test_build_fills_topics_from_a_later_edition_and_from_the_parent(tmp_path):
+    import json
+    import shutil
+
+    from pipeline.normalize import build
+
+    from .conftest import TAXONOMY
+
+    data = tmp_path / "data"
+    shutil.copytree(TAXONOMY, data / "taxonomy")
+    raw = data / "raw" / "wikicfp"
+    raw.mkdir(parents=True)
+
+    def record(source_id, title, when, **fields):
+        item = {"schema": "cfp.raw/1", "source": "wikicfp", "source_id": source_id,
+                "fetched_at": "2026-12-02T00:00:00Z", "title": title, "location": "Lima, Peru", "when": when,
+                "topics": [], "milestones": [{"label": "Submission Deadline", "at": "Jan 10, 2027"}]}
+        item.update(fields)
+        return json.dumps(item)
+
+    lines = [
+        record("1", "QRZ 2026 : 36th International QRZ Conference", "May 3, 2026 - May 5, 2026"),
+        record("2", "QRZ 2027 : 37th International QRZ Conference on Antennas", "May 3, 2027 - May 5, 2027"),
+        record("3", "HOSTC 2027 : International Conference on Robotics", "Jun 3, 2027 - Jun 5, 2027"),
+        record("4", "ODDW 2027 : ODDW 2027 Workshop, co-located with HOSTC 2027", "Jun 2, 2027 - Jun 2, 2027"),
+    ]
+    (raw / "2026-12-02.jsonl").write_text("\n".join(lines) + "\n")
+    result = build.run(tmp_path, generated_at="2026-12-15T00:00:00Z", write=False)
+    topics = {edition_id: detail["topics"] for edition_id, detail in result["editions"].items()}
+    assert topics["qrz-2027"] == {"value": ["antennas-electromagnetics"], "status": "resolved",
+                                  "method": "keyword_rule"}
+    assert topics["qrz-2026"]["value"] == ["antennas-electromagnetics"]
+    assert topics["qrz-2026"]["method"] == "inherited"
+    assert result["editions"]["oddw-2027"]["parent_id"] == "hostc-2027"
+    assert topics["oddw-2027"] == {"value": ["robotics"], "status": "resolved", "method": "inherited"}
