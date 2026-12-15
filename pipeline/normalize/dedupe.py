@@ -166,6 +166,21 @@ def merge_within_source(candidates):
     return merged
 
 
+def unrelated_acronyms(left, right):
+    """Whether two normalized acronyms are both known and unrelated.
+
+    Parameters
+    ----------
+    left, right
+        Acronyms from :func:`~pipeline.normalize.text.normalize_acronym`.
+
+    Returns
+    -------
+    ``True`` when both are non-empty and neither contains the other.
+    """
+    return bool(left and right and left not in right and right not in left)
+
+
 def signals(left, right):
     """Which of the four matching signals two records share.
 
@@ -192,7 +207,16 @@ def signals(left, right):
     if apart is not None and apart <= START_WINDOW_DAYS:
         found.append("start")
     if left["name"] and right["name"]:
-        if fuzz.token_set_ratio(fold(left["name"]), fold(right["name"])) >= NAME_MATCH:
+        # token_set_ratio scores 100 when one name's words are a subset of the
+        # other's, so "International Conference on Machine Learning" would match
+        # "... Conference on Machine Learning and Soft Computing". When the two
+        # records give unrelated acronyms (neither holds the other, as KDD and
+        # SIGKDD or IJCNLP and IJCNLP-AACL do), ask for the whole names to
+        # match.
+        scorer = fuzz.token_set_ratio
+        if unrelated_acronyms(left["acronym_norm"], right["acronym_norm"]):
+            scorer = fuzz.token_sort_ratio
+        if scorer(fold(left["name"]), fold(right["name"])) >= NAME_MATCH:
             found.append("name")
     return found
 
