@@ -562,3 +562,65 @@ def test_second_run_on_one_day_keeps_records_it_did_not_read_again(tmp_path):
 def test_first_run_of_a_day_writes_only_its_own_records(tmp_path):
     records = [{"source_id": "lak-2027"}]
     assert official.keep_earlier_records(records, tmp_path / "2026-12-16.jsonl") == records
+
+
+def test_review_round_is_no_submission_cycle(countries):
+    # CRYPTO 2027 has one paper deadline and an early "first round"
+    # notification (reject notice) before the final one.
+    items = [
+        ("Feb 4, 2027", "Mandatory paper registration deadline"),
+        ("Feb 11, 2027", "Submission deadline"),
+        ("Mar 28, 2027", "First round notification"),
+        ("May 7, 2027", "Final notification"),
+        ("Jun 8, 2027", "Final versions due"),
+    ]
+    body = "".join(f"<li>{what}: {when}</li>" for when, what in items)
+    html = f"<html><body><h2>Important Dates</h2><ul>{body}</ul></body></html>"
+    result = official.extract_page(html, "CRYPTO", 2027, None, countries)
+    assert {item["track"] for item in result["milestones"]} == {"main"}
+    assert ("main", "notification", "May 7, 2027") in tracked(result["milestones"])
+    assert [item["at"] for item in result["review_rounds"]] == ["Mar 28, 2027"]
+
+
+def _dates_list(items):
+    body = "".join(f"<li>{what}: {when}</li>" for when, what in items)
+    return f"<html><body><h2>Important Dates</h2><ul>{body}</ul></body></html>"
+
+
+def test_review_rounds_fill_what_main_lacks(countries):
+    # SIGCSE 2027: one abstract deadline, then two review rounds that hold
+    # the only notifications and camera-ready dates. The latest of each goes
+    # to main, the first round is kept aside.
+    html = _dates_list([
+        ("Aug 1, 2026", "Abstract deadline"),
+        ("Aug 8, 2026", "Paper deadline"),
+        ("Sep 14, 2026", "Round 1 notification"),
+        ("Nov 11, 2026", "Round 1 camera-ready"),
+        ("Nov 9, 2026", "Round 2 notification"),
+        ("Nov 30, 2026", "Round 2 camera-ready"),
+    ])
+    result = official.extract_page(html, "SIGCSE", 2027, None, countries)
+    assert {item["track"] for item in result["milestones"]} == {"main"}
+    got = {kind: at for _, kind, at in tracked(result["milestones"])}
+    assert got["notification"] == "Nov 9, 2026"
+    assert got["camera_ready"] == "Nov 30, 2026"
+    assert sorted(item["at"] for item in result["review_rounds"]) == ["Nov 11, 2026", "Sep 14, 2026"]
+
+
+def test_only_notification_of_a_review_round_moves_to_main(countries):
+    # I2MTC 2027: the "1st Round Notification" is the only notification.
+    html = _dates_list([
+        ("Oct 30, 2026", "Paper submission deadline"),
+        ("Jan 22, 2027", "1st Round Notification"),
+        ("Feb 20, 2027", "Final paper submission"),
+    ])
+    result = official.extract_page(html, "I2MTC", 2027, None, countries)
+    assert ("main", "notification", "Jan 22, 2027") in tracked(result["milestones"])
+    assert {item["track"] for item in result["milestones"]} == {"main"}
+    assert result["review_rounds"] == []
+
+
+def test_review_rounds_reach_the_record_extra():
+    result = {"dropped": [], "review_rounds": [{"at": "Mar 28, 2027", "type": "notification"}]}
+    assert official.dropped_extra(result) == {"review_rounds": result["review_rounds"]}
+    assert official.dropped_extra({"dropped": [], "review_rounds": []}) == {}

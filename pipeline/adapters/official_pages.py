@@ -444,6 +444,51 @@ def milestone_type(label):
     return None
 
 
+def fold_review_rounds(by_type):
+    """Fold "rounds" that are review stages, not submission cycles, into main.
+
+    A page can say "First round notification" for a review stage of its one
+    paper deadline: an early reject notice (CRYPTO 2027), or the only
+    decision before revisions (IPDPS 2027). Such a round has no submission
+    or abstract date of its own while the main track has one, so it is no
+    submission cycle.
+
+    For each type the main track lacks, the latest such date of the review
+    rounds moves to main: SIGCSE 2027's second-round notification and
+    camera-ready become the main ones, EuroVis 2027's only notification
+    stays. Dates of a type main already has are left out (CRYPTO's early
+    reject notice beside its final notification).
+
+    Parameters
+    ----------
+    by_type
+        Dict ``(track, type) -> milestone``, changed in place.
+
+    Returns
+    -------
+    The milestones left out, for the record's ``extra``.
+    """
+    opening = ("abstract", "submission")
+    if not any(("main", kind) in by_type for kind in opening):
+        return []
+    cycles = {track for track, _ in by_type if track.startswith("cycle ")}
+    rounds = [track for track in sorted(cycles) if not any((track, kind) in by_type for kind in opening)]
+    entries = [by_type.pop(key) | {"kind": key[1]} for key in list(by_type) if key[0] in rounds]
+    left_out = []
+    for kind in sorted({entry["kind"] for entry in entries}):
+        same = [entry for entry in entries if entry["kind"] == kind]
+        if ("main", kind) not in by_type:
+            dated = [entry for entry in same if as_day(entry["at"])]
+            if dated:
+                chosen = max(dated, key=lambda entry: as_day(entry["at"]))
+                same.remove(chosen)
+                moved = {key: value for key, value in chosen.items() if key != "kind"}
+                moved["track"] = "main"
+                by_type[("main", kind)] = moved
+        left_out += [{key: value for key, value in entry.items() if key != "kind"} for entry in same]
+    return left_out
+
+
 def round_track(text):
     """``cycle N`` when the text names a round or cycle, else ``None``."""
     match = ROUND_RE.search(text or "")
@@ -989,6 +1034,7 @@ def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
         result["when"] = (full or when_near)[0]
         result["found"].append("when_title")
     event_start, event_end = date_parser.parse_range(result["when"]) if result["when"] else (None, None)
+    result["review_rounds"] = fold_review_rounds(by_type)
     result["dropped"] = order_tracks(by_type, event_start, event_end)
     order = ("abstract", "submission", "notification", "camera_ready", "registration")
     tracks = sorted({track for track, _ in by_type}, key=lambda name: (name != "main", name))
@@ -1159,11 +1205,12 @@ def read_site(client, url, acronym, year, name, countries, budget):
     response = client.get(url)
     pages = [{"url": url, "status": response.status}]
     result = {"status": response.status, "pages": pages, "source_url": url, "milestones": [], "when": None,
-              "location": None, "venue": None, "found": [], "text": "", "dropped": []}
+              "location": None, "venue": None, "found": [], "text": "", "dropped": [], "review_rounds": []}
     if not response.ok:
         return result
     first = extract_page(response.text, acronym, year, name, countries)
-    result.update({key: first[key] for key in ("milestones", "when", "location", "venue", "text", "dropped")})
+    result.update({key: first[key] for key in ("milestones", "when", "location", "venue", "text", "dropped",
+                                               "review_rounds")})
     result["links"] = first["links"]
     result["found"] = list(first["found"])
     if not first["milestones"]:
@@ -1178,6 +1225,7 @@ def read_site(client, url, acronym, year, name, countries, budget):
             if more["milestones"] and not result["milestones"]:
                 result["milestones"] = more["milestones"]
                 result["dropped"] = more["dropped"]
+                result["review_rounds"] = more["review_rounds"]
                 result["source_url"] = link
                 result["found"] += [item for item in more["found"] if item in ("important_dates", "labelled_dates")]
             if not result["location"] and more["location"]:
@@ -1359,8 +1407,18 @@ def reference_targets(reference, editions, today):
 
 
 def dropped_extra(result):
-    """``{"dates_out_of_order": [...]}`` when the page had such dates, else ``{}``."""
-    return {"dates_out_of_order": result["dropped"]} if result.get("dropped") else {}
+    """Dates the page had that the record leaves out, for its ``extra``.
+
+    ``dates_out_of_order`` holds dates that broke the milestone order, and
+    ``review_rounds`` dates of review stages folded away by
+    :func:`fold_review_rounds`. Each key is there only when it has dates.
+    """
+    extra = {}
+    if result.get("dropped"):
+        extra["dates_out_of_order"] = result["dropped"]
+    if result.get("review_rounds"):
+        extra["review_rounds"] = result["review_rounds"]
+    return extra
 
 
 def series_record(target, result, fetched_at):

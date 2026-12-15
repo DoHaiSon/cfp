@@ -95,7 +95,13 @@ two links of the same host whose text or address says "important dates",
   cycles too. A label that is only a numbered deadline (`2ND DEADLINE`) is the
   paper deadline of that cycle. `IST DEADLINE` at the start of a line is read
   as `1ST DEADLINE` (ETLTC types it with a capital I). An ordinal day
-  (`1st March 2027`) is never a cycle.
+  (`1st March 2027`) is never a cycle. A round with no submission or abstract
+  date of its own, while the main track has one, is a review stage, not a
+  cycle. For each type the main track lacks, the latest date of that type in
+  the review rounds moves to main (SIGCSE's round 2 notification and
+  camera-ready, I2MTC's only "1st Round Notification"). The rest, such as
+  CRYPTO's early "First round notification" beside its final one, goes to
+  `extra.review_rounds`.
 - A day and month without a year right after a full date ("22nd December
   2026 30th December"), later than it in the same year and at most 120 days
   after it, is the new deadline; the full date goes to `previous`.
