@@ -54,6 +54,10 @@ two links of the same host whose text or address says "important dates",
   typed with spaces (`Call For Papers.html`) or accents still downloads. An
   address that still can't be sent is logged as a failed page (status -1),
   never stops the run.
+- A run reads only part of the sites before the cap, so a second run on the
+  same day keeps the records of that day's earlier runs that it did not read
+  again. A site read again replaces its earlier record. Other days' files are
+  never touched.
 - Exit code 1 only when no site answered at all.
 
 ## Extraction rules

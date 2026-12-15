@@ -544,3 +544,21 @@ def test_date_before_label_layout():
     result = official.extract_page(page, "XYZ", 2027, "XYZ", countries=set())
     assert [(m["type"], m["at"]) for m in result["milestones"]] == [
         ("submission", "May 1, 2027"), ("notification", "June 1, 2027"), ("camera_ready", "July 1, 2027")]
+
+
+def test_second_run_on_one_day_keeps_records_it_did_not_read_again(tmp_path):
+    path = tmp_path / "2026-12-15.jsonl"
+    official.write_jsonl([
+        {"source_id": "crypto-2027", "milestones": [{"type": "submission", "at": "2027-02-12"}]},
+        {"source_id": "ci2a-2027", "milestones": [{"type": "notification", "at": "2026-12-15"}]},
+    ], path)
+    second_run = [{"source_id": "ci2a-2027", "milestones": [{"type": "submission", "at": "2026-12-15"}]},
+                  {"source_id": "icse-2027", "milestones": []}]
+    merged = {record["source_id"]: record for record in official.keep_earlier_records(second_run, path)}
+    assert set(merged) == {"crypto-2027", "ci2a-2027", "icse-2027"}
+    assert merged["ci2a-2027"]["milestones"][0]["type"] == "submission"
+
+
+def test_first_run_of_a_day_writes_only_its_own_records(tmp_path):
+    records = [{"source_id": "lak-2027"}]
+    assert official.keep_earlier_records(records, tmp_path / "2026-12-16.jsonl") == records
