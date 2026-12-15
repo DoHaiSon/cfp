@@ -241,8 +241,10 @@ def test_candidates_from_records(tmp_path):
     assert [(m["type"], m["at"][:10], m["status"]) for m in cpsiot["milestones"]] == [
         ("submission", "2027-03-31", "tentative"),
         ("notification", "2027-04-15", "tentative"),
-        ("camera_ready", "2026-04-30", "tentative"),
+        ("camera_ready", "2027-04-30", "tentative"),
     ]
+    # The page types the camera-ready date with 2026, before the notification.
+    assert by_id["204870"]["extra"]["dates_moved"] == [{"type": "camera_ready", "from": "Apr 30, 2026", "to": "Apr 30, 2027"}]
     bdicn = candidate(source="wikicfp", official=False, **without_source(by_id["204663"]))
     assert (bdicn["acronym"], bdicn["year"], bdicn["location"]) == ("BDICN", 2027, "Guiyang, China")
     assert [(m["type"], m["at"][:10]) for m in bdicn["milestones"]] == [

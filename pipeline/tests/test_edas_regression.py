@@ -20,7 +20,8 @@ from .conftest import REPO, TAXONOMY
 
 SNAPSHOTS = REPO / "data" / "raw" / "edas" / "rss"
 # Snapshot file name to the number of events after merging, measured by hand.
-EXPECTED = {"2026-12-15.xml": 231}
+# 2026-12-15: 231 events before the 14 journals of the feed were left out.
+EXPECTED = {"2026-12-15.xml": 217}
 PLAN_COUNT = 228
 
 

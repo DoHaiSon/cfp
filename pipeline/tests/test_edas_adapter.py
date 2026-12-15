@@ -92,3 +92,27 @@ def test_placeholder_deadlines_are_dropped():
     assert parsed["milestones"] == []
     assert edas_rss.placeholder_date("Dec 31, 2037", date(2026, 12, 15))
     assert not edas_rss.placeholder_date("Mar 1, 2027", date(2026, 12, 15))
+
+
+def test_journals_are_left_out():
+    # EDAS also lists journals; IJCDS "takes place" in 2028 with track
+    # registrations from 2022 to 2037, which is no conference.
+    item = ('<item><title>{title}</title><link>https://edas.info/newPaper.php?c={cid}</link>'
+            '<description>{description}</description></item>')
+    xml = ('<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>'
+           + item.format(title="IJCDS", cid=26939, description=(
+               "Inter Journal of Computing and Digital Systems takes place in Bahrain December 29, 2028. "
+               "The track registrations close between September 28, 2022 and December 31, 2037. "
+               "The conference home page is at https://journal.uob.edu.bh/handle/123456789/12"))
+           + item.format(title="SNCSJ", cid=1, description=(
+               "SN Computer Science Journal by SPRINGER SPECIAL ISSUES takes place in Online December 1, 2027. "
+               "The conference home page is at https://link.springer.com/journal/42979"))
+           + item.format(title="JCSSE 2027", cid=2, description=(
+               "International Joint Conference on Computer Science and Software Engineering takes place in "
+               "Bangkok June 1-3, 2027. Papers can be registered until February 1, 2027. "
+               "The conference home page is at https://jcsse.example/"))
+           + "</channel></rss>")
+    records = edas_rss.convert(xml, "2026-12-15T00:00:00Z")
+    assert [record["acronym"] for record in records] == ["JCSSE"]
+    assert edas_rss.is_journal("Journal of Robotics Research (JRR)", "The JRR", None)
+    assert not edas_rss.is_journal("Conference on Journal Systems", "CJS 2027", None)

@@ -36,11 +36,12 @@ import sys
 import time
 import urllib.parse
 import xml.etree.ElementTree as ElementTree
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
 
+from . import milestone_order
 from .http import PoliteClient, milestone, now_iso, raw_record, write_jsonl
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -404,6 +405,12 @@ def record_from_event(eventid, parsed, listing, fetched_at):
     if not dates_fit_year(year, start, when):
         extra["dates_other_year"] = when or f"{start} - {end}"
         start = end = when = None
+    milestones = [{key: value for key, value in entry.items() if key != "iso"} for entry in parsed["milestones"]]
+    milestones, moved, dropped = order_milestones(milestones, start, end)
+    if moved:
+        extra["dates_moved"] = moved
+    if dropped:
+        extra["dates_out_of_order"] = dropped
     return raw_record(
         SOURCE, eventid, fetched_at,
         source_url=event_url(eventid),
@@ -416,11 +423,61 @@ def record_from_event(eventid, parsed, listing, fetched_at):
         end=end,
         when=when,
         homepage=parsed["homepage"],
-        milestones=[{key: value for key, value in entry.items() if key != "iso"} for entry in parsed["milestones"]],
+        milestones=milestones,
         topics=parsed["topics"],
         extra=extra,
         original=parsed["fields"],
     )
+
+
+def day_text(day):
+    """WikiCFP form of a date, such as ``Mar 5, 2027``."""
+    return f"{MONTHS[day.month - 1].title()} {day.day}, {day.year}"
+
+
+def order_milestones(milestones, start=None, end=None):
+    """Milestones of an event page put in a possible order.
+
+    WikiCFP pages are typed by hand, and a date with the wrong year is a
+    common mistake (``Notification Due: Jan 15, 2026`` for a conference in
+    March 2027, or all deadlines a year after the event). Such dates are
+    moved by one year when that puts the track in order and the date stays
+    a plausible deadline; dates that still do not fit are taken out (see
+    :mod:`pipeline.adapters.milestone_order`).
+
+    Parameters
+    ----------
+    milestones
+        Raw milestones of the page, ``at`` in WikiCFP form.
+    start, end
+        Event dates as ``YYYY-MM-DD``, or ``None``.
+
+    Returns
+    -------
+    A tuple ``(milestones, moved, dropped)``: the milestones to keep,
+    ``[{"type", "from", "to"}]`` for moved dates and ``[{"type", "at",
+    "label"}]`` for dates taken out.
+    """
+    counts = {}
+    for entry in milestones:
+        counts[entry.get("type")] = counts.get(entry.get("type"), 0) + 1
+    dates = {entry["type"]: to_day(entry.get("at")) for entry in milestones
+             if entry.get("type") in milestone_order.ORDER and counts[entry["type"]] == 1 and to_day(entry.get("at"))}
+    start_day = date.fromisoformat(start) if start else None
+    end_day = date.fromisoformat(end) if end else None
+    kept, moved, dropped = milestone_order.repair(dates, start_day, end_day, move_years=True)
+    result, moved_notes, dropped_notes = [], [], []
+    for entry in milestones:
+        kind = entry.get("type")
+        if kind in dropped:
+            dropped_notes.append({"type": kind, "at": entry.get("at"), "label": entry.get("label")})
+            continue
+        if kind in moved:
+            new_text = day_text(moved[kind][1])
+            moved_notes.append({"type": kind, "from": entry.get("at"), "to": new_text})
+            entry = dict(entry, at=new_text)
+        result.append(entry)
+    return result, moved_notes, dropped_notes
 
 
 def dates_fit_year(year, start=None, when=None):

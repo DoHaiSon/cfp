@@ -292,6 +292,32 @@ def year_hint(when, published):
     return published.year
 
 
+JOURNAL_RE = re.compile(r"\bjournals?\b|\btransactions\b|\bspecial\s+issues?\b", re.I)
+JOURNAL_URL_RE = re.compile(r"^https?://journals?\.|/journals?/", re.I)
+
+
+def is_journal(name, title, homepage):
+    """Whether an EDAS entry is a journal or a journal special issue.
+
+    Parameters
+    ----------
+    name, title
+        Full name and short title of the entry.
+    homepage
+        Its home page, or ``None``.
+
+    Returns
+    -------
+    True for ``Inter Journal of Computing and Digital Systems``, ``SN
+    Computer Science Journal by SPRINGER SPECIAL ISSUES`` or a home page on
+    a journal site, unless the name says it is a conference.
+    """
+    text = f"{name or ''} {title or ''}"
+    if re.search(r"\b(?:conference|symposium|workshop|congress|summit|forum)\b", text, re.I):
+        return False
+    return bool(JOURNAL_RE.search(text) or JOURNAL_URL_RE.search(homepage or ""))
+
+
 def convert(xml_text, fetched_at):
     """Convert one RSS download into raw records.
 
@@ -345,6 +371,10 @@ def convert(xml_text, fetched_at):
         if when and not re.search(r"(19|20)\d\d", when):
             hint = year or year_hint(when, published)
             when = f"{when}, {hint}" if hint else when
+        if is_journal(parsed["name"], title, parsed["homepage"] or original.get("about")):
+            # EDAS also takes papers for journals and their special issues,
+            # which have no event: they are not conference editions.
+            continue
         kind = None
         if re.search(r"workshops?\b", f"{parsed['name'] or ''} {title or ''}", re.I):
             kind = "workshop"

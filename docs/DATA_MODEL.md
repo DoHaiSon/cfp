@@ -65,7 +65,10 @@ written from a fixed template:
 EDAS gives no time zone, topics, publisher, notification or camera-ready
 dates, so those stay empty and are filled by other sources or the review
 queue. Deadlines without a time are read as 23:59 AoE and marked as assumed.
-Listings titled `Non-IEEE ...` are kept and the prefix is dropped from the
+Journals and journal special issues that EDAS lists (a name with
+"Journal", "Transactions" or "Special issue", or a home page on a journal
+site, and no word such as conference or symposium) are left out: they have
+no event. Listings titled `Non-IEEE ...` are kept and the prefix is dropped from the
 acronym. A leading edition number (`20th IEEE MCSoC-2027`) is dropped too.
 
 EDAS and EasyChair are treated as official sources (dates `confirmed`),
