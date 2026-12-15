@@ -31,13 +31,13 @@
    "total": 8
   },
   {
-   "between": 3,
+   "between": 4,
    "covered": 7,
    "field": "nlp-speech",
    "label": "NLP and speech",
    "missing": 2,
-   "share": 0.769,
-   "stale": 1,
+   "share": 0.846,
+   "stale": 0,
    "total": 13
   },
   {
@@ -1741,7 +1741,8 @@
    "editions": [
     "aamas-2025",
     "aamas-2026",
-    "aamas-2027"
+    "aamas-2027",
+    "aamas-2028"
    ],
    "field": "ai",
    "kind": "conference",
@@ -1751,7 +1752,8 @@
    "source": "reference_series",
    "status": "covered",
    "upcoming": [
-    "aamas-2027"
+    "aamas-2027",
+    "aamas-2028"
    ]
   },
   {
@@ -1996,7 +1998,8 @@
    "acronym": "ECCV",
    "address": "https://eccv.ecva.net/",
    "editions": [
-    "eccv-2026"
+    "eccv-2026",
+    "eccv-20c7-2026"
    ],
    "field": "computer-vision",
    "kind": "conference",
@@ -2153,7 +2156,9 @@
    "acronym": "AACL",
    "address": "https://{year}.aaclnet.org/",
    "editions": [
-    "ijcnlp-2026",
+    "aaclijcnlp-2026",
+    "aaclijcnlp-b97d-2026",
+    "aaclijcnlp-cdd1-2026",
     "ijcnlp-aacl-2025"
    ],
    "field": "nlp-speech",
@@ -2162,7 +2167,7 @@
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "stale",
+   "status": "between",
    "upcoming": []
   },
   {
@@ -4599,5 +4604,5 @@
    ]
   }
  ],
- "share": 0.867
+ "share": 0.871
 }

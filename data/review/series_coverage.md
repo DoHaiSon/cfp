@@ -7,7 +7,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Artificial intelligence | 13 | 10 | 2 | 0 | 1 | 92% |
 | Machine learning | 9 | 5 | 4 | 0 | 0 | 100% |
 | Computer vision | 8 | 5 | 2 | 0 | 1 | 88% |
-| NLP and speech | 13 | 7 | 3 | 1 | 2 | 77% |
+| NLP and speech | 13 | 7 | 4 | 0 | 2 | 85% |
 | Data, databases and IR | 18 | 15 | 3 | 0 | 0 | 100% |
 | Multimedia | 3 | 3 | 0 | 0 | 0 | 100% |
 | Security, privacy and cryptography | 18 | 12 | 5 | 0 | 1 | 94% |
@@ -29,7 +29,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Computing education | 6 | 3 | 2 | 0 | 1 | 83% |
 | Applied computing | 6 | 4 | 1 | 0 | 1 | 83% |
 | Information systems | 1 | 1 | 0 | 0 | 0 | 100% |
-| **All** | 249 | 169 | 47 | 2 | 31 | 87% |
+| **All** | 249 | 169 | 48 | 1 | 31 | 87% |
 
 ## Missing (31)
 
@@ -65,9 +65,8 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 - RADAR (IET) (Signal processing): IET International Conference on Radar Systems; official page known
 - APPROX/RANDOM (Theory and algorithms, A): International Conference on Approximation Algorithms for Combinatorial Optimization Problems / Randomization and Computation; no official page in the list
 
-## Last edition older than a year (2)
+## Last edition older than a year (1)
 
-- AACL (NLP and speech): Conference of the Asia-Pacific Chapter of the ACL (with IJCNLP); official page known
 - ALENEX (Theory and algorithms, A): SIAM Symposium on Algorithm Engineering and Experiments; no official page in the list
 
 ## Acronym found but the name differs (8)
