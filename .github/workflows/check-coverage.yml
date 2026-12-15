@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: data-commit
+  group: commit-${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:
