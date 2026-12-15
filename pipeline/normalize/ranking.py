@@ -1,0 +1,257 @@
+"""Join series with ranking tables such as ICORE and CORE (section 4.5)."""
+
+import csv
+from pathlib import Path
+
+from rapidfuzz import fuzz
+
+from .text import fold, normalize_acronym
+
+TITLE_MATCH = 92
+MARGIN = 3
+# A unique acronym match whose title has almost nothing in common with the
+# series name is not trusted. ICCA, for example, names several unrelated series.
+ACRONYM_SANITY = 60
+
+RANK_ALIASES = {
+    "a*": "A*", "a": "A", "b": "B", "c": "C",
+    "unranked": "Unranked", "not ranked": "Unranked", "": "Unranked",
+    "australasian": "Australasian", "national": "National", "regional": "Regional",
+    "national: usa": "National", "multiconference": "Multiconference",
+}
+
+
+def normalize_rank(rank):
+    """Canonical spelling of a rank value.
+
+    Parameters
+    ----------
+    rank
+        Rank as written in the table, for example ``a*`` or ``Unranked``.
+
+    Returns
+    -------
+    ``A*``, ``A``, ``B``, ``C``, ``Unranked`` or the value as written for
+    other schemes such as Qualis ``A1``.
+    """
+    text = (rank or "").strip()
+    return RANK_ALIASES.get(text.lower(), text)
+
+
+def load_table(path):
+    """Read one ranking CSV.
+
+    Two layouts are accepted: a header row with ``title``, ``acronym`` and
+    ``rank`` columns in any case, or the CORE portal export without a header
+    whose columns are id, title, acronym, source, rank and so on.
+
+    Parameters
+    ----------
+    path
+        Path to ``data/raw/rankings/<source>.csv``.
+
+    Returns
+    -------
+    A list of dicts with ``title``, ``acronym``, ``acronym_norm`` and ``rank``.
+    """
+    rows = []
+    with open(path, encoding="utf-8-sig", newline="") as handle:
+        reader = csv.reader(handle)
+        first_row = next(reader, None)
+        if first_row is None:
+            return rows
+        lowered = [cell.strip().lower() for cell in first_row]
+        if "title" in lowered and "rank" in lowered:
+            title_at, rank_at = lowered.index("title"), lowered.index("rank")
+            acronym_at = lowered.index("acronym") if "acronym" in lowered else None
+            body = reader
+        else:
+            title_at, acronym_at, rank_at = 1, 2, 4
+            body = [first_row] + list(reader)
+        for row in body:
+            if len(row) <= max(title_at, rank_at):
+                continue
+            acronym = row[acronym_at].strip() if acronym_at is not None and len(row) > acronym_at else ""
+            rows.append({
+                "title": row[title_at].strip(),
+                "acronym": acronym,
+                "acronym_norm": normalize_acronym(acronym),
+                "rank": normalize_rank(row[rank_at]),
+            })
+    return rows
+
+
+def load_tables(folder, sources):
+    """Read every ranking table listed in ``ranking_sources.yaml``.
+
+    Parameters
+    ----------
+    folder
+        Folder holding ``<source>.csv`` files.
+    sources
+        List of source dicts with ``id``.
+
+    Returns
+    -------
+    A dict from source id to its rows. Sources without a file are left out.
+    """
+    tables = {}
+    for source in sources:
+        path = Path(folder) / f"{source['id']}.csv"
+        if path.exists():
+            tables[source["id"]] = load_table(path)
+    return tables
+
+
+def match_series(acronym_norm, name, rows, override=None):
+    """Find the ranking row of one series in one table.
+
+    Parameters
+    ----------
+    acronym_norm
+        Normalized acronym of the series.
+    name
+        Full name of the series' latest edition.
+    rows
+        Rows of one ranking table.
+    override
+        Reviewer decision for this table: ``"none"``, or a dict with
+        ``acronym`` and/or ``title`` pointing at a row, or with ``rank`` to set
+        the rank directly.
+
+    Returns
+    -------
+    A dict with ``rank``, ``match`` (``exact_acronym``, ``fuzzy_title``,
+    ``override``, ``ambiguous`` or ``none``), ``title`` of the matched row,
+    ``score`` and ``candidates`` (for the review queue).
+    """
+    if override is not None:
+        if override == "none" or override is False:
+            return {"rank": None, "match": "override", "title": None, "score": None, "candidates": []}
+        if isinstance(override, dict) and override.get("rank"):
+            return {"rank": normalize_rank(override["rank"]), "match": "override",
+                    "title": override.get("title"), "score": None, "candidates": []}
+        if isinstance(override, dict):
+            for row in rows:
+                if override.get("acronym") and normalize_acronym(override["acronym"]) != row["acronym_norm"]:
+                    continue
+                if override.get("title") and fold(override["title"]) != fold(row["title"]):
+                    continue
+                return {"rank": row["rank"], "match": "override", "title": row["title"], "score": None, "candidates": []}
+    folded_name = fold(name)
+    same_acronym = [row for row in rows if acronym_norm and row["acronym_norm"] == acronym_norm]
+    if len(same_acronym) == 1:
+        row = same_acronym[0]
+        score = fuzz.token_set_ratio(folded_name, fold(row["title"])) if folded_name else 100
+        if score >= ACRONYM_SANITY:
+            return {"rank": row["rank"], "match": "exact_acronym", "title": row["title"], "score": score, "candidates": []}
+        return {"rank": None, "match": "ambiguous", "title": None, "score": score,
+                "candidates": [{"title": row["title"], "acronym": row["acronym"], "rank": row["rank"], "score": score}],
+                "reason": "the acronym matches but the titles are very different"}
+    pool = same_acronym if same_acronym else rows
+    if not folded_name:
+        if same_acronym:
+            return {"rank": None, "match": "ambiguous", "title": None, "score": None,
+                    "candidates": [{"title": row["title"], "acronym": row["acronym"], "rank": row["rank"], "score": None}
+                                   for row in same_acronym[:5]],
+                    "reason": "several rows share the acronym and the edition has no name to compare"}
+        return {"rank": None, "match": "none", "title": None, "score": None, "candidates": []}
+    scored = sorted(((fuzz.token_set_ratio(folded_name, fold(row["title"])), index)
+                     for index, row in enumerate(pool)), reverse=True)
+    scored = [(score, pool[index]) for score, index in scored[:5]]
+    if not scored or scored[0][0] < TITLE_MATCH:
+        if same_acronym:
+            return {"rank": None, "match": "ambiguous", "title": None, "score": scored[0][0] if scored else None,
+                    "candidates": [{"title": row["title"], "acronym": row["acronym"], "rank": row["rank"], "score": score}
+                                   for score, row in scored],
+                    "reason": "several rows share the acronym and no title is close enough"}
+        return {"rank": None, "match": "none", "title": None, "score": scored[0][0] if scored else None, "candidates": []}
+    if len(scored) > 1 and scored[0][0] - scored[1][0] < MARGIN and scored[1][0] >= TITLE_MATCH:
+        return {"rank": None, "match": "ambiguous", "title": None, "score": scored[0][0],
+                "candidates": [{"title": row["title"], "acronym": row["acronym"], "rank": row["rank"], "score": score}
+                               for score, row in scored if score >= TITLE_MATCH],
+                "reason": "two rows are almost equally close"}
+    best_score, best = scored[0]
+    return {"rank": best["rank"], "match": "fuzzy_title", "title": best["title"], "score": best_score, "candidates": []}
+
+
+def rank_series(series_list, tables, sources, overrides):
+    """Ranks of every series in every table.
+
+    Parameters
+    ----------
+    series_list
+        List of dicts with ``id``, ``acronym_norm`` and ``name``.
+    tables
+        Output of :func:`load_tables`.
+    sources
+        Ranking sources in order of preference for ``rank_latest``.
+    overrides
+        Dict from series id to a dict from table id to an override.
+
+    Returns
+    -------
+    A dict from series id to a dict from table id to a match result.
+    """
+    result = {}
+    for series in series_list:
+        per_table = {}
+        for source in sources:
+            rows = tables.get(source["id"])
+            if rows is None:
+                continue
+            override = overrides.get(series["id"], {}).get(source["id"])
+            per_table[source["id"]] = match_series(series["acronym_norm"], series["name"], rows, override)
+        result[series["id"]] = per_table
+    return result
+
+
+def latest_rank(per_table, sources):
+    """The ``rank_latest`` value of section 3.1.
+
+    The first source in preference order (newest ICORE or CORE first) with a
+    match gives the value. When none matched, the first available source is
+    reported with ``match`` ``none`` or ``ambiguous``.
+
+    Parameters
+    ----------
+    per_table
+        Results of :func:`rank_series` for one series.
+    sources
+        Ranking sources in order of preference, only those marked
+        ``latest: true`` are used.
+
+    Returns
+    -------
+    A dict with ``source``, ``rank`` and ``match``, or ``None`` when no
+    ranking table is loaded.
+    """
+    candidates = [source for source in sources if source.get("latest") and source["id"] in per_table]
+    for source in candidates:
+        result = per_table[source["id"]]
+        if result["match"] in ("exact_acronym", "fuzzy_title", "override") and result["rank"]:
+            return {"source": source["id"], "rank": result["rank"], "match": result["match"]}
+    if not candidates:
+        return None
+    first_source = candidates[0]["id"]
+    result = per_table[first_source]
+    match = "ambiguous" if any(per_table[s["id"]]["match"] == "ambiguous" for s in candidates) else result["match"]
+    return {"source": first_source, "rank": None, "match": match}
+
+
+def in_table(acronym_norm, rows):
+    """Whether an acronym appears in a ranking table at all.
+
+    Parameters
+    ----------
+    acronym_norm
+        Normalized acronym.
+    rows
+        Table rows.
+
+    Returns
+    -------
+    True when at least one row has this acronym.
+    """
+    return bool(acronym_norm) and any(row["acronym_norm"] == acronym_norm for row in rows)
+
