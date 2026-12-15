@@ -156,6 +156,66 @@ def placeholder_date(at, today=None):
     return any(year > today.year + 5 for year in years)
 
 
+REGISTRATION_OPEN_DAYS = 14  # registration still open this close to the event is not a paper deadline
+MONTH_NUMBERS = {name: number for number, name in enumerate(
+    ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
+
+
+def first_day(text):
+    """First ``Month day ... year`` date in a date text, or ``None``.
+
+    ``December 20-22, 2026`` and ``20-22 December 2026`` give 2026-12-20.
+    A text without a year gives ``None``.
+    """
+    text = str(text or "")
+    years = re.findall(r"(?<!\d)((?:19|20)\d\d)(?!\d)", text)
+    month_first = re.search(r"\b([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})(?!\d)", text)
+    day_first = re.search(r"(?<!\d)(\d{1,2})\s+([A-Za-z]{3})[a-z]*\b", text)
+    found = []
+    if month_first and month_first.group(1).lower() in MONTH_NUMBERS:
+        found.append((month_first.start(), month_first.group(1), month_first.group(2)))
+    if day_first and day_first.group(2).lower() in MONTH_NUMBERS:
+        found.append((day_first.start(), day_first.group(2), day_first.group(1)))
+    if not found or not years:
+        return None
+    _, month, day = min(found)
+    try:
+        return datetime(int(years[-1]), MONTH_NUMBERS[month.lower()], int(day)).date()
+    except ValueError:
+        return None
+
+
+def registration_type(at, when, milestones):
+    """Milestone type of EDAS' "Papers can be registered until" date.
+
+    Registering a paper in EDAS (title, authors, abstract) comes before the
+    full paper when the item names another submission deadline, so it is an
+    abstract deadline then. Alone, it is the paper deadline, as for most
+    conferences that EDAS hosts, unless it falls within
+    :data:`REGISTRATION_OPEN_DAYS` days of the event or after its start: such
+    a date only says how long EDAS stays open, and is kept as ``other``.
+
+    Parameters
+    ----------
+    at
+        The registration date text.
+    when
+        The event's date text, or ``None``.
+    milestones
+        The item's other deadlines.
+
+    Returns
+    -------
+    ``abstract``, ``submission`` or ``other``.
+    """
+    if any(item.get("type") == "submission" for item in milestones):
+        return "abstract"
+    deadline_day, start = first_day(at), first_day(when)
+    if deadline_day and start and (start - deadline_day).days <= REGISTRATION_OPEN_DAYS:
+        return "other"
+    return "submission"
+
+
 def parse_description(description):
     """Read name, place, dates, deadlines and home page from a description.
 
@@ -193,16 +253,15 @@ def parse_description(description):
     else:
         result["name"] = first_sentence.strip(" .") or None
     registered = REGISTER_RE.search(rest)
-    if registered:
-        # Registering a paper in EDAS (title, authors, abstract) comes before
-        # the full paper is due, so it is an abstract deadline.
-        result["milestones"].append(deadline("abstract", "Papers can be registered until", registered.group("date")))
     tracks = TRACKS_RE.search(rest)
     if tracks:
         result["milestones"].append(deadline("submission", "First track registration closes", tracks.group("first"), "earliest track"))
         result["milestones"].append(deadline("submission", "Last track registration closes", tracks.group("last"), "latest track"))
     for other in DEADLINE_RE.finditer(rest):
         result["milestones"].append(deadline(None, other.group("label").strip(), other.group("date")))
+    if registered:
+        kind = registration_type(registered.group("date"), result.get("when"), result["milestones"])
+        result["milestones"].insert(0, deadline(kind, "Papers can be registered until", registered.group("date")))
     result["milestones"] = [item for item in result["milestones"] if not placeholder_date(item["at"])]
     homepage = HOMEPAGE_RE.search(rest + " ")
     if homepage:
