@@ -1,0 +1,100 @@
+# Answers to the rank_ambiguous items of the review queue of 2026-12-15, and two
+# country items. Each CORE row is named by its portal id (first column of
+# data/raw/rankings/*.csv, record page https://portal.core.edu.au/conf-ranks/<id>/).
+# The portal blocks automated reads of most record pages, so where a record
+# page could not be read the evidence is the row of the portal export in
+# data/raw/rankings (title, acronym, field-of-research code).
+
+
+# cisis: source: EDAS name "International Conference on Complex, Intelligent, and Software Intensive Systems", homepage https://voyager.ce.fit.ac.jp/conf/cisis/2027/ is the same site as every earlier CISIS edition; CORE record 939 (https://portal.core.edu.au/conf-ranks/939/) has that exact title, DBLP conf/cisis, FoR 4606 distributed computing; record 327 is the Spanish "Computational Intelligence in Security for Information Systems" (DBLP conf/cisis-spain), a different series. No CISIS row in CORE2008.
+
+- series: cisis
+  ranking:
+    ICORE2026: {acronym: "CISIS", title: "International Conference on Complex, Intelligent and Software Intensive Systems"}
+    CORE2023: {acronym: "CISIS", title: "International Conference on Complex, Intelligent and Software Intensive Systems"}
+    CORE2021: {acronym: "CISIS", title: "International Conference on Complex, Intelligent and Software Intensive Systems"}
+    CORE2020: {acronym: "CISIS", title: "International Conference on Complex, Intelligent and Software Intensive Systems"}
+    CORE2018: {acronym: "CISIS", title: "International Conference on Complex, Intelligent and Software Intensive Systems"}
+    CORE2017: {acronym: "CISIS", title: "International Conference on Complex, Intelligent and Software Intensive Systems"}
+    CORE2014: {acronym: "CISIS", title: "International Conference on Complex, Intelligent and Software Intensive Systems"}
+    CORE2013: {acronym: "CISIS", title: "International Conference on Complex, Intelligent and Software Intensive Systems"}
+    ERA2010: {acronym: "CISIS", title: "International Conference on Complex, Intelligent and Software Intensive Systems"}
+
+# dyspan: source: https://www.comsoc.org/conferences-events/ieee-international-symposium-dynamic-spectrum-access-networks-2027 calls the 2027 edition "IEEE International Symposium on Dynamic Spectrum Access Networks", Ottawa, 17-20 May 2027, website https://dyspan2027.ieee-dyspan.org/ (the homepage of this edition; EDAS uses the new name "Spectrum Innovation"); CORE row 2010 "IEEE Dynamic Spectrum Access Networks" (DYSPAN) is that series. ERA2010 already matches row 681 "IEEE International Dynamic Spectrum Access Networks Symposium" by acronym.
+
+- series: dyspan
+  ranking:
+    CORE2018: {acronym: "DYSPAN", title: "IEEE Dynamic Spectrum Access Networks"}
+    CORE2017: {acronym: "DYSPAN", title: "IEEE Dynamic Spectrum Access Networks"}
+    CORE2014: {acronym: "DYSPAN", title: "IEEE Dynamic Spectrum Access Networks"}
+    CORE2013: {acronym: "DYSPAN", title: "IEEE Dynamic Spectrum Access Networks"}
+    CORE2008: {acronym: "DYSPAN", title: "IEEE Dynamic Spectrum Access Networks"}
+
+# sea: source: https://ieeesea.net/ "2027 IEEE International Conference on Smart Engineering and Advanced Technologies (IEEE SEA 2027)", first edition, Aqaba University of Technology and IEEE Jordan Section, tracks on communications, energy, biomedical, ocean engineering; neither CORE row 1378 "International Symposium on Experimental Algorithms" (algorithms, FoR 0802/4613) nor row 2126 "IASTED International Conference on Software Engineering and Applications" is this series. CORE2008 was matched to the IASTED row by acronym alone, so it is set to none too.
+
+- series: sea
+  ranking:
+    ICORE2026: none
+    CORE2023: none
+    CORE2021: none
+    CORE2020: none
+    CORE2018: none
+    CORE2017: none
+    CORE2014: none
+    CORE2013: none
+    ERA2010: none
+    CORE2008: none
+
+# ispr: source: https://ispr2026.sciencesconf.org/ "6th International Conference on Intelligent Systems and Pattern Recognition", Istanbul, organized by Istanbul Sabahattin Zaim University, University of Sfax and others, earlier proceedings in Springer CCIS; CORE row 132 "Annual International Workshop on Presence" (ISPR = International Society for Presence Research, FoR 0801/4607 graphics and AR) is a different series.
+
+- series: ispr
+  ranking:
+    ICORE2026: none
+    CORE2023: none
+    CORE2021: none
+    CORE2020: none
+    CORE2018: none
+    CORE2017: none
+    CORE2014: none
+    CORE2013: none
+    ERA2010: none
+
+# psc: source: https://www.psc2027.org/ "International Conference on Photonics in Switching and Computing (PSC 2027)", Montreal; CORE row 1690 "Prague Stringology Conference" (string algorithms, FoR 0803/4613, national Czech) is a different series.
+
+- series: psc
+  ranking:
+    ICORE2026: none
+    CORE2023: none
+    CORE2021: none
+    CORE2020: none
+    CORE2018: none
+    CORE2017: none
+    CORE2014: none
+    CORE2013: none
+    ERA2010: none
+
+# sas: source: https://sensorapps.org/ "2027 IEEE Sensors Applications Symposium (IEEE SAS 2027)", Ho Chi Minh City, sponsored by IEEE IMS; CORE record 1763 (https://portal.core.edu.au/conf-ranks/1763/) is "Static Analysis Symposium", DBLP conf/sas, FoR 4612 software engineering, a different series.
+
+- series: sas
+  ranking:
+    ICORE2026: none
+    CORE2023: none
+    CORE2021: none
+    CORE2020: none
+    CORE2018: none
+    CORE2017: none
+    CORE2014: none
+    CORE2013: none
+    ERA2010: none
+    CORE2008: none
+
+# scc: source: https://scc2027.uni-bremen.de/ "15th International ITG Conference on Systems, Communications, and Coding (SCC 2027)", organized by ITG of VDE, University of Bremen; ERA2010 row 1748 "Southern Conference on Computing" (FoR 0802) is a different series.
+
+- series: scc
+  ranking:
+    ERA2010: none
+
+# ssd-2027: source: https://tiu.edu.iq/blog/2026/04/12/tishk-international-university-organized-and-participated-in-the-23rd-international-multi-conference-ieee-ssd2026-in-italy/ (co-organizer's report on SSD 2026: "The next edition of this conference (SSD2027) will take place in Tunisia in March 2027"); EDAS gives Tunis and a 22 March 2027 start, so Tunis is the Tunisian capital, not the village in Egypt.
+- edition: ssd-2027
+  country: TN
+  city: Tunis
