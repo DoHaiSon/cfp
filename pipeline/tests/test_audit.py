@@ -1,0 +1,223 @@
+"""Tests of the published data audit (pipeline/audit.py)."""
+
+import json
+
+import pytest
+
+from pipeline import audit
+from pipeline.tests.conftest import REPO
+
+
+def edition(edition_id, year=2027, start="2027-06-10", end="2027-06-12", milestones=(), **fields):
+    """Detail file of one edition with sensible defaults.
+
+    Parameters
+    ----------
+    edition_id
+        Edition id; the series id is the part before the year.
+    year, start, end
+        Edition year and event dates.
+    milestones
+        ``(type, at)`` or ``(type, at, track)`` tuples.
+    **fields
+        Other fields, replacing the defaults.
+    """
+    tracks = {}
+    for item in milestones:
+        kind, at = item[0], item[1]
+        track = item[2] if len(item) > 2 else "main"
+        tracks.setdefault(track, []).append({"type": kind, "at": at, "status": "confirmed"})
+    data = {
+        "id": edition_id,
+        "series_id": edition_id.rsplit("-", 1)[0],
+        "acronym": edition_id.rsplit("-", 1)[0].upper(),
+        "year": year,
+        "start": start,
+        "end": end,
+        "name": "Test conference",
+        "parent_id": None,
+        "flags": [],
+        "location_raw": "Hanoi, Vietnam",
+        "city": "Hanoi",
+        "country": {"value": "VN", "status": "resolved", "method": "text_country"},
+        "topics": {"value": ["networking"], "status": "resolved", "method": "keyword_rule"},
+        "rank_latest": {"source": "ICORE2026", "rank": None, "match": "none"},
+        "rankings": {},
+        "tracks": [{"id": track, "milestones": items} for track, items in tracks.items()],
+    }
+    data.update(fields)
+    return data
+
+
+def write_public(folder, editions, index_only=(), skip_index=()):
+    """Write index.json and editions/*.json for the given editions."""
+    (folder / "editions").mkdir(parents=True)
+    entries = []
+    for item in list(editions) + list(index_only):
+        if item["id"] in skip_index:
+            continue
+        entries.append({key: item.get(key) for key in
+                        ("id", "series_id", "acronym", "year", "start", "end", "flags", "country", "topics")})
+    (folder / "index.json").write_text(json.dumps({"generated_at": "2026-12-15T00:00:00Z", "editions": entries}))
+    for item in editions:
+        (folder / "editions" / f"{item['id']}.json").write_text(json.dumps(item))
+    return folder
+
+
+@pytest.fixture()
+def config():
+    """Settings of the repository."""
+    return audit.load_config(REPO / "data" / "taxonomy" / "audit.yaml")
+
+
+def ids(report, check):
+    """Ids reported by one check."""
+    return [item["id"] for item in report["checks"][check]["items"]]
+
+
+def test_clean_edition_has_no_findings(tmp_path, config):
+    good = edition("good-2027", milestones=[("abstract", "2027-02-01T23:59:00-12:00"),
+                                            ("submission", "2027-02-08T23:59:00-12:00"),
+                                            ("notification", "2027-04-01T23:59:00-12:00"),
+                                            ("camera_ready", "2027-05-01T23:59:00-12:00")])
+    report = audit.run(write_public(tmp_path, [good]), config, 2026)
+    assert report["errors"] == 0
+    assert report["warnings"] == 0
+    assert all(item["count"] == 0 for item in report["checks"].values())
+    assert report["failed"] is False
+
+
+def test_event_date_checks(tmp_path, config):
+    editions = [
+        edition("backwards-2027", start="2027-06-12", end="2027-06-10"),
+        edition("long-2027", start="2027-06-01", end="2027-08-01"),
+        edition("wrongyear-2027", start="2026-09-01", end="2026-09-03"),
+        edition("december-2027", start="2026-12-30", end="2027-01-02"),
+        edition("january-2026", year=2026, start="2027-01-05", end="2027-01-07"),
+        edition("garbled-2027", start="June 2027", end=None),
+    ]
+    report = audit.run(write_public(tmp_path, editions), config, 2026)
+    assert ids(report, "end_before_start") == ["backwards-2027"]
+    assert ids(report, "event_too_long") == ["long-2027"]
+    assert ids(report, "start_year_mismatch") == ["wrongyear-2027"]
+    assert ids(report, "bad_date") == ["garbled-2027"]
+    assert report["errors"] == 2
+    assert report["failed"] is True
+
+
+def test_deadline_checks(tmp_path, config):
+    editions = [
+        edition("afterend-2027", milestones=[("submission", "2027-07-01T23:59:00-12:00")]),
+        edition("afterstart-2027", milestones=[("submission", "2027-06-11T23:59:00-12:00")]),
+        edition("latenote-2027", milestones=[("submission", "2027-02-01T23:59:00-12:00"),
+                                             ("notification", "2027-06-20T23:59:00-12:00")]),
+        edition("early-2027", milestones=[("submission", "2024-01-01T23:59:00-12:00")]),
+        edition("order-2027", milestones=[("abstract", "2027-03-01T23:59:00-12:00"),
+                                          ("submission", "2027-02-01T23:59:00-12:00")]),
+        edition("track-2027", milestones=[("submission", "2027-06-11T23:59:00-12:00", "late track")]),
+    ]
+    report = audit.run(write_public(tmp_path, editions), config, 2026)
+    assert ids(report, "deadline_after_end") == ["afterend-2027"]
+    assert ids(report, "deadline_after_start") == ["afterstart-2027"]
+    assert ids(report, "notification_after_start") == ["latenote-2027"]
+    assert ids(report, "deadline_too_early") == ["early-2027"]
+    assert ids(report, "milestone_order") == ["order-2027"]
+    assert report["checks"]["milestone_order"]["items"][0]["problem"] == "abstract after submission"
+
+
+def test_flagged_and_hidden_errors_do_not_fail(tmp_path, config):
+    editions = [
+        edition("flagged-2027", flags=["deadline_after_event"],
+                milestones=[("submission", "2027-07-01T23:59:00-12:00")]),
+        edition("hidden-2027", start="2027-06-12", end="2027-06-10", flags=["test_or_mockup"]),
+    ]
+    report = audit.run(write_public(tmp_path, editions), config, 2026)
+    assert report["checks"]["deadline_after_end"]["items"][0]["flagged"] == "deadline_after_event"
+    assert report["checks"]["end_before_start"]["items"][0]["hidden"] is True
+    assert report["errors"] == 0
+    assert report["errors_hidden_or_flagged"] == 2
+    assert report["failed"] is False
+
+
+def test_value_checks(tmp_path, config):
+    editions = [
+        edition("oddrank-2027", rank_latest={"source": "ICORE2026", "rank": "National: India", "match": "acronym"}),
+        edition("goodrank-2027", rank_latest={"source": "ICORE2026", "rank": "A*", "match": "title"}),
+        edition("notopic-2027", topics={"value": [], "status": "unknown", "method": None}),
+        edition("nocountry-2027", country={"value": None, "status": "ambiguous", "method": None}, city=None),
+        edition("nocity-2027", city=None),
+        edition("citystate-2027", city=None, location_raw="Singapore",
+                country={"value": "SG", "status": "resolved", "method": "text_country"}),
+        edition("online-2027", city=None, location_raw="Online, virtual",
+                country={"value": "ONLINE", "status": "resolved", "method": "online"}),
+        edition("noplace-2027", city=None, location_raw=None,
+                country={"value": None, "status": "unknown", "method": None}),
+    ]
+    report = audit.run(write_public(tmp_path, editions), config, 2026)
+    assert ids(report, "rank_not_canonical") == ["oddrank-2027"]
+    assert ids(report, "topics_empty") == ["notopic-2027"]
+    assert ids(report, "country_unresolved") == ["nocountry-2027"]
+    assert ids(report, "city_missing") == ["nocity-2027"]
+
+
+def test_index_mismatch(tmp_path, config):
+    both = edition("both-2027")
+    drifted = edition("drift-2027")
+    lonely = edition("lonely-2027")
+    folder = write_public(tmp_path, [both, drifted], index_only=[lonely])
+    index = json.loads((folder / "index.json").read_text())
+    for entry in index["editions"]:
+        if entry["id"] == "drift-2027":
+            entry["start"] = "2027-06-09"
+    (folder / "index.json").write_text(json.dumps(index))
+    (folder / "editions" / "orphan-2027.json").write_text(json.dumps(edition("orphan-2027")))
+    report = audit.run(folder, config, 2026)
+    problems = {(item["id"], item["problem"]) for item in report["checks"]["index_mismatch"]["items"]}
+    assert problems == {
+        ("lonely-2027", "in index.json but no detail file"),
+        ("orphan-2027", "detail file not in index.json"),
+        ("drift-2027", "start differs"),
+    }
+
+
+def test_duplicates_and_astar(tmp_path, config):
+    astar = {"ICORE2026": {"rank": "A*", "match": "title", "title": "Big"}}
+    editions = [
+        edition("same-2027", start="2027-05-01", end="2027-05-03"),
+        edition("same-1234-2027", acronym="SAME", start="2027-09-01", end="2027-09-03"),
+        edition("twin-2027", start="2027-05-01", end="2027-05-03"),
+        edition("twin-9999-2027", acronym="TWIN", start="2027-05-01", end="2027-05-03"),
+        edition("big-2024", year=2024, start="2024-05-01", end="2024-05-03", rankings=astar),
+        edition("big-2025", year=2025, start="2025-05-01", end="2025-05-03", rankings=astar),
+        edition("fresh-2027", rankings=astar),
+    ]
+    report = audit.run(write_public(tmp_path, editions), config, 2026)
+    duplicates = report["checks"]["possible_duplicate"]["items"]
+    assert [item["editions"] for item in duplicates] == [["same-1234-2027", "same-2027"]]
+    assert report["checks"]["astar_missing_recent"]["items"] == [
+        {"id": "big", "table": "ICORE2026", "latest_year": 2025}]
+
+
+def test_main_writes_report_and_exit_code(tmp_path, monkeypatch):
+    public = write_public(tmp_path / "public", [edition("backwards-2027", start="2027-06-12", end="2027-06-10")])
+    out = tmp_path / "review" / "audit.json"
+    summary = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    config = tmp_path / "audit.yaml"
+    config.write_text("max_errors: 1\n")
+    args = ["--public", str(public), "--out", str(out), "--config", str(config), "--year", "2026"]
+    assert audit.main(args) == 0
+    report = json.loads(out.read_text())
+    assert report["errors"] == 1 and report["max_errors"] == 1
+    assert "## Data audit" in summary.read_text()
+    config.write_text("max_errors: 0\n")
+    assert audit.main(args) == 1
+    first = out.read_text()
+    audit.main(args)
+    assert out.read_text() == first, "same data must give the same file"
+
+
+def test_repository_config_is_complete():
+    config = audit.load_config(REPO / "data" / "taxonomy" / "audit.yaml")
+    assert set(audit.DEFAULTS) <= set(config)
+    assert config["max_errors"] >= 0

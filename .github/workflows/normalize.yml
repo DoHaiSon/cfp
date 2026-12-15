@@ -3,7 +3,8 @@ name: Normalize data
 # Turns data/raw into data/public, the review queue and the quality report.
 # Runs after each data fetch, when raw data, overrides or rules change, and by
 # hand. The review queue is mirrored into a single issue named
-# "Data review queue".
+# "Data review queue". The data audit (docs/AUDIT.md) runs after the
+# normalization, and its report data/review/audit.json is part of the data commit.
 on:
   workflow_run:
     workflows: ["Fetch EDAS", "Fetch rankings"]
@@ -57,6 +58,14 @@ jobs:
         run: python -m pytest pipeline/tests -q
       - name: Normalize
         run: python -m pipeline.normalize
+      # Checks the published data and writes data/review/audit.json, which the
+      # next step commits with the data. A failed audit does not stop the
+      # commit or the site build: the last step fails the run instead, so the
+      # problem shows as a red run without keeping new data off the site.
+      - name: Audit
+        id: audit
+        continue-on-error: true
+        run: python -m pipeline.audit
       - name: Commit outputs
         run: |
           set -euo pipefail
@@ -111,3 +120,8 @@ jobs:
           if [ -f .github/workflows/build-site.yml ]; then
             gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/build-site.yml/dispatches" -f ref="${{ github.event.repository.default_branch }}"
           fi
+      - name: Fail on audit errors
+        if: steps.audit.outcome == 'failure'
+        run: |
+          echo "::error::The data audit found errors, see the step summary and data/review/audit.json"
+          exit 1

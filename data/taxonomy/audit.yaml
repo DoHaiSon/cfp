@@ -1,0 +1,29 @@
+# Settings of the data audit, python -m pipeline.audit (docs/AUDIT.md).
+#
+# The audit reads data/public after every normalization and writes
+# data/review/audit.json. Warnings never fail a run. Errors are data that
+# cannot be true (an event that ends before it starts, a submission deadline
+# after the event ended, an index entry without its detail file). The run
+# fails only when the errors on editions the site shows by default number
+# more than max_errors.
+max_errors: 0
+
+# An event longer than this many days is reported.
+max_event_days: 31
+
+# A deadline more than this many days before the event starts is reported.
+max_deadline_lead_days: 730
+
+# rank_latest.rank values the site knows. Any other value is reported.
+canonical_ranks: [A*, A, B, C, Unranked, National, Regional, Australasian, Journal Published, Multiconference]
+
+# Ranking tables whose A* series should have an edition this year or next.
+astar_tables: [ICORE2026, CORE2023]
+
+# Flags that hide an edition on the site by default (FLAGS_HIDDEN_BY_DEFAULT
+# in web/src/model.js). Errors on such editions are listed but not counted
+# toward max_errors, because nobody sees them.
+hidden_flags: [journal, test_or_mockup, placeholder_deadline, untrusted_domain]
+
+# Examples per check in the printed summary and the step summary.
+examples: 5
