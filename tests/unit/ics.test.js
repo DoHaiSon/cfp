@@ -35,7 +35,7 @@ describe(".ics files", () => {
   });
 
   it("escapes special characters", () => {
-    expect(escapeText("a, b; c\\d\ne")).toBe("a\\, b\; c\\\\d\\ne");
+    expect(escapeText("a, b; c\\d\ne")).toBe("a\\, b\\; c\\\\d\\ne");
   });
 
   it("keeps the same UID across builds", () => {

@@ -1,0 +1,108 @@
+name: Build site
+
+# Checks the data, tests the site on the sample data, builds it from the real
+# data and publishes it to GitHub Pages. Runs when the site changes, when
+# "Normalize data" starts it after the data changed, and by hand.
+on:
+  push:
+    branches: [master]
+    paths:
+      - "web/**"
+      - "scripts/**"
+      - "tests/**"
+      - "schemas/**"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.js"
+      - "playwright.config.js"
+      - ".github/workflows/build-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # SHA-256 repository: actions/checkout cannot fetch it, so plain git.
+      - name: Check out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${{ github.event.repository.default_branch }}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Check data against the schemas
+        run: npm run check:data
+      - name: Data counts
+        run: |
+          node --input-type=module -e '
+          import { existsSync, readFileSync, readdirSync, appendFileSync } from "node:fs";
+          const file = "data/public/index.json";
+          const index = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { editions: [] };
+          const editions = Array.isArray(index.editions) ? index.editions : [];
+          const workshops = editions.filter((edition) => edition.kind === "workshop").length;
+          const details = existsSync("data/public/editions") ? readdirSync("data/public/editions").filter((name) => name.endsWith(".json")).length : 0;
+          const lines = [
+            "## Data",
+            "",
+            "| | Count |",
+            "|---|---|",
+            `| Editions in data/public/index.json | ${editions.length} |`,
+            `| Of which workshops | ${workshops} |`,
+            `| Edition detail files | ${details} |`,
+            `| Generated at | ${index.generated_at || "unknown"} |`,
+            "",
+          ];
+          if (!editions.length) lines.push("No real data yet, the site shows the sample data.", "");
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n"));
+          console.log(lines.join("\n"));
+          '
+      - name: Unit tests
+        run: npx vitest run
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Build with sample data
+        run: node scripts/prepare_data.js --fixtures && npx vite build
+      - name: End to end tests
+        env:
+          CI: "true"
+        run: npx playwright test
+      - name: Upload the Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Build with real data
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
