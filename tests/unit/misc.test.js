@@ -65,10 +65,11 @@ describe("time", () => {
 });
 
 describe("views and places", () => {
-  it("switches to the list on narrow screens", () => {
+  it("keeps the month grid on narrow screens", () => {
     expect(fcViewFor("month", 1200)).toBe("dayGridMonth");
     expect(fcViewFor("week", 1200)).toBe("dayGridWeek");
-    expect(fcViewFor("month", 400)).toBe("listMonth");
+    expect(fcViewFor("month", 400)).toBe("dayGridMonth");
+    expect(fcViewFor("list", 400)).toBe("listMonth");
   });
 
   it("knows continents", () => {
