@@ -3,20 +3,16 @@
 import hashlib
 import re
 import unicodedata
+from functools import lru_cache
+from pathlib import Path
 from urllib.parse import urlparse
 
-# Hosts that many unrelated events share. Matching on them says nothing about
-# whether two records describe the same event.
-SHARED_HOSTS = {
-    "easychair.org", "www.easychair.org", "edas.info", "www.edas.info",
-    "sites.google.com", "www.wikicfp.com", "wikicfp.com", "conferences.ieee.org",
-    "www.ieee.org", "ieee.org", "www.acm.org", "acm.org", "www.springer.com",
-    "openreview.net", "cmt3.research.microsoft.com", "www.conftool.net",
-    "www.conftool.org", "linklings.net", "www.linklings.net", "github.io",
-    "www.researchgate.net", "conference-service.com", "www.conference-service.com",
-    # Challenge platform: one page per challenge, many challenges per event.
-    "synapse.org", "challenges.synapse.org",
-}
+import yaml
+
+# Hosts that many unrelated events share, with where each puts the event in
+# its URLs. Matching on the host alone says nothing about whether two records
+# describe the same event. The list is a taxonomy rule, not code.
+SHARED_HOSTS_FILE = Path(__file__).resolve().parents[2] / "data" / "taxonomy" / "shared_hosts.yaml"
 
 YEAR_RE = re.compile(r"(?<!\d)(19[5-9]\d|20\d\d)(?!\d)")
 SHORT_YEAR_RE = re.compile(r"['’](\d\d)\b")
@@ -159,6 +155,55 @@ def host_of(url):
     return host[4:] if host.startswith("www.") else host
 
 
+@lru_cache(maxsize=None)
+def shared_host_rules(path=SHARED_HOSTS_FILE):
+    """Rules of ``shared_hosts.yaml``, read once.
+
+    Parameters
+    ----------
+    path
+        YAML file, see ``data/taxonomy/shared_hosts.yaml``.
+
+    Returns
+    -------
+    A dict with ``hosts`` (host name to a dict with ``subdomains`` and
+    ``events``, a list of compiled patterns) and ``any_host`` (the patterns
+    tried on every other host).
+    """
+    with open(path, encoding="utf-8") as handle:
+        data = yaml.safe_load(handle) or {}
+    hosts = {}
+    for entry in data.get("hosts") or []:
+        hosts[str(entry["host"]).lower()] = {
+            "subdomains": bool(entry.get("subdomains")),
+            "events": [re.compile(pattern) for pattern in entry.get("events") or []],
+        }
+    any_host = [re.compile(pattern) for pattern in (data.get("any_host") or {}).get("events") or []]
+    return {"hosts": hosts, "any_host": any_host}
+
+
+def shared_host_rule(host):
+    """Rule of the shared host that ``host`` is, or is a subdomain of.
+
+    Parameters
+    ----------
+    host
+        Host name as returned by :func:`host_of`.
+
+    Returns
+    -------
+    The rule dict of :func:`shared_host_rules`, or ``None``.
+    """
+    hosts = shared_host_rules()["hosts"]
+    host = host[4:] if host.startswith("www.") else host
+    if host in hosts:
+        return hosts[host]
+    for name, rule in hosts.items():
+        if rule["subdomains"] and host.endswith("." + name):
+            return rule
+    return None
+
+
 def is_shared_host(host):
     """Whether a host is a platform shared by many unrelated events.
 
@@ -169,13 +214,85 @@ def is_shared_host(host):
 
     Returns
     -------
-    True for submission systems, aggregators and generic hosting.
+    True for conference platforms, submission systems, aggregators and
+    generic hosting listed in ``shared_hosts.yaml``, and for no host.
     """
     if not host:
         return True
-    if host in SHARED_HOSTS or ("www." + host) in SHARED_HOSTS:
-        return True
-    return host.endswith((".easychair.org", ".edas.info", ".synapse.org"))
+    return shared_host_rule(host) is not None
+
+
+def site_of(url):
+    """Event site of a URL: its host and the part of the path naming the event.
+
+    On a host that many events share (:func:`is_shared_host`) the event is
+    in the path: ``https://conf.researchr.org/home/icse-2027`` and
+    ``https://conf.researchr.org/track/icse-2027/icse-2027-research-track``
+    are on the site ``conf.researchr.org/icse-2027``, CHASE's
+    ``/home/chase-2027`` on another. On any other host the site is the host,
+    except a co-located event that the host serves under ``/home/<event>``
+    (``popl27.sigplan.org/home/pepm-2027``).
+
+    Parameters
+    ----------
+    url
+        URL string, with or without a scheme.
+
+    Returns
+    -------
+    The site, or an empty string when the URL names no event's site (no
+    URL, or a shared host's page that names no event).
+    """
+    host = host_of(url)
+    if not host:
+        return ""
+    rule = shared_host_rule(host)
+    text = url.strip()
+    if "://" not in text:
+        text = "http://" + text
+    try:
+        parts = urlparse(text)
+    except ValueError:
+        return "" if rule else host
+    path = (parts.path or "/").lower()
+    if parts.query:
+        path += "?" + parts.query.lower()
+    for pattern in rule["events"] if rule else shared_host_rules()["any_host"]:
+        match = pattern.match(path)
+        groups = [group.strip("/") for group in match.groups() if group and group.strip("/")] if match else []
+        if groups:
+            return host + "/" + "/".join(groups)
+    return "" if rule else host
+
+
+def site_stem(site):
+    """Event site with the year taken out, the same for every edition.
+
+    Parameters
+    ----------
+    site
+        Site as returned by :func:`site_of`.
+
+    Returns
+    -------
+    :func:`host_stem` of the host (the host itself when it is shared), then
+    each path part without its year: ``conf.researchr.org/icse-2027`` gives
+    ``conf.researchr.org/icse``, ``usenix.org/fast25`` gives
+    ``usenix.org/fast``. An empty string for no site.
+    """
+    if not site:
+        return ""
+    host, _, path = site.partition("/")
+    stem = host if is_shared_host(host) else host_stem(host)
+    if not stem:
+        return ""
+    parts = []
+    for part in path.split("/") if path else []:
+        part = YEAR_RE.sub("", part)
+        part = re.sub(r"(?<=[a-z_-])\d{2}$", "", part).strip("-_")
+        if part:
+            parts.append(part)
+    return "/".join([stem] + parts)
 
 
 def series_words(name, acronym_norm=""):

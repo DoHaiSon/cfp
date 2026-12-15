@@ -28,7 +28,7 @@ import yaml
 
 from pipeline.normalize import country as country_mod
 from pipeline.normalize.dedupe import START_WINDOW_DAYS, same_series_name
-from pipeline.normalize.text import host_of, host_stem, normalize_acronym
+from pipeline.normalize.text import normalize_acronym, site_of, site_stem
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -360,7 +360,7 @@ def told_apart(left, right):
     if any(left_titles[table] != right_titles[table] for table in set(left_titles) & set(right_titles)):
         return "ranking"
     acronym = normalize_acronym(left.get("acronym"))
-    stems = {host_stem(host_of(edition.get("homepage"))) for edition in (left, right)}
+    stems = {site_stem(site_of(edition.get("homepage"))) for edition in (left, right)}
     same_site = len(stems) == 1 and "" not in stems
     if not same_site and left.get("name") and right.get("name") and not same_series_name(
             left["name"], right["name"], acronym):

@@ -2,14 +2,21 @@
 
 import re
 from datetime import date
+from functools import lru_cache
+from pathlib import Path
 
+import yaml
 from rapidfuzz import fuzz, process
 
-from .text import fold, host_stem, is_shared_host, normalize_acronym, series_words, short_hash, slugify
+from .text import (YEAR_RE, fold, is_shared_host, normalize_acronym, series_words, short_hash, site_stem,
+                   slugify)
 
 NAME_MATCH = 90
 SERIES_NAME_MATCH = 80
 START_WINDOW_DAYS = 3
+AFFIXES_FILE = Path(__file__).resolve().parents[2] / "data" / "taxonomy" / "acronym_affixes.yaml"
+TRACKS_FILE = Path(__file__).resolve().parents[2] / "data" / "taxonomy" / "tracks.yaml"
+ORDINAL_RE = re.compile(r"\b\d+(?:st|nd|rd|th)\b")
 
 
 class UnionFind:
@@ -103,6 +110,257 @@ def _days_apart(left, right):
     if not left or not right:
         return None
     return abs((date.fromisoformat(left) - date.fromisoformat(right)).days)
+
+
+def site(item):
+    """Event site of a record (:func:`~pipeline.normalize.text.site_of`).
+
+    Parameters
+    ----------
+    item
+        Candidate record.
+
+    Returns
+    -------
+    The site, or an empty string when the record's homepage names no
+    event's site. A record built without ``site`` falls back to its host
+    when that host is not shared.
+    """
+    if "site" in item:
+        return item["site"] or ""
+    host = item.get("host") or ""
+    return "" if is_shared_host(host) else host
+
+
+@lru_cache(maxsize=None)
+def acronym_affixes(path=AFFIXES_FILE):
+    """Prefixes and suffixes of ``acronym_affixes.yaml``, longest first.
+
+    Parameters
+    ----------
+    path
+        YAML file, see ``data/taxonomy/acronym_affixes.yaml``.
+
+    Returns
+    -------
+    A tuple ``(prefixes, suffixes)`` of tuples of normalized words.
+    """
+    with open(path, encoding="utf-8") as handle:
+        data = yaml.safe_load(handle) or {}
+
+    def words(key):
+        found = {normalize_acronym(str(word)) for word in data.get(key) or []} - {""}
+        return tuple(sorted(found, key=lambda word: (-len(word), word)))
+
+    return words("prefixes"), words("suffixes")
+
+
+def acronym_core(acronym_norm):
+    """Normalized acronym without the words sources add to it.
+
+    Parameters
+    ----------
+    acronym_norm
+        Acronym from :func:`~pipeline.normalize.text.normalize_acronym`.
+
+    Returns
+    -------
+    The acronym with the prefixes and suffixes of ``acronym_affixes.yaml``
+    taken off while at least two characters are left: ``SIGKDD`` gives
+    ``KDD``, ``MEREEI`` gives ``MERE``, ``ICSECHASE`` stays as it is.
+    """
+    prefixes, suffixes = acronym_affixes()
+    core = acronym_norm or ""
+    changed = True
+    while changed:
+        changed = False
+        for word in prefixes:
+            if core.startswith(word) and len(core) - len(word) >= 2:
+                core, changed = core[len(word):], True
+                break
+        for word in suffixes:
+            if core.endswith(word) and len(core) - len(word) >= 2:
+                core, changed = core[:-len(word)], True
+                break
+    return core
+
+
+def same_acronym(left, right):
+    """Whether two normalized acronyms name the same event.
+
+    They do when they are equal, also once :func:`acronym_core` took off
+    the words that sources add (``ACMMM`` and ``MM``). ``ICSE`` and
+    ``ICSECHASE`` do not, though one holds the other: CHASE is held with
+    ICSE but is another event. A missing acronym says nothing against.
+
+    Parameters
+    ----------
+    left, right
+        Acronyms from :func:`~pipeline.normalize.text.normalize_acronym`.
+
+    Returns
+    -------
+    A bool.
+    """
+    if not left or not right or left == right:
+        return True
+    return acronym_core(left) == acronym_core(right)
+
+
+def whole_name(name, track=None):
+    """Words of a full name without years, ordinals, numbers and its track.
+
+    Parameters
+    ----------
+    name
+        Full name of an edition or a ranking-table title.
+    track
+        Track the record lists (``track_raw``); its words are taken out of
+        the name, so that "The Web Conference 2027 - Resource Papers" is
+        "the web conference".
+
+    Returns
+    -------
+    The lower-case words joined by single spaces.
+    """
+    text = fold(name)
+    text = YEAR_RE.sub(" ", text)
+    text = ORDINAL_RE.sub(" ", text)
+    text = " ".join(re.findall(r"[a-z]+", text))
+    track = " ".join(re.findall(r"[a-z]+", fold(track))) if track else ""
+    if track and track != "main":
+        text = re.sub(r"(?:^| )" + re.escape(track) + r"(?= |$)", " ", text)
+    return " ".join(text.split())
+
+
+def same_whole_name(left, right):
+    """Whether two records' full names match as a whole, not as a subset.
+
+    Parameters
+    ----------
+    left, right
+        Candidate records.
+
+    Returns
+    -------
+    ``True`` when :func:`whole_name` of both match at ``NAME_MATCH`` or
+    more with ``token_sort_ratio``: "International Conference on Software
+    Engineering" does not match "International Conference on Cooperative
+    and Human Aspects of Software Engineering".
+    """
+    names = [whole_name(item["name"], item.get("track_raw")) for item in (left, right)]
+    return bool(all(names) and fuzz.token_sort_ratio(*names) >= NAME_MATCH)
+
+
+def name_parts(name):
+    """The names a joint event's full name is made of.
+
+    Parameters
+    ----------
+    name
+        Full name of an edition.
+
+    Returns
+    -------
+    The parts of the name between `` & ``, `` / ``, ``;``, `` and the ``
+    and dashes set off by spaces, the whole name first: "International Joint
+    Conference on Natural Language Processing & Asia-Pacific Chapter of the
+    ACL" gives the name and its two halves. "Machine Learning and Soft
+    Computing" is not split.
+    """
+    parts = [name] + re.split(r"\s*(?:&|/|;|\|)\s*|\s+and the\s+|\s+[-\u2013\u2014]+\s+|\s*--\s*", name)
+    return [part for part in dict.fromkeys(part.strip() for part in parts) if part]
+
+
+@lru_cache(maxsize=None)
+def track_rules(path=TRACKS_FILE):
+    """Track name classes of ``tracks.yaml``, read once.
+
+    Parameters
+    ----------
+    path
+        YAML file, see ``data/taxonomy/tracks.yaml``.
+
+    Returns
+    -------
+    A :class:`~pipeline.normalize.tracks.TrackRules`.
+    """
+    from .tracks import TrackRules
+
+    with open(path, encoding="utf-8") as handle:
+        return TrackRules(yaml.safe_load(handle) or {})
+
+
+def _names_title(item, title):
+    """Whether a record's name, or one part of it, is a ranking title.
+
+    A name with a part that ``tracks.yaml`` classes as secondary ("IEEE
+    WCNC | International Workshop on ...") names a workshop or another
+    programme held with the ranked event, not the event.
+    """
+    parts = name_parts(item["name"])
+    if any(track_rules().classify(part) == "secondary" for part in parts[1:]):
+        return False
+    for part in parts:
+        words = whole_name(part, item.get("track_raw"))
+        if words and fuzz.token_sort_ratio(words, title) >= NAME_MATCH:
+            return True
+    return False
+
+
+def ranking_link(left, right, titles):
+    """Whether a ranking table lists one record's name under the other's acronym.
+
+    Parameters
+    ----------
+    left, right
+        Candidate records.
+    titles
+        Ranking-table titles by normalized acronym (:func:`ranking_titles`).
+
+    Returns
+    -------
+    ``True`` when a table gives one record's acronym a title that both
+    records' names give, whole or as one part of a joint event's name
+    (:func:`name_parts`, compared on :func:`whole_name`). "International
+    Joint Conference on Natural Language Processing & Asia-Pacific Chapter
+    of the ACL" (IJCNLP & AACL) gives IJCNLP's title; "International
+    Conference on Cooperative and Human Aspects of Software Engineering"
+    (ICSE-CHASE) does not give ICSE's, nor "International Conference on
+    Machine Learning and Soft Computing" (MLSC) ICML's.
+    """
+    if not left["name"] or not right["name"]:
+        return False
+    for other in (left, right):
+        for title in (titles or {}).get(other["acronym_norm"], ()):
+            title = whole_name(title)
+            if title and _names_title(left, title) and _names_title(right, title):
+                return True
+    return False
+
+
+def one_event(left, right, shared):
+    """Whether two records that share signals may describe one edition.
+
+    Records with the same acronym (:func:`same_acronym`) may. Records with
+    different acronyms describe one edition only when an explicit signal
+    says one is the other: the ``name`` signal, which for them asks for the
+    whole names to match or a ranking-table title that both names give
+    (see :func:`signals`). A shared site and dates are no such signal: ICSE
+    and CHASE share both.
+
+    Parameters
+    ----------
+    left, right
+        Candidate records.
+    shared
+        Output of :func:`signals` for the pair.
+
+    Returns
+    -------
+    A bool.
+    """
+    return same_acronym(left["acronym_norm"], right["acronym_norm"]) or "name" in shared
 
 
 def track_only(item):
@@ -214,8 +472,8 @@ def merge_within_source(candidates):
     several times. Records of one source with different ids are also merged
     when they share the normalized acronym and year and either their names
     match at 90 or more, they start on the same day, or they point to the
-    same event site (a host that is not shared, see
-    :func:`~pipeline.normalize.text.is_shared_host`) and do not start more
+    same event site (:func:`site`: on a shared host the event in the path,
+    see :func:`~pipeline.normalize.text.site_of`) and do not start more
     than ``START_WINDOW_DAYS`` apart. This catches an event listed twice by
     the same source and the tracks of one event (OpenReview's
     ``AIRES/2027/Symposium`` and ``AIRES/2027/Poster_Track``). Two workshops
@@ -252,7 +510,7 @@ def merge_within_source(candidates):
                     same_start = a["start"] and a["start"] == b["start"]
                     names = fuzz.token_set_ratio(fold(a["name"]), fold(b["name"])) if a["name"] and b["name"] else 0
                     apart = _days_apart(a["start"], b["start"])
-                    same_site = (a["host"] and a["host"] == b["host"] and not is_shared_host(a["host"])
+                    same_site = (site(a) and site(a) == site(b)
                                  and (apart is None or apart <= START_WINDOW_DAYS))
                     if same_start or names >= NAME_MATCH or same_site:
                         finder.union(left, right)
@@ -277,7 +535,7 @@ def unrelated_acronyms(left, right):
     return bool(left and right and left not in right and right not in left)
 
 
-def signals(left, right):
+def signals(left, right, titles=None):
     """Which of the four matching signals two records share.
 
     Parameters
@@ -286,44 +544,73 @@ def signals(left, right):
         Representative candidate of the first group.
     right
         Representative candidate of the second group.
+    titles
+        Ranking-table titles by normalized acronym (:func:`ranking_titles`).
 
     Returns
     -------
     A list of signal names among ``acronym_year``, ``host``, ``start`` and
     ``name``. Records whose years are both known and differ share nothing.
+    ``host`` is a shared event site (:func:`site`), so two events on one
+    conference platform (``conf.researchr.org/home/icse-2027`` and
+    ``/home/chase-2027``) do not share it.
     """
     if left["year"] and right["year"] and left["year"] != right["year"]:
         return []
     found = []
     if left["acronym_norm"] and left["acronym_norm"] == right["acronym_norm"] and left["year"] == right["year"]:
         found.append("acronym_year")
-    if left["host"] and left["host"] == right["host"] and not is_shared_host(left["host"]):
+    if site(left) and site(left) == site(right):
         found.append("host")
     apart = _days_apart(left["start"], right["start"])
     if apart is not None and apart <= START_WINDOW_DAYS:
         found.append("start")
     if left["name"] and right["name"]:
         # token_set_ratio scores 100 when one name's words are a subset of the
-        # other's, so "International Conference on Machine Learning" would match
-        # "... Conference on Machine Learning and Soft Computing". When the two
-        # records give unrelated acronyms (neither holds the other, as KDD and
-        # SIGKDD or IJCNLP and IJCNLP-AACL do), ask for the whole names to
-        # match.
-        scorer = fuzz.token_set_ratio
-        if unrelated_acronyms(left["acronym_norm"], right["acronym_norm"]):
-            scorer = fuzz.token_sort_ratio
-        if scorer(fold(left["name"]), fold(right["name"])) >= NAME_MATCH:
+        # other's, so "International Conference on Software Engineering" would
+        # match "... on Cooperative and Human Aspects of Software Engineering"
+        # (ICSE and CHASE). When the two records give acronyms that do not
+        # name the same event (see same_acronym), ask for the whole names to
+        # match, or for both to give the title that a ranking table lists
+        # under one of the acronyms.
+        if same_acronym(left["acronym_norm"], right["acronym_norm"]):
+            match = fuzz.token_set_ratio(fold(left["name"]), fold(right["name"])) >= NAME_MATCH
+        else:
+            match = same_whole_name(left, right) or ranking_link(left, right, titles)
+        if match:
             found.append("name")
     return found
 
 
-def merge_across_sources(groups, same_pairs=(), different_pairs=()):
+def ranking_titles(tables):
+    """Titles that ranking tables give each normalized acronym.
+
+    Parameters
+    ----------
+    tables
+        Output of :func:`~pipeline.normalize.ranking.load_tables`, or ``None``.
+
+    Returns
+    -------
+    A dict from normalized acronym to a sorted list of titles.
+    """
+    found = {}
+    for rows in (tables or {}).values():
+        for row in rows:
+            if row.get("acronym_norm") and row.get("title"):
+                found.setdefault(row["acronym_norm"], set()).add(row["title"])
+    return {acronym: sorted(values) for acronym, values in found.items()}
+
+
+def merge_across_sources(groups, same_pairs=(), different_pairs=(), titles=None):
     """Merge groups from different sources that describe the same edition.
 
     Two groups are merged when they share at least two of the four signals of
-    section 4.2. A pair that shares exactly one signal other than the start
-    date is reported as a possible duplicate. A shared start date alone is not
-    reported, because many unrelated events start on the same day.
+    section 4.2 and, when their acronyms differ, an explicit signal says they
+    are one event (:func:`one_event`). A pair that shares exactly one signal
+    other than the start date is reported as a possible duplicate. A shared
+    start date alone is not reported, because many unrelated events start on
+    the same day.
 
     Parameters
     ----------
@@ -333,6 +620,8 @@ def merge_across_sources(groups, same_pairs=(), different_pairs=()):
         Pairs of source refs that a reviewer marked as the same edition.
     different_pairs
         Pairs of source refs that a reviewer marked as different editions.
+    titles
+        Ranking-table titles by normalized acronym (:func:`ranking_titles`).
 
     Returns
     -------
@@ -352,8 +641,8 @@ def merge_across_sources(groups, same_pairs=(), different_pairs=()):
     for index, head in enumerate(heads):
         if head["acronym_norm"]:
             buckets.setdefault(("acr", head["acronym_norm"], head["year"]), []).append(index)
-        if head["host"] and not is_shared_host(head["host"]):
-            buckets.setdefault(("host", head["host"]), []).append(index)
+        if site(head):
+            buckets.setdefault(("host", site(head)), []).append(index)
     for bucket in buckets.values():
         for position, left in enumerate(bucket):
             for right in bucket[position + 1:]:
@@ -378,8 +667,8 @@ def merge_across_sources(groups, same_pairs=(), different_pairs=()):
             continue
         if frozenset((left, right)) in blocked:
             continue
-        shared = signals(heads[left], heads[right])
-        if len(shared) >= 2:
+        shared = signals(heads[left], heads[right], titles)
+        if len(shared) >= 2 and one_event(heads[left], heads[right], shared):
             finder.union(left, right)
         elif len(shared) == 1 and shared[0] != "start":
             possible.append({"refs": [refs_of[left], refs_of[right]], "signal": shared[0],
@@ -630,9 +919,10 @@ def assign_series(clusters, tables=None, sources=None):
 
     Clusters with the same normalized acronym are one series when their
     names match on their distinctive words (:func:`same_series_name`) or
-    their event sites are the same once the year is taken out of the host
-    (:func:`~pipeline.normalize.text.host_stem`: ``www2025.thewebconf.org``
-    and ``www2026.thewebconf.org``). A cluster whose name has no distinctive
+    their event sites are the same once the year is taken out
+    (:func:`~pipeline.normalize.text.site_stem`: ``www2025.thewebconf.org``
+    and ``www2026.thewebconf.org``, ``conf.researchr.org/home/icse-2026``
+    and ``/home/icse-2027``). A cluster whose name has no distinctive
     words ("Interspeech") and no shared site joins the series that keeps the
     plain acronym.
 
@@ -669,7 +959,7 @@ def assign_series(clusters, tables=None, sources=None):
         indexes = sorted(indexes, key=lambda item: (heads[item]["year"] or 0, heads[item]["ref"]))
         names = {index: representative(clusters[index])["name"] for index in indexes}
         words = {index: series_words(names[index], acronym) for index in indexes}
-        stems = {index: {host_stem(item["host"]) for item in clusters[index]} - {""} for index in indexes}
+        stems = {index: {site_stem(site(item)) for item in clusters[index]} - {""} for index in indexes}
         finder = UnionFind(len(indexes))
         for position, left in enumerate(indexes):
             for offset, right in enumerate(indexes[position + 1:], start=position + 1):
