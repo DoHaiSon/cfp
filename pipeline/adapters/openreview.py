@@ -502,6 +502,14 @@ def build_record(venue_id, group, invitation, full_invitation, fetched_at, open_
     if start and deadline_days and re.match(r"\d{4}-\d\d-\d\d", str(start)) and str(start)[:10] < deadline_days[0]:
         start_reported, start = start, None
 
+    # The year in the venue id is the year the group was made, which can be
+    # the year before the event (SPELLL.org/2026/Tutorial runs in 2027). The
+    # year the event's own dates agree on wins.
+    id_year = year
+    dated = dated_year(start, when, deadline_days, year)
+    if dated and year and dated != year:
+        year = dated
+
     homepage = clean_text(content_value(content, "website"))
     if homepage and not re.match(r"https?://", homepage, re.I):
         homepage = "https://" + homepage if re.match(r"[\w-]+(\.[\w-]+)+(/|$)", homepage) else None
@@ -525,6 +533,8 @@ def build_record(venue_id, group, invitation, full_invitation, fetched_at, open_
     }
     if start_reported:
         extra["start_date_before_deadline"] = start_reported
+    if id_year != year:
+        extra["year_in_venue_id"] = id_year
     return raw_record(
         SOURCE, venue_id, fetched_at,
         source_url=f"{SITE}/group?id={urllib.parse.quote(venue_id, safe='/')}",
@@ -542,6 +552,44 @@ def build_record(venue_id, group, invitation, full_invitation, fetched_at, open_
         extra=extra,
         original=original,
     )
+
+
+def dated_year(start, when, deadline_days, id_year=None):
+    """Year of an event according to its own dates, or ``None``.
+
+    Parameters
+    ----------
+    start
+        Start date, ISO when known.
+    when
+        Date range text.
+    deadline_days
+        Sorted ISO days of its submission and abstract deadlines.
+    id_year
+        Year in the venue id.
+
+    Returns
+    -------
+    The start's year; else the last year the date text names; else the year
+    of the last deadline when that is later than ``id_year``, since an
+    event is not held before its deadlines (a deadline in the year before
+    the event is normal and says nothing).
+    """
+    match = re.match(r"((?:19|20)\d\d)-(\d\d)", str(start or ""))
+    if match:
+        found = int(match.group(1))
+        # An edition may start in the December before its year.
+        if id_year is not None and found == id_year - 1 and match.group(2) == "12":
+            return id_year
+        return found
+    years = re.findall(r"(?<!\d)((?:19|20)\d\d)(?!\d)", str(when or ""))
+    if years:
+        return int(years[-1])
+    if deadline_days:
+        found = re.match(r"((?:19|20)\d\d)", deadline_days[-1])
+        if found and (id_year is None or int(found.group(1)) > id_year):
+            return int(found.group(1))
+    return None
 
 
 def venue_from_invitation(invitation):

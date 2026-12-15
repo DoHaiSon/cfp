@@ -45,9 +45,12 @@ jobs:
       - name: Check coverage
         id: check
         run: |
-          set -uo pipefail
-          python -m pipeline.coverage --min-share 0.5 | tee coverage.log
-          echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          # The step shell runs with -e: keep a failing exit code instead of
+          # stopping, so the report is still written and committed below.
+          status=0
+          python -m pipeline.coverage --min-share 0.5 > coverage.log || status=$?
+          cat coverage.log
+          echo "status=${status}" >> "$GITHUB_OUTPUT"
           cat data/review/series_coverage.md >> "$GITHUB_STEP_SUMMARY"
       - name: Commit the report
         run: |

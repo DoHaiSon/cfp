@@ -75,6 +75,7 @@ START_DATE_RE = re.compile(r'<span[^>]*property="v:startDate"[^>]*content="(?P<i
 STRUCK_RE = re.compile(
     r"<(?P<tag>s|strike|del)\b[^>]*>(?P<a>.*?)</(?P=tag)>|<span[^>]*line-through[^>]*>(?P<b>.*?)</span>", re.S | re.I)
 RSS_DESCRIPTION_RE = re.compile(r"^(?P<name>.*?)\s*\[(?P<where>[^\]]*)\]\s*\[(?P<when>[^\]]*)\]\s*$", re.S)
+MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 YEAR_TAIL_RE = re.compile(r"(?:[\s'’-]*((?:19|20)\d\d))+\s*$")
 
 
@@ -453,7 +454,12 @@ def dates_fit_year(year, start=None, when=None):
         years = re.findall(r"(?<!\d)((?:19|20)\d\d)(?!\d)", str(when or ""))
         if not years:
             return True
-        found, month = int(years[0]), 12 if int(years[0]) == year - 1 else 1
+        found = int(years[0])
+        # The month written before the first year ("Feb 27, 2026"); without
+        # one, a date of the year before is not taken as a December date.
+        named = re.search(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(?:\d{1,2}(?:st|nd|rd|th)?,?\s+)?"
+                          + years[0], str(when), re.I)
+        month = MONTHS.index(named.group(1).lower()) + 1 if named else 0
     return found == year or (found == year - 1 and month == 12)
 
 

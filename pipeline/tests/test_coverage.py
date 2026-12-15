@@ -1,5 +1,6 @@
 """Tests of the series coverage check and of the official reader of missing series."""
 
+import re
 from datetime import date
 
 from pipeline import coverage
@@ -47,14 +48,19 @@ def test_ranked_takes_the_newest_letter(tmp_path):
     (tmp_path / "ICORE2026.csv").write_text(
         '1,"IEEE International Conference on Acoustics, Speech and Signal Processing",ICASSP,ICORE2026,Multiconference,Yes,4603,,\n'
         "2,Conference on Neural Information Processing Systems,NeurIPS,ICORE2026,A*,Yes,4611,,\n"
-        "3,Some Workshop,SW,ICORE2026,C,Yes,4602,,\n", encoding="utf-8")
+        "3,Some Workshop,SW,ICORE2026,C,Yes,4602,,\n"
+        "4,Regional Conference,RC,ICORE2026,National: China,Yes,4602,,\n", encoding="utf-8")
     (tmp_path / "CORE2023.csv").write_text(
         '1,"IEEE International Conference on Acoustics, Speech and Signal Processing",ICASSP,CORE2023,A,Yes,4603,,\n'
-        "9,Dropped Conference,DC,CORE2023,A*,Yes,4602,,\n", encoding="utf-8")
+        "9,Dropped Conference,DC,CORE2023,A*,Yes,4602,,\n"
+        "4,Regional Conference,RC,CORE2023,A,Yes,4602,,\n", encoding="utf-8")
+    (tmp_path / "MSAR2014.csv").write_text("1,Other,SW,MSAR2014,A*,Yes,4602,,\n", encoding="utf-8")
     ranked = coverage.load_ranked(tmp_path)
     assert ranked["neurips"]["rank"] == "A*" and ranked["neurips"]["field"] == "machine-learning"
     assert ranked["icassp"]["rank"] == "A" and ranked["icassp"]["table"] == "CORE2023"
-    assert "sw" not in ranked and "dc" not in ranked
+    assert ranked["icassp"]["field"] == coverage.FOR_FIELDS["4603"]
+    # National is a verdict, a non-CORE table is not read, a dropped series stays out.
+    assert "sw" not in ranked and "dc" not in ranked and "rc" not in ranked
 
 
 def test_reference_list_is_well_formed():
@@ -70,6 +76,12 @@ def test_reference_list_is_well_formed():
                 assert entry[key].startswith("https://"), entry["acronym"]
         if entry.get("url_template"):
             assert "{year}" in entry["url_template"] or "{yy}" in entry["url_template"], entry["acronym"]
+        # Nothing pinned to one year: it would point at a past edition next year.
+        assert not entry.get("edition_url"), entry["acronym"]
+        fixed = (entry.get("homepage") or "") + (entry.get("url_template") or "").replace("{year}", "").replace("{yy}", "")
+        assert not re.search(r"(?<!\d)20[2-3]\d(?!\d)", fixed), entry["acronym"]
+        for alias in entry.get("aliases") or []:
+            assert not re.search(r"(?<!\d)20[2-3]\d(?!\d)", alias), entry["acronym"]
 
 
 def test_run_writes_the_report(tmp_path):

@@ -295,3 +295,49 @@ def test_city_tail_drops_leading_words():
     assert city_tail("We look forward to welcoming the community to Ho Chi Minh City") == "Ho Chi Minh City"
     assert city_tail("Da Nang City") == "Da Nang City"
     assert city_tail("VinUniversity") == "VinUniversity"
+
+
+def test_series_leave_part_of_the_cap_for_gap_filling():
+    series = [{"slug": "s%d" % index, "acronym": "S%d" % index, "name": "S", "kind": "national",
+               "homepage": "https://s%d.example.vn/" % index} for index in range(20)]
+    editions = [{"id": "b-2027", "acronym": "B", "year": 2027, "start": None, "homepage": "https://b.example.org/",
+                 "milestones": []}]
+    client = FakeClient({})
+    official.run(client, date(2026, 12, 15), editions, series, "2026-12-15T04:07:00Z", max_requests=10,
+                 log=lambda line: None, reference_share=0.6)
+    visited = [url for url, _ in client.log]
+    assert any(url.startswith("https://b.example.org/") for url in visited)
+    assert len([url for url in visited if ".example.vn" in url]) <= 6
+
+
+def test_reference_slug_is_the_acronym():
+    targets = official.reference_targets(
+        [{"acronym": "NDSS", "name": "Network and Distributed System Security Symposium", "field": "security",
+          "aliases": ["ISOC NDSS"], "homepage": "https://www.ndss-symposium.org/"}], [], date(2026, 12, 15))
+    assert targets[0]["series"]["slug"] == "ndss"
+
+
+def test_series_page_leads_to_the_edition_site():
+    links = [("/esorics/past", "Past editions"), ("https://www.esorics2026.org/", "ESORICS 2026"),
+             ("https://www.esorics2027.org", "ESORICS 2027 will be held in Vienna")]
+    assert official.edition_link("https://conf.laas.fr/esorics", links, "ESORICS", 2027) == "https://www.esorics2027.org"
+    assert official.edition_link("https://ieee-icnp.org/", [("https://icnp27.cs.ucr.edu/", "IEEE ICNP")],
+                                 "ICNP", 2027) == "https://icnp27.cs.ucr.edu/"
+    assert official.edition_link("https://ieee-icnp.org/", [("https://icnp26.cs.ucr.edu/", "")], "ICNP", 2027) is None
+
+
+def test_reference_homepage_follows_the_edition_site():
+    series_page = ('<html><body><h1>ESORICS</h1><p>ESORICS 2027 will be held in Vienna, Austria.</p>'
+                   '<a href="https://www.esorics2027.org/">ESORICS 2027</a></body></html>')
+    edition_site = ('<html><body><h1>ESORICS 2027</h1><h2>Important Dates</h2><ul>'
+                    '<li>Paper submission deadline: April 10, 2027</li>'
+                    '<li>Notification: June 20, 2027</li></ul></body></html>')
+    client = FakeClient({"https://conf.laas.fr/esorics": (200, series_page),
+                         "https://www.esorics2027.org/": (200, edition_site)})
+    reference = [{"acronym": "ESORICS", "name": "European Symposium on Research in Computer Security",
+                  "field": "security", "homepage": "https://conf.laas.fr/esorics"}]
+    records, _ = official.run(client, date(2026, 12, 15), [], [], "2026-12-15T04:07:00Z", max_requests=20,
+                              log=lambda line: None, reference=reference)
+    assert len(records) == 1
+    assert records[0]["year"] == 2027 and records[0]["homepage"] == "https://www.esorics2027.org/"
+    assert any(m["type"] == "submission" for m in records[0]["milestones"])

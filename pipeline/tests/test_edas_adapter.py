@@ -1,5 +1,7 @@
 """Tests of the EDAS RSS adapter on descriptions copied from the real feed."""
 
+from datetime import date
+
 from pipeline.adapters import edas_rss
 
 
@@ -27,7 +29,7 @@ def test_single_deadline_and_home_page():
     assert parsed["when"] == "December 20-22, 2026"
     assert parsed["homepage"] == "https://ispr2026.sciencesconf.org/"
     assert [(m["type"], m["track"], m["at"]) for m in parsed["milestones"]] == [
-        ("submission", "main", "December 20, 2026")]
+        ("abstract", "main", "December 20, 2026")]
 
 
 def test_track_deadlines_and_day_first_dates():
@@ -64,4 +66,13 @@ def test_rss_1_0_document():
     assert record["source_id"] == "36063"
     assert (record["acronym"], record["year"]) == ("ACICST", 2027)
     assert record["homepage"] == "https://acicst.example/"
-    assert record["milestones"][0]["type"] == "submission"
+    assert record["milestones"][0]["type"] == "abstract"
+
+
+def test_placeholder_deadlines_are_dropped():
+    parsed = edas_rss.parse_description(
+        "The Example Conference 2027 takes place in Hanoi, Vietnam June 1-3, 2027. Papers can be registered until "
+        "December 31, 2037.")
+    assert parsed["milestones"] == []
+    assert edas_rss.placeholder_date("Dec 31, 2037", date(2026, 12, 15))
+    assert not edas_rss.placeholder_date("Mar 1, 2027", date(2026, 12, 15))

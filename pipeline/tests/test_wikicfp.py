@@ -272,6 +272,10 @@ def test_dates_of_another_year_are_dropped():
     assert not wikicfp.dates_fit_year(2027, start="2022-02-27")
     assert not wikicfp.dates_fit_year(2027, when="Feb 27, 2022 - Feb 28, 2022")
     assert wikicfp.dates_fit_year(2027, when="N/A")
+    assert not wikicfp.dates_fit_year(2027, when="Feb 2026")
+    assert not wikicfp.dates_fit_year(2027, when="Feb 27, 2026 - Mar 1, 2026")
+    assert wikicfp.dates_fit_year(2027, when="Dec 30, 2026 - Jan 2, 2027")
+    assert not wikicfp.dates_fit_year(2027, when="2026")
     assert wikicfp.dates_fit_year(None, start="2022-02-27")
     record = wikicfp.record_from_listing("1", {"title": "FCST 2027", "when": "Feb 27, 2022 - Feb 28, 2022"},
                                          "2026-12-15T00:00:00Z")

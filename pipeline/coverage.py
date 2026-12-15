@@ -36,8 +36,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE_FILE = ROOT / "pipeline" / "adapters" / "config" / "reference_series.yaml"
+SOURCES_FILE = ROOT / "data" / "taxonomy" / "ranking_sources.yaml"
 LETTERS = ("A*", "A")
-LETTER_RANKS = ("A*", "A", "B", "C")
 LIST_LIMIT = 60
 BETWEEN_DAYS = 330
 STATUSES = ("covered", "between", "stale", "missing")
@@ -109,25 +109,35 @@ def load_hand_list(path=REFERENCE_FILE):
     return yaml.safe_load(path.read_text(encoding="utf-8")) or []
 
 
-def load_ranked(folder):
+def load_ranked(folder, sources_file=SOURCES_FILE):
     """A* and A conferences of the current CORE/ICORE table.
 
-    The newest table decides which series are in. A series that it lists
-    without a letter (Multiconference, National) takes the letter of the
-    newest older table that has one; series dropped from the newest table are
-    left out.
+    The CORE family tables marked ``latest`` in
+    ``data/taxonomy/ranking_sources.yaml`` are read newest first, as
+    ``pipeline.normalize.ranking.latest_rank`` reads them. The newest table
+    present decides which series are in, and gives their field. A series that
+    it lists without a verdict (Multiconference, TBR, Merged) takes the
+    verdict of the newest older table that has one; a verdict such as
+    National or Unranked counts and keeps the series out. Series dropped
+    from the newest table are left out.
 
     Parameters
     ----------
     folder
         ``data/raw/rankings``.
+    sources_file
+        ``ranking_sources.yaml``.
 
     Returns
     -------
     A dict from normalized acronym to ``{acronym, name, rank, table, field}``.
     """
-    folder = Path(folder)
-    tables = sorted(folder.glob("ICORE*.csv"), reverse=True) + sorted(folder.glob("CORE*.csv"), reverse=True)
+    from pipeline.normalize.ranking import is_verdict, normalize_rank
+
+    sources = yaml.safe_load(Path(sources_file).read_text(encoding="utf-8")) or []
+    tables = [Path(folder) / f"{source['id']}.csv" for source in sources
+              if source.get("family") == "CORE" and source.get("latest")]
+    tables = [table for table in tables if table.exists()]
     if not tables:
         return {}
     ranked, pending = {}, {}
@@ -141,16 +151,18 @@ def load_ranked(folder):
                     continue
                 if position > 0 and key not in pending:
                     continue
-                rank = row[4].strip()
-                field = FOR_FIELDS.get(row[6].strip()[:4]) or FOR_FIELDS.get(row[6].strip()) or "applied-computing"
-                if position == 0 and rank not in LETTER_RANKS:
-                    pending[key] = field
+                rank = normalize_rank(row[4].strip())
+                if position == 0:
+                    field = FOR_FIELDS.get(row[6].strip()[:4]) or FOR_FIELDS.get(row[6].strip()) or "applied-computing"
+                    if not is_verdict(rank):
+                        pending[key] = field
+                        continue
+                elif not is_verdict(rank):
                     continue
-                if rank not in LETTER_RANKS:
-                    continue
-                pending.pop(key, None)
+                else:
+                    field = pending.pop(key)
                 ranked[key] = {"acronym": row[2].strip(), "name": row[1].strip(), "rank": rank,
-                               "table": table.stem, "field": pending.get(key, field) if position else field}
+                               "table": table.stem, "field": field}
     return {key: row for key, row in ranked.items() if row["rank"] in LETTERS}
 
 

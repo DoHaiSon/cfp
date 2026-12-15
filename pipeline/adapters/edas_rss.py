@@ -137,6 +137,25 @@ def deadline(milestone_type, label, at, track="main"):
             "timezone": None, "status": None, "previous": []}
 
 
+def placeholder_date(at, today=None):
+    """Whether a deadline is a far-future placeholder, such as EDAS' Dec 31, 2037.
+
+    Parameters
+    ----------
+    at
+        Date text.
+    today
+        Current date, defaults to the UTC date.
+
+    Returns
+    -------
+    True when the text names a year more than five years ahead.
+    """
+    today = today or datetime.now(timezone.utc).date()
+    years = [int(year) for year in re.findall(r"(?<!\d)((?:19|20)\d\d)(?!\d)", at or "")]
+    return any(year > today.year + 5 for year in years)
+
+
 def parse_description(description):
     """Read name, place, dates, deadlines and home page from a description.
 
@@ -175,13 +194,16 @@ def parse_description(description):
         result["name"] = first_sentence.strip(" .") or None
     registered = REGISTER_RE.search(rest)
     if registered:
-        result["milestones"].append(deadline("submission", "Papers can be registered until", registered.group("date")))
+        # Registering a paper in EDAS (title, authors, abstract) comes before
+        # the full paper is due, so it is an abstract deadline.
+        result["milestones"].append(deadline("abstract", "Papers can be registered until", registered.group("date")))
     tracks = TRACKS_RE.search(rest)
     if tracks:
         result["milestones"].append(deadline("submission", "First track registration closes", tracks.group("first"), "earliest track"))
         result["milestones"].append(deadline("submission", "Last track registration closes", tracks.group("last"), "latest track"))
     for other in DEADLINE_RE.finditer(rest):
         result["milestones"].append(deadline(None, other.group("label").strip(), other.group("date")))
+    result["milestones"] = [item for item in result["milestones"] if not placeholder_date(item["at"])]
     homepage = HOMEPAGE_RE.search(rest + " ")
     if homepage:
         result["homepage"] = homepage.group("url")
