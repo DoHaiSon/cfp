@@ -66,10 +66,40 @@ def test_expected_editions(fixture_run):
     assert editions["wcnc-2027"]["country"] == {"value": "US", "status": "resolved", "method": "override"}
     assert editions["euspico-2027"]["country"]["status"] == "ambiguous"
     assert "journal" in editions["jsacsi-2027"]["flags"]
-    assert "placeholder_deadline" in editions["place-2027"]["flags"]
+    # A placeholder deadline drops that milestone, not the edition.
+    assert editions["place-2027"]["flags"] == []
+    assert editions["place-2027"]["start"] == "2027-05-05"
     assert "test_or_mockup" in editions["iwsc-2027"]["flags"]
     assert editions["wsa-2027"]["parent_id"] == "icassp-2027"
     assert editions["spcom-2027"]["acronym"] == "SPCOM"
+
+
+def test_placeholder_milestone_dropped(fixture_run):
+    detail = fixture_run["editions"]["place-2027"]
+    assert detail["milestones"] == [] and detail["tracks"] == []
+    assert detail["provenance"]["milestones_dropped"] == [
+        {"at": "2037-12-31T23:59:00-12:00", "reason": "placeholder", "refs": ["edas:105"], "sources": ["edas"],
+         "track": "main", "type": "submission"}]
+    entries = [entry for entry in fixture_run["queue"]["items"] if entry["kind"] == "milestone_dropped"]
+    assert [entry["edition_id"] for entry in entries] == ["place-2027"]
+    assert entries[0]["id"] in detail["review"]
+    assert fixture_run["editions"]["icassp-2027"]["provenance"]["milestones_dropped"] == []
+
+
+def test_placeholder_kept_out_of_history(fixture_root):
+    """A source that replaces a placeholder with a real date shows no change."""
+    from pipeline.normalize import build
+    record = {"schema": "cfp.raw/1", "source": "edas", "source_id": "105", "fetched_at": "2026-12-08T00:00:00Z",
+              "title": "PLACE 2027", "acronym": "PLACE", "year": 2027, "name": "Placeholder Conference on Systems",
+              "location": "Hanoi, Vietnam", "when": "May 5-7, 2027",
+              "milestones": [{"label": "Paper submission", "at": "2027-01-20"}]}
+    with (fixture_root / "data" / "raw" / "edas" / "2026-12-08.jsonl").open("a", encoding="utf-8") as handle:
+        handle.write("\n" + json.dumps(record) + "\n")
+    result = build.run(fixture_root, generated_at="2026-12-15T00:00:00Z")
+    detail = result["editions"]["place-2027"]
+    submission = detail["tracks"][0]["milestones"][0]
+    assert submission["at"].startswith("2027-01-20") and submission["history"] == []
+    assert detail["provenance"]["milestones_dropped"][0]["at"] == "2037-12-31T23:59:00-12:00"
 
 
 def test_extension_history_in_detail(fixture_run):

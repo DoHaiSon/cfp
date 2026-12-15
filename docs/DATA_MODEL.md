@@ -112,10 +112,13 @@ plan section 3.1: `series_id`, `name`, `kind`, `parent_id`, `country`,
   `Journal Published`; `Multiconference` (also `Multi-conference`). Labels of
   other schemes, such as Qualis `A1` or CORE 2008 `L`, are kept as written.
 - `flags` marks suspicious editions without hiding data: `journal`,
-  `test_or_mockup`, `placeholder_deadline`, `deadline_after_event`,
+  `test_or_mockup`, `deadline_after_event`,
   `event_dates_dropped` (every event date the sources gave was implausible
   for the edition year, so `start` and `end` are `null`) and
-  `untrusted_domain`.
+  `untrusted_domain`. `placeholder_deadline` is still allowed by the schemas
+  so older data validates, but normalization no longer sets it: a
+  placeholder date drops only that milestone (see `provenance` below), so
+  the edition stays visible with its real dates.
 - `topics.value` holds ids from `data/taxonomy/topics.yaml`. `topics.method`
   says which rule set them, the first that gives a topic in this order:
   `override` (reviewer), `ranking_for` (Field of Research codes of the
@@ -137,6 +140,21 @@ Loaded when the detail panel opens. Everything in the index entry plus:
 
 - `tracks`: every track with every milestone, each with `label` (source
   wording), `status`, `time_assumed`, `zone_assumed`, `sources` and `history`.
+  Track names that differ only in spelling across sources are one track
+  (`industry` and `Industry Track`, `system-demonstrations` and
+  `System Demonstration`): case, separators, the word "track" and a plural
+  "s" are ignored. One record gives at most one date per track and type:
+  when it lists several (a paper deadline beside supplementary-material,
+  withdrawal or workshop-proposal deadlines, a rebuttal period's start and
+  end, rounds not split into tracks), the one whose label says extended is
+  kept, else one whose label does not name such a side item, else one whose
+  label itself reads as that type, else the earliest. Such a record's date yields to another source that gives a
+  single date (ai-deadlines lists every SIGGRAPH program as a submission,
+  ccfddl only the papers'), and the dates of one record are never read as
+  changes: a stored change between two dates that the same source's current
+  records still both list for that type of milestone (or as `other`), the
+  old one not shown as replaced, is dropped from `history`. Labels with
+  "supplement" or "withdraw" are `other`, never `submission`.
 - `history`: list of `{kind, old, new, detected_at, source}`, plus
   `reported_by_source: true` when the source itself listed the old date. `kind` is
   `extended` (same source, later date), `moved_earlier`, `changed`,
@@ -154,6 +172,13 @@ Loaded when the detail panel opens. Everything in the index entry plus:
   `override`), `lone` (the source gave one date and no end), and
   `rejected`, every implausible reading with its `ref`, dates and `reason`
   (`end_before_start`, `too_long`, `wrong_year`, `unreadable`).
+  `provenance.milestones_dropped` lists milestone dates left out as
+  placeholders, each `{track, type, at, reason, refs, sources}` with
+  `reason: placeholder`: a date four years or more after both the edition
+  year and the year the source was read (`2037-12-31` on EDAS, for example;
+  `PLACEHOLDER_LEAD_YEARS` in `pipeline/normalize/flags.py`). Such a date
+  never reaches `tracks` or `history`, and does not set
+  `deadline_after_event`. A track left with no milestone is left out.
   `provenance.topics.field_of_research` is `{source, codes}`, the ranking table and FoR codes
   used for the topics, or `null` when the series has no matched row with codes.
 - `review`: ids of open review queue entries for this edition.
@@ -189,7 +214,8 @@ Vietnamese labels from `data/taxonomy/topics.yaml`. Country names come from
 
 - `data/review/queue.json`: every `unknown`, `ambiguous` and
   `possible_duplicate` value, editions whose event dates were all dropped
-  (`event_dates_dropped`), plus records that could not be parsed. Each
+  (`event_dates_dropped`), editions with placeholder milestone dates left out
+  (`milestone_dropped`), plus records that could not be parsed. Each
   entry has a stable `id`, `kind`, `summary`, `override_yaml` (a block to
   paste into `data/overrides/`), suggestions and `new` (not in the last run).
 - `data/review/quality.md`: the metrics of plan section 4.8.

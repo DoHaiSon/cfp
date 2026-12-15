@@ -30,6 +30,8 @@ DEADLINE_KEYS = {
 
 # Words in a milestone label that tell its type.
 TYPE_WORDS = (
+    # Supplementary material and withdrawal deadlines are not the paper's.
+    ("other", ("supplement", "withdraw")),
     ("camera_ready", ("camera", "final version", "final paper", "final manuscript")),
     ("notification", ("notification", "acceptance", "decision")),
     ("rebuttal", ("rebuttal", "author response")),
@@ -37,6 +39,14 @@ TYPE_WORDS = (
     ("registration", ("registration deadline", "author registration", "early registration", "registration")),
     ("submission", ("submission", "paper due", "full paper", "deadline", "paper")),
 )
+
+# Words in a source's own label that mark a date as a side item when the
+# same record gives another date of the same type and track: proposals for
+# tutorials and workshops, supplementary material, or the start of a period
+# whose end is the deadline.
+SIDE_LABEL_RE = re.compile(
+    r"\b(supplement\w*|withdraw\w*|proposals?|tutorials?|workshops?|start|starts|begin|begins|opens?)\b", re.I)
+EXTENDED_LABEL_RE = re.compile(r"\b(extended|postponed|new deadline)\b", re.I)
 
 TITLE_ACRONYM_RE = re.compile(
     r"^\s*(?P<acr>[A-Za-z][A-Za-z0-9&+\-*/@.]{1,24}(?:[\s-]?(?:19|20)\d\d|['’]\d\d)?)\s*[:\-–]\s*(?P<name>.+)$"
@@ -239,6 +249,7 @@ def read_milestones(raw, official):
             label = first(entry, "type", "label", "name", "what") or ""
             items.append({
                 "label": label,
+                "wording": first(entry, "label", "name", "what") or label,
                 "value": first(entry, "at", "date", "deadline", "when", "value"),
                 "track": first(entry, "track") or "main",
                 "status": entry.get("status"),
@@ -247,7 +258,7 @@ def read_milestones(raw, official):
             })
     for key, milestone_type in DEADLINE_KEYS.items():
         if key in raw and raw[key] not in (None, "") and not isinstance(raw[key], (list, dict)):
-            items.append({"label": milestone_type, "value": raw[key], "track": "main",
+            items.append({"label": milestone_type, "wording": key, "value": raw[key], "track": "main",
                           "status": None, "zone": zone, "previous": raw.get(key + "_previous")})
     milestones = []
     seen = set()
@@ -285,8 +296,63 @@ def read_milestones(raw, official):
             "zone_assumed": bool(parsed and parsed["zone_assumed"]),
             "status": status,
             "previous": previous_parsed,
+            "wording": str(item["wording"]),
         })
-    return milestones
+    return one_per_type(milestones)
+
+
+def one_per_type(milestones):
+    """Keep one date per track and type of a single record.
+
+    A record can list several dates of one type for one track: a paper
+    deadline beside a supplementary-material, withdrawal or workshop-proposal
+    deadline, the start and end of a rebuttal period, or the rounds of a
+    venue that the source did not split into tracks. They are alternatives
+    read at the same time, not changes, so passing them all on would make
+    the history read them as extensions and keep whichever came last. The
+    date kept is, in order of preference: one whose label says it was
+    extended, one whose label does not mark a side item
+    (:data:`SIDE_LABEL_RE`), one whose label itself reads as that type
+    (Eurographics' "Camera-ready version due" over a "Revised version
+    deadline" the source also typed as camera-ready), then the earliest.
+
+    Parameters
+    ----------
+    milestones
+        Milestone dicts of one record, in source order, with ``wording``
+        (the source's own label).
+
+    Returns
+    -------
+    The milestones in source order, one per ``(track, type)`` with a date,
+    without ``wording``, each with ``alternatives``: the other dates the
+    record gave for that track and type, so later steps know the record was
+    not clear about it. Undated (``tbd``) entries are kept only when the
+    record gives no date of that type.
+    """
+    best = {}
+    for index, milestone in enumerate(milestones):
+        key = (milestone["track"], milestone["type"])
+        wording = milestone["wording"]
+        moment = dates.to_utc(milestone["at"])
+        rank = (milestone["at"] is None, not EXTENDED_LABEL_RE.search(wording), bool(SIDE_LABEL_RE.search(wording)),
+                classify_milestone(wording) != milestone["type"],
+                moment.isoformat() if moment else str(milestone["at"] or ""), index)
+        if key not in best or rank < best[key][0]:
+            best[key] = (rank, index)
+    others = {}
+    for milestone in milestones:
+        if milestone["at"]:
+            others.setdefault((milestone["track"], milestone["type"]), []).append(milestone["at"])
+    kept = []
+    for index, milestone in enumerate(milestones):
+        if index not in {index for _, index in best.values()}:
+            continue
+        entry = {name: value for name, value in milestone.items() if name != "wording"}
+        key = (milestone["track"], milestone["type"])
+        entry["alternatives"] = sorted({at for at in others.get(key, []) if at != milestone["at"]})
+        kept.append(entry)
+    return kept
 
 
 def extract(raw, source_info):

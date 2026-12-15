@@ -11,7 +11,7 @@ import yaml
 from . import country as country_mod
 from . import dedupe, event_dates, history, overrides as overrides_mod, ranking, review
 from .extract import extract
-from .flags import compute_flags
+from .flags import compute_flags, edition_base_year, is_placeholder
 from .text import fold, host_of, is_shared_host, normalize_acronym
 from .topics import Taxonomy, assign_topics, ranking_codes
 
@@ -238,6 +238,107 @@ def set_topics(edition, result, codes):
     edition["topics_unmapped"] = result["unmapped"]
     edition["topics_for"] = codes
 
+TRACK_WORD_RE = re.compile(r"[a-z0-9]+")
+
+
+def track_key(track):
+    """Key under which two spellings of one track name are the same track.
+
+    Parameters
+    ----------
+    track
+        Track name as extracted (lower case).
+
+    Returns
+    -------
+    The words of the name without separators, the word "track" and a
+    plural "s", so that ``industry`` and ``Industry Track``, or
+    ``system-demonstrations`` and ``System Demonstration``, give one key.
+    """
+    words = []
+    for word in TRACK_WORD_RE.findall(str(track).lower()):
+        if word == "track":
+            continue
+        if len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+            word = word[:-1]
+        words.append(word)
+    return " ".join(words) or str(track)
+
+
+def merge_track_spellings(grouped):
+    """Merge milestone observations of tracks whose names differ only in spelling.
+
+    Sources name the same track differently (ai-deadlines ``industry``,
+    OpenReview ``Industry Track``). Each set of names with one
+    :func:`track_key` becomes one track, named by the spelling that equals
+    the key, else the one with most observations, else the shortest.
+
+    Parameters
+    ----------
+    grouped
+        Dict from ``(track, type)`` to observations, from
+        :func:`history.observations`.
+
+    Returns
+    -------
+    The same mapping with merged tracks, observations in time order.
+    """
+    counts = {}
+    for (track, _), items in grouped.items():
+        counts[track] = counts.get(track, 0) + len(items)
+    by_key = {}
+    for track in counts:
+        by_key.setdefault(track_key(track), []).append(track)
+    name = {}
+    for key, tracks in by_key.items():
+        chosen = min(tracks, key=lambda track: (track != key, -counts[track], len(track), track))
+        for track in tracks:
+            name[track] = chosen
+    merged = {}
+    for (track, milestone_type), items in grouped.items():
+        merged.setdefault((name[track], milestone_type), []).extend(items)
+    for items in merged.values():
+        items.sort(key=lambda item: (item["observed_at"], not item["official"], item["ref"]))
+    return merged
+
+
+def drop_placeholders(items, base_year):
+    """Split milestone observations into real dates and placeholders.
+
+    Parameters
+    ----------
+    items
+        Observations of one milestone from :func:`history.observations`.
+    base_year
+        Year the edition's milestones are judged against.
+
+    Returns
+    -------
+    ``(kept, dropped)``. ``kept`` are the observations whose date is not a
+    placeholder (see :func:`flags.is_placeholder`), with placeholder dates
+    also taken out of their ``previous`` lists so they never show in the
+    history. ``dropped`` lists each placeholder date once with ``at``,
+    ``reason`` (``placeholder``), ``refs`` and ``sources``.
+    """
+    kept = []
+    dropped = {}
+    for item in items:
+        previous = [old for old in item["previous"] if not is_placeholder(old, base_year, item["observed_at"])]
+        if is_placeholder(item["at"], base_year, item["observed_at"]):
+            entry = dropped.setdefault(item["at"], {"at": item["at"], "reason": "placeholder", "refs": [], "sources": []})
+            if item["ref"] not in entry["refs"]:
+                entry["refs"].append(item["ref"])
+            if item["source"] not in entry["sources"]:
+                entry["sources"].append(item["source"])
+            continue
+        kept.append(dict(item, previous=previous))
+    entries = sorted(dropped.values(), key=lambda entry: entry["at"])
+    for entry in entries:
+        entry["refs"].sort()
+        entry["sources"].sort()
+    return kept, entries
+
+
 def run(root, generated_at=None, geonames=None, write=True):
     """Normalize all raw data under ``root`` and write the outputs.
 
@@ -395,15 +496,28 @@ def run(root, generated_at=None, geonames=None, write=True):
 
     new_state = {}
     for edition in editions:
-        grouped = history.observations(edition["cluster"])
+        grouped = merge_track_spellings(history.observations(edition["cluster"]))
         stored = state.get(edition["id"], {})
         tracks = {}
         all_milestones = []
         edition_state = {}
+        base_year = edition_base_year(edition)
+        live = history.live_dates(edition["cluster"])
+        dropped = []
         for (track, milestone_type), items in sorted(grouped.items()):
-            line = history.timeline(items, milestone_type)
             key = f"{track}/{milestone_type}"
-            changes = history.merge_state(stored.get(key), line["history"])
+            items, placeholders = drop_placeholders(items, base_year)
+            dropped += [dict(entry, track=track, type=milestone_type) for entry in placeholders]
+            stored_changes = [change for change in stored.get(key) or []
+                              if not any(is_placeholder(change.get(side), base_year, change.get("detected_at"))
+                                         for side in ("old", "new"))
+                              and not history.read_together(change, live, milestone_type)]
+            if not items:
+                if stored_changes:
+                    edition_state[key] = stored_changes
+                continue
+            line = history.timeline(items, milestone_type)
+            changes = history.merge_state(stored_changes, line["history"])
             if changes:
                 edition_state[key] = changes
             current = line["current"]
@@ -428,6 +542,7 @@ def run(root, generated_at=None, geonames=None, write=True):
         for milestones in tracks.values():
             milestones.sort(key=lambda item: (item["at"] or "9999", order.get(item["type"], 99)))
         edition["tracks"] = tracks
+        edition["milestones_dropped"] = dropped
         main = "main" if "main" in tracks else (sorted(tracks)[0] if tracks else None)
         edition["main_track"] = main
         flags = compute_flags(edition, all_milestones, blocked, flag_rules.get("test_patterns", []))
@@ -539,6 +654,15 @@ def run(root, generated_at=None, geonames=None, write=True):
                 f"{edition['id']}: no plausible event dates for {edition['year']} ({readings})",
                 f"- edition: {edition['id']}\n  start:   # YYYY-MM-DD\n  end: ",
                 edition_id=edition["id"], refs=edition["refs"], rejected=rejected))
+        if edition["milestones_dropped"]:
+            readings = "; ".join(f"{entry['track']} {entry['type']} {entry['at']} ({', '.join(entry['refs'])})"
+                                 for entry in edition["milestones_dropped"])
+            queue.append(review.item(
+                "milestone_dropped", edition["id"],
+                f"{edition['id']}: placeholder milestone dates dropped ({readings})",
+                "# nothing to override: the source shows a far-future placeholder date;\n"
+                "# the milestone comes back once the source gives a real date",
+                edition_id=edition["id"], refs=edition["refs"], dropped=edition["milestones_dropped"]))
         if edition["publisher"]["status"] == "ambiguous":
             queue.append(review.item(
                 "publisher_ambiguous", edition["id"],
@@ -628,6 +752,7 @@ def run(root, generated_at=None, geonames=None, write=True):
                 "topics": {"reason": edition["topics_reason"], "unmapped_source_topics": edition["topics_unmapped"],
                            "field_of_research": edition["topics_for"]},
                 "dates": edition["dates_provenance"],
+                "milestones_dropped": edition["milestones_dropped"],
             },
             "review": open_items,
             "topic_labels": {topic: topic_by_id[topic]["en"] for topic in edition["topics"]["value"] if topic in topic_by_id},
