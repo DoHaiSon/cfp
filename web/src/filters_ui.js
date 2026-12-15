@@ -1,14 +1,16 @@
 /**
- * The filter panel. It builds its controls once from the data, keeps them in
- * step with a filter state, and reports every change. The matching itself is
- * in filters.js.
+ * The filters: one "Filters" button that opens a glass panel (a bottom
+ * sheet on phones) with the "still accepting papers" switch, the rank, the
+ * topic and the country, and a row of removable chips that shows only the
+ * filters that are on. The matching itself is in filters.js and the chip
+ * texts in filter_chips.js.
  */
-import { CONTINENTS, continentOf } from "./continents.js";
+import { FILTER_CHIPS, activeChips, chipSummary, clearAll, clearChip } from "./filter_chips.js";
 import {
-  ONLINE, RANK_LEVELS, UNKNOWN, UNRANKED, countValues, countryKey, defaultFilters, foldText, publisherKey, topicsOf,
+  ONLINE, UNKNOWN, UNRANKED, countValues, countryKey, defaultFilters, foldText, rankValues, topicsOf,
 } from "./filters.js";
 import { countryName, t } from "./i18n.js";
-import { MILESTONE_TYPES } from "./model.js";
+import { isPhone } from "./screen.js";
 
 /**
  * Make an element with a class and text.
@@ -52,34 +54,61 @@ function newId(prefix) {
   return `${prefix}-${idCounter}`;
 }
 
+const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M16 8l-8 8" /></svg>';
+
 /**
- * A group of toggle chips for one list filter.
+ * A titled part of a popover.
+ *
+ * Parameters
+ * ----------
+ * title
+ *     Title text, or empty for none.
+ *
+ * Returns
+ * -------
+ * ``{ element, id }``: the part and the id of its title.
+ */
+function part(title) {
+  const element = make("div", "pop-part");
+  const id = newId("pp");
+  if (title) {
+    const heading = make("p", "pop-label", title);
+    heading.id = id;
+    element.append(heading);
+  }
+  return { element, id };
+}
+
+/**
+ * A group of toggle chips.
  *
  * Parameters
  * ----------
  * options
- *     List of ``{value, label, color}``.
+ *     List of ``{ value, label, count }``.
+ * labelledBy
+ *     Id of the title of the group.
  * onToggle
  *     Called with the value that was pressed.
  *
  * Returns
  * -------
- * An object with ``element`` and ``sync(selected)``.
+ * ``{ element, sync(selected) }``.
  */
-function chipGroup(options, onToggle) {
+function chipGroup(options, labelledBy, onToggle) {
   const element = make("div", "chips");
+  element.setAttribute("role", "group");
+  if (labelledBy) element.setAttribute("aria-labelledby", labelledBy);
   const buttons = new Map();
   for (const option of options) {
     const button = make("button", "chip");
     button.type = "button";
     button.setAttribute("aria-pressed", "false");
-    if (option.color) {
-      const dot = make("span", "dot");
-      dot.style.setProperty("--dot", option.color);
-      dot.setAttribute("aria-hidden", "true");
-      button.append(dot);
+    button.append(make("span", "", option.label));
+    if (option.count !== undefined) {
+      button.append(make("span", "chip-count", String(option.count)));
+      button.setAttribute("aria-label", t("filter.option_count", { name: option.label, count: option.count }));
     }
-    button.append(document.createTextNode(option.label));
     button.addEventListener("click", () => onToggle(option.value));
     buttons.set(option.value, button);
     element.append(button);
@@ -94,52 +123,39 @@ function chipGroup(options, onToggle) {
 }
 
 /**
- * A searchable multi select, opened in place under its button.
+ * A list of check boxes, with a search field over a long one.
  *
  * Parameters
  * ----------
  * name
  *     Name of the filter, for labels.
  * options
- *     List of ``{value, label, count}``.
+ *     List of ``{ value, label, count }``.
  * onChange
- *     Called with the new list of selected values.
+ *     Called with the new list of chosen values.
  *
  * Returns
  * -------
- * An object with ``element``, ``button``, ``summaryId`` and
- * ``sync(selected)``.
+ * ``{ element, sync(selected) }``.
  */
-function multiSelect(name, options, onChange) {
-  const element = make("div", "multi");
-  const panelId = newId("multi");
-  const button = make("button", "btn multi-button");
-  button.type = "button";
-  button.setAttribute("aria-expanded", "false");
-  button.setAttribute("aria-controls", panelId);
-  const summary = make("span", "", t("filter.any"));
-  summary.id = newId("ms");
-  button.append(summary);
-  button.insertAdjacentHTML("beforeend", '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>');
-  const panel = make("div", "multi-panel");
-  panel.id = panelId;
-  panel.hidden = true;
+function checkList(name, options, onChange) {
+  const element = make("div", "check-list");
   const search = make("input", "field");
   search.type = "search";
   search.placeholder = t("filter.option_search", { name: name.toLowerCase() });
   search.setAttribute("aria-label", t("filter.option_search", { name }));
-  const list = make("div", "multi-options");
+  const list = make("div", "check-options");
   list.setAttribute("role", "group");
   list.setAttribute("aria-label", name);
-  const empty = make("div", "multi-empty", t("filter.no_options"));
+  const empty = make("p", "check-empty", t("filter.no_options"));
   empty.hidden = true;
-  panel.append(search, list, empty);
-  element.append(button, panel);
+  if (options.length > 8) element.append(search);
+  element.append(list, empty);
 
   let selected = new Set();
   const rows = [];
   for (const option of options) {
-    const row = make("label", "multi-option");
+    const row = make("label", "check-option");
     const box = make("input");
     box.type = "checkbox";
     box.value = option.value;
@@ -148,28 +164,11 @@ function multiSelect(name, options, onChange) {
       else selected.delete(option.value);
       onChange([...selected]);
     });
-    const label = make("span", "", option.label);
-    row.append(box, label);
+    row.append(box, make("span", "check-text", option.label));
     if (option.count !== undefined) row.append(make("span", "count", String(option.count)));
     list.append(row);
     rows.push({ row, box, text: foldText(`${option.label} ${option.value}`), option });
   }
-
-  button.addEventListener("click", () => {
-    const open = panel.hidden;
-    panel.hidden = !open;
-    button.setAttribute("aria-expanded", String(open));
-    if (open) search.focus();
-  });
-  panel.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      // Close only this list, not the filter drawer around it.
-      event.stopPropagation();
-      panel.hidden = true;
-      button.setAttribute("aria-expanded", "false");
-      button.focus();
-    }
-  });
   search.addEventListener("input", () => {
     const words = foldText(search.value).split(/\s+/).filter(Boolean);
     let shown = 0;
@@ -180,18 +179,11 @@ function multiSelect(name, options, onChange) {
     }
     empty.hidden = shown > 0;
   });
-
   return {
     element,
-    button,
-    summaryId: summary.id,
     sync(values) {
       selected = new Set(values);
       for (const { box, option } of rows) box.checked = selected.has(option.value);
-      const names = rows.filter(({ option }) => selected.has(option.value)).map(({ option }) => option.label);
-      if (!selected.size) summary.textContent = t("filter.any");
-      else if (names.length <= 2 && names.length === selected.size) summary.textContent = names.join(", ");
-      else summary.textContent = t("filter.selected", { count: selected.size });
     },
   };
 }
@@ -208,7 +200,7 @@ function multiSelect(name, options, onChange) {
  *
  * Returns
  * -------
- * Options sorted by name, with "not known" last.
+ * Options sorted by name, with online and "not known" last.
  */
 function optionsFrom(counts, labelOf) {
   const options = [...counts].map(([value, count]) => ({ value, label: labelOf(value), count }));
@@ -217,117 +209,51 @@ function optionsFrom(counts, labelOf) {
 }
 
 /**
- * One labelled group in the panel.
+ * An iOS switch row.
  *
  * Parameters
  * ----------
  * label
- *     Group title.
- * control
- *     Element that the title labels, or null.
+ *     Text of the row.
+ * onChange
+ *     Called with the new checked state.
  *
  * Returns
  * -------
- * An object with ``section`` (the group) and ``id`` (the id of its title).
+ * ``{ row, input }``.
  */
-function group(label, control = null) {
-  const section = make("div", "filter-group");
-  const id = newId("fl");
-  const title = make(control ? "label" : "span", "filter-label", label);
-  title.id = id;
-  if (control) {
-    if (!control.id) control.id = newId("fc");
-    title.htmlFor = control.id;
-  }
-  section.append(title);
-  return { section, id };
+function switchRow(label, onChange) {
+  const row = make("label", "switch-row");
+  const input = make("input", "switch");
+  input.type = "checkbox";
+  input.setAttribute("role", "switch");
+  input.addEventListener("change", () => onChange(input.checked));
+  row.append(make("span", "", label), input);
+  return { row, input };
 }
 
 /**
- * Give a set of controls the title of its group as accessible name.
+ * Build the filter button, its panel and the row of active filters.
  *
  * Parameters
  * ----------
- * element
- *     Element that holds the controls.
- * titleId
- *     Id of the group title.
- */
-function labelGroup(element, titleId) {
-  element.setAttribute("role", "group");
-  element.setAttribute("aria-labelledby", titleId);
-}
-
-/**
- * Name a multi select button by its group title and what it has selected,
- * so a screen reader says "Topic, Any" and not only one of the two.
- *
- * Parameters
- * ----------
- * select
- *     Object from ``multiSelect``.
- * titleId
- *     Id of the group title.
- */
-function labelSelect(select, titleId) {
-  select.button.setAttribute("aria-labelledby", `${titleId} ${select.summaryId}`);
-}
-
-/**
- * A section of the panel that folds open and closed, drawn as an inset
- * grouped list.
- *
- * Parameters
- * ----------
- * title
- *     Section title, also the text of its fold button.
- *
- * Returns
- * -------
- * An object with ``section`` (the whole section) and ``body`` (the element
- * that takes the filter groups).
- */
-function foldSection(title) {
-  const section = make("section", "fold");
-  const heading = make("h3", "fold-heading");
-  const button = make("button", "fold-button");
-  button.type = "button";
-  const bodyId = newId("fold");
-  button.setAttribute("aria-expanded", "true");
-  button.setAttribute("aria-controls", bodyId);
-  button.append(make("span", "", title));
-  button.insertAdjacentHTML("beforeend", '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>');
-  heading.append(button);
-  const body = make("div", "fold-body inset");
-  body.id = bodyId;
-  button.addEventListener("click", () => {
-    const open = button.getAttribute("aria-expanded") !== "true";
-    button.setAttribute("aria-expanded", String(open));
-    body.hidden = !open;
-  });
-  section.append(heading, body);
-  return { section, body };
-}
-
-/**
- * Build the filter panel.
- *
- * Parameters
- * ----------
- * container
- *     The aside that holds the panel.
+ * parts
+ *     Elements: ``button`` (opens the panel), ``badge`` (number of filters
+ *     on, inside the button), ``panel`` (the panel itself) and ``chips``
+ *     (the row of active filters).
  * data
  *     Object with ``editions``, ``topics`` (list of ``{id, en}``),
- *     ``rankSources`` (list of ``{id, label}``) and ``searchSlot``, an
- *     element that takes the search field, or null to put it in the panel.
+ *     ``rankSources`` (list of ``{id, label}``) and ``rankings``.
  * onChange
  *     Called with a new filter state after each change.
  *
  * Returns
  * -------
- * An object with ``sync(state)`` and ``search``, the search field.
+ * An object with ``sync(state)``, ``close()``, ``isOpen()`` and
+ * ``sourceLabel(id)``.
  */
-export function createFilterPanel(container, data, onChange) {
+export function createFilters(parts, data, onChange) {
+  const { button, badge, panel, chips: chipRow } = parts;
   let state = defaultFilters(data.rankSources[0] ? data.rankSources[0].id : null);
   const update = (changes) => {
     state = { ...state, ...changes };
@@ -341,186 +267,257 @@ export function createFilterPanel(container, data, onChange) {
     update({ [key]: [...values] });
   };
 
-  container.replaceChildren();
+  const topicNames = new Map(data.topics.map((topic) => [topic.id, topic.en]));
+  const sourceLabels = new Map(data.rankSources.map((source) => [source.id, source.label || source.id]));
+  const labelOf = (key, value) => {
+    if (value === UNKNOWN) return t("filter.unknown");
+    if (key === "ranks") return value === UNRANKED ? t("rank.unranked") : value;
+    if (key === "topics") return topicNames.get(value) || value;
+    if (key === "countries") return countryName(value);
+    return value;
+  };
 
-  // Search
-  const search = make("input", "field search-field");
-  search.type = "search";
-  search.placeholder = t("filter.search_placeholder");
-  search.autocomplete = "off";
-  search.enterKeyHint = "search";
-  let searchTimer = null;
-  search.addEventListener("input", () => {
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => update({ q: search.value }), 120);
-  });
-  if (data.searchSlot) {
-    search.setAttribute("aria-label", t("filter.search"));
-    data.searchSlot.append(search);
-  } else {
-    const searchGroup = group(t("filter.search"), search);
-    searchGroup.section.append(search);
-    container.append(searchGroup.section);
+  // The panel is built once and kept, so its controls keep focus while the
+  // state changes.
+  const sections = new Map();
+  const syncers = [];
+  const body = make("div", "pop-body");
+
+  // Still accepting papers
+  {
+    const section = part("");
+    const open = switchRow(t("filter.open"), (value) => update({ open: value }));
+    section.element.append(open.row);
+    body.append(section.element);
+    sections.set("open", section.element);
+    syncers.push(() => {
+      open.input.checked = state.open;
+    });
   }
 
-  const rankFold = foldSection(t("filter.section.rank"));
-  const placeFold = foldSection(t("filter.section.place"));
-  const eventFold = foldSection(t("filter.section.event"));
-  const statusFold = foldSection(t("filter.section.status"));
-  container.append(rankFold.section, placeFold.section, eventFold.section, statusFold.section);
-
-  // Rank
-  const rankGroup = group(t("filter.rank"));
-  const rankSelect = make("select", "field");
-  rankSelect.setAttribute("aria-label", t("filter.rank_source"));
-  for (const source of data.rankSources) {
-    const option = make("option", "", source.label || source.id);
-    option.value = source.id;
-    rankSelect.append(option);
+  // Rank: the table, then the ranks that table uses
+  {
+    const section = part(t("filter.rank"));
+    const select = make("select", "field");
+    select.setAttribute("aria-label", t("filter.rank_source"));
+    for (const source of data.rankSources) {
+      const option = make("option", "", source.label || source.id);
+      option.value = source.id;
+      select.append(option);
+    }
+    let group = null;
+    let groupSource;
+    const drawRanks = () => {
+      const values = rankValues(data.editions, state.rankSource, data.rankings);
+      const next = chipGroup(values.map(({ value, count }) => ({ value, count, label: labelOf("ranks", value) })),
+        section.id, (value) => toggle("ranks", value));
+      if (group) group.element.replaceWith(next.element);
+      else section.element.append(next.element);
+      group = next;
+      groupSource = state.rankSource;
+    };
+    select.addEventListener("change", () => {
+      // Keep only the ranks that the new table has.
+      const known = new Set(rankValues(data.editions, select.value, data.rankings).map((item) => item.value));
+      update({ rankSource: select.value, ranks: state.ranks.filter((rank) => known.has(rank)) });
+    });
+    if (data.rankSources.length) {
+      const row = make("label", "select-row");
+      row.append(make("span", "select-label", t("filter.rank_source")), select);
+      select.removeAttribute("aria-label");
+      section.element.append(row);
+    }
+    body.append(section.element);
+    sections.set("rank", section.element);
+    syncers.push(() => {
+      if (state.rankSource && [...select.options].some((option) => option.value === state.rankSource)) select.value = state.rankSource;
+      if (!group || groupSource !== state.rankSource) drawRanks();
+      group.sync(state.ranks);
+    });
   }
-  rankSelect.addEventListener("change", () => update({ rankSource: rankSelect.value }));
-  const rankChips = chipGroup(
-    [...RANK_LEVELS.map((rank) => ({ value: rank, label: rank })),
-      { value: UNRANKED, label: t("rank.unranked") }, { value: UNKNOWN, label: t("rank.unknown") }],
-    (value) => toggle("ranks", value),
-  );
-  rankChips.element.classList.add("spaced");
-  if (data.rankSources.length) rankGroup.section.append(rankSelect);
-  labelGroup(rankChips.element, rankGroup.id);
-  rankGroup.section.append(rankChips.element);
-  rankFold.body.append(rankGroup.section);
 
   // Topic
-  const topicNames = new Map(data.topics.map((topic) => [topic.id, topic.en]));
-  const topicCounts = countValues(data.editions, topicsOf);
-  const topicSelect = multiSelect(t("filter.topic"),
-    optionsFrom(topicCounts, (value) => (value === UNKNOWN ? t("filter.unknown") : topicNames.get(value) || value)),
-    (values) => update({ topics: values }));
-  const topicGroup = group(t("filter.topic"), topicSelect.button);
-  labelSelect(topicSelect, topicGroup.id);
-  topicGroup.section.append(topicSelect.element);
-  placeFold.body.append(topicGroup.section);
-
-  // Country and continent
-  const countryCounts = countValues(data.editions, countryKey);
-  const countrySelect = multiSelect(t("filter.country"), optionsFrom(countryCounts, countryName),
-    (values) => update({ countries: values }));
-  const countryGroup = group(t("filter.country"), countrySelect.button);
-  labelSelect(countrySelect, countryGroup.id);
-  countryGroup.section.append(countrySelect.element);
-  placeFold.body.append(countryGroup.section);
-
-  const continentCounts = countValues(data.editions, (edition) => {
-    const country = countryKey(edition);
-    return country === UNKNOWN || country === ONLINE ? country : continentOf(country) || UNKNOWN;
-  });
-  const continentOptions = [...CONTINENTS, ONLINE, UNKNOWN]
-    .filter((code) => continentCounts.has(code))
-    .map((code) => ({
-      value: code,
-      label: code === ONLINE ? t("filter.online") : code === UNKNOWN ? t("filter.unknown") : t(`continent.${code}`),
-    }));
-  const continentChips = chipGroup(continentOptions, (value) => toggle("continents", value));
-  const continentGroup = group(t("filter.continent"));
-  labelGroup(continentChips.element, continentGroup.id);
-  continentGroup.section.append(continentChips.element);
-  placeFold.body.append(continentGroup.section);
-
-  // Kind
-  const kindChips = chipGroup(
-    [{ value: "conference", label: t("kind.conference") }, { value: "workshop", label: t("kind.workshop") }],
-    (value) => toggle("kinds", value),
-  );
-  const kindGroup = group(t("filter.kind"));
-  labelGroup(kindChips.element, kindGroup.id);
-  kindGroup.section.append(kindChips.element);
-  eventFold.body.append(kindGroup.section);
-
-  // Milestone types shown on the calendar
-  const typeChips = chipGroup(
-    MILESTONE_TYPES.map((type) => ({ value: type, label: t(`type.${type}`), color: `var(--c-${type})` })),
-    (value) => toggle("types", value),
-  );
-  const typeGroup = group(t("filter.types"));
-  labelGroup(typeChips.element, typeGroup.id);
-  typeGroup.section.append(typeChips.element);
-  eventFold.body.append(typeGroup.section);
-
-  // Publisher
-  const publisherCounts = countValues(data.editions, publisherKey);
-  const publisherSelect = multiSelect(t("filter.publisher"),
-    optionsFrom(publisherCounts, (value) => (value === UNKNOWN ? t("filter.unknown") : value)),
-    (values) => update({ publishers: values }));
-  const publisherGroup = group(t("filter.publisher"), publisherSelect.button);
-  labelSelect(publisherSelect, publisherGroup.id);
-  publisherGroup.section.append(publisherSelect.element);
-  eventFold.body.append(publisherGroup.section);
-
-  // Submission deadline period
-  const periodGroup = group(t("filter.period"));
-  const row = make("div", "field-row");
-  labelGroup(row, periodGroup.id);
-  const dateField = (key, label) => {
-    const wrap = make("label", "", label);
-    const input = make("input", "field");
-    input.type = "date";
-    input.addEventListener("change", () => update({ [key]: input.value }));
-    wrap.append(input);
-    row.append(wrap);
-    return input;
-  };
-  const fromInput = dateField("from", t("filter.from"));
-  const toInput = dateField("to", t("filter.to"));
-  periodGroup.section.append(row);
-  statusFold.body.append(periodGroup.section);
-
-  // Status toggles
-  const statusGroup = group(t("filter.status"));
-  labelGroup(statusGroup.section, statusGroup.id);
-  const checkbox = (key, label, invert = false) => {
-    const wrap = make("label", "check switch-row");
-    const input = make("input", "switch");
-    input.type = "checkbox";
-    input.setAttribute("role", "switch");
-    input.addEventListener("change", () => update({ [key]: invert ? !input.checked : input.checked }));
-    wrap.append(make("span", "", label), input);
-    statusGroup.section.append(wrap);
-    return input;
-  };
-  const openBox = checkbox("open", t("filter.open"));
-  const extendedBox = checkbox("extended", t("filter.extended"));
-  const flaggedBox = checkbox("hideFlagged", t("filter.hide_flagged"));
-  statusFold.body.append(statusGroup.section);
-
-  function syncAll() {
-    if (document.activeElement !== search) search.value = state.q;
-    if (state.rankSource && [...rankSelect.options].some((option) => option.value === state.rankSource)) {
-      rankSelect.value = state.rankSource;
-    }
-    rankChips.sync(state.ranks);
-    topicSelect.sync(state.topics);
-    countrySelect.sync(state.countries);
-    continentChips.sync(state.continents);
-    kindChips.sync(state.kinds);
-    typeChips.sync(state.types);
-    publisherSelect.sync(state.publishers);
-    fromInput.value = state.from;
-    toInput.value = state.to;
-    openBox.checked = state.open;
-    extendedBox.checked = state.extended;
-    flaggedBox.checked = state.hideFlagged;
+  {
+    const section = part(t("filter.topic"));
+    const list = checkList(t("filter.topic"), optionsFrom(countValues(data.editions, topicsOf), (value) => labelOf("topics", value)),
+      (values) => update({ topics: values }));
+    section.element.append(list.element);
+    body.append(section.element);
+    sections.set("topic", section.element);
+    syncers.push(() => list.sync(state.topics));
   }
 
-  const panel = {
+  // Country
+  {
+    const section = part(t("filter.country"));
+    const list = checkList(t("filter.country"), optionsFrom(countValues(data.editions, countryKey), (value) => (value === ONLINE ? t("filter.online") : countryName(value))),
+      (values) => update({ countries: values }));
+    section.element.append(list.element);
+    body.append(section.element);
+    sections.set("country", section.element);
+    syncers.push(() => list.sync(state.countries));
+  }
+
+  // The panel: a title with Done, the sections, and Clear all at the end
+  const head = make("div", "pop-head");
+  const title = make("h2", "pop-title", t("filter.title"));
+  title.id = newId("pop-title");
+  const done = make("button", "btn plain pop-done", t("filter.done"));
+  done.type = "button";
+  done.addEventListener("click", () => close());
+  head.append(title, done);
+  const foot = make("div", "pop-foot");
+  const clearButton = make("button", "btn subtle", t("filter.clear_all"));
+  clearButton.type = "button";
+  clearButton.addEventListener("click", () => {
+    update(clearAll(state));
+    done.focus();
+  });
+  foot.append(clearButton);
+  panel.replaceChildren(head, body, foot);
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-labelledby", title.id);
+  const scrim = make("div", "pop-scrim");
+  scrim.hidden = true;
+  panel.before(scrim);
+  scrim.addEventListener("click", () => close());
+  let opener = null;
+
+  function place() {
+    if (panel.hidden) return;
+    const sheet = isPhone(window.innerWidth);
+    panel.classList.toggle("sheet", sheet);
+    scrim.hidden = !sheet;
+    if (sheet) {
+      panel.style.left = "";
+      panel.style.top = "";
+      return;
+    }
+    const anchor = button.getBoundingClientRect();
+    const width = panel.offsetWidth;
+    const left = Math.max(8, Math.min(anchor.right - width, window.innerWidth - width - 8));
+    panel.style.left = `${Math.round(left)}px`;
+    panel.style.top = `${Math.round(anchor.bottom + 8)}px`;
+  }
+
+  /**
+   * Open the panel.
+   *
+   * Parameters
+   * ----------
+   * from
+   *     Element that gets the focus back when the panel closes.
+   * section
+   *     Id of the filter to show first, or empty.
+   */
+  function openPanel(from = button, section = "") {
+    opener = from;
+    panel.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    place();
+    const target = section && sections.get(section);
+    if (target) target.scrollIntoView({ block: "nearest" });
+    const first = (target || body).querySelector("input, select, button");
+    (first || done).focus();
+  }
+
+  function close(returnFocus = true) {
+    if (panel.hidden) return;
+    panel.hidden = true;
+    scrim.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    const back = opener && document.contains(opener) && !opener.closest("[hidden]") ? opener : button;
+    opener = null;
+    if (returnFocus) back.focus();
+  }
+
+  button.addEventListener("click", () => (panel.hidden ? openPanel(button) : close()));
+  panel.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.stopPropagation();
+      close();
+    }
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (panel.hidden || panel.contains(event.target) || event.target === scrim) return;
+    if (button.contains(event.target) || (opener && opener.contains(event.target))) return;
+    close(false);
+  });
+  window.addEventListener("resize", place);
+
+  // The row of active filters: the search text, then each filter that is
+  // on, then Clear all.
+  function drawChips() {
+    const hadFocus = chipRow.contains(document.activeElement);
+    chipRow.replaceChildren();
+    const query = state.q.trim();
+    const on = activeChips(state);
+    chipRow.hidden = !query && !on.length;
+    if (chipRow.hidden) {
+      if (hadFocus) button.focus();
+      return;
+    }
+    const list = make("div", "fchips");
+    list.setAttribute("role", "group");
+    list.setAttribute("aria-label", t("filter.active"));
+    if (query) {
+      const chip = make("span", "fchip fchip-query");
+      chip.append(make("span", "fchip-text", t("filter.query_chip", { query })));
+      const remove = make("button", "fchip-remove");
+      remove.type = "button";
+      remove.innerHTML = CROSS;
+      remove.setAttribute("aria-label", t("filter.remove_query", { query }));
+      remove.addEventListener("click", () => update({ q: "" }));
+      chip.append(remove);
+      list.append(chip);
+    }
+    for (const id of on) {
+      const chip = make("span", "fchip");
+      const main = make("button", "fchip-main");
+      main.type = "button";
+      main.dataset.chip = id;
+      main.setAttribute("aria-haspopup", "dialog");
+      main.append(make("span", "fchip-text", chipSummary(id, state, labelOf).label));
+      main.addEventListener("click", () => openPanel(main, id));
+      const remove = make("button", "fchip-remove");
+      remove.type = "button";
+      remove.innerHTML = CROSS;
+      remove.setAttribute("aria-label", t("filter.remove", { name: t(`chip.${id}`) }));
+      remove.addEventListener("click", () => update(clearChip(id, state)));
+      chip.append(main, remove);
+      list.append(chip);
+    }
+    const clear = make("button", "btn subtle small clear-all", t("filter.clear_all"));
+    clear.type = "button";
+    clear.id = "clear-filters";
+    clear.addEventListener("click", () => update(clearAll(state)));
+    chipRow.append(list, clear);
+    // A removed chip takes the focus with it, so give it to a neighbour.
+    if (hadFocus && !chipRow.contains(document.activeElement)) {
+      (chipRow.querySelector(".fchip-remove") || clear).focus();
+    }
+  }
+
+  function syncAll() {
+    for (const sync of syncers) sync();
+    const count = activeChips(state).length;
+    badge.hidden = count === 0;
+    badge.textContent = String(count);
+    button.setAttribute("aria-label", count ? t("filter.button_count", { count }) : t("filter.title"));
+    button.classList.toggle("active", count > 0);
+    clearButton.disabled = count === 0 && !state.q.trim();
+    drawChips();
+    if (!panel.hidden) place();
+  }
+
+  syncAll();
+  return {
     sync(next) {
-      // A state from outside wins over text still waiting to be applied.
-      clearTimeout(searchTimer);
       state = { ...next };
-      search.value = state.q;
       syncAll();
     },
-    search,
+    close,
+    isOpen: () => !panel.hidden,
+    sourceLabel: (id) => sourceLabels.get(id) || id,
   };
-  syncAll();
-  return panel;
 }

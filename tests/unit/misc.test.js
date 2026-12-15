@@ -2,11 +2,9 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import en from "../../web/locales/en.json";
-import { fcViewFor } from "../../web/src/calendar_view.js";
 import { continentOf } from "../../web/src/continents.js";
 import { THEME_KEY, applyTheme, isDark, nextTheme, storedTheme } from "../../web/src/theme.js";
 import { countdown, formatOriginal, offsetName } from "../../web/src/timefmt.js";
-import { sortEditions } from "../../web/src/table_sort.js";
 import { edition } from "./helpers.js";
 
 function fakeStorage(start = {}) {
@@ -64,31 +62,11 @@ describe("time", () => {
   });
 });
 
-describe("views and places", () => {
-  it("keeps the month grid on narrow screens", () => {
-    expect(fcViewFor("month", 1200)).toBe("dayGridMonth");
-    expect(fcViewFor("week", 1200)).toBe("dayGridWeek");
-    expect(fcViewFor("month", 400)).toBe("dayGridMonth");
-    expect(fcViewFor("list", 400)).toBe("listMonth");
-  });
-
+describe("places", () => {
   it("knows continents", () => {
     expect(continentOf("VN")).toBe("AS");
     expect(continentOf("BR")).toBe("SA");
     expect(continentOf("ZZ")).toBe(null);
-  });
-});
-
-describe("table sorting", () => {
-  it("sorts by rank with missing ranks last", () => {
-    const list = [
-      edition({ id: "c", rank_latest: { source: "ICORE2026", rank: "C", match: "exact_acronym" } }),
-      edition({ id: "none", rank_latest: null }),
-      edition({ id: "astar", rank_latest: { source: "ICORE2026", rank: "A*", match: "exact_acronym" } }),
-    ];
-    const context = { rankSource: "ICORE2026", rankings: null, now: new Date("2027-01-01T00:00:00Z") };
-    expect(sortEditions(list, "rank", "asc", context).map((item) => item.id)).toEqual(["astar", "c", "none"]);
-    expect(sortEditions(list, "rank", "desc", context).map((item) => item.id)).toEqual(["c", "astar", "none"]);
   });
 });
 

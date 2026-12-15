@@ -1,99 +1,45 @@
 /**
- * The calendar app layout: the full height month grid, the sidebar with its
- * mini calendar on wide screens, and the phone month grid with the day
- * agenda and the bottom sheet.
+ * The calendar app layout: the month grid that fills the window with the
+ * slim footer under it on wide screens, and on phones the month grid with
+ * the day agenda, the bottom toolbar and the bottom sheets.
  */
 import { expect, test } from "@playwright/test";
-import { SAMPLE_MONTH, openSite, waitReady } from "./helpers.js";
-
-/**
- * Whether the page can be scrolled sideways.
- *
- * Parameters
- * ----------
- * page
- *     Playwright page.
- *
- * Returns
- * -------
- * A promise of ``true`` when the document is wider than the window.
- */
-function scrollsSideways(page) {
-  return page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth
-    || document.body.scrollWidth > document.body.clientWidth);
-}
+import { SAMPLE_MONTH, filterButton, openSite, scrollsSideways } from "./helpers.js";
 
 test.describe("wide screen", () => {
-  test("the month grid fills the window below the bar and the page does not scroll", async ({ page }) => {
+  test("the month grid fills the window and the footer sits under it", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
     await expect(page.locator("#calendar .fc-dayGridMonth-view")).toBeVisible();
-    await expect(page.locator("#sidebar")).toBeVisible();
-    await expect(page.locator("#mini-cal [role=grid]")).toBeVisible();
+    const footer = page.locator("footer.foot");
+    await expect(footer).toBeVisible();
+    await expect(footer.getByRole("link", { name: "Source code" })).toHaveAttribute("href", "https://github.com/DoHaiSon/cfp");
+    await expect(footer.getByRole("link", { name: "Made by Do Hai Son" })).toHaveAttribute("href", "https://dohaison.github.io/");
+    await expect(footer.getByRole("link", { name: "GeoNames" })).toBeVisible();
+    await expect(page.locator("#updated")).toHaveText(/^Updated /);
     const sizes = await page.evaluate(() => ({
       scroll: document.documentElement.scrollHeight,
       height: window.innerHeight,
       bottom: document.getElementById("calendar").getBoundingClientRect().bottom,
+      footTop: document.querySelector(".foot").getBoundingClientRect().top,
+      footBottom: document.querySelector(".foot").getBoundingClientRect().bottom,
     }));
     expect(sizes.scroll).toBeLessThanOrEqual(sizes.height);
-    expect(sizes.bottom).toBeGreaterThan(sizes.height - 40);
+    expect(sizes.footBottom).toBeLessThanOrEqual(sizes.height);
+    expect(Math.abs(sizes.footTop - sizes.bottom)).toBeLessThan(4);
+    // The footer is one slim strip, not a block of text.
+    expect(sizes.footBottom - sizes.footTop).toBeLessThan(80);
     expect(await scrollsSideways(page)).toBe(false);
   });
 
-  test("the mini calendar moves on its own and a day in it moves the main calendar", async ({ page }) => {
+  test("the bar holds the logo, the search and the theme, and nothing else", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
-    const mini = page.locator("#mini-cal");
-    await expect(page.locator("#mini-title")).toHaveText("March 2027");
-    await expect(mini.locator('[data-day="2027-03-01"]')).toHaveAttribute("aria-selected", "true");
-    await expect(mini.locator(".mg-dot").first()).toBeVisible();
-
-    await mini.getByRole("button", { name: "Next month" }).click();
-    await expect(page.locator("#mini-title")).toHaveText("April 2027");
-    await expect(page.locator("#range-title")).toHaveText("March 2027");
-
-    await mini.locator('[data-day="2027-04-15"]').click();
-    await expect(page.locator("#range-title")).toHaveText("April 2027");
-    await expect(mini.locator('[data-day="2027-04-15"]')).toHaveAttribute("aria-selected", "true");
-    await expect(page).toHaveURL(/date=2027-04-15/);
-  });
-
-  test("the mini calendar works from the keyboard", async ({ page }) => {
-    await openSite(page, `date=${SAMPLE_MONTH}`);
-    const mini = page.locator("#mini-cal");
-    const start = mini.locator('[data-day="2027-03-01"]');
-    await expect(start).toHaveAttribute("tabindex", "0");
-    await start.focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(mini.locator('[data-day="2027-03-02"]')).toBeFocused();
-    await page.keyboard.press("PageDown");
-    await expect(page.locator("#mini-title")).toHaveText("April 2027");
-    await expect(mini.locator('[data-day="2027-04-02"]')).toBeFocused();
-    await page.keyboard.press("Enter");
-    await expect(page.locator("#range-title")).toHaveText("April 2027");
-  });
-
-  test("the menu button folds the sidebar and the choice survives a reload", async ({ page }) => {
-    await openSite(page, `date=${SAMPLE_MONTH}`);
-    const toggle = page.locator("#menu-toggle");
-    const sidebar = page.locator("#sidebar");
-    const stored = () => page.evaluate(() => window.localStorage.getItem("cfp.sidebar"));
-    const calendarLeft = () => page.locator("#calendar").evaluate((element) => element.getBoundingClientRect().left);
-
-    await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    const before = await calendarLeft();
-    await toggle.click();
-    await expect(sidebar).toBeHidden();
-    await expect(toggle).toHaveAttribute("aria-expanded", "false");
-    expect(await stored()).toBe("closed");
-    await expect.poll(calendarLeft).toBeLessThan(before);
-
-    await page.reload();
-    await waitReady(page);
-    await expect(sidebar).toBeHidden();
-    await expect(toggle).toHaveAttribute("aria-expanded", "false");
-
-    await toggle.click();
-    await expect(sidebar).toBeVisible();
-    expect(await stored()).toBeNull();
+    await expect(page.getByRole("link", { name: "CFP Tracker" })).toBeVisible();
+    await expect(page.getByRole("combobox", { name: "Search conferences" })).toBeVisible();
+    await expect(page.locator("#menu-toggle")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Export/ })).toHaveCount(0);
+    await expect(page.locator("#result-count")).toHaveCount(0);
+    await expect(filterButton(page)).toBeVisible();
+    await expect(page.getByRole("button", { name: "Today", exact: true })).toBeVisible();
   });
 });
 
@@ -118,7 +64,6 @@ test.describe("phone", () => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
     await expect(page.locator("#phone-grid [role=grid]")).toBeVisible();
     await expect(page.locator("#calendar")).toBeHidden();
-    await expect(page.locator("#sidebar")).toBeHidden();
     const grid = page.locator("#phone-grid");
     await expect(grid.locator('[data-day="2027-03-01"]')).toHaveAttribute("aria-selected", "true");
     await expect(grid.locator(".mg-bar").first()).toBeVisible();
@@ -198,33 +143,84 @@ test.describe("phone", () => {
     await expect(detail).toBeHidden();
   });
 
-  test("the menu opens the filters as a sheet from the left", async ({ page }) => {
+  test("the logo sits alone on the left and the tools sit in a bottom bar", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
-    const sidebar = page.locator("#sidebar");
-    await page.locator("#menu-toggle").click();
-    await expect(sidebar).toHaveClass(/open/);
-    await expect(sidebar).toBeVisible();
-    await expect(page.locator("#sidebar-close")).toBeFocused();
-    await expect(page.locator("#export-ics")).toBeVisible();
-    await expect(page.locator("#mini-cal")).toBeHidden();
-    await page.keyboard.press("Escape");
-    await expect(sidebar).not.toHaveClass(/open/);
-    await expect(page.locator("#menu-toggle")).toBeFocused();
-    expect(await page.evaluate(() => window.localStorage.getItem("cfp.sidebar"))).toBeNull();
+    const width = 390;
+    const brand = await page.getByRole("link", { name: "CFP Tracker" }).boundingBox();
+    const search = await page.getByRole("button", { name: "Search", exact: true }).boundingBox();
+    expect(brand.x).toBeLessThan(width / 3);
+    expect(search.x).toBeGreaterThan(width / 2);
+    await expect(page.locator("#menu-toggle")).toHaveCount(0);
+    // Today, Month and Year and Filters sit in a bar at the bottom.
+    for (const button of [
+      page.getByRole("button", { name: "Today", exact: true }),
+      page.getByRole("button", { name: "Year", exact: true }),
+      filterButton(page),
+    ]) {
+      await expect(button).toBeVisible();
+      const box = await button.boundingBox();
+      expect(box.y).toBeGreaterThan(844 - 100);
+    }
+    expect(await scrollsSideways(page)).toBe(false);
   });
 
-  test("the search button opens the search field over the bar", async ({ page }) => {
+  test("Filters opens a bottom sheet and a chip shows the filter", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    await filterButton(page).click();
+    const dialog = page.getByRole("dialog", { name: "Filters" });
+    await expect(dialog).toBeVisible();
+    await dialog.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)));
+    const box = await dialog.boundingBox();
+    expect(box.x).toBeLessThanOrEqual(1);
+    expect(Math.round(box.y + box.height)).toBeGreaterThanOrEqual(843);
+    await dialog.getByRole("checkbox", { name: /Signal processing/ }).check();
+    await expect(page).toHaveURL(/topic=signal-processing/);
+    await dialog.getByRole("button", { name: "Done" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.getByRole("group", { name: "Active filters" })).toContainText("Signal processing");
+    await expect(page.getByRole("button", { name: "Filters, 1 on" })).toBeVisible();
+    expect(await scrollsSideways(page)).toBe(false);
+  });
+
+  test("the search button opens search as a full screen sheet", async ({ page }) => {
     await openSite(page);
-    const search = page.getByRole("searchbox", { name: "Name or acronym" });
+    const search = page.getByRole("combobox", { name: "Search conferences" });
+    const toggle = page.getByRole("button", { name: "Search", exact: true });
     await expect(search).toBeHidden();
-    await page.locator("#search-toggle").click();
+    await toggle.click();
     await expect(search).toBeVisible();
     await expect(search).toBeFocused();
+    const sheet = await page.locator("#search-box").boundingBox();
+    expect(sheet.x).toBeLessThanOrEqual(1);
+    expect(sheet.width).toBeGreaterThanOrEqual(389);
+
     await search.fill("ICASSP");
+    await expect(page.locator("#search-panel").getByRole("option").first()).toBeVisible();
+    await search.press("Enter");
     await expect(page).toHaveURL(/q=ICASSP/);
+    await expect(search).toBeHidden();
+    await expect(toggle).toBeFocused();
+
+    // Cancel leaves search and keeps the calendar as it was.
+    await toggle.click();
+    await expect(search).toHaveValue("ICASSP");
     await page.getByRole("button", { name: "Cancel" }).click();
     await expect(search).toBeHidden();
-    await expect(page).not.toHaveURL(/q=/);
+    await expect(page).toHaveURL(/q=ICASSP/);
+    await expect(toggle).toBeFocused();
+  });
+
+  test("choosing a search result opens its details as a bottom sheet", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    await page.getByRole("button", { name: "Search", exact: true }).click();
+    const search = page.getByRole("combobox", { name: "Search conferences" });
+    await search.fill("neurips");
+    await page.locator("#search-panel").getByRole("group", { name: "Conferences" }).getByRole("option").first().click();
+    await expect(search).toBeHidden();
+    const detail = page.locator("#detail");
+    await expect(detail).toBeVisible();
+    await expect(detail.locator("#detail-title")).toContainText("NeurIPS");
+    await expect(page).toHaveURL(/edition=neurips-2027/);
   });
 });
 

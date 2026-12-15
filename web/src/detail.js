@@ -226,6 +226,14 @@ export function createDetail(panel, context) {
     title.id = "detail-title";
     titles.append(title);
     if (edition.name) titles.append(make("p", "sub", edition.name));
+    if (!edition.missing && context.rankSources.length) {
+      const best = ranksOf(edition).find((entry) => entry.rank);
+      if (best) {
+        const badge = make("p", "head-rank");
+        badge.append(make("span", "rank-pill", best.rank), document.createTextNode(` ${best.source.label || best.source.id}`));
+        titles.append(badge);
+      }
+    }
     const closeButton = make("button", "btn icon");
     closeButton.type = "button";
     closeButton.setAttribute("aria-label", t("detail.close"));
@@ -420,27 +428,51 @@ export function createDetail(panel, context) {
     return element;
   }
 
+  /**
+   * Rank of an edition in every loaded table.
+   *
+   * Returns
+   * -------
+   * A list of ``{ source, rank, match }`` in the order of the tables.
+   */
+  function ranksOf(edition) {
+    const detail = edition.rankings || {};
+    return context.rankSources.map((source) => {
+      const entry = detail[source.id];
+      const rank = entry ? entry.rank : rankIn(edition, source.id, context.rankings);
+      const match = entry ? entry.match : (edition.rank_latest && edition.rank_latest.source === source.id ? edition.rank_latest.match : null);
+      return { source, rank: rank && (!match || match !== "none") ? rank : null, match };
+    });
+  }
+
   function ranksSection(edition) {
     const element = section(t("detail.ranks"));
-    const sources = context.rankSources;
-    if (!sources.length) {
+    if (!context.rankSources.length) {
       element.append(make("p", "note", t("detail.no_info")));
       return element;
     }
-    const table = make("table", "rank-table");
-    const detail = edition.rankings || {};
-    for (const source of sources) {
-      const row = table.insertRow();
-      row.insertCell().textContent = source.label || source.id;
-      const rank = detail[source.id] ? detail[source.id].rank : rankIn(edition, source.id, context.rankings);
-      const match = detail[source.id] ? detail[source.id].match : null;
-      const cell = row.insertCell();
-      cell.append(make("span", "rank-pill", rank || "–"));
-      const note = row.insertCell();
-      if (rank && match && match !== "none" && match !== "ambiguous") note.textContent = t(`detail.rank_match.${match}`);
-      else if (!rank) note.textContent = t("detail.rank_not_in");
+    const grid = make("ul", "rank-grid");
+    let fuzzy = false;
+    for (const { source, rank, match } of ranksOf(edition)) {
+      const label = source.label || source.id;
+      const tile = make("li", rank ? "rank-tile" : "rank-tile none");
+      tile.append(make("span", "rank-src", label));
+      const value = make("span", "rank-val", rank || "–");
+      tile.append(value);
+      let note = rank ? "" : t("detail.rank_not_in");
+      if (rank && match && match !== "none" && match !== "ambiguous" && match !== "exact_acronym") {
+        note = t(`detail.rank_match.${match}`);
+        if (match === "fuzzy_title") {
+          fuzzy = true;
+          value.append(make("span", "rank-approx", "≈"));
+        }
+      }
+      if (note) tile.title = note;
+      tile.setAttribute("aria-label", `${label}: ${rank || "–"}${note ? `, ${note}` : ""}`);
+      grid.append(tile);
     }
-    element.append(table);
+    element.append(grid);
+    if (fuzzy) element.append(make("p", "note", `≈ ${t("detail.rank_match.fuzzy_title")}`));
     return element;
   }
 

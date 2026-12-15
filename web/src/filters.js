@@ -49,23 +49,135 @@ export function defaultFilters(rankSource = null) {
   };
 }
 
+/** Families whose tables use the CORE letter scale. */
+export const LETTER_FAMILIES = ["CORE", "ERA"];
+
+const UNRANKED_RE = /^(unranked|not ranked|n\/a|-+)$|^(national|regional)\b/i;
+
+/**
+ * Family of a ranking source, such as ``CORE``, ``ERA`` or ``Qualis``.
+ *
+ * Parameters
+ * ----------
+ * source
+ *     Source id such as ``ICORE2026``.
+ * rankings
+ *     Content of ``rankings.json``, or ``null``.
+ *
+ * Returns
+ * -------
+ * The family named in ``rankings.json``. Without one, ``CORE`` for ids that
+ * look like CORE or ERA tables, else ``null``.
+ */
+export function rankFamily(source, rankings) {
+  const list = rankings && Array.isArray(rankings.sources) ? rankings.sources : [];
+  const entry = list.find((item) => item && item.id === source);
+  if (entry && entry.family) return String(entry.family);
+  if (/^(I?CORE|ERA)\d*/i.test(String(source || ""))) return "CORE";
+  return null;
+}
+
+/**
+ * Whether a family ranks on the A*, A, B, C letter scale.
+ *
+ * Parameters
+ * ----------
+ * family
+ *     Family name, or ``null`` when not known.
+ *
+ * Returns
+ * -------
+ * ``true`` for CORE, ERA and unknown families.
+ */
+export function usesLetterScale(family) {
+  return !family || LETTER_FAMILIES.includes(String(family).toUpperCase());
+}
+
 /**
  * Rank bucket of a rank as written in a table.
  *
  * Parameters
  * ----------
  * rank
- *     Rank text such as ``A*`` or ``Unranked``, or ``null``.
+ *     Rank text such as ``A*``, ``B2`` or ``Unranked``, or ``null``.
+ * family
+ *     Family of the table the rank comes from. CORE, ERA and unknown
+ *     families keep only ``RANK_LEVELS``. Other families keep their own
+ *     scale, such as ``A1`` or ``B5`` for Qualis.
  *
  * Returns
  * -------
- * One of ``RANK_LEVELS``, ``unranked`` for any other text and ``unknown``
- * when there is no rank.
+ * The rank in upper case, ``unranked`` for text that is no rank on the
+ * scale (``Unranked``, ``National: France``) and ``unknown`` when there is
+ * no rank.
  */
-export function rankBucket(rank) {
-  if (rank === null || rank === undefined || rank === "") return UNKNOWN;
-  const text = String(rank).trim().toUpperCase();
-  return RANK_LEVELS.includes(text) ? text : UNRANKED;
+export function rankBucket(rank, family = null) {
+  if (rank === null || rank === undefined || String(rank).trim() === "") return UNKNOWN;
+  const text = String(rank).trim().replace(/\s+/g, " ").toUpperCase();
+  if (usesLetterScale(family)) return RANK_LEVELS.includes(text) ? text : UNRANKED;
+  return UNRANKED_RE.test(text) ? UNRANKED : text;
+}
+
+/**
+ * Compare two rank buckets of one family, best first.
+ *
+ * Parameters
+ * ----------
+ * a, b
+ *     Values from :func:`rankBucket`.
+ * family
+ *     Family of the table.
+ *
+ * Returns
+ * -------
+ * A number for ``Array.prototype.sort``. Letter scales follow
+ * ``RANK_LEVELS``, other scales compare as text with numbers in natural
+ * order (A1, A2, B1 … B5, C), and ``unranked`` then ``unknown`` come last.
+ */
+export function compareRanks(a, b, family = null) {
+  const tail = (value) => (value === UNRANKED ? 1 : value === UNKNOWN ? 2 : 0);
+  if (tail(a) || tail(b)) return tail(a) - tail(b);
+  if (usesLetterScale(family)) {
+    const at = (value) => {
+      const index = RANK_LEVELS.indexOf(value);
+      return index < 0 ? RANK_LEVELS.length : index;
+    };
+    return at(a) - at(b) || String(a).localeCompare(String(b));
+  }
+  return String(a).localeCompare(String(b), "en", { numeric: true, sensitivity: "base" });
+}
+
+/**
+ * Values the rank filter offers for one source, from the ranks in the data.
+ *
+ * Parameters
+ * ----------
+ * editions
+ *     List of edition summaries.
+ * source
+ *     Source id.
+ * rankings
+ *     Content of ``rankings.json``, or ``null``.
+ *
+ * Returns
+ * -------
+ * A list of ``{ value, count }`` in scale order. CORE and ERA always offer
+ * A*, A, B and C, even with no edition. ``unranked`` and ``unknown`` close
+ * the list.
+ */
+export function rankValues(editions, source, rankings) {
+  const family = rankFamily(source, rankings);
+  const counts = new Map();
+  if (usesLetterScale(family)) for (const level of RANK_LEVELS) counts.set(level, 0);
+  counts.set(UNRANKED, 0);
+  counts.set(UNKNOWN, 0);
+  for (const edition of editions || []) {
+    const value = rankBucket(rankIn(edition, source, rankings), family);
+    counts.set(value, (counts.get(value) || 0) + 1);
+  }
+  return [...counts]
+    .map(([value, count]) => ({ value, count }))
+    .sort((a, b) => compareRanks(a.value, b.value, family));
 }
 
 /**
@@ -173,6 +285,7 @@ export function makeMatcher(state, context = {}) {
   // Same word rules as the search box (search.js), so both agree.
   const queryTest = makeQueryTest(state.q);
   const ranks = new Set(state.ranks || []);
+  const family = rankFamily(state.rankSource, rankings);
   const topics = new Set(state.topics || []);
   const countries = new Set(state.countries || []);
   const continents = new Set(state.continents || []);
@@ -186,7 +299,7 @@ export function makeMatcher(state, context = {}) {
     if (state.hideFlagged && Array.isArray(edition.flags) && edition.flags.some((flag) => hidden.has(flag))) return false;
     if (queryTest && !queryTest(edition)) return false;
     if (kinds.size && !kinds.has(isWorkshop(edition) ? "workshop" : "conference")) return false;
-    if (ranks.size && !ranks.has(rankBucket(rankIn(edition, state.rankSource, rankings)))) return false;
+    if (ranks.size && !ranks.has(rankBucket(rankIn(edition, state.rankSource, rankings), family))) return false;
     if (topics.size) {
       const own = topicsOf(edition);
       if (own.length === 0 ? !topics.has(UNKNOWN) : !own.some((topic) => topics.has(topic))) return false;

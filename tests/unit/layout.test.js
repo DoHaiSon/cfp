@@ -4,29 +4,7 @@ import {
   MAX_SPAN_DAYS, addDays, addMonths, dayMarks, daysInMonth, eventDays, eventsByDay, isDay, localToday, monthMatrix,
   monthStart, moveDay, nextSelection, sameMonth, weekStart, weekday,
 } from "../../web/src/month_math.js";
-import { PHONE_WIDTH, SIDEBAR_KEY, isPhone, saveSidebar, sidebarLayout, storedSidebar } from "../../web/src/sidebar_state.js";
-
-/**
- * A ``localStorage`` stand in.
- *
- * Parameters
- * ----------
- * values
- *     Starting content.
- *
- * Returns
- * -------
- * An object with ``getItem``, ``setItem``, ``removeItem`` and ``values``.
- */
-function memoryStorage(values = {}) {
-  const store = { ...values };
-  return {
-    values: store,
-    getItem: (key) => (key in store ? store[key] : null),
-    setItem: (key, value) => { store[key] = String(value); },
-    removeItem: (key) => { delete store[key]; },
-  };
-}
+import { PHONE_WIDTH, isPhone } from "../../web/src/screen.js";
 
 /**
  * A calendar event as ``toEvents`` makes it.
@@ -189,30 +167,10 @@ describe("drag on the bottom sheet", () => {
   });
 });
 
-describe("sidebar state", () => {
-  it("is open unless closed was stored", () => {
-    expect(storedSidebar(memoryStorage())).toBe("open");
-    expect(storedSidebar(memoryStorage({ [SIDEBAR_KEY]: "closed" }))).toBe("closed");
-    expect(storedSidebar(memoryStorage({ [SIDEBAR_KEY]: "nonsense" }))).toBe("open");
-    expect(storedSidebar({ getItem() { throw new Error("blocked"); } })).toBe("open");
-    expect(storedSidebar(null)).toBe("open");
-  });
-
-  it("stores only the closed choice", () => {
-    const storage = memoryStorage();
-    saveSidebar(storage, "closed");
-    expect(storage.values).toEqual({ [SIDEBAR_KEY]: "closed" });
-    saveSidebar(storage, "open");
-    expect(storage.values).toEqual({});
-    expect(() => saveSidebar({ setItem() { throw new Error("blocked"); } }, "closed")).not.toThrow();
-  });
-
-  it("docks beside the calendar on wide screens and is a sheet on phones", () => {
+describe("screen size", () => {
+  it("gives the phone layout up to the phone width", () => {
     expect(isPhone(PHONE_WIDTH)).toBe(true);
+    expect(isPhone(390)).toBe(true);
     expect(isPhone(PHONE_WIDTH + 1)).toBe(false);
-    expect(sidebarLayout(1280, "open", false)).toEqual({ mode: "docked", visible: true });
-    expect(sidebarLayout(1280, "closed", true)).toEqual({ mode: "docked", visible: false });
-    expect(sidebarLayout(390, "open", false)).toEqual({ mode: "sheet", visible: false });
-    expect(sidebarLayout(390, "closed", true)).toEqual({ mode: "sheet", visible: true });
   });
 });

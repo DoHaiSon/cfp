@@ -1,11 +1,10 @@
 /**
- * The FullCalendar view: month, week and list. The table view is separate,
- * in table.js, and so is the phone month grid, in month_grid.js. This module touches the DOM. The events come from events.js.
+ * The month grid of wide screens, drawn by FullCalendar. The phone month
+ * grid is in month_grid.js and the year view in year_view.js. This module
+ * touches the DOM. The events come from events.js.
  */
 import { Calendar } from "@fullcalendar/core";
 import dayGridPlugin from "@fullcalendar/daygrid";
-import listPlugin from "@fullcalendar/list";
-import { fcViewFor } from "./calendar_view.js";
 import { t } from "./i18n.js";
 
 /**
@@ -24,6 +23,14 @@ function eventContent(arg) {
   const props = arg.event.extendedProps;
   const body = document.createElement("span");
   body.className = "ev-body";
+  // Deadlines read as a colored dot and text, the event itself as a filled
+  // bar, as timed and all day events do in a calendar app.
+  if (props.type !== "conference") {
+    const dot = document.createElement("span");
+    dot.className = "ev-dot";
+    dot.setAttribute("aria-hidden", "true");
+    body.append(dot);
+  }
   if (props.workshop) {
     const tag = document.createElement("span");
     tag.className = "ev-tag";
@@ -82,21 +89,19 @@ function eventLabel(event) {
  * element
  *     Element to render into.
  * options
- *     Object with ``view`` (site view), ``date`` (``YYYY-MM-DD`` or empty),
+ *     Object with ``date`` (``YYYY-MM-DD`` or empty),
  *     ``onEventClick(editionId)`` and ``onDatesChange({title, date})``.
  *
  * Returns
  * -------
- * An object with ``setEvents(events)``, ``setView(view)``, ``prev()``,
- * ``next()``, ``today()``, ``gotoDate(day)``, ``resize()``,
- * ``currentDate()`` and ``title()``.
+ * An object with ``setEvents(events)``, ``prev()``, ``next()``,
+ * ``today()``, ``gotoDate(day)``, ``resize()``, ``currentDate()`` and
+ * ``title()``.
  */
 export function createCalendar(element, options) {
-  let siteView = options.view || "month";
-  let hasEvents = false;
   const calendar = new Calendar(element, {
-    plugins: [dayGridPlugin, listPlugin],
-    initialView: fcViewFor(siteView, window.innerWidth),
+    plugins: [dayGridPlugin],
+    initialView: "dayGridMonth",
     initialDate: options.date || undefined,
     headerToolbar: false,
     // Fill the main area and stretch the weeks to its height, as a calendar
@@ -109,24 +114,12 @@ export function createCalendar(element, options) {
     fixedWeekCount: false,
     eventDisplay: "block",
     eventOrder: "start,-duration,title",
-    noEventsContent: () => (hasEvents ? t("event.none_in_range") : t("filter.none_match")),
     eventContent,
     eventDidMount(arg) {
       const target = arg.el;
       target.dataset.edition = arg.event.extendedProps.editionId;
       target.setAttribute("aria-label", eventLabel(arg.event));
       target.setAttribute("role", "button");
-      // FullCalendar already makes day grid events focusable and opens them
-      // on Enter or Space. List rows drawn with our own content are not, so
-      // only those get the keys here, else the panel would open twice.
-      if (target.hasAttribute("tabindex")) return;
-      target.tabIndex = 0;
-      target.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          options.onEventClick(arg.event.extendedProps.editionId, target);
-        }
-      });
     },
     eventClick(arg) {
       arg.jsEvent.preventDefault();
@@ -142,24 +135,14 @@ export function createCalendar(element, options) {
 
   return {
     setEvents(events) {
-      hasEvents = events.length > 0;
       calendar.batchRendering(() => {
         calendar.removeAllEventSources();
         calendar.addEventSource(events);
       });
     },
-    setView(view) {
-      siteView = view;
-      const wanted = fcViewFor(view, window.innerWidth);
-      if (calendar.view.type !== wanted) calendar.changeView(wanted);
-      // The calendar may have been hidden behind the table, so measure again.
-      else calendar.updateSize();
-    },
-    resize() {
-      const wanted = fcViewFor(siteView, window.innerWidth);
-      if (calendar.view.type !== wanted) calendar.changeView(wanted);
-      calendar.updateSize();
-    },
+    // The calendar may have been hidden behind the year view, so measure it
+    // again when it shows.
+    resize: () => calendar.updateSize(),
     prev: () => calendar.prev(),
     next: () => calendar.next(),
     today: () => calendar.today(),

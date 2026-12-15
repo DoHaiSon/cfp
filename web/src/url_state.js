@@ -1,21 +1,23 @@
 /**
  * Filter state and view kept in the URL fragment, so a link can be shared.
  *
- * Example: ``#view=month&rank=ICORE2026:A*,A&topic=signal-processing&country=VN``.
+ * Example: ``#view=year&rank=ICORE2026:A*,A&topic=signal-processing&country=VN``.
  * Pure functions, no DOM.
+ *
+ * The page offers the search text, the rank, the topic, the country and the
+ * "still accepting papers" switch. Keys that older links may still hold
+ * (continent, kind, type, publisher, from, to, extended, flagged) are
+ * ignored, since no control could show or undo them.
  */
 
+import { shownView } from "./calendar_view.js";
 import { defaultFilters } from "./filters.js";
 
-export const VIEWS = ["month", "week", "list", "table"];
+export { VIEWS } from "./calendar_view.js";
 
 const LIST_KEYS = {
   topic: "topics",
   country: "countries",
-  continent: "continents",
-  kind: "kinds",
-  type: "types",
-  publisher: "publishers",
 };
 
 function joinList(values) {
@@ -55,7 +57,8 @@ export function encodeState(page, defaultRankSource = null) {
   const parts = [];
   const filters = page.filters || defaultFilters(defaultRankSource);
   const add = (key, value) => parts.push(`${key}=${value}`);
-  if (page.view && page.view !== "month") add("view", page.view);
+  const view = shownView(page.view);
+  if (view !== "month") add("view", view);
   if (page.date) add("date", page.date);
   if (filters.q && filters.q.trim()) add("q", encodeURIComponent(filters.q.trim()));
   if (filters.ranks.length || (filters.rankSource && filters.rankSource !== defaultRankSource)) {
@@ -64,11 +67,7 @@ export function encodeState(page, defaultRankSource = null) {
   for (const [key, field] of Object.entries(LIST_KEYS)) {
     if (filters[field].length) add(key, joinList(filters[field]));
   }
-  if (filters.from) add("from", filters.from);
-  if (filters.to) add("to", filters.to);
   if (filters.open) add("open", "1");
-  if (filters.extended) add("extended", "1");
-  if (!filters.hideFlagged) add("flagged", "1");
   if (page.edition) add("edition", encodeURIComponent(page.edition));
   return parts.join("&");
 }
@@ -99,7 +98,8 @@ export function decodeState(fragment, defaultRankSource = null) {
     const raw = at < 0 ? "" : pair.slice(at + 1);
     let value = raw;
     if (key === "view") {
-      if (VIEWS.includes(raw)) page.view = raw;
+      // Week, list and table views are gone, so such links open the month.
+      page.view = shownView(raw);
     } else if (key === "date") {
       if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) page.date = raw;
     } else if (key === "edition") {
@@ -122,14 +122,8 @@ export function decodeState(fragment, defaultRankSource = null) {
       filters.ranks = colon < 0 ? [] : splitList(raw.slice(colon + 1));
     } else if (LIST_KEYS[key]) {
       filters[LIST_KEYS[key]] = splitList(raw);
-    } else if (key === "from" || key === "to") {
-      if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) filters[key] = raw;
     } else if (key === "open") {
       filters.open = raw === "1";
-    } else if (key === "extended") {
-      filters.extended = raw === "1";
-    } else if (key === "flagged") {
-      filters.hideFlagged = raw !== "1";
     }
   }
   return page;

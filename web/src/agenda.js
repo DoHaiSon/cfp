@@ -1,6 +1,7 @@
 /**
- * The agenda under the phone month grid: the events of the selected day.
- * Which events belong to a day is worked out in month_math.js.
+ * The list of the events of one day: the agenda under the phone month grid,
+ * and the list that opens from a day of the year view. Which events belong
+ * to a day is worked out in month_math.js.
  */
 import { lang, t } from "./i18n.js";
 import { formatDayWith } from "./month_grid.js";
@@ -52,22 +53,29 @@ function notesOf(props) {
  *     Element to draw into.
  * onOpen
  *     Called with an edition id and the row that was chosen.
+ * options
+ *     Object with ``titleId``, the id of the day title, ``agenda-title`` by
+ *     default, and ``title``, an element that already names the list, in
+ *     place of the title drawn here.
  *
  * Returns
  * -------
  * An object with ``render(day, events)``.
  */
-export function createAgenda(container, onOpen) {
-  const title = document.createElement("h2");
-  title.className = "agenda-title";
-  title.id = "agenda-title";
+export function createAgenda(container, onOpen, options = {}) {
+  const title = options.title || document.createElement("h2");
+  if (!options.title) {
+    title.className = "agenda-title";
+    title.id = options.titleId || "agenda-title";
+  }
   const list = document.createElement("ul");
   list.className = "agenda-list";
   list.setAttribute("aria-labelledby", title.id);
   const empty = document.createElement("p");
   empty.className = "agenda-empty";
   empty.textContent = t("agenda.empty");
-  container.replaceChildren(title, list, empty);
+  if (options.title) container.replaceChildren(list, empty);
+  else container.replaceChildren(title, list, empty);
 
   function render(day, events) {
     title.textContent = day ? formatDayWith(day, { weekday: "long", month: "long", day: "numeric" }) : "";
