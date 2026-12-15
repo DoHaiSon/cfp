@@ -425,7 +425,10 @@ def extract(raw, source_info):
     not say, and the record then goes to the review queue as unparsed.
     ``commitment_dates`` lists every date the record labels as a commitment
     deadline, also those that :func:`one_per_type` keeps only as
-    alternatives.
+    alternatives. ``listing_only`` is true when the adapter built the
+    record from a listing row alone (``extra.partial``, as WikiCFP and
+    EasyChair do for an event page they did not read), whose dates are the
+    least sure reading (see :func:`pipeline.normalize.history.confidence`).
     """
     source = str(raw.get("source") or "unknown")
     source_id = str(raw.get("source_id") or "")
@@ -496,6 +499,7 @@ def extract(raw, source_info):
         topics = [part.strip() for part in re.split(r"[;,|]", topics) if part.strip()]
     proceedings = first(raw, "proceedings", "proceedings_url")
     official = bool(source_info.get("official", False))
+    extra = raw.get("extra") if isinstance(raw.get("extra"), dict) else {}
     every_milestone = read_all_milestones(raw, official)
     return {
         "ref": f"{source}:{source_id}",
@@ -526,5 +530,6 @@ def extract(raw, source_info):
         "parent_raw": first(raw, "parent", "colocated_with", "co_located_with", "in_conjunction_with"),
         "proceedings": proceedings,
         "official": official,
+        "listing_only": extra.get("partial") is True,
         "raw": raw,
     }

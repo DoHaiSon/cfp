@@ -15,6 +15,7 @@ from .extract import extract
 from .flags import compute_flags, edition_base_year, is_placeholder
 from .text import fold, host_of, is_shared_host, normalize_acronym
 from .topics import Taxonomy, assign_topics, ranking_codes
+from .tracks import TrackRules, fold_abstract_tracks, headline_track, natural_key, track_key  # noqa: F401
 
 SCHEMA_VERSION = 1
 RAW_SCHEMA = "cfp.raw/1"
@@ -239,32 +240,6 @@ def set_topics(edition, result, codes):
     edition["topics_unmapped"] = result["unmapped"]
     edition["topics_for"] = codes
 
-TRACK_WORD_RE = re.compile(r"[a-z0-9]+")
-
-
-def track_key(track):
-    """Key under which two spellings of one track name are the same track.
-
-    Parameters
-    ----------
-    track
-        Track name as extracted (lower case).
-
-    Returns
-    -------
-    The words of the name without separators, the word "track" and a
-    plural "s", so that ``industry`` and ``Industry Track``, or
-    ``system-demonstrations`` and ``System Demonstration``, give one key.
-    """
-    words = []
-    for word in TRACK_WORD_RE.findall(str(track).lower()):
-        if word == "track":
-            continue
-        if len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
-            word = word[:-1]
-        words.append(word)
-    return " ".join(words) or str(track)
-
 
 def merge_track_spellings(grouped):
     """Merge milestone observations of tracks whose names differ only in spelling.
@@ -453,6 +428,8 @@ def run(root, generated_at=None, geonames=None, write=True):
     blocked = load_yaml(taxonomy_dir / "blocked_domains.yaml", []) or []
     flag_rules = load_yaml(taxonomy_dir / "flag_rules.yaml", {})
     ranking_sources = load_yaml(taxonomy_dir / "ranking_sources.yaml", [])
+    track_rules = TrackRules(load_yaml(taxonomy_dir / "tracks.yaml", {}))
+    now = to_utc(generated_at)
     cities = country_mod.load_city_table(geonames, taxonomy_dir / "cities_seed.tsv",
                                          load_yaml(taxonomy_dir / "well_known_cities.yaml", {}))
     country_index = country_mod.build_country_index(aliases)
@@ -577,6 +554,7 @@ def run(root, generated_at=None, geonames=None, write=True):
     for edition in editions:
         grouped = merge_track_spellings(history.observations(edition["cluster"]))
         grouped, retyped = retype_commitments(grouped, edition["cluster"])
+        grouped, folded = fold_abstract_tracks(grouped, track_rules)
         # A stored change to or from a date now read as the commitment
         # deadline was never a change of the paper deadline.
         retyped_at = {(entry["track"], to_utc(entry["at"])) for entry in retyped}
@@ -587,6 +565,7 @@ def run(root, generated_at=None, geonames=None, write=True):
         base_year = edition_base_year(edition)
         live = history.live_dates(edition["cluster"])
         dropped = []
+        outranked = []
         for (track, milestone_type), items in sorted(grouped.items()):
             key = f"{track}/{milestone_type}"
             items, placeholders = drop_placeholders(items, base_year)
@@ -603,6 +582,9 @@ def run(root, generated_at=None, geonames=None, write=True):
                     edition_state[key] = stored_changes
                 continue
             line = history.timeline(items, milestone_type)
+            # A stored change to or from a listing date that now loses to a
+            # fuller record never changed the published value.
+            stored_changes = history.drop_outranked(stored_changes, [item["at"] for item in line["outranked"]])
             changes = history.merge_state(stored_changes, line["history"])
             if changes:
                 edition_state[key] = changes
@@ -621,6 +603,10 @@ def run(root, generated_at=None, geonames=None, write=True):
             }
             tracks.setdefault(track, []).append(milestone)
             all_milestones.append(milestone)
+            for item in line["outranked"]:
+                outranked.append({"track": track, "type": milestone_type, "at": item["at"], "chosen": current["at"],
+                                  "reason": "listing_only", "ref": item["ref"], "source": item["source"],
+                                  "previous": list(item["previous"])})
         if edition_state:
             new_state[edition["id"]] = edition_state
         order = {name: index for index, name in enumerate(("abstract", "submission", "rebuttal", "notification",
@@ -629,9 +615,9 @@ def run(root, generated_at=None, geonames=None, write=True):
             milestones.sort(key=lambda item: (item["at"] or "9999", order.get(item["type"], 99)))
         edition["tracks"] = tracks
         edition["milestones_dropped"] = dropped
-        edition["milestones_retyped"] = retyped
-        main = "main" if "main" in tracks else (sorted(tracks)[0] if tracks else None)
-        edition["main_track"] = main
+        edition["milestones_retyped"] = retyped + folded
+        edition["milestones_outranked"] = outranked
+        edition["main_track"] = headline_track(tracks, track_rules, now)
         flags = compute_flags(edition, all_milestones, blocked, flag_rules.get("test_patterns", []))
         cleared = set(edition["fix"].get("clear_flags") or [])
         edition["flags"] = [flag for flag in flags if flag not in cleared]
@@ -827,7 +813,8 @@ def run(root, generated_at=None, geonames=None, write=True):
             "location_raw": edition["location"],
             "tracks": [{"id": track, "milestones": [
                 {key: value for key, value in milestone.items() if key != "track"} for milestone in milestones]}
-                for track, milestones in sorted(edition["tracks"].items(), key=lambda item: (item[0] != "main", item[0]))],
+                for track, milestones in sorted(edition["tracks"].items(),
+                                                key=lambda item: (item[0] != "main", natural_key(item[0])))],
             "rankings": {table: {"rank": result["rank"], "match": result["match"], "title": result["title"]}
                          for table, result in edition["ranks"].items()},
             "sources": sorted(sources.values(), key=lambda entry: entry["ref"]),
@@ -841,6 +828,7 @@ def run(root, generated_at=None, geonames=None, write=True):
                 "dates": edition["dates_provenance"],
                 "milestones_dropped": edition["milestones_dropped"],
                 "milestones_retyped": edition["milestones_retyped"],
+                "milestones_outranked": edition["milestones_outranked"],
             },
             "review": open_items,
             "topic_labels": {topic: topic_by_id[topic]["en"] for topic in edition["topics"]["value"] if topic in topic_by_id},

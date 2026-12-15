@@ -87,7 +87,20 @@ plan section 3.1: `series_id`, `name`, `kind`, `parent_id`, `country`,
 `city`, `start`, `end`, `publisher`, `topics`, `rank_latest`, `milestones`,
 `homepage`, `flags`. `demo: true` marks sample data.
 
-- `milestones` holds the main track only, which is what the calendar draws.
+- `milestones` holds one track only, which is what the calendar draws, each
+  milestone with its `track`. Track names fall into classes set by rules in
+  `data/taxonomy/tracks.yaml`: `main` (`main`, `research track`, ...),
+  `cycle` (rounds of the main papers: `cycle 2`, `conference round 1`,
+  `research track cycle 2`), `abstracts`, `secondary` (tutorials,
+  workshops, demos, doctoral consortia, industry, posters, challenges and
+  the like) and `other` (EDAS `earliest track`). The track shown is `main`;
+  when the papers come in rounds, the round whose call (submission
+  deadline, else abstract deadline) closes next after `generated_at`, or
+  the last to close once all have closed, and `main` instead when it closes
+  within a day of that round (it repeats it). Without a main or round
+  track, the first `other` track in natural order. A `secondary` or
+  `abstracts` track is never shown, so an edition that has only such
+  tracks has no `milestones` here (they stay in its detail file).
   `time_assumed: true` is added when the source gave a date without a time.
 - `country` and `topics` are `{value, status, method}`. `kind` and `publisher`
   are plain values here and full `{value, status, method}` objects in the
@@ -146,7 +159,9 @@ Loaded when the detail panel opens. Everything in the index entry plus:
   Track names that differ only in spelling across sources are one track
   (`industry` and `Industry Track`, `system-demonstrations` and
   `System Demonstration`): case, separators, the word "track" and a plural
-  "s" are ignored. One record gives at most one date per track and type:
+  "s" are ignored. Rounds stay tracks of their own (`cycle 1`, `cycle 2`,
+  ...), listed after `main` in natural order (`cycle 2` before
+  `cycle 10`). One record gives at most one date per track and type:
   when it lists several (a paper deadline beside supplementary-material,
   withdrawal or workshop-proposal deadlines, a rebuttal period's start and
   end, rounds not split into tracks), the one whose label says extended is
@@ -158,6 +173,15 @@ Loaded when the detail panel opens. Everything in the index entry plus:
   records still both list for that type of milestone (or as `other`), the
   old one not shown as replaced, is dropped from `history`. Labels with
   "supplement" or "withdraw" are `other`, never `submission`.
+- When sources disagree on a milestone, a date read from a listing row
+  alone (the adapter's `extra.partial`: a WikiCFP or EasyChair listing whose
+  event page was not read) loses to every other reading, such as a curated
+  list (ccfddl, ai-deadlines), the event's page on the same site or an
+  official source. Then an official source wins, then a record with a
+  single date for the milestone, then the newest reading. The losing
+  listing date is kept in `provenance.milestones_outranked` (below), and
+  changes to it, or source changes away from it, are left out of
+  `history` and of the stored state.
 - `history`: list of `{kind, old, new, detected_at, source}`, plus
   `reported_by_source: true` when the source itself listed the old date. `kind` is
   `extended` (same source, later date), `moved_earlier`, `changed`,
@@ -194,6 +218,17 @@ Loaded when the detail panel opens. Everything in the index entry plus:
   "Commitment deadline" and leaves the submission milestone and its stored
   history. A date whose own label names a commitment is typed `other` when
   it is read (`pipeline/normalize/extract.py`).
+  `milestones_retyped` also lists the dates of an `abstracts` track (a call
+  for abstracts that a source put on a track of its own) moved to the main
+  track's `abstract` deadline, each `{track, type, new_track: main,
+  new_type, at, reason: abstract_track, refs, sources}`: when the main track
+  has no submission deadline (the event takes abstracts only; its other
+  milestones move too), or when the call closes on or before the main
+  submission deadline and the main track has no abstract deadline on
+  another day. A call for abstracts after the paper deadline stays a track.
+  `provenance.milestones_outranked` lists listing-only dates that lost to a
+  fuller record, each `{track, type, at, chosen, reason: listing_only, ref,
+  source, previous}`.
   `provenance.topics.field_of_research` is `{source, codes}`, the ranking table and FoR codes
   used for the topics, or `null` when the series has no matched row with codes.
 - `review`: ids of open review queue entries for this edition.
