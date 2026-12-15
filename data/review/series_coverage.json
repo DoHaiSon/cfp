@@ -5,10 +5,10 @@
    "covered": 10,
    "field": "ai",
    "label": "Artificial intelligence",
-   "missing": 2,
-   "share": 0.857,
+   "missing": 1,
+   "share": 0.923,
    "stale": 0,
-   "total": 14
+   "total": 13
   },
   {
    "between": 4,
@@ -25,10 +25,10 @@
    "covered": 4,
    "field": "computer-vision",
    "label": "Computer vision",
-   "missing": 0,
-   "share": 1.0,
+   "missing": 1,
+   "share": 0.875,
    "stale": 0,
-   "total": 7
+   "total": 8
   },
   {
    "between": 5,
@@ -81,8 +81,8 @@
    "total": 12
   },
   {
-   "between": 2,
-   "covered": 3,
+   "between": 1,
+   "covered": 4,
    "field": "communications",
    "label": "Communications",
    "missing": 1,
@@ -145,40 +145,40 @@
    "covered": 3,
    "field": "robotics",
    "label": "Robotics",
-   "missing": 4,
-   "share": 0.5,
+   "missing": 5,
+   "share": 0.444,
    "stale": 0,
-   "total": 8
+   "total": 9
   },
   {
    "between": 2,
    "covered": 7,
    "field": "theory",
    "label": "Theory and algorithms",
-   "missing": 5,
-   "share": 0.643,
+   "missing": 7,
+   "share": 0.562,
    "stale": 0,
-   "total": 14
+   "total": 16
   },
   {
    "between": 0,
    "covered": 6,
    "field": "programming-languages",
    "label": "Programming languages",
-   "missing": 1,
-   "share": 0.857,
+   "missing": 3,
+   "share": 0.667,
    "stale": 0,
-   "total": 7
+   "total": 9
   },
   {
    "between": 2,
    "covered": 14,
    "field": "software-engineering",
    "label": "Software engineering",
-   "missing": 4,
-   "share": 0.8,
+   "missing": 2,
+   "share": 0.889,
    "stale": 0,
-   "total": 20
+   "total": 18
   },
   {
    "between": 4,
@@ -195,28 +195,28 @@
    "covered": 9,
    "field": "systems",
    "label": "Systems",
-   "missing": 2,
-   "share": 0.882,
+   "missing": 0,
+   "share": 1.0,
    "stale": 0,
-   "total": 17
+   "total": 15
   },
   {
    "between": 2,
    "covered": 6,
    "field": "hci",
    "label": "Human-computer interaction",
-   "missing": 3,
-   "share": 0.727,
+   "missing": 1,
+   "share": 0.889,
    "stale": 0,
-   "total": 11
+   "total": 9
   },
   {
    "between": 0,
-   "covered": 7,
+   "covered": 8,
    "field": "graphics",
    "label": "Graphics and VR",
-   "missing": 1,
-   "share": 0.875,
+   "missing": 0,
+   "share": 1.0,
    "stale": 0,
    "total": 8
   },
@@ -225,20 +225,30 @@
    "covered": 1,
    "field": "education",
    "label": "Computing education",
-   "missing": 3,
-   "share": 0.25,
+   "missing": 5,
+   "share": 0.167,
    "stale": 0,
-   "total": 4
+   "total": 6
   },
   {
    "between": 2,
    "covered": 3,
    "field": "applied-computing",
    "label": "Applied computing",
-   "missing": 5,
-   "share": 0.5,
+   "missing": 2,
+   "share": 0.714,
    "stale": 0,
-   "total": 10
+   "total": 7
+  },
+  {
+   "between": 0,
+   "covered": 0,
+   "field": "information-systems",
+   "label": "Information systems",
+   "missing": 1,
+   "share": 0.0,
+   "stale": 0,
+   "total": 1
   }
  ],
  "generated_on": "2026-12-15",
@@ -780,7 +790,8 @@
    "address": "https://www.comsoc.org/conferences-events/ieee-international-conference-communications-{year}",
    "editions": [
     "icc-2025",
-    "icc-2026"
+    "icc-2026",
+    "icc-2027"
    ],
    "field": "communications",
    "kind": "conference",
@@ -788,8 +799,10 @@
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "icc-2027"
+   ]
   },
   {
    "acronym": "GLOBECOM",
@@ -813,6 +826,7 @@
    "editions": [
     "wcnc-2025",
     "wcnc-2026",
+    "wcnc-2027",
     "wcnc-2028"
    ],
    "field": "communications",
@@ -823,6 +837,7 @@
    "source": "reference_series",
    "status": "covered",
    "upcoming": [
+    "wcnc-2027",
     "wcnc-2028"
    ]
   },
@@ -862,7 +877,7 @@
   },
   {
    "acronym": "SPAWC",
-   "address": null,
+   "address": "https://signalprocessingsociety.org/event-names/spawc",
    "editions": [],
    "field": "signal-processing",
    "kind": "workshop",
@@ -1017,7 +1032,7 @@
   },
   {
    "acronym": "HotMobile",
-   "address": null,
+   "address": "https://www.hotmobile.org/2026/",
    "editions": [],
    "field": "mobile",
    "kind": "workshop",
@@ -1121,7 +1136,7 @@
   },
   {
    "acronym": "SSP",
-   "address": null,
+   "address": "https://signalprocessingsociety.org/event-names/ssp",
    "editions": [],
    "field": "signal-processing",
    "kind": "workshop",
@@ -1134,7 +1149,7 @@
   },
   {
    "acronym": "MLSP",
-   "address": null,
+   "address": "https://signalprocessingsociety.org/event-names/mlsp",
    "editions": [],
    "field": "signal-processing",
    "kind": "workshop",
@@ -1164,7 +1179,7 @@
   },
   {
    "acronym": "CAMSAP",
-   "address": null,
+   "address": "https://signalprocessingsociety.org/event-names/camsap",
    "editions": [],
    "field": "signal-processing",
    "kind": "workshop",
@@ -1311,7 +1326,7 @@
   },
   {
    "acronym": "ITA",
-   "address": null,
+   "address": "https://ita.ucsd.edu/workshop/{year}",
    "editions": [],
    "field": "information-theory",
    "kind": "workshop",
@@ -1324,10 +1339,10 @@
   },
   {
    "acronym": "IZS",
-   "address": null,
+   "address": "https://www.izs.ethz.ch/",
    "editions": [],
    "field": "information-theory",
-   "kind": "workshop",
+   "kind": "conference",
    "name": "International Zurich Seminar on Information and Communication",
    "name_mismatch": false,
    "rank": null,
@@ -1363,7 +1378,7 @@
   },
   {
    "acronym": "ECC",
-   "address": null,
+   "address": "https://ecc{yy}.euca-ecc.org/",
    "editions": [],
    "field": "control",
    "kind": "conference",
@@ -1376,7 +1391,7 @@
   },
   {
    "acronym": "IFAC WC",
-   "address": null,
+   "address": "https://www.ifac{year}.org/",
    "editions": [],
    "field": "control",
    "kind": "conference",
@@ -1453,7 +1468,7 @@
   },
   {
    "acronym": "MTNS",
-   "address": null,
+   "address": "https://uwaterloo.ca/international-symposium-mathematical-theory-networks-systems/",
    "editions": [],
    "field": "control",
    "kind": "conference",
@@ -1539,7 +1554,7 @@
   },
   {
    "acronym": "Humanoids",
-   "address": null,
+   "address": "https://2026.ieee-humanoids.org/",
    "editions": [],
    "field": "robotics",
    "kind": "conference",
@@ -1552,7 +1567,7 @@
   },
   {
    "acronym": "ISRR",
-   "address": null,
+   "address": "https://isrr2026.su.domains/",
    "editions": [],
    "field": "robotics",
    "kind": "conference",
@@ -1578,7 +1593,7 @@
   },
   {
    "acronym": "WAFR",
-   "address": null,
+   "address": "https://algorithmic-robotics.org/",
    "editions": [],
    "field": "robotics",
    "kind": "workshop",
@@ -2046,6 +2061,7 @@
    "acronym": "EMNLP",
    "address": "https://{year}.emnlp.org/",
    "editions": [
+    "emnlp-2025",
     "emnlp-2026"
    ],
    "field": "nlp-speech",
@@ -2177,7 +2193,7 @@
   },
   {
    "acronym": "ASRU",
-   "address": null,
+   "address": "https://signalprocessingsociety.org/event-names/asru",
    "editions": [],
    "field": "nlp-speech",
    "kind": "workshop",
@@ -3378,7 +3394,7 @@
   },
   {
    "acronym": "ITiCSE",
-   "address": null,
+   "address": "https://iticse.acm.org/{year}/",
    "editions": [],
    "field": "education",
    "kind": "conference",
@@ -3391,7 +3407,7 @@
   },
   {
    "acronym": "Koli Calling",
-   "address": null,
+   "address": "https://www.kolicalling.fi/",
    "editions": [],
    "field": "education",
    "kind": "conference",
@@ -3403,15 +3419,41 @@
    "upcoming": []
   },
   {
-   "acronym": "AIED",
-   "address": null,
+   "acronym": "HRI",
+   "address": "https://humanrobotinteraction.org/{year}/",
    "editions": [],
-   "field": "applied-computing",
+   "field": "robotics",
+   "kind": "conference",
+   "name": "ACM/IEEE International Conference on Human-Robot Interaction",
+   "name_mismatch": false,
+   "rank": "A*",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "AIED",
+   "address": "https://aied-conference.com/2027",
+   "editions": [],
+   "field": "education",
    "kind": "conference",
    "name": "International Conference on Artificial Intelligence in Education",
    "name_mismatch": false,
    "rank": "A",
-   "source": "ICORE2026",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "LAK",
+   "address": "https://www.solaresearch.org/events/lak/lak{yy}/",
+   "editions": [],
+   "field": "education",
+   "kind": "conference",
+   "name": "International Learning Analytics and Knowledge Conference",
+   "name_mismatch": false,
+   "rank": "A",
+   "source": "reference_series",
    "status": "missing",
    "upcoming": []
   },
@@ -3421,36 +3463,237 @@
    "editions": [],
    "field": "theory",
    "kind": "conference",
-   "name": "Workshop on Algorithm Engineering and Experiments",
+   "name": "SIAM Symposium on Algorithm Engineering and Experiments",
    "name_mismatch": false,
    "rank": "A",
-   "source": "ICORE2026",
-   "status": "missing",
-   "upcoming": []
-  },
-  {
-   "acronym": "AMIA",
-   "address": null,
-   "editions": [],
-   "field": "applied-computing",
-   "kind": "conference",
-   "name": "American Medical Informatics Annual Fall Symposium",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "CORE2018",
+   "source": "reference_series",
    "status": "missing",
    "upcoming": []
   },
   {
    "acronym": "APPROX/RANDOM",
-   "address": null,
+   "address": "https://cs-people.bu.edu/aene/approxrandom2026/",
    "editions": [],
    "field": "theory",
    "kind": "conference",
-   "name": "International Workshop on Approximation Algorithms for Combinatorial Optimization Problems and International Conference on Randomization and Computation",
+   "name": "International Conference on Approximation Algorithms for Combinatorial Optimization Problems / Randomization and Computation",
    "name_mismatch": false,
    "rank": "A",
-   "source": "ICORE2026",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "DISC",
+   "address": "https://www.disc-conference.org/",
+   "editions": [],
+   "field": "theory",
+   "kind": "conference",
+   "name": "International Symposium on Distributed Computing",
+   "name_mismatch": false,
+   "rank": "A",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "EC",
+   "address": "https://ec{yy}.sigecom.org/",
+   "editions": [],
+   "field": "theory",
+   "kind": "conference",
+   "name": "ACM Conference on Economics and Computation",
+   "name_mismatch": false,
+   "rank": "A*",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "GD",
+   "address": "https://graphdrawing.github.io/gd{year}",
+   "editions": [],
+   "field": "theory",
+   "kind": "conference",
+   "name": "International Symposium on Graph Drawing and Network Visualization",
+   "name_mismatch": false,
+   "rank": "A",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "STACS",
+   "address": "https://stacs.irif.fr/",
+   "editions": [],
+   "field": "theory",
+   "kind": "conference",
+   "name": "Symposium on Theoretical Aspects of Computer Science",
+   "name_mismatch": false,
+   "rank": "A",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "FOGA",
+   "address": "https://sig.sigevo.org/FOGAs",
+   "editions": [],
+   "field": "ai",
+   "kind": "conference",
+   "name": "ACM/SIGEVO Conference on Foundations of Genetic Algorithms",
+   "name_mismatch": false,
+   "rank": "A",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "CGO",
+   "address": "https://{year}.cgo.org/",
+   "editions": [],
+   "field": "programming-languages",
+   "kind": "conference",
+   "name": "IEEE/ACM International Symposium on Code Generation and Optimization",
+   "name_mismatch": false,
+   "rank": "A",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "FLOPS",
+   "address": "https://conf.researchr.org/home/flops-{year}",
+   "editions": [],
+   "field": "programming-languages",
+   "kind": "conference",
+   "name": "International Symposium on Functional and Logic Programming",
+   "name_mismatch": false,
+   "rank": "A",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "ICSA",
+   "address": "https://conf.researchr.org/home/icsa-{year}",
+   "editions": [],
+   "field": "software-engineering",
+   "kind": "conference",
+   "name": "IEEE International Conference on Software Architecture",
+   "name_mismatch": false,
+   "rank": "A",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "SEAMS",
+   "address": "https://conf.researchr.org/home/seams-{year}",
+   "editions": [],
+   "field": "software-engineering",
+   "kind": "conference",
+   "name": "International Symposium on Software Engineering for Adaptive and Self-Managing Systems",
+   "name_mismatch": false,
+   "rank": "A",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "BPM",
+   "address": "https://bpm-conference.org/",
+   "editions": [],
+   "field": "information-systems",
+   "kind": "conference",
+   "name": "International Conference on Business Process Management",
+   "name_mismatch": false,
+   "rank": "A",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "ISLPED",
+   "address": "https://islped.org/{year}/",
+   "editions": [],
+   "field": "architecture-eda",
+   "kind": "conference",
+   "name": "ACM/IEEE International Symposium on Low Power Electronics and Design",
+   "name_mismatch": false,
+   "rank": "A",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "IVCNZ",
+   "address": null,
+   "editions": [],
+   "field": "computer-vision",
+   "kind": "conference",
+   "name": "Image and Vision Computing New Zealand",
+   "name_mismatch": false,
+   "rank": "A",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "SiggraphA",
+   "address": "https://asia.siggraph.org/{year}/",
+   "editions": [
+    "siggraphasia-2025",
+    "siggraphasia-2026",
+    "siggraphasia-2027"
+   ],
+   "field": "graphics",
+   "kind": "conference",
+   "name": "ACM SIGGRAPH Conference and Exhibition on Computer Graphics and Interactive Techniques in Asia",
+   "name_mismatch": false,
+   "rank": "A*",
+   "source": "reference_series",
+   "status": "covered",
+   "upcoming": [
+    "siggraphasia-2027"
+   ]
+  },
+  {
+   "acronym": "UMAP",
+   "address": "https://www.um.org/umap{year}/",
+   "editions": [],
+   "field": "hci",
+   "kind": "conference",
+   "name": "ACM Conference on User Modeling, Adaptation and Personalization",
+   "name_mismatch": false,
+   "rank": "A",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "AMIA",
+   "address": "https://amia.org/education-events/annual-symposium",
+   "editions": [],
+   "field": "applied-computing",
+   "kind": "conference",
+   "name": "AMIA Annual Symposium",
+   "name_mismatch": false,
+   "rank": "A",
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "ICCS",
+   "address": "https://iccs-meeting.org/",
+   "editions": [],
+   "field": "applied-computing",
+   "kind": "conference",
+   "name": "International Conference on Computational Science",
+   "name_mismatch": false,
+   "rank": "A",
+   "source": "reference_series",
    "status": "missing",
    "upcoming": []
   },
@@ -3468,19 +3711,6 @@
    "rank": "A",
    "source": "ICORE2026",
    "status": "between",
-   "upcoming": []
-  },
-  {
-   "acronym": "BPM",
-   "address": null,
-   "editions": [],
-   "field": "software-engineering",
-   "kind": "conference",
-   "name": "International Conference in Business Process Management",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "ICORE2026",
-   "status": "missing",
    "upcoming": []
   },
   {
@@ -3540,19 +3770,6 @@
    ]
   },
   {
-   "acronym": "CGO",
-   "address": null,
-   "editions": [],
-   "field": "software-engineering",
-   "kind": "conference",
-   "name": "International Symposium on Code Generation and Optimization",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "ICORE2026",
-   "status": "missing",
-   "upcoming": []
-  },
-  {
    "acronym": "CIDR",
    "address": null,
    "editions": [
@@ -3604,19 +3821,6 @@
    "upcoming": []
   },
   {
-   "acronym": "DISC",
-   "address": null,
-   "editions": [],
-   "field": "systems",
-   "kind": "conference",
-   "name": "International Symposium on Distributed Computing (was WDAG)",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "ICORE2026",
-   "status": "missing",
-   "upcoming": []
-  },
-  {
    "acronym": "EASE",
    "address": null,
    "editions": [
@@ -3634,19 +3838,6 @@
    "upcoming": [
     "ease-2027"
    ]
-  },
-  {
-   "acronym": "EC",
-   "address": null,
-   "editions": [],
-   "field": "ai",
-   "kind": "conference",
-   "name": "ACM Conference on Economics and Computation",
-   "name_mismatch": false,
-   "rank": "A*",
-   "source": "ICORE2026",
-   "status": "missing",
-   "upcoming": []
   },
   {
    "acronym": "EMSOFT",
@@ -3731,32 +3922,6 @@
    ]
   },
   {
-   "acronym": "FLOPS",
-   "address": null,
-   "editions": [],
-   "field": "applied-computing",
-   "kind": "conference",
-   "name": "International Symposium on Functional and Logic Programming",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "CORE2018",
-   "status": "missing",
-   "upcoming": []
-  },
-  {
-   "acronym": "FOGA",
-   "address": null,
-   "editions": [],
-   "field": "ai",
-   "kind": "conference",
-   "name": "Foundations of Genetic Algorithms",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "ICORE2026",
-   "status": "missing",
-   "upcoming": []
-  },
-  {
    "acronym": "FPGA",
    "address": null,
    "editions": [
@@ -3774,19 +3939,6 @@
    "upcoming": [
     "fpga-2027"
    ]
-  },
-  {
-   "acronym": "GD",
-   "address": null,
-   "editions": [],
-   "field": "theory",
-   "kind": "conference",
-   "name": "Graph Drawing",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "ICORE2026",
-   "status": "missing",
-   "upcoming": []
   },
   {
    "acronym": "GECCO",
@@ -3825,32 +3977,6 @@
    "upcoming": [
     "hpdc-2027"
    ]
-  },
-  {
-   "acronym": "HRI",
-   "address": null,
-   "editions": [],
-   "field": "hci",
-   "kind": "conference",
-   "name": "ACM/IEEE International Conference on Human-Robot Interaction",
-   "name_mismatch": false,
-   "rank": "A*",
-   "source": "ICORE2026",
-   "status": "missing",
-   "upcoming": []
-  },
-  {
-   "acronym": "ICCS",
-   "address": null,
-   "editions": [],
-   "field": "applied-computing",
-   "kind": "conference",
-   "name": "International Conference on Computational Science",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "CORE2021",
-   "status": "missing",
-   "upcoming": []
   },
   {
    "acronym": "ICDAR",
@@ -3927,19 +4053,6 @@
    "upcoming": [
     "ics-2027"
    ]
-  },
-  {
-   "acronym": "ICSA",
-   "address": null,
-   "editions": [],
-   "field": "software-engineering",
-   "kind": "conference",
-   "name": "International Conference on Software Architecture (was previously WICSA)",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "ICORE2026",
-   "status": "missing",
-   "upcoming": []
   },
   {
    "acronym": "ICSME",
@@ -4065,19 +4178,6 @@
    ]
   },
   {
-   "acronym": "ISLPED",
-   "address": null,
-   "editions": [],
-   "field": "architecture-eda",
-   "kind": "conference",
-   "name": "IEEE/ACM International Symposium on Low Power Electronics and Design",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "ICORE2026",
-   "status": "missing",
-   "upcoming": []
-  },
-  {
    "acronym": "ISMB",
    "address": null,
    "editions": [
@@ -4163,32 +4263,6 @@
    "rank": "A",
    "source": "ICORE2026",
    "status": "between",
-   "upcoming": []
-  },
-  {
-   "acronym": "IVCNZ",
-   "address": null,
-   "editions": [],
-   "field": "applied-computing",
-   "kind": "conference",
-   "name": "Image and Vision Computing Conference",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "CORE2008",
-   "status": "missing",
-   "upcoming": []
-  },
-  {
-   "acronym": "LAK",
-   "address": null,
-   "editions": [],
-   "field": "hci",
-   "kind": "conference",
-   "name": "International Conference on Learning Analytics and Knowledge",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "ICORE2026",
-   "status": "missing",
    "upcoming": []
   },
   {
@@ -4435,32 +4509,6 @@
    ]
   },
   {
-   "acronym": "SEAMS",
-   "address": null,
-   "editions": [],
-   "field": "software-engineering",
-   "kind": "conference",
-   "name": "International Symposium on Software Engineering for Adaptive and Self-Managing Systems",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "ICORE2026",
-   "status": "missing",
-   "upcoming": []
-  },
-  {
-   "acronym": "SiggraphA",
-   "address": null,
-   "editions": [],
-   "field": "graphics",
-   "kind": "conference",
-   "name": "SIGGRAPH Asia",
-   "name_mismatch": false,
-   "rank": "A*",
-   "source": "ICORE2026",
-   "status": "missing",
-   "upcoming": []
-  },
-  {
    "acronym": "SIGMETRICS",
    "address": null,
    "editions": [
@@ -4515,19 +4563,6 @@
    ]
   },
   {
-   "acronym": "STACS",
-   "address": null,
-   "editions": [],
-   "field": "theory",
-   "kind": "conference",
-   "name": "International Symposium on Theoretical Aspects of Computer Science",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "ICORE2026",
-   "status": "missing",
-   "upcoming": []
-  },
-  {
    "acronym": "TACAS",
    "address": null,
    "editions": [
@@ -4543,33 +4578,7 @@
    "upcoming": [
     "tacas-2027"
    ]
-  },
-  {
-   "acronym": "UMAP",
-   "address": null,
-   "editions": [],
-   "field": "hci",
-   "kind": "conference",
-   "name": "International Conference on User Modelling, Adaptation, and Personalization (was AH and UM)",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "ICORE2026",
-   "status": "missing",
-   "upcoming": []
-  },
-  {
-   "acronym": "USENIX",
-   "address": null,
-   "editions": [],
-   "field": "systems",
-   "kind": "conference",
-   "name": "Usenix Annual Technical Conference",
-   "name_mismatch": false,
-   "rank": "A",
-   "source": "ICORE2026",
-   "status": "missing",
-   "upcoming": []
   }
  ],
- "share": 0.753
+ "share": 0.76
 }
