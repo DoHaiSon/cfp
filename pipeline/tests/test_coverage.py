@@ -107,3 +107,12 @@ def test_fill_year():
 
 def test_reference_file_path_is_in_the_repo():
     assert official_pages.REFERENCE_FILE == REPO / "pipeline" / "adapters" / "config" / "reference_series.yaml"
+
+
+def test_series_that_ended_are_left_out():
+    hand = [{"acronym": "USENIX", "name": "USENIX Annual Technical Conference", "field": "systems",
+             "aliases": ["USENIX ATC"], "ended": 2025, "homepage": "https://www.usenix.org/"}]
+    ranked = {"usenix": {"acronym": "USENIX", "name": "USENIX Annual Technical Conference", "field": "systems",
+                         "rank": "A", "table": "ICORE2026"}}
+    assert coverage.build_reference(hand, ranked) == []
+    assert official_pages.reference_targets(hand, [], date(2026, 12, 15)) == []
