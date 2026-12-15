@@ -1034,8 +1034,12 @@ def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
         result["when"] = (full or when_near)[0]
         result["found"].append("when_title")
     event_start, event_end = date_parser.parse_range(result["when"]) if result["when"] else (None, None)
-    result["review_rounds"] = fold_review_rounds(by_type)
+    # Order first, so a main date that breaks the order (I2MTC's stray
+    # "Accept/Reject Notification" before its paper deadline) does not keep
+    # a review round's date out of main; then check main again.
     result["dropped"] = order_tracks(by_type, event_start, event_end)
+    result["review_rounds"] = fold_review_rounds(by_type)
+    result["dropped"] += order_tracks(by_type, event_start, event_end)
     order = ("abstract", "submission", "notification", "camera_ready", "registration")
     tracks = sorted({track for track, _ in by_type}, key=lambda name: (name != "main", name))
     result["milestones"] = [by_type[(track, kind)] for track in tracks for kind in order if (track, kind) in by_type]
