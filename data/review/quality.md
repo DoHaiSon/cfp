@@ -1,4 +1,4 @@
-# Data quality (2026-12-15T14:50:08Z)
+# Data quality (2026-12-15T14:54:02Z)
 
 > [!WARNING]
 > Editions with a resolved country, Editions with at least one topic crossed the limit.
@@ -18,6 +18,6 @@
 | Editions with flags | 33 |
 | Records not parsed (in queue) | 0 |
 | Review queue entries | 156 |
-| New review entries | 156 |
+| New review entries | 0 |
 | City table | geonames |
 | Ranking tables loaded | none |

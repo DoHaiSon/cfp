@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-15T14:50:08Z",
+  "generated_at": "2026-12-15T14:54:02Z",
   "items": [
     {
       "edition_id": "beadmdcp-2027",
       "id": "7694f934344e",
       "kind": "country_ambiguous",
       "location": "Annapolis",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: beadmdcp-2027\n  country:   # BR, US\n  city: Annapolis",
       "refs": [
         "edas:36049"
@@ -22,7 +22,7 @@
       "id": "37e356a8f415",
       "kind": "country_ambiguous",
       "location": "Ottawa",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: dyspan-2027\n  country:   # CA, US\n  city: Ottawa",
       "refs": [
         "edas:35834"
@@ -38,7 +38,7 @@
       "id": "107495b0133e",
       "kind": "country_ambiguous",
       "location": "Paris",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: eirtm-2027\n  country:   # FR, US, ZA\n  city: Paris",
       "refs": [
         "edas:35808"
@@ -55,7 +55,7 @@
       "id": "379c00fc2ab3",
       "kind": "country_ambiguous",
       "location": "London",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: healthcom-2027\n  country:   # CA, GB\n  city: London",
       "refs": [
         "edas:35753"
@@ -71,7 +71,7 @@
       "id": "d729183db56b",
       "kind": "country_ambiguous",
       "location": "Paris",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: hpsr-2027\n  country:   # FR, US, ZA\n  city: Paris",
       "refs": [
         "edas:35722"
@@ -88,7 +88,7 @@
       "id": "9b7634299e25",
       "kind": "country_ambiguous",
       "location": "Paris",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: hpsripsc-2027\n  country:   # FR, US, ZA\n  city: Paris",
       "refs": [
         "edas:36043"
@@ -105,7 +105,7 @@
       "id": "283cf24cb431",
       "kind": "country_ambiguous",
       "location": "Bali",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iaict-2027\n  country:   # CM, IN, IT, NG\n  city: Bali",
       "refs": [
         "edas:35973"
@@ -123,7 +123,7 @@
       "id": "1ec159fcf305",
       "kind": "country_ambiguous",
       "location": "London",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iavvc-2027\n  country:   # CA, GB\n  city: London",
       "refs": [
         "edas:35713"
@@ -139,7 +139,7 @@
       "id": "1e16815259db",
       "kind": "country_ambiguous",
       "location": "Pisa",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icin-2027\n  country:   # IT, PL\n  city: Pisa",
       "refs": [
         "edas:35367"
@@ -155,7 +155,7 @@
       "id": "d788afd7cb34",
       "kind": "country_ambiguous",
       "location": "Sydney",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icmic-2027\n  country:   # AU, CA, US\n  city: Sydney",
       "refs": [
         "edas:35968"
@@ -172,7 +172,7 @@
       "id": "7d8eb3496cd7",
       "kind": "country_ambiguous",
       "location": "Paris",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icmlcn-2027\n  country:   # FR, US, ZA\n  city: Paris",
       "refs": [
         "edas:36014"
@@ -189,7 +189,7 @@
       "id": "377b182771a3",
       "kind": "country_ambiguous",
       "location": "Bali",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icodsa-2027\n  country:   # CM, IN, IT, NG\n  city: Bali",
       "refs": [
         "edas:35938"
@@ -207,7 +207,7 @@
       "id": "accec407962f",
       "kind": "country_ambiguous",
       "location": "Bali",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icoict-2027\n  country:   # CM, IN, IT, NG\n  city: Bali",
       "refs": [
         "edas:35977"
@@ -225,7 +225,7 @@
       "id": "d28ad328a756",
       "kind": "country_ambiguous",
       "location": "Bali",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iconiq-2027\n  country:   # CM, IN, IT, NG\n  city: Bali",
       "refs": [
         "edas:34945"
@@ -243,7 +243,7 @@
       "id": "2e170f66ba07",
       "kind": "country_ambiguous",
       "location": "Barcelona",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icr-2027\n  country:   # ES, VE\n  city: Barcelona",
       "refs": [
         "edas:35871"
@@ -259,7 +259,7 @@
       "id": "4c66b78ba7ff",
       "kind": "country_ambiguous",
       "location": "Bali",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icseea-2027\n  country:   # CM, IN, IT, NG\n  city: Bali",
       "refs": [
         "edas:35483"
@@ -277,7 +277,7 @@
       "id": "97282b7c638d",
       "kind": "country_ambiguous",
       "location": "Bali",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icsigsys-2027\n  country:   # CM, IN, IT, NG\n  city: Bali",
       "refs": [
         "edas:35974"
@@ -295,7 +295,7 @@
       "id": "860aeb2bf2d6",
       "kind": "country_ambiguous",
       "location": "Madrid",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icufn-2027\n  country:   # CO, ES\n  city: Madrid",
       "refs": [
         "edas:36035"
@@ -311,7 +311,7 @@
       "id": "a03249c32745",
       "kind": "country_ambiguous",
       "location": "Logan",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ietc-2027\n  country:   # AU, US\n  city: Logan",
       "refs": [
         "edas:35939"
@@ -327,7 +327,7 @@
       "id": "07be7f83c78f",
       "kind": "country_ambiguous",
       "location": "Tunis",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: meditcom-2027\n  country:   # EG, TN\n  city: Tunis",
       "refs": [
         "edas:35669"
@@ -343,7 +343,7 @@
       "id": "58cfe7de9d07",
       "kind": "country_ambiguous",
       "location": "Rome",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: memea-2027\n  country:   # IT, TG, US\n  city: Rome",
       "refs": [
         "edas:35766"
@@ -360,7 +360,7 @@
       "id": "e1ee32a7814e",
       "kind": "country_ambiguous",
       "location": "Dublin",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: networking-2027\n  country:   # IE, US\n  city: Dublin",
       "refs": [
         "edas:35885"
@@ -376,7 +376,7 @@
       "id": "487a153627cf",
       "kind": "country_ambiguous",
       "location": "Tunis",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ssd-2027\n  country:   # EG, TN\n  city: Tunis",
       "refs": [
         "edas:35462"
@@ -392,7 +392,7 @@
       "id": "f0f414177099",
       "kind": "country_ambiguous",
       "location": "Vancouver",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: syscon-2027\n  country:   # CA, US\n  city: Vancouver",
       "refs": [
         "edas:35729"
@@ -408,7 +408,7 @@
       "id": "bab10b70f062",
       "kind": "country_unknown",
       "location": "Alamein",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cpere-2027\n  country:   # ?\n  city: Alamein",
       "refs": [
         "edas:36034"
@@ -421,7 +421,7 @@
       "id": "34c272f51147",
       "kind": "country_unknown",
       "location": "Sheffield Hallam University",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ebrc-2027\n  country:   # ?\n  city: Sheffield Hallam University",
       "refs": [
         "edas:35751"
@@ -434,7 +434,7 @@
       "id": "d909e898c7c7",
       "kind": "country_unknown",
       "location": "Hokkaido",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ectidamtandncon-2027\n  country:   # ?\n  city: Hokkaido",
       "refs": [
         "edas:35636"
@@ -447,7 +447,7 @@
       "id": "78efeba08058",
       "kind": "country_unknown",
       "location": "Kut",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: fscagri-2027\n  country:   # IQ\n  city: Kut",
       "refs": [
         "edas:35840"
@@ -462,7 +462,7 @@
       "id": "e11f3ef81216",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icaib-2027\n  country:   # ?\n  city: ",
       "refs": [
         "edas:35580"
@@ -475,7 +475,7 @@
       "id": "61ab57533b49",
       "kind": "country_unknown",
       "location": "Penghu",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccetaiwan-2027\n  country:   # ?\n  city: Penghu",
       "refs": [
         "edas:35932"
@@ -488,7 +488,7 @@
       "id": "f76635863a65",
       "kind": "country_unknown",
       "location": "Melmaruvathur",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccsp-2027\n  country:   # IN\n  city: Melmaruvathur",
       "refs": [
         "edas:35177"
@@ -503,7 +503,7 @@
       "id": "8764a51da7b9",
       "kind": "country_unknown",
       "location": "Washington",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccworkshops-2027\n  country:   # ?\n  city: ",
       "refs": [
         "edas:35886"
@@ -516,7 +516,7 @@
       "id": "777e58b85ab6",
       "kind": "country_unknown",
       "location": "Changi Cove ,351 Cranwell Road",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icefea-2027\n  country:   # ?\n  city: Changi Cove",
       "refs": [
         "edas:36005"
@@ -529,7 +529,7 @@
       "id": "73cc648fd67d",
       "kind": "country_unknown",
       "location": "National Taiwan University",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icmu-2027\n  country:   # ?\n  city: National Taiwan University",
       "refs": [
         "edas:35614"
@@ -542,7 +542,7 @@
       "id": "8543cbe7c34c",
       "kind": "country_unknown",
       "location": "The Venue, Eglise Sacré Cœur Casablanca",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ict-2027\n  country:   # ?\n  city: The Venue",
       "refs": [
         "edas:35772"
@@ -555,7 +555,7 @@
       "id": "9c7785914b74",
       "kind": "country_unknown",
       "location": "RA Suites Simatupang",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ideahci-2027\n  country:   # ?\n  city: RA Suites Simatupang",
       "refs": [
         "edas:34745"
@@ -568,7 +568,7 @@
       "id": "3970dd057dc6",
       "kind": "country_unknown",
       "location": "George Town Penang Island",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ieacon-2027\n  country:   # ?\n  city: George Town Penang Island",
       "refs": [
         "edas:36009"
@@ -581,7 +581,7 @@
       "id": "c9e95d5a4a92",
       "kind": "country_unknown",
       "location": "The Photovoltaic Institute",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iemcoms-2027\n  country:   # IN\n  city: The Photovoltaic Institute",
       "refs": [
         "edas:35769"
@@ -596,7 +596,7 @@
       "id": "b559d5a4b971",
       "kind": "country_unknown",
       "location": "Queen Marys University",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iemtronics-2027\n  country:   # ?\n  city: Queen Marys University",
       "refs": [
         "edas:35699"
@@ -609,7 +609,7 @@
       "id": "bb14e530270d",
       "kind": "country_unknown",
       "location": "New York",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: imns-2027\n  country:   # ?\n  city: ",
       "refs": [
         "edas:35980"
@@ -622,7 +622,7 @@
       "id": "d4915f1dde6a",
       "kind": "country_unknown",
       "location": "Argostoli",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iscc-2027\n  country:   # ?\n  city: Argostoli",
       "refs": [
         "edas:35981"
@@ -635,7 +635,7 @@
       "id": "f95733b2bd63",
       "kind": "country_unknown",
       "location": "Sorrento",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: isit-2027\n  country:   # ?\n  city: Sorrento",
       "refs": [
         "edas:35752"
@@ -648,7 +648,7 @@
       "id": "56aebdd0ede6",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jmcer-2027\n  country:   # ?\n  city: ",
       "refs": [
         "edas:29622"
@@ -661,7 +661,7 @@
       "id": "e7f994f8f3d8",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jomac-2028\n  country:   # ?\n  city: ",
       "refs": [
         "edas:35770"
@@ -674,7 +674,7 @@
       "id": "2ed7fb42d1e8",
       "kind": "country_unknown",
       "location": "Rajecké Teplice",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: radioelektronika-2027\n  country:   # SK\n  city: Rajecké Teplice",
       "refs": [
         "edas:35997"
@@ -689,7 +689,7 @@
       "id": "aa882730b15d",
       "kind": "country_unknown",
       "location": "Bali International Muhammadiyah University (Hybrid)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: siml-2027\n  country:   # ID\n  city: Bali International Muhammadiyah University",
       "refs": [
         "edas:35864"
@@ -704,7 +704,7 @@
       "id": "4615ef6b4c1b",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: sncsj-2027\n  country:   # ?\n  city: ",
       "refs": [
         "edas:36045"
@@ -717,7 +717,7 @@
       "id": "6b11c0ef3b0b",
       "kind": "country_unknown",
       "location": "Split and Bol (island of Brac)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: splitech-2027\n  country:   # ?\n  city: Split and Bol",
       "refs": [
         "edas:35836"
@@ -730,7 +730,7 @@
       "id": "9e9ba0d37130",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: tdptest-2030\n  country:   # ?\n  city: ",
       "refs": [
         "edas:35701"
@@ -743,7 +743,7 @@
       "id": "a1d3e7a263fe",
       "kind": "country_unknown",
       "location": "Faculty of Engineering, University of Peradeniya",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: tensymp-2027\n  country:   # LK\n  city: Faculty of Engineering",
       "refs": [
         "edas:35167"
@@ -758,7 +758,7 @@
       "id": "4aac80ba578b",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: testalice-2027\n  country:   # ?\n  city: ",
       "refs": [
         "edas:33233"
@@ -771,7 +771,7 @@
       "id": "405efbb8ca2d",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: thejbsir-2029\n  country:   # ?\n  city: ",
       "refs": [
         "edas:32658"
@@ -784,7 +784,7 @@
       "id": "03feaf9029f1",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: thejccer-2029\n  country:   # ?\n  city: ",
       "refs": [
         "edas:32551"
@@ -797,7 +797,7 @@
       "id": "b674543f770a",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: thejcser-2029\n  country:   # ?\n  city: ",
       "refs": [
         "edas:32553"
@@ -810,7 +810,7 @@
       "id": "f6a16ee1ef2a",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: thejeer-2029\n  country:   # ?\n  city: ",
       "refs": [
         "edas:32550"
@@ -823,7 +823,7 @@
       "id": "1873c5c9097e",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: thejics-2029\n  country:   # ?\n  city: ",
       "refs": [
         "edas:32548"
@@ -836,7 +836,7 @@
       "id": "9a0910d0d9e3",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: thejmldl-2029\n  country:   # ?\n  city: ",
       "refs": [
         "edas:32511"
@@ -849,7 +849,7 @@
       "id": "fe328506e30d",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: thejmm-2029\n  country:   # ?\n  city: ",
       "refs": [
         "edas:32549"
@@ -862,7 +862,7 @@
       "id": "56ea8299ab7a",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: thejpcm-2029\n  country:   # ?\n  city: ",
       "refs": [
         "edas:32552"
@@ -875,7 +875,7 @@
       "id": "6b78a8cee2e4",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: thejrr-2029\n  country:   # ?\n  city: ",
       "refs": [
         "edas:32497"
@@ -888,7 +888,7 @@
       "id": "4b7466b058d4",
       "kind": "country_unknown",
       "location": "Cocoa Beach",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: wamicon-2027\n  country:   # ?\n  city: Cocoa Beach",
       "refs": [
         "edas:35880"
@@ -901,7 +901,7 @@
       "id": "e1a596af5ead",
       "kind": "country_unknown",
       "location": "Sophia-Antipolis",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: wiopt-2027\n  country:   # IO\n  city: Sophia-Antipolis",
       "refs": [
         "edas:35883"
@@ -916,7 +916,7 @@
       "id": "5b062e1e9f98",
       "kind": "topics_unknown",
       "name": "International Conference on Emergent Computing Technologies 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: aect-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:34482"
@@ -929,7 +929,7 @@
       "id": "63392ab01390",
       "kind": "topics_unknown",
       "name": "2027 AEIT HVDC International Conference (AEIT HVDC)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: aeithvdc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35979"
@@ -942,7 +942,7 @@
       "id": "820b29633664",
       "kind": "topics_unknown",
       "name": "The 2027 Asia Joint Conference on Computing and Electrical Technologies",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ajcc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35745"
@@ -955,7 +955,7 @@
       "id": "afe9c3c3e0b1",
       "kind": "topics_unknown",
       "name": "BEAD Supplemental Deployment Challenge Process for Maryland",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: beadmdcp-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36049"
@@ -968,7 +968,7 @@
       "id": "76b94e84bcfa",
       "kind": "topics_unknown",
       "name": "2027 8th International Conference on Bio-engineering for Smart Technologies (BioSMART)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: biosmart-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36062"
@@ -981,7 +981,7 @@
       "id": "5e097277e3bf",
       "kind": "topics_unknown",
       "name": "2027 IEEE 9th Congress on Information Science and Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cist-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35879"
@@ -994,7 +994,7 @@
       "id": "745a305d6785",
       "kind": "topics_unknown",
       "name": "2027 IEEE Conference on Cognitive and Computational Aspects of Situation Management (CogSIMA)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cogsima-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35881"
@@ -1007,7 +1007,7 @@
       "id": "e260516a93be",
       "kind": "topics_unknown",
       "name": "2027 IEEE 45th Central America and Panama Convention (CONCAPAN XLV)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: concapan-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35882"
@@ -1020,7 +1020,7 @@
       "id": "6eb43994ca1c",
       "kind": "topics_unknown",
       "name": "2027 International Conference on Information Resources Management",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: confirm-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35940"
@@ -1033,7 +1033,7 @@
       "id": "ba06db26af5c",
       "kind": "topics_unknown",
       "name": "2027 5th International Conference on Computer System, Information Technology, and Electrical Engineering (COSITE)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cosite-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36019"
@@ -1046,7 +1046,7 @@
       "id": "28e84bf5669f",
       "kind": "topics_unknown",
       "name": "12th Edition of International Conference on Dental Innovations and Technologies (Dental 2027)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: dental-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35625"
@@ -1059,7 +1059,7 @@
       "id": "81a151f169aa",
       "kind": "topics_unknown",
       "name": "8th International Conference on Environmental Applications of Advanced Oxidation Processes (EAAOP-8) 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: eaaop8-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:34445"
@@ -1072,7 +1072,7 @@
       "id": "5ae4e5e654ad",
       "kind": "topics_unknown",
       "name": "European Business Research Conference 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ebrc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35751"
@@ -1085,7 +1085,7 @@
       "id": "c7d6852acf1b",
       "kind": "topics_unknown",
       "name": "3rd International Conference on Electronic and Computer Engineering (ECE2027)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ece-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36037"
@@ -1098,7 +1098,7 @@
       "id": "903bc81d6338",
       "kind": "topics_unknown",
       "name": "2027 14th International Conference on Electrical Engineering, Computer Science and Informatics (EECSI)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: eecsi-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36033"
@@ -1111,7 +1111,7 @@
       "id": "67fb4a74ed10",
       "kind": "topics_unknown",
       "name": "Third International Conference on Explainable Intelligence in Digital Twins 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: eidt-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36003"
@@ -1124,7 +1124,7 @@
       "id": "ae725a88190a",
       "kind": "topics_unknown",
       "name": "European Congress on Interdisciplinary Research in Technology 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: eirtm-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35808"
@@ -1137,7 +1137,7 @@
       "id": "05b9bfcb6f0d",
       "kind": "topics_unknown",
       "name": "2027 International Conference on Emerging Trends in Engineering and Computing (ETECOM)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: etecom-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36060"
@@ -1150,7 +1150,7 @@
       "id": "48f87bf63fc6",
       "kind": "topics_unknown",
       "name": "ETLTC Winter Conference Series 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: etltc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35600"
@@ -1163,7 +1163,7 @@
       "id": "a10732bc837e",
       "kind": "topics_unknown",
       "name": "The First Scientific Conference of the College of Agriculture University of Wasit 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: fscagri-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35840"
@@ -1176,7 +1176,7 @@
       "id": "d642a28c7660",
       "kind": "topics_unknown",
       "name": "The 9th U.S. Gallium Oxide Workshop 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: gox-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36056"
@@ -1189,7 +1189,7 @@
       "id": "82d37004db3c",
       "kind": "topics_unknown",
       "name": "2027 IEEE High-Performance Switching and Routing (HPSR)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: hpsr-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35722"
@@ -1202,7 +1202,7 @@
       "id": "6d73bd7bfb2f",
       "kind": "topics_unknown",
       "name": "2027 IEEE High-Performance Switching and Routing (HPSR): Workshop on intergalactic postal stamp collecting",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: hpsripsc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36043"
@@ -1215,7 +1215,7 @@
       "id": "d8bee547d630",
       "kind": "topics_unknown",
       "name": "2027 IEEE International Instrumentation and Measurement Technology Conference (I2MTC)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: i2mtc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35663"
@@ -1228,7 +1228,7 @@
       "id": "02870bab6a3b",
       "kind": "topics_unknown",
       "name": "The Third International Conference on Intelligent Aerial Access and Applications 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iaaa-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36002"
@@ -1241,7 +1241,7 @@
       "id": "ef0234f04485",
       "kind": "topics_unknown",
       "name": "2027 IEEE International Automated Vehicle Validation Conference (IAVVC)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iavvc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35713"
@@ -1254,7 +1254,7 @@
       "id": "1155de3b7f8c",
       "kind": "topics_unknown",
       "name": "First International Conference on Applied Sciences and Computing 27",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icasc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35214"
@@ -1267,7 +1267,7 @@
       "id": "13f9859f0103",
       "kind": "topics_unknown",
       "name": "2027 12th International Conference on Business and Industrial Research (ICBIR)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icbir-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35807"
@@ -1280,7 +1280,7 @@
       "id": "49fbe6d1fc0e",
       "kind": "topics_unknown",
       "name": "2026 International Conference on Computer and Applications (ICCA)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icca-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35014",
@@ -1295,7 +1295,7 @@
       "id": "941926639c65",
       "kind": "topics_unknown",
       "name": "ICCAWORKSHOP 2026",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccaworkshop-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35996"
@@ -1308,7 +1308,7 @@
       "id": "85d624718df7",
       "kind": "topics_unknown",
       "name": "2027 International Conference on Converging Technology in Electrical and Information Engineering (ICCTEIE)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccteie-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36052"
@@ -1321,7 +1321,7 @@
       "id": "6e0ab10e0079",
       "kind": "topics_unknown",
       "name": "2027 IEEE 3rd International Conference on Consumer Technology (ICCT-Pacific)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icctpacific-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35656"
@@ -1334,7 +1334,7 @@
       "id": "cdc507748010",
       "kind": "topics_unknown",
       "name": "IEEE ICC 2027 Workshops",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccworkshops-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35886"
@@ -1347,7 +1347,7 @@
       "id": "37f9a3078a3c",
       "kind": "topics_unknown",
       "name": "2028 International Conference on Digital Intelligence and Sustainable Systems (ICDISS)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icdiss-2028\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36036"
@@ -1360,7 +1360,7 @@
       "id": "7866aac8cf23",
       "kind": "topics_unknown",
       "name": "10th EFEA joint international conference on Ethical Functioning Ecosystem & Aesthetic",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icefea-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36005"
@@ -1373,7 +1373,7 @@
       "id": "f7e1b58cc339",
       "kind": "topics_unknown",
       "name": "International Conference & Exhibition on Sensors and Their Applications 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icesa-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36051"
@@ -1386,7 +1386,7 @@
       "id": "86b7e5fadb23",
       "kind": "topics_unknown",
       "name": "2027 International Conference on Future Technologies for Smart Society (ICFTSS)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icftss-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35856"
@@ -1399,7 +1399,7 @@
       "id": "7a4dc65574e0",
       "kind": "topics_unknown",
       "name": "2027 International Conference on Information Technology and Computing (ICITCOM)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icitcom-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36058"
@@ -1412,7 +1412,7 @@
       "id": "2ba6d6214c09",
       "kind": "topics_unknown",
       "name": "The 6th International Conference on Intelligence of Things 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icitconf-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36011"
@@ -1425,7 +1425,7 @@
       "id": "50aa7eb186b3",
       "kind": "topics_unknown",
       "name": "The 2027 International Conference on the Leadership and Management of Projects in the Digital Age",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iclamp-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35747"
@@ -1438,7 +1438,7 @@
       "id": "2e682cc34ad5",
       "kind": "topics_unknown",
       "name": "2027 International Conference on Mobile, Military, Maritime IT Convergence (ICMIC)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icmic-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35968"
@@ -1451,7 +1451,7 @@
       "id": "6f3051048670",
       "kind": "topics_unknown",
       "name": "2027 International Conference on Multidisciplinary Applications of Information Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icomit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36065"
@@ -1464,7 +1464,7 @@
       "id": "3f3cb2e44e2d",
       "kind": "topics_unknown",
       "name": "2027 IEEE International Conference on Innovation and Quality in Engineering and Technology (ICONIQ)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iconiq-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:34945"
@@ -1477,7 +1477,7 @@
       "id": "8faf1ac8f955",
       "kind": "topics_unknown",
       "name": "6th International Conference on Technology, Informatics, and Engineering 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icontine-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35967"
@@ -1490,7 +1490,7 @@
       "id": "e435d68b5497",
       "kind": "topics_unknown",
       "name": "2027 Sixth International Conference on Innovations in Computing Research",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icr-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35871"
@@ -1503,7 +1503,7 @@
       "id": "0cac9aed52b3",
       "kind": "topics_unknown",
       "name": "2027 IEEE 13th International Conference on Smart Instrumentation, Measurement and Applications (ICSIMA)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icsima-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36013"
@@ -1516,7 +1516,7 @@
       "id": "06f4694eb223",
       "kind": "topics_unknown",
       "name": "The 3rd International Conference on Engineering, Science, Technology, and Innovation (IESTI 2027)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iesti-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:32599"
@@ -1529,7 +1529,7 @@
       "id": "73f4a4e744f5",
       "kind": "topics_unknown",
       "name": "2027 Intermountain Engineering, Technology and Computing (IETC)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ietc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35939"
@@ -1542,7 +1542,7 @@
       "id": "4dd523b0f0c5",
       "kind": "topics_unknown",
       "name": "2027 International Interdisciplinary PhD Workshop (IIPhDW)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iiphdw-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:34662"
@@ -1555,7 +1555,7 @@
       "id": "134337191d84",
       "kind": "topics_unknown",
       "name": "Inter Journal of Computing and Digital Systems",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ijcds-2028\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:26939"
@@ -1568,7 +1568,7 @@
       "id": "607f8c0329ef",
       "kind": "topics_unknown",
       "name": "IMEKO 2027 - XXV IMEKO World Congress",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: imeko-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35447"
@@ -1581,7 +1581,7 @@
       "id": "e0a9d8cb629d",
       "kind": "topics_unknown",
       "name": "International Symposium on Future Technologies & Research 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: imfuture-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35998"
@@ -1594,7 +1594,7 @@
       "id": "9bb7e117f4aa",
       "kind": "topics_unknown",
       "name": "2027 International Conference on Smart Science and Technology (IncoSST)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: incosst-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36023"
@@ -1607,7 +1607,7 @@
       "id": "f14c047b7979",
       "kind": "topics_unknown",
       "name": "5th Edition of International Ophthalmology Conference (IOC 2027)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ioc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35591"
@@ -1620,7 +1620,7 @@
       "id": "9efeaf216520",
       "kind": "topics_unknown",
       "name": "2nd International Research Conference on Engineering and Applied Sciences 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: irceas-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35612"
@@ -1633,7 +1633,7 @@
       "id": "0bfae2fbd3fa",
       "kind": "topics_unknown",
       "name": "2027 International Seminar on Intelligent Technology and Its Applications (ISITIA)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: isitia-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35867"
@@ -1646,7 +1646,7 @@
       "id": "a5319035788b",
       "kind": "topics_unknown",
       "name": "2027 15th International Symposium on Topics in Coding (ISTC)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: istc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35471"
@@ -1659,7 +1659,7 @@
       "id": "94e1ee4a1097",
       "kind": "topics_unknown",
       "name": "Journal of Modern Computing and Engineering Research",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jmcer-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:29622"
@@ -1672,7 +1672,7 @@
       "id": "967c8223e16a",
       "kind": "topics_unknown",
       "name": "2027 Moratuwa Engineering Research Conference (MERCon)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: mercon-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35877"
@@ -1685,7 +1685,7 @@
       "id": "bcd9daa5848e",
       "kind": "topics_unknown",
       "name": "31. VDE-ITG-Fachtagung Mobilkommunikation",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: mkt-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36032"
@@ -1698,7 +1698,7 @@
       "id": "ebf9629cdb7c",
       "kind": "topics_unknown",
       "name": "7th Edition of Singapore Nursing Research Conference 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: nursing-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35493"
@@ -1711,7 +1711,7 @@
       "id": "ddc8094c759e",
       "kind": "topics_unknown",
       "name": "2027 IEEE 16th International Conference on Power Electronic Devices and Systems (PEDS)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: peds-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35712"
@@ -1724,7 +1724,7 @@
       "id": "36573effc633",
       "kind": "topics_unknown",
       "name": "2027 37th International Conference Radioelektronika (RADIOELEKTRONIKA)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: radioelektronika-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35997"
@@ -1737,7 +1737,7 @@
       "id": "648b207131ca",
       "kind": "topics_unknown",
       "name": "2027 IEEE International Conference on RFID and Trade Show",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: rfid-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35784"
@@ -1750,7 +1750,7 @@
       "id": "206d31bb2e83",
       "kind": "topics_unknown",
       "name": "17th IEEE International Conference on RFID Technology and Applications",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: rfidta-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35841"
@@ -1763,7 +1763,7 @@
       "id": "b9fb57bf6dd7",
       "kind": "topics_unknown",
       "name": "The 31st Regional Symposium on Chemical Engineering (RSCE) 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: rsce-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36029"
@@ -1776,7 +1776,7 @@
       "id": "c986d41d2951",
       "kind": "topics_unknown",
       "name": "2027 IEEE Sensors Applications Symposium (SAS)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: sas-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35706"
@@ -1789,7 +1789,7 @@
       "id": "c98dc1e9aaf6",
       "kind": "topics_unknown",
       "name": "2027 Smart Computing Frontier",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: scf-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35975"
@@ -1802,7 +1802,7 @@
       "id": "162c0a820d39",
       "kind": "topics_unknown",
       "name": "2027 International Conference on Smart Learning Courses (SCME)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: scme-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35763"
@@ -1815,7 +1815,7 @@
       "id": "966a4f1f0b24",
       "kind": "topics_unknown",
       "name": "2027-26z Seminar for MSc students at ISE FEiT WUT - A MockUp Conference for group SDM2-ISE in 26z semester",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: sdm2ise26z-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35878"
@@ -1828,7 +1828,7 @@
       "id": "a20fdd087bd8",
       "kind": "topics_unknown",
       "name": "2027 IEEE International Conference on Smart Engineering and Advanced Technologies",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: sea-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35705"
@@ -1841,7 +1841,7 @@
       "id": "58f78858b6c6",
       "kind": "topics_unknown",
       "name": "The 20th Scientific Annual International Conference for Business",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: sicb-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35762"
@@ -1854,7 +1854,7 @@
       "id": "56c801ef7093",
       "kind": "topics_unknown",
       "name": "2027 International Conference on Sustainable Information Engineering and Technology (SIET)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: siet-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36064"
@@ -1867,7 +1867,7 @@
       "id": "7ced826ea0c7",
       "kind": "topics_unknown",
       "name": "Second International Conference on Semantic Intelligence in Massive Computing 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: simc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36006"
@@ -1880,7 +1880,7 @@
       "id": "9b4e56322191",
       "kind": "topics_unknown",
       "name": "2027 International Congress on Smart Agriculture and Sustainable Systems Engineering (SmartAgri&SuSY)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: smartagri-susy-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35936"
@@ -1893,7 +1893,7 @@
       "id": "efa63cdcadf7",
       "kind": "topics_unknown",
       "name": "SN Computer Science Journal by SPRINGER SPECIAL ISSUES",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: sncsj-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36045"
@@ -1906,7 +1906,7 @@
       "id": "6035fd3635e7",
       "kind": "topics_unknown",
       "name": "2027 12th International Conference on Smart and Sustainable Technologies (SpliTech)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: splitech-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35836"
@@ -1919,7 +1919,7 @@
       "id": "eac072a30adf",
       "kind": "topics_unknown",
       "name": "2027 Southeast Symposium on Contemporary Engineering Topics (SSCET)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: sscet-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36046"
@@ -1932,7 +1932,7 @@
       "id": "39ee4ce8c437",
       "kind": "topics_unknown",
       "name": "2027 IEEE Conference on Technologies for Sustainability (SusTech)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: sustech-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35933"
@@ -1945,7 +1945,7 @@
       "id": "d7f05e63077c",
       "kind": "topics_unknown",
       "name": "2027 IEEE International Systems Conference (SysCon)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: syscon-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35729"
@@ -1958,7 +1958,7 @@
       "id": "e36a81b7f352",
       "kind": "topics_unknown",
       "name": "Transactions on Digital Practice",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: tdptest-2030\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35701"
@@ -1971,7 +1971,7 @@
       "id": "684348974d5f",
       "kind": "topics_unknown",
       "name": "2027 Graduate Conference on Technology, Computing, and Advanced Engineering (TECHNOVA-GRACE)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: technovagrace-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35383"
@@ -1984,7 +1984,7 @@
       "id": "4e3d7e6bebd4",
       "kind": "topics_unknown",
       "name": "2027 IEEE Region 10 Symposium (TENSYMP)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: tensymp-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35167"
@@ -1997,7 +1997,7 @@
       "id": "e19024a8460d",
       "kind": "topics_unknown",
       "name": "2028 Test Conference - do not submit your paper here. This is only for test purposes",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: test-2028\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:34095"
@@ -2010,7 +2010,7 @@
       "id": "5121eff292ad",
       "kind": "topics_unknown",
       "name": "Test Alice 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: testalice-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:33233"
@@ -2023,7 +2023,7 @@
       "id": "44e51e8cdeeb",
       "kind": "topics_unknown",
       "name": "Journal of Bioscience and Information Research (JBSIR)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: thejbsir-2029\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:32658"
@@ -2036,7 +2036,7 @@
       "id": "71fdc40039ed",
       "kind": "topics_unknown",
       "name": "Journal of Civil and Construction Engineering Research (JCCER)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: thejccer-2029\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:32551"
@@ -2049,7 +2049,7 @@
       "id": "b06cca02be78",
       "kind": "topics_unknown",
       "name": "Journal of Computer Science and Engineering Research (JCSER)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: thejcser-2029\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:32553"
@@ -2062,7 +2062,7 @@
       "id": "79377ea2fecc",
       "kind": "topics_unknown",
       "name": "Journal of Mechanics and Materials (JMM)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: thejmm-2029\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:32549"
@@ -2075,7 +2075,7 @@
       "id": "99215e5e6de7",
       "kind": "topics_unknown",
       "name": "Journal of Physico-Chemical Material (JPCM)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: thejpcm-2029\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:32552"
@@ -2088,7 +2088,7 @@
       "id": "4a7d8cf50541",
       "kind": "topics_unknown",
       "name": "THERMPROCESS FORUM 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: thermprocessforum-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35764"
@@ -2101,7 +2101,7 @@
       "id": "605fa0d731bd",
       "kind": "topics_unknown",
       "name": "2027 7th Technology Innovation Management and Engineering Science International Conference (TIMES-iCON)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: timesicon-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35934"
@@ -2114,7 +2114,7 @@
       "id": "bf6eeb0d7dd9",
       "kind": "topics_unknown",
       "name": "VDE Fachtagung Elektromechanische Antriebssysteme 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: vdeantriebssysteme-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:35783"
@@ -2127,7 +2127,7 @@
       "id": "ce00fd4a339d",
       "kind": "topics_unknown",
       "name": "2027 IEEE Zooming Innovation in Consumer Technologies International Conference (ZINC)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: zinc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "edas:36010"
