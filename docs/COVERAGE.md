@@ -56,3 +56,18 @@ WikiCFP and OpenReview fill in the rest. Nothing in `data/` is edited by hand.
 Add an entry when a well-known series is missing from the list, with an
 address you opened yourself. When a series moves (new host, new name), fix
 its address; the report shows it as missing or stale until then.
+
+## Second route: WikiCFP search
+
+The WikiCFP fetcher also reads `data/review/series_coverage.json`. For every
+series listed as missing or stale (40 at most a run, see `missing_series` in
+`pipeline/adapters/config/wikicfp.yaml`) it searches WikiCFP for the acronym
+and keeps only rows whose acronym and name match the series. So a series
+whose official site blocks fetchers can still be found through its WikiCFP
+call for papers, with no hand edit.
+
+## Series that stopped
+
+A reference entry with `ended: <year>` is left out of coverage and of the
+official-pages run, also when a ranking table still lists it (USENIX ATC,
+last held 2025).

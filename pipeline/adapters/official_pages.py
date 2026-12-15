@@ -1093,7 +1093,7 @@ def reference_targets(reference, editions, today):
     targets = []
     for item in reference:
         address = item.get("homepage") or item.get("url_template") or item.get("edition_url")
-        if not address:
+        if not address or item.get("ended"):
             continue
         keys = sorted({coverage.norm(item["acronym"])} | {coverage.norm(alias) for alias in item.get("aliases") or []} - {""})
         found = coverage.series_status({"keys": keys, "name": item.get("name")}, index, today)
