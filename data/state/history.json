@@ -2158,7 +2158,7 @@
       }
     ]
   },
-  "interspeech-02c1-2026": {
+  "interspeech-2026": {
     "main/rebuttal": [
       {
         "detected_at": "2026-12-15T17:40:10Z",
@@ -2239,17 +2239,6 @@
         "old": "2026-03-09T23:59:00-12:00",
         "reported_by_source": true,
         "source": "wikicfp"
-      }
-    ]
-  },
-  "ispr-1229-2026": {
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T16:30:36Z",
-        "kind": "source_change",
-        "new": "2026-11-05T23:59:00-12:00",
-        "old": "2026-12-20T23:59:00-12:00",
-        "source": "official"
       }
     ]
   },
@@ -2419,7 +2408,7 @@
       }
     ]
   },
-  "miccai-51c3-2026": {
+  "miccai-2026": {
     "main/camera_ready": [
       {
         "detected_at": "2026-12-15T17:40:10Z",
@@ -2577,35 +2566,6 @@
         "old": "2025-07-01T23:59:00-12:00",
         "reported_by_source": true,
         "source": "wikicfp"
-      }
-    ]
-  },
-  "networking-a9a7-2027": {
-    "earliest track/submission": [
-      {
-        "detected_at": "2026-12-15T00:00:00Z",
-        "kind": "extended",
-        "new": "2027-02-15T23:59:00-12:00",
-        "old": "2027-01-22T23:59:00-12:00",
-        "source": "edas"
-      }
-    ],
-    "latest track/submission": [
-      {
-        "detected_at": "2026-12-15T00:00:00Z",
-        "kind": "extended",
-        "new": "2027-04-15T23:59:00-12:00",
-        "old": "2027-03-31T23:59:00-12:00",
-        "source": "edas"
-      }
-    ],
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T16:30:36Z",
-        "kind": "source_change",
-        "new": "2027-01-22T23:59:00-12:00",
-        "old": "2026-12-31T23:59:00-12:00",
-        "source": "official"
       }
     ]
   },
@@ -3283,7 +3243,7 @@
       }
     ]
   },
-  "wons-de79-2027": {
+  "wons-2027": {
     "main/submission": [
       {
         "detected_at": "2026-12-15T17:54:17Z",
@@ -3321,7 +3281,7 @@
       }
     ]
   },
-  "wowmom-ebc4-2027": {
+  "wowmom-2027": {
     "main/notification": [
       {
         "detected_at": "2026-12-15T17:54:17Z",

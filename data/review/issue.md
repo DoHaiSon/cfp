@@ -1,632 +1,513 @@
-Updated 2026-12-15T18:15:45Z.
+Updated 2026-12-15T18:24:01Z.
 
-> [!WARNING]
-> Quality limits crossed: New possible duplicates (48)
-
-**1083** entries in the queue, **189** new since the last run. The full list is in `data/review/queue.json`.
+**862** entries in the queue, **31** new since the last run. The full list is in `data/review/queue.json`.
 
 To fix an entry, add its YAML block to a file in `data/overrides/` in a pull request. The next run applies it and the entry leaves the queue.
 
-### Country ambiguous (1 new)
+### Country ambiguous (2 new)
 
-- wcncai4securenets-2027: country ambiguous for "Panama City" (Panama City exists in several countries)
+- ecir-2025: country ambiguous for "Lucca, Tuscany" (the location names cities in more than one country)
 
   ```yaml
-  - edition: wcncai4securenets-2027
-    country:   # PA, US
-    city: Panama City
+  - edition: ecir-2025
+    country:   # CA, IT
+    city: Lucca
   ```
 
-### Country unknown (1 new)
-
-- intellisys-2027: country unknown for "Mercure Amsterdam City Hotel" (no country or known city in the location)
+- icvrv-2025: country ambiguous for "Bogota, Colombia and Tianjin, China (Hybrid)" (the location names more than one country)
 
   ```yaml
-  - edition: intellisys-2027
-    country:   # ?
-    city: Mercure Amsterdam City Hotel
+  - edition: icvrv-2025
+    country:   # CN, CO
+    city: Bogota
   ```
 
-### Possible duplicate (48 new)
+### Event dates dropped (6 new)
 
-- AIware (openreview:ACM.org/AIware/2027/Conference) and SAFE-ML (wikicfp:204638) share only the host signal
+- aaai-8120-2027: no plausible event dates for 2027 (openreview:AAAI.org/2027/Bridge/StreamingCL 2026-11-06..2026-11-06 (wrong_year))
 
   ```yaml
-  - same: [openreview:ACM.org/AIware/2027/Conference, wikicfp:204638]
-  # or, when they are different events:
-  - different: [openreview:ACM.org/AIware/2027/Conference, wikicfp:204638]
+  - edition: aaai-8120-2027
+    start:   # YYYY-MM-DD
+    end: 
   ```
 
-- ASE (official:ase-2027) and SAFE-ML (wikicfp:204638) share only the host signal
+- aics-2027: no plausible event dates for 2027 (openreview:AAAI.org/2027/Workshop/AICS 2026-10-12..2026-10-12 (wrong_year))
 
   ```yaml
-  - same: [official:ase-2027, wikicfp:204638]
-  # or, when they are different events:
-  - different: [official:ase-2027, wikicfp:204638]
+  - edition: aics-2027
+    start:   # YYYY-MM-DD
+    end: 
   ```
 
-- ASE (official:ase-2027) and SecDev (wikicfp:204811) share only the host signal
+- dai-708a-2027: no plausible event dates for 2027 (openreview:AAAI.org/2027/Workshop/DAI 2026-10-09..2026-10-09 (wrong_year))
 
   ```yaml
-  - same: [official:ase-2027, wikicfp:204811]
-  # or, when they are different events:
-  - different: [official:ase-2027, wikicfp:204811]
+  - edition: dai-708a-2027
+    start:   # YYYY-MM-DD
+    end: 
   ```
 
-- CC (ccfddl:cc27) and SAFE-ML (wikicfp:204638) share only the host signal
+- eacl-37e4-2027: no plausible event dates for 2027 (openreview:eacl.org/EACL/2027/INFW 2026-11-09..2026-11-09 (wrong_year))
 
   ```yaml
-  - same: [ccfddl:cc27, wikicfp:204638]
-  # or, when they are different events:
-  - different: [ccfddl:cc27, wikicfp:204638]
+  - edition: eacl-37e4-2027
+    start:   # YYYY-MM-DD
+    end: 
   ```
 
-- CC (ccfddl:cc27) and SecDev (wikicfp:204811) share only the host signal
+- midl-2027-92ac: no plausible event dates for 2027 (openreview:MIDL.io/2027/Clinical_Translation_and_Validation 2026-09-14..2026-09-14 (wrong_year))
 
   ```yaml
-  - same: [ccfddl:cc27, wikicfp:204811]
-  # or, when they are different events:
-  - different: [ccfddl:cc27, wikicfp:204811]
+  - edition: midl-2027-92ac
+    start:   # YYYY-MM-DD
+    end: 
   ```
 
-- CONCAPAN (edas:35882) and IEEE SSCI (wikicfp:195447) share only the host signal
+- naacl-c4ea-2027: no plausible event dates for 2027 (openreview:aclweb.org/NAACL/2027/SRW 2026-09-13..2026-09-13 (wrong_year))
 
   ```yaml
-  - same: [edas:35882, wikicfp:195447]
-  # or, when they are different events:
-  - different: [edas:35882, wikicfp:195447]
+  - edition: naacl-c4ea-2027
+    start:   # YYYY-MM-DD
+    end: 
   ```
 
-- CVC (ccfddl:cvc27) and IntelliSys (wikicfp:203996) share only the host signal
+### Publisher ambiguous (2 new)
+
+- sec-1fbe-2025: several publishers named in "ACM/IEEE Symposium on Edge Computing"
 
   ```yaml
-  - same: [ccfddl:cvc27, wikicfp:203996]
-  # or, when they are different events:
-  - different: [ccfddl:cvc27, wikicfp:203996]
-  ```
-
-- CVC (official:cvc-2027) and IntelliSys (wikicfp:203996) share only the host signal
-
-  ```yaml
-  - same: [official:cvc-2027, wikicfp:203996]
-  # or, when they are different events:
-  - different: [official:cvc-2027, wikicfp:203996]
-  ```
-
-- EASE (ccfddl:ease27) and SAFE-ML (wikicfp:204638) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:ease27, wikicfp:204638]
-  # or, when they are different events:
-  - different: [ccfddl:ease27, wikicfp:204638]
-  ```
-
-- EASE (ccfddl:ease27) and SecDev (wikicfp:204811) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:ease27, wikicfp:204811]
-  # or, when they are different events:
-  - different: [ccfddl:ease27, wikicfp:204811]
-  ```
-
-- FSE (ccfddl:fse27) and SAFE-ML (wikicfp:204638) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:fse27, wikicfp:204638]
-  # or, when they are different events:
-  - different: [ccfddl:fse27, wikicfp:204638]
-  ```
-
-- FTC (ccfddl:ftc27) and IntelliSys (wikicfp:203996) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:ftc27, wikicfp:203996]
-  # or, when they are different events:
-  - different: [ccfddl:ftc27, wikicfp:203996]
-  ```
-
-- FTC (official:ftc-2027) and IntelliSys (wikicfp:203996) share only the host signal
-
-  ```yaml
-  - same: [official:ftc-2027, wikicfp:203996]
-  # or, when they are different events:
-  - different: [official:ftc-2027, wikicfp:203996]
-  ```
-
-- GECA (edas:35642) and IEEE SSCI (wikicfp:195447) share only the host signal
-
-  ```yaml
-  - same: [edas:35642, wikicfp:195447]
-  # or, when they are different events:
-  - different: [edas:35642, wikicfp:195447]
-  ```
-
-- HPCA (ccfddl:hpca27) and SAFE-ML (wikicfp:204638) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:hpca27, wikicfp:204638]
-  # or, when they are different events:
-  - different: [ccfddl:hpca27, wikicfp:204638]
-  ```
-
-- HPCA (ccfddl:hpca27) and SecDev (wikicfp:204811) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:hpca27, wikicfp:204811]
-  # or, when they are different events:
-  - different: [ccfddl:hpca27, wikicfp:204811]
-  ```
-
-- IC2S2 (openreview:IC2S2.org/2027/Conference) and ICCS (wikicfp:203964) share only the name signal
-
-  ```yaml
-  - same: [openreview:IC2S2.org/2027/Conference, wikicfp:203964]
-  # or, when they are different events:
-  - different: [openreview:IC2S2.org/2027/Conference, wikicfp:203964]
-  ```
-
-- ICDL (official:icdl-2027) and IEEE SSCI (wikicfp:195447) share only the host signal
-
-  ```yaml
-  - same: [official:icdl-2027, wikicfp:195447]
-  # or, when they are different events:
-  - different: [official:icdl-2027, wikicfp:195447]
-  ```
-
-- ICDL (openreview:IEEE.org/ICDL/2027/Conference) and IEEE SSCI (wikicfp:195447) share only the host signal
-
-  ```yaml
-  - same: [openreview:IEEE.org/ICDL/2027/Conference, wikicfp:195447]
-  # or, when they are different events:
-  - different: [openreview:IEEE.org/ICDL/2027/Conference, wikicfp:195447]
-  ```
-
-- ICPC (ccfddl:icpc27) and SAFE-ML (wikicfp:204638) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:icpc27, wikicfp:204638]
-  # or, when they are different events:
-  - different: [ccfddl:icpc27, wikicfp:204638]
-  ```
-
-- ICPC (ccfddl:icpc27) and SecDev (wikicfp:204811) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:icpc27, wikicfp:204811]
-  # or, when they are different events:
-  - different: [ccfddl:icpc27, wikicfp:204811]
-  ```
-
-- ICSE (ccfddl:icse27) and SAFE-ML (wikicfp:204638) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:icse27, wikicfp:204638]
-  # or, when they are different events:
-  - different: [ccfddl:icse27, wikicfp:204638]
-  ```
-
-- ICSE (ccfddl:icse27) and SecDev (wikicfp:204811) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:icse27, wikicfp:204811]
-  # or, when they are different events:
-  - different: [ccfddl:icse27, wikicfp:204811]
-  ```
-
-- ICSE-CHASE (ccfddl:icse-chase27) and SAFE-ML (wikicfp:204638) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:icse-chase27, wikicfp:204638]
-  # or, when they are different events:
-  - different: [ccfddl:icse-chase27, wikicfp:204638]
-  ```
-
-- ICSE-CHASE (ccfddl:icse-chase27) and SecDev (wikicfp:204811) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:icse-chase27, wikicfp:204811]
-  # or, when they are different events:
-  - different: [ccfddl:icse-chase27, wikicfp:204811]
-  ```
-
-- ICSME (ccfddl:icsme27) and SAFE-ML (wikicfp:204638) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:icsme27, wikicfp:204638]
-  # or, when they are different events:
-  - different: [ccfddl:icsme27, wikicfp:204638]
-  ```
-
-- ICSME (ccfddl:icsme27) and SecDev (wikicfp:204811) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:icsme27, wikicfp:204811]
-  # or, when they are different events:
-  - different: [ccfddl:icsme27, wikicfp:204811]
-  ```
-
-- ICST (ccfddl:icst2027) and SecDev (wikicfp:204811) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:icst2027, wikicfp:204811]
-  # or, when they are different events:
-  - different: [ccfddl:icst2027, wikicfp:204811]
-  ```
-
-- IEEE/ACM CGO (ccfddl:cgo2027) and SAFE-ML (wikicfp:204638) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:cgo2027, wikicfp:204638]
-  # or, when they are different events:
-  - different: [ccfddl:cgo2027, wikicfp:204638]
-  ```
-
-- IEEE/ACM CGO (ccfddl:cgo2027) and SecDev (wikicfp:204811) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:cgo2027, wikicfp:204811]
-  # or, when they are different events:
-  - different: [ccfddl:cgo2027, wikicfp:204811]
-  ```
-
-- ISSRE (ccfddl:issre27) and SAFE-ML (wikicfp:204638) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:issre27, wikicfp:204638]
-  # or, when they are different events:
-  - different: [ccfddl:issre27, wikicfp:204638]
-  ```
-
-- ISSRE (ccfddl:issre27) and SecDev (wikicfp:204811) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:issre27, wikicfp:204811]
-  # or, when they are different events:
-  - different: [ccfddl:issre27, wikicfp:204811]
-  ```
-
-- ISSRE (official:issre-2027) and SAFE-ML (wikicfp:204638) share only the host signal
-
-  ```yaml
-  - same: [official:issre-2027, wikicfp:204638]
-  # or, when they are different events:
-  - different: [official:issre-2027, wikicfp:204638]
-  ```
-
-- ISSRE (official:issre-2027) and SecDev (wikicfp:204811) share only the host signal
-
-  ```yaml
-  - same: [official:issre-2027, wikicfp:204811]
-  # or, when they are different events:
-  - different: [official:issre-2027, wikicfp:204811]
-  ```
-
-- ISSTA (ccfddl:issta27) and SAFE-ML (wikicfp:204638) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:issta27, wikicfp:204638]
-  # or, when they are different events:
-  - different: [ccfddl:issta27, wikicfp:204638]
-  ```
-
-- ISSTA (ccfddl:issta27) and SecDev (wikicfp:204811) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:issta27, wikicfp:204811]
-  # or, when they are different events:
-  - different: [ccfddl:issta27, wikicfp:204811]
-  ```
-
-- MoDELS (ccfddl:models27) and SAFE-ML (wikicfp:204638) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:models27, wikicfp:204638]
-  # or, when they are different events:
-  - different: [ccfddl:models27, wikicfp:204638]
-  ```
-
-- MoDELS (ccfddl:models27) and SecDev (wikicfp:204811) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:models27, wikicfp:204811]
-  # or, when they are different events:
-  - different: [ccfddl:models27, wikicfp:204811]
-  ```
-
-- RE (ccfddl:re27) and SAFE-ML (wikicfp:204638) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:re27, wikicfp:204638]
-  # or, when they are different events:
-  - different: [ccfddl:re27, wikicfp:204638]
-  ```
-
-- RE (ccfddl:re27) and SecDev (wikicfp:204811) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:re27, wikicfp:204811]
-  # or, when they are different events:
-  - different: [ccfddl:re27, wikicfp:204811]
-  ```
-
-- SAI (ccfddl:computing27) and IntelliSys (wikicfp:203996) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:computing27, wikicfp:203996]
-  # or, when they are different events:
-  - different: [ccfddl:computing27, wikicfp:203996]
-  ```
-
-- SAI (official:sai-2027) and IntelliSys (wikicfp:203996) share only the host signal
-
-  ```yaml
-  - same: [official:sai-2027, wikicfp:203996]
-  # or, when they are different events:
-  - different: [official:sai-2027, wikicfp:203996]
-  ```
-
-- SANER (ccfddl:saner2027) and SAFE-ML (wikicfp:204638) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:saner2027, wikicfp:204638]
-  # or, when they are different events:
-  - different: [ccfddl:saner2027, wikicfp:204638]
-  ```
-
-- SANER (ccfddl:saner2027) and SecDev (wikicfp:204811) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:saner2027, wikicfp:204811]
-  # or, when they are different events:
-  - different: [ccfddl:saner2027, wikicfp:204811]
-  ```
-
-- VMCAI (ccfddl:vmcai27) and SAFE-ML (wikicfp:204638) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:vmcai27, wikicfp:204638]
-  # or, when they are different events:
-  - different: [ccfddl:vmcai27, wikicfp:204638]
-  ```
-
-- VMCAI (ccfddl:vmcai27) and SecDev (wikicfp:204811) share only the host signal
-
-  ```yaml
-  - same: [ccfddl:vmcai27, wikicfp:204811]
-  # or, when they are different events:
-  - different: [ccfddl:vmcai27, wikicfp:204811]
-  ```
-
-- VMCAI (official:vmcai-2027) and SAFE-ML (wikicfp:204638) share only the host signal
-
-  ```yaml
-  - same: [official:vmcai-2027, wikicfp:204638]
-  # or, when they are different events:
-  - different: [official:vmcai-2027, wikicfp:204638]
-  ```
-
-- VMCAI (official:vmcai-2027) and SecDev (wikicfp:204811) share only the host signal
-
-  ```yaml
-  - same: [official:vmcai-2027, wikicfp:204811]
-  # or, when they are different events:
-  - different: [official:vmcai-2027, wikicfp:204811]
-  ```
-
-### Publisher ambiguous (1 new)
-
-- cgo-2026: several publishers named in "IEEE/ACM International Symposium on Code Generation and Optimization (CGO) – R2"
-
-  ```yaml
-  - edition: cgo-2026
+  - edition: sec-1fbe-2025
     publisher: IEEE
   ```
 
-### Source topic unmapped (137 new)
-
-- Source topic "1. multi-agent systems" has no mapping (1 editions)
+- sec-1fbe-2026: several publishers named in "ACM/IEEE Symposium on Edge Computing"
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "1. multi-agent systems": []
+  - edition: sec-1fbe-2026
+    publisher: IEEE
   ```
 
-- Source topic "3d interaction" has no mapping (1 editions)
+### Rank ambiguous (16 new)
+
+- AAAI (aaai-8120) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "3d interaction": []
+  - series: aaai-8120
+    ranking:
+      ICORE2026: {acronym: "AAAI", title: "National Conference of the American Association for Artificial Intelligence"}
+      # or: none
+      CORE2023: {acronym: "AAAI", title: "National Conference of the American Association for Artificial Intelligence"}
+      # or: none
+      CORE2021: {acronym: "AAAI", title: "National Conference of the American Association for Artificial Intelligence"}
+      # or: none
+      CORE2020: {acronym: "AAAI", title: "National Conference of the American Association for Artificial Intelligence"}
+      # or: none
+      CORE2018: {acronym: "AAAI", title: "National Conference of the American Association for Artificial Intelligence"}
+      # or: none
+      CORE2017: {acronym: "AAAI", title: "National Conference of the American Association for Artificial Intelligence"}
+      # or: none
+      CORE2014: {acronym: "AAAI", title: "National Conference of the American Association for Artificial Intelligence"}
+      # or: none
+      CORE2013: {acronym: "AAAI", title: "National Conference of the American Association for Artificial Intelligence"}
+      # or: none
+      CORE2008: {acronym: "AAAI", title: "National Conference of the American Association for Artificial Intelligence"}
+      # or: none
+      ERA2010: {acronym: "AAAI", title: "National Conference of the American Association for Artificial Intelligence"}
+      # or: none
   ```
 
-- Source topic "DLT" has no mapping (1 editions)
+- AITC (aitc-d90a) in CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "DLT": []
+  - series: aitc-d90a
+    ranking:
+      CORE2018: {acronym: "AITC", title: "Advances in the Theory of Computing"}
+      # or: none
+      CORE2017: {acronym: "AITC", title: "Advances in the Theory of Computing"}
+      # or: none
+      CORE2014: {acronym: "AITC", title: "Advances in the Theory of Computing"}
+      # or: none
+      CORE2013: {acronym: "AITC", title: "Advances in the Theory of Computing"}
+      # or: none
+      ERA2010: {acronym: "AITC", title: "Advances in the Theory of Computing"}
+      # or: none
   ```
 
-- Source topic "RFID" has no mapping (1 editions)
+- CCS (ccs-299e) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "RFID": []
+  - series: ccs-299e
+    ranking:
+      ICORE2026: {acronym: "CCS", title: "ACM Conference on Computer and Communications Security"}
+      # or: none
+      CORE2023: {acronym: "CCS", title: "ACM Conference on Computer and Communications Security"}
+      # or: none
+      CORE2021: {acronym: "CCS", title: "ACM Conference on Computer and Communications Security"}
+      # or: none
+      CORE2020: {acronym: "CCS", title: "ACM Conference on Computer and Communications Security"}
+      # or: none
+      CORE2018: {acronym: "CCS", title: "ACM Conference on Computer and Communications Security"}
+      # or: none
+      CORE2017: {acronym: "CCS", title: "ACM Conference on Computer and Communications Security"}
+      # or: none
+      CORE2014: {acronym: "CCS", title: "ACM Conference on Computer and Communications Security"}
+      # or: none
+      CORE2013: {acronym: "CCS", title: "ACM Conference on Computer and Communications Security"}
+      # or: none
+      CORE2008: {acronym: "CCS", title: "ACM Conference on Computer and Communications Security"}
+      # or: none
+      ERA2010: {acronym: "CCS", title: "ACM Conference on Computer and Communications Security"}
+      # or: none
   ```
 
-- Source topic "XAI" has no mapping (1 editions)
+- COLING (coling-49f5) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "XAI": []
+  - series: coling-49f5
+    ranking:
+      ICORE2026: {acronym: "COLING", title: "International Conference on Computational Linguistics"}
+      # or: none
+      CORE2023: {acronym: "COLING", title: "International Conference on Computational Linguistics"}
+      # or: none
+      CORE2021: {acronym: "COLING", title: "International Conference on Computational Linguistics"}
+      # or: none
+      CORE2020: {acronym: "COLING", title: "International Conference on Computational Linguistics"}
+      # or: none
+      CORE2018: {acronym: "COLING", title: "International Conference on Computational Linguistics"}
+      # or: none
+      CORE2017: {acronym: "COLING", title: "International Conference on Computational Linguistics"}
+      # or: none
+      CORE2014: {acronym: "COLING", title: "International Conference on Computational Linguistics"}
+      # or: none
+      CORE2013: {acronym: "COLING", title: "International Conference on Computational Linguistics"}
+      # or: none
+      CORE2008: {acronym: "COLING", title: "International Conference on Computational Linguistics"}
+      # or: none
+      ERA2010: {acronym: "COLING", title: "International Conference on Computational Linguistics"}
+      # or: none
   ```
 
-- Source topic "adversarial machine learning" has no mapping (1 editions)
+- EACL (eacl-37e4) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "adversarial machine learning": []
+  - series: eacl-37e4
+    ranking:
+      ICORE2026: {acronym: "EACL", title: "European Association for Computational Linguistics"}
+      # or: none
+      CORE2023: {acronym: "EACL", title: "European Association for Computational Linguistics"}
+      # or: none
+      CORE2021: {acronym: "EACL", title: "European Association for Computational Linguistics"}
+      # or: none
+      CORE2020: {acronym: "EACL", title: "European Association for Computational Linguistics"}
+      # or: none
+      CORE2018: {acronym: "EACL", title: "European Association for Computational Linguistics"}
+      # or: none
+      CORE2017: {acronym: "EACL", title: "European Association for Computational Linguistics"}
+      # or: none
+      CORE2014: {acronym: "EACL", title: "European Association for Computational Linguistics"}
+      # or: none
+      CORE2013: {acronym: "EACL", title: "European Association for Computational Linguistics"}
+      # or: none
+      CORE2008: {acronym: "EACL", title: "European Association for Computational Linguistics"}
+      # or: none
+      ERA2010: {acronym: "EACL", title: "European Association for Computational Linguistics"}
+      # or: none
   ```
 
-- Source topic "agentic ai" has no mapping (1 editions)
+- FSE (fse-f39d) in CORE2008: the acronym matches but the titles are very different
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "agentic ai": []
+  - series: fse-f39d
+    ranking:
+      CORE2008: {acronym: "FSE", title: "ACM International Conference on the Foundations of Software Engineering (was ESEC/FSE, changed 2024; duplicate previously listed as ESEC, removed from DB)"}
+      # or: none
   ```
 
-- Source topic "ai governance" has no mapping (1 editions)
+- ICCCI (iccci-f0f6) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "ai governance": []
+  - series: iccci-f0f6
+    ranking:
+      ICORE2026: {acronym: "ICCCI", title: "International Conference on Computational Collective Intelligence"}
+      # or: none
+      CORE2023: {acronym: "ICCCI", title: "International Conference on Computational Collective Intelligence"}
+      # or: none
+      CORE2021: {acronym: "ICCCI", title: "International Conference on Computational Collective Intelligence"}
+      # or: none
+      CORE2020: {acronym: "ICCCI", title: "International Conference on Computational Collective Intelligence"}
+      # or: none
+      CORE2018: {acronym: "ICCCI", title: "International Conference on Computational Collective Intelligence"}
+      # or: none
+      CORE2017: {acronym: "ICCCI", title: "International Conference on Computational Collective Intelligence"}
+      # or: none
+      CORE2014: {acronym: "ICCCI", title: "International Conference on Computational Collective Intelligence"}
+      # or: none
+      CORE2013: {acronym: "ICCCI", title: "International Conference on Computational Collective Intelligence"}
+      # or: none
+      ERA2010: {acronym: "ICCCI", title: "International Conference on Computational Collective Intelligence"}
+      # or: none
   ```
 
-- Source topic "ai security" has no mapping (1 editions)
+- ICSE (icse-0c1f) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "ai security": []
+  - series: icse-0c1f
+    ranking:
+      ICORE2026: {acronym: "ICSE", title: "International Conference on Software Engineering"}
+      # or: none
+      CORE2023: {acronym: "ICSE", title: "International Conference on Software Engineering"}
+      # or: none
+      CORE2021: {acronym: "ICSE", title: "International Conference on Software Engineering"}
+      # or: none
+      CORE2020: {acronym: "ICSE", title: "International Conference on Software Engineering"}
+      # or: none
+      CORE2018: {acronym: "ICSE", title: "International Conference on Software Engineering"}
+      # or: none
+      CORE2017: {acronym: "ICSE", title: "International Conference on Software Engineering"}
+      # or: none
+      CORE2014: {acronym: "ICSE", title: "International Conference on Software Engineering"}
+      # or: none
+      CORE2013: {acronym: "ICSE", title: "International Conference on Software Engineering"}
+      # or: none
+      CORE2008: {acronym: "ICSE", title: "International Conference on Software Engineering"}
+      # or: none
+      ERA2010: {acronym: "ICSE", title: "International Conference on Software Engineering"}
+      # or: none
   ```
 
-- Source topic "ai/ml-based secure development" has no mapping (1 editions)
+- ISPR (ispr-069f) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "ai/ml-based secure development": []
+  - series: ispr-069f
+    ranking:
+      ICORE2026: {acronym: "ISPR", title: "Annual International Workshop on Presence"}
+      # or: none
+      CORE2023: {acronym: "ISPR", title: "Annual International Workshop on Presence"}
+      # or: none
+      CORE2021: {acronym: "ISPR", title: "Annual International Workshop on Presence"}
+      # or: none
+      CORE2020: {acronym: "ISPR", title: "Annual International Workshop on Presence"}
+      # or: none
+      CORE2018: {acronym: "ISPR", title: "Annual International Workshop on Presence"}
+      # or: none
+      CORE2017: {acronym: "ISPR", title: "Annual International Workshop on Presence"}
+      # or: none
+      CORE2014: {acronym: "ISPR", title: "Annual International Workshop on Presence"}
+      # or: none
+      CORE2013: {acronym: "ISPR", title: "Annual International Workshop on Presence"}
+      # or: none
+      ERA2010: {acronym: "ISPR", title: "Annual International Workshop on Presence"}
+      # or: none
   ```
 
-- Source topic "antennas" has no mapping (1 editions)
+- MICCAI (miccai-1369) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "antennas": []
+  - series: miccai-1369
+    ranking:
+      ICORE2026: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2023: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2021: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2020: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2018: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2017: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2014: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2013: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      ERA2010: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
   ```
 
-- Source topic "applied mathematics" has no mapping (1 editions)
+- MICCAI (miccai-242a) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "applied mathematics": []
+  - series: miccai-242a
+    ranking:
+      ICORE2026: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2023: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2021: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2020: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2018: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2017: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2014: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2013: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      ERA2010: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
   ```
 
-- Source topic "artificial life" has no mapping (1 editions)
+- MICCAI (miccai-4095) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "artificial life": []
+  - series: miccai-4095
+    ranking:
+      ICORE2026: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2023: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2021: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2020: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2018: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2017: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2014: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2013: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      ERA2010: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
   ```
 
-- Source topic "augmented reality" has no mapping (1 editions)
+- MICCAI (miccai-5ba7) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "augmented reality": []
+  - series: miccai-5ba7
+    ranking:
+      ICORE2026: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2023: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2021: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2020: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2018: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2017: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2014: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      CORE2013: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
+      ERA2010: {acronym: "MICCAI", title: "Medical Image Computing and Computer-Assisted Intervention"}
+      # or: none
   ```
 
-- Source topic "autonomous driving" has no mapping (2 editions)
+- NAACL (naacl-c4ea) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "autonomous driving": []
+  - series: naacl-c4ea
+    ranking:
+      ICORE2026: {acronym: "NAACL", title: "North American Association for Computational Linguistics"}
+      # or: none
+      CORE2023: {acronym: "NAACL", title: "North American Association for Computational Linguistics"}
+      # or: none
+      CORE2021: {acronym: "NAACL", title: "North American Association for Computational Linguistics"}
+      # or: none
+      CORE2020: {acronym: "NAACL", title: "North American Association for Computational Linguistics"}
+      # or: none
+      CORE2018: {acronym: "NAACL", title: "North American Association for Computational Linguistics"}
+      # or: none
+      CORE2017: {acronym: "NAACL", title: "North American Association for Computational Linguistics"}
+      # or: none
+      CORE2014: {acronym: "NAACL", title: "North American Association for Computational Linguistics"}
+      # or: none
+      CORE2013: {acronym: "NAACL", title: "North American Association for Computational Linguistics"}
+      # or: none
+      CORE2008: {acronym: "NAACL", title: "North American Association for Computational Linguistics"}
+      # or: none
+      ERA2010: {acronym: "NAACL", title: "North American Association for Computational Linguistics"}
+      # or: none
   ```
 
-- Source topic "big data analytics" has no mapping (1 editions)
+- SAS (sas-ce8c) in ICORE2026, CORE2023, CORE2021, CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, CORE2008, ERA2010: the acronym matches but the titles are very different
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "big data analytics": []
+  - series: sas-ce8c
+    ranking:
+      ICORE2026: {acronym: "SAS", title: "Static Analysis Symposium"}
+      # or: none
+      CORE2023: {acronym: "SAS", title: "Static Analysis Symposium"}
+      # or: none
+      CORE2021: {acronym: "SAS", title: "Static Analysis Symposium"}
+      # or: none
+      CORE2020: {acronym: "SAS", title: "Static Analysis Symposium"}
+      # or: none
+      CORE2018: {acronym: "SAS", title: "Static Analysis Symposium"}
+      # or: none
+      CORE2017: {acronym: "SAS", title: "Static Analysis Symposium"}
+      # or: none
+      CORE2014: {acronym: "SAS", title: "Static Analysis Symposium"}
+      # or: none
+      CORE2013: {acronym: "SAS", title: "Static Analysis Symposium"}
+      # or: none
+      CORE2008: {acronym: "SAS", title: "Static Analysis Symposium"}
+      # or: none
+      ERA2010: {acronym: "SAS", title: "Static Analysis Symposium"}
+      # or: none
   ```
 
-- Source topic "business process management" has no mapping (1 editions)
+- SEC (sec-1fbe) in CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "business process management": []
+  - series: sec-1fbe
+    ranking:
+      CORE2020: {acronym: "IFIP SEC", title: "IFIP Information Security & Privacy Conference"}
+      # or: none
+      CORE2018: {acronym: "IFIP SEC", title: "IFIP Information Security & Privacy Conference"}
+      # or: none
+      CORE2017: {acronym: "IFIP SEC", title: "IFIP Information Security & Privacy Conference"}
+      # or: none
+      CORE2014: {acronym: "IFIP SEC", title: "IFIP Information Security & Privacy Conference"}
+      # or: none
+      CORE2013: {acronym: "IFIP SEC", title: "IFIP Information Security & Privacy Conference"}
+      # or: none
+      ERA2010: {acronym: "IFIP SEC", title: "IFIP Information Security & Privacy Conference"}
+      # or: none
   ```
 
-- Source topic "business strategy" has no mapping (1 editions)
+### Topics unknown (5 new)
+
+- eacl-37e4-2027: no topic for "International FrameNet Workshop 2027"
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "business strategy": []
+  - edition: eacl-37e4-2027
+    topics: []   # ids from data/taxonomy/topics.yaml
   ```
 
-- Source topic "circular economy" has no mapping (1 editions)
+- ehpwas-e63c-2026: no topic for "WiMob - eHPWAS'26 - last call - firm extended deadline July 31"
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "circular economy": []
+  - edition: ehpwas-e63c-2026
+    topics: []   # ids from data/taxonomy/topics.yaml
   ```
 
-- Source topic "communication technologies" has no mapping (1 editions)
+- isse-f9a8-2021: no topic for "Special Session on Critical Systems and Infrastructure, IEEE International Symposium on Systems Engineering"
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "communication technologies": []
+  - edition: isse-f9a8-2021
+    topics: []   # ids from data/taxonomy/topics.yaml
   ```
 
-- Source topic "complex systems" has no mapping (1 editions)
+- miccai-1369-2026: no topic for "SynthOCT Challenge 2026"
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "complex systems": []
+  - edition: miccai-1369-2026
+    topics: []   # ids from data/taxonomy/topics.yaml
   ```
 
-- Source topic "computation" has no mapping (1 editions)
+- naacl-c4ea-2027: no topic for "NAACL Student Research Workshop"
 
   ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "computation": []
+  - edition: naacl-c4ea-2027
+    topics: []   # ids from data/taxonomy/topics.yaml
   ```
 
-- Source topic "computational imaging" has no mapping (1 editions)
-
-  ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "computational imaging": []
-  ```
-
-- Source topic "computational science" has no mapping (1 editions)
-
-  ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "computational science": []
-  ```
-
-- Source topic "computer applications" has no mapping (1 editions)
-
-  ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "computer applications": []
-  ```
-
-- Source topic "computing systems" has no mapping (1 editions)
-
-  ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "computing systems": []
-  ```
-
-- Source topic "critical infrastructure" has no mapping (1 editions)
-
-  ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "critical infrastructure": []
-  ```
-
-- Source topic "cultural heritage" has no mapping (2 editions)
-
-  ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "cultural heritage": []
-  ```
-
-- Source topic "cyber attack" has no mapping (1 editions)
-
-  ```yaml
-  # data/taxonomy/source_topic_map.yaml
-  "cyber attack": []
-  ```
-
-### Topics unknown (1 new)
-
-…and 109 more new entries in `data/review/queue.json`.

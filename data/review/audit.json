@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-15T18:15:45Z",
+ "data_generated_at": "2026-12-15T18:24:01Z",
  "year": 2026,
  "editions": 2272,
  "errors": 0,
  "errors_hidden_or_flagged": 36,
- "warnings": 382,
+ "warnings": 130,
  "max_errors": 0,
  "failed": false,
  "checks": {
@@ -37,7 +37,7 @@
    "open": 0,
    "items": [
     {
-     "id": "a2netops-0fd5-2026",
+     "id": "a2netops-ad68-2026",
      "flagged": "deadline_after_event",
      "end": "2026-12-11",
      "track": "main",
@@ -228,7 +228,7 @@
      "at": "2026-11-15T23:59:00-12:00"
     },
     {
-     "id": "miccai-3497-2026",
+     "id": "miccai-1369-2026",
      "flagged": "deadline_after_event",
      "end": "2026-07-02",
      "track": "challenge synthoct",
@@ -236,7 +236,15 @@
      "at": "2026-07-19T03:59:00+00:00"
     },
     {
-     "id": "miccai-5aaf-2026",
+     "id": "miccai-242a-2026",
+     "flagged": "deadline_after_event",
+     "end": "2026-05-21",
+     "track": "challenge brats-path",
+     "type": "submission",
+     "at": "2026-07-30T23:59:00+00:00"
+    },
+    {
+     "id": "miccai-4095-2026",
      "flagged": "deadline_after_event",
      "end": "2026-05-01",
      "track": "challenge brats-goat",
@@ -244,20 +252,12 @@
      "at": "2026-07-30T21:59:00+00:00"
     },
     {
-     "id": "miccai-a24e-2026",
+     "id": "miccai-5ba7-2026",
      "flagged": "deadline_after_event",
      "end": "2026-05-20",
      "track": "challenge brats-inpainting",
      "type": "submission",
      "at": "2026-07-31T09:59:00+00:00"
-    },
-    {
-     "id": "miccai-d9fc-2026",
-     "flagged": "deadline_after_event",
-     "end": "2026-05-21",
-     "track": "challenge brats-path",
-     "type": "submission",
-     "at": "2026-07-30T23:59:00+00:00"
     },
     {
      "id": "mplrfm-2026",
@@ -497,17 +497,9 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 220,
-   "open": 206,
+   "count": 86,
+   "open": 73,
    "items": [
-    {
-     "id": "aaai-d10f-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "acsit-2027",
-     "status": "unknown"
-    },
     {
      "id": "act-2027",
      "status": "unknown"
@@ -517,15 +509,7 @@
      "status": "unknown"
     },
     {
-     "id": "aires-2027",
-     "status": "unknown"
-    },
-    {
      "id": "ajcc-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "akbc-2027",
      "status": "unknown"
     },
     {
@@ -533,35 +517,7 @@
      "status": "unknown"
     },
     {
-     "id": "approxia-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "argage-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "asi-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "astad-2027",
-     "status": "unknown"
-    },
-    {
      "id": "beadmdcp-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "bilinglm-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "bioimaging-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "calipose-2027",
      "status": "unknown"
     },
     {
@@ -581,27 +537,7 @@
      "status": "unknown"
     },
     {
-     "id": "clic-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "codata-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "coriataln-2027",
-     "status": "unknown"
-    },
-    {
      "id": "cosite-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "craft-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "cseitt-2026",
      "status": "unknown"
     },
     {
@@ -609,39 +545,7 @@
      "status": "unknown"
     },
     {
-     "id": "ctieet-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "cuni-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "cyberhunt-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "dasip-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "data4vfm-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "dental-2027",
-     "status": "unknown"
-    },
-    {
      "id": "dgfs-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "distributedmorphology-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "drift-2027",
      "status": "unknown"
     },
     {
@@ -649,11 +553,7 @@
      "status": "unknown"
     },
     {
-     "id": "eacl-a026-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "ebrc-2027",
+     "id": "eacl-37e4-2027",
      "status": "unknown"
     },
     {
@@ -661,19 +561,7 @@
      "status": "unknown"
     },
     {
-     "id": "ecrimechalktalk-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "ehpwas-de97-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "eleg-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "embsner-2027",
+     "id": "ehpwas-e63c-2026",
      "status": "unknown"
     },
     {
@@ -685,35 +573,11 @@
      "status": "unknown"
     },
     {
-     "id": "esslli-2027",
-     "status": "unknown"
-    },
-    {
      "id": "eurobioc-2027",
      "status": "unknown"
     },
     {
      "id": "euros-pworkshops-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "fasal-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "fasl-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "fcst-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "flamm-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "fods-2027",
      "status": "unknown"
     },
     {
@@ -733,32 +597,8 @@
      "status": "unknown"
     },
     {
-     "id": "gac-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "gapbio-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "hlri-2027",
-     "status": "unknown"
-    },
-    {
      "id": "hpsripsc-2027",
      "hidden": true,
-     "status": "unknown"
-    },
-    {
-     "id": "humancentricagms-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "humanspatialexperience-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "i2mtc-2027",
      "status": "unknown"
     },
     {
@@ -766,19 +606,7 @@
      "status": "unknown"
     },
     {
-     "id": "iacl-2027",
-     "status": "unknown"
-    },
-    {
      "id": "ic-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "ic2s2-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icait-2026",
      "status": "unknown"
     },
     {
@@ -798,18 +626,6 @@
      "status": "unknown"
     },
     {
-     "id": "icic-2025",
-     "status": "unknown"
-    },
-    {
-     "id": "icic-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "icic-2027",
-     "status": "unknown"
-    },
-    {
      "id": "icict-2027",
      "status": "unknown"
     },
@@ -823,10 +639,6 @@
     },
     {
      "id": "icmic-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icramcs-2027",
      "status": "unknown"
     },
     {
@@ -847,11 +659,6 @@
      "status": "unknown"
     },
     {
-     "id": "ijmvsc-2026",
-     "hidden": true,
-     "status": "unknown"
-    },
-    {
      "id": "imeko-2027",
      "status": "unknown"
     },
@@ -864,35 +671,11 @@
      "status": "unknown"
     },
     {
-     "id": "ioc-2027",
-     "status": "unknown"
-    },
-    {
      "id": "irceas-2027",
      "status": "unknown"
     },
     {
-     "id": "irsiac-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "isitia-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "ismo-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "isp-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "isse-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "isse-2e29-2021",
+     "id": "isse-f9a8-2021",
      "status": "unknown"
     },
     {
@@ -900,72 +683,8 @@
      "status": "unknown"
     },
     {
-     "id": "itng-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "iwai-2027",
-     "status": "unknown"
-    },
-    {
      "id": "jmcer-2027",
      "hidden": true,
-     "status": "unknown"
-    },
-    {
-     "id": "kst-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "lamos-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "langcode-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "lars-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "laut-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "lc4spelll-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "lfg-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "linda-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "lm4gr-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "loreslm-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "lp-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "ltedi-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "lvr-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "makingsense-2027",
      "status": "unknown"
     },
     {
@@ -977,103 +696,11 @@
      "status": "unknown"
     },
     {
-     "id": "metaagents-2026",
+     "id": "miccai-1369-2026",
      "status": "unknown"
     },
     {
-     "id": "miccai-3497-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "miccai-5aaf-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "miccai-a24e-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "miccai-d9fc-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "mita-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "ml-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "mm4sg-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "mol-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "musiml-1856-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "mvaid-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "mwe-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "naacl-c5be-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "nacil-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "nakbanlp-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "ncta-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "nemo-fffd-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "ner-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "neuralartifacts-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "neurrepsextendedabstracts-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "neurrepsproceedings-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "neus-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "nexus-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "nursing-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "odi-2026",
+     "id": "naacl-c4ea-2027",
      "status": "unknown"
     },
     {
@@ -1081,63 +708,7 @@
      "status": "unknown"
     },
     {
-     "id": "paracl-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "physunderstand-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "plc51-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "pretopostneurips-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "prigmneurips-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "prompteng-2027",
-     "status": "unknown"
-    },
-    {
      "id": "protolang-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "pta-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "radioelektronika-2025",
-     "status": "unknown"
-    },
-    {
-     "id": "radioelektronika-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "rbd-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "recomb-2025",
-     "status": "unknown"
-    },
-    {
-     "id": "recomb-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "recomb-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "rpsworkshop-2026",
      "status": "unknown"
     },
     {
@@ -1146,14 +717,6 @@
     },
     {
      "id": "rsce-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "rtee-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "rws-2027",
      "status": "unknown"
     },
     {
@@ -1166,22 +729,6 @@
     },
     {
      "id": "sai-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "salt-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "sas-1e41-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "scibt-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "scil-2027",
      "status": "unknown"
     },
     {
@@ -1198,14 +745,6 @@
      "status": "unknown"
     },
     {
-     "id": "semanticactual-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "semeval-2027",
-     "status": "unknown"
-    },
-    {
      "id": "sepln-2027",
      "status": "unknown"
     },
@@ -1214,23 +753,11 @@
      "status": "unknown"
     },
     {
-     "id": "signalwacv-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "sigturk-2027",
-     "status": "unknown"
-    },
-    {
      "id": "simc-2027",
      "status": "unknown"
     },
     {
      "id": "smartagri-susy-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "smarthomes-2027",
      "status": "unknown"
     },
     {
@@ -1265,10 +792,6 @@
     {
      "id": "tdptest-2030",
      "hidden": true,
-     "status": "unknown"
-    },
-    {
-     "id": "teal-2027",
      "status": "unknown"
     },
     {
@@ -1323,71 +846,11 @@
      "status": "unknown"
     },
     {
-     "id": "tuplus-2027",
-     "status": "unknown"
-    },
-    {
      "id": "turc-2026",
      "status": "unknown"
     },
     {
-     "id": "uccts-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "unijudge-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "unimug-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "urbanstate-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "wafl-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "wassa-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "wastevision-2027",
-     "status": "unknown"
-    },
-    {
      "id": "wcmnm-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "wice-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "wicl-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "wikiworkshop-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "wmac-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "wnut-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "wooc-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "xgimpactonitandsystems-2022",
      "status": "unknown"
     },
     {
@@ -1399,57 +862,12 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 113,
-   "open": 113,
+   "count": 26,
+   "open": 26,
    "items": [
-    {
-     "id": "acmmm-2027",
-     "location": "Hong Kong SAR, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "adma-2026",
-     "location": "Hong Kong, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "agents4docdata-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "ai6g-2022",
-     "location": "Padua",
-     "status": "ambiguous"
-    },
-    {
-     "id": "aigctrustdetect-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
     {
      "id": "aiih-2027",
      "location": "Oxford",
-     "status": "ambiguous"
-    },
-    {
-     "id": "apcc-2023",
-     "location": "Sydney",
-     "status": "ambiguous"
-    },
-    {
-     "id": "aplas-2026",
-     "location": "Hong Kong SAR, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "asiaccs-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "asiacrypt-2026",
-     "location": "Hong Kong, China",
      "status": "ambiguous"
     },
     {
@@ -1458,98 +876,13 @@
      "status": "unknown"
     },
     {
-     "id": "atoms-2024",
-     "location": "Constanta",
-     "status": "ambiguous"
-    },
-    {
-     "id": "atva-2026",
-     "location": "Hong Kong SAR, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "bdami-2026",
-     "location": "Full online",
-     "status": "unknown"
-    },
-    {
-     "id": "bdami-2027",
-     "location": "Full online",
-     "status": "unknown"
-    },
-    {
-     "id": "bilinglm-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "cgi-2025",
-     "location": "Hong Kong, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "ch-2027",
-     "location": "Rome",
-     "status": "ambiguous"
-    },
-    {
      "id": "cissecybersecurityeducationcon-2026",
      "location": "Sheraton Indianapolis City Centre Hotel",
      "status": "unknown"
     },
     {
-     "id": "cmcl-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "coling-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "collaboratecom-2026",
-     "location": "Hong Kong SAR, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "craft-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "cvic-2026",
-     "location": "Hong Kong, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "cvm-2025",
-     "location": "Hong Kong, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "dai-2026",
-     "location": "Hong Kong, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "daseai-2026",
-     "location": "N/A",
-     "status": "unknown"
-    },
-    {
-     "id": "eaismartgift-2020",
-     "location": "N/A, Cyberspace",
-     "status": "unknown"
-    },
-    {
-     "id": "emmental-2027",
-     "location": "Paris",
-     "status": "ambiguous"
-    },
-    {
-     "id": "eucnc-6gsummit-2026",
-     "location": "Málaga",
+     "id": "ecir-2025",
+     "location": "Lucca, Tuscany",
      "status": "ambiguous"
     },
     {
@@ -1558,44 +891,14 @@
      "status": "unknown"
     },
     {
-     "id": "fata-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
      "id": "fc-2026",
      "location": "St. Kitts",
      "status": "unknown"
     },
     {
-     "id": "fccm-2026",
-     "location": "Atlanta, Georgia, USA",
-     "status": "ambiguous"
-    },
-    {
-     "id": "flores-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
      "id": "fods-2027",
      "location": "University of Konstanz",
      "status": "unknown"
-    },
-    {
-     "id": "globecom-2026",
-     "location": "Macao, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "globecom-2027",
-     "location": "New South Wales, Australia",
-     "status": "ambiguous"
-    },
-    {
-     "id": "group-2027",
-     "location": "St Simons Island, Georgia, USA",
-     "status": "ambiguous"
     },
     {
      "id": "icact-2024",
@@ -1608,34 +911,9 @@
      "status": "unknown"
     },
     {
-     "id": "iccd-2026",
-     "location": "Hong Kong SAR, China",
-     "status": "ambiguous"
-    },
-    {
      "id": "icdar-2027",
      "location": "Shivakumara Palaiahnakote, UK",
      "status": "ambiguous"
-    },
-    {
-     "id": "icde-2025",
-     "location": "Hong Kong, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "ichi-2027",
-     "location": "Washington, D.C.",
-     "status": "unknown"
-    },
-    {
-     "id": "ici3ds-2027",
-     "location": "Casablanca-Morocco",
-     "status": "unknown"
-    },
-    {
-     "id": "iciar-2027",
-     "location": "Le Harve and Online",
-     "status": "unknown"
     },
     {
      "id": "icicip-2027",
@@ -1643,23 +921,8 @@
      "status": "unknown"
     },
     {
-     "id": "icmic-2027",
-     "location": "Sydney",
-     "status": "ambiguous"
-    },
-    {
-     "id": "icngn-2026",
-     "location": "Hong Kong, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "icramcs-2027",
-     "location": "Marrakech-Morocco",
-     "status": "unknown"
-    },
-    {
-     "id": "ics-2027",
-     "location": "Atlanta, Georgia, USA",
+     "id": "icvrv-2025",
+     "location": "Bogota, Colombia and Tianjin, China (Hybrid)",
      "status": "ambiguous"
     },
     {
@@ -1668,58 +931,13 @@
      "status": "unknown"
     },
     {
-     "id": "iicair-2027",
-     "location": "Guru Gobind Singh Indraprastha University, East Delhi Campus, Surajmal Vihar, Delhi-110032",
-     "status": "unknown"
-    },
-    {
-     "id": "imc-2027",
-     "location": "Georgia, USA",
-     "status": "ambiguous"
-    },
-    {
-     "id": "inscrypt-2026",
-     "location": "Hong Kong SAR, China",
-     "status": "ambiguous"
-    },
-    {
      "id": "intellisys-2027",
      "location": "Mercure Amsterdam City Hotel",
      "status": "unknown"
     },
     {
-     "id": "isbra-2026",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "ismo-2027",
-     "location": "Paris",
-     "status": "ambiguous"
-    },
-    {
-     "id": "itng-2027",
-     "location": "Las Vegas",
-     "status": "ambiguous"
-    },
-    {
      "id": "ivw6g-2024",
      "location": "Niterói-RJ",
-     "status": "unknown"
-    },
-    {
-     "id": "iwbf-2026",
-     "location": "Sophia Antipolis",
-     "status": "unknown"
-    },
-    {
-     "id": "iwqos-2027",
-     "location": "Atlanta, Georgia, United States",
-     "status": "ambiguous"
-    },
-    {
-     "id": "jcc-2026",
-     "location": "TBD",
      "status": "unknown"
     },
     {
@@ -1728,93 +946,8 @@
      "status": "ambiguous"
     },
     {
-     "id": "ksem-2025",
-     "location": "Macao, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "lamos-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
      "id": "latincom-2019",
      "location": "Salvador, Bahia",
-     "status": "ambiguous"
-    },
-    {
-     "id": "llm4ecommerce-2027",
-     "location": "Hong Kong, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "loresmt-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "medreasoner-2026",
-     "location": "Atlanta, Georgia, USA",
-     "status": "ambiguous"
-    },
-    {
-     "id": "mellm-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "mobicom-2025",
-     "location": "Hong Kong, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "mobicom-2027",
-     "location": "TBD",
-     "status": "unknown"
-    },
-    {
-     "id": "mobilecloud-2022",
-     "location": "Virtual Online",
-     "status": "unknown"
-    },
-    {
-     "id": "msst-2027",
-     "location": "TBD",
-     "status": "unknown"
-    },
-    {
-     "id": "nemo-fffd-2026",
-     "location": "Sydney",
-     "status": "ambiguous"
-    },
-    {
-     "id": "networking-a9a7-2027",
-     "location": "Dublin",
-     "status": "ambiguous"
-    },
-    {
-     "id": "neurrepsextendedabstracts-2026",
-     "location": "Sydney, New South Wales, Australia",
-     "status": "ambiguous"
-    },
-    {
-     "id": "neurrepsproceedings-2026",
-     "location": "Sydney, New South Wales, Australia",
-     "status": "ambiguous"
-    },
-    {
-     "id": "nlp4ecology-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "nlpcc-2026",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "nossdav-2026",
-     "location": "Hong Kong, China",
      "status": "ambiguous"
     },
     {
@@ -1823,44 +956,9 @@
      "status": "ambiguous"
     },
     {
-     "id": "pakdd-2026",
-     "location": "Hong Kong, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "pets-2025",
-     "location": "Washington, DC and Online",
-     "status": "unknown"
-    },
-    {
-     "id": "pg-2027",
-     "location": "Hong Kong, China",
-     "status": "ambiguous"
-    },
-    {
      "id": "phystat-2027",
      "location": "Stanford University",
      "status": "unknown"
-    },
-    {
-     "id": "physunderstand-2026",
-     "location": "Sydney",
-     "status": "ambiguous"
-    },
-    {
-     "id": "physworldai-2026",
-     "location": "Atlanta, Georgia, United States",
-     "status": "ambiguous"
-    },
-    {
-     "id": "physworldaiposter-2026",
-     "location": "Atlanta, Georgia, United States",
-     "status": "ambiguous"
-    },
-    {
-     "id": "pldi-2027",
-     "location": "Atlanta, Georgia, USA",
-     "status": "ambiguous"
     },
     {
      "id": "queerinaiabilityinai-2026",
@@ -1873,79 +971,14 @@
      "status": "unknown"
     },
     {
-     "id": "sam-2027",
-     "location": "Las Vegas",
-     "status": "ambiguous"
-    },
-    {
-     "id": "securecomm-2026",
-     "location": "Lancaster, UK and hybrid",
-     "status": "ambiguous"
-    },
-    {
      "id": "sepln-2027",
      "location": "distributed",
      "status": "unknown"
     },
     {
-     "id": "siggraphasia-2025",
-     "location": "Hong Kong, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "sigmetrics-2027",
-     "location": "Georgia, USA",
-     "status": "ambiguous"
-    },
-    {
-     "id": "sigopsatc-2026",
-     "location": "Hyatt Hotel, Shatin, Hong Kong, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "sigtyp-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "slteval-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
      "id": "sss-2026",
      "location": "The 28th International Symposium on Stab",
      "status": "unknown"
-    },
-    {
-     "id": "stoc-2027",
-     "location": "Atlanta, Georgia, USA",
-     "status": "ambiguous"
-    },
-    {
-     "id": "thzcommunicationssensing-security-2026",
-     "location": "Washington, D.C. National Capital Region",
-     "status": "unknown"
-    },
-    {
-     "id": "trustnlp-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "ucom-2026",
-     "location": "Hong Kong, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "userplural-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
-    },
-    {
-     "id": "wassa-2027",
-     "location": "Macau, China",
-     "status": "ambiguous"
     },
     {
      "id": "wcmnm-2027",
@@ -1958,11 +991,6 @@
      "status": "ambiguous"
     },
     {
-     "id": "wine-2026",
-     "location": "Hong Kong, China",
-     "status": "ambiguous"
-    },
-    {
      "id": "xgimpactonitandsystems-2022",
      "location": "IT Professional Magazine",
      "status": "unknown"
@@ -1972,235 +1000,23 @@
   "city_missing": {
    "severity": "warning",
    "description": "Location with several parts and a resolved country but no city",
-   "count": 22,
-   "open": 22,
-   "items": [
-    {
-     "id": "acc-2027",
-     "location": "PA, USA",
-     "country": "US"
-    },
-    {
-     "id": "acns-2026",
-     "location": "New York, United States",
-     "country": "US"
-    },
-    {
-     "id": "airc-2027",
-     "location": "Arizona, USA",
-     "country": "US"
-    },
-    {
-     "id": "apbc-2025",
-     "location": "Nanjing， China",
-     "country": "CN"
-    },
-    {
-     "id": "ase-2027",
-     "location": "Texas, USA",
-     "country": "US"
-    },
-    {
-     "id": "assureai-2027",
-     "location": "Virginia, USA",
-     "country": "US"
-    },
-    {
-     "id": "ccnc-2027",
-     "location": "Nevada, United States",
-     "country": "US"
-    },
-    {
-     "id": "fast-2027",
-     "location": "WA, USA",
-     "country": "US"
-    },
-    {
-     "id": "fast-2028",
-     "location": "WA, USA",
-     "country": "US"
-    },
-    {
-     "id": "haic-2027",
-     "location": "Washington, DC",
-     "country": "US"
-    },
-    {
-     "id": "hotsos-2027",
-     "location": "Virtual, USA",
-     "country": "US"
-    },
-    {
-     "id": "icdf2c-2027",
-     "location": "New York, USA",
-     "country": "US"
-    },
-    {
-     "id": "icer-2027",
-     "location": "California, United States",
-     "country": "US"
-    },
-    {
-     "id": "ismb-2026",
-     "location": "Washington, DC, USA (Hybrid)",
-     "country": "US"
-    },
-    {
-     "id": "nsdi-2027",
-     "location": "RI, USA",
-     "country": "US"
-    },
-    {
-     "id": "scil-2027",
-     "location": "OR, USA",
-     "country": "US"
-    },
-    {
-     "id": "sensys-2027",
-     "location": "CO, USA",
-     "country": "US"
-    },
-    {
-     "id": "socg-2026",
-     "location": "New Brunswick, New Jersey, USA",
-     "country": "US"
-    },
-    {
-     "id": "sstd-2027",
-     "location": "North Carolina, United States of America",
-     "country": "US"
-    },
-    {
-     "id": "tuplus-2027",
-     "location": "New Brunswick, NJ, USA",
-     "country": "US"
-    },
-    {
-     "id": "wine-2025",
-     "location": "New Brunswick, USA",
-     "country": "US"
-    },
-    {
-     "id": "woot-2027",
-     "location": "CO, USA",
-     "country": "US"
-    }
-   ]
+   "count": 0,
+   "open": 0,
+   "items": []
   },
   "possible_duplicate": {
    "severity": "warning",
-   "description": "Same acronym and year in two editions with different dates",
-   "count": 8,
-   "open": 8,
-   "items": [
-    {
-     "id": "ccs-2026",
-     "editions": [
-      "ccs-2026",
-      "ccs-67a4-2026"
-     ],
-     "starts": [
-      "2026-10-15",
-      "2026-11-16"
-     ]
-    },
-    {
-     "id": "fse-00f5-2025",
-     "editions": [
-      "fse-00f5-2025",
-      "fse-2025"
-     ],
-     "starts": [
-      "2025-03-17",
-      "2025-06-23"
-     ]
-    },
-    {
-     "id": "fse-00f5-2026",
-     "editions": [
-      "fse-00f5-2026",
-      "fse-2026"
-     ],
-     "starts": [
-      "2026-03-23",
-      "2026-07-07"
-     ]
-    },
-    {
-     "id": "iccci-2027",
-     "editions": [
-      "iccci-2027",
-      "iccci-6237-2027"
-     ],
-     "starts": [
-      "2027-06-25",
-      "2027-09-15"
-     ]
-    },
-    {
-     "id": "icse-2026",
-     "editions": [
-      "icse-2026",
-      "icse-6455-2026"
-     ],
-     "starts": [
-      "2026-04-15",
-      "2026-12-11"
-     ]
-    },
-    {
-     "id": "miccai-3497-2026",
-     "editions": [
-      "miccai-3497-2026",
-      "miccai-51c3-2026",
-      "miccai-5aaf-2026",
-      "miccai-a24e-2026",
-      "miccai-d9fc-2026"
-     ],
-     "starts": [
-      "2026-05-01",
-      "2026-05-20",
-      "2026-05-21",
-      "2026-07-02",
-      "2026-09-27"
-     ]
-    },
-    {
-     "id": "sec-2025",
-     "editions": [
-      "sec-2025",
-      "sec-530a-2025"
-     ],
-     "starts": [
-      "2025-05-21",
-      "2025-12-03"
-     ]
-    },
-    {
-     "id": "sec-2026",
-     "editions": [
-      "sec-2026",
-      "sec-530a-2026"
-     ],
-     "starts": [
-      "2026-06-09",
-      "2026-10-13"
-     ]
-    }
-   ]
+   "description": "Same acronym and year in two editions with different dates that nothing tells apart",
+   "count": 0,
+   "open": 0,
+   "items": []
   },
   "astar_missing_recent": {
    "severity": "warning",
    "description": "A* series without an edition this year or next",
-   "count": 1,
-   "open": 1,
-   "items": [
-    {
-     "id": "www-0857",
-     "table": "ICORE2026",
-     "latest_year": 2025
-    }
-   ]
+   "count": 0,
+   "open": 0,
+   "items": []
   }
  }
 }
