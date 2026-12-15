@@ -1,6 +1,12 @@
 /* CFP Tracker styles. Flat iOS "Liquid Glass": see-through panels with a
    backdrop blur and a hairline edge, flat colors, no gradients. Every color
-   is a variable, so the light and dark themes only swap the values below. */
+   is a variable, so the light and dark themes only swap the values below.
+
+   Floating surfaces (the search results, the filters, popovers and sheets)
+   are "thick" glass: a strong blur and saturation with a nearly opaque fill,
+   so nothing behind them competes with their text. The bar and the main
+   card draw their glass in a ::before layer, because an element with a
+   backdrop filter would cut the blur of the panels that open inside it. */
 
 :root {
   color-scheme: light;
@@ -8,7 +14,8 @@
   --surface: rgba(255, 255, 255, 0.62);
   --surface-strong: rgba(255, 255, 255, 0.78);
   --surface-2: rgba(120, 130, 150, 0.12);
-  --surface-pop: rgba(250, 251, 253, 0.86);
+  --surface-pop: rgba(255, 255, 255, 0.82);
+  --glass-rim: rgba(255, 255, 255, 0.65);
   --border: rgba(255, 255, 255, 0.7);
   --edge: rgba(15, 23, 42, 0.08);
   --line: rgba(15, 23, 42, 0.07);
@@ -25,6 +32,7 @@
   --radius-sm: 14px;
   --radius-xs: 9px;
   --blur: blur(18px) saturate(160%);
+  --blur-pop: blur(40px) saturate(190%);
 
   --c-abstract: #2772ce;
   --c-submission: #d92d20;
@@ -34,7 +42,6 @@
   --c-registration: #4f6b82;
   --c-conference: #1d8247;
   --c-other: #6b7280;
-  --on-conference: #ffffff;
   --event-tint: 14%;
   --scrim: rgba(15, 23, 42, 0.3);
   --knob: #ffffff;
@@ -50,7 +57,8 @@
   --surface: rgba(38, 40, 46, 0.55);
   --surface-strong: rgba(44, 47, 54, 0.82);
   --surface-2: rgba(150, 160, 180, 0.14);
-  --surface-pop: rgba(36, 39, 45, 0.9);
+  --surface-pop: rgba(28, 28, 30, 0.82);
+  --glass-rim: rgba(255, 255, 255, 0.09);
   --border: rgba(255, 255, 255, 0.1);
   --edge: rgba(255, 255, 255, 0.08);
   --line: rgba(255, 255, 255, 0.07);
@@ -71,7 +79,6 @@
   --c-registration: #93abc0;
   --c-conference: #4fd08a;
   --c-other: #9ca3af;
-  --on-conference: #04140b;
   --event-tint: 22%;
   --scrim: rgba(0, 0, 0, 0.5);
   --knob: #ffffff;
@@ -86,7 +93,8 @@
     --surface: rgba(38, 40, 46, 0.55);
     --surface-strong: rgba(44, 47, 54, 0.82);
     --surface-2: rgba(150, 160, 180, 0.14);
-    --surface-pop: rgba(36, 39, 45, 0.9);
+    --surface-pop: rgba(28, 28, 30, 0.82);
+    --glass-rim: rgba(255, 255, 255, 0.09);
     --border: rgba(255, 255, 255, 0.1);
     --edge: rgba(255, 255, 255, 0.08);
     --line: rgba(255, 255, 255, 0.07);
@@ -107,7 +115,6 @@
     --c-registration: #93abc0;
     --c-conference: #4fd08a;
     --c-other: #9ca3af;
-    --on-conference: #04140b;
     --event-tint: 22%;
     --scrim: rgba(0, 0, 0, 0.5);
     --knob: #ffffff;
@@ -279,11 +286,23 @@ h1, h2, h3, p { margin: 0; }
   margin-right: max(12px, env(safe-area-inset-right));
   padding: 8px 10px 8px 14px;
   border-radius: 18px;
-  background: var(--surface);
   box-shadow: 0 0 0 0.5px var(--edge), var(--shadow);
+}
+/* The glass of the bar and of the main card, in a layer of their own (see
+   the note at the top). */
+.topbar::before,
+.main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--surface);
   -webkit-backdrop-filter: var(--blur);
   backdrop-filter: var(--blur);
+  pointer-events: none;
 }
+.main::before { background: var(--surface-strong); }
 .brand {
   display: inline-flex;
   align-items: center;
@@ -377,9 +396,10 @@ h1, h2, h3, p { margin: 0; }
   padding: 6px;
   border-radius: 18px;
   background: var(--surface-pop);
+  border: 1px solid var(--glass-rim);
   box-shadow: 0 0 0 0.5px var(--edge), var(--shadow-pop);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur-pop);
+  backdrop-filter: var(--blur-pop);
   transform-origin: top center;
   animation: pop-in 0.18s var(--ease);
 }
@@ -455,11 +475,10 @@ h1, h2, h3, p { margin: 0; }
   min-height: 0;
   display: flex;
   flex-direction: column;
+  position: relative;
+  isolation: isolate;
   border-radius: var(--radius);
-  background: var(--surface-strong);
   box-shadow: 0 0 0 0.5px var(--edge), var(--shadow);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
   overflow: hidden;
   outline: none;
 }
@@ -593,9 +612,10 @@ h1, h2, h3, p { margin: 0; }
   padding: 0 14px 14px;
   border-radius: 18px;
   background: var(--surface-pop);
+  border: 1px solid var(--glass-rim);
   box-shadow: 0 0 0 0.5px var(--edge), var(--shadow-pop);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur-pop);
+  backdrop-filter: var(--blur-pop);
   transform-origin: top right;
   animation: pop-in 0.18s var(--ease);
 }
@@ -610,6 +630,8 @@ h1, h2, h3, p { margin: 0; }
   margin: 0 -14px 4px;
   padding: 8px 8px 6px 14px;
   background: var(--surface-pop);
+  -webkit-backdrop-filter: var(--blur-pop);
+  backdrop-filter: var(--blur-pop);
 }
 .pop-title { font-size: 15px; font-weight: 700; }
 .pop-done { color: var(--accent); font-weight: 650; min-height: 32px; padding: 0 10px; }
@@ -623,6 +645,8 @@ h1, h2, h3, p { margin: 0; }
   padding: 8px 8px 10px;
   background: var(--surface-pop);
   box-shadow: inset 0 0.5px 0 var(--line);
+  -webkit-backdrop-filter: var(--blur-pop);
+  backdrop-filter: var(--blur-pop);
 }
 .filter-panel { padding-bottom: 0; }
 .select-row { display: grid; gap: 4px; }
@@ -700,6 +724,9 @@ h1, h2, h3, p { margin: 0; }
   cursor: pointer;
 }
 .switch-row:last-child { box-shadow: none; }
+.switch-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.switch-label { font-weight: 560; }
+.switch-hint { color: var(--muted); font-size: 12px; line-height: 1.35; }
 input.switch {
   appearance: none;
   position: relative;
@@ -810,9 +837,11 @@ input.switch:checked::before { transform: translateX(18px); }
   margin: 1px 4px 0;
   padding: 0 6px;
   border-radius: 5px;
+  color: var(--muted);
   font-size: 11.5px;
   font-weight: 650;
 }
+.calendar.fc .fc-daygrid-more-link:hover { color: var(--text); }
 .calendar.fc .fc-daygrid-more-link:hover { background: var(--surface-2); }
 
 /* The "+N more" list, drawn as a glass popover */
@@ -820,12 +849,12 @@ input.switch:checked::before { transform: translateX(18px); }
   min-width: 240px;
   max-width: 320px;
   overflow: hidden;
-  border: 0;
   background: var(--surface-pop);
   border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-rim);
   box-shadow: 0 0 0 0.5px var(--edge), var(--shadow-pop);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur-pop);
+  backdrop-filter: var(--blur-pop);
   transform-origin: top center;
   animation: pop-in 0.18s var(--ease);
 }
@@ -839,9 +868,10 @@ input.switch:checked::before { transform: translateX(18px); }
 .calendar.fc .fc-popover-close { opacity: 0.7; font-size: 18px; }
 .calendar.fc .fc-more-popover .fc-popover-body { padding: 4px 8px 10px; max-height: 320px; overflow-y: auto; }
 
-/* Events. The conference itself is a filled bar across its days, a
-   deadline is a colored dot with text, and the type name is in every title,
-   so color is never the only sign of the type. */
+/* Events, as in Google Calendar. A deadline is the strong mark: a colored
+   dot and the acronym in bold, then its type. The conference itself is a
+   light tinted bar with dark text across its days. The type name is in
+   every accessible name, so color is never the only sign of the type. */
 .ev { --ev: var(--c-other); }
 .ev-abstract { --ev: var(--c-abstract); }
 .ev-submission { --ev: var(--c-submission); }
@@ -855,27 +885,16 @@ input.switch:checked::before { transform: translateX(18px); }
   margin-top: 1px;
   margin-bottom: 1px;
   border: 0;
-  border-radius: 5px;
+  border-radius: 4px;
   background: transparent;
   cursor: pointer;
   transition: background-color 0.12s ease;
 }
 .calendar .fc-daygrid-event.ev:hover { background: var(--surface-2); }
-.calendar .fc-daygrid-event.ev-conference,
-.calendar .fc-daygrid-event.ev-conference:hover { background: var(--c-conference); }
-.calendar .fc-daygrid-event.ev-conference:hover { filter: brightness(1.06); }
-.calendar .fc-daygrid-event.ev-conference .ev-body,
-.calendar .fc-daygrid-event.ev-conference .ev-tag { color: var(--on-conference); }
-.calendar .fc-daygrid-event.ev-conference .ev-title { font-weight: 650; }
-.calendar .fc-daygrid-event.ev-conference .ev-tag { background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
-.calendar .fc-daygrid-event.ev-conference.ev-workshop,
-.calendar .fc-daygrid-event.ev-conference.ev-workshop:hover {
-  background: color-mix(in srgb, var(--ev) var(--event-tint), transparent);
-  box-shadow: inset 3px 0 0 var(--ev);
-  filter: none;
-}
-.calendar .fc-daygrid-event.ev-conference.ev-workshop .ev-body,
-.calendar .fc-daygrid-event.ev-conference.ev-workshop .ev-tag { color: var(--text); }
+.calendar .fc-daygrid-event.ev-conference { background: color-mix(in srgb, var(--ev) var(--event-tint), transparent); }
+.calendar .fc-daygrid-event.ev-conference:hover { background: color-mix(in srgb, var(--ev) calc(var(--event-tint) + 10%), transparent); }
+.calendar .fc-daygrid-event.ev-conference .ev-name { font-weight: 500; }
+.calendar .fc-daygrid-event.ev-conference.ev-workshop { background: color-mix(in srgb, var(--ev) calc(var(--event-tint) - 4%), transparent); }
 .ev-dot {
   flex: none;
   width: 8px; height: 8px;
@@ -887,23 +906,25 @@ input.switch:checked::before { transform: translateX(18px); }
 .ev-body {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   min-width: 0;
   padding: 0 5px;
   font-size: 12px;
-  line-height: 19px;
+  line-height: 18px;
   color: var(--text);
 }
 .ev-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ev-name { font-weight: 700; }
+.ev-type { color: var(--muted); font-weight: 450; }
 .ev-tag {
   flex: none;
-  padding: 0 4px;
-  border-radius: 4px;
-  font-size: 10px;
+  padding: 0 3px;
+  border-radius: 3px;
+  font-size: 9.5px;
   font-weight: 700;
-  line-height: 14px;
+  line-height: 13px;
   background: var(--surface-2);
-  color: var(--text);
+  color: var(--muted);
 }
 .ev-ext { color: var(--ev); box-shadow: inset 0 0 0 1px currentColor; background: transparent; }
 
@@ -1101,9 +1122,10 @@ input.switch:checked::before { transform: translateX(18px); }
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--surface-pop);
+  border: 1px solid var(--glass-rim);
   box-shadow: 0 0 0 0.5px var(--edge), var(--shadow-pop);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur-pop);
+  backdrop-filter: var(--blur-pop);
   transform-origin: top right;
   animation: pop-in 0.2s var(--ease);
   transition: transform 0.25s var(--ease);
@@ -1264,11 +1286,8 @@ input.switch:checked::before { transform: translateX(18px); }
 
   /* Search as a full screen sheet. A backdrop filter would make the bar the
      box of the fixed sheet, so the bar drops it while searching. */
-  body.searching .topbar {
-    z-index: 70;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
+  body.searching .topbar { z-index: 70; }
+  body.searching .topbar::before { display: none; }
   body.searching .search-box {
     position: fixed;
     inset: 0;
@@ -1293,6 +1312,7 @@ input.switch:checked::before { transform: translateX(18px); }
     max-height: none;
     margin-top: 8px;
     padding: 0 0 max(16px, env(safe-area-inset-bottom));
+    border: 0;
     border-radius: 0;
     background: transparent;
     box-shadow: none;
@@ -1312,12 +1332,11 @@ input.switch:checked::before { transform: translateX(18px); }
     overflow-y: auto;
     overscroll-behavior: contain;
     border-radius: 0;
-    background: transparent;
     box-shadow: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
     padding-bottom: calc(68px + env(safe-area-inset-bottom));
   }
+  .main { isolation: auto; }
+  .main::before { display: none; }
   .cal-head { padding: 12px 16px 8px; }
   .cal-nav { display: none; }
   .range-title { margin: 0; font-size: clamp(24px, 7.4vw, 30px); font-weight: 800; letter-spacing: -0.025em; }
@@ -1332,9 +1351,9 @@ input.switch:checked::before { transform: translateX(18px); }
     gap: 8px;
     padding: 8px max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
     background: var(--surface-pop);
-    box-shadow: 0 -0.5px 0 var(--edge);
-    -webkit-backdrop-filter: var(--blur);
-    backdrop-filter: var(--blur);
+    box-shadow: 0 -0.5px 0 var(--edge), inset 0 1px 0 var(--glass-rim);
+    -webkit-backdrop-filter: var(--blur-pop);
+    backdrop-filter: var(--blur-pop);
   }
   #nav-today { order: 1; }
   .view-switch { order: 2; }
@@ -1387,6 +1406,7 @@ input.switch:checked::before { transform: translateX(18px); }
     width: 100%;
     max-height: 82dvh;
     padding: 0 16px max(18px, env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
     border-radius: var(--radius) var(--radius) 0 0;
     animation: sheet-up 0.32s var(--ease);
   }
@@ -1408,6 +1428,7 @@ input.switch:checked::before { transform: translateX(18px); }
     left: 0; right: 0; bottom: 0;
     width: 100%;
     max-height: 90dvh;
+    border-width: 1px 0 0;
     border-radius: var(--radius) var(--radius) 0 0;
     padding-bottom: env(safe-area-inset-bottom);
     animation: sheet-up 0.34s var(--ease);

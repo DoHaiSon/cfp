@@ -144,8 +144,8 @@ function pairs(vars) {
   check("accent on surface-strong", color("accent"), surfaceStrong);
   check("accent on bg", color("accent"), bg);
   check("danger on surface-strong", color("danger"), surfaceStrong);
-  // The conference bar is filled with its color, with its own text color.
-  check("on-conference on c-conference", color("on-conference"), color("c-conference"));
+  // The conference bar is a light tint of its color with the normal text,
+  // checked with the other tints below.
   // Popovers, the search panel and the detail card.
   const pop = over(color("surface-pop"), bg);
   for (const name of ["text", "muted", "subtle", "accent"]) check(`${name} on surface-pop`, color(name), pop);

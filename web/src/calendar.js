@@ -7,6 +7,9 @@ import { Calendar } from "@fullcalendar/core";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import { t } from "./i18n.js";
 
+/** Events a day of the month shows before its "+N more" link. */
+export const MAX_EVENTS_PER_DAY = 3;
+
 /**
  * Build the inside of one event, with its badges.
  *
@@ -23,9 +26,10 @@ function eventContent(arg) {
   const props = arg.event.extendedProps;
   const body = document.createElement("span");
   body.className = "ev-body";
-  // Deadlines read as a colored dot and text, the event itself as a filled
-  // bar, as timed and all day events do in a calendar app.
-  if (props.type !== "conference") {
+  const deadline = props.type !== "conference";
+  // A deadline reads as a colored dot with the acronym in bold, the event
+  // days as a light tinted bar, as in Google Calendar.
+  if (deadline) {
     const dot = document.createElement("span");
     dot.className = "ev-dot";
     dot.setAttribute("aria-hidden", "true");
@@ -33,22 +37,36 @@ function eventContent(arg) {
   }
   if (props.workshop) {
     const tag = document.createElement("span");
-    tag.className = "ev-tag";
+    tag.className = "ev-tag ev-w";
     tag.textContent = "W";
     tag.title = t("event.workshop");
-    tag.setAttribute("aria-label", t("event.workshop"));
+    tag.setAttribute("aria-hidden", "true");
     body.append(tag);
   }
   const title = document.createElement("span");
   title.className = "ev-title";
-  title.textContent = arg.event.title;
+  if (props.name) {
+    const name = document.createElement("span");
+    name.className = "ev-name";
+    name.textContent = props.name;
+    title.append(name);
+    // The bar itself says "conference", so only deadlines name their type.
+    if (deadline && props.label) {
+      const type = document.createElement("span");
+      type.className = "ev-type";
+      type.textContent = ` ${props.label}${props.track && props.track !== "main" ? ` (${props.track})` : ""}`;
+      title.append(type);
+    }
+  } else {
+    title.textContent = arg.event.title;
+  }
   body.append(title);
   if (props.extended > 0) {
     const tag = document.createElement("span");
     tag.className = "ev-tag ev-ext";
     tag.textContent = `↻${props.extended}`;
     tag.title = t("event.extended", { count: props.extended });
-    tag.setAttribute("aria-label", t("event.extended", { count: props.extended }));
+    tag.setAttribute("aria-hidden", "true");
     body.append(tag);
   }
   if (props.status === "tentative" || props.status === "predicted") {
@@ -105,15 +123,16 @@ export function createCalendar(element, options) {
     initialDate: options.date || undefined,
     headerToolbar: false,
     // Fill the main area and stretch the weeks to its height, as a calendar
-    // app does, and fit as many events per day as the cell has room for.
+    // app does. A day shows at most three events and a "+N more" link.
     height: "100%",
     expandRows: true,
     firstDay: 1,
-    dayMaxEvents: true,
+    dayMaxEvents: MAX_EVENTS_PER_DAY,
     moreLinkContent: (arg) => t("event.more", { count: arg.num }),
     fixedWeekCount: false,
     eventDisplay: "block",
-    eventOrder: "start,-duration,title",
+    // Deadlines first, then the event days, then the other dates.
+    eventOrder: "order,start,-duration,title",
     eventContent,
     eventDidMount(arg) {
       const target = arg.el;
