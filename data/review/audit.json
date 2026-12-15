@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-15T20:07:01Z",
+ "data_generated_at": "2026-12-15T20:12:29Z",
  "year": 2026,
- "editions": 2214,
+ "editions": 2217,
  "errors": 0,
  "errors_hidden_or_flagged": 16,
- "warnings": 100,
+ "warnings": 97,
  "max_errors": 0,
  "failed": false,
  "checks": {
@@ -204,8 +204,8 @@
   "milestone_order": {
    "severity": "warning",
    "description": "Milestones of one track in an impossible order",
-   "count": 4,
-   "open": 4,
+   "count": 3,
+   "open": 3,
    "items": [
     {
      "id": "cvpathvision4neuroshortpapersandabstracts-2027",
@@ -216,11 +216,6 @@
      "id": "etltc-2027",
      "track": "main",
      "problem": "notification before submission"
-    },
-    {
-     "id": "euros-pworkshops-2027",
-     "track": "main",
-     "problem": "abstract after submission"
     },
     {
      "id": "tocs-2024",
@@ -239,8 +234,8 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 71,
-   "open": 67,
+   "count": 69,
+   "open": 65,
    "items": [
     {
      "id": "act-2027",
@@ -323,10 +318,6 @@
      "status": "unknown"
     },
     {
-     "id": "fsrannualconference-2021",
-     "status": "unknown"
-    },
-    {
      "id": "ftc-2027",
      "status": "unknown"
     },
@@ -397,10 +388,6 @@
     },
     {
      "id": "irceas-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "isse-f9a8-2021",
      "status": "unknown"
     },
     {

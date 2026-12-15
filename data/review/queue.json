@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T20:07:01Z",
+  "generated_at": "2026-12-15T20:12:29Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -2905,6 +2905,22 @@
       "summary": "AISTATS (ccfddl:aistats26) and AI (wikicfp:192129) share only the name signal"
     },
     {
+      "id": "b09608d4c9b5",
+      "kind": "possible_duplicate",
+      "names": [
+        "4th ACM/IEEE International Conference on AI-powered Software",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [openreview:ACM.org/AIware/2027/Conference, wikicfp:194261]\n# or, when they are different events:\n- different: [openreview:ACM.org/AIware/2027/Conference, wikicfp:194261]",
+      "refs": [
+        "openreview:ACM.org/AIware/2027/Conference",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "AIware (openreview:ACM.org/AIware/2027/Conference) and ICSA (wikicfp:194261) share only the host signal"
+    },
+    {
       "id": "287044336ba2",
       "kind": "possible_duplicate",
       "names": [
@@ -2919,6 +2935,70 @@
       ],
       "signal": "host",
       "summary": "AIware (openreview:ACM.org/AIware/2027/Conference) and SAFE-ML (wikicfp:204638) share only the host signal"
+    },
+    {
+      "id": "866d95b33044",
+      "kind": "possible_duplicate",
+      "names": [
+        "Asian Symposium on Programming Languages and Systems",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:aplas26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:aplas26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:aplas26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "APLAS (ccfddl:aplas26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
+      "id": "c6210bff5578",
+      "kind": "possible_duplicate",
+      "names": [
+        "Asia-Pacific Software Engineering Conference",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:apsec26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:apsec26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:apsec26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "APSEC (ccfddl:apsec26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
+      "id": "f53134576c64",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Automated Software Engineering",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:ase26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:ase26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:ase26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "ASE (ccfddl:ase26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
+      "id": "d41b67dff709",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Symposium on Automated Technology for Verification and Analysis",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:atva26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:atva26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:atva26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "ATVA (ccfddl:atva26) and ICSA (wikicfp:188879) share only the host signal"
     },
     {
       "id": "26d5634aa72a",
@@ -3495,6 +3575,22 @@
       ],
       "signal": "host",
       "summary": "CC (ccfddl:cc27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "432f6b93baff",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Compiler Construction",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:cc27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:cc27, wikicfp:194261]",
+      "refs": [
+        "ccfddl:cc27",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "CC (ccfddl:cc27) and ICSA (wikicfp:194261) share only the host signal"
     },
     {
       "id": "af99ede2dc68",
@@ -4409,6 +4505,22 @@
       "summary": "EACL (official:eacl-37e4-2027) and EACL (openreview:eacl.org/EACL/2027/SRW) share only the acronym_year signal"
     },
     {
+      "id": "cd2aef931c1c",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Evaluation and Assessment in Software Engineering",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:ease26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:ease26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:ease26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "EASE (ccfddl:ease26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
       "id": "066668e1e42a",
       "kind": "possible_duplicate",
       "names": [
@@ -4423,6 +4535,22 @@
       ],
       "signal": "host",
       "summary": "EASE (ccfddl:ease27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "b8af302f8778",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Evaluation and Assessment in Software Engineering",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:ease27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:ease27, wikicfp:194261]",
+      "refs": [
+        "ccfddl:ease27",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "EASE (ccfddl:ease27) and ICSA (wikicfp:194261) share only the host signal"
     },
     {
       "id": "9bc8264de45d",
@@ -4969,6 +5097,70 @@
       "summary": "EMC² (official:emc2-2027) and RPIC (wikicfp:204351) share only the host signal"
     },
     {
+      "id": "e0a4ded19af4",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Symposium on Empirical Software Engineering and Measurement",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:esem26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:esem26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:esem26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "ESEM (ccfddl:esem26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
+      "id": "4ddc978fc3fa",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Symposium on Formal Methods",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:fm26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:fm26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:fm26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "FM (ccfddl:fm26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
+      "id": "26f1715e0941",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM International Conference on the Foundations of Software Engineering",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:fse26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:fse26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:fse26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "FSE (ccfddl:fse26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
+      "id": "7593ad1aa53f",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM International Conference on the Foundations of Software Engineering",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:fse27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:fse27, wikicfp:194261]",
+      "refs": [
+        "ccfddl:fse27",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "FSE (ccfddl:fse27) and ICSA (wikicfp:194261) share only the host signal"
+    },
+    {
       "id": "56675853c50a",
       "kind": "possible_duplicate",
       "names": [
@@ -5113,6 +5305,22 @@
       "summary": "HPCA (ccfddl:hpca27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
     },
     {
+      "id": "6d1421ddea7a",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Symposium on High-Performance Computer Architecture",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:hpca27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:hpca27, wikicfp:194261]",
+      "refs": [
+        "ccfddl:hpca27",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "HPCA (ccfddl:hpca27) and ICSA (wikicfp:194261) share only the host signal"
+    },
+    {
       "id": "0e99f3336dc6",
       "kind": "possible_duplicate",
       "names": [
@@ -5175,6 +5383,22 @@
       ],
       "signal": "host",
       "summary": "HPCA (ccfddl:hpca27) and VMCAI (official:vmcai-2027) share only the host signal"
+    },
+    {
+      "id": "c0545dd491a7",
+      "kind": "possible_duplicate",
+      "names": [
+        "13th International Conference on Computational Social Science",
+        "27th International Conference on Computational Science"
+      ],
+      "new": true,
+      "override_yaml": "- same: [openreview:IC2S2.org/2027/Conference, wikicfp:203964]\n# or, when they are different events:\n- different: [openreview:IC2S2.org/2027/Conference, wikicfp:203964]",
+      "refs": [
+        "openreview:IC2S2.org/2027/Conference",
+        "wikicfp:203964"
+      ],
+      "signal": "name",
+      "summary": "IC2S2 (openreview:IC2S2.org/2027/Conference) and ICCS (wikicfp:203964) share only the name signal"
     },
     {
       "id": "479e693fcc73",
@@ -6297,6 +6521,22 @@
       "summary": "ICMLSC (official:icmlsc-2027) and MLSC (wikicfp:191787) share only the name signal"
     },
     {
+      "id": "1755b840aa4e",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Program Comprehension",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icpc26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:icpc26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:icpc26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "ICPC (ccfddl:icpc26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
       "id": "916d83261f1d",
       "kind": "possible_duplicate",
       "names": [
@@ -6311,6 +6551,22 @@
       ],
       "signal": "host",
       "summary": "ICPC (ccfddl:icpc27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "54f31405bf84",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Program Comprehension",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icpc27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:icpc27, wikicfp:194261]",
+      "refs": [
+        "ccfddl:icpc27",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "ICPC (ccfddl:icpc27) and ICSA (wikicfp:194261) share only the host signal"
     },
     {
       "id": "0ecb4d5e48b1",
@@ -6633,6 +6889,22 @@
       "summary": "ICSE (ccfddl:icse26) and ICICSE (wikicfp:192398) share only the name signal"
     },
     {
+      "id": "e8da5d90f780",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Software Engineering",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icse26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:icse26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:icse26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "ICSE (ccfddl:icse26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
       "id": "c4b0018c8f1a",
       "kind": "possible_duplicate",
       "names": [
@@ -6663,6 +6935,22 @@
       ],
       "signal": "host",
       "summary": "ICSE (ccfddl:icse27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "c62d15ba3fbe",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Software Engineering",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icse27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:icse27, wikicfp:194261]",
+      "refs": [
+        "ccfddl:icse27",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "ICSE (ccfddl:icse27) and ICSA (wikicfp:194261) share only the host signal"
     },
     {
       "id": "8966abd6b05c",
@@ -6745,6 +7033,22 @@
       "summary": "ICSE (ccfddl:icse27) and VMCAI (official:vmcai-2027) share only the host signal"
     },
     {
+      "id": "2ddb4cd9533f",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Cooperative and Human Aspects of Software Engineering",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icse-chase26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:icse-chase26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:icse-chase26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "ICSE-CHASE (ccfddl:icse-chase26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
       "id": "f4e2992f2df5",
       "kind": "possible_duplicate",
       "names": [
@@ -6759,6 +7063,22 @@
       ],
       "signal": "host",
       "summary": "ICSE-CHASE (ccfddl:icse-chase27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "6d6f8bf20a3e",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Cooperative and Human Aspects of Software Engineering",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icse-chase27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:icse-chase27, wikicfp:194261]",
+      "refs": [
+        "ccfddl:icse-chase27",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "ICSE-CHASE (ccfddl:icse-chase27) and ICSA (wikicfp:194261) share only the host signal"
     },
     {
       "id": "4fbf09adc986",
@@ -6825,6 +7145,22 @@
       "summary": "ICSE-CHASE (ccfddl:icse-chase27) and VMCAI (official:vmcai-2027) share only the host signal"
     },
     {
+      "id": "c47b565155c4",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Software Maintenance and Evolution",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icsme26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:icsme26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:icsme26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "ICSME (ccfddl:icsme26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
       "id": "4767cbd2fbb6",
       "kind": "possible_duplicate",
       "names": [
@@ -6839,6 +7175,22 @@
       ],
       "signal": "host",
       "summary": "ICSME (ccfddl:icsme27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "f0747bb7f7c3",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Software Maintenance and Evolution",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icsme27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:icsme27, wikicfp:194261]",
+      "refs": [
+        "ccfddl:icsme27",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "ICSME (ccfddl:icsme27) and ICSA (wikicfp:194261) share only the host signal"
     },
     {
       "id": "866a6c0da2b0",
@@ -6905,6 +7257,22 @@
       "summary": "ICSME (ccfddl:icsme27) and VMCAI (official:vmcai-2027) share only the host signal"
     },
     {
+      "id": "0f2cd80e9ad6",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Software Testing, Verification and Validation",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icst2026, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:icst2026, wikicfp:188879]",
+      "refs": [
+        "ccfddl:icst2026",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "ICST (ccfddl:icst2026) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
       "id": "cef00abbe155",
       "kind": "possible_duplicate",
       "names": [
@@ -6919,6 +7287,22 @@
       ],
       "signal": "host",
       "summary": "ICST (ccfddl:icst2027) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "aae86c604976",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Software Testing, Verification and Validation",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icst2027, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:icst2027, wikicfp:194261]",
+      "refs": [
+        "ccfddl:icst2027",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "ICST (ccfddl:icst2027) and ICSA (wikicfp:194261) share only the host signal"
     },
     {
       "id": "6001fe34da7a",
@@ -7065,6 +7449,22 @@
       "summary": "IEEE SSCI (official:ssci-2027) and ICDL (openreview:IEEE.org/ICDL/2027/Conference) share only the host signal"
     },
     {
+      "id": "bc4e3788458a",
+      "kind": "possible_duplicate",
+      "names": [
+        "The International Symposium on Code Generation and Optimization",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:cgo2026, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:cgo2026, wikicfp:188879]",
+      "refs": [
+        "ccfddl:cgo2026",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "IEEE/ACM CGO (ccfddl:cgo2026) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
       "id": "858127feccdd",
       "kind": "possible_duplicate",
       "names": [
@@ -7095,6 +7495,22 @@
       ],
       "signal": "name",
       "summary": "IEEE/ACM CGO (ccfddl:cgo2027) and CGO (official:cgo-2027) share only the name signal"
+    },
+    {
+      "id": "e0ec8d1867a4",
+      "kind": "possible_duplicate",
+      "names": [
+        "The International Symposium on Code Generation and Optimization",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:cgo2027, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:cgo2027, wikicfp:194261]",
+      "refs": [
+        "ccfddl:cgo2027",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "IEEE/ACM CGO (ccfddl:cgo2027) and ICSA (wikicfp:194261) share only the host signal"
     },
     {
       "id": "b87f048e35ee",
@@ -7817,6 +8233,22 @@
       "summary": "ISSRE (ccfddl:issre27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
     },
     {
+      "id": "67f6df048f88",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Symposium on Software Reliability Engineering",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:issre27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:issre27, wikicfp:194261]",
+      "refs": [
+        "ccfddl:issre27",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "ISSRE (ccfddl:issre27) and ICSA (wikicfp:194261) share only the host signal"
+    },
+    {
       "id": "1596b8198afb",
       "kind": "possible_duplicate",
       "names": [
@@ -7881,6 +8313,22 @@
       "summary": "ISSRE (ccfddl:issre27) and VMCAI (official:vmcai-2027) share only the host signal"
     },
     {
+      "id": "955f84e7a01a",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM SIGSOFT International Symposium on Software Testing and Analysis",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:issta26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:issta26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:issta26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "ISSTA (ccfddl:issta26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
       "id": "8570bde52691",
       "kind": "possible_duplicate",
       "names": [
@@ -7895,6 +8343,22 @@
       ],
       "signal": "host",
       "summary": "ISSTA (ccfddl:issta27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "67ff8551a64b",
+      "kind": "possible_duplicate",
+      "names": [
+        "ACM SIGSOFT International Symposium on Software Testing and Analysis",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:issta27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:issta27, wikicfp:194261]",
+      "refs": [
+        "ccfddl:issta27",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "ISSTA (ccfddl:issta27) and ICSA (wikicfp:194261) share only the host signal"
     },
     {
       "id": "457e49044a18",
@@ -7991,6 +8455,22 @@
       ],
       "signal": "name",
       "summary": "ITC (ccfddl:itc2026) and CITCE (wikicfp:203800) share only the name signal"
+    },
+    {
+      "id": "5f3497f7c6c4",
+      "kind": "possible_duplicate",
+      "names": [
+        "Asia-Pacific Symposium on Internetware",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:internetware26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:internetware26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:internetware26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "Internetware (ccfddl:internetware26) and ICSA (wikicfp:188879) share only the host signal"
     },
     {
       "id": "850b1909381d",
@@ -8217,6 +8697,22 @@
       "summary": "MLCIPR (official:mlcipr-2026) and IPOR (wikicfp:202870) share only the host signal"
     },
     {
+      "id": "e362dbca8909",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Model Driven Engineering Languages and Systems",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:models26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:models26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:models26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "MoDELS (ccfddl:models26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
       "id": "668a777b9404",
       "kind": "possible_duplicate",
       "names": [
@@ -8231,6 +8727,22 @@
       ],
       "signal": "host",
       "summary": "MoDELS (ccfddl:models27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "ea35c639fc00",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Model Driven Engineering Languages and Systems",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:models27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:models27, wikicfp:194261]",
+      "refs": [
+        "ccfddl:models27",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "MoDELS (ccfddl:models27) and ICSA (wikicfp:194261) share only the host signal"
     },
     {
       "id": "8a29f8eff517",
@@ -8649,6 +9161,38 @@
       "summary": "OCSPOE (official:ocspoe-2027) and RPIC (wikicfp:204351) share only the host signal"
     },
     {
+      "id": "f9da5fa3623f",
+      "kind": "possible_duplicate",
+      "names": [
+        "Conference on Object-Oriented Programming Systems, Languages, and Applications",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:oopsla26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:oopsla26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:oopsla26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "OOPSLA (ccfddl:oopsla26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
+      "id": "390d76b25d2f",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Requirements Engineering Conference",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:re26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:re26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:re26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "RE (ccfddl:re26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
       "id": "6264acff241d",
       "kind": "possible_duplicate",
       "names": [
@@ -8663,6 +9207,22 @@
       ],
       "signal": "host",
       "summary": "RE (ccfddl:re27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "001fd7e475ac",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Requirements Engineering Conference",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:re27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:re27, wikicfp:194261]",
+      "refs": [
+        "ccfddl:re27",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "RE (ccfddl:re27) and ICSA (wikicfp:194261) share only the host signal"
     },
     {
       "id": "ee3512475c18",
@@ -8937,6 +9497,22 @@
       "summary": "SAI (ccfddl:computing27) and IntelliSys (wikicfp:203996) share only the host signal"
     },
     {
+      "id": "b5b5c169e9a7",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Conference on Software Analysis, Evolution and Reengineering",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:saner2026, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:saner2026, wikicfp:188879]",
+      "refs": [
+        "ccfddl:saner2026",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "SANER (ccfddl:saner2026) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
       "id": "ec1a6e033737",
       "kind": "possible_duplicate",
       "names": [
@@ -9017,6 +9593,38 @@
       "summary": "SANER (ccfddl:saner2027) and VMCAI (official:vmcai-2027) share only the host signal"
     },
     {
+      "id": "0596c13b1fbd",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Static Analysis Symposium",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:sas26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:sas26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:sas26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "SAS (ccfddl:sas26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
+      "id": "8bb3b9054f67",
+      "kind": "possible_duplicate",
+      "names": [
+        "IEEE International Working Conference on Source Code Analysis and Manipulation",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:scam26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:scam26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:scam26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "SCAM (ccfddl:scam26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
       "id": "f423e03d8438",
       "kind": "possible_duplicate",
       "names": [
@@ -9047,6 +9655,22 @@
       ],
       "signal": "host",
       "summary": "SEAMS (official:seams-2027) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "229574e4a31a",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Symposium on Software Engineering for Adaptive and Self-Managing Systems",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:seams-2027, wikicfp:194261]\n# or, when they are different events:\n- different: [official:seams-2027, wikicfp:194261]",
+      "refs": [
+        "official:seams-2027",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "SEAMS (official:seams-2027) and ICSA (wikicfp:194261) share only the host signal"
     },
     {
       "id": "67cabd46908c",
@@ -9481,6 +10105,22 @@
       "summary": "TCS (official:tcs-2027) and RPIC (wikicfp:204351) share only the host signal"
     },
     {
+      "id": "29dddefb0498",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Verification, Model Checking, and Abstract Interpretation",
+        "23rd IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:vmcai26, wikicfp:188879]\n# or, when they are different events:\n- different: [ccfddl:vmcai26, wikicfp:188879]",
+      "refs": [
+        "ccfddl:vmcai26",
+        "wikicfp:188879"
+      ],
+      "signal": "host",
+      "summary": "VMCAI (ccfddl:vmcai26) and ICSA (wikicfp:188879) share only the host signal"
+    },
+    {
       "id": "aefa7e7a7b74",
       "kind": "possible_duplicate",
       "names": [
@@ -9495,6 +10135,22 @@
       ],
       "signal": "host",
       "summary": "VMCAI (ccfddl:vmcai27) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
+    },
+    {
+      "id": "6c1a5f19589a",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Verification, Model Checking, and Abstract Interpretation",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:vmcai27, wikicfp:194261]\n# or, when they are different events:\n- different: [ccfddl:vmcai27, wikicfp:194261]",
+      "refs": [
+        "ccfddl:vmcai27",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "VMCAI (ccfddl:vmcai27) and ICSA (wikicfp:194261) share only the host signal"
     },
     {
       "id": "0af02ffc11d1",
@@ -9561,6 +10217,22 @@
       "summary": "VMCAI (official:vmcai-2027) and AIware (openreview:ACM.org/AIware/2027/Conference) share only the host signal"
     },
     {
+      "id": "136e93b9f0d8",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Verification, Model Checking, and Abstract Interpretation",
+        "24th IEEE International Conference on Software Architecture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:vmcai-2027, wikicfp:194261]\n# or, when they are different events:\n- different: [official:vmcai-2027, wikicfp:194261]",
+      "refs": [
+        "official:vmcai-2027",
+        "wikicfp:194261"
+      ],
+      "signal": "host",
+      "summary": "VMCAI (official:vmcai-2027) and ICSA (wikicfp:194261) share only the host signal"
+    },
+    {
       "id": "c21d828436db",
       "kind": "possible_duplicate",
       "names": [
@@ -9591,22 +10263,6 @@
       ],
       "signal": "host",
       "summary": "VMCAI (official:vmcai-2027) and SecDev (wikicfp:204811) share only the host signal"
-    },
-    {
-      "id": "b48734d7a64d",
-      "kind": "possible_duplicate",
-      "names": [
-        "Workshop on Altaic Formal Linguistics 20",
-        "Symposium on Theoretical Aspects of Computer Science"
-      ],
-      "new": false,
-      "override_yaml": "- same: [openreview:WAFL/2027/Conference, wikicfp:201264]\n# or, when they are different events:\n- different: [openreview:WAFL/2027/Conference, wikicfp:201264]",
-      "refs": [
-        "openreview:WAFL/2027/Conference",
-        "wikicfp:201264"
-      ],
-      "signal": "host",
-      "summary": "WAFL (openreview:WAFL/2027/Conference) and STACS (wikicfp:201264) share only the host signal"
     },
     {
       "id": "e27247862eba",
@@ -14229,6 +14885,11 @@
     },
     {
       "editions": [
+        "eaiwicon-2021",
+        "eai6gxcom-2022",
+        "eai6gn-2021",
+        "ai6g-2022",
+        "as6gss-2022",
         "xgimpactonitandsystems-2022",
         "jictstd-2023",
         "eai6gn-2022",
@@ -14242,7 +14903,7 @@
       "label": "6G",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"6G\": []",
-      "summary": "Source topic \"6G\" has no mapping (7 editions)"
+      "summary": "Source topic \"6G\" has no mapping (12 editions)"
     },
     {
       "editions": [
@@ -14259,14 +14920,15 @@
         "bandit-2026",
         "adiot-2026",
         "aiown-2027",
-        "iciar-2027"
+        "iciar-2027",
+        "mesm-2019"
       ],
       "id": "3240b9bf0dc1",
       "kind": "source_topic_unmapped",
       "label": "AI",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"AI\": []",
-      "summary": "Source topic \"AI\" has no mapping (14 editions)"
+      "summary": "Source topic \"AI\" has no mapping (15 editions)"
     },
     {
       "editions": [
@@ -14292,14 +14954,14 @@
     },
     {
       "editions": [
-        "cfwicin-2026"
+        "eai6gn-2021"
       ],
-      "id": "104223e63734",
+      "id": "69d81a344ab3",
       "kind": "source_topic_unmapped",
-      "label": "B5G/6G",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"B5G/6G\": []",
-      "summary": "Source topic \"B5G/6G\" has no mapping (1 editions)"
+      "label": "B5G",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"B5G\": []",
+      "summary": "Source topic \"B5G\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -14311,6 +14973,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"BIOCHEMISTRY\": []",
       "summary": "Source topic \"BIOCHEMISTRY\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "sensors-2021"
+      ],
+      "id": "06c238b72150",
+      "kind": "source_topic_unmapped",
+      "label": "CCAM",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"CCAM\": []",
+      "summary": "Source topic \"CCAM\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -14388,6 +15061,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"Sustainability\": []",
       "summary": "Source topic \"Sustainability\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "5gv2x-2021"
+      ],
+      "id": "e53164bb56b9",
+      "kind": "source_topic_unmapped",
+      "label": "V2X",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"V2X\": []",
+      "summary": "Source topic \"V2X\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -14503,17 +15187,6 @@
     },
     {
       "editions": [
-        "cfwicin-2026"
-      ],
-      "id": "91d92427cea5",
-      "kind": "source_topic_unmapped",
-      "label": "ai/ml in networking",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ai/ml in networking\": []",
-      "summary": "Source topic \"ai/ml in networking\" has no mapping (1 editions)"
-    },
-    {
-      "editions": [
         "aiware-2027"
       ],
       "id": "23da7f742745",
@@ -14534,17 +15207,6 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"aiot\": []",
       "summary": "Source topic \"aiot\" has no mapping (2 editions)"
-    },
-    {
-      "editions": [
-        "stacs-2027"
-      ],
-      "id": "584b6f1e495b",
-      "kind": "source_topic_unmapped",
-      "label": "algorithm design",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"algorithm design\": []",
-      "summary": "Source topic \"algorithm design\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -14732,6 +15394,17 @@
     },
     {
       "editions": [
+        "etsistqworkshop-2022"
+      ],
+      "id": "8265c5ad4b29",
+      "kind": "source_topic_unmapped",
+      "label": "audio processing",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"audio processing\": []",
+      "summary": "Source topic \"audio processing\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "bigdata-crossaimmai-2026"
       ],
       "id": "9f4542057591",
@@ -14762,17 +15435,6 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"automata theory\": []",
       "summary": "Source topic \"automata theory\" has no mapping (1 editions)"
-    },
-    {
-      "editions": [
-        "stacs-2027"
-      ],
-      "id": "7b702a93b427",
-      "kind": "source_topic_unmapped",
-      "label": "automata, logic, semantics",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"automata, logic, semantics\": []",
-      "summary": "Source topic \"automata, logic, semantics\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -14967,6 +15629,17 @@
     },
     {
       "editions": [
+        "ita-2026"
+      ],
+      "id": "9e96e340c270",
+      "kind": "source_topic_unmapped",
+      "label": "business",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"business\": []",
+      "summary": "Source topic \"business\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "ame-2026"
       ],
       "id": "cde23cee42c1",
@@ -14975,6 +15648,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cad/cam\": []",
       "summary": "Source topic \"cad/cam\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "hicsscellular-wirelessnets-2023"
+      ],
+      "id": "a3c34cea1083",
+      "kind": "source_topic_unmapped",
+      "label": "cellular networks",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cellular networks\": []",
+      "summary": "Source topic \"cellular networks\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -15036,6 +15720,7 @@
     },
     {
       "editions": [
+        "eaicrowncom-2021",
         "eaicrowncom-2023"
       ],
       "id": "67bcdf843c11",
@@ -15043,7 +15728,7 @@
       "label": "cognitive radio",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cognitive radio\": []",
-      "summary": "Source topic \"cognitive radio\" has no mapping (1 editions)"
+      "summary": "Source topic \"cognitive radio\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -15084,6 +15769,7 @@
         "mswim-2025",
         "wcncai4securenets-2027",
         "rpic-2027",
+        "5gv2x-2021",
         "wons-2026",
         "iccct-2027",
         "rtee-2026",
@@ -15099,7 +15785,18 @@
       "label": "communication",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"communication\": []",
-      "summary": "Source topic \"communication\" has no mapping (13 editions)"
+      "summary": "Source topic \"communication\" has no mapping (14 editions)"
+    },
+    {
+      "editions": [
+        "cits-2022"
+      ],
+      "id": "80b67bae9c90",
+      "kind": "source_topic_unmapped",
+      "label": "communiction systems",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"communiction systems\": []",
+      "summary": "Source topic \"communiction systems\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -15114,14 +15811,26 @@
     },
     {
       "editions": [
-        "stacs-2026"
+        "iccs-2027"
+      ],
+      "id": "4aa2dc505f77",
+      "kind": "source_topic_unmapped",
+      "label": "complex systems",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"complex systems\": []",
+      "summary": "Source topic \"complex systems\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "itcs-2026",
+        "itcs-2027"
       ],
       "id": "2c4a8b96d27e",
       "kind": "source_topic_unmapped",
       "label": "complexity",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"complexity\": []",
-      "summary": "Source topic \"complexity\" has no mapping (1 editions)"
+      "summary": "Source topic \"complexity\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -15184,6 +15893,7 @@
         "esann-2027",
         "mlcipr-2026",
         "ssci-2027",
+        "cicom-2021",
         "latis-2026",
         "sami-2028",
         "ieaaie-2027",
@@ -15197,11 +15907,10 @@
       "label": "computational intelligence",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computational intelligence\": []",
-      "summary": "Source topic \"computational intelligence\" has no mapping (10 editions)"
+      "summary": "Source topic \"computational intelligence\" has no mapping (11 editions)"
     },
     {
       "editions": [
-        "coling-2027",
         "argmining-2027",
         "chomps-2027",
         "ijcsity-2026"
@@ -15211,7 +15920,19 @@
       "label": "computational linguistics",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computational linguistics\": []",
-      "summary": "Source topic \"computational linguistics\" has no mapping (4 editions)"
+      "summary": "Source topic \"computational linguistics\" has no mapping (3 editions)"
+    },
+    {
+      "editions": [
+        "iccs-2026",
+        "iccs-2027"
+      ],
+      "id": "ffef079ae37e",
+      "kind": "source_topic_unmapped",
+      "label": "computational science",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computational science\": []",
+      "summary": "Source topic \"computational science\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -15292,20 +16013,20 @@
         "spieiccgv-2027",
         "iccaid-2026",
         "spieicccv-2027",
-        "ivcnz-2026",
         "aaipei-2027",
         "iccvda-2026",
         "icsip-2027",
         "cvit-2027",
         "spieicmva-2027",
-        "wscg-2027"
+        "wscg-2027",
+        "icivc-2027"
       ],
       "id": "d0b88397c164",
       "kind": "source_topic_unmapped",
       "label": "computer graphics",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computer graphics\": []",
-      "summary": "Source topic \"computer graphics\" has no mapping (21 editions)"
+      "summary": "Source topic \"computer graphics\" has no mapping (20 editions)"
     },
     {
       "editions": [
@@ -15335,7 +16056,7 @@
       "label": "computer science",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computer science\": []",
-      "summary": "Source topic \"computer science\" has no mapping (72 editions)"
+      "summary": "Source topic \"computer science\" has no mapping (73 editions)"
     },
     {
       "editions": [
@@ -15350,6 +16071,18 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computer security\": []",
       "summary": "Source topic \"computer security\" has no mapping (4 editions)"
+    },
+    {
+      "editions": [
+        "icest-2021",
+        "cits-2022"
+      ],
+      "id": "58ad5d7f704d",
+      "kind": "source_topic_unmapped",
+      "label": "computer systems",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computer systems\": []",
+      "summary": "Source topic \"computer systems\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -15370,6 +16103,7 @@
     },
     {
       "editions": [
+        "cits-2021",
         "cits-2023",
         "cits-2024",
         "itng-2027"
@@ -15379,7 +16113,7 @@
       "label": "computers",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computers\": []",
-      "summary": "Source topic \"computers\" has no mapping (3 editions)"
+      "summary": "Source topic \"computers\" has no mapping (4 editions)"
     },
     {
       "editions": [
@@ -15663,6 +16397,17 @@
     },
     {
       "editions": [
+        "eaiqshine-2021"
+      ],
+      "id": "17bd2ee7af50",
+      "kind": "source_topic_unmapped",
+      "label": "data processing",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"data processing\": []",
+      "summary": "Source topic \"data processing\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "pakdd-2027",
         "artificialintelligence-2027",
         "mlcipr-2026",
@@ -15681,17 +16426,6 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"data science\": []",
       "summary": "Source topic \"data science\" has no mapping (11 editions)"
-    },
-    {
-      "editions": [
-        "stacs-2027"
-      ],
-      "id": "eedd51f91ce5",
-      "kind": "source_topic_unmapped",
-      "label": "data structures and complexity",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"data structures and complexity\": []",
-      "summary": "Source topic \"data structures and complexity\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -15911,6 +16645,17 @@
     },
     {
       "editions": [
+        "dicesn-2021"
+      ],
+      "id": "892952cd92ae",
+      "kind": "source_topic_unmapped",
+      "label": "distrbuted computing",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"distrbuted computing\": []",
+      "summary": "Source topic \"distrbuted computing\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "dcossiot-2027",
         "dicesn-2023",
         "ccciot-2027",
@@ -15986,6 +16731,7 @@
     },
     {
       "editions": [
+        "ehpwas-2022",
         "ehpwas-2023",
         "ehpwas-2024",
         "ehpwas-2025",
@@ -15996,7 +16742,7 @@
       "label": "e-health",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"e-health\": []",
-      "summary": "Source topic \"e-health\" has no mapping (4 editions)"
+      "summary": "Source topic \"e-health\" has no mapping (5 editions)"
     },
     {
       "editions": [
@@ -16037,17 +16783,6 @@
     },
     {
       "editions": [
-        "cfwicin-2026"
-      ],
-      "id": "27c78a484e57",
-      "kind": "source_topic_unmapped",
-      "label": "edge-cloud continuum",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"edge-cloud continuum\": []",
-      "summary": "Source topic \"edge-cloud continuum\" has no mapping (1 editions)"
-    },
-    {
-      "editions": [
         "cseitt-2026",
         "eleg-2026",
         "icece-2026",
@@ -16058,14 +16793,15 @@
         "cvaihongkong-2027",
         "eesp-2027",
         "eeice-2026",
-        "iccee-2027"
+        "iccee-2027",
+        "bec-2020"
       ],
       "id": "7859e14d4a4c",
       "kind": "source_topic_unmapped",
       "label": "electrical engineering",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"electrical engineering\": []",
-      "summary": "Source topic \"electrical engineering\" has no mapping (11 editions)"
+      "summary": "Source topic \"electrical engineering\" has no mapping (12 editions)"
     },
     {
       "editions": [
@@ -16095,6 +16831,7 @@
     {
       "editions": [
         "icece-2026",
+        "wcsa-2022",
         "wcsa-2023",
         "wcsa-2024",
         "wece-2026",
@@ -16111,7 +16848,7 @@
       "label": "electronics engineering",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"electronics engineering\": []",
-      "summary": "Source topic \"electronics engineering\" has no mapping (11 editions)"
+      "summary": "Source topic \"electronics engineering\" has no mapping (12 editions)"
     },
     {
       "editions": [
@@ -16214,6 +16951,7 @@
     },
     {
       "editions": [
+        "icest-2021",
         "energysp-2027"
       ],
       "id": "d68414e1e9db",
@@ -16221,11 +16959,13 @@
       "label": "energy systems",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"energy systems\": []",
-      "summary": "Source topic \"energy systems\" has no mapping (1 editions)"
+      "summary": "Source topic \"energy systems\" has no mapping (2 editions)"
     },
     {
       "editions": [
         "icece-2026",
+        "fsrannualconference-2021",
+        "eaismartgift-2021",
         "wece-2026",
         "mat-2026",
         "wirelessanalytics-2026",
@@ -16239,7 +16979,7 @@
       "label": "energy",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"energy\": []",
-      "summary": "Source topic \"energy\" has no mapping (8 editions)"
+      "summary": "Source topic \"energy\" has no mapping (10 editions)"
     },
     {
       "editions": [
@@ -16250,6 +16990,7 @@
         "icece-2026",
         "icmre-2027",
         "soea-2027",
+        "ieet-2021",
         "iccgreennetworkshop-2024",
         "ijcsea-2026",
         "cgasp-2026",
@@ -16261,15 +17002,14 @@
         "icwt-2026",
         "icrca-2027",
         "ccciot-2027",
-        "mat-2026",
-        "icecc-2027"
+        "mat-2026"
       ],
       "id": "06812fa4dcca",
       "kind": "source_topic_unmapped",
       "label": "engineering",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"engineering\": []",
-      "summary": "Source topic \"engineering\" has no mapping (37 editions)"
+      "summary": "Source topic \"engineering\" has no mapping (39 editions)"
     },
     {
       "editions": [
@@ -16374,6 +17114,28 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"fracture mechanics, fatigue an\": []",
       "summary": "Source topic \"fracture mechanics, fatigue an\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "flops-2026"
+      ],
+      "id": "00082694feac",
+      "kind": "source_topic_unmapped",
+      "label": "functional programming",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"functional programming\": []",
+      "summary": "Source topic \"functional programming\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "flops-2026"
+      ],
+      "id": "9192946a6f02",
+      "kind": "source_topic_unmapped",
+      "label": "functional-logic programming",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"functional-logic programming\": []",
+      "summary": "Source topic \"functional-logic programming\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -16561,6 +17323,17 @@
     },
     {
       "editions": [
+        "eaiqshine-2021"
+      ],
+      "id": "594bf50e01ba",
+      "kind": "source_topic_unmapped",
+      "label": "heterogeneous networking",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"heterogeneous networking\": []",
+      "summary": "Source topic \"heterogeneous networking\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "ccpcdl-2026",
         "ichbc-2026"
       ],
@@ -16622,6 +17395,17 @@
     },
     {
       "editions": [
+        "icact-2020"
+      ],
+      "id": "a706f6a1171f",
+      "kind": "source_topic_unmapped",
+      "label": "ict security",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ict security\": []",
+      "summary": "Source topic \"ict security\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "oid-2027"
       ],
       "id": "e6a8f55a321a",
@@ -16676,6 +17460,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"industrial engineering\": []",
       "summary": "Source topic \"industrial engineering\" has no mapping (3 editions)"
+    },
+    {
+      "editions": [
+        "icact-2020"
+      ],
+      "id": "4df25eee44a6",
+      "kind": "source_topic_unmapped",
+      "label": "industry 4,0",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"industry 4,0\": []",
+      "summary": "Source topic \"industry 4,0\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -16823,6 +17618,17 @@
     },
     {
       "editions": [
+        "icest-2021"
+      ],
+      "id": "d197e6047c8e",
+      "kind": "source_topic_unmapped",
+      "label": "information technologies",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information technologies\": []",
+      "summary": "Source topic \"information technologies\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "cf-2027",
         "iemtronics-2027",
         "sipm-2027",
@@ -16837,19 +17643,19 @@
         "spiecsitc-2027",
         "spiscs-2027",
         "atoms-2024",
+        "ita-2026",
         "iccipei-2026",
         "icsps-2026",
         "cncit-2027",
         "iccis-2026",
-        "itcss-2027",
-        "ijcsity-2026"
+        "itcss-2027"
       ],
       "id": "35b11921da88",
       "kind": "source_topic_unmapped",
       "label": "information technology",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information technology\": []",
-      "summary": "Source topic \"information technology\" has no mapping (74 editions)"
+      "summary": "Source topic \"information technology\" has no mapping (75 editions)"
     },
     {
       "editions": [
@@ -16862,6 +17668,39 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information-systems\": []",
       "summary": "Source topic \"information-systems\" has no mapping (2 editions)"
+    },
+    {
+      "editions": [
+        "eaismartgift-2021"
+      ],
+      "id": "43eb0637d5b6",
+      "kind": "source_topic_unmapped",
+      "label": "infrastructures",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"infrastructures\": []",
+      "summary": "Source topic \"infrastructures\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "itcs-2026"
+      ],
+      "id": "811e06e0a591",
+      "kind": "source_topic_unmapped",
+      "label": "innovations",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"innovations\": []",
+      "summary": "Source topic \"innovations\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "eaismartgift-2022"
+      ],
+      "id": "834de6646b1b",
+      "kind": "source_topic_unmapped",
+      "label": "innovative frontiers",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"innovative frontiers\": []",
+      "summary": "Source topic \"innovative frontiers\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -17226,6 +18065,17 @@
     },
     {
       "editions": [
+        "flops-2026"
+      ],
+      "id": "4c825a433330",
+      "kind": "source_topic_unmapped",
+      "label": "logic programming",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"logic programming\": []",
+      "summary": "Source topic \"logic programming\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "ijmvsc-2026"
       ],
       "id": "51fca7cda732",
@@ -17394,14 +18244,15 @@
       "editions": [
         "iclr-2026",
         "mathai-2025",
-        "mathai-2026"
+        "mathai-2026",
+        "ita-2026"
       ],
       "id": "8ff5f0344d00",
       "kind": "source_topic_unmapped",
       "label": "mathematics",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"mathematics\": []",
-      "summary": "Source topic \"mathematics\" has no mapping (3 editions)"
+      "summary": "Source topic \"mathematics\" has no mapping (4 editions)"
     },
     {
       "editions": [
@@ -17620,6 +18471,7 @@
         "mswim-2025",
         "wowmom-2026",
         "icmu-2027",
+        "wcsa-2022",
         "mobislice-2022",
         "wcsa-2023",
         "wcsa-2024",
@@ -17633,12 +18485,13 @@
       "label": "mobile",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"mobile\": []",
-      "summary": "Source topic \"mobile\" has no mapping (10 editions)"
+      "summary": "Source topic \"mobile\" has no mapping (11 editions)"
     },
     {
       "editions": [
         "msn-2026",
         "wowmom-2027",
+        "sensors-2021",
         "mobislice-2023"
       ],
       "id": "5a4c738fe85a",
@@ -17646,7 +18499,7 @@
       "label": "mobility",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"mobility\": []",
-      "summary": "Source topic \"mobility\" has no mapping (3 editions)"
+      "summary": "Source topic \"mobility\" has no mapping (4 editions)"
     },
     {
       "editions": [
@@ -17665,25 +18518,29 @@
         "iccss-2027",
         "srse-2027",
         "cmsda-2026",
-        "tsinghuauniversitycacre-2027"
+        "tsinghuauniversitycacre-2027",
+        "spects-2020"
       ],
       "id": "0ecb281d5355",
       "kind": "source_topic_unmapped",
       "label": "modeling",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"modeling\": []",
-      "summary": "Source topic \"modeling\" has no mapping (5 editions)"
+      "summary": "Source topic \"modeling\" has no mapping (6 editions)"
     },
     {
       "editions": [
-        "ijccms-2026"
+        "iccs-2026",
+        "ijccms-2026",
+        "iccs-2027",
+        "mesm-2019"
       ],
       "id": "3e18b5e1c899",
       "kind": "source_topic_unmapped",
       "label": "modelling",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"modelling\": []",
-      "summary": "Source topic \"modelling\" has no mapping (1 editions)"
+      "summary": "Source topic \"modelling\" has no mapping (4 editions)"
     },
     {
       "editions": [
@@ -17799,6 +18656,28 @@
     },
     {
       "editions": [
+        "mdpielectronicsnanonets-2021"
+      ],
+      "id": "da5cbe5262a6",
+      "kind": "source_topic_unmapped",
+      "label": "nanocommunications",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"nanocommunications\": []",
+      "summary": "Source topic \"nanocommunications\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "mdpielectronicsnanonets-2021"
+      ],
+      "id": "2426d954f0de",
+      "kind": "source_topic_unmapped",
+      "label": "nanonetworking",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"nanonetworking\": []",
+      "summary": "Source topic \"nanonetworking\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "aptwarfare-2027"
       ],
       "id": "8b590b9e0a77",
@@ -17832,6 +18711,17 @@
     },
     {
       "editions": [
+        "nfvsdn-2019"
+      ],
+      "id": "f00e6962ec52",
+      "kind": "source_topic_unmapped",
+      "label": "network function virtualizatio",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"network function virtualizatio\": []",
+      "summary": "Source topic \"network function virtualizatio\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "soea-2027"
       ],
       "id": "4a80cbf995ac",
@@ -17847,14 +18737,15 @@
         "netai-2025",
         "aintec-2026",
         "icact-2027",
-        "icngn-2026"
+        "icngn-2026",
+        "raban-2019"
       ],
       "id": "9ac13bc8b74c",
       "kind": "source_topic_unmapped",
       "label": "network",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"network\": []",
-      "summary": "Source topic \"network\" has no mapping (5 editions)"
+      "summary": "Source topic \"network\" has no mapping (6 editions)"
     },
     {
       "editions": [
@@ -17992,6 +18883,28 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"new technologies in learning\": []",
       "summary": "Source topic \"new technologies in learning\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "as6gss-2022"
+      ],
+      "id": "4041f4369606",
+      "kind": "source_topic_unmapped",
+      "label": "non-terrestrial networks",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"non-terrestrial networks\": []",
+      "summary": "Source topic \"non-terrestrial networks\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "ieet-2021"
+      ],
+      "id": "824e00b7cf7f",
+      "kind": "source_topic_unmapped",
+      "label": "nondestructive testing",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"nondestructive testing\": []",
+      "summary": "Source topic \"nondestructive testing\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -18134,6 +19047,7 @@
     },
     {
       "editions": [
+        "spectscns-2022",
         "icwmc-2027"
       ],
       "id": "793562cc731b",
@@ -18141,7 +19055,7 @@
       "label": "performance",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"performance\": []",
-      "summary": "Source topic \"performance\" has no mapping (1 editions)"
+      "summary": "Source topic \"performance\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -18212,6 +19126,7 @@
     {
       "editions": [
         "eleg-2026",
+        "isetc-2022",
         "rtee-2026"
       ],
       "id": "f2db4e1e4ef7",
@@ -18219,7 +19134,7 @@
       "label": "power electronics",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"power electronics\": []",
-      "summary": "Source topic \"power electronics\" has no mapping (2 editions)"
+      "summary": "Source topic \"power electronics\" has no mapping (3 editions)"
     },
     {
       "editions": [
@@ -18295,6 +19210,7 @@
     {
       "editions": [
         "popl-2027",
+        "flops-2026",
         "ijfcst-2026",
         "fcst-2027"
       ],
@@ -18303,7 +19219,18 @@
       "label": "programming languages",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"programming languages\": []",
-      "summary": "Source topic \"programming languages\" has no mapping (3 editions)"
+      "summary": "Source topic \"programming languages\" has no mapping (4 editions)"
+    },
+    {
+      "editions": [
+        "etsistqworkshop-2022"
+      ],
+      "id": "49d1304184e9",
+      "kind": "source_topic_unmapped",
+      "label": "quality of experience",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"quality of experience\": []",
+      "summary": "Source topic \"quality of experience\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -18453,6 +19380,17 @@
     },
     {
       "editions": [
+        "icer-2026"
+      ],
+      "id": "d01747f4e664",
+      "kind": "source_topic_unmapped",
+      "label": "research",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"research\": []",
+      "summary": "Source topic \"research\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "maresec-2027"
       ],
       "id": "730c87fcc237",
@@ -18533,6 +19471,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"safety\": []",
       "summary": "Source topic \"safety\" has no mapping (4 editions)"
+    },
+    {
+      "editions": [
+        "as6gss-2022"
+      ],
+      "id": "da292b85161b",
+      "kind": "source_topic_unmapped",
+      "label": "satellite communications",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"satellite communications\": []",
+      "summary": "Source topic \"satellite communications\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -18759,22 +19708,28 @@
     },
     {
       "editions": [
+        "spectscns-2022",
+        "iccs-2026",
         "amms-2026",
         "ijccms-2026",
         "iccss-2027",
         "cmsda-2026",
-        "digitwin-2027"
+        "iccs-2027",
+        "digitwin-2027",
+        "mesm-2019",
+        "spects-2020"
       ],
       "id": "ab8ed87fa0ab",
       "kind": "source_topic_unmapped",
       "label": "simulation",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"simulation\": []",
-      "summary": "Source topic \"simulation\" has no mapping (5 editions)"
+      "summary": "Source topic \"simulation\" has no mapping (10 editions)"
     },
     {
       "editions": [
         "rpic-2027",
+        "sensors-2021",
         "ie-2027",
         "anfc-2027"
       ],
@@ -18783,20 +19738,24 @@
       "label": "smart cities",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"smart cities\": []",
-      "summary": "Source topic \"smart cities\" has no mapping (3 editions)"
+      "summary": "Source topic \"smart cities\" has no mapping (4 editions)"
     },
     {
       "editions": [
+        "eaismartgift-2020",
+        "eaismartgift-2021",
+        "eaismartgift-2022",
         "eei-2026",
         "iceccesci-2027",
-        "aeet-2027"
+        "aeet-2027",
+        "smartgift-2019"
       ],
       "id": "e984c5fd5f61",
       "kind": "source_topic_unmapped",
       "label": "smart grid",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"smart grid\": []",
-      "summary": "Source topic \"smart grid\" has no mapping (3 editions)"
+      "summary": "Source topic \"smart grid\" has no mapping (7 editions)"
     },
     {
       "editions": [
@@ -18808,6 +19767,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"smart homes\": []",
       "summary": "Source topic \"smart homes\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "icact-2020"
+      ],
+      "id": "93950883022f",
+      "kind": "source_topic_unmapped",
+      "label": "smart services",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"smart services\": []",
+      "summary": "Source topic \"smart services\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -18899,14 +19869,15 @@
     },
     {
       "editions": [
-        "darwin-2023"
+        "darwin-2023",
+        "nfvsdn-2019"
       ],
       "id": "0bf0be5a51af",
       "kind": "source_topic_unmapped",
       "label": "software-defined networking",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"software-defined networking\": []",
-      "summary": "Source topic \"software-defined networking\" has no mapping (1 editions)"
+      "summary": "Source topic \"software-defined networking\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -18929,6 +19900,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"space\": []",
       "summary": "Source topic \"space\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "etsistqworkshop-2022"
+      ],
+      "id": "4d660a98964c",
+      "kind": "source_topic_unmapped",
+      "label": "speech processing",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"speech processing\": []",
+      "summary": "Source topic \"speech processing\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -19011,6 +19993,7 @@
     },
     {
       "editions": [
+        "isse-f9a8-2021",
         "springericcpr-2026",
         "icccas-2027",
         "ifsp-2027",
@@ -19022,7 +20005,7 @@
       "label": "systems engineering",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"systems engineering\": []",
-      "summary": "Source topic \"systems engineering\" has no mapping (5 editions)"
+      "summary": "Source topic \"systems engineering\" has no mapping (6 editions)"
     },
     {
       "editions": [
@@ -19048,6 +20031,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"systems\": []",
       "summary": "Source topic \"systems\" has no mapping (4 editions)"
+    },
+    {
+      "editions": [
+        "icer-2026"
+      ],
+      "id": "7034bbb341ac",
+      "kind": "source_topic_unmapped",
+      "label": "teaching and learning",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"teaching and learning\": []",
+      "summary": "Source topic \"teaching and learning\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -19136,17 +20130,6 @@
     },
     {
       "editions": [
-        "stacs-2027"
-      ],
-      "id": "f3eb90b6ea06",
-      "kind": "source_topic_unmapped",
-      "label": "theory of programming",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"theory of programming\": []",
-      "summary": "Source topic \"theory of programming\" has no mapping (1 editions)"
-    },
-    {
-      "editions": [
         "blockdlt-2027"
       ],
       "id": "cf4f5d27d683",
@@ -19178,6 +20161,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"traffic\": []",
       "summary": "Source topic \"traffic\" has no mapping (2 editions)"
+    },
+    {
+      "editions": [
+        "fsrannualconference-2021"
+      ],
+      "id": "50be975d108d",
+      "kind": "source_topic_unmapped",
+      "label": "transport",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"transport\": []",
+      "summary": "Source topic \"transport\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -19315,17 +20309,6 @@
     },
     {
       "editions": [
-        "ivcnz-2026"
-      ],
-      "id": "3392fb258826",
-      "kind": "source_topic_unmapped",
-      "label": "visual computing",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"visual computing\": []",
-      "summary": "Source topic \"visual computing\" has no mapping (1 editions)"
-    },
-    {
-      "editions": [
         "sipo-2027",
         "sigi-2026",
         "eiscopuscviv-2027",
@@ -19350,6 +20333,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"vlsi design\": []",
       "summary": "Source topic \"vlsi design\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "fsrannualconference-2021"
+      ],
+      "id": "30f27fa898db",
+      "kind": "source_topic_unmapped",
+      "label": "water",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"water\": []",
+      "summary": "Source topic \"water\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -19400,6 +20394,17 @@
     },
     {
       "editions": [
+        "eaiwicon-2021"
+      ],
+      "id": "2ab986cc66b5",
+      "kind": "source_topic_unmapped",
+      "label": "wireless internet",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"wireless internet\": []",
+      "summary": "Source topic \"wireless internet\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "thzcommunicationssensing-security-2026"
       ],
       "id": "a4c05e8cbe80",
@@ -19420,17 +20425,6 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"wireless sensor networks\": []",
       "summary": "Source topic \"wireless sensor networks\" has no mapping (2 editions)"
-    },
-    {
-      "editions": [
-        "euros-pworkshops-2027"
-      ],
-      "id": "451698b33b1b",
-      "kind": "source_topic_unmapped",
-      "label": "workshops",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"workshops\": []",
-      "summary": "Source topic \"workshops\" has no mapping (1 editions)"
     },
     {
       "edition_id": "act-2027",
@@ -19707,19 +20701,6 @@
       "unmapped": []
     },
     {
-      "edition_id": "fsrannualconference-2021",
-      "id": "a0bff4c7efb4",
-      "kind": "topics_unknown",
-      "name": "10TH FSR ANNUAL CONFERENCE | INFRASTRUCTURE INVESTMENT CHALLENGES: RECONCILING COMPETITION, DECARBONISATION AND DIGITALISATION",
-      "new": false,
-      "override_yaml": "- edition: fsrannualconference-2021\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "wikicfp:117508"
-      ],
-      "summary": "fsrannualconference-2021: no topic for \"10TH FSR ANNUAL CONFERENCE | INFRASTRUCTURE INVESTMENT CHALLENGES: RECONCILING COMPETITION, DECARBONISATION AND DIGITALISATION\"",
-      "unmapped": []
-    },
-    {
       "edition_id": "ftc-2027",
       "id": "10f8998898f3",
       "kind": "topics_unknown",
@@ -19956,19 +20937,6 @@
         "edas:35612"
       ],
       "summary": "irceas-2027: no topic for \"2nd International Research Conference on Engineering and Applied Sciences 2027\"",
-      "unmapped": []
-    },
-    {
-      "edition_id": "isse-f9a8-2021",
-      "id": "7cf8e75eddf5",
-      "kind": "topics_unknown",
-      "name": "Special Session on Critical Systems and Infrastructure, IEEE International Symposium on Systems Engineering",
-      "new": false,
-      "override_yaml": "- edition: isse-f9a8-2021\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "wikicfp:133365"
-      ],
-      "summary": "isse-f9a8-2021: no topic for \"Special Session on Critical Systems and Infrastructure, IEEE International Symposium on Systems Engineering\"",
       "unmapped": []
     },
     {
