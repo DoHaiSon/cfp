@@ -50,6 +50,10 @@ two links of the same host whose text or address says "important dates",
   still in the cache cost nothing, so a run walks further down the list each
   day.
 - A refused page is logged with its status code and skipped.
+- Links are encoded the way a browser encodes them before asking, so a link
+  typed with spaces (`Call For Papers.html`) or accents still downloads. An
+  address that still can't be sent is logged as a failed page (status -1),
+  never stops the run.
 - Exit code 1 only when no site answered at all.
 
 ## Extraction rules

@@ -17,6 +17,7 @@ with other headers or another route.
 """
 
 import hashlib
+import http.client
 import json
 import time
 import urllib.error
@@ -29,6 +30,35 @@ from pathlib import Path
 USER_AGENT = "CFPTracker/1.0 (+https://github.com/DoHaiSon/cfp)"
 ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = ROOT / "data" / "cache" / "http"
+
+
+# Characters left as they are in a path or query: the reserved ones and "%",
+# so an address that is already encoded is not encoded twice.
+PATH_SAFE = "/%:@!$&'()*+,;=~-._"
+QUERY_SAFE = PATH_SAFE + "?"
+
+
+def clean_url(url):
+    """Encode the characters an HTTP request line cannot carry.
+
+    Links on conference sites are often written as typed, for example
+    ``Call For Papers.html``. Browsers encode the spaces and non-ASCII letters
+    before they ask, so this does the same.
+
+    Parameters
+    ----------
+    url
+        Address as found on a page.
+
+    Returns
+    -------
+    The same address with spaces, control characters and non-ASCII letters
+    in its path and query percent-encoded. The host is left as it is.
+    """
+    parts = urllib.parse.urlsplit(url.strip())
+    path = urllib.parse.quote(parts.path, safe=PATH_SAFE)
+    query = urllib.parse.quote(parts.query, safe=QUERY_SAFE)
+    return urllib.parse.urlunsplit((parts.scheme, parts.netloc, path, query, ""))
 
 
 class Response:
@@ -160,6 +190,7 @@ class PoliteClient:
         return self.cache_dir / f"{key}.body", self.cache_dir / f"{key}.json"
 
     def _download(self, url, headers, check_robots=True):
+        url = clean_url(url)
         if check_robots and not self.allowed(url):
             return Response(url, -1, error="disallowed by robots.txt")
         request_headers = {"User-Agent": USER_AGENT, "Accept-Encoding": "identity"}
@@ -167,8 +198,8 @@ class PoliteClient:
         attempt = 0
         while True:
             self._wait(url)
-            request = urllib.request.Request(url, headers=request_headers)
             try:
+                request = urllib.request.Request(url, headers=request_headers)
                 with self.opener(request, timeout=self.timeout) as answer:
                     raw = answer.read()
                     charset = answer.headers.get_content_charset() or "utf-8"
@@ -177,6 +208,12 @@ class PoliteClient:
             except urllib.error.HTTPError as error:
                 result = Response(url, error.code, error=f"HTTP {error.code}")
                 result.headers = dict(error.headers.items()) if error.headers else {}
+            except (http.client.InvalidURL, ValueError) as error:
+                # A malformed address will not get better on a retry.
+                result = Response(url, -1, error=f"bad address: {str(error)[:160]}")
+                result.headers = {}
+                self.log.append((url, result.status))
+                return result
             except (urllib.error.URLError, TimeoutError, OSError) as error:
                 result = Response(url, 0, error=str(error)[:200])
                 result.headers = {}
