@@ -186,3 +186,26 @@ export function sourceName(source) {
     return null;
   }
 }
+
+/**
+ * Whether a milestone's own label says more than its type name.
+ *
+ * Sources often repeat the type ("submission" under Submission), which
+ * would read "Submission: submission".
+ *
+ * Parameters
+ * ----------
+ * label
+ *     The milestone's label from the source, or null.
+ * typeName
+ *     The shown name of its type.
+ *
+ * Returns
+ * -------
+ * True when the label is worth showing next to the type name.
+ */
+export function extraLabel(label, typeName) {
+  if (!label) return false;
+  const plain = (text) => String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return plain(label) !== plain(typeName);
+}

@@ -110,3 +110,13 @@ describe("interface strings", () => {
     expect(withSemicolon).toEqual([]);
   });
 });
+
+describe("extraLabel", () => {
+  it("hides a label that only repeats the type", async () => {
+    const { extraLabel } = await import("../../web/src/model.js");
+    expect(extraLabel("submission", "Submission")).toBe(false);
+    expect(extraLabel("Camera-ready", "Camera ready")).toBe(false);
+    expect(extraLabel(null, "Submission")).toBe(false);
+    expect(extraLabel("Full papers", "Submission")).toBe(true);
+  });
+});

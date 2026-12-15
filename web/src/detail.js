@@ -9,7 +9,7 @@ import { loadEdition } from "./data.js";
 import { countryKey, rankIn } from "./filters.js";
 import { buildIcs } from "./ics.js";
 import { countryName, t, typeLabels } from "./i18n.js";
-import { isWorkshop, milestoneType, milestonesOf, shortName, sourceName, statusOf, valueOf } from "./model.js";
+import { extraLabel, isWorkshop, milestoneType, milestonesOf, shortName, sourceName, statusOf, valueOf } from "./model.js";
 import { countdown, formatLocal, formatOriginal, formatRange, formatDay } from "./timefmt.js";
 
 /**
@@ -304,7 +304,7 @@ export function createDetail(panel, context) {
     const status = milestone.status || "confirmed";
     if (status === "tentative" || status === "predicted") row.classList.add("uncertain");
     const head = make("div", "ms-head");
-    head.append(make("span", "", milestone.label && milestone.label !== labels[type] ? `${labels[type]}: ${milestone.label}` : labels[type]));
+    head.append(make("span", "", extraLabel(milestone.label, labels[type]) ? `${labels[type]}: ${milestone.label}` : labels[type]));
     if (status !== "confirmed") head.append(make("span", "tag", t(`status.${status}`)));
     if (milestone.extended_count > 0) head.append(make("span", "tag", t("detail.extended", { count: milestone.extended_count })));
     row.append(head);
