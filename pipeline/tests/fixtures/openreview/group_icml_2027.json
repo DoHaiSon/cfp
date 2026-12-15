@@ -1,0 +1,48 @@
+{
+ "groups": [
+  {
+   "id": "ICML.cc/2027/Conference",
+   "content": {
+    "submission_id": {
+     "value": "ICML.cc/2027/Conference/-/Submission"
+    },
+    "full_submission_invitation_id": {
+     "value": "ICML.cc/2027/Conference/-/Full_Submission"
+    },
+    "title": {
+     "value": "Forty-fourth International Conference on Machine Learning"
+    },
+    "subtitle": {
+     "value": "ICML 2027"
+    },
+    "website": {
+     "value": "https://icml.cc"
+    },
+    "contact": {
+     "value": "program-chairs@example.org"
+    },
+    "location": {
+     "value": "Rio de Janeiro, Brazil"
+    },
+    "start_date": {
+     "value": 1817046000000
+    },
+    "date": {
+     "value": ""
+    },
+    "program_chairs_id": {
+     "value": "ICML.cc/2027/Conference/Program_Chairs"
+    }
+   },
+   "readers": [
+    "everyone"
+   ],
+   "domain": "ICML.cc/2027/Conference",
+   "parent": "ICML.cc/2027",
+   "host": "ICML.cc",
+   "cdate": 1792437729838,
+   "mdate": 1793684097348
+  }
+ ],
+ "count": 1
+}

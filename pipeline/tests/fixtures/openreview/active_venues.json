@@ -1,0 +1,35 @@
+{
+ "groups": [
+  {
+   "id": "active_venues",
+   "members": [
+    "TMLR",
+    "jpmorganchase.com/AIR/2024/Newsletter/Round_1",
+    "HKUST.edu/2024/AIAA5027",
+    "MMSYM.org/2025/Symposium",
+    "colmweb.org/COLM/2026/Conference",
+    "ACM.org/CHI/2026/Workshop/Human-Agent_Collaboration",
+    "JMLR",
+    "TbiLLC/2026/Postproceedings",
+    "NeurIPS.cc/2026/Conference",
+    "NeurIPS.cc/2026/Position_Paper_Track",
+    "ICLR.cc/2027/Conference",
+    "hanyang.ac.kr/HYU/2026/CSE4057",
+    "thecvf.com/CVPR/2027/Workshop_Proposals",
+    "ICML.cc/2027/Conference",
+    "NASSLLI/2027/Summer_School",
+    "aclweb.org/ACL/2027/Workshop/FinNLP",
+    "aclweb.org/ACL/2027/Workshop/FinNLP_ARR_Commitment",
+    "ICLR.cc/2027/Workshop/AIWILD",
+    "auai.org/UAI/2027/Conference",
+    "aclweb.org/ACL/ARR/2027/January",
+    "WICL/2027/Workshop"
+   ],
+   "readers": [
+    "everyone"
+   ],
+   "domain": "OpenReview.net"
+  }
+ ],
+ "count": 1
+}

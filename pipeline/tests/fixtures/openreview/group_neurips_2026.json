@@ -1,0 +1,48 @@
+{
+ "groups": [
+  {
+   "id": "NeurIPS.cc/2026/Conference",
+   "content": {
+    "submission_id": {
+     "value": "NeurIPS.cc/2026/Conference/-/Submission"
+    },
+    "full_submission_invitation_id": {
+     "value": "NeurIPS.cc/2026/Conference/-/Full_Submission"
+    },
+    "title": {
+     "value": "The Fortieth Annual Conference on Neural Information Processing Systems"
+    },
+    "subtitle": {
+     "value": "NeurIPS 2026"
+    },
+    "website": {
+     "value": "https://neurips.cc/"
+    },
+    "contact": {
+     "value": "program-chairs@example.org"
+    },
+    "location": {
+     "value": "Sydney, Australia"
+    },
+    "start_date": {
+     "value": "Dec 06 2026"
+    },
+    "date": {
+     "value": "Submission Start: Apr 15 2026 12:00PM UTC-0, Abstract Registration: May 05 2026 11:59AM UTC-0, Submission Deadline: May 07 2026 11:59AM UTC-0"
+    },
+    "program_chairs_id": {
+     "value": "NeurIPS.cc/2026/Conference/Program_Chairs"
+    }
+   },
+   "readers": [
+    "everyone"
+   ],
+   "domain": "NeurIPS.cc/2026/Conference",
+   "parent": "NeurIPS.cc/2026",
+   "host": "NeurIPS.cc",
+   "cdate": 1770834756201,
+   "mdate": 1792088842303
+  }
+ ],
+ "count": 1
+}

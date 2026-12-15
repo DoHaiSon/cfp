@@ -1,0 +1,59 @@
+{
+ "invitations": [
+  {
+   "id": "ICLR.cc/2027/Conference/-/Submission",
+   "type": "note",
+   "cdate": 1787140740000,
+   "expdate": 1789820940000,
+   "duedate": 1789819140000,
+   "signatures": [
+    "ICLR.cc/2027/Conference"
+   ],
+   "readers": [
+    "everyone"
+   ],
+   "invitees": [
+    "~"
+   ],
+   "domain": "ICLR.cc/2027/Conference",
+   "tcdate": 1784583146661,
+   "tmdate": 1789497243983,
+   "mdate": 1789497243983,
+   "content": {
+    "users_to_notify": {
+     "value": [
+      "submission_authors"
+     ]
+    }
+   },
+   "edit": {
+    "note": {
+     "content": {
+      "title": {
+       "order": 1,
+       "description": "Title of paper. Add TeX formulas using the following formats: $In-line Formula$ or $$Block Formula$$.",
+       "value": {
+        "param": {
+         "type": "string",
+         "regex": "^.{1,250}$"
+        }
+       }
+      },
+      "abstract": {
+       "order": 6,
+       "description": "Abstract of paper. Add TeX formulas using the following formats: $In-line Formula$ or $$Block Formula$$.",
+       "value": {
+        "param": {
+         "type": "string",
+         "maxLength": 5000,
+         "markdown": true,
+         "input": "textarea"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}
