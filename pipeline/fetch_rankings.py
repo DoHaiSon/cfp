@@ -199,42 +199,12 @@ def shown_count(page_html):
     return None
 
 
-def page_numbers(page_html):
-    """Page numbers linked from a portal search page.
-
-    Parameters
-    ----------
-    page_html
-        HTML of a search page.
-
-    Returns
-    -------
-    The sorted list of page numbers found in its links.
-    """
-    return sorted({int(number) for number in re.findall(r"[?&;]page=(\d+)", page_html)})
-
-
-def rows_on_page(page_html):
-    """Number of result rows on one portal search page.
-
-    Parameters
-    ----------
-    page_html
-        HTML of a search page.
-
-    Returns
-    -------
-    The count of distinct conference records the page links to.
-    """
-    return len(set(re.findall(r"conf-ranks/(\d+)/?['\"]", page_html)))
-
-
-def portal_total(portal_source, get):
+def portal_total(portal_source, get, pause=0.5, max_pages=400):
     """Count the rows the portal holds for a source by reading its pages.
 
     The count shown on the first page is used when the page shows one.
-    Otherwise the last page is opened and the total is the full pages plus
-    the rows of the last one.
+    Otherwise the result pages are read one by one until a page is shorter
+    than the first, and the distinct records on all pages are counted.
 
     Parameters
     ----------
@@ -242,6 +212,10 @@ def portal_total(portal_source, get):
         Source name on the portal.
     get
         Function that downloads a URL and returns its text.
+    pause
+        Seconds to wait between pages, to be gentle with the portal.
+    max_pages
+        Pages read at most before giving up.
 
     Returns
     -------
@@ -252,17 +226,25 @@ def portal_total(portal_source, get):
     shown = shown_count(first_page)
     if shown is not None:
         return shown, "shown on the page"
-    per_page = rows_on_page(first_page)
-    pages = page_numbers(first_page)
+    records = set(re.findall(r"conf-ranks/(\d+)/?['\"]", first_page))
+    per_page = len(records)
     if not per_page:
         return None, "no result rows found on the first page"
-    if not pages or max(pages) <= 1:
-        return per_page, "single page"
-    last = max(pages)
-    last_page = get(portal_url(portal_source, page=last))
-    if page_numbers(last_page) and max(page_numbers(last_page)) > last:
-        return None, "the last page links to later pages"
-    return per_page * (last - 1) + rows_on_page(last_page), f"{last} pages of {per_page}"
+    page = 1
+    last_size = per_page
+    while last_size >= per_page:
+        page += 1
+        if page > max_pages:
+            return None, f"more than {max_pages} pages"
+        if pause:
+            time.sleep(pause)
+        found = set(re.findall(r"conf-ranks/(\d+)/?['\"]", get(portal_url(portal_source, page=page))))
+        if found and found <= records:
+            # The portal repeats a page past the end instead of showing an empty one.
+            break
+        records |= found
+        last_size = len(found)
+    return len(records), f"{page} pages read"
 
 
 def check_table(csv_text, portal_source, expected_count=None, previous_rows=None):

@@ -75,16 +75,21 @@ def test_download_is_kept_with_its_record(tmp_path):
     assert manifest["ICORE2026"]["sha256"]
 
 
-def search_page(rows, last_page):
-    links = "".join(f'<a href="/conf-ranks/{n}/">x</a>' for n in rows)
-    pages = "".join(f'<a href="?search=&page={p}">{p}</a>' for p in range(1, last_page + 1))
-    return f"<table>{links}</table>{pages}"
+def search_page(ids):
+    return "<table>" + "".join(f'<tr onclick="navigate(\'/conf-ranks/{n}/\')">' for n in ids) + "</table>"
 
 
-def test_total_counted_from_pages():
+def test_total_counted_by_reading_pages():
     def get(url):
-        if "page=20" in url:
-            return search_page(range(1, 38), 20)
-        return search_page(range(1, 51), 20)
+        page = int(url.split("page=")[1].split("&")[0])
+        start = (page - 1) * 50
+        return search_page(range(start, min(start + 50, 987)))
 
-    assert fr.portal_total("ICORE2026", get) == (50 * 19 + 37, "20 pages of 50")
+    assert fr.portal_total("ICORE2026", get, pause=0) == (987, "20 pages read")
+
+
+def test_total_stops_when_a_page_repeats():
+    def get(url):
+        return search_page(range(50))
+
+    assert fr.portal_total("ICORE2026", get, pause=0) == (50, "2 pages read")
