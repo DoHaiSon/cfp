@@ -1,13 +1,21 @@
 # Ranking tables, read from data/raw/rankings/<id>.csv.
 # Order matters: rank_latest uses the first source marked latest that matched.
-- {id: ICORE2026, family: CORE, year: 2026, label: ICORE 2026, latest: true}
-- {id: CORE2023, family: CORE, year: 2023, label: CORE 2023, latest: true}
-- {id: CORE2021, family: CORE, year: 2021, label: CORE 2021, latest: true}
-- {id: CORE2020, family: CORE, year: 2020, label: CORE 2020, latest: true}
-- {id: CORE2018, family: CORE, year: 2018, label: CORE 2018, latest: true}
-- {id: CORE2017, family: CORE, year: 2017, label: CORE 2017, latest: true}
-- {id: CORE2014, family: CORE, year: 2014, label: CORE 2014, latest: true}
-- {id: CORE2013, family: CORE, year: 2013, label: CORE 2013, latest: true}
-- {id: ERA2010, family: ERA, year: 2010, label: ERA 2010, latest: false}
-- {id: Qualis2012, family: Qualis, year: 2012, label: Qualis 2012, latest: false}
-- {id: MSAR2014, family: MSAR, year: 2014, label: MSAR 2014, latest: false}
+#
+# refresh says when pipeline/fetch_rankings.py downloads a table again:
+#   fixed   past tables that never change, downloaded once and then kept
+#   yearly  the current table, checked again only when the kept copy is
+#           older than one year
+# portal is the source name on the CORE portal export. A source without a
+# portal name has no download yet and its CSV is added by hand.
+- {id: ICORE2026, family: CORE, year: 2026, label: ICORE 2026, latest: true, refresh: yearly, portal: ICORE2026}
+- {id: CORE2023, family: CORE, year: 2023, label: CORE 2023, latest: true, refresh: fixed, portal: CORE2023}
+- {id: CORE2021, family: CORE, year: 2021, label: CORE 2021, latest: true, refresh: fixed, portal: CORE2021}
+- {id: CORE2020, family: CORE, year: 2020, label: CORE 2020, latest: true, refresh: fixed, portal: CORE2020}
+- {id: CORE2018, family: CORE, year: 2018, label: CORE 2018, latest: true, refresh: fixed, portal: CORE2018}
+- {id: CORE2017, family: CORE, year: 2017, label: CORE 2017, latest: true, refresh: fixed, portal: CORE2017}
+- {id: CORE2014, family: CORE, year: 2014, label: CORE 2014, latest: true, refresh: fixed, portal: CORE2014}
+- {id: CORE2013, family: CORE, year: 2013, label: CORE 2013, latest: true, refresh: fixed, portal: CORE2013}
+- {id: CORE2008, family: CORE, year: 2008, label: CORE 2008, latest: true, refresh: fixed, portal: CORE2008}
+- {id: ERA2010, family: ERA, year: 2010, label: ERA 2010, latest: false, refresh: fixed, portal: ERA2010}
+- {id: Qualis2012, family: Qualis, year: 2012, label: Qualis 2012, latest: false, refresh: fixed}
+- {id: MSAR2014, family: MSAR, year: 2014, label: MSAR 2014, latest: false, refresh: fixed}

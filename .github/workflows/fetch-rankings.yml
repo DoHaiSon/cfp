@@ -1,0 +1,62 @@
+name: Fetch rankings
+
+# Keeps the conference ranking tables in data/raw/rankings. Past tables
+# (CORE2023 and older, ERA2010) are downloaded once and never again. The
+# current table (ICORE2026) is downloaded again only when the kept copy is more
+# than a year old. The monthly run therefore downloads nothing most of the
+# time. A download that is not complete fails the run and nothing is
+# committed.
+on:
+  schedule:
+    - cron: "41 2 3 * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Sources to download even when not due, separated by spaces (for example ICORE2026)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # The repository uses SHA-256 object ids, which actions/checkout cannot
+      # fetch, so the clone is done with plain git.
+      - name: Check out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r pipeline/requirements.txt
+      - name: Download tables that are due
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          if [ -n "${FORCE:-}" ]; then
+            python -m pipeline.fetch_rankings --force $FORCE | tee fetch.log
+          else
+            python -m pipeline.fetch_rankings | tee fetch.log
+          fi
+          { echo "### Ranking tables"; echo; echo '```'; cat fetch.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/rankings
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "data: ranking tables $(date -u +%F)"
+          git pull --rebase --autostash
+          git push

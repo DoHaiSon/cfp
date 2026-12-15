@@ -1,0 +1,74 @@
+"""Tests of when ranking tables are downloaded and how a download is checked."""
+
+from datetime import datetime, timezone
+
+import pytest
+
+from pipeline import fetch_rankings as fr
+
+NOW = datetime(2026, 12, 15, tzinfo=timezone.utc)
+ROW = '"{n}","Conference {n}","C{n}","{source}","A","No","4006","",""\n'
+
+
+def table(source, count):
+    return "".join(ROW.format(n=n, source=source) for n in range(1, count + 1))
+
+
+def test_fixed_table_is_kept_once_downloaded(tmp_path):
+    source = {"id": "CORE2021", "portal": "CORE2021", "refresh": "fixed"}
+    assert fr.due_reason(source, {}, tmp_path, NOW) == "no kept copy"
+    (tmp_path / "CORE2021.csv").write_text("x")
+    assert fr.due_reason(source, {"CORE2021": {"fetched_at": "2010-01-01T00:00:00Z"}}, tmp_path, NOW) is None
+
+
+def test_current_table_checked_again_after_a_year(tmp_path):
+    source = {"id": "ICORE2026", "portal": "ICORE2026", "refresh": "yearly"}
+    (tmp_path / "ICORE2026.csv").write_text("x")
+    fresh = {"ICORE2026": {"fetched_at": "2026-03-01T00:00:00Z"}}
+    old = {"ICORE2026": {"fetched_at": "2025-11-01T00:00:00Z"}}
+    assert fr.due_reason(source, fresh, tmp_path, NOW) is None
+    assert "days old" in fr.due_reason(source, old, tmp_path, NOW)
+
+
+def test_source_without_download_is_never_due(tmp_path):
+    assert fr.due_reason({"id": "MSAR2014", "refresh": "fixed"}, {}, tmp_path, NOW) is None
+
+
+def test_whole_table_passes():
+    assert fr.check_table(table("ICORE2026", 987), "ICORE2026", 987) == 987
+
+
+@pytest.mark.parametrize("text, expected, previous", [
+    (table("ICORE2026", 50), 987, None),
+    (table("ICORE2026", 50), None, None),
+    (table("CORE2023", 400), None, None),
+    (table("ICORE2026", 400), None, 900),
+    ("<!DOCTYPE html><html>sign in</html>", None, None),
+])
+def test_partial_or_wrong_table_fails(text, expected, previous):
+    with pytest.raises(ValueError):
+        fr.check_table(text, "ICORE2026", expected, previous)
+
+
+def test_failed_download_writes_nothing(tmp_path):
+    source = {"id": "ICORE2026", "portal": "ICORE2026"}
+
+    def get(url):
+        return "Showing 1 to 50 of 987 results" if "Export" not in url else table("ICORE2026", 120)
+
+    with pytest.raises(ValueError):
+        fr.fetch_source(source, {}, tmp_path, get)
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_download_is_kept_with_its_record(tmp_path):
+    source = {"id": "ICORE2026", "portal": "ICORE2026"}
+
+    def get(url):
+        return "Showing 1 to 50 of 987 results" if "Export" not in url else table("ICORE2026", 987)
+
+    manifest = {}
+    record = fr.fetch_source(source, manifest, tmp_path, get)
+    assert record["rows"] == 987 and record["portal_count"] == 987
+    assert (tmp_path / "ICORE2026.csv").exists()
+    assert manifest["ICORE2026"]["sha256"]

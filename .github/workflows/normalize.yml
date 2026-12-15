@@ -6,7 +6,7 @@ name: Normalize data
 # "Data review queue".
 on:
   workflow_run:
-    workflows: ["Fetch EDAS"]
+    workflows: ["Fetch EDAS", "Fetch rankings"]
     types: [completed]
   push:
     branches: [master]

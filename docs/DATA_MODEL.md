@@ -176,3 +176,20 @@ YAML lists in `data/overrides/*.yaml`, applied before every automatic rule:
 - No `predicted` milestones are generated yet.
 - Ranking CSVs in `pipeline/tests/fixtures` are test data only. Real tables go
   in `data/raw/rankings/<id>.csv`.
+
+## Ranking tables
+
+`pipeline/fetch_rankings.py` keeps the tables in `data/raw/rankings/`, with
+`manifest.json` recording for each file when it was downloaded, from where,
+its row count and SHA-256. `refresh` in `data/taxonomy/ranking_sources.yaml`
+decides when a table is downloaded again:
+
+- `fixed`: past tables (CORE2023 and older, ERA2010). Downloaded once, then
+  kept as they are.
+- `yearly`: the current table (ICORE2026). Downloaded again only when the
+  kept copy is more than a year old.
+
+A download is kept only when it is complete: every row belongs to the asked
+source, and the row count equals the count the CORE portal shows. Otherwise
+the run fails and nothing is written. Qualis 2012 and MSAR 2014 are not on
+the CORE portal, so they have no download yet and their CSV is added by hand.
