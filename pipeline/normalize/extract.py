@@ -8,7 +8,7 @@ them, and only needs code here when its records are unusual.
 import re
 
 from . import dates
-from .text import find_year, host_of, normalize_acronym, site_of
+from .text import find_year, host_of, normalize_acronym, site_of, strip_index_tags
 
 MILESTONE_TYPES = (
     "abstract", "submission", "notification", "rebuttal", "camera_ready",
@@ -177,7 +177,8 @@ def split_title(title):
     """
     if not title:
         return None, None
-    title = re.sub(r"\s+", " ", str(title)).strip()
+    # "... (ICTC 2027)--SCI": the indexing tag hides the acronym in brackets.
+    title = strip_index_tags(re.sub(r"\s+", " ", str(title)).strip(), "name")
     match = TITLE_ACRONYM_RE.match(title)
     if match:
         acronym = match.group("acr").strip()
@@ -462,6 +463,9 @@ def extract(raw, source_info):
     record from a listing row alone (``extra.partial``, as WikiCFP and
     EasyChair do for an event page they did not read), whose dates are the
     least sure reading (see :func:`pipeline.normalize.history.confidence`).
+    ``acronym`` and ``name`` are read without the indexing tags of
+    :func:`~pipeline.normalize.text.strip_index_tags`; ``index_tags_removed``
+    holds the raw value of each field that had some.
     """
     source = str(raw.get("source") or "unknown")
     source_id = str(raw.get("source_id") or "")
@@ -475,6 +479,15 @@ def extract(raw, source_info):
         name = title_name if title_acronym else (title_name or title)
     if name and acronym:
         name = re.sub(r"^\s*" + re.escape(str(acronym)) + r"\s*[:\-–]\s*", "", str(name)).strip()
+    # Indexing tags some organisers append ("ICTC--SCI", "... (ICTC 2027)--SCI")
+    # name no other event; the raw record keeps them, and so does
+    # ``index_tags_removed`` for the edition's provenance.
+    raw_acronym, raw_name = acronym, name
+    acronym = strip_index_tags(acronym, "acronym")
+    name = strip_index_tags(name, "name", keep=acronym if isinstance(acronym, str) else None)
+    index_tags_removed = {field: value for field, value, cleaned in (("acronym", raw_acronym, acronym),
+                                                                     ("name", raw_name, name))
+                          if value != cleaned}
     start_raw = first(raw, "start", "start_date", "begin", "from")
     end_raw = first(raw, "end", "end_date", "to", "until")
     field_start = dates.parse_date(start_raw) if start_raw else None
@@ -574,5 +587,6 @@ def extract(raw, source_info):
         "proceedings": proceedings,
         "official": official,
         "listing_only": extra.get("partial") is True,
+        "index_tags_removed": index_tags_removed,
         "raw": raw,
     }
