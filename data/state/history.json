@@ -323,15 +323,6 @@
     ]
   },
   "cbdcom-2026": {
-    "main/notification": [
-      {
-        "detected_at": "2026-12-15T16:31:09Z",
-        "kind": "moved_earlier",
-        "new": "2026-08-16T23:59:59-12:00",
-        "old": "2026-09-02T23:59:59-12:00",
-        "source": "ccfddl"
-      }
-    ],
     "main/submission": [
       {
         "detected_at": "2026-12-15T16:31:09Z",
@@ -1238,16 +1229,16 @@
     "main/submission": [
       {
         "detected_at": "2026-12-15T16:36:44Z",
-        "kind": "source_change",
-        "new": "2026-09-30T23:59:00-12:00",
-        "old": "2026-06-08T23:59:59+08:00",
+        "kind": "moved_earlier",
+        "new": "2026-08-11T23:59:00-12:00",
+        "old": "2026-09-30T23:59:00-12:00",
         "source": "wikicfp"
       },
       {
         "detected_at": "2026-12-15T16:36:44Z",
-        "kind": "moved_earlier",
-        "new": "2026-08-11T23:59:00-12:00",
-        "old": "2026-09-30T23:59:00-12:00",
+        "kind": "source_change",
+        "new": "2026-09-30T23:59:00-12:00",
+        "old": "2026-06-08T23:59:59+08:00",
         "source": "wikicfp"
       }
     ]
@@ -1572,6 +1563,54 @@
         "new": "2027-01-15T23:59:00-12:00",
         "old": "2026-12-30T23:59:00-12:00",
         "source": "official"
+      }
+    ]
+  },
+  "ijcai-2026": {
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T16:31:13Z",
+        "kind": "changed",
+        "new": "2026-04-29T23:59:59-12:00",
+        "old": "2026-03-04T23:59:59-12:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-15T16:31:13Z",
+        "kind": "moved_earlier",
+        "new": "2026-03-04T23:59:59-12:00",
+        "old": "2026-04-29T23:59:59-12:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-15T16:31:13Z",
+        "kind": "changed",
+        "new": "2026-04-29T23:59:59-12:00",
+        "old": "2026-03-04T23:59:59-12:00",
+        "source": "aideadlines"
+      }
+    ],
+    "main/rebuttal": [
+      {
+        "detected_at": "2026-12-15T16:31:13Z",
+        "kind": "extended",
+        "new": "2026-04-10T23:59:59-12:00",
+        "old": "2026-04-07T23:59:59-12:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-15T16:31:13Z",
+        "kind": "moved_earlier",
+        "new": "2026-04-07T00:00:00-12:00",
+        "old": "2026-04-10T23:59:59-12:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-15T16:31:13Z",
+        "kind": "extended",
+        "new": "2026-04-10T23:59:59-12:00",
+        "old": "2026-04-07T00:00:00-12:00",
+        "source": "aideadlines"
       }
     ]
   },
@@ -2088,52 +2127,6 @@
     ]
   },
   "prai-2026": {
-    "main/notification": [
-      {
-        "detected_at": "2026-12-15T16:31:13Z",
-        "kind": "changed",
-        "new": "2026-04-29T23:59:59-12:00",
-        "old": "2026-03-04T23:59:59-12:00",
-        "source": "aideadlines"
-      },
-      {
-        "detected_at": "2026-12-15T16:31:13Z",
-        "kind": "moved_earlier",
-        "new": "2026-03-04T23:59:59-12:00",
-        "old": "2026-04-29T23:59:59-12:00",
-        "source": "aideadlines"
-      },
-      {
-        "detected_at": "2026-12-15T16:31:13Z",
-        "kind": "changed",
-        "new": "2026-04-29T23:59:59-12:00",
-        "old": "2026-03-04T23:59:59-12:00",
-        "source": "aideadlines"
-      }
-    ],
-    "main/rebuttal": [
-      {
-        "detected_at": "2026-12-15T16:31:13Z",
-        "kind": "extended",
-        "new": "2026-04-10T23:59:59-12:00",
-        "old": "2026-04-07T23:59:59-12:00",
-        "source": "aideadlines"
-      },
-      {
-        "detected_at": "2026-12-15T16:31:13Z",
-        "kind": "moved_earlier",
-        "new": "2026-04-07T00:00:00-12:00",
-        "old": "2026-04-10T23:59:59-12:00",
-        "source": "aideadlines"
-      },
-      {
-        "detected_at": "2026-12-15T16:31:13Z",
-        "kind": "extended",
-        "new": "2026-04-10T23:59:59-12:00",
-        "old": "2026-04-07T00:00:00-12:00",
-        "source": "aideadlines"
-      }
-    ],
     "main/submission": [
       {
         "detected_at": "2026-12-15T16:31:09Z",
@@ -2154,17 +2147,6 @@
         "kind": "source_change",
         "new": "2026-07-05T23:59:00-12:00",
         "old": "2026-01-19T23:59:59-12:00",
-        "source": "wikicfp"
-      }
-    ]
-  },
-  "praiei-2027": {
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T16:36:44Z",
-        "kind": "source_change",
-        "new": "2027-03-15T23:59:00-12:00",
-        "old": "2027-01-11T23:59:59-12:00",
         "source": "wikicfp"
       }
     ]
