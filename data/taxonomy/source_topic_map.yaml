@@ -1,7 +1,21 @@
 # Maps a source's own topic label to topic ids from topics.yaml.
 # Labels are compared without case and accents. Add a line when the review
 # queue reports an unmapped source topic.
-"Artificial Intelligence": [artificial-intelligence]
+#
+# A label is mapped either to a list of ids, all of which are assigned, or,
+# when the label is a coarse category that covers several unrelated topics,
+# to {topics, allowed, fallback} as in for_topic_map.yaml: topics are always
+# assigned, allowed ids only when the edition name names them (keyword rules
+# of topics.yaml), and fallback ids only when the name names none of allowed
+# or fallback. "allowed: all" lets the name pick any topic. Use this form for
+# an aggregator category rather than fixing single conferences, so that, for
+# example, ICASSP filed under the CCF "Graphics" (graphics and multimedia)
+# category gets speech and signal processing from its name, not graphics.
+# CCF "AI" covers vision, language and learning venues as well; wikicfp uses the same tag loosely.
+"Artificial Intelligence":
+  allowed: [machine-learning, computer-vision, image-processing, nlp, speech, robotics, data-mining, optimization,
+            information-retrieval]
+  fallback: [artificial-intelligence]
 "Machine Learning": [machine-learning]
 "Computer Vision": [computer-vision]
 "Natural Language Processing": [nlp]
@@ -41,14 +55,27 @@
 "SEC": [security]
 "PRIV": [privacy]
 "CRYPTO": [cryptography]
-"Network System": [networking]
-"Network and System Security": [security]
-"Software Engineering/Operating System/Programming Language Design": [software-engineering, programming-languages]
-"Database/Data Mining/Information Retrieval": [databases, data-mining, information-retrieval]
-"Computing Theory": [theory]
-"Graphics": [graphics]
+"Network System": {topics: [networking], allowed: [wireless, communications, iot, distributed-systems, cloud]}
+"Network and System Security": {allowed: [privacy, cryptography, blockchain, networking], fallback: [security]}
+"Software Engineering/Operating System/Programming Language Design":
+  allowed: [formal-methods, embedded-systems, distributed-systems, cloud]
+  fallback: [software-engineering, programming-languages]
+"Database/Data Mining/Information Retrieval":
+  allowed: [machine-learning]
+  fallback: [databases, data-mining, information-retrieval]
+"Computing Theory":
+  allowed: [algorithms, formal-methods, programming-languages, cryptography, quantum, information-theory, optimization]
+  fallback: [theory]
+# CCF "CG" is computer graphics and multimedia: it also files ICASSP, ICME and ACM MM.
+"Graphics":
+  allowed: [computer-vision, image-processing, speech, signal-processing, hci]
+  fallback: [graphics, multimedia]
 "Computer-Human Interaction": [hci]
-"Computer Architecture/Parallel Programming/Storage Technology": [computer-architecture, distributed-systems]
+"Computer Architecture/Parallel Programming/Storage Technology":
+  allowed: [hpc, vlsi-circuits, embedded-systems, cloud]
+  fallback: [computer-architecture, distributed-systems]
+# CCF "MX": interdisciplinary venues, the name says which topic.
+"Interdiscipline/Mixture/Emerging": {allowed: all}
 "natural-language-processing": [nlp]
 "web-search": [information-retrieval]
 "lifelong-learning": [machine-learning]

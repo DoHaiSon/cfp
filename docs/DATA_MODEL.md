@@ -114,6 +114,12 @@ plan section 3.1: `series_id`, `name`, `kind`, `parent_id`, `country`,
   `event_dates_dropped` (every event date the sources gave was implausible
   for the edition year, so `start` and `end` are `null`) and
   `untrusted_domain`.
+- `topics.value` holds ids from `data/taxonomy/topics.yaml`. `topics.method`
+  says which rule set them, the first that gives a topic in this order:
+  `override` (reviewer), `ranking_for` (Field of Research codes of the
+  ranking row matched to the series), `source_topic` (labels of the sources,
+  through `data/taxonomy/source_topic_map.yaml`), `keyword_rule` (keywords
+  in the name), `inherited` (previous edition of the series) or `none`.
 
 ### `editions/<id>.json`
 
@@ -138,6 +144,8 @@ Loaded when the detail panel opens. Everything in the index entry plus:
   `override`), `lone` (the source gave one date and no end), and
   `rejected`, every implausible reading with its `ref`, dates and `reason`
   (`end_before_start`, `too_long`, `wrong_year`, `unreadable`).
+  `provenance.topics.field_of_research` is `{source, codes}`, the ranking table and FoR codes
+  used for the topics, or `null` when the series has no matched row with codes.
 - `review`: ids of open review queue entries for this edition.
 
 ### `rankings.json` and `topics.json`
@@ -216,6 +224,27 @@ YAML lists in `data/overrides/*.yaml`, applied before every automatic rule:
   (official first, then the newest snapshot). When nothing is plausible, `start` and `end` are `null`,
   the edition gets the `event_dates_dropped` flag and a review queue entry.
   An override's `start`/`end` always wins.
+- Topics come from the ranking tables before the aggregators. CORE and ICORE
+  give each conference one to three ANZSRC Field of Research codes (2020
+  `46xx`/`40xx` in CORE2020 and newer, 2008 `08xx`/`09xx`/`10xx` in older
+  tables and ERA2010). The codes of the matched row in the newest table that
+  has codes are read through `data/taxonomy/for_topic_map.yaml`. A code names a
+  field, not a topic, so it is combined with the other signals rather than
+  replacing them: the topics named by the edition name or by a source label
+  that one of the codes allows are kept; when none is named, the `fallback` of
+  the first code that has one is used; cross-cutting application topics
+  (health, education, ...) named by the name are added. ICASSP (4603, computer
+  vision and multimedia computation) thus gets speech and signal processing,
+  not the graphics of the ccfddl category it is filed under. When the name
+  names topics and no code allows any of them, the codes are not used: the
+  ranking match is then usually another series with the same acronym. The
+  series-to-row match is the one of the ranking join; no other matching is done.
+- Coarse aggregator categories (the CCF categories of ccfddl, such as "Graphics"
+  for graphics and multimedia) map to `{topics, allowed, fallback}` in
+  `source_topic_map.yaml`, read the same way, so the name picks the topic
+  inside the category. Fix a wrong topic by changing the category or code
+  mapping, not with a per-conference override, unless the conference is
+  genuinely unusual.
 - No `predicted` milestones are generated yet.
 - Ranking CSVs in `pipeline/tests/fixtures` are test data only. Real tables go
   in `data/raw/rankings/<id>.csv`.
