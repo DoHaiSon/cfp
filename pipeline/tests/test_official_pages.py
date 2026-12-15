@@ -562,3 +562,21 @@ def test_second_run_on_one_day_keeps_records_it_did_not_read_again(tmp_path):
 def test_first_run_of_a_day_writes_only_its_own_records(tmp_path):
     records = [{"source_id": "lak-2027"}]
     assert official.keep_earlier_records(records, tmp_path / "2026-12-16.jsonl") == records
+
+
+def test_review_round_is_no_submission_cycle(countries):
+    # CRYPTO 2027 has one paper deadline and an early "first round"
+    # notification (reject notice) before the final one.
+    items = [
+        ("Feb 4, 2027", "Mandatory paper registration deadline"),
+        ("Feb 11, 2027", "Submission deadline"),
+        ("Mar 28, 2027", "First round notification"),
+        ("May 7, 2027", "Final notification"),
+        ("Jun 8, 2027", "Final versions due"),
+    ]
+    body = "".join(f"<li>{what}: {when}</li>" for when, what in items)
+    html = f"<html><body><h2>Important Dates</h2><ul>{body}</ul></body></html>"
+    result = official.extract_page(html, "CRYPTO", 2027, None, countries)
+    assert {item["track"] for item in result["milestones"]} == {"main"}
+    assert ("main", "notification", "May 7, 2027") in tracked(result["milestones"])
+    assert [item["at"] for item in result["review_rounds"]] == ["Mar 28, 2027"]

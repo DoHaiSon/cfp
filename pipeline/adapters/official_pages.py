@@ -444,6 +444,36 @@ def milestone_type(label):
     return None
 
 
+def drop_review_rounds(by_type):
+    """Take out "rounds" that are review stages, not submission cycles.
+
+    A page can say "First round notification" for an early reject notice of
+    the one paper deadline (CRYPTO 2027). Such a round has no submission or
+    abstract date of its own while the main track has one, so it is no
+    submission cycle and would show as a track with only a notification.
+
+    Parameters
+    ----------
+    by_type
+        Dict ``(track, type) -> milestone``, changed in place.
+
+    Returns
+    -------
+    The milestones taken out, for the record's ``extra``.
+    """
+    opening = ("abstract", "submission")
+    if not any(("main", kind) in by_type for kind in opening):
+        return []
+    cycles = {track for track, _ in by_type if track.startswith("cycle ")}
+    dropped = []
+    for track in sorted(cycles):
+        if any((track, kind) in by_type for kind in opening):
+            continue
+        for key in [key for key in by_type if key[0] == track]:
+            dropped.append(by_type.pop(key))
+    return dropped
+
+
 def round_track(text):
     """``cycle N`` when the text names a round or cycle, else ``None``."""
     match = ROUND_RE.search(text or "")
@@ -989,6 +1019,7 @@ def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
         result["when"] = (full or when_near)[0]
         result["found"].append("when_title")
     event_start, event_end = date_parser.parse_range(result["when"]) if result["when"] else (None, None)
+    result["review_rounds"] = drop_review_rounds(by_type)
     result["dropped"] = order_tracks(by_type, event_start, event_end)
     order = ("abstract", "submission", "notification", "camera_ready", "registration")
     tracks = sorted({track for track, _ in by_type}, key=lambda name: (name != "main", name))
