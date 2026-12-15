@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-15T20:41:36Z",
+ "data_generated_at": "2026-12-15T20:45:13Z",
  "year": 2026,
- "editions": 2362,
+ "editions": 2357,
  "errors": 0,
  "errors_hidden_or_flagged": 8,
- "warnings": 121,
+ "warnings": 120,
  "max_errors": 0,
  "failed": false,
  "checks": {
@@ -148,8 +148,8 @@
   "milestone_order": {
    "severity": "warning",
    "description": "Milestones of one track in an impossible order",
-   "count": 6,
-   "open": 6,
+   "count": 5,
+   "open": 5,
    "items": [
     {
      "id": "blocksys-2027",
@@ -168,11 +168,6 @@
     },
     {
      "id": "imiss-2027",
-     "track": "main",
-     "problem": "camera-ready before notification"
-    },
-    {
-     "id": "tocs-2024",
      "track": "main",
      "problem": "camera-ready before notification"
     },
