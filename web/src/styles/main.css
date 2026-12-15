@@ -332,7 +332,7 @@ a:hover { text-decoration: underline; }
   stroke-linecap: round;
   pointer-events: none;
 }
-.search-field {
+.search-box .search-field {
   flex: 1;
   min-width: 0;
   padding-left: 34px;
