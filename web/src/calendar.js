@@ -24,6 +24,14 @@ function eventContent(arg) {
   const props = arg.event.extendedProps;
   const body = document.createElement("span");
   body.className = "ev-body";
+  // Deadlines read as a colored dot and text, the event itself as a filled
+  // bar, as timed and all day events do in a calendar app.
+  if (props.type !== "conference" && arg.view.type.startsWith("dayGrid")) {
+    const dot = document.createElement("span");
+    dot.className = "ev-dot";
+    dot.setAttribute("aria-hidden", "true");
+    body.append(dot);
+  }
   if (props.workshop) {
     const tag = document.createElement("span");
     tag.className = "ev-tag";

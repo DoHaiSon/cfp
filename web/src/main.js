@@ -1,26 +1,31 @@
 /**
- * Start the site: load the data, build the views and keep them, the filters
- * and the address bar in step.
+ * Start the site: load the data, build the views and keep them, the filters,
+ * the search and the address bar in step.
  */
 import "./styles/main.css";
 import { createAgenda } from "./agenda.js";
 import { createCalendar } from "./calendar.js";
-import { calendarItems, exportMilestones } from "./calendar_items.js";
+import { calendarItems, exportMilestones, placeText } from "./calendar_items.js";
 import { mainParts, pressedView, shownView } from "./calendar_view.js";
-import { loadAll, rankSources } from "./data.js";
+import { loadAll, loadCatalog, rankSources } from "./data.js";
 import { createDetail, downloadText } from "./detail.js";
 import { toEvents } from "./events.js";
-import { activeFilterCount, applyFilters, defaultFilters, withKnownRankSource } from "./filters.js";
-import { createFilterPanel } from "./filters_ui.js";
+import {
+  UNKNOWN, UNRANKED, activeFilterCount, applyFilters, defaultFilters, rankBucket, rankFamily, rankIn, withKnownRankSource,
+} from "./filters.js";
+import { createFilterBar } from "./filters_ui.js";
 import { sheetRelease } from "./gestures.js";
 import { buildIcs } from "./ics.js";
 import { countryName, t, typeLabels } from "./i18n.js";
-import { createMiniCalendar, createMonthGrid } from "./month_grid.js";
+import { shortName } from "./model.js";
+import { createMiniCalendar, createMonthGrid, formatDayWith } from "./month_grid.js";
 import { eventsByDay, localToday, nextSelection, sameMonth } from "./month_math.js";
+import { createSearch } from "./search_ui.js";
 import { isPhone, saveSidebar, sidebarLayout, storedSidebar } from "./sidebar_state.js";
 import { createTable } from "./table.js";
 import { applyTheme, nextTheme, storedTheme } from "./theme.js";
 import { formatDay } from "./timefmt.js";
+import { daysUntil, jumpTarget, upcomingDeadlines } from "./upcoming.js";
 import { decodeState, encodeState } from "./url_state.js";
 
 const $ = (id) => document.getElementById(id);
@@ -31,29 +36,40 @@ function translatePage() {
   for (const element of document.querySelectorAll("[data-i18n-label]")) {
     element.setAttribute("aria-label", t(element.dataset.i18nLabel));
   }
+  for (const element of document.querySelectorAll("[data-i18n-placeholder]")) {
+    element.setAttribute("placeholder", t(element.dataset.i18nPlaceholder));
+  }
   document.title = `${t("app.title")} · ${t("app.tagline")}`;
 }
 
-/** Wire the theme button. */
+/** Wire the theme buttons: the one in the bar and the one in the drawer. */
 function setupTheme() {
-  const button = $("theme-toggle");
+  const buttons = document.querySelectorAll(".theme-toggle");
   let theme = storedTheme(window.localStorage);
   const show = () => {
-    button.setAttribute("aria-label", t("theme.label", { name: t(`theme.${theme}`) }));
-    button.title = t(`theme.${theme}`);
+    for (const button of buttons) {
+      const text = button.querySelector(".theme-row-text");
+      if (text) text.textContent = t("theme.row", { name: t(`theme.${theme}`) });
+      else {
+        button.setAttribute("aria-label", t("theme.label", { name: t(`theme.${theme}`) }));
+        button.title = t(`theme.${theme}`);
+      }
+    }
   };
   applyTheme(theme, document.documentElement, window.localStorage);
   show();
-  button.addEventListener("click", () => {
-    theme = nextTheme(theme);
-    applyTheme(theme, document.documentElement, window.localStorage);
-    show();
-  });
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      theme = nextTheme(theme);
+      applyTheme(theme, document.documentElement, window.localStorage);
+      show();
+    });
+  }
 }
 
 /**
  * Wire the menu button: it folds the sidebar on wide screens and opens it
- * as a sheet from the left on phones.
+ * as a drawer from the left on phones.
  *
  * Parameters
  * ----------
@@ -62,7 +78,8 @@ function setupTheme() {
  *
  * Returns
  * -------
- * An object with ``apply()``, to call when the window changes size.
+ * An object with ``apply()``, to call when the window changes size, and
+ * ``close()``, which closes the phone drawer.
  */
 function setupSidebar(onResize) {
   const root = document.documentElement;
@@ -75,7 +92,7 @@ function setupSidebar(onResize) {
 
   const apply = () => {
     let layout = sidebarLayout(window.innerWidth, docked, sheetOpen);
-    // A sheet left open on a phone should not come back after a trip
+    // A drawer left open on a phone should not come back after a trip
     // through the wide layout.
     if (mode && layout.mode !== mode && sheetOpen) {
       sheetOpen = false;
@@ -89,9 +106,10 @@ function setupSidebar(onResize) {
     toggle.setAttribute("aria-expanded", String(layout.visible));
   };
 
-  const setSheet = (open) => {
+  const setSheet = (open, focus = true) => {
     sheetOpen = open;
     apply();
+    if (!focus) return;
     if (open) $("sidebar-close").focus();
     else toggle.focus();
   };
@@ -112,42 +130,7 @@ function setupSidebar(onResize) {
     if (event.key === "Escape" && sheetOpen && isPhone(window.innerWidth)) setSheet(false);
   });
   apply();
-  return { apply };
-}
-
-/**
- * Wire the search button of narrow top bars, which opens the search field
- * over the bar.
- *
- * Parameters
- * ----------
- * field
- *     The search input.
- */
-function setupSearch(field) {
-  const bar = $("topbar");
-  const toggle = $("search-toggle");
-  const set = (open) => {
-    bar.classList.toggle("searching", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    if (open) field.focus();
-  };
-  toggle.addEventListener("click", () => set(true));
-  $("search-cancel").addEventListener("click", () => {
-    // As on iOS, Cancel clears the search and closes the field.
-    if (field.value) {
-      field.value = "";
-      field.dispatchEvent(new Event("input"));
-    }
-    set(false);
-    toggle.focus();
-  });
-  field.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && bar.classList.contains("searching")) {
-      set(false);
-      toggle.focus();
-    }
-  });
+  return { apply, close: (focus = false) => sheetOpen && setSheet(false, focus) };
 }
 
 /**
@@ -188,6 +171,57 @@ function setupSheetDrag(panel, close) {
   panel.addEventListener("pointercancel", end);
 }
 
+/**
+ * Draw the upcoming deadlines of the sidebar.
+ *
+ * Parameters
+ * ----------
+ * list
+ *     The ``ol`` that takes the rows.
+ * empty
+ *     The note shown when there is no row.
+ * rows
+ *     Rows from ``upcomingDeadlines``.
+ * onOpen
+ *     Called with an edition and its day when a row is pressed.
+ */
+function drawUpcoming(list, empty, rows, onOpen) {
+  const now = new Date();
+  list.replaceChildren();
+  empty.hidden = rows.length > 0;
+  for (const row of rows) {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `up-row ev-${row.type}`;
+    button.dataset.edition = row.edition.id;
+    const date = document.createElement("span");
+    date.className = "up-date";
+    const month = document.createElement("span");
+    month.className = "up-month";
+    month.textContent = formatDayWith(row.day, { month: "short" });
+    const day = document.createElement("span");
+    day.className = "up-day";
+    day.textContent = String(Number(row.day.slice(8)));
+    date.append(month, day);
+    const text = document.createElement("span");
+    text.className = "up-text";
+    const name = document.createElement("span");
+    name.className = "up-name";
+    name.textContent = shortName(row.edition);
+    const meta = document.createElement("span");
+    meta.className = "up-meta";
+    const left = daysUntil(row.at, now);
+    const when = left === 0 ? t("upcoming.today") : left === 1 ? t("upcoming.tomorrow") : t("upcoming.in_days", { count: left });
+    meta.textContent = `${t(`type.${row.type}`)} · ${when}`;
+    text.append(name, meta);
+    button.append(date, text);
+    button.addEventListener("click", () => onOpen(row.edition, row.day, button));
+    item.append(button);
+    list.append(item);
+  }
+}
+
 async function start() {
   translatePage();
   setupTheme();
@@ -220,10 +254,13 @@ async function start() {
   const labels = typeLabels();
   const editionsById = new Map(data.editions.map((edition) => [edition.id, edition]));
   const topicNames = new Map(data.topics.map((topic) => [topic.id, topic.en]));
+  // Search leaves out journals, test listings and the like, as the calendar
+  // does by default.
+  const searchable = applyFilters(data.editions, defaultFilters(defaultRank), { rankings: data.rankings });
 
   const sourceIds = sources.map((source) => source.id);
-  // A link may name a ranking that is not loaded. The panel cannot show it,
-  // so use the default one, or the panel and the results would disagree.
+  // A link may name a ranking that is not loaded. The bar cannot show it,
+  // so use the default one, or the bar and the results would disagree.
   const readUrl = () => {
     const next = decodeState(window.location.hash, defaultRank);
     return { ...next, filters: withKnownRankSource(next.filters, sourceIds, defaultRank) };
@@ -310,6 +347,25 @@ async function start() {
     drawDays();
   };
 
+  /**
+   * Show an edition: move the calendar to its next date and open it.
+   *
+   * Parameters
+   * ----------
+   * edition
+   *     Edition summary.
+   * day
+   *     Day to show, or empty to use the edition's next date.
+   * from
+   *     Element that gets the focus back when the details close, or null.
+   */
+  const showEdition = (edition, day = "", from = null) => {
+    const target = day || (jumpTarget(edition, new Date()) || {}).day;
+    if (target && !parts().table) pickDay(target);
+    sidebar.close();
+    detail.open(edition.id, from);
+  };
+
   const mini = createMiniCalendar($("mini-cal"), { onPick: pickDay });
   const phoneGrid = createMonthGrid($("phone-grid"), {
     variant: "phone",
@@ -342,6 +398,7 @@ async function start() {
     onDatesChange({ title, date }) {
       $("range-title").textContent = title;
       today = localToday(new Date());
+      $("today-day").textContent = String(Number(today.slice(8)));
       shown = date;
       selected = nextSelection(selected, date, today);
       // A week is kept by the calendar's own day, a month by the day picked
@@ -362,17 +419,61 @@ async function start() {
   }
   const table = createTable($("table-view"), openEdition);
 
-  const panel = createFilterPanel($("filters"), {
+  const filterBar = createFilterBar($("filterbar"), $("filter-popover"), {
     editions: data.editions,
     topics: data.topics,
     rankSources: sources,
-    searchSlot: $("search-box"),
+    rankings: data.rankings,
   }, (filters) => {
     page = { ...page, filters };
     refresh();
   });
-  $("search-box").insertBefore(panel.search, $("search-cancel"));
-  setupSearch(panel.search);
+
+  /** Rank to show beside an edition: the chosen table, else the latest. */
+  const rankText = (edition) => {
+    const source = page.filters.rankSource;
+    let rank = rankIn(edition, source, data.rankings);
+    let family = rankFamily(source, data.rankings);
+    if (!rank && edition.rank_latest && edition.rank_latest.match !== "none") {
+      rank = edition.rank_latest.rank;
+      family = rankFamily(edition.rank_latest.source, data.rankings);
+    }
+    const bucket = rankBucket(rank, family);
+    return bucket === UNKNOWN || bucket === UNRANKED ? null : bucket;
+  };
+
+  const searchBox = createSearch({
+    box: $("search-box"),
+    input: $("search-input"),
+    panel: $("search-panel"),
+    clear: $("search-clear"),
+    cancel: $("search-cancel"),
+    toggle: $("search-toggle"),
+  }, {
+    editions: () => searchable,
+    loadCatalog: () => loadCatalog(),
+    rankOf: rankText,
+    placeOf: (edition) => placeText(edition, countryName),
+    sourceLabel: (id) => filterBar.sourceLabel(id),
+    countFor: (query) => applyFilters(data.editions, { ...page.filters, q: query }, context()).length,
+    currentQuery: () => page.filters.q,
+    onApply(query) {
+      page = { ...page, filters: { ...page.filters, q: query } };
+      filterBar.sync(page.filters);
+      refresh();
+    },
+    onChoose(edition) {
+      // A choice shows that conference, so a text filter from before goes.
+      if (page.filters.q) {
+        page = { ...page, filters: { ...page.filters, q: "" } };
+        filterBar.sync(page.filters);
+        refresh();
+      }
+      showEdition(edition);
+    },
+  });
+
+  const viewButtons = document.querySelectorAll("#view-switch [data-view], #drawer-views [data-view]");
 
   function showView() {
     const where = parts();
@@ -381,8 +482,9 @@ async function start() {
     $("table-view").hidden = !where.table;
     for (const id of ["nav-prev", "nav-today", "nav-next"]) $(id).disabled = where.table;
     $("range-title").hidden = where.table;
+    document.body.dataset.view = shownView(page.view, window.innerWidth);
     const pressed = pressedView(page.view, window.innerWidth);
-    for (const button of $("view-switch").querySelectorAll("button")) {
+    for (const button of viewButtons) {
       button.setAttribute("aria-pressed", String(button.dataset.view === pressed));
     }
     if (!where.table) calendar.setView(page.view);
@@ -396,25 +498,23 @@ async function start() {
     calendar.setEvents(events);
     if (page.view === "table") table.render(filtered, context());
     drawDays();
+    drawUpcoming($("upcoming-list"), $("upcoming-empty"), upcomingDeadlines(filtered, new Date(), 6), showEdition);
     const count = filtered.length;
     $("result-count").textContent = count === 1 ? t("filter.results_one") : t("filter.results", { count: count.toLocaleString() });
-    const active = activeFilterCount(page.filters);
-    $("clear-filters").hidden = active === 0;
-    const badge = $("filter-count");
-    badge.hidden = active === 0;
-    badge.textContent = String(active);
-    $("search-toggle").classList.toggle("has-query", Boolean(page.filters.q && page.filters.q.trim()));
+    $("clear-filters").hidden = activeFilterCount(page.filters) === 0;
     $("export-ics").disabled = count === 0;
+    searchBox.sync(page.filters.q);
     writeUrl();
   }
 
-  $("view-switch").addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-view]");
-    if (!button) return;
-    page = { ...page, view: button.dataset.view };
-    showView();
-    refresh();
-  });
+  for (const button of viewButtons) {
+    button.addEventListener("click", () => {
+      page = { ...page, view: button.dataset.view };
+      showView();
+      refresh();
+      if (button.closest("#drawer-views")) sidebar.close();
+    });
+  }
   $("nav-prev").addEventListener("click", () => calendar.prev());
   $("nav-next").addEventListener("click", () => calendar.next());
   $("nav-today").addEventListener("click", () => {
@@ -427,7 +527,7 @@ async function start() {
   });
   $("clear-filters").addEventListener("click", () => {
     page = { ...page, filters: defaultFilters(defaultRank) };
-    panel.sync(page.filters);
+    filterBar.sync(page.filters);
     refresh();
     // The button hides itself, so give focus to the next control.
     const next = $("export-ics");
@@ -440,6 +540,16 @@ async function start() {
       items.push(...calendarItems(edition, milestones, { labels, siteUrl: window.location.href, countryName }));
     }
     if (items.length) downloadText(buildIcs(items, { name: t("app.title") }), "cfp-tracker.ics");
+  });
+
+  // "/" focuses the search, as in many web apps.
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.target;
+    if (target.closest && target.closest("input, select, textarea, [contenteditable]")) return;
+    event.preventDefault();
+    if (isPhone(window.innerWidth)) $("search-toggle").click();
+    else $("search-input").focus();
   });
 
   let resizeTimer = null;
@@ -457,7 +567,7 @@ async function start() {
     const next = readUrl();
     const viewChanged = next.view !== page.view;
     page = { ...next, date: next.date || page.date };
-    panel.sync(page.filters);
+    filterBar.sync(page.filters);
     if (next.date) {
       selected = next.date;
       calendar.gotoDate(next.date);
@@ -468,7 +578,7 @@ async function start() {
     if (!next.edition && detail.isOpen()) detail.close();
   });
 
-  panel.sync(page.filters);
+  filterBar.sync(page.filters);
   showView();
   refresh();
   if (page.edition) detail.open(page.edition);
