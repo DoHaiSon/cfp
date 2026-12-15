@@ -3,13 +3,14 @@
 import json
 import re
 import shutil
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
 
 from . import country as country_mod
 from . import dedupe, event_dates, history, overrides as overrides_mod, ranking, review
+from .dates import to_utc
 from .extract import extract
 from .flags import compute_flags, edition_base_year, is_placeholder
 from .text import fold, host_of, is_shared_host, normalize_acronym
@@ -302,6 +303,84 @@ def merge_track_spellings(grouped):
     return merged
 
 
+COMMITMENT_MATCH = timedelta(days=1)
+
+
+def retype_commitments(grouped, cluster):
+    """Move submission dates that are an edition's commitment deadline to ``other``.
+
+    A conference that takes papers reviewed in ACL Rolling Review (EMNLP,
+    NAACL, ACL, EACL) opens its own OpenReview submission form only for the
+    commitment of reviewed papers, so OpenReview gives the commitment
+    deadline as the venue's submission deadline, weeks after the ARR paper
+    deadline that the aggregators give. Being official, it would replace
+    their date. A submission date of any source is read as the commitment
+    deadline when it lies within ``COMMITMENT_MATCH`` of a date that a
+    source of the same edition labels as a commitment deadline
+    (``commitment_dates`` of the candidates, see
+    :func:`~pipeline.normalize.extract.is_commitment`) and some source gives
+    an earlier submission date for the edition, so that the edition keeps a
+    paper deadline. The date is not dropped: it stays a milestone of type
+    ``other`` and the move is recorded.
+
+    Parameters
+    ----------
+    grouped
+        Dict from ``(track, type)`` to observations, from
+        :func:`merge_track_spellings`.
+    cluster
+        Candidate records of the edition.
+
+    Returns
+    -------
+    ``(grouped, retyped)``. ``grouped`` is a new mapping with the moved
+    observations under ``(track, "other")``. ``retyped`` lists each moved
+    date once per track with ``track``, ``type`` (``submission``),
+    ``new_type`` (``other``), ``at``, ``reason`` (``commitment_deadline``),
+    ``refs``, ``sources`` and ``matched`` (the refs whose label names the
+    commitment deadline).
+    """
+    commitments = [(to_utc(at), candidate["ref"]) for candidate in cluster
+                   for at in candidate.get("commitment_dates") or []]
+    commitments = [(moment, ref) for moment, ref in commitments if moment]
+    if not commitments:
+        return grouped, []
+
+    def matching(moment):
+        return sorted({ref for other, ref in commitments if moment and abs(other - moment) <= COMMITMENT_MATCH})
+
+    papers = [to_utc(item["at"]) for (_, milestone_type), items in grouped.items() if milestone_type == "submission"
+              for item in items if item["at"]]
+    papers = [moment for moment in papers if moment and not matching(moment)]
+    result = {key: list(items) for key, items in grouped.items()}
+    retyped = {}
+    for (track, milestone_type), items in grouped.items():
+        if milestone_type != "submission":
+            continue
+        for item in items:
+            moment = to_utc(item["at"]) if item["at"] else None
+            refs = matching(moment)
+            if not refs or not any(paper < moment - COMMITMENT_MATCH for paper in papers):
+                continue
+            result[(track, milestone_type)].remove(item)
+            result.setdefault((track, "other"), []).append(dict(item, raw_type="Commitment deadline"))
+            entry = retyped.setdefault((track, item["at"]), {
+                "track": track, "type": "submission", "new_type": "other", "at": item["at"],
+                "reason": "commitment_deadline", "refs": [], "sources": [], "matched": refs})
+            if item["ref"] not in entry["refs"]:
+                entry["refs"].append(item["ref"])
+            if item["source"] not in entry["sources"]:
+                entry["sources"].append(item["source"])
+    result = {key: items for key, items in result.items() if items}
+    for items in result.values():
+        items.sort(key=lambda item: (item["observed_at"], not item["official"], item["ref"]))
+    entries = sorted(retyped.values(), key=lambda entry: (entry["track"], entry["at"]))
+    for entry in entries:
+        entry["refs"].sort()
+        entry["sources"].sort()
+    return result, entries
+
+
 def drop_placeholders(items, base_year):
     """Split milestone observations into real dates and placeholders.
 
@@ -497,6 +576,10 @@ def run(root, generated_at=None, geonames=None, write=True):
     new_state = {}
     for edition in editions:
         grouped = merge_track_spellings(history.observations(edition["cluster"]))
+        grouped, retyped = retype_commitments(grouped, edition["cluster"])
+        # A stored change to or from a date now read as the commitment
+        # deadline was never a change of the paper deadline.
+        retyped_at = {(entry["track"], to_utc(entry["at"])) for entry in retyped}
         stored = state.get(edition["id"], {})
         tracks = {}
         all_milestones = []
@@ -511,6 +594,9 @@ def run(root, generated_at=None, geonames=None, write=True):
             stored_changes = [change for change in stored.get(key) or []
                               if not any(is_placeholder(change.get(side), base_year, change.get("detected_at"))
                                          for side in ("old", "new"))
+                              and not (milestone_type == "submission"
+                                       and any((track, to_utc(change.get(side))) in retyped_at
+                                               for side in ("old", "new")))
                               and not history.read_together(change, live, milestone_type)]
             if not items:
                 if stored_changes:
@@ -543,6 +629,7 @@ def run(root, generated_at=None, geonames=None, write=True):
             milestones.sort(key=lambda item: (item["at"] or "9999", order.get(item["type"], 99)))
         edition["tracks"] = tracks
         edition["milestones_dropped"] = dropped
+        edition["milestones_retyped"] = retyped
         main = "main" if "main" in tracks else (sorted(tracks)[0] if tracks else None)
         edition["main_track"] = main
         flags = compute_flags(edition, all_milestones, blocked, flag_rules.get("test_patterns", []))
@@ -753,6 +840,7 @@ def run(root, generated_at=None, geonames=None, write=True):
                            "field_of_research": edition["topics_for"]},
                 "dates": edition["dates_provenance"],
                 "milestones_dropped": edition["milestones_dropped"],
+                "milestones_retyped": edition["milestones_retyped"],
             },
             "review": open_items,
             "topic_labels": {topic: topic_by_id[topic]["en"] for topic in edition["topics"]["value"] if topic in topic_by_id},

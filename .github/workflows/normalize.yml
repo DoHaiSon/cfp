@@ -120,6 +120,17 @@ jobs:
           if [ -f .github/workflows/build-site.yml ]; then
             gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/build-site.yml/dispatches" -f ref="${{ github.event.repository.default_branch }}"
           fi
+      # A push made with GITHUB_TOKEN does not fire workflow_run, so the
+      # coverage check would not follow this run by itself and its report
+      # would go stale until its daily schedule.
+      - name: Start the coverage check
+        if: env.CHANGED == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f .github/workflows/check-coverage.yml ]; then
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/check-coverage.yml/dispatches" -f ref="${{ github.event.repository.default_branch }}"
+          fi
       - name: Fail on audit errors
         if: steps.audit.outcome == 'failure'
         run: |
