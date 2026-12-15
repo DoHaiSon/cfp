@@ -132,8 +132,9 @@ test("an empty field shows the next deadlines", async ({ page }) => {
 });
 
 test("Enter on the text filters the calendar, and the chip removes it", async ({ page }) => {
-  // December 2026 holds ICASSP and other conferences.
-  await openSite(page, "date=2026-12-01");
+  // December 2026 holds the notification and camera ready dates of ICASSP,
+  // drawn once all milestones are on, and deadlines of other conferences.
+  await openSite(page, "date=2026-12-01&milestones=all");
   await expect(eventsOf(page, "globecom-2027").first()).toBeAttached();
   const search = searchField(page);
   await search.fill("ICASSP");
@@ -154,7 +155,7 @@ test("Enter on the text filters the calendar, and the chip removes it", async ({
 });
 
 test("a query in the URL fills the field and filters the calendar", async ({ page }) => {
-  await openSite(page, "q=ICASSP&date=2026-12-01");
+  await openSite(page, "q=ICASSP&date=2026-12-01&milestones=all");
   await expect(searchField(page)).toHaveValue("ICASSP");
   await expect(page.getByRole("button", { name: "Remove search for ICASSP" })).toBeVisible();
   await expect(eventsOf(page, "icassp-2027").first()).toBeAttached();
@@ -170,7 +171,8 @@ test("a topic in the URL restores that filter", async ({ page }) => {
   const chip = chips.getByRole("button", { name: /^Topic/ });
   await expect(chip).toContainText(SAMPLE_TOPIC.name);
   await expect(page.getByRole("button", { name: "Remove Topic filter" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Filters, 1 on" })).toBeVisible();
+  // "Ranked only" is on by default, so two filters are on.
+  await expect(page.getByRole("button", { name: "Filters, 2 on" })).toBeVisible();
 
   // The chip opens the panel at its filter, and Escape gives the focus back.
   await chip.click();
@@ -181,21 +183,25 @@ test("a topic in the URL restores that filter", async ({ page }) => {
   await expect(dialog).toBeHidden();
   await expect(chip).toBeFocused();
 
+  // Clear all turns every filter off, "Ranked only" included.
   await page.locator("#clear-filters").click();
   await expect(page).not.toHaveURL(/topic=/);
+  await expect(page).toHaveURL(/ranked=0/);
   await expect(page.getByRole("button", { name: "Remove Topic filter" })).toBeHidden();
   await expect(page.locator("#active-filters")).toBeHidden();
   await expect(filterButton(page)).toHaveAccessibleName("Filters");
 });
 
-test("the filter panel has only rank, topic, country and the open switch", async ({ page }) => {
+test("the filter panel has the three switches, rank, topic and country", async ({ page }) => {
   await openSite(page, `date=${SAMPLE_MONTH}`);
   const button = filterButton(page);
-  await expect(button).toHaveAccessibleName("Filters");
+  await expect(button).toHaveAccessibleName("Filters, 1 on");
   await button.click();
   await expect(button).toHaveAttribute("aria-expanded", "true");
   const dialog = page.getByRole("dialog", { name: "Filters" });
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("switch", { name: "Show unranked conferences" })).not.toBeChecked();
+  await expect(dialog.getByRole("switch", { name: "Show all milestones" })).not.toBeChecked();
   await expect(dialog.getByRole("switch", { name: "Still accepting papers" })).toBeVisible();
   await expect(dialog.getByRole("combobox", { name: "Ranking table" })).toBeVisible();
   await expect(dialog.getByRole("group", { name: "Topic" })).toBeAttached();
@@ -215,18 +221,77 @@ test("the rank buttons list the ranks of the chosen table and filter the calenda
   for (const rank of ["A\\*", "A", "B", "C"]) {
     await expect(dialog.getByRole("button", { name: new RegExp(`^${rank},`) })).toBeVisible();
   }
-  const top = dialog.getByRole("button", { name: /^A\*,/ });
+  const top = dialog.getByRole("button", { name: /^A,/ });
   await top.click();
   await expect(top).toHaveAttribute("aria-pressed", "true");
   await expect(page).toHaveURL(/rank=/);
-  // GLOBECOM is rank B, CCS is A*.
+  // GLOBECOM is rank B, INFOCOM is A.
   await expect(eventsOf(page, "globecom-2027")).toHaveCount(0);
-  await expect(eventsOf(page, "ccs-2027").first()).toBeAttached();
+  await expect(eventsOf(page, "infocom-2027").first()).toBeAttached();
 
   await dialog.getByRole("button", { name: "Done" }).click();
   await expect(dialog).toBeHidden();
-  await expect(page.getByRole("group", { name: "Active filters" })).toContainText("Rank: A*");
+  await expect(page.getByRole("group", { name: "Active filters" })).toContainText("Rank: A");
   await page.getByRole("button", { name: "Remove Rank filter" }).click();
   await expect(eventsOf(page, "globecom-2027").first()).toBeAttached();
   await expect(page).not.toHaveURL(/rank=/);
+});
+
+test("only ranked conferences show by default, and the chip brings the others back", async ({ page }) => {
+  // The symposium on March 1 and 2 has no rank in any table.
+  await openSite(page, `date=${SAMPLE_MONTH}`);
+  await expect(eventsOf(page, "infocom-2027").first()).toBeAttached();
+  await expect(eventsOf(page, "unknown-place-2027")).toHaveCount(0);
+  const chips = page.getByRole("group", { name: "Active filters" });
+  await expect(chips.getByRole("button", { name: "Ranked only", exact: true })).toBeVisible();
+  // One chip has its own cross, so there is no Clear all.
+  await expect(page.locator("#clear-filters")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Remove Ranked only filter" }).click();
+  await expect(page).toHaveURL(/ranked=0/);
+  await expect(eventsOf(page, "unknown-place-2027").first()).toBeAttached();
+  await expect(page.locator("#active-filters")).toBeHidden();
+  await expect(filterButton(page)).toHaveAccessibleName("Filters");
+
+  // The switch in the panel turns it back on.
+  await filterButton(page).click();
+  const dialog = page.getByRole("dialog", { name: "Filters" });
+  const unranked = dialog.getByRole("switch", { name: "Show unranked conferences" });
+  await expect(unranked).toBeChecked();
+  await unranked.uncheck();
+  await expect(page).not.toHaveURL(/ranked=/);
+  await expect(eventsOf(page, "unknown-place-2027")).toHaveCount(0);
+});
+
+test("only deadlines and event days show until all milestones are on", async ({ page }) => {
+  await openSite(page, `date=${SAMPLE_MONTH}`);
+  const calendar = page.locator("#calendar");
+  await expect(calendar.locator(".ev-submission").first()).toBeAttached();
+  await expect(calendar.locator(".ev-notification, .ev-camera_ready, .ev-registration, .ev-rebuttal")).toHaveCount(0);
+
+  await filterButton(page).click();
+  const dialog = page.getByRole("dialog", { name: "Filters" });
+  await dialog.getByRole("switch", { name: "Show all milestones" }).check();
+  await expect(page).toHaveURL(/milestones=all/);
+  // WCNC has its camera ready date in March.
+  await expect(calendar.locator(".ev-camera_ready").first()).toBeAttached();
+  await dialog.getByRole("button", { name: "Done" }).click();
+  await expect(page.getByRole("group", { name: "Active filters" }).getByRole("button", { name: "All milestones", exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: "Remove All milestones filter" }).click();
+  await expect(page).not.toHaveURL(/milestones=/);
+  await expect(calendar.locator(".ev-camera_ready")).toHaveCount(0);
+});
+
+test("search finds an unranked conference and opens it though the calendar hides it", async ({ page }) => {
+  await openSite(page, `date=${SAMPLE_MONTH}`);
+  await searchField(page).fill("unknown location");
+  const row = conferenceRows(page).first();
+  await expect(row).toContainText("UNK");
+  await row.click();
+  const detail = page.locator("#detail");
+  await expect(detail).toBeVisible();
+  await expect(detail.locator("#detail-title")).toContainText("UNK");
+  await expect(page).toHaveURL(/edition=unknown-place-2027/);
+  await expect(eventsOf(page, "unknown-place-2027")).toHaveCount(0);
 });

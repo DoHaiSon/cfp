@@ -66,6 +66,25 @@ export function eventTitle(edition, type, labels, track = "main") {
 }
 
 /**
+ * Place of a type in the list of a day: the deadlines a researcher plans
+ * around come first, then the event days, then the other dates.
+ *
+ * Parameters
+ * ----------
+ * type
+ *     Milestone type, or ``conference``.
+ *
+ * Returns
+ * -------
+ * A small number, lower first.
+ */
+export function typeOrder(type) {
+  if (type === "submission" || type === "abstract") return 0;
+  if (type === "conference") return 1;
+  return 2;
+}
+
+/**
  * Calendar events for a list of editions.
  *
  * Each milestone becomes an all day event on the viewer's local day of its
@@ -91,7 +110,7 @@ export function toEvents(editions, options) {
   const events = [];
   for (const edition of editions) {
     const workshop = isWorkshop(edition);
-    const base = { editionId: edition.id, workshop };
+    const base = { editionId: edition.id, workshop, name: shortName(edition) };
     if (edition.start && show("conference")) {
       const end = edition.end && edition.end >= edition.start ? edition.end : edition.start;
       events.push({
@@ -101,7 +120,10 @@ export function toEvents(editions, options) {
         end: nextDay(end),
         allDay: true,
         classNames: ["ev", "ev-conference", workshop ? "ev-workshop" : "ev-main"],
-        extendedProps: { ...base, type: "conference", status: "confirmed", extended: 0, track: "main" },
+        extendedProps: {
+          ...base, type: "conference", label: labels.conference || "conference", order: typeOrder("conference"),
+          status: "confirmed", extended: 0, track: "main",
+        },
       });
     }
     for (const milestone of milestonesOf(edition)) {
@@ -120,7 +142,10 @@ export function toEvents(editions, options) {
         start: day,
         allDay: true,
         classNames,
-        extendedProps: { ...base, type, status, extended, track: milestone.track || "main", at: milestone.at },
+        extendedProps: {
+          ...base, type, label: labels[type] || type, order: typeOrder(type),
+          status, extended, track: milestone.track || "main", at: milestone.at,
+        },
       });
     }
   }

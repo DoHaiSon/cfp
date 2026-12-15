@@ -35,12 +35,18 @@ function escape(text) {
 /**
  * HTML of the legend of the colors.
  *
+ * Parameters
+ * ----------
+ * shown
+ *     Milestone types drawn, empty for all.
+ *
  * Returns
  * -------
- * The list of the deadline types and the conference band.
+ * The list of the deadline types drawn and the conference band.
  */
-function legendHtml() {
-  const types = DOT_ORDER.filter((type) => !["rebuttal", "registration"].includes(type));
+function legendHtml(shown = []) {
+  const drawn = (type) => !shown.length || shown.includes(type);
+  const types = DOT_ORDER.filter((type) => !["rebuttal", "registration"].includes(type) && drawn(type));
   const items = types.map((type) => `<li><i class="yd-dot" style="--ev:var(--c-${type})"></i>${escape(t(`type.${type}`))}</li>`);
   items.push(`<li><i class="yl-band"></i>${escape(t("year.conference_days"))}</li>`);
   return `<ul class="year-legend" aria-label="${escape(t("year.legend"))}">${items.join("")}</ul>`;
@@ -62,8 +68,8 @@ function legendHtml() {
  * Returns
  * -------
  * An object with ``render(state)``, where state has ``shown`` (a day of
- * the year to draw), ``today`` and ``byDay``, ``focus(day)`` and
- * ``cell(day)``.
+ * the year to draw), ``today``, ``byDay`` and ``types`` (milestone types
+ * drawn, for the legend), ``focus(day)`` and ``cell(day)``.
  */
 export function createYearView(container, options) {
   let focusDay = "";
@@ -83,7 +89,7 @@ export function createYearView(container, options) {
     const weekdays = monthMatrix(months[0], { firstDay: FIRST_DAY, weeks: 1 })[0]
       .map(({ day }) => `<th scope="col" aria-label="${escape(formatDayWith(day, { weekday: "long" }))}"><span aria-hidden="true">${escape(formatDayWith(day, { weekday: "narrow" }))}</span></th>`)
       .join("");
-    const parts = [legendHtml(), '<div class="year-grid">'];
+    const parts = [legendHtml(state.types || []), '<div class="year-grid">'];
     for (const month of months) {
       const titleId = `ym-${month.slice(0, 7)}`;
       const name = formatDayWith(month, { month: "long" });

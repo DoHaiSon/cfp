@@ -61,13 +61,14 @@ test.describe("phone", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
   test("shows the month grid with the agenda of the selected day", async ({ page }) => {
-    await openSite(page, `date=${SAMPLE_MONTH}`);
+    // INFOCOM is held on March 5.
+    await openSite(page, "date=2027-03-05");
     await expect(page.locator("#phone-grid [role=grid]")).toBeVisible();
     await expect(page.locator("#calendar")).toBeHidden();
     const grid = page.locator("#phone-grid");
-    await expect(grid.locator('[data-day="2027-03-01"]')).toHaveAttribute("aria-selected", "true");
+    await expect(grid.locator('[data-day="2027-03-05"]')).toHaveAttribute("aria-selected", "true");
     await expect(grid.locator(".mg-bar").first()).toBeVisible();
-    await expect(page.locator("#agenda-title")).toHaveText("Monday, March 1");
+    await expect(page.locator("#agenda-title")).toHaveText("Friday, March 5");
     await expect(page.locator("#agenda .agenda-row").first()).toBeVisible();
     expect(await scrollsSideways(page)).toBe(false);
   });
@@ -178,7 +179,7 @@ test.describe("phone", () => {
     await dialog.getByRole("button", { name: "Done" }).click();
     await expect(dialog).toBeHidden();
     await expect(page.getByRole("group", { name: "Active filters" })).toContainText("Signal processing");
-    await expect(page.getByRole("button", { name: "Filters, 1 on" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Filters, 2 on" })).toBeVisible();
     expect(await scrollsSideways(page)).toBe(false);
   });
 

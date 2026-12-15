@@ -85,14 +85,21 @@ describe("rankValues", () => {
 describe("filter chips", () => {
   const labelOf = (key, value) => `${key}:${value}`;
 
-  it("offers only the switch, rank, topic and country", () => {
-    expect(FILTER_CHIPS.map((chip) => chip.id)).toEqual(["open", "rank", "topic", "country"]);
+  it("offers the three switches, rank, topic and country", () => {
+    expect(FILTER_CHIPS.map((chip) => chip.id)).toEqual(["ranked", "milestones", "open", "rank", "topic", "country"]);
   });
 
   it("names the chip alone when nothing is chosen", () => {
     expect(chipSummary("topic", defaultFilters("ICORE2026"), labelOf)).toEqual({ label: "Topic", active: false, count: 0 });
     expect(chipSummary("open", defaultFilters("ICORE2026"), labelOf).active).toBe(false);
-    expect(activeChips(defaultFilters("ICORE2026"))).toEqual([]);
+    expect(chipSummary("milestones", defaultFilters("ICORE2026"), labelOf).active).toBe(false);
+  });
+
+  it("shows Ranked only by default, as the only chip", () => {
+    expect(activeChips(defaultFilters("ICORE2026"))).toEqual(["ranked"]);
+    expect(chipSummary("ranked", defaultFilters("ICORE2026"), labelOf)).toEqual({ label: "Ranked only", active: true, count: 1 });
+    expect(activeChips({ ...defaultFilters("ICORE2026"), rankedOnly: false })).toEqual([]);
+    expect(chipSummary("milestones", { ...defaultFilters(null), allMilestones: true }, labelOf).label).toBe("All milestones");
   });
 
   it("lists up to two values, then counts them", () => {
@@ -108,7 +115,7 @@ describe("filter chips", () => {
 
   it("lists the filters that are on, without the search text", () => {
     const state = { ...defaultFilters("ICORE2026"), q: "icassp", topics: ["ml"], open: true };
-    expect(activeChips(state)).toEqual(["open", "topic"]);
+    expect(activeChips(state)).toEqual(["ranked", "open", "topic"]);
   });
 
   it("clears one filter or all and keeps the ranking table", () => {
@@ -116,7 +123,12 @@ describe("filter chips", () => {
     expect(clearChip("rank", state)).toEqual({ ...state, ranks: [] });
     expect(clearChip("open", state)).toEqual({ ...state, open: false });
     expect(clearChip("nope", state)).toBe(state);
-    expect(clearAll(state)).toEqual(defaultFilters("Qualis2012"));
+    // "Ranked only" is on by default, so removing its chip turns it off.
+    expect(clearChip("ranked", state)).toEqual({ ...state, rankedOnly: false });
+    expect(clearChip("milestones", { ...state, allMilestones: true })).toEqual(state);
+    // Clear all leaves no chip, "Ranked only" included.
+    expect(clearAll(state)).toEqual({ ...defaultFilters("Qualis2012"), rankedOnly: false });
+    expect(activeChips(clearAll(state))).toEqual([]);
   });
 });
 
@@ -130,6 +142,9 @@ describe("upcoming dates", () => {
     // Past everything: the conference itself.
     expect(jumpTarget(item, new Date("2028-01-01T00:00:00Z"))).toEqual({ day: "2027-06-01", type: "conference" });
     expect(jumpTarget(edition({ start: null, end: null, milestones: [] }), new Date())).toBeNull();
+    // Only the dates drawn on the calendar, when the edition has some.
+    expect(jumpTarget(item, new Date("2027-02-10T00:00:00Z"), ["submission", "conference"])).toEqual({ day: "2027-06-01", type: "conference" });
+    expect(jumpTarget(item, new Date("2027-02-10T00:00:00Z"), ["abstract"]).type).toBe("notification");
   });
 
   it("sums up the dates of an edition", () => {

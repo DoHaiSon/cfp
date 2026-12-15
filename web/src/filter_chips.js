@@ -8,11 +8,16 @@ import { t } from "./i18n.js";
 
 /** Filters in the order of the filter panel, with the keys each one sets. */
 export const FILTER_CHIPS = [
+  { id: "ranked", keys: ["rankedOnly"] },
+  { id: "milestones", keys: ["allMilestones"] },
   { id: "open", keys: ["open"] },
   { id: "rank", keys: ["ranks"] },
   { id: "topic", keys: ["topics"] },
   { id: "country", keys: ["countries"] },
 ];
+
+/** Filters that are one switch, whose chip reads as its own short name. */
+const SWITCHES = { ranked: "rankedOnly", milestones: "allMilestones", open: "open" };
 
 /**
  * Values a filter has chosen, as short labels.
@@ -33,7 +38,7 @@ export const FILTER_CHIPS = [
 export function chipValues(id, state, labelOf = (key, value) => value) {
   const chip = FILTER_CHIPS.find((item) => item.id === id);
   if (!chip) return [];
-  if (id === "open") return state.open ? [t("chip.open")] : [];
+  if (SWITCHES[id]) return state[SWITCHES[id]] ? [t(`chip.${id}`)] : [];
   const values = [];
   for (const key of chip.keys) for (const value of state[key] || []) values.push(labelOf(key, value));
   return values;
@@ -55,13 +60,13 @@ export function chipValues(id, state, labelOf = (key, value) => value) {
  * -------
  * ``{ label, active, count }``. The label is the filter name alone when
  * nothing is chosen, "Rank: A*, A" for one or two values and
- * "Country · 3" for more. The switch reads as its own short name.
+ * "Country · 3" for more. A switch reads as its own short name.
  */
 export function chipSummary(id, state, labelOf) {
   const name = t(`chip.${id}`);
   const values = chipValues(id, state, labelOf);
   if (!values.length) return { label: name, active: false, count: 0 };
-  if (id === "open") return { label: values[0], active: true, count: 1 };
+  if (SWITCHES[id]) return { label: values[0], active: true, count: 1 };
   const label = values.length <= 2 ? `${name}: ${values.join(", ")}` : `${name} · ${values.length}`;
   return { label, active: true, count: values.length };
 }
@@ -94,14 +99,17 @@ export function activeChips(state) {
  *
  * Returns
  * -------
- * A new state. The ranking table is kept.
+ * A new state. The ranking table is kept. A switch is turned off, the
+ * "ranked only" one included, which is on by default.
  */
 export function clearChip(id, state) {
   const chip = FILTER_CHIPS.find((item) => item.id === id);
   if (!chip) return state;
   const defaults = defaultFilters(state.rankSource);
   const next = { ...state };
-  for (const key of chip.keys) next[key] = Array.isArray(defaults[key]) ? [] : defaults[key];
+  for (const key of chip.keys) {
+    next[key] = Array.isArray(defaults[key]) ? [] : typeof defaults[key] === "boolean" ? false : defaults[key];
+  }
   return next;
 }
 
@@ -115,8 +123,9 @@ export function clearChip(id, state) {
  *
  * Returns
  * -------
- * The default state on the same ranking table.
+ * The default state on the same ranking table, with the "ranked only"
+ * switch off too, so no chip is left.
  */
 export function clearAll(state) {
-  return defaultFilters(state.rankSource);
+  return { ...defaultFilters(state.rankSource), rankedOnly: false };
 }

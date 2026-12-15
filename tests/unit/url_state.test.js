@@ -16,11 +16,28 @@ describe("URL state", () => {
   it("round trips every field the page offers", () => {
     const filters = {
       ...defaultFilters("ICORE2026"), q: "hội nghị & co", rankSource: "CORE2023", ranks: ["B"], topics: ["a", "b"],
-      countries: ["ONLINE"], open: true,
+      countries: ["ONLINE"], open: true, rankedOnly: false, allMilestones: true,
     };
     const page = { view: "year", date: "2027-05-01", edition: "icassp-2027", filters };
     const back = decodeState(encodeState(page, "ICORE2026"), "ICORE2026");
     expect(back).toEqual(page);
+  });
+
+  it("keeps ranked only on unless the link turns it off", () => {
+    expect(decodeState("", "ICORE2026").filters.rankedOnly).toBe(true);
+    expect(decodeState("ranked=0", "ICORE2026").filters.rankedOnly).toBe(false);
+    expect(decodeState("ranked=1", "ICORE2026").filters.rankedOnly).toBe(true);
+    const off = { ...defaultFilters("ICORE2026"), rankedOnly: false };
+    expect(encodeState({ view: "month", date: "", edition: "", filters: off }, "ICORE2026")).toBe("ranked=0");
+    // An old link that asks for unranked editions by rank still shows them.
+    expect(decodeState("rank=ICORE2026:unranked", "ICORE2026").filters.rankedOnly).toBe(false);
+    expect(decodeState("rank=ICORE2026:A", "ICORE2026").filters.rankedOnly).toBe(true);
+  });
+
+  it("keeps all milestones in the link", () => {
+    expect(decodeState("milestones=all", "ICORE2026").filters.allMilestones).toBe(true);
+    const all = { ...defaultFilters("ICORE2026"), allMilestones: true };
+    expect(encodeState({ view: "month", date: "", edition: "", filters: all }, "ICORE2026")).toBe("milestones=all");
   });
 
   it("opens the month for the views that are gone and for unknown ones", () => {

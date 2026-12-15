@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { eventTitle, localDay, nextDay, toEvents } from "../../web/src/events.js";
+import { eventTitle, localDay, nextDay, toEvents, typeOrder } from "../../web/src/events.js";
 import { edition } from "./helpers.js";
 
 const labels = { submission: "Submission", notification: "Notification", conference: "Conference", abstract: "Abstract" };
@@ -32,6 +32,16 @@ describe("calendar events", () => {
     expect(events[1].classNames).toContain("ev-uncertain");
     expect(events[1].classNames).toContain("ev-workshop");
     expect(events[2].extendedProps.extended).toBe(3);
+  });
+
+  it("lists deadlines first, then the event days, then other dates", () => {
+    expect(typeOrder("submission")).toBe(0);
+    expect(typeOrder("abstract")).toBe(0);
+    expect(typeOrder("conference")).toBe(1);
+    expect(typeOrder("camera_ready")).toBe(2);
+    const [span, deadline] = toEvents([edition()], { labels, types: ["conference", "submission"] });
+    expect(span.extendedProps).toMatchObject({ order: 1, name: "TEST 2027", label: "Conference" });
+    expect(deadline.extendedProps).toMatchObject({ order: 0, name: "TEST 2027", label: "Submission" });
   });
 
   it("shows only the chosen types", () => {

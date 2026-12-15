@@ -56,7 +56,11 @@ test.describe("year view", () => {
     await expect(year.getByRole("button", { name: "Open January 2027" })).toBeVisible();
     await expect(year.getByRole("button", { name: "Open December 2027" })).toBeAttached();
     // Deadlines show as dots and conference days as a band.
-    await expect(year.locator('[data-day="2027-03-08"] .yd-dot').first()).toBeVisible();
+    await expect(year.locator('[data-day="2027-03-09"] .yd-dot').first()).toBeVisible();
+    // Only deadline types that are drawn are in the legend.
+    const legend = year.getByRole("list", { name: "Colors" });
+    await expect(legend).toContainText("Submission");
+    await expect(legend).not.toContainText("Camera ready");
     await expect(year.locator('[data-day="2027-03-15"]')).toHaveClass(/yd-conf/);
     await expect(year.locator('[data-day="2027-03-03"]')).not.toHaveClass(/yd-has/);
   });

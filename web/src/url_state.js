@@ -4,14 +4,16 @@
  * Example: ``#view=year&rank=ICORE2026:A*,A&topic=signal-processing&country=VN``.
  * Pure functions, no DOM.
  *
- * The page offers the search text, the rank, the topic, the country and the
- * "still accepting papers" switch. Keys that older links may still hold
+ * The page offers the search text, the rank, the topic, the country, the
+ * "still accepting papers" switch, the "ranked only" switch (on unless the
+ * link says ``ranked=0``) and the "all milestones" switch
+ * (``milestones=all``). Keys that older links may still hold
  * (continent, kind, type, publisher, from, to, extended, flagged) are
  * ignored, since no control could show or undo them.
  */
 
 import { shownView } from "./calendar_view.js";
-import { defaultFilters } from "./filters.js";
+import { UNKNOWN, UNRANKED, defaultFilters } from "./filters.js";
 
 export { VIEWS } from "./calendar_view.js";
 
@@ -68,6 +70,8 @@ export function encodeState(page, defaultRankSource = null) {
     if (filters[field].length) add(key, joinList(filters[field]));
   }
   if (filters.open) add("open", "1");
+  if (filters.rankedOnly === false) add("ranked", "0");
+  if (filters.allMilestones) add("milestones", "all");
   if (page.edition) add("edition", encodeURIComponent(page.edition));
   return parts.join("&");
 }
@@ -91,6 +95,7 @@ export function decodeState(fragment, defaultRankSource = null) {
   const filters = defaultFilters(defaultRankSource);
   const page = { view: "month", date: "", edition: "", filters };
   const text = String(fragment || "").replace(/^#/, "");
+  let rankedSet = false;
   for (const pair of text.split("&")) {
     if (!pair) continue;
     const at = pair.indexOf("=");
@@ -124,7 +129,15 @@ export function decodeState(fragment, defaultRankSource = null) {
       filters[LIST_KEYS[key]] = splitList(raw);
     } else if (key === "open") {
       filters.open = raw === "1";
+    } else if (key === "ranked") {
+      filters.rankedOnly = raw !== "0";
+      rankedSet = true;
+    } else if (key === "milestones") {
+      filters.allMilestones = raw === "all";
     }
   }
+  // A link that asks for unranked editions by rank, from before the
+  // "ranked only" switch, would else show nothing.
+  if (!rankedSet && filters.ranks.some((rank) => rank === UNRANKED || rank === UNKNOWN)) filters.rankedOnly = false;
   return page;
 }

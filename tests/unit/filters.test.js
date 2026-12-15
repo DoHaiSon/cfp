@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  UNKNOWN, UNRANKED, activeFilterCount, applyFilters, countValues, countryKey, defaultFilters, foldText, rankBucket, rankIn,
+  DEFAULT_MILESTONE_TYPES, UNKNOWN, UNRANKED, activeFilterCount, applyFilters, countValues, countryKey, defaultFilters, foldText,
+  isRanked, rankBucket, rankIn, shownTypes,
 } from "../../web/src/filters.js";
 import { edition } from "./helpers.js";
 
@@ -40,6 +41,53 @@ describe("rank", () => {
     expect(run(list, { rankSource: "CORE2023", ranks: ["B"] }, { rankings })).toHaveLength(1);
     expect(run(list, { rankSource: "CORE2023", ranks: ["A"] }, { rankings })).toHaveLength(0);
     expect(run(list, { rankSource: "CORE2021", ranks: [UNKNOWN] }, { rankings })).toHaveLength(1);
+  });
+});
+
+describe("ranked only", () => {
+  const rankings = {
+    sources: [
+      { id: "ICORE2026", family: "CORE", loaded: true },
+      { id: "CORE2023", family: "CORE", loaded: true },
+      { id: "Qualis2012", family: "Qualis", loaded: false },
+    ],
+    series: {
+      old: { ranks: { ICORE2026: { match: "none", rank: null }, CORE2023: { match: "exact_acronym", rank: "A*" } } },
+      national: { ranks: { ICORE2026: { match: "exact_acronym", rank: "National: France" } } },
+      qualis: { ranks: { Qualis2012: { match: "exact_acronym", rank: "A1" } } },
+    },
+  };
+  const none = { source: "ICORE2026", rank: null, match: "none" };
+  const list = [
+    edition({ id: "ranked" }),
+    edition({ id: "old", series_id: "old", rank_latest: none }),
+    edition({ id: "unranked", series_id: "unranked", rank_latest: { source: "ICORE2026", rank: "Unranked", match: "exact_acronym" } }),
+    edition({ id: "national", series_id: "national", rank_latest: null }),
+    edition({ id: "qualis", series_id: "qualis", rank_latest: none }),
+    edition({ id: "missing", series_id: "missing", rank_latest: null }),
+  ];
+  const ids = (result) => result.map((item) => item.id);
+
+  it("is on by default and keeps editions ranked A* to C in any loaded table", () => {
+    expect(defaultFilters("ICORE2026").rankedOnly).toBe(true);
+    expect(ids(run(list, {}, { rankings }))).toEqual(["ranked", "old"]);
+    expect(isRanked(list[1], rankings)).toBe(true);
+    // A table that is not loaded does not count.
+    expect(isRanked(list[4], rankings)).toBe(false);
+  });
+
+  it("shows every edition when turned off", () => {
+    expect(ids(run(list, { rankedOnly: false }, { rankings }))).toEqual(list.map((item) => item.id));
+    expect(activeFilterCount({ ...defaultFilters("ICORE2026"), rankedOnly: false })).toBe(1);
+  });
+});
+
+describe("milestones shown", () => {
+  it("draws the deadlines and event days by default and every type on demand", () => {
+    expect(defaultFilters("ICORE2026").allMilestones).toBe(false);
+    expect(shownTypes(defaultFilters("ICORE2026"))).toEqual(DEFAULT_MILESTONE_TYPES);
+    expect(DEFAULT_MILESTONE_TYPES).toEqual(["abstract", "submission", "conference"]);
+    expect(shownTypes({ ...defaultFilters("ICORE2026"), allMilestones: true })).toEqual([]);
   });
 });
 

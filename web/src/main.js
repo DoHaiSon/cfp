@@ -16,7 +16,9 @@ import { loadAll, loadCatalog, rankSources } from "./data.js";
 import { createDayList } from "./day_list.js";
 import { createDetail } from "./detail.js";
 import { toEvents } from "./events.js";
-import { UNKNOWN, UNRANKED, applyFilters, defaultFilters, rankBucket, rankFamily, rankIn, withKnownRankSource } from "./filters.js";
+import {
+  UNKNOWN, UNRANKED, applyFilters, defaultFilters, rankBucket, rankFamily, rankIn, shownTypes, withKnownRankSource,
+} from "./filters.js";
 import { createFilters } from "./filters_ui.js";
 import { sheetRelease } from "./gestures.js";
 import { countryName, t, typeLabels } from "./i18n.js";
@@ -174,8 +176,9 @@ async function start() {
   const editionsById = new Map(data.editions.map((edition) => [edition.id, edition]));
   const topicNames = new Map(data.topics.map((topic) => [topic.id, topic.en]));
   // Search leaves out journals, test listings and the like, as the calendar
-  // does by default.
-  const searchable = applyFilters(data.editions, defaultFilters(defaultRank), { rankings: data.rankings });
+  // does by default, but finds unranked conferences too. Choosing one opens
+  // its details even when "ranked only" hides it on the calendar.
+  const searchable = applyFilters(data.editions, { ...defaultFilters(defaultRank), rankedOnly: false }, { rankings: data.rankings });
 
   const sourceIds = sources.map((source) => source.id);
   // A link may name a ranking that is not loaded. The panel cannot show it,
@@ -294,7 +297,7 @@ async function start() {
       phoneGrid.render({ selected, today, byDay, month: shown });
       agenda.render(selected, byDay.get(selected) || []);
     }
-    if (where.year) yearView.render({ shown, today, byDay });
+    if (where.year) yearView.render({ shown, today, byDay, types: shownTypes(page.filters) });
   }
 
   const calendar = createCalendar($("calendar"), {
@@ -349,7 +352,7 @@ async function start() {
    *     Day to show, or empty to use the edition's next date.
    */
   function showEdition(edition, day = "") {
-    const target = day || (jumpTarget(edition, new Date()) || {}).day;
+    const target = day || (jumpTarget(edition, new Date(), shownTypes(page.filters)) || {}).day;
     if (target) pickDay(target);
     detail.open(edition.id, null);
   }
@@ -471,7 +474,7 @@ async function start() {
 
   function refresh() {
     filtered = applyFilters(data.editions, page.filters, context());
-    const events = toEvents(filtered, { labels, types: [] });
+    const events = toEvents(filtered, { labels, types: shownTypes(page.filters) });
     byDay = eventsByDay(events);
     calendar.setEvents(events);
     drawDays();

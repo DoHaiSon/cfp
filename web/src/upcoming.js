@@ -47,14 +47,19 @@ export function datedMoments(edition) {
  *     Edition summary.
  * now
  *     The current moment.
+ * types
+ *     Types drawn on the calendar, empty for all. Dates of other types are
+ *     used only when the edition has none of these.
  *
  * Returns
  * -------
  * ``{ day, type }`` for the next date that is not over, else for the last
  * date, or ``null`` when the edition has no date.
  */
-export function jumpTarget(edition, now = new Date()) {
-  const moments = datedMoments(edition);
+export function jumpTarget(edition, now = new Date(), types = []) {
+  const all = datedMoments(edition);
+  const drawn = types.length ? all.filter((moment) => types.includes(moment.type)) : all;
+  const moments = drawn.length ? drawn : all;
   if (!moments.length) return null;
   const next = moments.find((moment) => moment.time >= now.getTime()) || moments[moments.length - 1];
   return { day: next.day, type: next.type };

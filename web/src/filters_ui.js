@@ -1,9 +1,11 @@
 /**
  * The filters: one "Filters" button that opens a glass panel (a bottom
- * sheet on phones) with the "still accepting papers" switch, the rank, the
- * topic and the country, and a row of removable chips that shows only the
- * filters that are on. The matching itself is in filters.js and the chip
- * texts in filter_chips.js.
+ * sheet on phones) with three switches (unranked conferences, all
+ * milestones, still accepting papers), the rank, the topic and the
+ * country, and a row of removable chips that shows only the filters that
+ * are on. "Ranked only" is on by default, so its chip shows from the
+ * start. The matching itself is in filters.js and the chip texts in
+ * filter_chips.js.
  */
 import { FILTER_CHIPS, activeChips, chipSummary, clearAll, clearChip } from "./filter_chips.js";
 import {
@@ -217,18 +219,30 @@ function optionsFrom(counts, labelOf) {
  *     Text of the row.
  * onChange
  *     Called with the new checked state.
+ * hint
+ *     Short line under the label, or empty.
  *
  * Returns
  * -------
  * ``{ row, input }``.
  */
-function switchRow(label, onChange) {
+function switchRow(label, onChange, hint = "") {
   const row = make("label", "switch-row");
   const input = make("input", "switch");
   input.type = "checkbox";
   input.setAttribute("role", "switch");
   input.addEventListener("change", () => onChange(input.checked));
-  row.append(make("span", "", label), input);
+  const text = make("span", "switch-text");
+  text.append(make("span", "switch-label", label));
+  if (hint) {
+    // The hint describes the switch but is not part of its name.
+    input.setAttribute("aria-label", label);
+    const note = make("span", "switch-hint", hint);
+    note.id = newId("sh");
+    input.setAttribute("aria-describedby", note.id);
+    text.append(note);
+  }
+  row.append(text, input);
   return { row, input };
 }
 
@@ -262,9 +276,14 @@ export function createFilters(parts, data, onChange) {
   };
   const toggle = (key, value) => {
     const values = new Set(state[key]);
-    if (values.has(value)) values.delete(value);
-    else values.add(value);
-    update({ [key]: [...values] });
+    const adding = !values.has(value);
+    if (adding) values.add(value);
+    else values.delete(value);
+    const changes = { [key]: [...values] };
+    // Asking for unranked editions by rank turns "ranked only" off, or the
+    // choice would show nothing.
+    if (key === "ranks" && adding && (value === UNRANKED || value === UNKNOWN)) changes.rankedOnly = false;
+    update(changes);
   };
 
   const topicNames = new Map(data.topics.map((topic) => [topic.id, topic.en]));
@@ -283,14 +302,20 @@ export function createFilters(parts, data, onChange) {
   const syncers = [];
   const body = make("div", "pop-body");
 
-  // Still accepting papers
+  // What to show: unranked conferences, every milestone, open calls only
   {
-    const section = part("");
+    const section = part(t("filter.show"));
+    const unranked = switchRow(t("filter.show_unranked"), (value) => update({ rankedOnly: !value }), t("filter.show_unranked_hint"));
+    const milestones = switchRow(t("filter.all_milestones"), (value) => update({ allMilestones: value }), t("filter.all_milestones_hint"));
     const open = switchRow(t("filter.open"), (value) => update({ open: value }));
-    section.element.append(open.row);
+    const group = make("div", "switch-group");
+    group.append(unranked.row, milestones.row, open.row);
+    section.element.append(group);
     body.append(section.element);
-    sections.set("open", section.element);
+    for (const id of ["ranked", "milestones", "open"]) sections.set(id, section.element);
     syncers.push(() => {
+      unranked.input.checked = !state.rankedOnly;
+      milestones.input.checked = Boolean(state.allMilestones);
       open.input.checked = state.open;
     });
   }
@@ -421,6 +446,9 @@ export function createFilters(parts, data, onChange) {
     (first || done).focus();
   }
 
+  /** Control that sets one filter, to focus when its chip opens the panel. */
+  const switchOf = { ranked: 0, milestones: 1, open: 2 };
+
   function close(returnFocus = true) {
     if (panel.hidden) return;
     panel.hidden = true;
@@ -478,7 +506,13 @@ export function createFilters(parts, data, onChange) {
       main.dataset.chip = id;
       main.setAttribute("aria-haspopup", "dialog");
       main.append(make("span", "fchip-text", chipSummary(id, state, labelOf).label));
-      main.addEventListener("click", () => openPanel(main, id));
+      main.addEventListener("click", () => {
+        openPanel(main, id);
+        if (id in switchOf) {
+          const box = sections.get(id).querySelectorAll("input.switch")[switchOf[id]];
+          if (box) box.focus();
+        }
+      });
       const remove = make("button", "fchip-remove");
       remove.type = "button";
       remove.innerHTML = CROSS;
@@ -487,14 +521,19 @@ export function createFilters(parts, data, onChange) {
       chip.append(main, remove);
       list.append(chip);
     }
-    const clear = make("button", "btn subtle small clear-all", t("filter.clear_all"));
-    clear.type = "button";
-    clear.id = "clear-filters";
-    clear.addEventListener("click", () => update(clearAll(state)));
-    chipRow.append(list, clear);
+    chipRow.append(list);
+    // One chip has its own cross, so Clear all shows from two on.
+    let clear = null;
+    if (on.length + (query ? 1 : 0) > 1) {
+      clear = make("button", "btn subtle small clear-all", t("filter.clear_all"));
+      clear.type = "button";
+      clear.id = "clear-filters";
+      clear.addEventListener("click", () => update(clearAll(state)));
+      chipRow.append(clear);
+    }
     // A removed chip takes the focus with it, so give it to a neighbour.
     if (hadFocus && !chipRow.contains(document.activeElement)) {
-      (chipRow.querySelector(".fchip-remove") || clear).focus();
+      (chipRow.querySelector(".fchip-remove") || clear || button).focus();
     }
   }
 

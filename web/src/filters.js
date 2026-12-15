@@ -4,6 +4,11 @@
  * A filter state is a plain object made by :func:`defaultFilters`. Lists that
  * are empty do not filter. The special value ``unknown`` selects editions
  * whose field could not be determined, so they can still be found.
+ *
+ * Two switches are on or off by default rather than empty: ``rankedOnly``
+ * (on) keeps the editions that hold a rank in a loaded table, and
+ * ``allMilestones`` (off) adds notification, camera ready and the other
+ * dates to the deadlines and event days drawn on the calendar.
  */
 
 import { continentOf } from "./continents.js";
@@ -46,7 +51,31 @@ export function defaultFilters(rankSource = null) {
     open: false,
     extended: false,
     hideFlagged: true,
+    rankedOnly: true,
+    allMilestones: false,
   };
+}
+
+/**
+ * Milestone types drawn on the calendar unless all milestones are asked
+ * for: the deadlines a researcher plans around and the event days.
+ */
+export const DEFAULT_MILESTONE_TYPES = ["abstract", "submission", "conference"];
+
+/**
+ * Milestone types to draw for a filter state.
+ *
+ * Parameters
+ * ----------
+ * state
+ *     Filter state.
+ *
+ * Returns
+ * -------
+ * A list of types, empty for every type.
+ */
+export function shownTypes(state) {
+  return state && state.allMilestones ? [] : [...DEFAULT_MILESTONE_TYPES];
 }
 
 /** Families whose tables use the CORE letter scale. */
@@ -206,6 +235,40 @@ export function rankIn(edition, source, rankings) {
 }
 
 /**
+ * Whether an edition holds a rank in any loaded ranking table.
+ *
+ * Parameters
+ * ----------
+ * edition
+ *     Edition summary.
+ * rankings
+ *     Content of ``rankings.json``, or ``null``.
+ *
+ * Returns
+ * -------
+ * ``true`` when ``rank_latest`` or a loaded table gives a rank on its
+ * scale: A*, A, B or C for CORE and ERA, the table's own ranks for other
+ * families. Unranked, national and missing ranks do not count.
+ */
+export function isRanked(edition, rankings) {
+  const ranked = (rank, source) => {
+    const bucket = rankBucket(rank, rankFamily(source, rankings));
+    return bucket !== UNKNOWN && bucket !== UNRANKED;
+  };
+  const latest = edition.rank_latest;
+  if (latest && latest.match !== "none" && ranked(latest.rank, latest.source)) return true;
+  const series = rankings && rankings.series && rankings.series[edition.series_id];
+  if (!series || !series.ranks) return false;
+  const sources = rankings && Array.isArray(rankings.sources) ? rankings.sources : [];
+  const notLoaded = new Set(sources.filter((source) => source && source.loaded === false).map((source) => source.id));
+  for (const [source, entry] of Object.entries(series.ranks)) {
+    if (notLoaded.has(source) || !entry || entry.match === "none") continue;
+    if (ranked(entry.rank, source)) return true;
+  }
+  return false;
+}
+
+/**
  * Country code of an edition, ``ONLINE`` or ``unknown``.
  *
  * Parameters
@@ -297,6 +360,7 @@ export function makeMatcher(state, context = {}) {
 
   return (edition) => {
     if (state.hideFlagged && Array.isArray(edition.flags) && edition.flags.some((flag) => hidden.has(flag))) return false;
+    if (state.rankedOnly && !isRanked(edition, rankings)) return false;
     if (queryTest && !queryTest(edition)) return false;
     if (kinds.size && !kinds.has(isWorkshop(edition) ? "workshop" : "conference")) return false;
     if (ranks.size && !ranks.has(rankBucket(rankIn(edition, state.rankSource, rankings), family))) return false;
@@ -388,6 +452,8 @@ export function activeFilterCount(state) {
   if (state.open) count += 1;
   if (state.extended) count += 1;
   if (!state.hideFlagged) count += 1;
+  if (state.rankedOnly === false) count += 1;
+  if (state.allMilestones) count += 1;
   return count;
 }
 
