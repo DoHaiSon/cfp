@@ -101,3 +101,17 @@ def test_override_clears_queue_entry(fixture_root):
 def test_quality_report(fixture_run):
     assert "| Editions with a resolved country |" in fixture_run["quality"]
     assert "### Possible duplicate" in fixture_run["issue"] and "```yaml" in fixture_run["issue"]
+
+
+def test_history_reported_by_source_matches_schema():
+    """A date the source itself says it replaced keeps ``reported_by_source``."""
+    from pipeline.normalize import history
+
+    item = schema("edition.schema.json")
+    for key in ("properties", "tracks", "items", "properties", "milestones", "items", "properties", "history"):
+        item = item[key]
+    observed = [{"observed_at": "2026-12-15T00:00:00Z", "at": "2027-01-20T23:59:00-12:00", "source": "wikicfp",
+                 "official": False, "previous": ["2027-01-10T23:59:00-12:00"]}]
+    line = history.timeline(observed, "submission")
+    assert line["history"] and line["history"][0]["reported_by_source"] is True
+    jsonschema.validate(line["history"], item)
