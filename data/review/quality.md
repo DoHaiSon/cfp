@@ -1,4 +1,4 @@
-# Data quality (2026-12-15T18:57:32Z)
+# Data quality (2026-12-15T19:20:31Z)
 
 | Metric | Value | Warning when |
 |---|---|---|
