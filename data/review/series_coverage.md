@@ -12,7 +12,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Multimedia | 3 | 3 | 0 | 0 | 0 | 100% |
 | Security, privacy and cryptography | 18 | 12 | 5 | 0 | 1 | 94% |
 | Networking | 12 | 10 | 2 | 0 | 0 | 100% |
-| Communications | 6 | 5 | 1 | 0 | 0 | 100% |
+| Communications | 6 | 6 | 0 | 0 | 0 | 100% |
 | Mobile and IoT | 8 | 6 | 1 | 0 | 1 | 88% |
 | Signal processing | 15 | 11 | 0 | 0 | 4 | 73% |
 | Information theory | 7 | 1 | 0 | 0 | 6 | 14% |
@@ -21,7 +21,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Robotics | 9 | 4 | 1 | 0 | 4 | 56% |
 | Theory and algorithms | 16 | 11 | 2 | 1 | 2 | 81% |
 | Programming languages | 9 | 7 | 0 | 0 | 2 | 78% |
-| Software engineering | 18 | 13 | 4 | 0 | 1 | 94% |
+| Software engineering | 18 | 15 | 2 | 0 | 1 | 94% |
 | Architecture and EDA | 13 | 8 | 4 | 0 | 1 | 92% |
 | Systems | 14 | 9 | 5 | 0 | 0 | 100% |
 | Human-computer interaction | 8 | 7 | 1 | 0 | 0 | 100% |
@@ -29,7 +29,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Computing education | 6 | 2 | 0 | 0 | 4 | 33% |
 | Applied computing | 6 | 3 | 1 | 0 | 2 | 67% |
 | Information systems | 1 | 1 | 0 | 0 | 0 | 100% |
-| **All** | 249 | 165 | 44 | 1 | 39 | 84% |
+| **All** | 249 | 168 | 41 | 1 | 39 | 84% |
 
 ## Missing (39)
 
