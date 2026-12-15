@@ -1,0 +1,391 @@
+# Review queue answers of 2026-12-15, checked against each conference's own
+# page or call for papers. The comment on each entry gives the evidence.
+
+# aect-2027: source: https://aectconferences.org/ (tracks "Blockchain", "Internet of Things (IoT)", "Cloud Computing", also big data, networks, security, AR/VR)
+- edition: aect-2027
+  topics: [blockchain, iot, cloud]
+
+# aeithvdc-2027: source: name (HVDC = high-voltage direct current power transmission)
+- edition: aeithvdc-2027
+  topics: [power-energy]
+
+# beadmdcp-2027: source: https://dhcd.maryland.gov/infrastructure/internet-access/infrastructure-buildout (organizer is Maryland DHCD, a US state agency; Annapolis is Maryland's capital)
+- edition: beadmdcp-2027
+  country: US
+
+# biosmart-2027: source: https://www.biosmart-conference.org/ (about: "Biomedical engineering, biometrics, and bionics", "connected health")
+- edition: biosmart-2027
+  topics: [health]
+
+# cist-2027: source: https://www.ieee-congress.org/cist27/ (focused conferences "Artificial Intelligence and Multimedia Processing", "Machine Learning and Natural Language Processing")
+- edition: cist-2027
+  topics: [artificial-intelligence, machine-learning, nlp]
+
+# cogsima-2027: source: https://edas.info/web/cogsima2027/home.html (topics "artificial intelligence and machine learning", "cognitive science", "human factors and ergonomics", "human-AI interaction")
+- edition: cogsima-2027
+  topics: [artificial-intelligence, hci]
+
+# concapan-2027: source: https://attend.ieee.org/concapan-2027/ (temas "Energía", "Telecomunicaciones y Redes", "Computación, IA y Ciberseguridad", plus biomedical, robotics, circuits)
+- edition: concapan-2027
+  topics: [power-energy, communications, artificial-intelligence]
+
+# confirm-2027: source: name (information resources management = information systems); CFP circulated on AISWorld list https://lists.aisnet.org/pipermail/aisworld_lists.aisnet.org/20241009/053089.html
+- edition: confirm-2027
+  topics: [business-informatics]
+
+# cpere-2027: source: http://www.ieee-cpere.org/ (venue "International Exhibition and Conference Center - Heritage City - Alamein", site has "Visa to Egypt")
+- edition: cpere-2027
+  country: EG
+  city: El Alamein
+
+# dyspan-2027: source: https://www.comsoc.org/conferences-events/ieee-international-symposium-dynamic-spectrum-access-networks-2027 (page says "Ottawa, Ontario, Canada")
+- edition: dyspan-2027
+  country: CA
+  city: Ottawa
+
+# ebrc-2027: source: https://ebrc-uk.org/ (EDAS location "Sheffield Hallam University", a university in Sheffield, England; site is ebrc-uk.org)
+- edition: ebrc-2027
+  country: GB
+  city: Sheffield
+
+# ece-2027: source: https://fke.utm.my/ece2027/ (tracks "Machine Learning and Pattern Recognition", "VLSI and Computing Architecture", "Biosensors, Biosignals, and Biomedical Imaging")
+- edition: ece-2027
+  topics: [machine-learning, vlsi-circuits, health]
+
+# ectidamtandncon-2027: source: https://icdamt.ict.up.ac.th/2027/ (page says "held in Hokkaido, Japan, during 12-15 May 2027")
+- edition: ectidamtandncon-2027
+  country: JP
+
+# eecsi-2027: source: https://eecsi.org/ (tracks "Electrical Power Engineering, Renewable Energy Systems, and Smart Grids", "Networks, Telecommunication, Satellite...", "Artificial Intelligence, Soft Computing...", among 10)
+- edition: eecsi-2027
+  topics: [power-energy, communications, artificial-intelligence]
+
+# eidt-2027: source: name ("Explainable Intelligence in Digital Twins"; homepage stresses explainable AI)
+- edition: eidt-2027
+  topics: [artificial-intelligence]
+
+# eirtm-2027: source: http://eirtm.smartsociety.org/ (series homepage gives "Paris, France" for the 2026 edition; EDAS gives Paris for 2027)
+# eirtm-2027: source: http://eirtm.smartsociety.org/ (topics "Artificial Intelligence, Machine Learning, CyberSecurity, Data Science, IOT...")
+- edition: eirtm-2027
+  country: FR
+  city: Paris
+  topics: [artificial-intelligence, machine-learning, security]
+
+# etecom-2027: source: https://ieee-etecom.org/ (tracks "Artificial Intelligence, Machine Learning, and Cybersecurity", "Communication Systems, Networking, and Cloud Computing", "Internet of Things, Smart Sensing...")
+- edition: etecom-2027
+  topics: [artificial-intelligence, communications, iot]
+
+# etltc-2027: source: https://www.interconf-etltc.net/ (themes "Intelligent Learning Technologies and Digital Transformation", "Computational Physical Sciences and Scientific Computing")
+- edition: etltc-2027
+  topics: [education, computational-science]
+
+# fscagri-2027: source: https://matac-conf.uowasit.edu.iq (organizer University of Wasit, Iraq, located in Kut; homepage itself not readable)
+- edition: fscagri-2027
+  country: IQ
+  city: Kut
+
+# gox-2027: source: name + https://goxworkshop.com/2027 (gallium oxide semiconductor; "advances in materials, device and circuit development")
+- edition: gox-2027
+  topics: [vlsi-circuits]
+
+# healthcom-2027: source: https://www.comsoc.org/conferences-events/ieee-international-conference-e-health-networking-application-services-2027 (page says "London, United Kingdom")
+- edition: healthcom-2027
+  country: GB
+  city: London
+
+# hpsr-2027: source: https://www.comsoc.org/conferences-events/ieee-international-conference-high-performance-switching-and-routing-2027 (page says "Paris, France")
+# hpsr-2027: source: name (High-Performance Switching and Routing)
+- edition: hpsr-2027
+  country: FR
+  city: Paris
+  topics: [networking]
+
+# hpsripsc-2027: source: https://www.comsoc.org/conferences-events/ieee-international-conference-high-performance-switching-and-routing-2027 (workshop of HPSR 2027, "Paris, France")
+- edition: hpsripsc-2027
+  country: FR
+  city: Paris
+
+# iaaa-2027: source: https://iaaa2027.fptu.vn/call4paper.html (tracks "Aerial Hardware and Measurement"/UAS, "Aerial Communication and Networking" 5G/6G, "Intelligent Remote Sensing")
+- edition: iaaa-2027
+  topics: [aerospace, wireless, remote-sensing]
+
+# iaict-2027: source: http://iaict.org/ (Venue menu "About Bali", chair from IEEE ComSoc Indonesia Chapter)
+- edition: iaict-2027
+  country: ID
+
+# iavvc-2027: source: https://iavvc.org/2027 (page says "London, United Kingdom")
+# iavvc-2027: source: name (Automated Vehicle Validation); https://iavvc.org/2027 ("automated vehicles ... move through traffic")
+- edition: iavvc-2027
+  country: GB
+  city: London
+  topics: [transportation]
+
+# icasc-2027: source: https://icasc27.uoalhuda.edu.iq (topics "Artificial Intelligence, IoT, Cybersecurity, Data Science", renewable energy)
+- edition: icasc-2027
+  topics: [artificial-intelligence, iot, security]
+
+# icbir-2027: source: https://icbir.tni.ac.th/call-for-papers/ (tracks "Sciences and Engineering" incl. AI and Robotics, "Digital Technology Applications for Industry" incl. Business Intelligence, E-Commerce, Information Systems Management)
+- edition: icbir-2027
+  topics: [artificial-intelligence, business-informatics]
+
+# icca-2026: source: https://icca-conf.info/ (main topics "Machine Learning", "Security", "Artificial Intelligence", "Deep Learning", many more)
+- edition: icca-2026
+  topics: [artificial-intelligence, machine-learning, security]
+
+# iccetaiwan-2027: source: http://www.icce-tw.org (page says "National Penghu University of Science and Technology in Penghu, Taiwan")
+- edition: iccetaiwan-2027
+  country: TW
+  city: Penghu
+
+# iccsp-2027: source: https://iccsp.apec.edu.in/ (organized by "Adhiparasakthi Engineering College (APEC), Melmaruvathur, Tamilnadu, India")
+- edition: iccsp-2027
+  country: IN
+  city: Melmaruvathur
+
+# iccteie-2027: source: http://iccteie.eng.unila.ac.id (tracks "Power & Energy Systems", "Telecommunications & RF", "AI & Intelligent Informatics", among 6)
+- edition: iccteie-2027
+  topics: [power-energy, communications, artificial-intelligence]
+
+# icctpacific-2027: source: https://researchr.org/conference/icct-pacific-2025/call (2025 edition core topics "Machine learning, Deep learning and AI in CE", "Human-Machine Interaction and User Experience", "Audio/Video Systems and Signal Processing"; 2027 site unreachable)
+- edition: icctpacific-2027
+  topics: [machine-learning, hci, multimedia]
+
+# iccworkshops-2027: source: https://www.comsoc.org/conferences-events/ieee-international-conference-communications-2027 (page says "Washington, District of Columbia, United States")
+# iccworkshops-2027: source: name (IEEE ICC = International Conference on Communications; homepage comsoc.org/.../ieee-international-conference-communications-2027)
+- edition: iccworkshops-2027
+  country: US
+  city: Washington
+  topics: [communications]
+
+# icdiss-2028: source: https://informatika.ukdc.ac.id/?page_id=1742 (topics "Artificial Intelligence", "Software Engineering", "Data Science and Analytics")
+- edition: icdiss-2028
+  topics: [artificial-intelligence, software-engineering, data-mining]
+
+# icefea-2027: source: https://www.hotelplanner.com/Hotels/307257/Reservations-Changi-Cove-Singapore-351-Cranwell-Rd-509866 (EDAS venue "Changi Cove, 351 Cranwell Road" is a hotel in Singapore; homepage gives no location)
+- edition: icefea-2027
+  country: SG
+  city: Singapore
+
+# icesa-2027: source: https://icesa2027.isst.org.cn/En/Menu/CallforPapers (sensors conference; track "Sensor Networks and Internet of Things(IoT)")
+- edition: icesa-2027
+  topics: [iot]
+
+# icftss-2027: source: https://www.uthm.edu.my/en/calendar/878/32/call-for-paper-the-5th-international-conference-on-future-technologies-for-smart-society-icftss (5th edition scopes "Human and Robotics", "Smart Systems for IoT", "Embedded System for Smart Society")
+- edition: icftss-2027
+  topics: [robotics, iot, embedded-systems]
+
+# icin-2027: source: https://www.icin-conference.org/ (page says "Pisa, Italy")
+- edition: icin-2027
+  country: IT
+  city: Pisa
+
+# icitcom-2027: source: https://icitcom.umy.ac.id (tracks "Intelligent Systems", "Internet of Things (IoT)", "Big Data and Data Analytics")
+- edition: icitcom-2027
+  topics: [artificial-intelligence, iot, data-mining]
+
+# icitconf-2027: source: name + https://icitconf.org/index.html ("Artificial Intelligence of Things, Internet of Things, Telecommunication Systems")
+- edition: icitconf-2027
+  topics: [iot, artificial-intelligence, communications]
+
+# icmlcn-2027: source: https://www.comsoc.org/conferences-events/ieee-international-conference-machine-learning-communication-and-networking-2027 (page says "Paris, France")
+- edition: icmlcn-2027
+  country: FR
+  city: Paris
+
+# icmu-2027: source: https://www.myhuiban.com/conference/series/1352 (lists ICMU 2027 in "Taipei, Taiwan"; EDAS venue National Taiwan University)
+- edition: icmu-2027
+  country: TW
+  city: Taipei
+
+# icodsa-2027: source: https://icodsa.commdis.org/2027/index.html (page says "held in Bali, Indonesia ... onsite and online")
+- edition: icodsa-2027
+  country: ID
+
+# icoict-2027: source: https://icoict.telkomuniversity.ac.id/ (organizer Telkom University, Indonesia; EDAS gives Bali)
+- edition: icoict-2027
+  country: ID
+
+# icomit-2027: source: https://icomit.ub.ac.id/event/icomit27/read/call-for-papers/e48502f (tracks "...Health and Life Sciences", "Computing Technologies for Education...", "Information Systems ... in Business, Economics, and Governance")
+- edition: icomit-2027
+  topics: [health, education, business-informatics]
+
+# iconiq-2027: source: https://iconiq2027.apskin.org/ (page says "Venue Bali Indonesia"; has onsite registration, so not fully online)
+# iconiq-2027: source: https://iconiq2027.apskin.org/ (tracks "Signal Processing and Machine Intelligence", "Robotics and Internet of Things", "Communication, Networking, and Broadcasting")
+- edition: iconiq-2027
+  country: ID
+  topics: [signal-processing, robotics, communications]
+
+# icontine-2027: source: https://icon-tine.umm.ac.id/publication-and-scope/ (scopes "Communication, Networking & Broadcasting", "Components, Circuits, Devices & Systems", "Power, Energy, & Industry Applications", among 12)
+- edition: icontine-2027
+  topics: [communications, vlsi-circuits, power-energy]
+
+# icr-2027: source: https://iicser.org/icr27/ (page says "Barcelona, Spain, August 23-25, 2027", hybrid)
+# icr-2027: source: https://iicser.org/icr27/ (tracks "Computer and Network Security", "Computer Science and Computer Engineering Education", "Data Science", among 8)
+- edition: icr-2027
+  country: ES
+  city: Barcelona
+  topics: [security, education, data-mining]
+
+# icseea-2027: source: https://conference.brin.go.id/icseea-2027 (page says "Hotel Discovery Kartika Plaza in Kuta, Bali"; organizer address Indonesia)
+- edition: icseea-2027
+  country: ID
+  city: Kuta
+
+# icsigsys-2027: source: http://icsigsys.info/ (page says "experience in Bali, Indonesia")
+- edition: icsigsys-2027
+  country: ID
+
+# icsima-2027: source: https://icsima.ieeemy-ims.org/27/ ("general area of instrumentation, measurement, control, and its application")
+- edition: icsima-2027
+  topics: [control]
+
+# ict-2027: source: https://ict2027casablanca.org/ (conference domain names Casablanca; EDAS venue "Eglise Sacré Cœur Casablanca" is the Sacré-Cœur church landmark in Casablanca, Morocco)
+- edition: ict-2027
+  country: MA
+  city: Casablanca
+
+# icufn-2027: source: https://www.myhuiban.com/conference/911.md (lists "Madrid, Spain"; venue "Campus Puerta de Toledo, Universidad Carlos III de Madrid")
+- edition: icufn-2027
+  country: ES
+  city: Madrid
+
+# ideahci-2027: source: https://www.luminik.io/events/international-conference-of-design-ai-generative-uiux-and-human-computer-interaction-jakarta/ (page says "RA Suites Simatupang, Jakarta, Indonesia")
+- edition: ideahci-2027
+  country: ID
+  city: Jakarta
+
+# ieacon-2027: source: https://ieeeieacon.org (page says "Penang Marriott Hotel, George Town, Penang, Malaysia")
+- edition: ieacon-2027
+  country: MY
+  city: George Town
+
+# iemcoms-2027: source: https://iemcoms.iem.edu.in/ (page says venue "The Photovoltaic Institute of Ile-de-France", Paris, IEEE France Branch sponsor; not India)
+- edition: iemcoms-2027
+  country: FR
+  city: Paris
+
+# iemtronics-2027: source: https://iemtronics.org/ (page says "Queen Mary's University, London, UK"; venue section names Imperial College London, both London)
+- edition: iemtronics-2027
+  country: GB
+  city: London
+
+# ietc-2027: source: https://www.uvu.edu/scet/i-etc/ (page says "In-Person at Utah State University", which is in Logan, Utah)
+- edition: ietc-2027
+  country: US
+  city: Logan
+
+# imns-2027: source: https://conf-imns.org/2027/ (page says "New York Area, USA"; exact city not given)
+- edition: imns-2027
+  country: US
+
+# incosst-2027: source: https://incosst.polteksci.ac.id/ (tracks "Modeling", "Computing and Processing", "AI, Automation and Control")
+- edition: incosst-2027
+  topics: [computational-science, artificial-intelligence, control]
+
+# iscc-2027: source: https://ieee-iscc.computer.org/2026 (page says "see you next year in Kefalonia, Greece"; EDAS location Argostoli, capital of Kefalonia)
+- edition: iscc-2027
+  country: GR
+  city: Argostoli
+
+# isit-2027: source: https://2027.ieee-isit.org/ (page says "Sorrento, Italy")
+- edition: isit-2027
+  country: IT
+  city: Sorrento
+
+# istc-2027: source: name ("Symposium on Topics in Coding")
+- edition: istc-2027
+  topics: [information-theory]
+
+# meditcom-2027: source: https://www.comsoc.org/conferences-events/ieee-international-mediterranean-conference-communications-and-networking-2027 (page says "Tunis, Tunisia")
+- edition: meditcom-2027
+  country: TN
+  city: Tunis
+
+# memea-2027: source: https://memea.ieee-ims.org/2027 (page says "Rome, Italy at Università Campus Bio-Medico di Roma")
+- edition: memea-2027
+  country: IT
+  city: Rome
+
+# mkt-2027: source: name ("Fachtagung Mobilkommunikation" = mobile communications)
+- edition: mkt-2027
+  topics: [wireless, communications]
+
+# networking-2027: source: https://networking.ifip.org/2027 (page says "University College Dublin, Dublin, Ireland")
+- edition: networking-2027
+  country: IE
+  city: Dublin
+
+# peds-2027: source: name ("Conference on Power Electronic Devices and Systems")
+- edition: peds-2027
+  topics: [power-energy]
+
+# radioelektronika-2027: source: https://easychair.org/cfp/RADIOELEKTRONIKA2027 (page says "Rajecke Teplice, Slovakia", Hotel Diplomat)
+# radioelektronika-2027: source: https://radioelektronika.uniza.sk (tracks "Signal Processing, Applications and AI", "Circuits and Systems", "Antennas, Electromagnetics and Lightwaves")
+- edition: radioelektronika-2027
+  country: SK
+  city: Rajecke Teplice
+  topics: [signal-processing, vlsi-circuits, antennas-electromagnetics]
+
+# rfid-2027: source: https://2027.ieee-rfid.org/files/2026/09/CfP-260903.pdf (tracks "Antennas & Propagations", "Circuits, Tags & Hardware Design", "RFID ... infrastructures for IoT")
+- edition: rfid-2027
+  topics: [antennas-electromagnetics, wireless, iot]
+
+# rfidta-2027: source: https://2027.ieee-rfid-ta.org/ (areas "RFID tags & antennas", "RF & signal processing", "RFID & the Internet of Things")
+- edition: rfidta-2027
+  topics: [antennas-electromagnetics, wireless, iot]
+
+# sas-2027: source: https://sensorapps.org/2027/call-for-papers (topics "Sensing Solutions for the Internet of Things", "Smart Cities and Communities")
+- edition: sas-2027
+  topics: [iot]
+
+# scf-2027: source: https://www.servicessociety.org/scfoverview (co-located CLOUD, EDGE, ICWS, SCC, ICIOT, ICBC; page describes SCF 2026)
+- edition: scf-2027
+  topics: [cloud, iot, blockchain]
+
+# scme-2027: source: name ("Conference on Smart Learning Courses")
+- edition: scme-2027
+  topics: [education]
+
+# sicb-2027: source: https://sicb.zuj.edu.jo (tracks "Digital Innovation and Technological Transformation", "E-business and smart supply chains", "Digital Business Models")
+- edition: sicb-2027
+  topics: [business-informatics]
+
+# siml-2027: source: https://siml.ums.ac.id/2027/ (page says BIM University, Denpasar, Indonesia; hybrid with Zoom)
+- edition: siml-2027
+  country: ID
+  city: Denpasar
+
+# splitech-2027: source: https://splitech.org/ (page says "Split and Bol, Croatia")
+# splitech-2027: source: https://splitech.org/ (topics "Health, Smart Cities, Energy")
+- edition: splitech-2027
+  country: HR
+  city: Split
+  topics: [health, iot, power-energy]
+
+# syscon-2027: source: https://ieeesyscon.org/ (page says "Vancouver, Canada | April 12-15, 2027")
+- edition: syscon-2027
+  country: CA
+  city: Vancouver
+
+# tensymp-2027: source: https://tensymp27.ieee.lk/ (page says "Faculty of Engineering, University of Peradeniya, Kandy, Sri Lanka")
+- edition: tensymp-2027
+  country: LK
+  city: Kandy
+
+# timesicon-2027: source: https://timesicon2027.atdi.or.th (sessions "Digital Innovation ...", "Information Technology Management", "Digital Business Management")
+- edition: timesicon-2027
+  topics: [business-informatics]
+
+# vdeantriebssysteme-2027: source: name ("Elektromechanische Antriebssysteme" = electromechanical drive systems)
+- edition: vdeantriebssysteme-2027
+  topics: [power-energy]
+
+# wamicon-2027: source: https://www.ieeewamicon.org/ (page says "Cocoa Beach, Florida", Hilton Garden Inn Oceanfront)
+- edition: wamicon-2027
+  country: US
+  city: Cocoa Beach
+
+# wiopt-2027: source: https://wiopt2027.github.io/ (page says "hosted at EURECOM in Sophia-Antipolis, France"; suggestion IO was wrong)
+- edition: wiopt-2027
+  country: FR
+  city: Sophia-Antipolis
