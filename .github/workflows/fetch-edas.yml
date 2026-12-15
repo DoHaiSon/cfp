@@ -45,20 +45,28 @@ jobs:
           day=$(date -u +%F)
           mkdir -p data/raw/edas/rss
           target="data/raw/edas/rss/${day}.xml"
+          # Download to a temporary file: a failed download must never touch
+          # a feed already saved for this day (one uploaded by hand included).
+          tmp="$(mktemp)"
           code=$(curl -sSL --retry 3 --retry-delay 10 --max-time 60 \
             -A "Mozilla/5.0 (compatible; CFPTracker/1.0; +https://github.com/DoHaiSon/cfp)" \
             -H "Accept: application/rss+xml, application/xml;q=0.9, */*;q=0.8" \
             -H "Accept-Language: en-US,en;q=0.9" \
-            -D /tmp/headers.txt -o "$target" -w '%{http_code}' https://edas.info/rssConferences.php)
+            -D /tmp/headers.txt -o "$tmp" -w '%{http_code}' https://edas.info/rssConferences.php)
           echo "HTTP $code"
           if [ "$code" != "200" ]; then
             echo "::group::Response headers"; cat /tmp/headers.txt; echo "::endgroup::"
-            echo "::group::Response body (first 1500 bytes)"; head -c 1500 "$target"; echo; echo "::endgroup::"
-            rm -f "$target"
+            echo "::group::Response body (first 1500 bytes)"; head -c 1500 "$tmp"; echo; echo "::endgroup::"
+            rm -f "$tmp"
             echo "::error::EDAS answered HTTP $code"
             exit 1
           fi
-          python -c "import sys, xml.etree.ElementTree as E; r = E.parse(sys.argv[1]).getroot(); n = sum(1 for e in r.iter() if isinstance(e.tag, str) and e.tag.rsplit('}', 1)[-1] == 'item'); print(n, 'items'); sys.exit(0 if n else 1)" "$target"
+          if ! python -c "import sys, xml.etree.ElementTree as E; r = E.parse(sys.argv[1]).getroot(); n = sum(1 for e in r.iter() if isinstance(e.tag, str) and e.tag.rsplit('}', 1)[-1] == 'item'); print(n, 'items'); sys.exit(0 if n else 1)" "$tmp"; then
+            rm -f "$tmp"
+            echo "::error::The EDAS answer holds no conference"
+            exit 1
+          fi
+          mv "$tmp" "$target"
       # The saved feeds are converted again also when today's download
       # failed, so a change to the adapter reaches the raw records.
       - name: Convert to raw records
