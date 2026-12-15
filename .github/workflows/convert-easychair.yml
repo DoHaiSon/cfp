@@ -1,0 +1,57 @@
+name: Convert EasyChair pages
+
+# EasyChair's terms forbid automated access, so nothing here downloads from
+# EasyChair. Someone saves Smart CFP pages from a browser and uploads them to
+# data/inbox/easychair/. This workflow turns them into raw records
+# (data/raw/easychair/<YYYY-MM-DD>.jsonl), removes the pages it read and
+# starts normalization.
+on:
+  push:
+    branches: [master]
+    paths:
+      - "data/inbox/easychair/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The repository uses SHA-256 object ids, which actions/checkout cannot
+      # fetch, so the clone is done with plain git.
+      - name: Check out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r pipeline/requirements.txt
+      - name: Convert saved pages
+        run: python -m pipeline.adapters.easychair_html --inbox --remove
+      - name: Commit
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/raw/easychair data/inbox/easychair
+          if git diff --cached --quiet; then echo "No change"; echo "committed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "data: EasyChair pages saved by hand $(date -u +%F)"
+          git pull --rebase --autostash
+          git push
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+      - name: Start normalization
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/normalize.yml/dispatches" -f ref=master
