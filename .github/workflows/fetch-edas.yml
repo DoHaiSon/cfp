@@ -56,7 +56,7 @@ jobs:
             echo "::error::EDAS answered HTTP $code"
             exit 1
           fi
-          python -c "import sys, xml.etree.ElementTree as E; r = E.parse(sys.argv[1]).getroot(); n = len(list(r.iter('item'))); print(n, 'items'); sys.exit(0 if n else 1)" "$target"
+          python -c "import sys, xml.etree.ElementTree as E; r = E.parse(sys.argv[1]).getroot(); n = sum(1 for e in r.iter() if isinstance(e.tag, str) and e.tag.rsplit('}', 1)[-1] == 'item'); print(n, 'items'); sys.exit(0 if n else 1)" "$target"
       - name: Convert to raw records
         run: python -m pipeline.adapters.edas_rss --all
       - name: Commit

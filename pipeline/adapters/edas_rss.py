@@ -175,18 +175,30 @@ def convert(xml_text, fetched_at):
     A list of raw record dicts in the ``cfp.raw/1`` format.
     """
     root = ElementTree.fromstring(xml_text)
+    # The feed is RSS 1.0 (RDF) with namespaced tags. Drop the namespaces so
+    # RSS 2.0 and RSS 1.0 documents read the same way.
+    for element in root.iter():
+        if isinstance(element.tag, str) and "}" in element.tag:
+            element.tag = element.tag.split("}", 1)[1]
     records = []
     for item in root.iter("item"):
         original = {child.tag: (child.text or "").strip() for child in item}
+        if not original.get("link") and item.get("{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about"):
+            original["about"] = item.get("{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about")
         title = text_of(item, "title")
         link = text_of(item, "link")
         description = text_of(item, "description")
-        guid = text_of(item, "guid")
+        guid = text_of(item, "guid") or original.get("about")
         published = None
         if text_of(item, "pubDate"):
             try:
                 published = parsedate_to_datetime(text_of(item, "pubDate"))
             except (TypeError, ValueError):
+                published = None
+        elif text_of(item, "date"):
+            try:
+                published = datetime.fromisoformat(text_of(item, "date").replace("Z", "+00:00"))
+            except ValueError:
                 published = None
         conference_id = None
         for candidate in (link, guid):
