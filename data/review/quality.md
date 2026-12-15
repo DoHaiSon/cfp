@@ -1,4 +1,4 @@
-# Data quality (2026-12-15T15:10:12Z)
+# Data quality (2026-12-15T15:10:56Z)
 
 > [!WARNING]
 > Editions with at least one topic, Editions joined to a ranking (series listed in ICORE only) crossed the limit.
@@ -18,6 +18,6 @@
 | Editions with flags | 33 |
 | Records not parsed (in queue) | 0 |
 | Review queue entries | 509 |
-| New review entries | 445 |
+| New review entries | 0 |
 | City table | geonames |
 | Ranking tables loaded | CORE2008, CORE2013, CORE2014, CORE2017, CORE2018, CORE2020, CORE2021, CORE2023, ERA2010, ICORE2026 |
