@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T22:29:48Z",
+  "generated_at": "2026-12-15T22:32:30Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -1634,7 +1634,7 @@
         "3rd International Conference on Artificial Intelligence and Machine Learning",
         "6th International Conference on Frontiers of Artificial Intelligence and Machine Learning"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:artificialintelligence-2027, wikicfp:182862]\n# or, when they are different events:\n- different: [official:artificialintelligence-2027, wikicfp:182862]",
       "refs": [
         "official:artificialintelligence-2027",
@@ -1650,7 +1650,7 @@
         "3rd International Conference on Artificial Intelligence and Machine Learning",
         "8th International Conference on Soft Computing, Artificial Intelligence and Machine Learning"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:artificialintelligence-2027, wikicfp:195439]\n# or, when they are different events:\n- different: [official:artificialintelligence-2027, wikicfp:195439]",
       "refs": [
         "official:artificialintelligence-2027",
@@ -1682,7 +1682,7 @@
         "IEEE International Symposium on Cluster, Cloud and Internet Computing",
         "Workshop on Computational Intelligence in Cluster, Cloud, and Internet Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:ccgrid27, official:cic2-2027]\n# or, when they are different events:\n- different: [ccfddl:ccgrid27, official:cic2-2027]",
       "refs": [
         "ccfddl:ccgrid27",
@@ -1746,7 +1746,7 @@
         "International Computer Software and Applications Conference",
         "36th International Conference on Computer Theory and Applications - Towards Smart Applications and AI-driven Secure Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:compsac26, wikicfp:202646]\n# or, when they are different events:\n- different: [ccfddl:compsac26, wikicfp:202646]",
       "refs": [
         "ccfddl:compsac26",
@@ -1762,7 +1762,7 @@
         "International Computer Software and Applications Conference",
         "ACM--2027 16th International Conference on Software and Computer Applications (ICSCA 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:compsac27, official:icsca-2027]\n# or, when they are different events:\n- different: [ccfddl:compsac27, official:icsca-2027]",
       "refs": [
         "ccfddl:compsac27",
@@ -1778,7 +1778,7 @@
         "International Computer Software and Applications Conference",
         "ACM--2027 16th International Conference on Software and Computer Applications (ICSCA 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:compsac27, wikicfp:194995]\n# or, when they are different events:\n- different: [ccfddl:compsac27, wikicfp:194995]",
       "refs": [
         "ccfddl:compsac27",
@@ -1858,7 +1858,7 @@
         "8th International Conference on Data Mining and NLP",
         "International Conference on Data Mining"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:dnlp-2027, wikicfp:203482]\n# or, when they are different events:\n- different: [official:dnlp-2027, wikicfp:203482]",
       "refs": [
         "official:dnlp-2027",
@@ -2002,7 +2002,7 @@
         "2027 6th International Conference on Frontiers of Artificial Intelligence and Machine Learning",
         "3rd International Conference on Artificial Intelligence and Machine Learning"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:faiml-2027, wikicfp:204669]\n# or, when they are different events:\n- different: [official:faiml-2027, wikicfp:204669]",
       "refs": [
         "official:faiml-2027",
@@ -2098,7 +2098,7 @@
         "International Conference on Computer and Applications 26",
         "36th International Conference on Computer Theory and Applications - Towards Smart Applications and AI-driven Secure Systems"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [edas:35014, wikicfp:202646]\n# or, when they are different events:\n- different: [edas:35014, wikicfp:202646]",
       "refs": [
         "edas:35014",
@@ -2114,7 +2114,7 @@
         "IEEE International Conference on Computer Communications and Networks",
         "11th International Conference on Networks and Communications"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icccn27, wikicfp:195089]\n# or, when they are different events:\n- different: [ccfddl:icccn27, wikicfp:195089]",
       "refs": [
         "ccfddl:icccn27",
@@ -2242,7 +2242,7 @@
         "IEEE International Conference on Software Testing, Verification and Validation",
         "3rd International Workshop on Secure, Accountable, and Verifiable Machine Learning"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icst2027, official:safeml-2027]\n# or, when they are different events:\n- different: [ccfddl:icst2027, official:safeml-2027]",
       "refs": [
         "ccfddl:icst2027",
@@ -2258,7 +2258,7 @@
         "2027 15th International Conference on Information and Communication Technology (ICoICT)",
         "International Conference on Advances in Information and Communication Technology"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [edas:35977, official:icta-2027]\n# or, when they are different events:\n- different: [edas:35977, official:icta-2027]",
       "refs": [
         "edas:35977",
@@ -2322,7 +2322,7 @@
         "International Joint Conference on Artificial Intelligence",
         "International Conference on Artificial Intelligence - University of Bisha2027"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:ijcai27, edas:35580]\n# or, when they are different events:\n- different: [ccfddl:ijcai27, edas:35580]",
       "refs": [
         "ccfddl:ijcai27",
@@ -2338,7 +2338,7 @@
         "2027 2nd International Conference on Intelligent Signal and Image Processing",
         "13th International Conference on Image and Signal Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:isip-2027, wikicfp:192361]\n# or, when they are different events:\n- different: [official:isip-2027, wikicfp:192361]",
       "refs": [
         "official:isip-2027",
@@ -2514,7 +2514,7 @@
         "ACM International Conference on Multimedia Systems",
         "35th ACM International Conference on Multimedia"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:mmsys27, official:acmmm-2027]\n# or, when they are different events:\n- different: [ccfddl:mmsys27, official:acmmm-2027]",
       "refs": [
         "ccfddl:mmsys27",
@@ -2530,7 +2530,7 @@
         "ACM International Conference on Multimedia Systems",
         "35th ACM International Conference on Multimedia"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:mmsys27, openreview:acmmm.org/ACMMM/2027/Conference]\n# or, when they are different events:\n- different: [ccfddl:mmsys27, openreview:acmmm.org/ACMMM/2027/Conference]",
       "refs": [
         "ccfddl:mmsys27",
@@ -2546,7 +2546,7 @@
         "ACM International Conference on Multimedia Systems",
         "35th ACM International Conference on Multimedia"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:mmsys-2027, openreview:acmmm.org/ACMMM/2027/Conference]\n# or, when they are different events:\n- different: [official:mmsys-2027, openreview:acmmm.org/ACMMM/2027/Conference]",
       "refs": [
         "official:mmsys-2027",
@@ -2578,7 +2578,7 @@
         "Chinese Conference on Pattern Recognition and Computer Vision",
         "Conference on Computer Vision and Pattern Recognition 2027"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:prcv27, openreview:thecvf.com/CVPR/2027/Conference]\n# or, when they are different events:\n- different: [ccfddl:prcv27, openreview:thecvf.com/CVPR/2027/Conference]",
       "refs": [
         "ccfddl:prcv27",
@@ -2658,7 +2658,7 @@
         "8th International Conference on Soft Computing, Artificial Intelligence and Machine Learning",
         "3rd International Conference on Artificial Intelligence and Machine Learning"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:saim-2027, wikicfp:204669]\n# or, when they are different events:\n- different: [official:saim-2027, wikicfp:204669]",
       "refs": [
         "official:saim-2027",
@@ -2674,7 +2674,7 @@
         "12th International Conference on Signal and Image Processing",
         "2026 10th International Conference on Vision, Image and Signal Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:sigi-2026, wikicfp:201196]\n# or, when they are different events:\n- different: [official:sigi-2026, wikicfp:201196]",
       "refs": [
         "official:sigi-2026",
@@ -2722,7 +2722,7 @@
         "15th International Conference on Signal Image Processing and Multimedia",
         "SPIE--2027 12th International Conference on Multimedia and Image Processing (ICMIP 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:sipm-2027, wikicfp:199955]\n# or, when they are different events:\n- different: [official:sipm-2027, wikicfp:199955]",
       "refs": [
         "official:sipm-2027",
@@ -2754,7 +2754,7 @@
         "SPIE--2027 12th International Conference on Multimedia and Image Processing (ICMIP 2027)",
         "15th International Conference on Signal Image Processing and Multimedia"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:spieicmip-2027, wikicfp:194359]\n# or, when they are different events:\n- different: [official:spieicmip-2027, wikicfp:194359]",
       "refs": [
         "official:spieicmip-2027",
@@ -2770,7 +2770,7 @@
         "IEEE Wireless Communications and Networking Conference",
         "IEEE Wireless Communications and Networking Conference (WCNC) | International Workshop on AI Methods for Secure and Resilient Mobile Networks (AI4SecureNets)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:wcnc27, official:wcncai4securenets-2027]\n# or, when they are different events:\n- different: [ccfddl:wcnc27, official:wcncai4securenets-2027]",
       "refs": [
         "ccfddl:wcnc27",
@@ -3113,7 +3113,7 @@
       "edition_id": "soda-2026",
       "id": "4a00d907e6d4",
       "kind": "publisher_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: soda-2026\n  publisher: ACM",
       "refs": [
         "ccfddl:soda26"
@@ -3290,7 +3290,7 @@
     {
       "id": "0dbd0bfa401e",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: ai\n  ranking:\n    CORE2014: {acronym: \"AI\", title: \"Australasian Joint Conference on Artificial Intelligence\"}\n    # or {acronym: \"AI\", title: \"IASTED International Conference on Applied Informatics\"}\n    # or: none\n    CORE2013: {acronym: \"AI\", title: \"Australasian Joint Conference on Artificial Intelligence\"}\n    # or {acronym: \"AI\", title: \"IASTED International Conference on Applied Informatics\"}\n    # or: none",
       "ranking_sources": [
         "CORE2014",
@@ -5912,7 +5912,7 @@
     {
       "id": "9af3b64adf66",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: idea\n  ranking:\n    ERA2010: {acronym: \"IDEA\", title: \"Interior Design Educators Association (IDEA) Conference\"}\n    # or: none",
       "ranking_sources": [
         "ERA2010"
@@ -7490,7 +7490,7 @@
     {
       "id": "dec6af44118d",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: stc\n  ranking:\n    CORE2018: {acronym: \"STC\", title: \"ACM Workshop on Scalable Trusted Computing\"}\n    # or: none\n    CORE2017: {acronym: \"STC\", title: \"ACM Workshop on Scalable Trusted Computing\"}\n    # or: none\n    CORE2014: {acronym: \"STC\", title: \"ACM Workshop on Scalable Trusted Computing\"}\n    # or: none\n    CORE2013: {acronym: \"STC\", title: \"ACM Workshop on Scalable Trusted Computing\"}\n    # or: none\n    ERA2010: {acronym: \"STC\", title: \"ACM Workshop on Scalable Trusted Computing\"}\n    # or: none",
       "ranking_sources": [
         "CORE2018",
@@ -13311,7 +13311,7 @@
       "id": "9aa9e03f090e",
       "kind": "topics_unknown",
       "name": "7th International Workshop on Computational Methods for Online Discourse Analysis",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: beyondfacts-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:ACM.org/TheWebConf/2027/Workshop/BeyondFacts"
@@ -13694,7 +13694,7 @@
       "id": "24d7ee8a5ba5",
       "kind": "topics_unknown",
       "name": "The First International Workshop on Item IDentifiers Design, Evaluation, and Adaptation",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: idea-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:ACM.org/TheWebConf/2027/Workshop/IDEA"
@@ -14119,7 +14119,7 @@
       "id": "74cf0b050941",
       "kind": "topics_unknown",
       "name": "STC@COMPSAC 2027: Student Thesis-in-4-Minutes Competition @ COMPSAC 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: stc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "wikicfp:204153"
