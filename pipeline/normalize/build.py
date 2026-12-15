@@ -95,7 +95,8 @@ def load_raw(folder):
 def pick(cluster, field):
     """First non-empty value of a field, best record first.
 
-    Official sources come first, then the most recent snapshot.
+    Official sources come first, then a record marked as a conference, then
+    the most recent snapshot (see :func:`dedupe.preference`).
 
     Parameters
     ----------
@@ -108,7 +109,7 @@ def pick(cluster, field):
     -------
     The value or ``None``.
     """
-    ordered = sorted(cluster, key=lambda item: (item["official"], item["fetched_at"]), reverse=True)
+    ordered = sorted(cluster, key=dedupe.preference, reverse=True)
     for candidate in ordered:
         value = candidate.get(field)
         if value not in (None, "", []):
@@ -128,7 +129,7 @@ def pick_homepage(cluster):
     -------
     A URL or ``None``.
     """
-    ordered = sorted(cluster, key=lambda item: (item["official"], item["fetched_at"]), reverse=True)
+    ordered = sorted(cluster, key=dedupe.preference, reverse=True)
     for candidate in ordered:
         if candidate.get("homepage") and not is_shared_host(host_of(candidate["homepage"])):
             return candidate["homepage"]
