@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:50:46Z",
+  "generated_at": "2026-12-15T17:53:55Z",
   "items": [
     {
       "edition_id": "acmmm-2027",
@@ -2590,6 +2590,636 @@
       ],
       "suggestions": [],
       "summary": "xgimpactonitandsystems-2022: country unknown for \"IT Professional Magazine\" (no country or known city in the location)"
+    },
+    {
+      "edition_id": "aaai-d10f-2027",
+      "id": "f16e2d91e475",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: aaai-d10f-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:AAAI.org/2027/Bridge/StreamingCL"
+      ],
+      "rejected": [
+        {
+          "end": "2026-11-06",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:AAAI.org/2027/Bridge/StreamingCL",
+          "start": "2026-11-06"
+        }
+      ],
+      "summary": "aaai-d10f-2027: no plausible event dates for 2027 (openreview:AAAI.org/2027/Bridge/StreamingCL 2026-11-06..2026-11-06 (wrong_year))"
+    },
+    {
+      "edition_id": "ai4x-2027",
+      "id": "6e99f0dc3ad2",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: ai4x-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:AI4X.cc/2027/Conference"
+      ],
+      "rejected": [
+        {
+          "end": "2026-09-08",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:AI4X.cc/2027/Conference",
+          "start": "2026-09-08"
+        }
+      ],
+      "summary": "ai4x-2027: no plausible event dates for 2027 (openreview:AI4X.cc/2027/Conference 2026-09-08..2026-09-08 (wrong_year))"
+    },
+    {
+      "edition_id": "aics-208c-2027",
+      "id": "220da7a7a7ee",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: aics-208c-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:AAAI.org/2027/Workshop/AICS"
+      ],
+      "rejected": [
+        {
+          "end": "2026-10-12",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:AAAI.org/2027/Workshop/AICS",
+          "start": "2026-10-12"
+        }
+      ],
+      "summary": "aics-208c-2027: no plausible event dates for 2027 (openreview:AAAI.org/2027/Workshop/AICS 2026-10-12..2026-10-12 (wrong_year))"
+    },
+    {
+      "edition_id": "apexai-2027",
+      "id": "76bcbf2e0c32",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: apexai-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:HiPEAC.net/2027/Workshop/APEX-AI"
+      ],
+      "rejected": [
+        {
+          "end": "2026-12-19",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:HiPEAC.net/2027/Workshop/APEX-AI",
+          "start": "2026-12-19"
+        }
+      ],
+      "summary": "apexai-2027: no plausible event dates for 2027 (openreview:HiPEAC.net/2027/Workshop/APEX-AI 2026-12-19..2026-12-19 (wrong_year))"
+    },
+    {
+      "edition_id": "bcb-2027",
+      "id": "bc588056f295",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: bcb-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:ACM.org/BCB/2027/Conference"
+      ],
+      "rejected": [
+        {
+          "end": "2026-11-16",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:ACM.org/BCB/2027/Conference",
+          "start": "2026-11-16"
+        }
+      ],
+      "summary": "bcb-2027: no plausible event dates for 2027 (openreview:ACM.org/BCB/2027/Conference 2026-11-16..2026-11-16 (wrong_year))"
+    },
+    {
+      "edition_id": "calipose-2027",
+      "id": "675346aebc42",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: calipose-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:thecvf.com/WACV/2027/Workshop/CALIPOSE"
+      ],
+      "rejected": [
+        {
+          "end": "2026-12-04",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:thecvf.com/WACV/2027/Workshop/CALIPOSE",
+          "start": "2026-12-04"
+        }
+      ],
+      "summary": "calipose-2027: no plausible event dates for 2027 (openreview:thecvf.com/WACV/2027/Workshop/CALIPOSE 2026-12-04..2026-12-04 (wrong_year))"
+    },
+    {
+      "edition_id": "cits-2022",
+      "id": "117929ade88f",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: cits-2022\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "wikicfp:159235"
+      ],
+      "rejected": [
+        {
+          "end": "2023-03-07",
+          "lone": false,
+          "origin": "text",
+          "reason": "too_long",
+          "ref": "wikicfp:159235",
+          "start": "2023-01-07"
+        }
+      ],
+      "summary": "cits-2022: no plausible event dates for 2022 (wikicfp:159235 2023-01-07..2023-03-07 (too_long))"
+    },
+    {
+      "edition_id": "codemates-2027",
+      "id": "c686bb722e95",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: codemates-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:ACM.org/TheWebConf/2027/Workshop/CodeMates"
+      ],
+      "rejected": [
+        {
+          "end": "2026-11-01",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:ACM.org/TheWebConf/2027/Workshop/CodeMates",
+          "start": "2026-11-01"
+        }
+      ],
+      "summary": "codemates-2027: no plausible event dates for 2027 (openreview:ACM.org/TheWebConf/2027/Workshop/CodeMates 2026-11-01..2026-11-01 (wrong_year))"
+    },
+    {
+      "edition_id": "crv-2027",
+      "id": "10cc7d231e4a",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: crv-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:computerrobotvision.org/CRV/2027/Conference"
+      ],
+      "rejected": [
+        {
+          "end": "2026-11-20",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:computerrobotvision.org/CRV/2027/Conference",
+          "start": "2026-11-20"
+        }
+      ],
+      "summary": "crv-2027: no plausible event dates for 2027 (openreview:computerrobotvision.org/CRV/2027/Conference 2026-11-20..2026-11-20 (wrong_year))"
+    },
+    {
+      "edition_id": "cvpathvision4neuroatwacv-2027",
+      "id": "db92edf2ef38",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: cvpathvision4neuroatwacv-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro"
+      ],
+      "rejected": [
+        {
+          "end": "2026-01-04",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro",
+          "start": "2026-01-04"
+        }
+      ],
+      "summary": "cvpathvision4neuroatwacv-2027: no plausible event dates for 2027 (openreview:thecvf.com/WACV/2027/Workshop/CVPath-Vision4Neuro 2026-01-04..2026-01-04 (wrong_year))"
+    },
+    {
+      "edition_id": "dai-0b59-2027",
+      "id": "9c0eaa87220b",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: dai-0b59-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:AAAI.org/2027/Workshop/DAI"
+      ],
+      "rejected": [
+        {
+          "end": "2026-10-09",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:AAAI.org/2027/Workshop/DAI",
+          "start": "2026-10-09"
+        }
+      ],
+      "summary": "dai-0b59-2027: no plausible event dates for 2027 (openreview:AAAI.org/2027/Workshop/DAI 2026-10-09..2026-10-09 (wrong_year))"
+    },
+    {
+      "edition_id": "distributedmorphology-2026",
+      "id": "82c1ac4750c7",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: distributedmorphology-2026\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:Word-Formation/2026/Workshop/Distributed_Morphology"
+      ],
+      "rejected": [
+        {
+          "end": "2027-06-15",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:Word-Formation/2026/Workshop/Distributed_Morphology",
+          "start": "2027-06-15"
+        }
+      ],
+      "summary": "distributedmorphology-2026: no plausible event dates for 2026 (openreview:Word-Formation/2026/Workshop/Distributed_Morphology 2027-06-15..2027-06-15 (wrong_year))"
+    },
+    {
+      "edition_id": "eacl-2027",
+      "id": "47f2ea3c9510",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: eacl-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:eacl.org/EACL/2027/INFW"
+      ],
+      "rejected": [
+        {
+          "end": "2026-11-09",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:eacl.org/EACL/2027/INFW",
+          "start": "2026-11-09"
+        }
+      ],
+      "summary": "eacl-2027: no plausible event dates for 2027 (openreview:eacl.org/EACL/2027/INFW 2026-11-09..2026-11-09 (wrong_year))"
+    },
+    {
+      "edition_id": "fcst-2027",
+      "id": "261f21027efb",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: fcst-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "wikicfp:202738"
+      ],
+      "rejected": [
+        {
+          "end": "2022-02-28",
+          "lone": false,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "wikicfp:202738",
+          "start": "2022-02-27"
+        }
+      ],
+      "summary": "fcst-2027: no plausible event dates for 2027 (wikicfp:202738 2022-02-27..2022-02-28 (wrong_year))"
+    },
+    {
+      "edition_id": "flores-2027",
+      "id": "70058681b031",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: flores-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:coling-iccl.org/COLING/2027/Workshop/FLoRes"
+      ],
+      "rejected": [
+        {
+          "end": "2026-11-29",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:coling-iccl.org/COLING/2027/Workshop/FLoRes",
+          "start": "2026-11-29"
+        }
+      ],
+      "summary": "flores-2027: no plausible event dates for 2027 (openreview:coling-iccl.org/COLING/2027/Workshop/FLoRes 2026-11-29..2026-11-29 (wrong_year))"
+    },
+    {
+      "edition_id": "gai-2027",
+      "id": "3a8b6f466f24",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: gai-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "wikicfp:204813"
+      ],
+      "rejected": [
+        {
+          "end": "2027-09-07",
+          "lone": false,
+          "origin": "text",
+          "reason": "too_long",
+          "ref": "wikicfp:204813",
+          "start": "2027-07-05"
+        }
+      ],
+      "summary": "gai-2027: no plausible event dates for 2027 (wikicfp:204813 2027-07-05..2027-09-07 (too_long))"
+    },
+    {
+      "edition_id": "humancentricagms-2027",
+      "id": "b1f97b744441",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: humancentricagms-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:AAAI.org/2027/Workshop/Human-Centric_AgMS"
+      ],
+      "rejected": [
+        {
+          "end": "2026-10-13",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:AAAI.org/2027/Workshop/Human-Centric_AgMS",
+          "start": "2026-10-13"
+        }
+      ],
+      "summary": "humancentricagms-2027: no plausible event dates for 2027 (openreview:AAAI.org/2027/Workshop/Human-Centric_AgMS 2026-10-13..2026-10-13 (wrong_year))"
+    },
+    {
+      "edition_id": "ieee-2027",
+      "id": "37dc27348b7a",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: ieee-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:IEEE.org/CISA/2027/Conference"
+      ],
+      "rejected": [
+        {
+          "end": "2026-10-13",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:IEEE.org/CISA/2027/Conference",
+          "start": "2026-10-13"
+        }
+      ],
+      "summary": "ieee-2027: no plausible event dates for 2027 (openreview:IEEE.org/CISA/2027/Conference 2026-10-13..2026-10-13 (wrong_year))"
+    },
+    {
+      "edition_id": "iicair-2027",
+      "id": "7f820065cb47",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: iicair-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:ACM.org/IIC-AIR/2027/Conference"
+      ],
+      "rejected": [
+        {
+          "end": "2026-07-14",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:ACM.org/IIC-AIR/2027/Conference",
+          "start": "2026-07-14"
+        }
+      ],
+      "summary": "iicair-2027: no plausible event dates for 2027 (openreview:ACM.org/IIC-AIR/2027/Conference 2026-07-14..2026-07-14 (wrong_year))"
+    },
+    {
+      "edition_id": "medwm-2027",
+      "id": "c0afed4d6605",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: medwm-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:AAAI.org/2027/Workshop/MEDWM"
+      ],
+      "rejected": [
+        {
+          "end": "2026-10-15",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:AAAI.org/2027/Workshop/MEDWM",
+          "start": "2026-10-15"
+        }
+      ],
+      "summary": "medwm-2027: no plausible event dates for 2027 (openreview:AAAI.org/2027/Workshop/MEDWM 2026-10-15..2026-10-15 (wrong_year))"
+    },
+    {
+      "edition_id": "mellm-2027",
+      "id": "9a8fb37976c2",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: mellm-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:coling-iccl.org/COLING/2027/Workshop/MeLLM"
+      ],
+      "rejected": [
+        {
+          "end": "2026-11-29",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:coling-iccl.org/COLING/2027/Workshop/MeLLM",
+          "start": "2026-11-29"
+        }
+      ],
+      "summary": "mellm-2027: no plausible event dates for 2027 (openreview:coling-iccl.org/COLING/2027/Workshop/MeLLM 2026-11-29..2026-11-29 (wrong_year))"
+    },
+    {
+      "edition_id": "midl-bf9f-2027",
+      "id": "f87be470a964",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: midl-bf9f-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:MIDL.io/2027/Clinical_Translation_and_Validation"
+      ],
+      "rejected": [
+        {
+          "end": "2026-09-14",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:MIDL.io/2027/Clinical_Translation_and_Validation",
+          "start": "2026-09-14"
+        }
+      ],
+      "summary": "midl-bf9f-2027: no plausible event dates for 2027 (openreview:MIDL.io/2027/Clinical_Translation_and_Validation 2026-09-14..2026-09-14 (wrong_year))"
+    },
+    {
+      "edition_id": "naacl-c5be-2027",
+      "id": "2a05eceb20a8",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: naacl-c5be-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:aclweb.org/NAACL/2027/SRW"
+      ],
+      "rejected": [
+        {
+          "end": "2026-09-13",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:aclweb.org/NAACL/2027/SRW",
+          "start": "2026-09-13"
+        }
+      ],
+      "summary": "naacl-c5be-2027: no plausible event dates for 2027 (openreview:aclweb.org/NAACL/2027/SRW 2026-09-13..2026-09-13 (wrong_year))"
+    },
+    {
+      "edition_id": "scia-2027",
+      "id": "dcfbfacc63d2",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: scia-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "wikicfp:200328"
+      ],
+      "rejected": [
+        {
+          "end": "2027-06-11",
+          "lone": false,
+          "origin": "text",
+          "reason": "end_before_start",
+          "ref": "wikicfp:200328",
+          "start": "2028-04-08"
+        }
+      ],
+      "summary": "scia-2027: no plausible event dates for 2027 (wikicfp:200328 2028-04-08..2027-06-11 (end_before_start))"
+    },
+    {
+      "edition_id": "spelll-2026",
+      "id": "85a52fc5f7e7",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: spelll-2026\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:SPELLL.org/2026/Tutorial"
+      ],
+      "rejected": [
+        {
+          "end": "2027-05-31",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:SPELLL.org/2026/Tutorial",
+          "start": "2027-05-31"
+        }
+      ],
+      "summary": "spelll-2026: no plausible event dates for 2026 (openreview:SPELLL.org/2026/Tutorial 2027-05-31..2027-05-31 (wrong_year))"
+    },
+    {
+      "edition_id": "spiecsitc-2027",
+      "id": "e83cba6108f0",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: spiecsitc-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "wikicfp:127474"
+      ],
+      "rejected": [
+        {
+          "end": "2026-04-30",
+          "lone": false,
+          "origin": "text",
+          "reason": "end_before_start",
+          "ref": "wikicfp:127474",
+          "start": "2027-04-28"
+        }
+      ],
+      "summary": "spiecsitc-2027: no plausible event dates for 2027 (wikicfp:127474 2027-04-28..2026-04-30 (end_before_start))"
+    },
+    {
+      "edition_id": "stab-2027",
+      "id": "ca831c87573d",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: stab-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:slads.scichina.com/STAB/2027/Conference"
+      ],
+      "rejected": [
+        {
+          "end": "2026-10-25",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:slads.scichina.com/STAB/2027/Conference",
+          "start": "2026-10-25"
+        }
+      ],
+      "summary": "stab-2027: no plausible event dates for 2027 (openreview:slads.scichina.com/STAB/2027/Conference 2026-10-25..2026-10-25 (wrong_year))"
+    },
+    {
+      "edition_id": "wassa-2027",
+      "id": "45cbf5cc09c9",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: wassa-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:coling-iccl.org/COLING/2027/Workshop/WASSA"
+      ],
+      "rejected": [
+        {
+          "end": "2026-11-20",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:coling-iccl.org/COLING/2027/Workshop/WASSA",
+          "start": "2026-11-20"
+        }
+      ],
+      "summary": "wassa-2027: no plausible event dates for 2027 (openreview:coling-iccl.org/COLING/2027/Workshop/WASSA 2026-11-20..2026-11-20 (wrong_year))"
+    },
+    {
+      "edition_id": "wikiworkshop-2027",
+      "id": "81129ef473f4",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: wikiworkshop-2027\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "openreview:wikimedia.org/Wiki_Workshop/2027/Research_Track"
+      ],
+      "rejected": [
+        {
+          "end": "2026-12-14",
+          "lone": true,
+          "origin": "fields",
+          "reason": "wrong_year",
+          "ref": "openreview:wikimedia.org/Wiki_Workshop/2027/Research_Track",
+          "start": "2026-12-14"
+        }
+      ],
+      "summary": "wikiworkshop-2027: no plausible event dates for 2027 (openreview:wikimedia.org/Wiki_Workshop/2027/Research_Track 2026-12-14..2026-12-14 (wrong_year))"
+    },
+    {
+      "edition_id": "xgimpactonitandsystems-2022",
+      "id": "b39379d8a611",
+      "kind": "event_dates_dropped",
+      "new": true,
+      "override_yaml": "- edition: xgimpactonitandsystems-2022\n  start:   # YYYY-MM-DD\n  end: ",
+      "refs": [
+        "wikicfp:165116"
+      ],
+      "rejected": [
+        {
+          "end": "2022-11-25",
+          "lone": false,
+          "origin": "text",
+          "reason": "too_long",
+          "ref": "wikicfp:165116",
+          "start": "2022-06-11"
+        }
+      ],
+      "summary": "xgimpactonitandsystems-2022: no plausible event dates for 2022 (wikicfp:165116 2022-06-11..2022-11-25 (too_long))"
     },
     {
       "id": "184f924df164",
@@ -7137,7 +7767,7 @@
           "candidates": [
             {
               "acronym": "ICRA",
-              "rank": "B (needs review)",
+              "rank": "B",
               "score": 47.05882352941177,
               "title": "IEEE International Conference on Robotics and Automation"
             }
@@ -9661,36 +10291,6 @@
     },
     {
       "editions": [
-        "bis-2026",
-        "miccai-51c3-2026",
-        "www-2026",
-        "www-2027",
-        "turc-2026",
-        "aft-2025",
-        "aft-2026",
-        "apbc-2025",
-        "apbc-2026",
-        "bibm-2025",
-        "bibm-2026",
-        "bigdata-2025",
-        "bigdata-2026",
-        "bis-2025",
-        "bis-2027",
-        "chase-2025",
-        "chase-2026",
-        "chase-2027",
-        "cloud-2025",
-        "cloud-2026"
-      ],
-      "id": "1ee666a8e221",
-      "kind": "source_topic_unmapped",
-      "label": "Interdiscipline/Mixture/Emerging",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"Interdiscipline/Mixture/Emerging\": []",
-      "summary": "Source topic \"Interdiscipline/Mixture/Emerging\" has no mapping (60 editions)"
-    },
-    {
-      "editions": [
         "gsets-2027"
       ],
       "id": "00622b2cadb6",
@@ -11974,19 +12574,6 @@
       "unmapped": []
     },
     {
-      "edition_id": "adcom-2027",
-      "id": "9df2cfaa6707",
-      "kind": "topics_unknown",
-      "name": "13th International conference on Advanced Computing",
-      "new": false,
-      "override_yaml": "- edition: adcom-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "wikicfp:195149"
-      ],
-      "summary": "adcom-2027: no topic for \"13th International conference on Advanced Computing\"",
-      "unmapped": []
-    },
-    {
       "edition_id": "aeet-2027",
       "id": "ed712d2975f0",
       "kind": "topics_unknown",
@@ -11998,36 +12585,6 @@
       ],
       "summary": "aeet-2027: no topic for \"IEEE--2027 3rd International Conference on Applied Electrical Engineering and Technology (AEET 2027)\"",
       "unmapped": []
-    },
-    {
-      "edition_id": "aft-2025",
-      "id": "2c7838512244",
-      "kind": "topics_unknown",
-      "name": "Advances in Financial Technologies",
-      "new": false,
-      "override_yaml": "- edition: aft-2025\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "ccfddl:aft25"
-      ],
-      "summary": "aft-2025: no topic for \"Advances in Financial Technologies\"",
-      "unmapped": [
-        "Interdiscipline/Mixture/Emerging"
-      ]
-    },
-    {
-      "edition_id": "aft-2026",
-      "id": "125573ae63e9",
-      "kind": "topics_unknown",
-      "name": "Advances in Financial Technologies",
-      "new": false,
-      "override_yaml": "- edition: aft-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "ccfddl:aft26"
-      ],
-      "summary": "aft-2026: no topic for \"Advances in Financial Technologies\"",
-      "unmapped": [
-        "Interdiscipline/Mixture/Emerging"
-      ]
     },
     {
       "edition_id": "ai4x-2027",
@@ -12324,53 +12881,6 @@
       ],
       "summary": "codata-2027: no topic for \"Workshop on Tacit Data Work: Eliciting Expertise in Human-Agent Collaborative Data Work\"",
       "unmapped": []
-    },
-    {
-      "edition_id": "cogsci-2025",
-      "id": "76ba4ad3c61d",
-      "kind": "topics_unknown",
-      "name": "Annual Meeting of the Cognitive Science Society",
-      "new": false,
-      "override_yaml": "- edition: cogsci-2025\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "ccfddl:cogsci25"
-      ],
-      "summary": "cogsci-2025: no topic for \"Annual Meeting of the Cognitive Science Society\"",
-      "unmapped": [
-        "Interdiscipline/Mixture/Emerging"
-      ]
-    },
-    {
-      "edition_id": "cogsci-2026",
-      "id": "dcf5fadaaad8",
-      "kind": "topics_unknown",
-      "name": "Annual Meeting of the Cognitive Science Society",
-      "new": false,
-      "override_yaml": "- edition: cogsci-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "ccfddl:cogsci26"
-      ],
-      "summary": "cogsci-2026: no topic for \"Annual Meeting of the Cognitive Science Society\"",
-      "unmapped": [
-        "Interdiscipline/Mixture/Emerging"
-      ]
-    },
-    {
-      "edition_id": "cogsci-2027",
-      "id": "e3036c307804",
-      "kind": "topics_unknown",
-      "name": "49th Annual Meeting of the Cognitive Science Society (CogSci 2027): Symposia",
-      "new": false,
-      "override_yaml": "- edition: cogsci-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "ccfddl:cogsci27",
-        "openreview:cognitivesciencesociety.org/CogSci/2027/Symposia",
-        "openreview:cognitivesciencesociety.org/CogSci/2027/Tutorials_Workshops"
-      ],
-      "summary": "cogsci-2027: no topic for \"49th Annual Meeting of the Cognitive Science Society (CogSci 2027): Symposia\"",
-      "unmapped": [
-        "Interdiscipline/Mixture/Emerging"
-      ]
     },
     {
       "edition_id": "concepts-2027",
@@ -12688,19 +13198,6 @@
       "unmapped": []
     },
     {
-      "edition_id": "edcc-2027",
-      "id": "4e229b301663",
-      "kind": "topics_unknown",
-      "name": "22nd European Dependable Computing Conference",
-      "new": false,
-      "override_yaml": "- edition: edcc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "wikicfp:200341"
-      ],
-      "summary": "edcc-2027: no topic for \"22nd European Dependable Computing Conference\"",
-      "unmapped": []
-    },
-    {
       "edition_id": "ehpwas-de97-2026",
       "id": "1caaaed06371",
       "kind": "topics_unknown",
@@ -12937,9 +13434,7 @@
         "ccfddl:ftc27"
       ],
       "summary": "ftc-2027: no topic for \"Future Technologies Conference\"",
-      "unmapped": [
-        "Interdiscipline/Mixture/Emerging"
-      ]
+      "unmapped": []
     },
     {
       "edition_id": "gac-2027",
@@ -13153,19 +13648,6 @@
       "unmapped": []
     },
     {
-      "edition_id": "iccci-2027",
-      "id": "80ceddbdd672",
-      "kind": "topics_unknown",
-      "name": "19th International Conference on Computational Collective Intelligence",
-      "new": false,
-      "override_yaml": "- edition: iccci-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "wikicfp:204350"
-      ],
-      "summary": "iccci-2027: no topic for \"19th International Conference on Computational Collective Intelligence\"",
-      "unmapped": []
-    },
-    {
       "edition_id": "iccsitesci-2027",
       "id": "7e09a70ed1f6",
       "kind": "topics_unknown",
@@ -13228,9 +13710,7 @@
         "ccfddl:icic25"
       ],
       "summary": "icic-2025: no topic for \"International Conference on Intelligent Computing\"",
-      "unmapped": [
-        "Interdiscipline/Mixture/Emerging"
-      ]
+      "unmapped": []
     },
     {
       "edition_id": "icic-2026",
@@ -13243,9 +13723,7 @@
         "ccfddl:icic26"
       ],
       "summary": "icic-2026: no topic for \"International Conference on Intelligent Computing\"",
-      "unmapped": [
-        "Interdiscipline/Mixture/Emerging"
-      ]
+      "unmapped": []
     },
     {
       "edition_id": "icic-2027",
@@ -13258,9 +13736,7 @@
         "ccfddl:icic27"
       ],
       "summary": "icic-2027: no topic for \"International Conference on Intelligent Computing\"",
-      "unmapped": [
-        "Interdiscipline/Mixture/Emerging"
-      ]
+      "unmapped": []
     },
     {
       "edition_id": "icict-2027",
@@ -13299,19 +13775,6 @@
         "wikicfp:204767"
       ],
       "summary": "icissei-2027: no topic for \"2027 The 10th International Conference on Information Science and Systems (ICISS 2027)\"",
-      "unmapped": []
-    },
-    {
-      "edition_id": "icits-2027",
-      "id": "f4c13fccd8b4",
-      "kind": "topics_unknown",
-      "name": "2027 The 15th International Conference on Information Technology and Science (ICITS 2027)",
-      "new": false,
-      "override_yaml": "- edition: icits-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "wikicfp:203506"
-      ],
-      "summary": "icits-2027: no topic for \"2027 The 15th International Conference on Information Technology and Science (ICITS 2027)\"",
       "unmapped": []
     },
     {
@@ -13419,19 +13882,6 @@
         "wikicfp:204320"
       ],
       "summary": "icramcs-2027: no topic for \"International Conference on Research in Applied Mathematics and Computer Science ICRAMCS\"",
-      "unmapped": []
-    },
-    {
-      "edition_id": "ie-2027",
-      "id": "384dffe68f09",
-      "kind": "topics_unknown",
-      "name": "Intelligent Environments Conference",
-      "new": false,
-      "override_yaml": "- edition: ie-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "wikicfp:201241"
-      ],
-      "summary": "ie-2027: no topic for \"Intelligent Environments Conference\"",
       "unmapped": []
     },
     {
@@ -13789,19 +14239,6 @@
         "openreview:SPELLL.org/2027/Workshop/LC4"
       ],
       "summary": "lc4spelll-2027: no topic for \"Sixth Workshop on Low Resource Cross-Domain, Cross-Lingual, and Cross-Modal Content Analysis (LC4)@SPELLL2027\"",
-      "unmapped": []
-    },
-    {
-      "edition_id": "ldk-2027",
-      "id": "873e1a14c491",
-      "kind": "topics_unknown",
-      "name": "Sixth Conference on Language, Data and Knowledge",
-      "new": false,
-      "override_yaml": "- edition: ldk-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "openreview:LDK/2027/Conference"
-      ],
-      "summary": "ldk-2027: no topic for \"Sixth Conference on Language, Data and Knowledge\"",
       "unmapped": []
     },
     {
@@ -14345,19 +14782,6 @@
       "unmapped": []
     },
     {
-      "edition_id": "pcs-2027",
-      "id": "35293d25778c",
-      "kind": "topics_unknown",
-      "name": "2027 Picture Coding Symposium",
-      "new": false,
-      "override_yaml": "- edition: pcs-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "wikicfp:203117"
-      ],
-      "summary": "pcs-2027: no topic for \"2027 Picture Coding Symposium\"",
-      "unmapped": []
-    },
-    {
       "edition_id": "physunderstand-2026",
       "id": "aa2b2f091692",
       "kind": "topics_unknown",
@@ -14498,9 +14922,7 @@
         "ccfddl:recomb25"
       ],
       "summary": "recomb-2025: no topic for \"International Conference on Research inComputational Molecular Biology\"",
-      "unmapped": [
-        "Interdiscipline/Mixture/Emerging"
-      ]
+      "unmapped": []
     },
     {
       "edition_id": "recomb-2026",
@@ -14513,9 +14935,7 @@
         "ccfddl:recomb26"
       ],
       "summary": "recomb-2026: no topic for \"International Conference on Research inComputational Molecular Biology\"",
-      "unmapped": [
-        "Interdiscipline/Mixture/Emerging"
-      ]
+      "unmapped": []
     },
     {
       "edition_id": "recomb-2027",
@@ -14528,9 +14948,7 @@
         "ccfddl:recomb27"
       ],
       "summary": "recomb-2027: no topic for \"International Conference on Research inComputational Molecular Biology\"",
-      "unmapped": [
-        "Interdiscipline/Mixture/Emerging"
-      ]
+      "unmapped": []
     },
     {
       "edition_id": "rpsworkshop-2026",
@@ -14603,19 +15021,6 @@
       "unmapped": []
     },
     {
-      "edition_id": "safeprocess-2027",
-      "id": "e135bb5c1a5b",
-      "kind": "topics_unknown",
-      "name": "13th IFAC Symposium on Fault Detection, Supervision and Safety for Technical Processes",
-      "new": false,
-      "override_yaml": "- edition: safeprocess-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "wikicfp:200322"
-      ],
-      "summary": "safeprocess-2027: no topic for \"13th IFAC Symposium on Fault Detection, Supervision and Safety for Technical Processes\"",
-      "unmapped": []
-    },
-    {
       "edition_id": "sai-2025",
       "id": "1fe522287bd6",
       "kind": "topics_unknown",
@@ -14626,9 +15031,7 @@
         "ccfddl:computing25"
       ],
       "summary": "sai-2025: no topic for \"Computing Conference (SAI)\"",
-      "unmapped": [
-        "Interdiscipline/Mixture/Emerging"
-      ]
+      "unmapped": []
     },
     {
       "edition_id": "sai-2026",
@@ -14641,9 +15044,7 @@
         "ccfddl:computing26"
       ],
       "summary": "sai-2026: no topic for \"Computing Conference (SAI)\"",
-      "unmapped": [
-        "Interdiscipline/Mixture/Emerging"
-      ]
+      "unmapped": []
     },
     {
       "edition_id": "sai-2027",
@@ -14656,9 +15057,7 @@
         "ccfddl:computing27"
       ],
       "summary": "sai-2027: no topic for \"Computing Conference (SAI)\"",
-      "unmapped": [
-        "Interdiscipline/Mixture/Emerging"
-      ]
+      "unmapped": []
     },
     {
       "edition_id": "salt-2027",
@@ -14671,19 +15070,6 @@
         "openreview:saltconf.github.io/SALT/2027"
       ],
       "summary": "salt-2027: no topic for \"Semantics and Linguistic Theory 2027\"",
-      "unmapped": []
-    },
-    {
-      "edition_id": "sami-2028",
-      "id": "7b8d16ff1921",
-      "kind": "topics_unknown",
-      "name": "25th IEEE World Symposium on Applied Machine Intelligence and Informatics",
-      "new": false,
-      "override_yaml": "- edition: sami-2028\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "wikicfp:192513"
-      ],
-      "summary": "sami-2028: no topic for \"25th IEEE World Symposium on Applied Machine Intelligence and Informatics\"",
       "unmapped": []
     },
     {
@@ -15000,20 +15386,6 @@
       "unmapped": []
     },
     {
-      "edition_id": "syscon-2027",
-      "id": "d7f05e63077c",
-      "kind": "topics_unknown",
-      "name": "2027 IEEE International Systems Conference (SysCon)",
-      "new": false,
-      "override_yaml": "- edition: syscon-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "edas:35729",
-        "official:syscon-2027"
-      ],
-      "summary": "syscon-2027: no topic for \"2027 IEEE International Systems Conference (SysCon)\"",
-      "unmapped": []
-    },
-    {
       "edition_id": "tdptest-2030",
       "id": "e36a81b7f352",
       "kind": "topics_unknown",
@@ -15207,9 +15579,7 @@
         "ccfddl:acmturc2026"
       ],
       "summary": "turc-2026: no topic for \"ACM Turing Award Celebration Conference - China\"",
-      "unmapped": [
-        "Interdiscipline/Mixture/Emerging"
-      ]
+      "unmapped": []
     },
     {
       "edition_id": "uccts-2027",
