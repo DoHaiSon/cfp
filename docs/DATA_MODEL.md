@@ -96,7 +96,8 @@ Loaded when the detail panel opens. Everything in the index entry plus:
 
 - `tracks`: every track with every milestone, each with `label` (source
   wording), `status`, `time_assumed`, `zone_assumed`, `sources` and `history`.
-- `history`: list of `{kind, old, new, detected_at, source}`. `kind` is
+- `history`: list of `{kind, old, new, detected_at, source}`, plus
+  `reported_by_source: true` when the source itself listed the old date. `kind` is
   `extended` (same source, later date), `moved_earlier`, `changed`,
   `source_change` (the value changed because a better source arrived, not
   counted as an extension) or `reported` (the source itself shows the old
