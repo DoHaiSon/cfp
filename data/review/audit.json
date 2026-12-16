@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-15T23:34:06Z",
+ "data_generated_at": "2026-12-16T13:17:16Z",
  "year": 2026,
- "editions": 2385,
+ "editions": 2507,
  "errors": 0,
- "errors_hidden_or_flagged": 8,
- "warnings": 117,
+ "errors_hidden_or_flagged": 11,
+ "warnings": 131,
  "max_errors": 0,
  "failed": false,
  "checks": {
@@ -33,9 +33,17 @@
   "deadline_after_end": {
    "severity": "error",
    "description": "Abstract or submission deadline after the event ended",
-   "count": 8,
+   "count": 11,
    "open": 0,
    "items": [
+    {
+     "id": "aaba4etneurips-2026",
+     "flagged": "deadline_after_event",
+     "end": "2026-08-01",
+     "track": "main",
+     "type": "submission",
+     "at": "2026-09-01T12:00:00+00:00"
+    },
     {
      "id": "advancingsustainablefutures-2026",
      "flagged": "deadline_after_event",
@@ -69,6 +77,15 @@
      "at": "2027-08-08T23:59:00-12:00"
     },
     {
+     "id": "jsys-2026",
+     "hidden": true,
+     "flagged": "deadline_after_event",
+     "end": "2026-07-14",
+     "track": "august artifacts",
+     "type": "submission",
+     "at": "2026-08-01T23:59:00+00:00"
+    },
+    {
      "id": "lc4spelll-2026",
      "flagged": "deadline_after_event",
      "end": "2026-07-18",
@@ -83,6 +100,14 @@
      "track": "ccis proceedings",
      "type": "submission",
      "at": "2026-12-07T15:59:00+00:00"
+    },
+    {
+     "id": "odin-2026",
+     "flagged": "deadline_after_event",
+     "end": "2026-07-31",
+     "track": "main",
+     "type": "submission",
+     "at": "2026-08-08T11:59:00+00:00"
     },
     {
      "id": "plurvallmdirectsubmission-2026",
@@ -154,8 +179,8 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 91,
-   "open": 87,
+   "count": 98,
+   "open": 93,
    "items": [
     {
      "id": "act-2027",
@@ -210,6 +235,10 @@
      "status": "unknown"
     },
     {
+     "id": "cied-2026",
+     "status": "unknown"
+    },
+    {
      "id": "citi-2027",
      "status": "unknown"
     },
@@ -251,6 +280,10 @@
     },
     {
      "id": "eurobioc-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "faimibridgeepimi-2026",
      "status": "unknown"
     },
     {
@@ -343,6 +376,19 @@
      "status": "unknown"
     },
     {
+     "id": "jita-2026",
+     "status": "unknown"
+    },
+    {
+     "id": "jsys-2026",
+     "hidden": true,
+     "status": "unknown"
+    },
+    {
+     "id": "lift2-2026",
+     "status": "unknown"
+    },
+    {
      "id": "mat-2026",
      "status": "unknown"
     },
@@ -355,11 +401,19 @@
      "status": "unknown"
     },
     {
+     "id": "mobiuk-2026",
+     "status": "unknown"
+    },
+    {
      "id": "multilll-2026",
      "status": "unknown"
     },
     {
      "id": "norsk-2026",
+     "status": "unknown"
+    },
+    {
+     "id": "odin-2026",
      "status": "unknown"
     },
     {
@@ -530,8 +584,8 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 25,
-   "open": 25,
+   "count": 32,
+   "open": 32,
    "items": [
     {
      "id": "aiih-2027",
@@ -554,9 +608,29 @@
      "status": "ambiguous"
     },
     {
+     "id": "fasal-2027",
+     "location": "UMass Amherst",
+     "status": "unknown"
+    },
+    {
      "id": "fc-2026",
      "location": "St. Kitts",
      "status": "unknown"
+    },
+    {
+     "id": "fllmptneurips-2026",
+     "location": "NeurIPS Paris 2026",
+     "status": "unknown"
+    },
+    {
+     "id": "fods-2027",
+     "location": "University of Konstanz",
+     "status": "unknown"
+    },
+    {
+     "id": "globalsouthai-2026",
+     "location": "Sydney, Australia and Paris, France",
+     "status": "ambiguous"
     },
     {
      "id": "icact-2024",
@@ -591,6 +665,21 @@
     {
      "id": "ivw6g-2024",
      "location": "Niterói-RJ",
+     "status": "unknown"
+    },
+    {
+     "id": "jdse-2026",
+     "location": "Bâtiment Henri Moissan, Université Paris-Saclay",
+     "status": "unknown"
+    },
+    {
+     "id": "jita-2026",
+     "location": "Université Paris-Saclay",
+     "status": "unknown"
+    },
+    {
+     "id": "jwoc-2026",
+     "location": "Télécom Paris",
      "status": "unknown"
     },
     {
