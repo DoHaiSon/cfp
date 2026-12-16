@@ -1,4 +1,4 @@
-# Series coverage (2026-12-15)
+# Series coverage (2026-12-16)
 
 Covered: the database holds an edition that has not ended yet. Between editions: the last edition ended less than 330 days ago. Stale: the last edition is older. Share counts covered and between editions.
 
@@ -18,7 +18,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Information theory | 7 | 2 | 0 | 0 | 5 | 29% |
 | Information fusion and tracking | 3 | 1 | 0 | 0 | 2 | 33% |
 | Control | 9 | 7 | 0 | 0 | 2 | 78% |
-| Robotics | 9 | 4 | 1 | 0 | 4 | 56% |
+| Robotics | 9 | 5 | 1 | 0 | 3 | 67% |
 | Theory and algorithms | 16 | 12 | 2 | 1 | 1 | 88% |
 | Programming languages | 9 | 8 | 0 | 0 | 1 | 89% |
 | Software engineering | 18 | 17 | 1 | 0 | 0 | 100% |
@@ -29,9 +29,9 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Computing education | 6 | 4 | 0 | 0 | 2 | 67% |
 | Applied computing | 6 | 4 | 1 | 0 | 1 | 83% |
 | Information systems | 1 | 1 | 0 | 0 | 0 | 100% |
-| **All** | 249 | 185 | 37 | 1 | 26 | 89% |
+| **All** | 249 | 186 | 37 | 1 | 25 | 90% |
 
-## Missing (26)
+## Missing (25)
 
 - FOGA (Artificial intelligence, A): ACM/SIGEVO Conference on Foundations of Genetic Algorithms; official page known
 - AMIA (Applied computing): AMIA Annual Symposium; official page known
@@ -51,7 +51,6 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 - ASRU (NLP and speech): IEEE Automatic Speech Recognition and Understanding Workshop; official page known
 - WMT (NLP and speech): Conference on Machine Translation; official page known
 - FLOPS (Programming languages): International Symposium on Functional and Logic Programming; official page known
-- Humanoids (Robotics): IEEE-RAS International Conference on Humanoid Robots; no official page in the list
 - ISER (Robotics): International Symposium on Experimental Robotics; no official page in the list
 - ISRR (Robotics): International Symposium of Robotics Research; no official page in the list
 - WAFR (Robotics): Workshop on the Algorithmic Foundations of Robotics; official page known
@@ -64,12 +63,13 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 
 - ALENEX (Theory and algorithms, A): SIAM Symposium on Algorithm Engineering and Experiments; no official page in the list
 
-## Acronym found but the name differs (8)
+## Acronym found but the name differs (9)
 
 - EUROCRYPT: International Conference on the Theory and Applications of Cryptographic Techniques; editions eurocrypt-2025, eurocrypt-2026, eurocrypt-2027
 - SIGCOMM: ACM SIGCOMM Conference; editions sigcomm-2025, sigcomm-2026, sigcomm-2027
 - MobiHoc: ACM International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing; editions mobihoc-2025, mobihoc-2026
 - SAM: IEEE Sensor Array and Multichannel Signal Processing Workshop; editions sam-2027
+- Humanoids: IEEE-RAS International Conference on Humanoid Robots; editions humanoids-2026
 - SemEval: International Workshop on Semantic Evaluation; editions semeval-2027
 - ATC: ACM SIGOPS Annual Technical Conference; editions atc-2026
 - EG: Eurographics Annual Conference; editions eurographics-2025, eurographics-2026, eurographics-2027

@@ -142,11 +142,11 @@
   },
   {
    "between": 1,
-   "covered": 4,
+   "covered": 5,
    "field": "robotics",
    "label": "Robotics",
-   "missing": 4,
-   "share": 0.556,
+   "missing": 3,
+   "share": 0.667,
    "stale": 0,
    "total": 9
   },
@@ -251,7 +251,7 @@
    "total": 1
   }
  ],
- "generated_on": "2026-12-15",
+ "generated_on": "2026-12-16",
  "series": [
   {
    "acronym": "NDSS",
@@ -1626,15 +1626,19 @@
   {
    "acronym": "Humanoids",
    "address": null,
-   "editions": [],
+   "editions": [
+    "humanoids-2026"
+   ],
    "field": "robotics",
    "kind": "conference",
    "name": "IEEE-RAS International Conference on Humanoid Robots",
-   "name_mismatch": false,
+   "name_mismatch": true,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "humanoids-2026"
+   ]
   },
   {
    "acronym": "ISRR",
@@ -3238,7 +3242,8 @@
     "fast-2025",
     "fast-2026",
     "fast-2027",
-    "fast-2028"
+    "fast-2028",
+    "fast-df52-2026"
    ],
    "field": "systems",
    "kind": "conference",
@@ -4656,5 +4661,5 @@
    ]
   }
  ],
- "share": 0.892
+ "share": 0.896
 }
