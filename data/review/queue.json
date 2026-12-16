@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T13:17:16Z",
+  "generated_at": "2026-12-16T13:40:21Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -39,7 +39,7 @@
       "id": "212b5b451855",
       "kind": "country_ambiguous",
       "location": "Sydney, Australia and Paris, France",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: globalsouthai-2026\n  country:   # AU, FR\n  city: Sydney",
       "refs": [
         "openreview:NeurIPS.cc/2026/Workshop/GlobalSouthAI"
@@ -409,7 +409,7 @@
       "id": "549abab33e22",
       "kind": "country_unknown",
       "location": "UMass Amherst",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: fasal-2027\n  country:   # ?\n  city: UMass Amherst",
       "refs": [
         "official:fasal-2027",
@@ -438,7 +438,7 @@
       "id": "73d3f7ce7db3",
       "kind": "country_unknown",
       "location": "NeurIPS Paris 2026",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: fllmptneurips-2026\n  country:   # ?\n  city: NeurIPS Paris 2026",
       "refs": [
         "openreview:NeurIPS.cc/2026/Workshop/FLLMPT"
@@ -451,7 +451,7 @@
       "id": "6ff6c4b1ee06",
       "kind": "country_unknown",
       "location": "University of Konstanz",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: fods-2027\n  country:   # IO\n  city: University of Konstanz",
       "refs": [
         "official:fods-2027",
@@ -1168,21 +1168,6 @@
       "summary": "ijwsc-2026: country unknown for \"\" (no location given)"
     },
     {
-      "edition_id": "intellisys-2027",
-      "id": "04ee84133fd6",
-      "kind": "country_unknown",
-      "location": "Mercure Amsterdam City Hotel",
-      "new": false,
-      "override_yaml": "- edition: intellisys-2027\n  country:   # ?\n  city: Mercure Amsterdam City Hotel",
-      "refs": [
-        "ccfddl:intellisys27",
-        "official:intellisys-2027",
-        "wikicfp:203996"
-      ],
-      "suggestions": [],
-      "summary": "intellisys-2027: country unknown for \"Mercure Amsterdam City Hotel\" (no country or known city in the location)"
-    },
-    {
       "edition_id": "itcs-2027",
       "id": "d692ef751caa",
       "kind": "country_unknown",
@@ -1241,7 +1226,7 @@
       "id": "2c5077caa2db",
       "kind": "country_unknown",
       "location": "Bâtiment Henri Moissan, Université Paris-Saclay",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jdse-2026\n  country:   # IO\n  city: Bâtiment Henri Moissan",
       "refs": [
         "openreview:JDSE/2026/Conference"
@@ -1269,7 +1254,7 @@
       "id": "54721d157da9",
       "kind": "country_unknown",
       "location": "Université Paris-Saclay",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jita-2026\n  country:   # FR\n  city: Université Paris-Saclay",
       "refs": [
         "openreview:JITA/2026/Conference"
@@ -1284,7 +1269,7 @@
       "id": "512507c1f928",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jsys-2026\n  country:   # ?\n  city: ",
       "refs": [
         "openreview:JSYS/2026/August_Artifacts"
@@ -1297,7 +1282,7 @@
       "id": "9cec041b6da3",
       "kind": "country_unknown",
       "location": "Télécom Paris",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jwoc-2026\n  country:   # FR\n  city: Télécom Paris",
       "refs": [
         "openreview:JWOC/2026/Conference"
@@ -1429,7 +1414,7 @@
       "id": "adcb70152a07",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: pwms-2026\n  country:   # ?\n  city: ",
       "refs": [
         "openreview:IEEE.org/IROS/2026/Workshop/PWMS"
@@ -2668,7 +2653,7 @@
         "USENIX Conference on File and Storage Technologies",
         "Foundations of Agentic Systems Theory"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:fast26, openreview:NeurIPS.cc/2026/Workshop/FAST]\n# or, when they are different events:\n- different: [ccfddl:fast26, openreview:NeurIPS.cc/2026/Workshop/FAST]",
       "refs": [
         "ccfddl:fast26",
@@ -3708,7 +3693,7 @@
         "The International Conference dedicated to mathematics in artificial intelligence",
         "The Sixth Workshop on Mathematical Reasoning and AI"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [aideadlines:mathai26, openreview:NeurIPS.cc/2026/Workshop/MATH-AI]\n# or, when they are different events:\n- different: [aideadlines:mathai26, openreview:NeurIPS.cc/2026/Workshop/MATH-AI]",
       "refs": [
         "aideadlines:mathai26",
@@ -6136,7 +6121,7 @@
     {
       "id": "d938a70c2bc9",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: fast-df52\n  ranking:\n    ICORE2026: {acronym: \"FAST\", title: \"Conference on File and Storage Technologies\"}\n    # or: none\n    CORE2023: {acronym: \"FAST\", title: \"Conference on File and Storage Technologies\"}\n    # or: none\n    CORE2021: {acronym: \"FAST\", title: \"Conference on File and Storage Technologies\"}\n    # or: none\n    CORE2020: {acronym: \"FAST\", title: \"Conference on File and Storage Technologies\"}\n    # or: none\n    CORE2018: {acronym: \"FAST\", title: \"Conference on File and Storage Technologies\"}\n    # or: none\n    CORE2017: {acronym: \"FAST\", title: \"Conference on File and Storage Technologies\"}\n    # or: none\n    CORE2014: {acronym: \"FAST\", title: \"Conference on File and Storage Technologies\"}\n    # or: none\n    CORE2013: {acronym: \"FAST\", title: \"Conference on File and Storage Technologies\"}\n    # or: none\n    ERA2010: {acronym: \"FAST\", title: \"Conference on File and Storage Technologies\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -6280,7 +6265,7 @@
     {
       "id": "a523d7d34fc5",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: hai\n  ranking:\n    ICORE2026: {acronym: \"HAI\", title: \"Human-Agent Interaction\"}\n    # or: none\n    CORE2023: {acronym: \"HAI\", title: \"Human-Agent Interaction\"}\n    # or: none\n    CORE2021: {acronym: \"HAI\", title: \"Human-Agent Interaction\"}\n    # or: none\n    CORE2020: {acronym: \"HAI\", title: \"Human-Agent Interaction\"}\n    # or: none\n    CORE2018: {acronym: \"HAI\", title: \"International Workshop on Human Aspects in Ambient Intelligence: Agent Technology, Human-Oriented Knowledge and Applications\"}\n    # or {acronym: \"HAI\", title: \"Human-Agent Interaction\"}\n    # or: none\n    CORE2017: {acronym: \"HAI\", title: \"International Workshop on Human Aspects in Ambient Intelligence: Agent Technology, Human-Oriented Knowledge and Applications\"}\n    # or: none\n    CORE2014: {acronym: \"HAI\", title: \"International Workshop on Human Aspects in Ambient Intelligence: Agent Technology, Human-Oriented Knowledge and Applications\"}\n    # or: none\n    CORE2013: {acronym: \"HAI\", title: \"International Workshop on Human Aspects in Ambient Intelligence: Agent Technology, Human-Oriented Knowledge and Applications\"}\n    # or: none\n    ERA2010: {acronym: \"HAI\", title: \"International Workshop on Human Aspects in Ambient Intelligence: Agent Technology, Human-Oriented Knowledge and Applications\"}\n    # or: none",
       "ranking_sources": [
         "ICORE2026",
@@ -7678,7 +7663,7 @@
     {
       "id": "f37092af3155",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: humanoids\n  ranking:\n    ERA2010: {acronym: \"Humanoids\", title: \"IEEE-RAS International Conference on Humanoid Robots\"}\n    # or: none",
       "ranking_sources": [
         "ERA2010"
@@ -8916,6 +8901,30 @@
         }
       ],
       "summary": "SEC (sec-1fbe) in CORE2020, CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: the acronym matches but the titles are very different"
+    },
+    {
+      "id": "c8c1a6c4b2b5",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: sibgrapi\n  ranking:\n    ERA2010: {acronym: \"SIBGRAPI\", title: \"Brazilian Symposium on Computer Graphics and Image Processing\"}\n    # or: none",
+      "ranking_sources": [
+        "ERA2010"
+      ],
+      "series_id": "sibgrapi",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "SIBGRAPI",
+              "rank": "C",
+              "score": 59.61538461538461,
+              "title": "Brazilian Symposium on Computer Graphics and Image Processing"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "SIBGRAPI (sibgrapi) in ERA2010: the acronym matches but the titles are very different"
     },
     {
       "id": "619c6dec077c",
@@ -14932,7 +14941,7 @@
       "id": "20f9048ac63e",
       "kind": "topics_unknown",
       "name": "4to. Congreso Internacional de Educación Digital",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cied-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:IPN.mx/CIED/2026/Conference"
@@ -15097,7 +15106,7 @@
       "id": "901961073a45",
       "kind": "topics_unknown",
       "name": "Joint FAIMI, BRIDGE, and EPIMI Workshop at MICCAI 2026",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: faimibridgeepimi-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:MICCAI.org/2026/Workshop/FAIMI-BRIDGE-EPIMI"
@@ -15403,7 +15412,7 @@
       "id": "ccc297b7bd9e",
       "kind": "topics_unknown",
       "name": "Junior conference on Informatics: Theory and Applications",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jita-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:JITA/2026/Conference"
@@ -15416,7 +15425,7 @@
       "id": "c138efd4fa42",
       "kind": "topics_unknown",
       "name": "Journal of Systems Research (Artifact) - August 2026",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jsys-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:JSYS/2026/August_Artifacts"
@@ -15429,7 +15438,7 @@
       "id": "75c3137a8007",
       "kind": "topics_unknown",
       "name": "Journées d'études 2026 du réseau thématique LIFT2",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: lift2-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:LIFT2/2026/Conference"
@@ -15486,7 +15495,7 @@
       "id": "46fe096d5744",
       "kind": "topics_unknown",
       "name": "Eighth UK Mobile, Wearable and Ubiquitous Systems Research Symposium",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: mobiuk-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:MobiUK.org/2026/Symposium"
@@ -15525,7 +15534,7 @@
       "id": "1360ecf86f90",
       "kind": "topics_unknown",
       "name": "MICCAI ODIN 2026 Workshop – Challenge Papers Track",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: odin-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:MICCAI.org/2026/Workshop/ODIN_Challenge"
@@ -16068,7 +16077,7 @@
     {
       "id": "3a2de780abf6",
       "kind": "unparsed_record",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: openreview:SFU.ca/Spring_2027/CMPT105W\n  acronym: \n  year: ",
       "raw": {
         "acronym": null,

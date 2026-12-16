@@ -366,6 +366,20 @@
         "new": "2024-10-01T09:59:59+00:00",
         "old": "2024-10-01T22:00:00+00:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2024-10-01T22:00:00+00:00",
+        "old": "2024-10-01T09:59:59+00:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2024-10-01T09:59:59+00:00",
+        "old": "2024-10-01T22:00:00+00:00",
+        "source": "aideadlines"
       }
     ]
   },
@@ -917,16 +931,16 @@
         "new": "2025-09-04T23:59:00-12:00",
         "old": "2025-09-04T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-09-04T23:59:59-12:00",
+        "old": "2025-09-04T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ],
     "main/submission": [
-      {
-        "detected_at": "2026-12-15T17:40:06Z",
-        "kind": "source_change",
-        "new": "2025-09-11T23:59:59-12:00",
-        "old": "2025-09-11T23:59:00-12:00",
-        "source": "ccfddl"
-      },
       {
         "detected_at": "2026-12-15T17:54:17Z",
         "kind": "extended",
@@ -948,6 +962,13 @@
         "new": "2025-09-11T23:59:00-12:00",
         "old": "2025-09-11T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-09-11T23:59:59-12:00",
+        "old": "2025-09-11T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ]
   },
@@ -971,13 +992,6 @@
     ],
     "main/submission": [
       {
-        "detected_at": "2026-12-15T17:40:06Z",
-        "kind": "source_change",
-        "new": "2026-09-10T23:59:59-12:00",
-        "old": "2026-09-01T23:59:00-12:00",
-        "source": "ccfddl"
-      },
-      {
         "detected_at": "2026-12-15T17:54:17Z",
         "kind": "source_change",
         "new": "2026-09-01T23:59:00-12:00",
@@ -990,6 +1004,13 @@
         "new": "2026-09-01T23:59:00-12:00",
         "old": "2026-09-10T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-09-10T23:59:59-12:00",
+        "old": "2026-09-01T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ]
   },
@@ -1070,11 +1091,39 @@
         "new": "2025-05-16T23:59:00-12:00",
         "old": "2025-05-16T23:59:59-12:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-05-16T23:59:59-12:00",
+        "old": "2025-05-16T23:59:00-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2025-05-16T23:59:00-12:00",
+        "old": "2025-05-16T23:59:59-12:00",
+        "source": "aideadlines"
       }
     ],
     "main/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2025-05-23T23:59:00-12:00",
+        "old": "2025-05-23T23:59:59-12:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-05-23T23:59:59-12:00",
+        "old": "2025-05-23T23:59:00-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2025-05-23T23:59:00-12:00",
         "old": "2025-05-23T23:59:59-12:00",
@@ -1090,6 +1139,20 @@
         "new": "2026-05-16T23:59:00-12:00",
         "old": "2026-05-16T23:59:59-12:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-05-16T23:59:59-12:00",
+        "old": "2026-05-16T23:59:00-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2026-05-16T23:59:00-12:00",
+        "old": "2026-05-16T23:59:59-12:00",
+        "source": "aideadlines"
       }
     ],
     "main/notification": [
@@ -1099,11 +1162,39 @@
         "new": "2026-08-07T23:59:00-12:00",
         "old": "2026-08-07T23:59:59-12:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-08-07T23:59:59-12:00",
+        "old": "2026-08-07T23:59:00-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2026-08-07T23:59:00-12:00",
+        "old": "2026-08-07T23:59:59-12:00",
+        "source": "aideadlines"
       }
     ],
     "main/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2026-05-23T23:59:00-12:00",
+        "old": "2026-05-23T23:59:59-12:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-05-23T23:59:59-12:00",
+        "old": "2026-05-23T23:59:00-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2026-05-23T23:59:00-12:00",
         "old": "2026-05-23T23:59:59-12:00",
@@ -1150,6 +1241,13 @@
         "new": "2026-11-30T23:59:00-12:00",
         "old": "2026-11-30T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-11-30T23:59:59-12:00",
+        "old": "2026-11-30T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ],
     "main/notification": [
@@ -1178,18 +1276,18 @@
         "source": "wikicfp"
       },
       {
-        "detected_at": "2026-12-15T17:40:06Z",
-        "kind": "source_change",
-        "new": "2026-12-07T23:59:59-12:00",
-        "old": "2026-12-07T23:59:00-12:00",
-        "source": "ccfddl"
-      },
-      {
         "detected_at": "2026-12-15T20:41:45Z",
         "kind": "source_change",
         "new": "2026-12-07T23:59:00-12:00",
         "old": "2026-12-07T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-12-07T23:59:59-12:00",
+        "old": "2026-12-07T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ]
   },
@@ -1217,6 +1315,20 @@
     "main/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2025-02-06T16:59:59-05:00",
+        "old": "2025-02-06T17:00:00-05:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-02-06T17:00:00-05:00",
+        "old": "2025-02-06T16:59:59-05:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2025-02-06T16:59:59-05:00",
         "old": "2025-02-06T17:00:00-05:00",
@@ -1287,6 +1399,20 @@
     "main/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2024-11-25T23:59:59-12:00",
+        "old": "2024-12-02T23:59:59-12:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2024-12-02T23:59:59-12:00",
+        "old": "2024-11-25T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2024-11-25T23:59:59-12:00",
         "old": "2024-12-02T23:59:59-12:00",
@@ -1538,11 +1664,39 @@
         "new": "2024-11-07T23:59:00-08:00",
         "old": "2024-11-07T23:59:59-08:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2024-11-07T23:59:59-08:00",
+        "old": "2024-11-07T23:59:00-08:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2024-11-07T23:59:00-08:00",
+        "old": "2024-11-07T23:59:59-08:00",
+        "source": "aideadlines"
       }
     ],
     "main/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2024-11-14T23:59:00-08:00",
+        "old": "2024-11-14T23:59:59-08:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2024-11-14T23:59:59-08:00",
+        "old": "2024-11-14T23:59:00-08:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2024-11-14T23:59:00-08:00",
         "old": "2024-11-14T23:59:59-08:00",
@@ -1558,6 +1712,13 @@
         "new": "2026-11-10T23:59:00-12:00",
         "old": "2026-11-10T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-11-10T23:59:59-12:00",
+        "old": "2026-11-10T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ],
     "main/notification": [
@@ -1567,6 +1728,13 @@
         "new": "2027-02-25T23:59:00-12:00",
         "old": "2027-02-25T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2027-02-25T23:59:59-12:00",
+        "old": "2027-02-25T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ],
     "main/submission": [
@@ -1828,6 +1996,13 @@
         "new": "2027-05-05T23:59:00-12:00",
         "old": "2027-05-05T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2027-05-05T23:59:59-12:00",
+        "old": "2027-05-05T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ],
     "main/submission": [
@@ -1837,6 +2012,13 @@
         "new": "2027-03-25T23:59:00-12:00",
         "old": "2027-03-25T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2027-03-25T23:59:59-12:00",
+        "old": "2027-03-25T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ]
   },
@@ -1855,6 +2037,20 @@
         "new": "2026-03-05T22:00:00+00:00",
         "old": "2026-03-05T14:00:00-08:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-03-05T14:00:00-08:00",
+        "old": "2026-03-05T22:00:00+00:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2026-03-05T22:00:00+00:00",
+        "old": "2026-03-05T14:00:00-08:00",
+        "source": "aideadlines"
       }
     ]
   },
@@ -1866,11 +2062,39 @@
         "new": "2024-10-02T23:59:59-12:00",
         "old": "2024-10-09T23:59:59-12:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2024-10-09T23:59:59-12:00",
+        "old": "2024-10-02T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2024-10-02T23:59:59-12:00",
+        "old": "2024-10-09T23:59:59-12:00",
+        "source": "aideadlines"
       }
     ],
     "main/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2024-10-09T23:59:59-12:00",
+        "old": "2024-10-16T23:59:59-12:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2024-10-16T23:59:59-12:00",
+        "old": "2024-10-09T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2024-10-09T23:59:59-12:00",
         "old": "2024-10-16T23:59:59-12:00",
@@ -1886,11 +2110,39 @@
         "new": "2026-09-21T23:59:59-12:00",
         "old": "2026-09-22T11:59:59+00:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-09-22T11:59:59+00:00",
+        "old": "2026-09-21T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2026-09-21T23:59:59-12:00",
+        "old": "2026-09-22T11:59:59+00:00",
+        "source": "aideadlines"
       }
     ],
     "main/notification": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2026-12-07T23:59:59-12:00",
+        "old": "2026-12-08T11:59:59+00:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-12-08T11:59:59+00:00",
+        "old": "2026-12-07T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2026-12-07T23:59:59-12:00",
         "old": "2026-12-08T11:59:59+00:00",
@@ -1907,6 +2159,20 @@
       },
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2026-10-05T23:59:59-12:00",
+        "old": "2026-10-06T11:59:59+00:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-10-06T11:59:59+00:00",
+        "old": "2026-10-05T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2026-10-05T23:59:59-12:00",
         "old": "2026-10-06T11:59:59+00:00",
@@ -2079,6 +2345,20 @@
         "new": "2024-11-20T00:00:00-08:00",
         "old": "2024-11-27T23:59:59-12:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2024-11-27T23:59:59-12:00",
+        "old": "2024-11-20T00:00:00-08:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2024-11-20T00:00:00-08:00",
+        "old": "2024-11-27T23:59:59-12:00",
+        "source": "aideadlines"
       }
     ]
   },
@@ -2090,6 +2370,13 @@
         "new": "2027-01-27T23:59:00-12:00",
         "old": "2027-01-23T03:59:59-08:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2027-01-23T03:59:59-08:00",
+        "old": "2027-01-27T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ],
     "main/submission": [
@@ -2099,6 +2386,13 @@
         "new": "2026-11-25T23:59:00-12:00",
         "old": "2026-11-26T03:59:59-08:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-11-26T03:59:59-08:00",
+        "old": "2026-11-25T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ]
   },
@@ -2231,6 +2525,20 @@
         "new": "2024-10-03T23:59:59+00:00",
         "old": "2024-10-04T23:59:59+00:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2024-10-04T23:59:59+00:00",
+        "old": "2024-10-03T23:59:59+00:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2024-10-03T23:59:59+00:00",
+        "old": "2024-10-04T23:59:59+00:00",
+        "source": "aideadlines"
       }
     ]
   },
@@ -2238,6 +2546,20 @@
     "main/abstract": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2026-09-25T23:59:59+00:00",
+        "old": "2026-09-26T11:59:00+00:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-09-26T11:59:00+00:00",
+        "old": "2026-09-25T23:59:59+00:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2026-09-25T23:59:59+00:00",
         "old": "2026-09-26T11:59:00+00:00",
@@ -2256,6 +2578,20 @@
     "main/rebuttal": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2026-11-30T23:59:59+00:00",
+        "old": "2026-12-01T11:59:59+00:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-12-01T11:59:59+00:00",
+        "old": "2026-11-30T23:59:59+00:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2026-11-30T23:59:59+00:00",
         "old": "2026-12-01T11:59:59+00:00",
@@ -2280,6 +2616,13 @@
         "new": "2026-11-25T23:59:00-12:00",
         "old": "2026-11-25T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-11-25T23:59:59-12:00",
+        "old": "2026-11-25T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ],
     "main/notification": [
@@ -2289,6 +2632,13 @@
         "new": "2027-03-18T23:59:00-12:00",
         "old": "2027-03-18T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2027-03-18T23:59:59-12:00",
+        "old": "2027-03-18T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ],
     "main/submission": [
@@ -2298,6 +2648,13 @@
         "new": "2026-12-02T23:59:00-12:00",
         "old": "2026-12-02T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-12-02T23:59:59-12:00",
+        "old": "2026-12-02T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ]
   },
@@ -2325,6 +2682,20 @@
     "main/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2026-06-05T23:59:59+02:00",
+        "old": "2026-06-15T23:59:59-12:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-06-15T23:59:59-12:00",
+        "old": "2026-06-05T23:59:59+02:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2026-06-05T23:59:59+02:00",
         "old": "2026-06-15T23:59:59-12:00",
@@ -2547,6 +2918,20 @@
         "new": "2026-01-09T23:59:59-12:00",
         "old": "2026-01-25T23:59:59-12:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-01-25T23:59:59-12:00",
+        "old": "2026-01-09T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2026-01-09T23:59:59-12:00",
+        "old": "2026-01-25T23:59:59-12:00",
+        "source": "aideadlines"
       }
     ]
   },
@@ -2761,6 +3146,20 @@
     "main/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2026-06-15T23:59:59-12:00",
+        "old": "2026-06-15T23:59:59-10:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-06-15T23:59:59-10:00",
+        "old": "2026-06-15T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2026-06-15T23:59:59-12:00",
         "old": "2026-06-15T23:59:59-10:00",
@@ -3032,6 +3431,20 @@
         "new": "2025-09-18T08:59:59+02:00",
         "old": "2024-09-09T23:59:59-08:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2024-09-09T23:59:59-08:00",
+        "old": "2025-09-18T08:59:59+02:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2025-09-18T08:59:59+02:00",
+        "old": "2024-09-09T23:59:59-08:00",
+        "source": "aideadlines"
       }
     ]
   },
@@ -3039,6 +3452,20 @@
     "main/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2025-09-18T08:59:59+02:00",
+        "old": "2025-09-17T23:59:59-12:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-09-17T23:59:59-12:00",
+        "old": "2025-09-18T08:59:59+02:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2025-09-18T08:59:59+02:00",
         "old": "2025-09-17T23:59:59-12:00",
@@ -3292,22 +3719,29 @@
         "new": "2027-08-16T23:59:00-12:00",
         "old": "2027-08-16T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2027-08-16T23:59:59-12:00",
+        "old": "2027-08-16T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ],
     "main/submission": [
-      {
-        "detected_at": "2026-12-15T17:40:06Z",
-        "kind": "source_change",
-        "new": "2027-06-06T23:59:59-12:00",
-        "old": "2027-06-06T23:59:00-12:00",
-        "source": "ccfddl"
-      },
       {
         "detected_at": "2026-12-15T20:41:45Z",
         "kind": "source_change",
         "new": "2027-06-06T23:59:00-12:00",
         "old": "2027-06-06T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2027-06-06T23:59:59-12:00",
+        "old": "2027-06-06T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ]
   },
@@ -3496,11 +3930,39 @@
         "new": "2026-01-23T23:59:59-12:00",
         "old": "2026-01-24T11:59:59+00:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-01-24T11:59:59+00:00",
+        "old": "2026-01-23T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2026-01-23T23:59:59-12:00",
+        "old": "2026-01-24T11:59:59+00:00",
+        "source": "aideadlines"
       }
     ],
     "main/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2026-01-28T23:59:59-12:00",
+        "old": "2026-01-29T11:59:59+00:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-01-29T11:59:59+00:00",
+        "old": "2026-01-28T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2026-01-28T23:59:59-12:00",
         "old": "2026-01-29T11:59:59+00:00",
@@ -3664,6 +4126,20 @@
         "new": "2024-09-15T23:59:59-08:00",
         "old": "2024-09-16T23:59:59-08:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2024-09-16T23:59:59-08:00",
+        "old": "2024-09-15T23:59:59-08:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2024-09-15T23:59:59-08:00",
+        "old": "2024-09-16T23:59:59-08:00",
+        "source": "aideadlines"
       }
     ]
   },
@@ -3687,6 +4163,20 @@
     "main/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2026-09-15T23:59:59-08:00",
+        "old": "2026-09-16T23:59:59-08:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-09-16T23:59:59-08:00",
+        "old": "2026-09-15T23:59:59-08:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2026-09-15T23:59:59-08:00",
         "old": "2026-09-16T23:59:59-08:00",
@@ -3992,6 +4482,20 @@
         "new": "2025-01-30T23:59:59-12:00",
         "old": "2025-02-05T23:59:59-12:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-02-05T23:59:59-12:00",
+        "old": "2025-01-30T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2025-01-30T23:59:59-12:00",
+        "old": "2025-02-05T23:59:59-12:00",
+        "source": "aideadlines"
       }
     ]
   },
@@ -4102,6 +4606,20 @@
     "main/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2025-03-02T23:59:59-08:00",
+        "old": "2025-03-01T23:59:59-08:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-03-01T23:59:59-08:00",
+        "old": "2025-03-02T23:59:59-08:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2025-03-02T23:59:59-08:00",
         "old": "2025-03-01T23:59:59-08:00",
@@ -4653,6 +5171,20 @@
         "new": "2026-03-25T23:59:59-12:00",
         "old": "2026-03-25T23:59:00-12:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-03-25T23:59:00-12:00",
+        "old": "2026-03-25T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2026-03-25T23:59:59-12:00",
+        "old": "2026-03-25T23:59:00-12:00",
+        "source": "aideadlines"
       }
     ]
   },
@@ -4790,16 +5322,16 @@
         "new": "2025-06-25T23:59:00-12:00",
         "old": "2025-07-12T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-07-12T23:59:59-12:00",
+        "old": "2025-06-25T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ],
     "main/submission": [
-      {
-        "detected_at": "2026-12-15T17:40:06Z",
-        "kind": "source_change",
-        "new": "2025-07-12T23:59:59-12:00",
-        "old": "2025-07-02T23:59:00-12:00",
-        "source": "ccfddl"
-      },
       {
         "detected_at": "2026-12-15T17:54:17Z",
         "kind": "extended",
@@ -4814,6 +5346,13 @@
         "new": "2025-07-02T23:59:00-12:00",
         "old": "2025-07-12T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-07-12T23:59:59-12:00",
+        "old": "2025-07-02T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ]
   },
@@ -4907,6 +5446,20 @@
     "main/notification": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2026-09-24T23:59:59-12:00",
+        "old": "2026-09-25T11:59:59+00:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-09-25T11:59:59+00:00",
+        "old": "2026-09-24T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2026-09-24T23:59:59-12:00",
         "old": "2026-09-25T11:59:59+00:00",
@@ -5699,11 +6252,39 @@
         "new": "2026-05-08T23:59:59-12:00",
         "old": "2026-05-15T23:59:59-12:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-05-15T23:59:59-12:00",
+        "old": "2026-05-08T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2026-05-08T23:59:59-12:00",
+        "old": "2026-05-15T23:59:59-12:00",
+        "source": "aideadlines"
       }
     ],
     "main/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2026-05-15T23:59:59-12:00",
+        "old": "2026-05-22T23:59:59-12:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-05-22T23:59:59-12:00",
+        "old": "2026-05-15T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2026-05-15T23:59:59-12:00",
         "old": "2026-05-22T23:59:59-12:00",
@@ -5918,11 +6499,39 @@
         "new": "2025-02-04T23:59:00+00:00",
         "old": "2025-02-04T23:59:59+00:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-02-04T23:59:59+00:00",
+        "old": "2025-02-04T23:59:00+00:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2025-02-04T23:59:00+00:00",
+        "old": "2025-02-04T23:59:59+00:00",
+        "source": "aideadlines"
       }
     ],
     "cycle 1/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2025-02-07T23:59:00+00:00",
+        "old": "2025-02-07T23:59:59+00:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-02-07T23:59:59+00:00",
+        "old": "2025-02-07T23:59:00+00:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2025-02-07T23:59:00+00:00",
         "old": "2025-02-07T23:59:59+00:00",
@@ -5936,11 +6545,39 @@
         "new": "2025-04-08T23:59:00+00:00",
         "old": "2025-04-08T23:59:59+00:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-04-08T23:59:59+00:00",
+        "old": "2025-04-08T23:59:00+00:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2025-04-08T23:59:00+00:00",
+        "old": "2025-04-08T23:59:59+00:00",
+        "source": "aideadlines"
       }
     ],
     "cycle 2/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2025-04-11T23:59:00+00:00",
+        "old": "2025-04-11T23:59:59+00:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-04-11T23:59:59+00:00",
+        "old": "2025-04-11T23:59:00+00:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2025-04-11T23:59:00+00:00",
         "old": "2025-04-11T23:59:59+00:00",
@@ -5956,11 +6593,39 @@
         "new": "2026-02-02T22:59:00+00:00",
         "old": "2026-02-02T23:59:59+00:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-02-02T23:59:59+00:00",
+        "old": "2026-02-02T22:59:00+00:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2026-02-02T22:59:00+00:00",
+        "old": "2026-02-02T23:59:59+00:00",
+        "source": "aideadlines"
       }
     ],
     "cycle 1/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2026-02-04T22:59:00+00:00",
+        "old": "2026-02-04T23:59:59+00:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-02-04T23:59:59+00:00",
+        "old": "2026-02-04T22:59:00+00:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2026-02-04T22:59:00+00:00",
         "old": "2026-02-04T23:59:59+00:00",
@@ -5974,11 +6639,39 @@
         "new": "2026-04-13T22:59:00+00:00",
         "old": "2026-04-13T23:59:59+00:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-04-13T23:59:59+00:00",
+        "old": "2026-04-13T22:59:00+00:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2026-04-13T22:59:00+00:00",
+        "old": "2026-04-13T23:59:59+00:00",
+        "source": "aideadlines"
       }
     ],
     "cycle 2/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2026-04-15T22:59:00+00:00",
+        "old": "2026-04-15T23:59:59+00:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-04-15T23:59:59+00:00",
+        "old": "2026-04-15T22:59:00+00:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2026-04-15T22:59:00+00:00",
         "old": "2026-04-15T23:59:59+00:00",
@@ -5994,6 +6687,13 @@
         "new": "2026-08-15T23:59:00-12:00",
         "old": "2026-08-15T23:59:59+00:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2026-08-15T23:59:59+00:00",
+        "old": "2026-08-15T23:59:00-12:00",
+        "source": "aideadlines"
       }
     ],
     "main/notification": [
@@ -6543,6 +7243,13 @@
         "new": "2027-06-01T23:59:00-12:00",
         "old": "2027-06-01T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2027-06-01T23:59:59-12:00",
+        "old": "2027-06-01T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ],
     "main/submission": [
@@ -6552,6 +7259,13 @@
         "new": "2027-02-26T23:59:00-12:00",
         "old": "2027-02-26T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2027-02-26T23:59:59-12:00",
+        "old": "2027-02-26T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ]
   },
@@ -6636,11 +7350,39 @@
         "new": "2026-08-21T23:59:59-12:00",
         "old": "2026-08-28T23:59:59-12:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-08-28T23:59:59-12:00",
+        "old": "2026-08-21T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2026-08-21T23:59:59-12:00",
+        "old": "2026-08-28T23:59:59-12:00",
+        "source": "aideadlines"
       }
     ],
     "cycle 2/notification": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2026-10-09T23:59:59-12:00",
+        "old": "2026-10-14T23:59:59-12:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-10-14T23:59:59-12:00",
+        "old": "2026-10-09T23:59:59-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2026-10-09T23:59:59-12:00",
         "old": "2026-10-14T23:59:59-12:00",
@@ -6716,6 +7458,13 @@
         "new": "2027-01-29T23:59:00-12:00",
         "old": "2027-01-29T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2027-01-29T23:59:59-12:00",
+        "old": "2027-01-29T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ],
     "main/notification": [
@@ -6725,6 +7474,13 @@
         "new": "2027-04-20T23:59:00-12:00",
         "old": "2027-04-20T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2027-04-20T23:59:59-12:00",
+        "old": "2027-04-20T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ],
     "main/submission": [
@@ -6737,18 +7493,18 @@
         "source": "wikicfp"
       },
       {
-        "detected_at": "2026-12-15T17:40:06Z",
-        "kind": "source_change",
-        "new": "2027-02-05T23:59:59-12:00",
-        "old": "2027-02-05T23:59:00-12:00",
-        "source": "ccfddl"
-      },
-      {
         "detected_at": "2026-12-15T20:41:45Z",
         "kind": "source_change",
         "new": "2027-02-05T23:59:00-12:00",
         "old": "2027-02-05T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2027-02-05T23:59:59-12:00",
+        "old": "2027-02-05T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ]
   },
@@ -6887,16 +7643,16 @@
         "new": "2025-12-05T23:59:00-12:00",
         "old": "2025-12-05T23:59:59-05:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-12-05T23:59:59-05:00",
+        "old": "2025-12-05T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ],
     "main/submission": [
-      {
-        "detected_at": "2026-12-15T17:40:06Z",
-        "kind": "source_change",
-        "new": "2025-12-15T23:59:59-05:00",
-        "old": "2025-12-15T23:59:00-12:00",
-        "source": "ccfddl"
-      },
       {
         "detected_at": "2026-12-15T17:54:17Z",
         "kind": "extended",
@@ -6911,6 +7667,13 @@
         "new": "2025-12-15T23:59:00-12:00",
         "old": "2025-12-15T23:59:59-05:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-12-15T23:59:59-05:00",
+        "old": "2025-12-15T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ]
   },
@@ -6922,6 +7685,13 @@
         "new": "2027-02-10T23:59:00-12:00",
         "old": "2027-02-10T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2027-02-10T23:59:59-12:00",
+        "old": "2027-02-10T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ],
     "main/submission": [
@@ -6931,6 +7701,13 @@
         "new": "2026-12-01T23:59:00-12:00",
         "old": "2026-12-01T23:59:59-12:00",
         "source": "wikicfp"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2026-12-01T23:59:59-12:00",
+        "old": "2026-12-01T23:59:00-12:00",
+        "source": "ccfddl"
       }
     ]
   },
@@ -6954,11 +7731,39 @@
         "new": "2024-08-07T23:59:00-12:00",
         "old": "2024-08-09T23:59:59-12:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2024-08-09T23:59:59-12:00",
+        "old": "2024-08-07T23:59:00-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2024-08-07T23:59:00-12:00",
+        "old": "2024-08-09T23:59:59-12:00",
+        "source": "aideadlines"
       }
     ],
     "main/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2024-08-14T23:59:00-12:00",
+        "old": "2024-08-14T23:59:59-12:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2024-08-14T23:59:59-12:00",
+        "old": "2024-08-14T23:59:00-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2024-08-14T23:59:00-12:00",
         "old": "2024-08-14T23:59:59-12:00",
@@ -6974,11 +7779,39 @@
         "new": "2025-08-07T23:59:00-12:00",
         "old": "2025-08-07T23:59:59-12:00",
         "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-08-07T23:59:59-12:00",
+        "old": "2025-08-07T23:59:00-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
+        "kind": "source_change",
+        "new": "2025-08-07T23:59:00-12:00",
+        "old": "2025-08-07T23:59:59-12:00",
+        "source": "aideadlines"
       }
     ],
     "main/submission": [
       {
         "detected_at": "2026-12-15T19:23:28Z",
+        "kind": "source_change",
+        "new": "2025-08-14T23:59:00-12:00",
+        "old": "2025-08-14T23:59:59-12:00",
+        "source": "aideadlines"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:50Z",
+        "kind": "source_change",
+        "new": "2025-08-14T23:59:59-12:00",
+        "old": "2025-08-14T23:59:00-12:00",
+        "source": "ccfddl"
+      },
+      {
+        "detected_at": "2026-12-16T13:39:54Z",
         "kind": "source_change",
         "new": "2025-08-14T23:59:00-12:00",
         "old": "2025-08-14T23:59:59-12:00",

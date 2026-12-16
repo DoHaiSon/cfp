@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-16T13:17:16Z",
+ "data_generated_at": "2026-12-16T13:40:21Z",
  "year": 2026,
  "editions": 2507,
  "errors": 0,
  "errors_hidden_or_flagged": 11,
- "warnings": 131,
+ "warnings": 130,
  "max_errors": 0,
  "failed": false,
  "checks": {
@@ -584,8 +584,8 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 32,
-   "open": 32,
+   "count": 31,
+   "open": 31,
    "items": [
     {
      "id": "aiih-2027",
@@ -655,11 +655,6 @@
     {
      "id": "igg-2027",
      "location": "University of Enna \"Kore\" (Siracusa venue)",
-     "status": "unknown"
-    },
-    {
-     "id": "intellisys-2027",
-     "location": "Mercure Amsterdam City Hotel",
      "status": "unknown"
     },
     {
