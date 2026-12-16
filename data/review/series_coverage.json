@@ -111,12 +111,12 @@
    "total": 15
   },
   {
-   "between": 0,
+   "between": 1,
    "covered": 2,
    "field": "information-theory",
    "label": "Information theory",
-   "missing": 5,
-   "share": 0.286,
+   "missing": 4,
+   "share": 0.429,
    "stale": 0,
    "total": 7
   },
@@ -161,12 +161,12 @@
    "total": 16
   },
   {
-   "between": 0,
+   "between": 1,
    "covered": 8,
    "field": "programming-languages",
    "label": "Programming languages",
-   "missing": 1,
-   "share": 0.889,
+   "missing": 0,
+   "share": 1.0,
    "stale": 0,
    "total": 9
   },
@@ -181,12 +181,12 @@
    "total": 18
   },
   {
-   "between": 4,
+   "between": 5,
    "covered": 8,
    "field": "architecture-eda",
    "label": "Architecture and EDA",
-   "missing": 1,
-   "share": 0.923,
+   "missing": 0,
+   "share": 1.0,
    "stale": 0,
    "total": 13
   },
@@ -221,12 +221,12 @@
    "total": 7
   },
   {
-   "between": 0,
+   "between": 1,
    "covered": 4,
    "field": "education",
    "label": "Computing education",
-   "missing": 2,
-   "share": 0.667,
+   "missing": 1,
+   "share": 0.833,
    "stale": 0,
    "total": 6
   },
@@ -931,6 +931,7 @@
    "acronym": "CCNC",
    "address": "https://www.comsoc.org/conferences-events/ieee-consumer-communications-and-networking-conference-{year}",
    "editions": [
+    "ccnc-2021",
     "ccnc-2027"
    ],
    "field": "communications",
@@ -1379,14 +1380,16 @@
   {
    "acronym": "ITA",
    "address": "https://ita.ucsd.edu/workshop/{year}",
-   "editions": [],
+   "editions": [
+    "ita-2026"
+   ],
    "field": "information-theory",
    "kind": "workshop",
    "name": "Information Theory and Applications Workshop",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
+   "status": "between",
    "upcoming": []
   },
   {
@@ -3552,14 +3555,16 @@
   {
    "acronym": "AIED",
    "address": null,
-   "editions": [],
+   "editions": [
+    "aied-2026"
+   ],
    "field": "education",
    "kind": "conference",
    "name": "International Conference on Artificial Intelligence in Education",
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "missing",
+   "status": "between",
    "upcoming": []
   },
   {
@@ -3708,14 +3713,16 @@
   {
    "acronym": "FLOPS",
    "address": "https://conf.researchr.org/home/flops-{year}",
-   "editions": [],
+   "editions": [
+    "flops-2026"
+   ],
    "field": "programming-languages",
    "kind": "conference",
    "name": "International Symposium on Functional and Logic Programming",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
+   "status": "between",
    "upcoming": []
   },
   {
@@ -3772,14 +3779,16 @@
   {
    "acronym": "ISLPED",
    "address": "https://islped.org/{year}/",
-   "editions": [],
+   "editions": [
+    "islped-2026"
+   ],
    "field": "architecture-eda",
    "kind": "conference",
    "name": "ACM/IEEE International Symposium on Low Power Electronics and Design",
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "missing",
+   "status": "between",
    "upcoming": []
   },
   {
@@ -4661,5 +4670,5 @@
    ]
   }
  ],
- "share": 0.896
+ "share": 0.912
 }
