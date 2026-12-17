@@ -10,8 +10,8 @@
 import { t } from "./i18n.js";
 import { dayLabel, formatDayWith } from "./month_grid.js";
 import { monthMatrix, moveDay, sameMonth } from "./month_math.js";
-import { followSwipe } from "./transitions.js";
-import { DOT_ORDER, stayInYear, yearDigest, yearMonths, yearOf } from "./year_math.js";
+import { followSwipe, whenIdle } from "./transitions.js";
+import { DOT_ORDER, addYears, stayInYear, yearDigest, yearMonths, yearOf } from "./year_math.js";
 
 /** Day the week starts on, as in the month views. */
 const FIRST_DAY = 1;
@@ -85,18 +85,41 @@ export function createYearView(container, options) {
       focusDay = yearOf(state.today) === nextYear ? state.today : months[0];
     }
     year = nextYear;
+    last = state;
+    sides = null;
     const hadFocus = container.contains(document.activeElement);
+    // Keep the grid element, so a slide that runs while the data of the
+    // year arrives goes on, and a copy of the old year sliding away stays.
+    let grid = container.querySelector(":scope > .year-grid:not(.cfp-ghost):not(.cfp-side)");
+    if (!grid) {
+      container.innerHTML = `${legendHtml(state.types || [])}<div class="year-grid"></div>`;
+      grid = container.querySelector(".year-grid");
+    } else {
+      container.querySelector(":scope > .year-legend").outerHTML = legendHtml(state.types || []);
+    }
+    grid.innerHTML = gridHtml(state, focusDay, true);
+    // Drawn again under the focus: keep it there without scrolling.
+    if (hadFocus) cell(focusDay)?.focus({ preventScroll: true });
+    if (options.onSwipe) whenIdle(prepareSides);
+  }
+
+  /**
+   * HTML of the twelve months of a state. ``withIds`` is false for a copy
+   * drawn beside the view, which must not repeat its ids.
+   */
+  function gridHtml(state, focusDay, withIds) {
+    const months = yearMonths(state.shown);
     const digests = yearDigest(state.byDay, state.shown);
     const weekdays = monthMatrix(months[0], { firstDay: FIRST_DAY, weeks: 1 })[0]
       .map(({ day }) => `<th scope="col" aria-label="${escape(formatDayWith(day, { weekday: "long" }))}"><span aria-hidden="true">${escape(formatDayWith(day, { weekday: "narrow" }))}</span></th>`)
       .join("");
     const parts = [];
     for (const month of months) {
-      const titleId = `ym-${month.slice(0, 7)}`;
+      const titleId = withIds ? `ym-${month.slice(0, 7)}` : "";
       const name = formatDayWith(month, { month: "long" });
       parts.push(`<section class="ym${sameMonth(month, state.today) ? " ym-now" : ""}">`);
-      parts.push(`<h2 class="ym-head" id="${titleId}"><button type="button" class="ym-title" data-month="${month}" aria-label="${escape(t("year.open_month", { month: formatDayWith(month, { month: "long", year: "numeric" }) }))}">${escape(name)}</button></h2>`);
-      parts.push(`<table class="ym-grid" role="grid" aria-labelledby="${titleId}"><thead><tr>${weekdays}</tr></thead><tbody>`);
+      parts.push(`<h2 class="ym-head"${titleId ? ` id="${titleId}"` : ""}><button type="button" class="ym-title" data-month="${month}" aria-label="${escape(t("year.open_month", { month: formatDayWith(month, { month: "long", year: "numeric" }) }))}">${escape(name)}</button></h2>`);
+      parts.push(`<table class="ym-grid" role="grid"${titleId ? ` aria-labelledby="${titleId}"` : ""}><thead><tr>${weekdays}</tr></thead><tbody>`);
       for (const week of monthMatrix(month, { firstDay: FIRST_DAY, weeks: 6 })) {
         parts.push("<tr>");
         for (const { day, inMonth } of week) {
@@ -120,18 +143,30 @@ export function createYearView(container, options) {
       }
       parts.push("</tbody></table></section>");
     }
-    // Keep the grid element, so a slide that runs while the data of the
-    // year arrives goes on, and a copy of the old year sliding away stays.
-    let grid = container.querySelector(":scope > .year-grid:not(.cfp-ghost)");
-    if (!grid) {
-      container.innerHTML = `${legendHtml(state.types || [])}<div class="year-grid"></div>`;
-      grid = container.querySelector(".year-grid");
-    } else {
-      container.querySelector(":scope > .year-legend").outerHTML = legendHtml(state.types || []);
+    return parts.join("");
+  }
+
+  /** State drawn last, and the years beside it drawn ahead, by step. */
+  let last = null;
+  let sides = null;
+
+  /** The year before or after the one shown, drawn like the grid. */
+  function side(step) {
+    if (!last) return null;
+    sides = sides || new Map();
+    if (!sides.has(step)) {
+      const page = document.createElement("div");
+      page.className = "year-grid";
+      page.innerHTML = gridHtml({ ...last, shown: addYears(last.shown, step === "next" ? 1 : -1) }, "", false);
+      sides.set(step, page);
     }
-    grid.innerHTML = parts.join("");
-    // Drawn again under the focus: keep it there without scrolling.
-    if (hadFocus) cell(focusDay)?.focus({ preventScroll: true });
+    return sides.get(step);
+  }
+
+  function prepareSides() {
+    if (!last || !container.getClientRects().length) return;
+    side("prev");
+    side("next");
   }
 
   function focus(day) {
@@ -170,7 +205,7 @@ export function createYearView(container, options) {
     if (day) focus(day);
   });
 
-  if (options.onSwipe) followSwipe(container, () => container.querySelector(".year-grid"), options.onSwipe);
+  if (options.onSwipe) followSwipe(container, () => container.querySelector(".year-grid"), options.onSwipe, side);
 
   return { render, focus, cell };
 }

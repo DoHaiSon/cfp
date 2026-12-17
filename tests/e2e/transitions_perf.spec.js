@@ -184,29 +184,20 @@ async function swipeNext(page, id) {
  *     Name of the run, for the file and the log.
  * profiler
  *     Profiler from ``profilerOf``, or null.
- * zoomsOnly
- *     Whether to measure only the zooms between the month and the year.
  */
-async function run(page, name, profiler, zoomsOnly = false) {
+async function run(page, name, profiler) {
   await page.goto("./");
   await waitReady(page);
 
   const results = {};
-  const swipes = zoomsOnly ? 0 : 4;
-  for (let turn = 1; turn <= swipes; turn += 1) {
+  for (let turn = 1; turn <= 4; turn += 1) {
     results[`swipe month ${turn}`] = await measure(page, () => swipeNext(page, "phone-grid"), turn === 2 ? profiler : null);
   }
-  const zooms = zoomsOnly ? 2 : 1;
-  for (let turn = 1; turn <= zooms; turn += 1) {
-    const suffix = zoomsOnly ? ` ${turn}` : "";
-    results[`month to year${suffix}`] = await measure(page, () => page.locator('#view-switch [data-view="year"]').click(), profiler);
-    if (!zoomsOnly) {
-      for (let swipe = 1; swipe <= 2; swipe += 1) {
-        results[`swipe year ${swipe}`] = await measure(page, () => swipeNext(page, "year-view"), swipe === 1 ? profiler : null);
-      }
-    }
-    results[`year to month${suffix}`] = await measure(page, () => page.locator("#year-view .ym button[data-month]").nth(5).click(), profiler);
+  results["month to year"] = await measure(page, () => page.locator('#view-switch [data-view="year"]').click(), profiler);
+  for (let swipe = 1; swipe <= 2; swipe += 1) {
+    results[`swipe year ${swipe}`] = await measure(page, () => swipeNext(page, "year-view"), swipe === 1 ? profiler : null);
   }
+  results["year to month"] = await measure(page, () => page.locator("#year-view .ym button[data-month]").nth(5).click(), profiler);
 
   results.total = Object.values(results).reduce((sum, item) => ({
     dropped: sum.dropped + item.dropped,
@@ -230,15 +221,3 @@ test("frame times of the phone transitions", async ({ page, browserName }, testI
   await run(page, testInfo.project.name, profiler);
 });
 
-test("frame times of the zooms without view transitions", async ({ page, browserName }, testInfo) => {
-  test.setTimeout(120000);
-  if (browserName === "chromium") {
-    const client = await page.context().newCDPSession(page);
-    await client.send("Emulation.setCPUThrottlingRate", { rate: 4 });
-  }
-  // Without the API the zoom falls back to its own animation.
-  await page.addInitScript(() => {
-    delete Document.prototype.startViewTransition;
-  });
-  await run(page, `${testInfo.project.name}-no-view-transitions`, null, true);
-});

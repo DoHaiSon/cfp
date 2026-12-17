@@ -8,8 +8,9 @@
  *   grid follows the finger and settles or springs back on release.
  *
  * Only transform and opacity change, so the browser can run the motion on
- * the compositor. The zoom uses the View Transitions API where the browser
- * has it and a FLIP animation elsewhere. With reduced motion every change
+ * the compositor. The zoom is a FLIP animation of the month part and the
+ * year grid, so the rest of the page, as the bar at the bottom of a
+ * phone, never takes part in it. With reduced motion every change
  * is a short fade. Heavy work, such as drawing data that arrives while a
  * page slides, waits for the motion to end with ``afterMotion``. The
  * decisions are pure functions in gestures.js and calendar_view.js. This
@@ -27,9 +28,6 @@ export const ZOOM_MS = 440;
 export const SLIDE_MS = 380;
 /** Length of the fade used with reduced motion. */
 export const FADE_MS = 160;
-
-/** Name the month view carries in a view transition. */
-const MONTH_NAME = "cfp-month";
 
 /**
  * Whether the reader asked the system for reduced motion.
@@ -128,6 +126,22 @@ export function afterMotion(job) {
   }
   if (!waiting.includes(job)) waiting.push(job);
   if (!waitTimer) waitTimer = setTimeout(flush, MAX_WAIT_MS);
+}
+
+/**
+ * Run a job once the browser is idle and nothing moves, for work that can
+ * wait, such as drawing the pages beside the one shown.
+ *
+ * Parameters
+ * ----------
+ * job
+ *     Function to run.
+ */
+export function whenIdle(job) {
+  const later = typeof requestIdleCallback === "function"
+    ? requestIdleCallback
+    : (callback) => setTimeout(callback, 300);
+  later(() => afterMotion(job), { timeout: 2000 });
 }
 
 /**
@@ -294,25 +308,78 @@ function ghostOf(element) {
  * onSwipe
  *     Called with ``"next"`` or ``"prev"`` when the page turns. It draws
  *     the new page, which then slides in from where the finger left it.
+ * side
+ *     Optional function that returns, for ``"next"`` or ``"prev"``, an
+ *     element drawn like the grid with the page beside it, or null. The
+ *     pages beside ride along with the finger, as the pages of the iPhone
+ *     home screen, so a slow drag never shows an empty edge.
  */
-export function followSwipe(surface, grid, onSwipe) {
+export function followSwipe(surface, grid, onSwipe, side = null) {
   let drag = null;
 
-  function release(element, offset) {
+  /** Put the pages beside the grid, out of sight past its edges. */
+  function attachSides(element) {
+    const sides = [];
+    if (!side || !element.parentElement) return sides;
+    for (const step of ["prev", "next"]) {
+      const page = side(step);
+      if (!page) continue;
+      stop(page);
+      page.classList.add("cfp-side");
+      page.setAttribute("aria-hidden", "true");
+      page.inert = true;
+      page.style.left = `${element.offsetLeft}px`;
+      page.style.top = `${element.offsetTop}px`;
+      page.style.width = `${element.offsetWidth}px`;
+      element.after(page);
+      sides.push({ page, sign: step === "next" ? 1 : -1 });
+    }
+    return sides;
+  }
+
+  function moveSides(current) {
+    for (const { page, sign } of current.sides) {
+      page.style.transform = `translateX(${current.offset + sign * current.width}px)`;
+    }
+  }
+
+  function dropSides(current) {
+    for (const { page } of current.sides.splice(0)) {
+      stop(page);
+      page.style.transform = "";
+      page.remove();
+    }
+  }
+
+  function release(current) {
+    const element = current.element;
     if (!element) return;
     element.classList.remove("cfp-dragging");
     element.style.transform = "";
-    if (!offset || !canAnimate(element)) return;
+    const offset = current.offset;
+    if (!offset || !canAnimate(element)) {
+      dropSides(current);
+      return;
+    }
+    const options = { duration: SLIDE_MS * 0.8, easing: EASE };
     track(element.animate(
       [{ transform: `translateX(${offset}px)` }, { transform: "translateX(0)" }],
-      { duration: SLIDE_MS * 0.8, easing: EASE },
+      options,
     ));
+    const sides = current.sides.splice(0);
+    for (const { page, sign } of sides) {
+      const back = page.animate(
+        [{ transform: `translateX(${offset + sign * current.width}px)` }, { transform: `translateX(${sign * current.width}px)` }],
+        { ...options, fill: "forwards" },
+      );
+      back.finished.catch(() => {}).finally(() => dropSides({ sides: [{ page }] }));
+    }
   }
 
   /** Let go of a drag that did not end with a lift of the finger. */
   function abandon() {
     if (!drag) return;
-    release(drag.element, drag.offset);
+    release(drag);
     if (drag.element) end();
     drag = null;
   }
@@ -321,7 +388,7 @@ export function followSwipe(surface, grid, onSwipe) {
     abandon();
     if (event.touches.length !== 1) return;
     const touch = event.touches[0];
-    drag = { x: touch.clientX, y: touch.clientY, time: Date.now(), axis: "", element: null, width: 0, offset: 0 };
+    drag = { x: touch.clientX, y: touch.clientY, time: Date.now(), axis: "", element: null, width: 0, offset: 0, sides: [] };
   }, { passive: true });
 
   surface.addEventListener("touchmove", (event) => {
@@ -339,10 +406,12 @@ export function followSwipe(surface, grid, onSwipe) {
       drag.element = element;
       drag.width = element.getBoundingClientRect().width || surface.getBoundingClientRect().width;
       element.classList.add("cfp-dragging");
+      drag.sides = attachSides(element);
       begin();
     }
     drag.offset = dragOffset(dx, drag.width);
     drag.element.style.transform = `translateX(${drag.offset}px)`;
+    moveSides(drag);
   }, { passive: true });
 
   surface.addEventListener("touchend", (event) => {
@@ -362,10 +431,12 @@ export function followSwipe(surface, grid, onSwipe) {
     // The slide or the spring back that follows counts as its own motion,
     // so the drag ends once that one has started.
     if (!direction) {
-      release(element, current.offset);
+      release(current);
       if (element) end();
       return;
     }
+    // The new page is drawn and slides in from where its side page was.
+    dropSides(current);
     if (element) {
       element.classList.remove("cfp-dragging");
       dropPrimed();
@@ -419,34 +490,13 @@ function partOf(view, key) {
 }
 
 /**
- * Put the point the year grows from or shrinks to on the tile of the
- * month, as a share of the screen, for the view transition styles.
+ * Point of a grid that a tile in it sits on, as a transform origin, so the
+ * year grows from or shrinks to the tile of the month.
  */
-function setOrigin(tile) {
-  if (!tile) return;
-  const width = window.innerWidth;
-  const height = window.innerHeight;
+function originOn(grid, tile) {
+  const box = grid.getBoundingClientRect();
   const spot = tile.getBoundingClientRect();
-  if (!width || !height) return;
-  const x = ((spot.left + spot.width / 2) / width) * 100;
-  const y = ((spot.top + spot.height / 2) / height) * 100;
-  document.documentElement.style.setProperty("--zoom-x", `${x.toFixed(2)}%`);
-  document.documentElement.style.setProperty("--zoom-y", `${y.toFixed(2)}%`);
-}
-
-/**
- * Whether the page runs in WebKit, which is Safari and every browser on
- * iPhone. WebKit stalls for about a second while it captures a view
- * transition of the whole calendar, so the zoom there uses the FLIP
- * animation, which measured several times smoother.
- *
- * Parameters
- * ----------
- * agent
- *     User agent to check, the browser's own by default.
- */
-export function isWebKit(agent = typeof navigator === "undefined" ? "" : navigator.userAgent) {
-  return /AppleWebKit\//.test(agent) && !/(Chrome|Chromium|Edg)\//.test(agent);
+  return `${spot.left - box.left + spot.width / 2}px ${spot.top - box.top + spot.height / 2}px`;
 }
 
 /**
@@ -461,8 +511,7 @@ export function isWebKit(agent = typeof navigator === "undefined" ? "" : navigat
  * key
  *     Month the zoom is about, as ``YYYY-MM``.
  * update
- *     Function that switches the view. It runs once, at once or, with the
- *     View Transitions API, on the next frame.
+ *     Function that switches the view. It runs once, at once.
  */
 export function zoomView(from, to, key, update) {
   if (typeof document === "undefined" || from === to) {
@@ -479,85 +528,40 @@ export function zoomView(from, to, key, update) {
     fadeIn(to === "year" ? document.getElementById("year-view") : monthPart());
     return;
   }
+  // The zoom moves only the month part and the year grid with transforms.
+  // A View Transition would capture the whole page, the bar at the bottom
+  // with its blur too, and froze WebKit for more than a second.
   const first = before.getBoundingClientRect();
-  if (typeof document.startViewTransition === "function" && !isWebKit()) {
-    viewTransition(before, from, to, key, update);
-    return;
-  }
   update();
   const after = partOf(to, key);
   if (!canAnimate(after)) return;
   stop(after);
-  track(after.animate(
+  const root = document.documentElement;
+  const zoom = ++zooms;
+  root.dataset.zoom = to === "month" ? "in" : "out";
+  const done = () => {
+    if (zoom === zooms) delete root.dataset.zoom;
+  };
+  const motion = track(after.animate(
     [
       { transformOrigin: "0 0", transform: zoomTransform(first, after.getBoundingClientRect()), opacity: 0.5 },
       { transformOrigin: "0 0", transform: "none", opacity: 1 },
     ],
     { duration: ZOOM_MS, easing: EASE },
   ));
+  if (motion && motion.finished) motion.finished.then(done, done);
+  else done();
   if (to === "year") {
     const grid = document.querySelector("#year-view .year-grid");
     if (canAnimate(grid)) {
-      setOrigin(after);
+      const origin = originOn(grid, after);
       track(grid.animate(
-        [{ opacity: 0, transform: "scale(1.08)" }, { opacity: 1, transform: "none" }],
+        [
+          { transformOrigin: origin, opacity: 0, transform: "scale(1.08)" },
+          { transformOrigin: origin, opacity: 1, transform: "none" },
+        ],
         { duration: ZOOM_MS, easing: EASE },
       ));
     }
   }
-}
-
-function viewTransition(before, from, to, key, update) {
-  const root = document.documentElement;
-  const zoom = ++zooms;
-  const named = [];
-  const name = (element, value) => {
-    if (!element) return;
-    element.style.viewTransitionName = value;
-    named.push(element);
-  };
-  const clear = () => {
-    for (const element of named.splice(0)) element.style.viewTransitionName = "";
-  };
-  root.dataset.zoom = to === "month" ? "in" : "out";
-  // The month is captured on one side only, so no box changes size: it
-  // only moves, scales and fades, which the compositor does without the
-  // page. The year is not captured apart: it is the page, as big as the
-  // screen, which grows past the reader or comes back around the tile.
-  let tileBox = null;
-  let monthBox = null;
-  if (from === "year") {
-    tileBox = before.getBoundingClientRect();
-    setOrigin(before);
-  } else {
-    monthBox = before.getBoundingClientRect();
-    name(before, MONTH_NAME);
-  }
-  begin();
-  let transition;
-  try {
-    transition = document.startViewTransition(() => {
-      clear();
-      update();
-      if (to === "month") {
-        const month = monthPart();
-        name(month, MONTH_NAME);
-        if (month) monthBox = month.getBoundingClientRect();
-      } else {
-        const tile = tileOf(key);
-        setOrigin(tile);
-        if (tile) tileBox = tile.getBoundingClientRect();
-      }
-      root.style.setProperty("--zoom-from", zoomTransform(tileBox, monthBox));
-    });
-  } catch (error) {
-    end();
-    throw error;
-  }
-  transition.finished.catch(() => {}).finally(() => {
-    end();
-    if (zoom !== zooms) return;
-    clear();
-    delete root.dataset.zoom;
-  });
 }
