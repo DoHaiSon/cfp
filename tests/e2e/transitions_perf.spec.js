@@ -253,103 +253,27 @@ function sumFinishes(finishes) {
 // still load, then with every year loaded, so nothing is fetched or
 // decoded: what is left is the page itself coming to rest.
 test("the end of year swipes back and forth", async ({ page, browserName }, testInfo) => {
-  test.setTimeout(360000);
+  test.setTimeout(150000);
   if (browserName === "chromium") {
     const client = await page.context().newCDPSession(page);
     await client.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   }
-  // Where the time goes at the end: timer and frame callbacks over 8 ms,
-  // and gaps in a loop of short timers, which runs whenever the page's
-  // own thread is free, so a gap in the frames with none in the loop is
-  // spent drawing, not running the page.
-  await page.addInitScript(() => {
-    const busy = { calls: [], pings: [] };
-    window.__busy = busy;
-    const wrap = (name, original) => function wrapped(callback, ...rest) {
-      if (typeof callback !== "function") return original.call(this, callback, ...rest);
-      const label = `${name} ${String(callback.name || callback).replace(/\s+/g, " ").slice(0, 60)}`;
-      return original.call(this, function timed(...args) {
-        const start = performance.now();
-        try {
-          return callback.apply(this, args);
-        } finally {
-          const ms = performance.now() - start;
-          if (ms > 8) busy.calls.push({ at: start, ms: Math.round(ms), label });
-        }
-      }, ...rest);
-    };
-    window.setTimeout = wrap("timeout", window.setTimeout);
-    window.requestAnimationFrame = wrap("frame", window.requestAnimationFrame);
-    let last = performance.now();
-    const ping = () => {
-      const now = performance.now();
-      if (now - last > 25) busy.pings.push({ at: last, ms: Math.round(now - last) });
-      last = now;
-      busy.pingTimer(ping, 0);
-    };
-    busy.pingTimer = window.setTimeout.bind(window);
-    ping();
-  });
-  // Ways to try one at a time: keep the copy of the old year until idle,
-  // keep the new year on a layer of its own, and leave the class on the
-  // page as it is while it moves.
-  await page.addInitScript(() => {
-    const ways = { keep: false, layer: false, still: false };
-    window.__ways = ways;
-    const remove = Element.prototype.remove;
-    Element.prototype.remove = function kept() {
-      if (ways.keep && this.classList && this.classList.contains("cfp-ghost")) {
-        setTimeout(() => remove.call(this), 900);
-        return;
-      }
-      remove.call(this);
-    };
-    const toggle = DOMTokenList.prototype.toggle;
-    DOMTokenList.prototype.toggle = function still(name, ...rest) {
-      if (ways.still && name === "cfp-moving") return false;
-      return toggle.call(this, name, ...rest);
-    };
-  });
   await installFinishProbe(page);
   await page.goto("./#date=2026-06-01&view=year");
   await waitReady(page);
   await page.waitForTimeout(1500);
-  await page.addStyleTag({ content: "html.cfp-layer #year-view > .year-grid { will-change: transform; }" });
   const results = {};
-  const swipes = async (label, count, ways = {}) => {
-    await page.evaluate((set) => {
-      Object.assign(window.__ways, { keep: false, layer: false, still: false }, set);
-      document.documentElement.classList.toggle("cfp-layer", window.__ways.layer);
-    }, ways);
-    await page.waitForTimeout(300);
+  const swipes = async (label, count) => {
     const finishes = [];
     for (let turn = 0; turn < count; turn += 1) {
       await swipeNext(page, "year-view", turn % 2 ? "prev" : "next");
       await page.waitForTimeout(1500);
-      const finish = await readFinish(page);
-      finishes.push(finish);
-      // The busy spells of the page's thread around the end of the slide.
-      const spells = await page.evaluate(() => {
-        const probe = window.__finish;
-        const slide = probe.slides[probe.slides.length - 1];
-        const busy = window.__busy;
-        const from = slide.start + slide.duration * 0.7;
-        const to = slide.start + slide.duration + 300;
-        const near = (item) => item.at + item.ms >= from && item.at <= to;
-        const at = (item) => `${Math.round(item.at - slide.start)}ms+${item.ms}`;
-        const result = {
-          calls: busy.calls.filter(near).map((item) => `${at(item)} ${item.label}`),
-          pings: busy.pings.filter(near).map(at),
-        };
-        busy.calls.length = 0;
-        busy.pings.length = 0;
-        return result;
-      });
-      if (finish) finish.spells = spells;
+      finishes.push(await readFinish(page));
     }
     results[label] = sumFinishes(finishes);
-    results[label].spells = finishes.map((finish) => finish && finish.spells);
   };
+  // Whether the year grid sits on a layer of its own here, as on a phone.
+  results.layer = await page.evaluate(() => getComputedStyle(document.querySelector("#year-view > .year-grid")).willChange);
   await swipes("loading", 4);
   await page.waitForTimeout(2000);
   await swipes("loaded", 8);
@@ -390,13 +314,6 @@ test("the end of year swipes back and forth", async ({ page, browserName }, test
     }
     return { settleDropped: 0, worst: 0, gaps };
   });
-  for (const round of [1, 2]) {
-    await swipes(`base ${round}`, 8);
-    await swipes(`copy kept ${round}`, 8, { keep: true });
-    await swipes(`own layer ${round}`, 8, { layer: true });
-    await swipes(`class still ${round}`, 8, { still: true });
-    await swipes(`all ${round}`, 8, { keep: true, layer: true, still: true });
-  }
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, `${testInfo.project.name}-back-and-forth.json`), JSON.stringify(results, null, 2));
   console.log(`year-back-and-forth ${testInfo.project.name} ${JSON.stringify(results)}`);
