@@ -73,6 +73,30 @@ function legendHtml(shown = []) {
  * drawn, for the legend), ``focus(day)``, ``cell(day)`` and
  * ``reveal(day)``.
  */
+/** Room left between a month scrolled into sight and the edge, in px. */
+const REVEAL_GAP = 8;
+
+/**
+ * The element that scrolls an element up and down: the element itself or
+ * the nearest one around it whose content is taller than it and may scroll.
+ *
+ * Parameters
+ * ----------
+ * element
+ *     Element to start from.
+ *
+ * Returns
+ * -------
+ * The element, or ``null`` when nothing scrolls.
+ */
+function scrollParent(element) {
+  for (let node = element; node && node !== document.body; node = node.parentElement) {
+    const overflow = getComputedStyle(node).overflowY;
+    if ((overflow === "auto" || overflow === "scroll") && node.scrollHeight > node.clientHeight + 1) return node;
+  }
+  return null;
+}
+
 export function createYearView(container, options) {
   let focusDay = "";
   let year = 0;
@@ -267,13 +291,25 @@ export function createYearView(container, options) {
    * ----------
    * day
    *     Day as ``YYYY-MM-DD``, of the year shown.
+   * covered
+   *     Height in pixels hidden at the bottom of the window, as by the bar
+   *     of a phone, 0 by default.
    */
-  function reveal(day) {
+  function reveal(day, covered = 0) {
     const month = `${String(day).slice(0, 7)}-01`;
     const title = container.querySelector(`:scope > .year-grid:not(.cfp-ghost):not(.cfp-side) .ym-title[data-month="${month}"]`);
     const section = title && title.closest(".ym");
-    if (!section) return;
-    section.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
+    const scroller = section && scrollParent(container);
+    if (!scroller) return;
+    const frame = scroller.getBoundingClientRect();
+    const top = Math.max(frame.top, 0) + REVEAL_GAP;
+    const bottom = Math.min(frame.bottom, window.innerHeight - covered) - REVEAL_GAP;
+    const box = section.getBoundingClientRect();
+    let delta = box.bottom > bottom ? box.bottom - bottom : 0;
+    // Above the part in sight, or taller than it: show its top.
+    if (box.top - delta < top) delta = box.top - top;
+    if (Math.abs(delta) < 1) return;
+    scroller.scrollBy({ top: delta, behavior: reducedMotion() ? "auto" : "smooth" });
   }
 
   return { render, focus, cell, side, reveal };

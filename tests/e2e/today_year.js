@@ -39,9 +39,10 @@ export async function openYearAt(page, today, shown) {
  *
  * Returns
  * -------
- * A promise of ``{ whole, sliding, scrolled, left }``: whether the month is
- * all in sight, whether a page still slides, how far the year is scrolled
- * and how much of it is left below.
+ * A promise of ``{ whole, month, room, sliding, scrolled, left }``:
+ * whether the month is all in sight, the top and bottom of the month and
+ * of the part in sight, whether a page still slides, how far the year is
+ * scrolled and how much of it is left below.
  */
 export function monthInSight(page, day) {
   return page.evaluate((month) => {
@@ -63,6 +64,8 @@ export function monthInSight(page, day) {
       || Boolean(document.querySelector("#year-view .cfp-ghost"));
     return {
       whole: box.top >= top - 1 && box.bottom <= bottom + 1,
+      month: [Math.round(box.top), Math.round(box.bottom)],
+      room: [Math.round(top), Math.round(bottom)],
       sliding,
       scrolled: scroller.scrollTop,
       left: scroller === view ? view.scrollHeight - view.clientHeight - view.scrollTop : null,
@@ -89,14 +92,12 @@ export async function pressTodayInYear(page, today) {
   await page.locator("#nav-today").click();
   await expect(page.locator("#range-title")).toHaveText(today.slice(0, 4));
   await expect(page.locator(`#year-view td[data-day="${today}"]`)).toHaveAttribute("aria-current", "date");
-  let last = null;
-  await expect.poll(async () => {
-    last = await monthInSight(page, today);
-    return last.whole && !last.sliding;
-  }, { timeout: 5000 }).toBe(true);
+  // The whole read is compared, so a failure shows where the month was.
+  await expect.poll(() => monthInSight(page, today), { timeout: 5000 })
+    .toMatchObject({ whole: true, sliding: false });
   // A scroll that is still easing has come to rest.
   await page.waitForTimeout(400);
-  last = await monthInSight(page, today);
-  expect(last.whole).toBe(true);
+  const last = await monthInSight(page, today);
+  expect(last).toMatchObject({ whole: true, sliding: false });
   return last;
 }
