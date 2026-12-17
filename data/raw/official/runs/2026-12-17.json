@@ -1,15 +1,48 @@
 {
- "fetched_at": "2026-12-17T05:52:33Z",
- "seconds": 345,
+ "fetched_at": "2026-12-17T06:57:38Z",
+ "seconds": 342,
  "status_counts": {
-  "0": 75,
-  "200": 528,
+  "0": 69,
+  "200": 274,
+  "302": 2,
   "307": 1,
   "403": 32,
-  "404": 109,
-  "500": 16
+  "404": 90,
+  "405": 1,
+  "500": 17
  },
  "visits": [
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "12aiclf-2027",
+   "url": "https://sites.google.com/view/12aiclf"
+  },
+  {
+   "found": [
+    "place_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "25thicbm-2027",
+   "url": "https://internationalconference.ca/conference/25th-international-conference-business-management/"
+  },
+  {
+   "found": [
+    "place_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "25thigaed-2027",
+   "url": "https://internationalconference.ca/conference/25th-international-conference-african-economics-and-development/"
+  },
   {
    "found": [
     "important_dates"
@@ -26,7 +59,8 @@
     "labelled_dates"
    ],
    "missing": [
-    "dates"
+    "dates",
+    "confirmed"
    ],
    "status": 200,
    "target": "a2netops-ad68-2026",
@@ -43,6 +77,11 @@
   },
   {
    "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
    "status": 200,
    "target": "aaaaccounting-2027",
    "url": "https://aaahq.org/"
@@ -71,9 +110,13 @@
    "found": [
     "when_title"
    ],
+   "missing": [
+    "submission",
+    "country"
+   ],
    "status": 200,
    "target": "aaal-2027",
-   "url": "https://www.aaal.org/conference"
+   "url": "https://www.aaal.org/aaal-2027-atlanta"
   },
   {
    "found": [],
@@ -137,6 +180,17 @@
    "status": 200,
    "target": "aame-2027",
    "url": "http://www.icaam.org"
+  },
+  {
+   "found": [
+    "labelled_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "acah-2027",
+   "url": "https://acah.iafor.org/"
   },
   {
    "found": [
@@ -211,7 +265,9 @@
    "url": "https://2027.aclweb.org/"
   },
   {
-   "found": [],
+   "found": [
+    "venues"
+   ],
    "missing": [
     "submission"
    ],
@@ -265,12 +321,25 @@
   },
   {
    "found": [
-    "important_dates",
-    "when_edition"
+    "labelled_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "acp-2027",
+   "url": "https://acp.iafor.org/"
+  },
+  {
+   "found": [
+    "important_dates"
+   ],
+   "missing": [
+    "country"
    ],
    "status": 200,
    "target": "acr-2027",
-   "url": "https://www.acrwebsite.org/"
+   "url": "https://acrwebsite.org/events/anaheim-acr-2027/"
   },
   {
    "found": [],
@@ -280,16 +349,14 @@
   },
   {
    "found": [
-    "important_dates",
-    "place_title",
-    "when_title"
+    "labelled_dates"
    ],
    "missing": [
     "confirmed"
    ],
    "status": 200,
-   "target": "acsit-2027",
-   "url": "https://acsit2027.org/"
+   "target": "acss-2027",
+   "url": "https://acss.iafor.org/"
   },
   {
    "found": [
@@ -407,22 +474,35 @@
   },
   {
    "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
    "status": 200,
    "target": "aejmc-2027",
    "url": "https://www.aejmc.org/events/"
   },
   {
    "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
    "status": 200,
    "target": "aera-2027",
    "url": "https://www.aera.net/Events-Meetings/Annual-Meeting"
   },
   {
-   "found": [],
+   "found": [
+    "important_dates",
+    "place_title"
+   ],
    "missing": [
     "confirmed"
    ],
-   "status": 0,
+   "status": 200,
    "target": "agenai-2027",
    "url": "https://mobiwis.org/agen-ai/2027/"
   },
@@ -432,7 +512,8 @@
     "place_venue"
    ],
    "missing": [
-    "dates"
+    "dates",
+    "confirmed"
    ],
    "status": 200,
    "target": "agenticls-2026",
@@ -484,18 +565,6 @@
    "url": "https://sites.google.com/view/ai4rails2027"
   },
   {
-   "found": [
-    "important_dates",
-    "when_title"
-   ],
-   "missing": [
-    "dates"
-   ],
-   "status": 200,
-   "target": "ai4x-2027",
-   "url": "https://ai4x.cc/"
-  },
-  {
    "found": [],
    "missing": [
     "dates",
@@ -510,9 +579,14 @@
    "found": [
     "labelled_dates"
    ],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
    "status": 200,
    "target": "aib-2027",
-   "url": "https://www.aib.world/events/"
+   "url": "https://www.aib.world/2027-annual-meeting/"
   },
   {
    "found": [
@@ -531,7 +605,8 @@
     "important_dates"
    ],
    "missing": [
-    "dates"
+    "dates",
+    "confirmed"
    ],
    "status": 200,
    "target": "aics-2027",
@@ -572,6 +647,31 @@
    "status": 200,
    "target": "aidds-2026",
    "url": "https://dmdbs.org/"
+  },
+  {
+   "found": [
+    "labelled_dates",
+    "place_venue",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "aidmm-2027",
+   "url": "https://www.aischolar.com/u/yUB7Vr"
+  },
+  {
+   "found": [
+    "labelled_dates",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "aieta-2027",
+   "url": "https://www.aischolar.com/u/6vEJVz"
   },
   {
    "found": [
@@ -661,6 +761,7 @@
    "found": [
     "important_dates",
     "place_sentence",
+    "venues",
     "when_labelled"
    ],
    "missing": [
@@ -676,7 +777,7 @@
     "place_title"
    ],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": 200,
    "target": "aircom-2027",
@@ -728,7 +829,8 @@
   },
   {
    "found": [
-    "important_dates"
+    "important_dates",
+    "venues"
    ],
    "missing": [
     "confirmed"
@@ -758,6 +860,28 @@
    "status": 200,
    "target": "aivrv-2026",
    "url": "https://ais.cn/u/M7nQZn"
+  },
+  {
+   "found": [
+    "labelled_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "aixacademy-2027",
+   "url": "http://www.AIxAcademy.org"
+  },
+  {
+   "found": [
+    "labelled_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "aixheart-2027",
+   "url": "http://www.AIxHEART.org"
   },
   {
    "found": [
@@ -791,8 +915,10 @@
    "url": "https://www.akbc.ws/2027/"
   },
   {
-   "found": [
-    "when_edition"
+   "found": [],
+   "missing": [
+    "submission",
+    "country"
    ],
    "status": 200,
    "target": "alea-2027",
@@ -822,6 +948,15 @@
    "missing": [
     "confirmed"
    ],
+   "status": 200,
+   "target": "alps-2027",
+   "url": "https://alps-law.org/annual-meeting"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
    "status": 0,
    "target": "ame-2026",
    "url": "https://ame2026.org/"
@@ -844,6 +979,15 @@
    "status": 200,
    "target": "amlds-2027",
    "url": "https://amlds.site/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "ancientearth-2027",
+   "url": "https://otsf.org/ancientearth"
   },
   {
    "found": [
@@ -875,9 +1019,12 @@
     "place_venue",
     "when_title"
    ],
+   "missing": [
+    "submission"
+   ],
    "status": 200,
    "target": "aom-2027",
-   "url": "https://aom.org/events/annual-meeting"
+   "url": "https://career-center.aom.org/events/AOM_2027_Annual_Meeting_Career_Fair-2"
   },
   {
    "found": [],
@@ -890,6 +1037,11 @@
   },
   {
    "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
    "status": 200,
    "target": "apaconvention-2027",
    "url": "https://convention.apa.org/"
@@ -964,6 +1116,11 @@
   },
   {
    "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
    "status": 200,
    "target": "appam-2027",
    "url": "https://www.appam.org/conference-events/"
@@ -971,15 +1128,23 @@
   {
    "found": [
     "important_dates",
-    "when_edition"
+    "venues"
+   ],
+   "missing": [
+    "country"
    ],
    "status": 200,
    "target": "aps-2027",
-   "url": "https://www.psychologicalscience.org/conventions"
+   "url": "https://www.psychologicalscience.org/conventions/2027-aps-annual-convention"
   },
   {
    "found": [
     "labelled_dates"
+   ],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
    ],
    "status": 200,
    "target": "apsa-2027",
@@ -1025,7 +1190,8 @@
     "labelled_dates"
    ],
    "missing": [
-    "submission"
+    "submission",
+    "confirmed"
    ],
    "status": 200,
    "target": "argage-2027",
@@ -1068,6 +1234,11 @@
   },
   {
    "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
    "status": 200,
    "target": "asaannualmeeting-2027",
    "url": "https://www.asanet.org/annual-meeting/"
@@ -1131,8 +1302,13 @@
   },
   {
    "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
    "status": 200,
-   "target": "asist-2027",
+   "target": "asis-t-2027",
    "url": "https://www.asist.org/meetings-events/"
   },
   {
@@ -1168,7 +1344,11 @@
   },
   {
    "found": [
-    "when_edition"
+    "venues"
+   ],
+   "missing": [
+    "submission",
+    "country"
    ],
    "status": 200,
    "target": "assa-2027",
@@ -1197,6 +1377,15 @@
    "status": 200,
    "target": "astra-2027",
    "url": "https://astra.eventat.com.sa/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "astro-2027",
+   "url": "https://labrc.co.uk/astrology-2027/"
   },
   {
    "found": [
@@ -1278,18 +1467,6 @@
    "url": "http://www.balkancom.info/2027/"
   },
   {
-   "found": [
-    "place_title",
-    "when_title"
-   ],
-   "missing": [
-    "dates"
-   ],
-   "status": 200,
-   "target": "bcb-2027",
-   "url": "https://acm-bcb.org/"
-  },
-  {
    "found": [],
    "missing": [
     "confirmed"
@@ -1306,6 +1483,17 @@
    "status": 200,
    "target": "bdai-2027",
    "url": "http://www.bdai.net"
+  },
+  {
+   "found": [
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "bdedm-2027",
+   "url": "https://www.aischolar.com/u/UnI3Ev"
   },
   {
    "found": [
@@ -1523,6 +1711,15 @@
     "submission"
    ],
    "status": 200,
+   "target": "bridgingmindsandsocieties-2027",
+   "url": "https://univ-danubius.ro/en/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "submission"
+   ],
+   "status": 200,
    "target": "brigap4-2027",
    "url": "https://brigap-workshop.github.io/"
   },
@@ -1589,11 +1786,25 @@
     "important_dates"
    ],
    "missing": [
-    "dates"
+    "dates",
+    "confirmed"
    ],
    "status": 200,
    "target": "calipose-2027",
    "url": "https://sites.google.com/view/calipose2027"
+  },
+  {
+   "found": [
+    "labelled_dates"
+   ],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "callforpapers-2026",
+   "url": "http://callsforpapers.exetasis.net"
   },
   {
    "found": [
@@ -1621,7 +1832,9 @@
    "url": "https://www.cgs-network.org/casaxr27/"
   },
   {
-   "found": [],
+   "found": [
+    "venues"
+   ],
    "missing": [
     "submission",
     "dates",
@@ -1647,7 +1860,7 @@
    "missing": [
     "confirmed"
    ],
-   "status": 0,
+   "status": 200,
    "target": "cavc-2027",
    "url": "https://cavc2027.boakume.org.tr/"
   },
@@ -1673,26 +1886,15 @@
    "url": "http://www.ccai.net"
   },
   {
-   "found": [],
+   "found": [
+    "venues"
+   ],
    "missing": [
     "confirmed"
    ],
    "status": 200,
    "target": "ccc-2027",
    "url": "https://computationalcomplexity.org/Archive/2027/cfp.html"
-  },
-  {
-   "found": [
-    "important_dates",
-    "place_title",
-    "when_labelled"
-   ],
-   "missing": [
-    "confirmed"
-   ],
-   "status": 200,
-   "target": "ccce-2027",
-   "url": "https://www.ccce.net/"
   },
   {
    "found": [
@@ -1888,6 +2090,17 @@
    "url": "https://www.computingfrontiers.org/2027/"
   },
   {
+   "found": [],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "cfg-2027",
+   "url": "https://www.cirp.gal/ms/cfg/gl/"
+  },
+  {
    "found": [
     "important_dates",
     "place_title",
@@ -1924,7 +2137,8 @@
   },
   {
    "found": [
-    "important_dates"
+    "important_dates",
+    "venues"
    ],
    "missing": [
     "dates",
@@ -1937,9 +2151,11 @@
   },
   {
    "found": [
-    "important_dates"
+    "important_dates",
+    "venues"
    ],
    "missing": [
+    "submission",
     "confirmed"
    ],
    "status": 200,
@@ -2042,6 +2258,27 @@
    "status": 200,
    "target": "cidr-2027",
    "url": "https://www.cidrdb.org/cidr2027/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "cilidi-2027",
+   "url": "https://www.ugr.es/~cilidi/"
+  },
+  {
+   "found": [
+    "place_title",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "cimegsic-2027",
+   "url": "https://events.cimeg.ca/cimegs-ic2027/"
   },
   {
    "found": [
@@ -2160,6 +2397,19 @@
    "url": "https://curia-gr.github.io"
   },
   {
+   "found": [
+    "important_dates",
+    "place_title",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "cmit-2027",
+   "url": "https://fcst2027.org/cmit/"
+  },
+  {
    "found": [],
    "missing": [
     "confirmed"
@@ -2195,7 +2445,8 @@
     "important_dates"
    ],
    "missing": [
-    "dates"
+    "dates",
+    "confirmed"
    ],
    "status": 200,
    "target": "codemates-2027",
@@ -2231,6 +2482,17 @@
    "status": -1,
    "target": "cogsima-2027",
    "url": "https://2027.cogsima.org"
+  },
+  {
+   "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
+   "status": 200,
+   "target": "coin-2026",
+   "url": "http://american.assembly.re"
   },
   {
    "found": [
@@ -2344,6 +2606,11 @@
    "found": [
     "labelled_dates"
    ],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
    "status": 200,
    "target": "conll-2027",
    "url": "https://www.conll.org/2027"
@@ -2390,6 +2657,10 @@
     "important_dates",
     "when_labelled"
    ],
+   "missing": [
+    "country",
+    "confirmed"
+   ],
    "status": 200,
    "target": "cpdp-2027",
    "url": "https://www.cpdpconferences.org/"
@@ -2404,6 +2675,18 @@
    "status": 200,
    "target": "cpere-2027",
    "url": "http://www.ieee-cpere.org/"
+  },
+  {
+   "found": [
+    "important_dates",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "cpic-2027",
+   "url": "https://icorpurs.com/cpic2027/"
   },
   {
    "found": [],
@@ -2444,7 +2727,7 @@
     "when_title"
    ],
    "missing": [
-    "dates"
+    "confirmed"
    ],
    "status": 200,
    "target": "crv-2027",
@@ -2505,6 +2788,15 @@
    "status": 200,
    "target": "csea-2026",
    "url": "https://csea2026.org/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 500,
+   "target": "csedu-2027",
+   "url": "https://csedu.scitevents.org"
   },
   {
    "found": [
@@ -2611,6 +2903,30 @@
    "url": "https://www.esat.kuleuven.be/cosic/events/ct-rsa-2027/"
   },
   {
+   "found": [
+    "labelled_dates",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "cudes-2026",
+   "url": "https://currentdebates.org/"
+  },
+  {
+   "found": [
+    "labelled_dates",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "cudes-2027",
+   "url": "https://cudes.uk"
+  },
+  {
    "found": [],
    "missing": [
     "submission"
@@ -2647,6 +2963,7 @@
   {
    "found": [
     "important_dates",
+    "venues",
     "when_labelled"
    ],
    "missing": [
@@ -2759,11 +3076,23 @@
     "important_dates"
    ],
    "missing": [
-    "dates"
+    "dates",
+    "confirmed"
    ],
    "status": 200,
    "target": "dai-708a-2027",
    "url": "https://dai-workshop.github.io/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "darkness-2027",
+   "url": "https://www.on-culture.org/cfa22/"
   },
   {
    "found": [
@@ -2824,6 +3153,17 @@
   },
   {
    "found": [
+    "place_sentence"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "decus-2027",
+   "url": "https://decus.info/decus-call-for-papers/"
+  },
+  {
+   "found": [
     "important_dates"
    ],
    "missing": [
@@ -2845,6 +3185,16 @@
    "status": 200,
    "target": "dental-2027",
    "url": "https://magnusconferences.com/dental/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "submission",
+    "dates"
+   ],
+   "status": 200,
+   "target": "depling-2023",
+   "url": "https://depling.org"
   },
   {
    "found": [
@@ -2871,6 +3221,10 @@
    "found": [
     "important_dates"
    ],
+   "missing": [
+    "dates",
+    "country"
+   ],
    "status": 200,
    "target": "dh-2027",
    "url": "https://adho.org/conference/"
@@ -2879,6 +3233,7 @@
    "found": [
     "important_dates",
     "place_sentence",
+    "venues",
     "when_title"
    ],
    "missing": [
@@ -2926,6 +3281,15 @@
    "url": "https://dmap2027.org/index"
   },
   {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "dmhwcallforpapers-2027",
+   "url": "https://dmhw.net"
+  },
+  {
    "found": [
     "place_title",
     "when_title"
@@ -2955,7 +3319,8 @@
     "place_title"
    ],
    "missing": [
-    "dates"
+    "dates",
+    "confirmed"
    ],
    "status": 200,
    "target": "dorobotsneedworldmodels-2026",
@@ -2985,6 +3350,18 @@
    "status": 200,
    "target": "dsn-2027",
    "url": "https://dsn2027-berlin.github.io/"
+  },
+  {
+   "found": [
+    "important_dates",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "dtm-2026",
+   "url": "https://www.aischolar.com/u/3q2EBv"
   },
   {
    "found": [
@@ -3071,13 +3448,28 @@
     "confirmed"
    ],
    "status": 200,
+   "target": "eait-2027",
+   "url": "https://eait.net/"
+  },
+  {
+   "found": [
+    "important_dates",
+    "place_title",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
    "target": "eaivaluetools-2027",
    "url": "https://valuetools.eai-conferences.org/2027/"
   },
   {
    "found": [
-    "place_title",
-    "when_edition"
+    "place_title"
+   ],
+   "missing": [
+    "submission"
    ],
    "status": 200,
    "target": "earli-2027",
@@ -3109,7 +3501,8 @@
   },
   {
    "found": [
-    "important_dates"
+    "important_dates",
+    "venues"
    ],
    "missing": [
     "dates",
@@ -3132,6 +3525,18 @@
    "status": 200,
    "target": "ecaf-2027",
    "url": "https://2027.ecafconference.org"
+  },
+  {
+   "found": [
+    "labelled_dates",
+    "place_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "ecah-2027",
+   "url": "https://ecah.iafor.org/"
   },
   {
    "found": [
@@ -3204,9 +3609,24 @@
     "important_dates",
     "place_sentence"
    ],
+   "missing": [
+    "dates",
+    "confirmed"
+   ],
    "status": 200,
    "target": "ecer-2027",
-   "url": "https://eera-ecer.de/"
+   "url": "https://eera-ecer.de/conferences/ecer-2027-debrecen/ecer-2027-call-for-proposals-network-calls"
+  },
+  {
+   "found": [
+    "important_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "ecie-2027",
+   "url": "https://www.academic-conferences.org/conferences/ecie/"
   },
   {
    "found": [
@@ -3243,6 +3663,17 @@
    "url": "https://2027.ecoop.org/"
   },
   {
+   "found": [],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "ecophilosophy-2027",
+   "url": "http://savjetnik.hufp.hr"
+  },
+  {
    "found": [
     "important_dates",
     "place_title",
@@ -3254,6 +3685,19 @@
    "status": 200,
    "target": "ecscw-2027",
    "url": "https://ecscw.eusset.eu/2027/"
+  },
+  {
+   "found": [
+    "labelled_dates",
+    "place_title"
+   ],
+   "missing": [
+    "country",
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "ecss-2027",
+   "url": "https://ecss.iafor.org/"
   },
   {
    "found": [
@@ -3299,6 +3743,18 @@
    "url": "https://edcc.dependability.org/"
   },
   {
+   "found": [
+    "important_dates",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "edss-2027",
+   "url": "https://www.aischolar.com/u/qUjMFz"
+  },
+  {
    "found": [],
    "missing": [
     "confirmed"
@@ -3310,6 +3766,9 @@
   {
    "found": [
     "important_dates"
+   ],
+   "missing": [
+    "confirmed"
    ],
    "status": 200,
    "target": "edulearn-2027",
@@ -3326,6 +3785,11 @@
   },
   {
    "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
    "status": 200,
    "target": "eeaesem-2027",
    "url": "https://eea-esem-congresses.org/"
@@ -3368,6 +3832,19 @@
   {
    "found": [
     "important_dates",
+    "place_title",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "eeit-2027",
+   "url": "https://eeit.net/"
+  },
+  {
+   "found": [
+    "important_dates",
     "place_venue",
     "when_labelled"
    ],
@@ -3398,6 +3875,19 @@
   },
   {
    "found": [
+    "labelled_dates",
+    "place_venue"
+   ],
+   "missing": [
+    "country",
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "egen-2027",
+   "url": "https://egen.iafor.org/"
+  },
+  {
+   "found": [
     "place_title",
     "when_title"
    ],
@@ -3407,6 +3897,18 @@
    "status": 200,
    "target": "egsr-2027",
    "url": "https://www.egsr2027.usi.ch/"
+  },
+  {
+   "found": [
+    "important_dates"
+   ],
+   "missing": [
+    "dates",
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "ehss-2027",
+   "url": "https://sites.google.com/view/entangledhistories/home"
   },
   {
    "found": [
@@ -3468,6 +3970,9 @@
    "found": [
     "labelled_dates",
     "place_title"
+   ],
+   "missing": [
+    "dates"
    ],
    "status": 200,
    "target": "emac-2027",
@@ -3649,6 +4154,18 @@
   },
   {
    "found": [
+    "important_dates",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "etmis-2026",
+   "url": "https://www.aischolar.com/u/uiYjum"
+  },
+  {
+   "found": [
     "when_title"
    ],
    "missing": [
@@ -3662,6 +4179,11 @@
   {
    "found": [
     "important_dates"
+   ],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
    ],
    "status": 200,
    "target": "euram-2027",
@@ -3848,19 +4370,6 @@
     "when_title"
    ],
    "missing": [
-    "country"
-   ],
-   "status": 200,
-   "target": "fasal-2027",
-   "url": "https://sites.google.com/view/fasal17"
-  },
-  {
-   "found": [
-    "important_dates",
-    "place_title",
-    "when_title"
-   ],
-   "missing": [
     "submission"
    ],
    "status": 200,
@@ -3911,12 +4420,20 @@
     "when_title"
    ],
    "missing": [
-    "dates",
     "confirmed"
    ],
    "status": 200,
    "target": "fcst-2027",
    "url": "https://fcst2027.org/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 500,
+   "target": "femib-2027",
+   "url": "https://femib.scitevents.org"
   },
   {
    "found": [
@@ -3952,7 +4469,8 @@
     "important_dates"
    ],
    "missing": [
-    "dates"
+    "dates",
+    "confirmed"
    ],
    "status": 200,
    "target": "flores-2027",
@@ -3969,6 +4487,11 @@
   },
   {
    "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
    "status": 200,
    "target": "fma-2027",
    "url": "https://www.fma.org/"
@@ -3991,19 +4514,6 @@
    "status": 200,
    "target": "focs",
    "url": "https://focs.computer.org/"
-  },
-  {
-   "found": [
-    "important_dates",
-    "place_venue",
-    "when_labelled"
-   ],
-   "missing": [
-    "country"
-   ],
-   "status": 200,
-   "target": "fods-2027",
-   "url": "https://formaldiachronicsemantics.github.io/fods/2027/index.html"
   },
   {
    "found": [
@@ -4118,7 +4628,8 @@
     "when_labelled"
    ],
    "missing": [
-    "dates"
+    "submission",
+    "confirmed"
    ],
    "status": 200,
    "target": "gac-2027",
@@ -4130,12 +4641,23 @@
     "when_title"
    ],
    "missing": [
-    "dates",
     "confirmed"
    ],
    "status": 200,
    "target": "gai-2027",
    "url": "https://gai-school.org/"
+  },
+  {
+   "found": [
+    "labelled_dates",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "gaie-2027",
+   "url": "https://www.aischolar.com/u/vAnAvy"
   },
   {
    "found": [
@@ -4199,9 +4721,40 @@
    "missing": [
     "confirmed"
    ],
+   "status": 200,
+   "target": "gifcon-2027",
+   "url": "https://fantasy.glasgow.ac.uk/index.php/2026/12/11/gifcon-2027-death-in-the-fantastic-call-for-papers-2/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
    "status": 404,
    "target": "gim-2027",
    "url": "https://www.aischolar.com/conference/gim2026?invite=wiki"
+  },
+  {
+   "found": [],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "glcspililj-2025",
+   "url": "https://www.spilmumbai.org/ilj/call-for-papers"
+  },
+  {
+   "found": [
+    "labelled_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "glecc-2027",
+   "url": "https://glecc.org/2027/"
   },
   {
    "found": [
@@ -4214,6 +4767,17 @@
    "status": 200,
    "target": "globecom-2027",
    "url": "https://www.comsoc.org/conferences-events/ieee-global-communications-conference-2027"
+  },
+  {
+   "found": [
+    "labelled_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "glocal-2027",
+   "url": "https://glocal-consortium.link/theglocal2027/"
   },
   {
    "found": [],
@@ -4294,7 +4858,7 @@
     "important_dates"
    ],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": 200,
    "target": "guc-2027",
@@ -4310,6 +4874,26 @@
    "url": "https://how-agents-investigate.github.io/"
   },
   {
+   "found": [],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
+   "status": 302,
+   "target": "handbookoftransecology-2027",
+   "url": "https://networks.h-net.org/group/announcements/20159997/cfp-chapters-bloomsbury-handbook-transecology"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "hap-2027",
+   "url": "https://questhumanitiesatplay.hcommons.org/hap27/"
+  },
+  {
    "found": [
     "important_dates",
     "place_title"
@@ -4323,7 +4907,8 @@
   },
   {
    "found": [
-    "important_dates"
+    "important_dates",
+    "venues"
    ],
    "missing": [
     "confirmed"
@@ -4353,6 +4938,19 @@
    "status": 200,
    "target": "hipeac-2027",
    "url": "https://www.hipeac.net/2027/glasgow/#/call-for-papers/"
+  },
+  {
+   "found": [
+    "important_dates",
+    "place_title",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "histocrypt-2027",
+   "url": "https://www.histocrypt.org"
   },
   {
    "found": [],
@@ -4395,7 +4993,8 @@
   },
   {
    "found": [
-    "important_dates"
+    "important_dates",
+    "venues"
    ],
    "missing": [
     "confirmed"
@@ -4487,6 +5086,17 @@
   },
   {
    "found": [
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "humour-2027",
+   "url": "https://labrc.co.uk/humour-2027/"
+  },
+  {
+   "found": [
     "important_dates",
     "place_sentence"
    ],
@@ -4538,9 +5148,13 @@
    "found": [
     "important_dates"
    ],
+   "missing": [
+    "dates",
+    "country"
+   ],
    "status": 200,
    "target": "iamcr-2027",
-   "url": "https://iamcr.org/"
+   "url": "https://iamcr.org/index%2ephp/saopaulo2027/cfp"
   },
   {
    "found": [
@@ -4552,6 +5166,17 @@
    "status": 200,
    "target": "iariacongress-2027",
    "url": "https://www.iaria.org/conferences2027/IARIACongress27.html"
+  },
+  {
+   "found": [
+    "important_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "iasrd-2027",
+   "url": "https://iasrd.com/conference-2027"
   },
   {
    "found": [
@@ -4585,6 +5210,17 @@
   },
   {
    "found": [
+    "important_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "ic4e-2027",
+   "url": "https://www.ic4e.net/"
+  },
+  {
+   "found": [
     "place_title",
     "when_title"
    ],
@@ -4594,6 +5230,17 @@
    "status": 200,
    "target": "ica-2027",
    "url": "http://icaitb.id"
+  },
+  {
+   "found": [
+    "place_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icabt-2027",
+   "url": "https://internationalconference.ca/conference/25th-international-conference-african-business-and-technology"
   },
   {
    "found": [],
@@ -4629,6 +5276,18 @@
    "status": 200,
    "target": "icadis-2027",
    "url": "https://icadis.refera.org"
+  },
+  {
+   "found": [
+    "important_dates",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icaeb-2027",
+   "url": "http://www.icaeb.org/"
   },
   {
    "found": [],
@@ -4796,6 +5455,7 @@
    "found": [
     "important_dates",
     "place_title",
+    "venues",
     "when_title"
    ],
    "missing": [
@@ -4916,6 +5576,17 @@
   },
   {
    "found": [
+    "important_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icber-2027",
+   "url": "http://www.icber.org"
+  },
+  {
+   "found": [
     "important_dates",
     "when_labelled"
    ],
@@ -4980,7 +5651,9 @@
    "url": "https://iccad.com/"
   },
   {
-   "found": [],
+   "found": [
+    "venues"
+   ],
    "missing": [
     "confirmed"
    ],
@@ -5109,7 +5782,8 @@
   },
   {
    "found": [
-    "labelled_dates"
+    "labelled_dates",
+    "venues"
    ],
    "missing": [
     "confirmed"
@@ -5196,6 +5870,17 @@
     "confirmed"
    ],
    "status": 200,
+   "target": "iccem-2027",
+   "url": "https://iccem.bu.ac.th/"
+  },
+  {
+   "found": [
+    "important_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
    "target": "iccetaiwan-2027",
    "url": "http://www.icce-tw.org"
   },
@@ -5234,6 +5919,7 @@
    "found": [
     "labelled_dates",
     "place_title",
+    "venues",
     "when_title"
    ],
    "status": 200,
@@ -5249,6 +5935,27 @@
    "status": 200,
    "target": "iccies-2027",
    "url": "https://iccies.tdtu.edu.vn/2027/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "iccll-2027",
+   "url": "https://iccll.org/"
+  },
+  {
+   "found": [
+    "important_dates",
+    "place_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "iccmb-2027",
+   "url": "http://www.iccmb.org"
   },
   {
    "found": [
@@ -5577,7 +6284,20 @@
   },
   {
    "found": [
-    "important_dates"
+    "important_dates",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "iceb-2027",
+   "url": "https://soeb.rvu.edu.in/events/international-conference-2027/"
+  },
+  {
+   "found": [
+    "important_dates",
+    "venues"
    ],
    "missing": [
     "confirmed"
@@ -5617,8 +6337,32 @@
     "confirmed"
    ],
    "status": 200,
+   "target": "iceds-2027",
+   "url": "https://www.iceds.org/"
+  },
+  {
+   "found": [
+    "important_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
    "target": "icedtfsdia-2027",
    "url": "https://sdiai.iem.edu.in/"
+  },
+  {
+   "found": [
+    "important_dates",
+    "place_title",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "iceeep-2027",
+   "url": "https://www.iceeep.com/"
   },
   {
    "found": [
@@ -5640,6 +6384,26 @@
    "status": 200,
    "target": "icefea-2027",
    "url": "https://icefea.org"
+  },
+  {
+   "found": [
+    "important_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "iceme-2027",
+   "url": "http://www.iceme.org/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icemme-2026",
+   "url": "https://ais.cn/u/uUn6by"
   },
   {
    "found": [
@@ -5670,9 +6434,24 @@
    "found": [
     "important_dates"
    ],
+   "missing": [
+    "submission",
+    "dates",
+    "country",
+    "confirmed"
+   ],
    "status": 200,
    "target": "iceri-2027",
    "url": "https://iated.org/iceri/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icerss-2027",
+   "url": "https://icerss.com/"
   },
   {
    "found": [
@@ -5717,8 +6496,30 @@
     "confirmed"
    ],
    "status": 200,
+   "target": "icett-2027",
+   "url": "http://www.icett.org"
+  },
+  {
+   "found": [
+    "important_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
    "target": "icfcc-2027",
    "url": "http://icfcc.org/"
+  },
+  {
+   "found": [
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icfied-2027",
+   "url": "https://www.aischolar.com/u/jaIr6n"
   },
   {
    "found": [],
@@ -5746,6 +6547,19 @@
    "status": 200,
    "target": "ichbc-2026",
    "url": "https://ais.cn/u/reMN73"
+  },
+  {
+   "found": [
+    "important_dates",
+    "place_title",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "ichss-2027",
+   "url": "http://www.ichss.org/"
   },
   {
    "found": [
@@ -5792,6 +6606,17 @@
    "status": 200,
    "target": "iciar-2027",
    "url": "https://www.academic-conferences.org/conferences/icair/"
+  },
+  {
+   "found": [
+    "important_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icibe-2027",
+   "url": "https://www.icibe.org/"
   },
   {
    "found": [],
@@ -5847,6 +6672,27 @@
    "url": "http://www.icse.org"
   },
   {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icieai-2026",
+   "url": "https://ais.cn/u/iMNV7j"
+  },
+  {
+   "found": [
+    "important_dates",
+    "place_sentence"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "iciei-2027",
+   "url": "https://www.iciei.org/"
+  },
+  {
    "found": [
     "important_dates",
     "place_sentence"
@@ -5857,6 +6703,18 @@
    "status": 200,
    "target": "icigp-2027",
    "url": "http://www.icigp.org"
+  },
+  {
+   "found": [
+    "important_dates",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "iciis-2027",
+   "url": "https://www.aischolar.com/u/uYbYrq"
   },
   {
    "found": [
@@ -5946,6 +6804,15 @@
    "missing": [
     "confirmed"
    ],
+   "status": 200,
+   "target": "iciseie-2026",
+   "url": "https://ais.cn/u/VvIfEv"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
    "status": -1,
    "target": "iciset-2027",
    "url": "https://iciset.uyr.ac.id/"
@@ -5962,7 +6829,9 @@
    "url": "http://www.icispc.org/"
   },
   {
-   "found": [],
+   "found": [
+    "venues"
+   ],
    "missing": [
     "confirmed"
    ],
@@ -5998,6 +6867,19 @@
    "status": 200,
    "target": "icitconf-2027",
    "url": "https://icitconf.org/index.html"
+  },
+  {
+   "found": [
+    "important_dates",
+    "place_title",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icite-2027",
+   "url": "https://icite2027.org/index"
   },
   {
    "found": [
@@ -6043,6 +6925,31 @@
    "status": 200,
    "target": "iclamp-2027",
    "url": "https://iclamp27.asu.edu.bh/"
+  },
+  {
+   "found": [
+    "important_dates",
+    "place_title",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icll-2027",
+   "url": "http://www.icll.org/"
+  },
+  {
+   "found": [
+    "important_dates",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icmbs-2027",
+   "url": "https://icmbs.org/"
   },
   {
    "found": [
@@ -6150,6 +7057,17 @@
    "status": 200,
    "target": "icmre-2027",
    "url": "http://www.icmre.org"
+  },
+  {
+   "found": [
+    "place_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icmss-2027",
+   "url": "http://www.icmss.org/"
   },
   {
    "found": [],
@@ -6295,6 +7213,11 @@
   },
   {
    "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
    "status": 200,
    "target": "iconference-2027",
    "url": "https://www.ischools.org/iconference"
@@ -6343,6 +7266,15 @@
    "status": 403,
    "target": "icontine-2027",
    "url": "https://icon-tine.umm.ac.id/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icopec-2027",
+   "url": "https://www.icopec.org"
   },
   {
    "found": [
@@ -6566,6 +7498,30 @@
   },
   {
    "found": [
+    "important_dates",
+    "place_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icscm-2027",
+   "url": "http://www.icscm.org"
+  },
+  {
+   "found": [
+    "labelled_dates",
+    "place_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icsd-2027",
+   "url": "https://ecsdev.org/conference/15th-icsd-2027"
+  },
+  {
+   "found": [
     "important_dates"
    ],
    "missing": [
@@ -6711,7 +7667,8 @@
   {
    "found": [
     "important_dates",
-    "place_sentence"
+    "place_sentence",
+    "venues"
    ],
    "missing": [
     "confirmed"
@@ -6719,6 +7676,18 @@
    "status": 200,
    "target": "icst-2027",
    "url": "https://conf.researchr.org/home/icst-2027"
+  },
+  {
+   "found": [
+    "important_dates",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icstm-2027",
+   "url": "http://www.icstm.org/"
   },
   {
    "found": [],
@@ -6763,6 +7732,19 @@
    "url": "https://www.ictce.org/"
   },
   {
+   "found": [
+    "important_dates",
+    "place_venue",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "ictle-2027",
+   "url": "http://www.ictle.org"
+  },
+  {
    "found": [],
    "missing": [
     "confirmed"
@@ -6805,6 +7787,18 @@
    "status": 200,
    "target": "icwmc-2027",
    "url": "https://www.iaria.org/conferences2027/ICWMC27.html"
+  },
+  {
+   "found": [
+    "important_dates",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "icwpt-2027",
+   "url": "https://www.icwpt.net/"
   },
   {
    "found": [
@@ -6921,6 +7915,18 @@
    "url": "https://ieai.net/"
   },
   {
+   "found": [
+    "important_dates",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "ieca-2027",
+   "url": "https://www.aischolar.com/u/fqaYVz"
+  },
+  {
    "found": [],
    "missing": [
     "confirmed"
@@ -7033,7 +8039,8 @@
     "when_title"
    ],
    "missing": [
-    "country"
+    "country",
+    "confirmed"
    ],
    "status": 200,
    "target": "igg-2027",
@@ -7069,6 +8076,15 @@
    "status": 200,
    "target": "iiphdw-2027",
    "url": "https://www.hs-wismar.de/en/iiphdw/iiphdw-2027/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "submission"
+   ],
+   "status": 200,
+   "target": "ijac-2027",
+   "url": "http://ijac.pngba.org"
   },
   {
    "found": [
@@ -7480,6 +8496,19 @@
     "confirmed"
    ],
    "status": 200,
+   "target": "ijmit-2026",
+   "url": "https://airccse.org/journal/ijmit/ijmit.html"
+  },
+  {
+   "found": [
+    "important_dates"
+   ],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
+   "status": 200,
    "target": "ijmnct-2026",
    "url": "https://airccse.org/journal/ijmnct/ijmnct.html"
   },
@@ -7663,6 +8692,18 @@
   },
   {
    "found": [
+    "important_dates",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "imagesintheyearsofthedictatorship-2027",
+   "url": "https://emekt.film.auth.gr/international-conference-images-in-the-years-of-the-dictatorship-sixty-years-later/"
+  },
+  {
+   "found": [
     "place_title"
    ],
    "missing": [
@@ -7805,11 +8846,15 @@
    "url": "https://incosst.polteksci.ac.id/"
   },
   {
-   "found": [],
+   "found": [
+    "important_dates",
+    "place_title",
+    "when_labelled"
+   ],
    "missing": [
     "submission"
    ],
-   "status": 500,
+   "status": 200,
    "target": "infinitys-2027",
    "url": "https://infinitys-ic.org/"
   },
@@ -7841,6 +8886,23 @@
    "found": [
     "important_dates"
    ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "inpact-2027",
+   "url": "https://inpact-psychologyconference.org/"
+  },
+  {
+   "found": [
+    "important_dates"
+   ],
+   "missing": [
+    "submission",
+    "dates",
+    "country",
+    "confirmed"
+   ],
    "status": 200,
    "target": "inted-2027",
    "url": "https://iated.org/inted/"
@@ -7869,6 +8931,17 @@
    "status": 200,
    "target": "interact-2027",
    "url": "https://interact2027.org/"
+  },
+  {
+   "found": [
+    "important_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "internationalconference-2027",
+   "url": "https://www.jnu.ac.in/node/159898357"
   },
   {
    "found": [
@@ -8000,6 +9073,11 @@
   },
   {
    "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
    "status": 200,
    "target": "isa-2027",
    "url": "https://www.isanet.org/Conferences"
@@ -8037,6 +9115,17 @@
    "status": 200,
    "target": "isca-2027",
    "url": "https://iscaconf.org/isca2027/"
+  },
+  {
+   "found": [
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "iscah-2027",
+   "url": "https://www.sgemsocial.org/"
   },
   {
    "found": [
@@ -8087,6 +9176,17 @@
    "status": 200,
    "target": "iscd-2027",
    "url": "https://www.aischolar.com/u/NZbqMf"
+  },
+  {
+   "found": [
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "iscss-2027",
+   "url": "https://www.sgemsocial.org/"
   },
   {
    "found": [
@@ -8577,6 +9677,28 @@
   {
    "found": [],
    "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
+   "status": 200,
+   "target": "jbem-2027",
+   "url": "https://ejournal.nuoveramedia.id/index.php/jbem"
+  },
+  {
+   "found": [],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
+   "status": 405,
+   "target": "jci-2026",
+   "url": "https://www.degruyterbrill.com/jci"
+  },
+  {
+   "found": [],
+   "missing": [
     "confirmed"
    ],
    "status": 200,
@@ -8614,9 +9736,62 @@
     "country",
     "confirmed"
    ],
+   "status": 200,
+   "target": "jlsacfp-2026",
+   "url": "https://revue.univ-oran2.dz/Revue/DSP/index.php/DSP/Author-guidelines"
+  },
+  {
+   "found": [],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "jlsacfpmarch-2027",
+   "url": "https://revue.univ-oran2.dz/Revue/DSP/index.php/DSP/announcement"
+  },
+  {
+   "found": [],
+   "missing": [
+    "dates",
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "jlsaspecialissue-2026",
+   "url": "https://revue.univ-oran2.dz/Revue/DSP/index.php/DSP/announcement/view/3"
+  },
+  {
+   "found": [],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "jlsaspecialissue-2027",
+   "url": "https://revue.univ-oran2.dz/Revue/DSP/index.php/DSP/announcement/view/4"
+  },
+  {
+   "found": [],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
    "status": 404,
    "target": "jnsmsibeyond5g-2021",
    "url": "https://www.springer.com/journal/10922/updates/18448680"
+  },
+  {
+   "found": [],
+   "missing": [
+    "dates",
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "jss-2027",
+   "url": "https://journalsocialsciences.de/index.php/jss"
   },
   {
    "found": [
@@ -8706,6 +9881,19 @@
    "url": "https://www.sbmo.org.br/lawofs/"
   },
   {
+   "found": [
+    "important_dates",
+    "place_title",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "lcs-2027",
+   "url": "https://language.theicrd.org/"
+  },
+  {
    "found": [],
    "missing": [
     "dates",
@@ -8733,11 +9921,21 @@
     "important_dates"
    ],
    "missing": [
-    "dates"
+    "dates",
+    "confirmed"
    ],
    "status": 200,
    "target": "lla-2026",
    "url": "https://lifelongagent.github.io/aias26.html"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "love-2027",
+   "url": "https://labrc.co.uk/love-actually/"
   },
   {
    "found": [
@@ -8758,6 +9956,11 @@
   },
   {
    "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
    "status": 200,
    "target": "lsa-2027",
    "url": "https://www.linguisticsociety.org/annual-meeting"
@@ -8845,6 +10048,17 @@
   },
   {
    "found": [
+    "labelled_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "mcchass-2027",
+   "url": "https://mcchass.org/"
+  },
+  {
+   "found": [
     "important_dates"
    ],
    "missing": [
@@ -8876,6 +10090,18 @@
    "status": -1,
    "target": "mdpielectronicsnanonets-2021",
    "url": "https://www.mdpi.com/journal/electronics/special_issues/Nanonetworking_Communications"
+  },
+  {
+   "found": [
+    "important_dates",
+    "place_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "mdtt-2027",
+   "url": "https://mdtt2027.dei.unipd.it/en/"
   },
   {
    "found": [
@@ -8916,7 +10142,8 @@
     "important_dates"
    ],
    "missing": [
-    "dates"
+    "dates",
+    "confirmed"
    ],
    "status": 200,
    "target": "medwm-2027",
@@ -8945,6 +10172,15 @@
    "status": 200,
    "target": "memea-2027",
    "url": "https://memea.ieee-ims.org/2027"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "memory-2027",
+   "url": "https://www.inmindsupport.com/memory-forgetting-creating"
   },
   {
    "found": [
@@ -9289,7 +10525,8 @@
     "important_dates"
    ],
    "missing": [
-    "dates"
+    "dates",
+    "confirmed"
    ],
    "status": 200,
    "target": "mplrfm-2026",
@@ -9298,6 +10535,12 @@
   {
    "found": [
     "important_dates"
+   ],
+   "missing": [
+    "submission",
+    "dates",
+    "country",
+    "confirmed"
    ],
    "status": 200,
    "target": "mpsa-2027",
@@ -9313,6 +10556,18 @@
    "status": 200,
    "target": "mrs-2027",
    "url": "https://mrs2027.org/"
+  },
+  {
+   "found": [
+    "important_dates",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "msie-2027",
+   "url": "https://www.msie.org/"
   },
   {
    "found": [
@@ -9347,6 +10602,17 @@
    "status": 200,
    "target": "msst-2027",
    "url": "https://www.msstconference.org/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
+   "status": 404,
+   "target": "multipolarity-2025",
+   "url": "https://www.globalgeopoliticsjournal.com/wp-content/uploads/2025/02/1-Call-for-Papers-Multipolarity.pdf"
   },
   {
    "found": [
@@ -9433,6 +10699,10 @@
   {
    "found": [
     "labelled_dates"
+   ],
+   "missing": [
+    "dates",
+    "country"
    ],
    "status": 200,
    "target": "nca-2027",
@@ -9619,9 +10889,19 @@
    "url": "https://nossdav.org/2027/"
   },
   {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "ns-2027",
+   "url": "https://www.snsbi.org.uk/meeting/snsbi-2027-spring-conference-bath/"
+  },
+  {
    "found": [
     "important_dates",
     "place_title",
+    "venues",
     "when_title"
    ],
    "missing": [
@@ -9774,6 +11054,17 @@
   },
   {
    "found": [
+    "labelled_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "pcah-2027",
+   "url": "https://pcah.iafor.org/"
+  },
+  {
+   "found": [
     "important_dates",
     "place_title",
     "when_title"
@@ -9850,6 +11141,28 @@
   {
    "found": [],
    "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
+   "status": 404,
+   "target": "phiaianthologyii-2027",
+   "url": "https://anthology-issue-ii.phiand.ai/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "philosophicalcounselor-2027",
+   "url": "http://savjetnik.hufp.hr"
+  },
+  {
+   "found": [],
+   "missing": [
     "country"
    ],
    "status": 200,
@@ -9903,7 +11216,8 @@
   },
   {
    "found": [
-    "important_dates"
+    "important_dates",
+    "venues"
    ],
    "missing": [
     "submission"
@@ -9934,6 +11248,19 @@
   },
   {
    "found": [],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "postcovid-2027",
+   "url": "https://www.psychiatria-danubina.com/articles"
+  },
+  {
+   "found": [
+    "venues"
+   ],
    "missing": [
     "confirmed"
    ],
@@ -10021,19 +11348,6 @@
   },
   {
    "found": [
-    "important_dates",
-    "place_title",
-    "when_title"
-   ],
-   "missing": [
-    "confirmed"
-   ],
-   "status": 200,
-   "target": "psc-2027",
-   "url": "https://www.psc2027.org/"
-  },
-  {
-   "found": [
     "labelled_dates",
     "place_title",
     "when_title"
@@ -10044,6 +11358,18 @@
    "status": 200,
    "target": "qcsa-2027",
    "url": "https://emergingtechnet.org/QCSA2027/index.php"
+  },
+  {
+   "found": [
+    "important_dates",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "qdlca-2027",
+   "url": "https://www.kcl.ac.uk/events/quantitative-diachronic-linguistics-and-cultural-analytics-2027-qdlca27"
   },
   {
    "found": [
@@ -10106,6 +11432,30 @@
   },
   {
    "found": [
+    "labelled_dates",
+    "place_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "rcah-2027",
+   "url": "https://rcah.iafor.org/"
+  },
+  {
+   "found": [
+    "labelled_dates",
+    "place_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "rce-2027",
+   "url": "https://rce.iafor.org/"
+  },
+  {
+   "found": [
     "important_dates"
    ],
    "missing": [
@@ -10140,6 +11490,11 @@
   },
   {
    "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
    "status": 200,
    "target": "res-2027",
    "url": "https://res.org.uk/"
@@ -10186,6 +11541,7 @@
   {
    "found": [
     "place_title",
+    "venues",
     "when_title"
    ],
    "missing": [
@@ -10247,6 +11603,15 @@
    "status": 0,
    "target": "rtee-2026",
    "url": "https://rtee2026.org/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "rtlg-2027",
+   "url": "https://rtlg27.vercel.app/"
   },
   {
    "found": [],
@@ -10450,12 +11815,16 @@
    "url": "https://www.servicessociety.org/"
   },
   {
-   "found": [],
+   "found": [
+    "important_dates",
+    "place_title",
+    "when_title"
+   ],
    "missing": [
     "dates",
     "confirmed"
    ],
-   "status": 0,
+   "status": 200,
    "target": "scia-2027",
    "url": "https://scia2027.org/"
   },
@@ -10540,6 +11909,18 @@
   },
   {
    "found": [
+    "labelled_dates"
+   ],
+   "missing": [
+    "dates",
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "seacah-2026",
+   "url": "https://seacah.iafor.org/"
+  },
+  {
+   "found": [
     "important_dates"
    ],
    "missing": [
@@ -10611,6 +11992,15 @@
    "url": "https://secrypt.scitevents.org"
   },
   {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "selac-2027",
+   "url": "https://selac.ipb.pt/"
+  },
+  {
    "found": [
     "important_dates"
    ],
@@ -10671,6 +12061,17 @@
    "status": 200,
    "target": "sgp-2027",
    "url": "https://sgp2027.github.io/"
+  },
+  {
+   "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
+   "status": 200,
+   "target": "shift-2026",
+   "url": "http://enzymes.at/statements/shift.pdf"
   },
   {
    "found": [],
@@ -10791,7 +12192,8 @@
   },
   {
    "found": [
-    "important_dates"
+    "important_dates",
+    "venues"
    ],
    "missing": [
     "submission"
@@ -10940,6 +12342,19 @@
   },
   {
    "found": [
+    "important_dates",
+    "place_venue",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "smartsdp-2027",
+   "url": "https://spectra-perseus.org/events/international-conference-on-smart-cities-and-spatial-development-projects"
+  },
+  {
+   "found": [
     "when_title"
    ],
    "missing": [
@@ -10948,6 +12363,19 @@
    "status": 200,
    "target": "smi-2027",
    "url": "https://smiconf.github.io/2027/"
+  },
+  {
+   "found": [
+    "important_dates",
+    "place_title",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "snlp-2027",
+   "url": "https://saim2027.org/snlp/index"
   },
   {
    "found": [],
@@ -11337,6 +12765,18 @@
    "url": "http://icmlsc.org"
   },
   {
+   "found": [
+    "important_dates",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "springerielr-2027",
+   "url": "http://www.ielr.org/"
+  },
+  {
    "found": [],
    "missing": [
     "confirmed"
@@ -11347,11 +12787,26 @@
   },
   {
    "found": [
+    "labelled_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "springoslc-2027",
+   "url": "https://www.oxfordsymposia.co.uk/event-details/2027-spring-oxford-symposium-on-literature-culture"
+  },
+  {
+   "found": [
     "when_title"
+   ],
+   "missing": [
+    "submission",
+    "country"
    ],
    "status": 200,
    "target": "spsp-2027",
-   "url": "https://spsp.org/events/annual-convention"
+   "url": "https://www.discoverphl.com/spsp-2027/"
   },
   {
    "found": [],
@@ -11364,8 +12819,10 @@
   },
   {
    "found": [
-    "place_title",
-    "when_edition"
+    "place_title"
+   ],
+   "missing": [
+    "submission"
    ],
    "status": 200,
    "target": "srcd-2027",
@@ -11414,6 +12871,31 @@
    "status": 200,
    "target": "ssd-2027",
    "url": "http://www.ssd-multiconf.org"
+  },
+  {
+   "found": [
+    "important_dates",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "ssha-2027",
+   "url": "https://www.aischolar.com/u/6vMzMr"
+  },
+  {
+   "found": [
+    "labelled_dates",
+    "place_venue",
+    "when_labelled"
+   ],
+   "missing": [
+    "submission"
+   ],
+   "status": 200,
+   "target": "sshra-2027",
+   "url": "https://socialsciencenetwork.org/london-icha-28-29-apr-2027"
   },
   {
    "found": [
@@ -11584,7 +13066,8 @@
     "important_dates"
    ],
    "missing": [
-    "dates"
+    "dates",
+    "confirmed"
    ],
    "status": 200,
    "target": "tag-2026",
@@ -11626,11 +13109,53 @@
   },
   {
    "found": [
+    "labelled_dates",
+    "place_venue",
+    "when_labelled"
+   ],
+   "missing": [
+    "submission"
+   ],
+   "status": 200,
+   "target": "tera-2027",
+   "url": "https://teacherforum.org/learn"
+  },
+  {
+   "found": [
+    "labelled_dates",
+    "place_venue",
+    "when_labelled"
+   ],
+   "missing": [
+    "submission"
+   ],
+   "status": 200,
+   "target": "tera-2027-07a1",
+   "url": "https://teacherforum.org/acsse-2027"
+  },
+  {
+   "found": [
     "place_title"
+   ],
+   "missing": [
+    "submission",
+    "dates"
    ],
    "status": 200,
    "target": "tesol-2027",
    "url": "https://www.tesol.org/convention"
+  },
+  {
+   "found": [
+    "important_dates",
+    "place_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "tgls-2027",
+   "url": "https://www.oxfordsymposia.co.uk/event-details/2027-spring-lex-universalis-the-global-law-symposium"
   },
   {
    "found": [],
@@ -11643,6 +13168,18 @@
   },
   {
    "found": [
+    "important_dates",
+    "when_labelled"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "times-2027",
+   "url": "https://times-conference.pl"
+  },
+  {
+   "found": [
     "important_dates"
    ],
    "missing": [
@@ -11651,6 +13188,39 @@
    "status": 200,
    "target": "timesicon-2027",
    "url": "https://timesicon2027.atdi.or.th"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "tite-2027",
+   "url": "https://ivran.ru/anonsy?artid=226306"
+  },
+  {
+   "found": [
+    "important_dates"
+   ],
+   "missing": [
+    "submission"
+   ],
+   "status": 200,
+   "target": "tlll-2027",
+   "url": "https://tlll.ir/"
+  },
+  {
+   "found": [
+    "important_dates",
+    "place_title",
+    "when_title"
+   ],
+   "missing": [
+    "submission"
+   ],
+   "status": 200,
+   "target": "tlll13-2027",
+   "url": "https://tlll.ir/"
   },
   {
    "found": [
@@ -11775,6 +13345,7 @@
   {
    "found": [
     "place_title",
+    "venues",
     "when_title"
    ],
    "missing": [
@@ -11830,6 +13401,17 @@
    "status": 500,
    "target": "vehits-2027",
    "url": "https://vehits.scitevents.org"
+  },
+  {
+   "found": [],
+   "missing": [
+    "dates",
+    "country",
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "vibjha-2026",
+   "url": "https://bssspublications.com/Home/AuthorLogin?Jrn=history"
   },
   {
    "found": [
@@ -11999,7 +13581,8 @@
     "important_dates"
    ],
    "missing": [
-    "dates"
+    "dates",
+    "confirmed"
    ],
    "status": 200,
    "target": "wassa-2027",
@@ -12023,7 +13606,8 @@
     "when_title"
    ],
    "missing": [
-    "country"
+    "country",
+    "confirmed"
    ],
    "status": 200,
    "target": "wcmnm-2027",
@@ -12069,6 +13653,11 @@
   },
   {
    "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
    "status": 200,
    "target": "wfa-2027",
    "url": "https://www.westernfinance.org/"
@@ -12124,6 +13713,17 @@
    "status": 200,
    "target": "winfc-2027",
    "url": "https://www.cybercrime.fau.de/winfc2027"
+  },
+  {
+   "found": [
+    "labelled_dates"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "winteroslc-2027",
+   "url": "https://www.oxfordsymposia.co.uk/event-details/2027-the-oxford-symposium-on-literature-culture"
   },
   {
    "found": [
