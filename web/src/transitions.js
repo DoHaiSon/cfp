@@ -402,6 +402,9 @@ function ghostOf(element) {
 function prime(element, direction, offset, width) {
   dropPrimed();
   const sign = direction === "next" ? 1 : -1;
+  // Whole pixels, so the old page and the new one meet without a seam
+  // that shifts as each comes to rest on its own pixel.
+  width = Math.round(width);
   const ghost = element.parentElement && !reducedMotion() ? ghostOf(element) : null;
   element.style.transform = "";
   primed = {
