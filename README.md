@@ -41,17 +41,17 @@
 
 ## Data
 
-The data is rebuilt every Monday (UTC) by GitHub Actions, with no one at the keyboard:
+The data is rebuilt every Monday at 00:10 UTC by GitHub Actions, with no one at the keyboard. [Weekly sync](.github/workflows/weekly-sync.yml) fetches every source at the same time, so one slow or failing source does not hold up the others:
 
-| Time (UTC) | Workflow | What it does |
-|---|---|---|
-| 00:10 | [Fetch deadline lists](.github/workflows/fetch-deadline-lists.yml) | Public deadline lists, including the IEEE Conference Calendar |
-| 00:15 | [Fetch Conference Partner](.github/workflows/fetch-conferencepartner.yml) | Upcoming deadlines from Conference Partner (myhuiban.com) |
-| 00:20 | [Fetch OpenReview](.github/workflows/fetch-openreview.yml) | OpenReview venues |
-| 00:30 | [Fetch WikiCFP](.github/workflows/fetch-wikicfp.yml) | WikiCFP calls |
-| 01:40 | [Fetch official pages](.github/workflows/fetch-official.yml) | Dates from the conference websites |
-| 02:40 | [Normalize data](.github/workflows/normalize.yml) | Merges the records of each event, keeps every date change, joins the rankings and runs the audit |
-| then | [Build site](.github/workflows/build-site.yml) | Tests and publishes the site when the data is sound |
+| Source | What it gives |
+|---|---|
+| Public deadline lists | ccfddl, AI Deadlines and the IEEE Conference Calendar |
+| Conference Partner | Upcoming deadlines from myhuiban.com |
+| OpenReview | OpenReview venues |
+| WikiCFP | WikiCFP calls |
+| Official pages | Dates from the conference websites, and the next edition of every series seen before |
+
+Then [Normalize data](.github/workflows/normalize.yml) merges the records of each event across sources, keeps every date change, joins the rankings, runs the audit and updates `data/state/series.json`, the list of every conference and workshop series ever seen. The next sync looks for the new edition of each series on that list, so a conference found once is not lost in later years. [Build site](.github/workflows/build-site.yml) then tests and publishes the site when the data is sound.
 
 The site is never published from empty or broken data. The build stops when the data has no edition, falls back to the sample data, or loses more than 30% of its editions, and GitHub Pages keeps the last good site.
 

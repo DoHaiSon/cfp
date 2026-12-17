@@ -10,7 +10,7 @@ source (EDAS RSS, EasyChair, WikiCFP, ...)
   -> public files         data/public/*.json                        schemas/{index,edition,rankings,topics}.schema.json
      review files         data/review/{queue.json,quality.md,issue.md}
   -> audit                python -m pipeline.audit -> data/review/audit.json (docs/AUDIT.md)
-     state                data/state/history.json
+     state                data/state/history.json, data/state/series.json
 ```
 
 ## 1. Raw record (`cfp.raw/1`)
@@ -282,6 +282,28 @@ Vietnamese labels from `data/taxonomy/topics.yaml`. Country names come from
   the queue. The run fails when one is missing.
 - `data/review/audit.json`: checks of the published data written by
   `python -m pipeline.audit` after each normalization (docs/AUDIT.md).
+
+## Series list (`cfp.series/1`)
+
+`data/state/series.json` lists every conference and workshop series that any
+source has ever given, one entry per `series_id` (so already merged across
+sources). The normalization adds the series of the editions it publishes and
+keeps every series it listed before, also when no source lists it any more.
+The fetch of official pages reads it to look for the next edition of each
+series that has none in the data yet (series with no edition for more than
+three years are left out). The file holds no run time, so it changes only
+when the series do.
+
+| Field | Meaning |
+|---|---|
+| `acronym`, `name`, `kind`, `topics` | Of the newest edition seen |
+| `years` | Every edition year seen |
+| `latest_year`, `latest_edition` | Year and id of the newest edition seen |
+| `homepages` | Edition year to homepage, the newest four |
+| `url_template` | Edition address with `{year}` (2027) or `{yy}` (27), from a homepage that names its own year |
+| `stable_homepage` | Newest homepage with no year in its address |
+| `sources` | Every source that listed one of its editions |
+| `first_seen` | Day of the first normalization that published it |
 
 ## 5. Overrides
 

@@ -1,16 +1,15 @@
 name: Fetch deadline lists
 
-# Downloads four community deadline lists kept on GitHub once a week
+# Downloads four community deadline lists kept on GitHub
 # (ccfddl/ccf-deadlines, huggingface/ai-deadlines, sec-deadlines,
 # klb2/conference-calendar), converts
 # each edition to a raw record and commits data/raw/<source>/<date>.jsonl.
 # A list switched off in pipeline/adapters/config/deadline_lists.yaml is
 # skipped. One failing list does not stop the others, but the job ends red.
 # A list that gives far fewer editions than its last file is not written.
+# The weekly sync (weekly-sync.yml) runs this source with all the others;
+# this workflow is for a run of this source alone, by hand.
 on:
-  schedule:
-    # Mondays 00:10 UTC, first of the weekly sync.
-    - cron: "10 0 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -86,8 +85,8 @@ jobs:
             sleep $((attempt * 5))
           done
           echo "committed=true" >> "$GITHUB_OUTPUT"
-      # The weekly schedule normalizes once after all fetchers; a run started
-      # by hand normalizes right away.
+      # A run by hand normalizes right away (the weekly sync normalizes once
+      # after all sources).
       - name: Start normalization
         if: ${{ github.event_name == 'workflow_dispatch' && steps.commit.outputs.committed == 'true' }}
         env:

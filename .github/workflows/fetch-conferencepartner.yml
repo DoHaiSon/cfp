@@ -1,17 +1,16 @@
 name: Fetch Conference Partner
 
 # Reads upcoming submission deadlines from Conference Partner (myhuiban.com)
-# once a week, writes raw records and commits them. Its terms allow automated
+# writes raw records and commits them. Its terms allow automated
 # use with attribution and ask bulk users to take the daily snapshot it
 # publishes on GitHub, so the run downloads that file (one request) and then
 # asks the anonymous API, at most 10 requests 2 s apart, only for the
 # deadlines after the snapshot's last one. When the API refuses, the snapshot
 # alone is kept. A run that read far fewer conferences than the last file
 # writes nothing and ends red. See docs/sources/conferencepartner.md.
+# The weekly sync (weekly-sync.yml) runs this source with all the others;
+# this workflow is for a run of this source alone, by hand.
 on:
-  schedule:
-    # Mondays 00:15 UTC, part of the weekly sync.
-    - cron: "15 0 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -57,8 +56,8 @@ jobs:
             sleep $((attempt * 5))
           done
           echo "committed=true" >> "$GITHUB_OUTPUT"
-      # The weekly schedule normalizes once after all fetchers; a run started
-      # by hand normalizes right away.
+      # A run by hand normalizes right away (the weekly sync normalizes once
+      # after all sources).
       - name: Start normalization
         if: ${{ github.event_name == 'workflow_dispatch' && steps.commit.outputs.committed == 'true' }}
         env:

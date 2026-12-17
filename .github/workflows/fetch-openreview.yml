@@ -1,15 +1,14 @@
 name: Fetch OpenReview
 
 # Reads venues and submission deadlines from OpenReview's public API v2
-# (https://api2.openreview.net) once a week, writes raw records and commits
+# (https://api2.openreview.net), writes raw records and commits
 # them. The API allows 20 requests a minute from one host, so requests go one
 # at a time, 3.2 s apart, and the adapter stops after 400 requests (about 22
 # minutes) or its 30-minute time budget, keeping what it read. A run that read
 # far fewer venues than the last file writes nothing and ends red.
+# The weekly sync (weekly-sync.yml) runs this source with all the others;
+# this workflow is for a run of this source alone, by hand.
 on:
-  schedule:
-    # Mondays 00:20 UTC, part of the weekly sync.
-    - cron: "20 0 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -60,8 +59,8 @@ jobs:
             sleep $((attempt * 5))
           done
           echo "committed=true" >> "$GITHUB_OUTPUT"
-      # The weekly schedule normalizes once after all fetchers; a run started
-      # by hand normalizes right away.
+      # A run by hand normalizes right away (the weekly sync normalizes once
+      # after all sources).
       - name: Start normalization
         if: ${{ github.event_name == 'workflow_dispatch' && steps.commit.outputs.committed == 'true' }}
         env:

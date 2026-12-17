@@ -3,8 +3,9 @@ name: Fetch official pages
 # Reads the homepages of upcoming editions that miss deadlines, event dates or
 # a place, the edition pages of the conference series held in Vietnam
 # (pipeline/adapters/config/vietnam_series.yaml) and the well-known series
-# missing from the data. Runs once a week, after the other fetchers of the
-# weekly sync (see docs in .github/workflows/normalize.yml).
+# missing from the data, and looks for the next edition of every series in
+# data/state/series.json. The weekly sync (weekly-sync.yml) runs it with the
+# other sources and a longer time budget; this workflow is for a run by hand.
 #
 # Up to 48 sites are read at the same time, with one request at a time and
 # at least 3 s between two requests to one host, and robots.txt respected.
@@ -12,9 +13,6 @@ name: Fetch official pages
 # finished, so the step ends cleanly instead of being killed. Pages are
 # cached 6 days. A dry run fetches and reports but commits nothing.
 on:
-  schedule:
-    # Mondays 01:40 UTC, after deadline lists, OpenReview and WikiCFP.
-    - cron: "40 1 * * 1"
   workflow_dispatch:
     inputs:
       max_requests:
@@ -94,8 +92,8 @@ jobs:
             sleep $((attempt * 5))
           done
           echo "committed=true" >> "$GITHUB_OUTPUT"
-      # The weekly schedule normalizes once after all fetchers; a run started
-      # by hand normalizes right away.
+      # A run by hand normalizes right away (the weekly sync normalizes once
+      # after all sources).
       - name: Start normalization
         if: ${{ github.event_name == 'workflow_dispatch' && steps.commit.outputs.committed == 'true' }}
         env:
