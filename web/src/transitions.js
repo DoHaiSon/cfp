@@ -196,6 +196,37 @@ function dropPrimed() {
 }
 
 /**
+ * Draw, in a grid of the year and in its copies, the months in the rows on
+ * the screen, so none of them shows blank as it slides into view. A month
+ * of the year is otherwise drawn only once the browser sees it on the
+ * screen, a frame or more late. The months further down stay skipped.
+ *
+ * Parameters
+ * ----------
+ * grid
+ *     The grid shown, or a grid of another page. Nothing happens for a
+ *     grid with no months of the year.
+ * copies
+ *     Grids drawn like it: the pages beside it and a copy of the old page.
+ */
+function drawRowsSeen(grid, ...copies) {
+  if (!grid || typeof window === "undefined" || !grid.querySelectorAll) return;
+  const months = grid.querySelectorAll(".ym");
+  if (!months.length) return;
+  const margin = 120;
+  const seen = [];
+  months.forEach((month, index) => {
+    const box = month.getBoundingClientRect();
+    if (box.bottom > -margin && box.top < window.innerHeight + margin) seen.push(index);
+  });
+  for (const root of [grid, ...copies]) {
+    if (!root || !root.querySelectorAll) continue;
+    const list = root.querySelectorAll(".ym");
+    for (const index of seen) if (list[index]) list[index].classList.add("cfp-on");
+  }
+}
+
+/**
  * Slide the new page in.
  *
  * Parameters
@@ -220,6 +251,7 @@ function slideIn(target, step, start) {
   stop(target);
   const sign = step === "next" ? 1 : -1;
   const width = target.getBoundingClientRect().width || 320;
+  drawRowsSeen(target, ghost);
   if (start) {
     track(target.animate(
       [{ transform: shift(axis, start.from) }, { transform: shift(axis, 0) }],
@@ -445,6 +477,7 @@ export function followSwipe(surface, grid, onSwipe, side = null) {
       drag.width = element.getBoundingClientRect().width || surface.getBoundingClientRect().width;
       element.classList.add("cfp-dragging");
       drag.sides = attachSides(element);
+      drawRowsSeen(element, ...drag.sides.map(({ page }) => page));
       begin();
     }
     drag.offset = dragOffset(dx, drag.width);

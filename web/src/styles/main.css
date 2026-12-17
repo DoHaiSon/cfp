@@ -1154,6 +1154,13 @@ input.switch:checked::before { transform: translateX(18px); }
   content-visibility: auto;
   contain-intrinsic-size: auto 220px;
 }
+/* While a year slides or follows a finger, the months in the rows on the
+   screen are drawn, in it and in the years beside it: one skipped until it
+   comes into view shows blank, at the edge where two years meet, for a
+   frame or more. */
+.ym.cfp-on {
+  content-visibility: visible;
+}
 .ym-head { margin: 0 0 2px; }
 .ym-title {
   appearance: none;

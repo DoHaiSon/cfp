@@ -119,6 +119,25 @@ test.describe("wide screen", () => {
   });
 });
 
+/**
+ * Count the months of the year, in the grid and in the pages beside it or
+ * leaving, that sit in a row on the screen and how many of them the
+ * browser skips drawing.
+ */
+async function skippedOnScreen(page) {
+  return page.evaluate(() => {
+    let seen = 0;
+    let skipped = 0;
+    for (const month of document.querySelectorAll("#year-view .ym")) {
+      const box = month.getBoundingClientRect();
+      if (box.bottom <= 0 || box.top >= window.innerHeight) continue;
+      seen += 1;
+      if (getComputedStyle(month).contentVisibility !== "visible") skipped += 1;
+    }
+    return { seen, skipped };
+  });
+}
+
 test.describe("phone", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
@@ -216,9 +235,33 @@ test.describe("phone", () => {
     const box = await next.boundingBox();
     expect(box.x).toBeLessThan(390);
     await expect(page.locator('#year-view .cfp-side:has([data-month^="2026-"])')).toHaveCount(1);
+    // The months of both years in the rows on the screen are drawn while
+    // they move, none skipped.
+    const result = await skippedOnScreen(page);
+    expect(result.seen).toBeGreaterThan(0);
+    expect(result.skipped).toBe(0);
     await page.evaluate(() => document.getElementById("year-view").dispatchEvent(new TouchEvent("touchcancel", { bubbles: true })));
     await expect(page.locator("#year-view .cfp-side")).toHaveCount(0, { timeout: 10000 });
     await expect(page.locator("#range-title")).toHaveText("2027");
+  });
+
+  test("the years that slide draw the months on the screen", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}&view=year`);
+    await slowDown(page);
+    await page.evaluate(() => {
+      const element = document.getElementById("year-view");
+      const y = 300;
+      const touch = (x) => new Touch({ identifier: 1, target: element, clientX: x, clientY: y });
+      const send = (type, x) => element.dispatchEvent(new TouchEvent(type, { bubbles: true, touches: type === "touchend" ? [] : [touch(x)], changedTouches: [touch(x)] }));
+      send("touchstart", 300);
+      for (let step = 1; step <= 6; step += 1) send("touchmove", 300 - step * 30);
+      send("touchend", 120);
+    });
+    await expect(page.locator("#range-title")).toHaveText("2028");
+    await expect(page.locator("#year-view > .cfp-ghost")).toHaveCount(1);
+    const result = await skippedOnScreen(page);
+    expect(result.seen).toBeGreaterThan(0);
+    expect(result.skipped).toBe(0);
   });
 
   test("the bar at the bottom takes no part in the zoom out to the year", async ({ page }) => {
