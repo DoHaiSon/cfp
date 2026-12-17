@@ -1,13 +1,13 @@
 {
- "fetched_at": "2026-12-17T06:57:38Z",
+ "fetched_at": "2026-12-17T07:30:52Z",
  "seconds": 342,
  "status_counts": {
   "0": 69,
-  "200": 274,
+  "200": 48,
   "302": 2,
   "307": 1,
   "403": 32,
-  "404": 90,
+  "404": 47,
   "405": 1,
   "500": 17
  },
@@ -265,9 +265,7 @@
    "url": "https://2027.aclweb.org/"
   },
   {
-   "found": [
-    "venues"
-   ],
+   "found": [],
    "missing": [
     "submission"
    ],
@@ -335,6 +333,7 @@
     "important_dates"
    ],
    "missing": [
+    "dates",
     "country"
    ],
    "status": 200,
@@ -761,7 +760,6 @@
    "found": [
     "important_dates",
     "place_sentence",
-    "venues",
     "when_labelled"
    ],
    "missing": [
@@ -829,8 +827,7 @@
   },
   {
    "found": [
-    "important_dates",
-    "venues"
+    "important_dates"
    ],
    "missing": [
     "confirmed"
@@ -1127,11 +1124,10 @@
   },
   {
    "found": [
-    "important_dates",
-    "venues"
+    "important_dates"
    ],
    "missing": [
-    "country"
+    "dates"
    ],
    "status": 200,
    "target": "aps-2027",
@@ -1343,11 +1339,10 @@
    "url": "https://signalprocessingsociety.org/event-names/asru"
   },
   {
-   "found": [
-    "venues"
-   ],
+   "found": [],
    "missing": [
     "submission",
+    "dates",
     "country"
    ],
    "status": 200,
@@ -1832,13 +1827,10 @@
    "url": "https://www.cgs-network.org/casaxr27/"
   },
   {
-   "found": [
-    "venues"
-   ],
+   "found": [],
    "missing": [
     "submission",
-    "dates",
-    "country"
+    "dates"
    ],
    "status": 200,
    "target": "case-2027",
@@ -1886,9 +1878,7 @@
    "url": "http://www.ccai.net"
   },
   {
-   "found": [
-    "venues"
-   ],
+   "found": [],
    "missing": [
     "confirmed"
    ],
@@ -2137,8 +2127,7 @@
   },
   {
    "found": [
-    "important_dates",
-    "venues"
+    "important_dates"
    ],
    "missing": [
     "dates",
@@ -2151,8 +2140,7 @@
   },
   {
    "found": [
-    "important_dates",
-    "venues"
+    "important_dates"
    ],
    "missing": [
     "submission",
@@ -2963,7 +2951,6 @@
   {
    "found": [
     "important_dates",
-    "venues",
     "when_labelled"
    ],
    "missing": [
@@ -3233,7 +3220,6 @@
    "found": [
     "important_dates",
     "place_sentence",
-    "venues",
     "when_title"
    ],
    "missing": [
@@ -3469,7 +3455,8 @@
     "place_title"
    ],
    "missing": [
-    "submission"
+    "submission",
+    "dates"
    ],
    "status": 200,
    "target": "earli-2027",
@@ -3501,8 +3488,7 @@
   },
   {
    "found": [
-    "important_dates",
-    "venues"
+    "important_dates"
    ],
    "missing": [
     "dates",
@@ -3692,7 +3678,6 @@
     "place_title"
    ],
    "missing": [
-    "country",
     "confirmed"
    ],
    "status": 200,
@@ -3879,7 +3864,6 @@
     "place_venue"
    ],
    "missing": [
-    "country",
     "confirmed"
    ],
    "status": 200,
@@ -4907,8 +4891,7 @@
   },
   {
    "found": [
-    "important_dates",
-    "venues"
+    "important_dates"
    ],
    "missing": [
     "confirmed"
@@ -4993,8 +4976,7 @@
   },
   {
    "found": [
-    "important_dates",
-    "venues"
+    "important_dates"
    ],
    "missing": [
     "confirmed"
@@ -5172,6 +5154,7 @@
     "important_dates"
    ],
    "missing": [
+    "submission",
     "confirmed"
    ],
    "status": 200,
@@ -5455,7 +5438,6 @@
    "found": [
     "important_dates",
     "place_title",
-    "venues",
     "when_title"
    ],
    "missing": [
@@ -5651,9 +5633,7 @@
    "url": "https://iccad.com/"
   },
   {
-   "found": [
-    "venues"
-   ],
+   "found": [],
    "missing": [
     "confirmed"
    ],
@@ -5782,8 +5762,7 @@
   },
   {
    "found": [
-    "labelled_dates",
-    "venues"
+    "labelled_dates"
    ],
    "missing": [
     "confirmed"
@@ -5919,7 +5898,6 @@
    "found": [
     "labelled_dates",
     "place_title",
-    "venues",
     "when_title"
    ],
    "status": 200,
@@ -6296,8 +6274,7 @@
   },
   {
    "found": [
-    "important_dates",
-    "venues"
+    "important_dates"
    ],
    "missing": [
     "confirmed"
@@ -6829,9 +6806,7 @@
    "url": "http://www.icispc.org/"
   },
   {
-   "found": [
-    "venues"
-   ],
+   "found": [],
    "missing": [
     "confirmed"
    ],
@@ -7667,8 +7642,7 @@
   {
    "found": [
     "important_dates",
-    "place_sentence",
-    "venues"
+    "place_sentence"
    ],
    "missing": [
     "confirmed"
@@ -8852,7 +8826,7 @@
     "when_labelled"
    ],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": 200,
    "target": "infinitys-2027",
@@ -10901,7 +10875,6 @@
    "found": [
     "important_dates",
     "place_title",
-    "venues",
     "when_title"
    ],
    "missing": [
@@ -11216,8 +11189,7 @@
   },
   {
    "found": [
-    "important_dates",
-    "venues"
+    "important_dates"
    ],
    "missing": [
     "submission"
@@ -11258,9 +11230,7 @@
    "url": "https://www.psychiatria-danubina.com/articles"
   },
   {
-   "found": [
-    "venues"
-   ],
+   "found": [],
    "missing": [
     "confirmed"
    ],
@@ -11541,7 +11511,6 @@
   {
    "found": [
     "place_title",
-    "venues",
     "when_title"
    ],
    "missing": [
@@ -11821,7 +11790,6 @@
     "when_title"
    ],
    "missing": [
-    "dates",
     "confirmed"
    ],
    "status": 200,
@@ -12192,8 +12160,7 @@
   },
   {
    "found": [
-    "important_dates",
-    "venues"
+    "important_dates"
    ],
    "missing": [
     "submission"
@@ -12822,7 +12789,8 @@
     "place_title"
    ],
    "missing": [
-    "submission"
+    "submission",
+    "dates"
    ],
    "status": 200,
    "target": "srcd-2027",
@@ -12891,7 +12859,8 @@
     "when_labelled"
    ],
    "missing": [
-    "submission"
+    "submission",
+    "confirmed"
    ],
    "status": 200,
    "target": "sshra-2027",
@@ -13026,6 +12995,17 @@
   },
   {
    "found": [
+    "important_dates"
+   ],
+   "missing": [
+    "venues"
+   ],
+   "status": 200,
+   "target": "swissaidays-2027",
+   "url": "https://ai-days.swiss-ai-center.ch/"
+  },
+  {
+   "found": [
     "important_dates",
     "when_labelled"
    ],
@@ -13114,24 +13094,12 @@
     "when_labelled"
    ],
    "missing": [
-    "submission"
+    "submission",
+    "confirmed"
    ],
    "status": 200,
    "target": "tera-2027",
    "url": "https://teacherforum.org/learn"
-  },
-  {
-   "found": [
-    "labelled_dates",
-    "place_venue",
-    "when_labelled"
-   ],
-   "missing": [
-    "submission"
-   ],
-   "status": 200,
-   "target": "tera-2027-07a1",
-   "url": "https://teacherforum.org/acsse-2027"
   },
   {
    "found": [
@@ -13200,23 +13168,12 @@
   },
   {
    "found": [
-    "important_dates"
-   ],
-   "missing": [
-    "submission"
-   ],
-   "status": 200,
-   "target": "tlll-2027",
-   "url": "https://tlll.ir/"
-  },
-  {
-   "found": [
     "important_dates",
     "place_title",
     "when_title"
    ],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": 200,
    "target": "tlll13-2027",
@@ -13345,7 +13302,6 @@
   {
    "found": [
     "place_title",
-    "venues",
     "when_title"
    ],
    "missing": [
