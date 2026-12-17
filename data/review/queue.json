@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T07:28:31Z",
+  "generated_at": "2026-12-17T07:33:11Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -296,6 +296,19 @@
       "summary": "appam-2027: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "aps-2027",
+      "id": "8f152b070892",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: aps-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:aps-2027"
+      ],
+      "suggestions": [],
+      "summary": "aps-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "apsa-2027",
       "id": "392f8ae6819c",
       "kind": "country_unknown",
@@ -426,6 +439,19 @@
       ],
       "suggestions": [],
       "summary": "callforpapers-2026: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "case-2027",
+      "id": "8816a98de76f",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: case-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:case-2027"
+      ],
+      "suggestions": [],
+      "summary": "case-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "ccta-2027",
