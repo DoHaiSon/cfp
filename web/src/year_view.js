@@ -130,7 +130,8 @@ export function createYearView(container, options) {
       container.querySelector(":scope > .year-legend").outerHTML = legendHtml(state.types || []);
     }
     grid.innerHTML = parts.join("");
-    if (hadFocus) cell(focusDay)?.focus();
+    // Drawn again under the focus: keep it there without scrolling.
+    if (hadFocus) cell(focusDay)?.focus({ preventScroll: true });
   }
 
   function focus(day) {

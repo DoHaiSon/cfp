@@ -30,8 +30,9 @@ export default defineConfig({
   // and WebKit, on whatever build dist holds (the real data on CI).
   projects: process.env.PERF
     ? [
-      { name: "chromium-phone", testMatch: /transitions_perf/, use: { browserName: "chromium" } },
-      { name: "webkit-phone", testMatch: /transitions_perf/, use: { browserName: "webkit" } },
+      // No trace: its snapshots of the page would be measured too.
+      { name: "chromium-phone", testMatch: /transitions_perf/, use: { browserName: "chromium", trace: "off" } },
+      { name: "webkit-phone", testMatch: /transitions_perf/, use: { browserName: "webkit", trace: "off" } },
     ]
     : [
       { name: "chromium", testIgnore: /transitions_perf/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },

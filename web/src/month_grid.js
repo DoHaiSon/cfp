@@ -42,7 +42,33 @@ function utcDate(day) {
  * The text.
  */
 export function formatDayWith(day, options) {
-  return new Intl.DateTimeFormat(lang(), { ...options, timeZone: "UTC" }).format(utcDate(day));
+  return formatter(options).format(utcDate(day));
+}
+
+/** Formatters made so far. Making one costs far more than using it. */
+const formatters = new Map();
+
+/**
+ * Formatter for the interface language and some options, made once.
+ *
+ * Parameters
+ * ----------
+ * options
+ *     ``Intl.DateTimeFormat`` options, without the time zone.
+ *
+ * Returns
+ * -------
+ * An ``Intl.DateTimeFormat`` in UTC.
+ */
+function formatter(options) {
+  const locale = lang();
+  const key = `${locale} ${JSON.stringify(options)}`;
+  let format = formatters.get(key);
+  if (!format) {
+    format = new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" });
+    formatters.set(key, format);
+  }
+  return format;
 }
 
 /**
@@ -165,7 +191,8 @@ export function createMonthGrid(container, options) {
         td.append(marks);
       }
     }
-    if (hadFocus) cell(focusDay)?.focus();
+    // Drawn again under the focus: keep it there without scrolling.
+    if (hadFocus) cell(focusDay)?.focus({ preventScroll: true });
   }
 
   function focus(day) {
