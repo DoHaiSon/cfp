@@ -113,3 +113,36 @@ def test_probe_keeps_away_when_robots_disallows(monkeypatch):
     monkeypatch.setattr(fr.urllib.request, "urlopen", no_download)
     [report] = fr.probe(["https://example.org/table.pdf"])
     assert report == {"url": "https://example.org/table.pdf", "robots_allowed": False}
+
+
+QUALIS_JS = ('setDataQualis2012(/*!\n* Qualis 2012 Conference Rank Data\n*/'
+             '[{"abbrv":"AAAI","name":"Conference on Artificial Intelligence","H":"93","rank":"A1"},'
+             '{"abbrv":"3DUI","name":"IEEE Symposium on 3D User Interfaces","H":"18","rank":"B2"}]);')
+MSAR_JS = ('setDataMSAR2014(/*!\n* MSAR 2014 Conference Rank Data\n*/'
+           '[{"abbrv":"WWW","name":"World Wide Web Conference Series","citations":2922,"H":110,"category":"World Wide Web"},'
+           '{"abbrv":null,"name":"Internet Measurement Workshop","citations":141,"H":56,"category":"World Wide Web"}]);')
+
+
+def test_conferenceranks_files_become_rows():
+    assert fr.parse_conferenceranks(QUALIS_JS, "Qualis")[0] == {
+        "title": "Conference on Artificial Intelligence", "acronym": "AAAI", "rank": "A1"}
+    msar = fr.parse_conferenceranks(MSAR_JS, "MSAR")
+    assert msar[1] == {"title": "Internet Measurement Workshop", "acronym": "", "rank": "56", "field": "World Wide Web"}
+
+
+@pytest.mark.parametrize("text", ["<html>blocked</html>", QUALIS_JS[:120], 'setData([{"abbrv":"X","name":"","rank":"A1"}]);'])
+def test_broken_conferenceranks_file_fails(text):
+    with pytest.raises(ValueError):
+        fr.parse_conferenceranks(text, "Qualis")
+
+
+def test_page_table_is_kept_as_csv_once(tmp_path):
+    source = {"id": "Qualis2012", "family": "Qualis", "refresh": "fixed", "url": "http://example.org/q.js",
+              "format": "conferenceranks", "min_rows": 2}
+    manifest = {}
+    record = fr.fetch_page_source(source, manifest, table_dir=tmp_path, get=lambda url: QUALIS_JS)
+    assert record["rows"] == 2
+    assert (tmp_path / "Qualis2012.csv").read_text().splitlines()[0] == "title,acronym,rank"
+    assert fr.due_reason(source, manifest, table_dir=tmp_path) is None
+    with pytest.raises(ValueError):
+        fr.fetch_page_source(dict(source, min_rows=3), {}, table_dir=tmp_path / "x", get=lambda url: QUALIS_JS)

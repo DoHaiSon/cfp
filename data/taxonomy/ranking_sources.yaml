@@ -23,7 +23,10 @@
 # Qualis2012 and MSAR2014 have no official download. CAPES no longer serves
 # the 2012 conference list (only method notes, checked Dec 2026 with
 # fetch_rankings --probe) and Microsoft Academic Search is gone (its host no
-# longer resolves). Their CSV is added by hand with a header row of title,
-# acronym and rank.
-- {id: Qualis2012, family: Qualis, year: 2012, label: Qualis 2012, latest: false, refresh: fixed}
-- {id: MSAR2014, family: MSAR, year: 2014, label: MSAR 2014, latest: false, refresh: fixed}
+# longer resolves). Both are taken once, at the user's choice, from the copy
+# that conferenceranks.com (B. Schauerte) keeps as data files; the download
+# date is in manifest.json. url and format name such a download; min_rows is
+# the least row count accepted as a whole table. MSAR has no letter rank: its
+# rank is the field rating (H-index in the field), and field is kept too.
+- {id: Qualis2012, family: Qualis, year: 2012, label: Qualis 2012, latest: false, refresh: fixed, url: "http://www.conferenceranks.com/data/qualis2012.min.js", format: conferenceranks, min_rows: 1000, note: "conferenceranks.com copy of the CAPES Qualis 2012 conference list"}
+- {id: MSAR2014, family: MSAR, year: 2014, label: MSAR 2014, latest: false, refresh: fixed, url: "http://www.conferenceranks.com/data/msar.min.js", format: conferenceranks, min_rows: 2000, note: "conferenceranks.com copy of Microsoft Academic Search conference field ratings, 2014"}
