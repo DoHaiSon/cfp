@@ -1,8 +1,8 @@
 /**
  * The filters: one "Filters" button that opens a glass panel (a bottom
  * sheet on phones) with three switches (unranked conferences, all
- * milestones, still accepting papers), the rank, the topic and the
- * country, and a row of removable chips that shows only the filters that
+ * milestones, still accepting papers), the rank, and the topic and the
+ * country as typeahead combo boxes, and a row of removable chips that shows only the filters that
  * are on. "Ranked only" is on by default, so its chip shows from the
  * start. The matching itself is in filters.js and the chip texts in
  * filter_chips.js.
@@ -124,8 +124,13 @@ function chipGroup(options, labelledBy, onToggle) {
   };
 }
 
+/** Most suggestions shown at once under a combo box. */
+const MAX_SUGGESTIONS = 8;
+
 /**
- * A list of check boxes, with a search field over a long one.
+ * A combo box with typeahead. It reads "All" while nothing is chosen, shows
+ * matching options only while the user types, and lists the chosen values
+ * as removable tokens.
  *
  * Parameters
  * ----------
@@ -140,52 +145,153 @@ function chipGroup(options, labelledBy, onToggle) {
  * -------
  * ``{ element, sync(selected) }``.
  */
-function checkList(name, options, onChange) {
-  const element = make("div", "check-list");
-  const search = make("input", "field");
-  search.type = "search";
-  search.placeholder = t("filter.option_search", { name: name.toLowerCase() });
-  search.setAttribute("aria-label", t("filter.option_search", { name }));
-  const list = make("div", "check-options");
-  list.setAttribute("role", "group");
-  list.setAttribute("aria-label", name);
-  const empty = make("p", "check-empty", t("filter.no_options"));
+function comboBox(name, options, onChange) {
+  const element = make("div", "combo");
+  element.setAttribute("role", "group");
+  element.setAttribute("aria-label", name);
+  const box = make("div", "combo-box");
+  const tokens = make("div", "combo-tokens");
+  const input = make("input", "combo-input");
+  input.type = "text";
+  input.autocomplete = "off";
+  input.spellcheck = false;
+  input.setAttribute("enterkeyhint", "done");
+  input.setAttribute("role", "combobox");
+  input.setAttribute("aria-autocomplete", "list");
+  input.setAttribute("aria-expanded", "false");
+  input.setAttribute("aria-label", t("filter.type_to_search", { name: name.toLowerCase() }));
+  const listbox = make("ul", "combo-list");
+  listbox.id = newId("cl");
+  listbox.setAttribute("role", "listbox");
+  listbox.setAttribute("aria-label", name);
+  listbox.hidden = true;
+  input.setAttribute("aria-controls", listbox.id);
+  const empty = make("p", "combo-empty", t("filter.no_options"));
+  empty.setAttribute("role", "status");
   empty.hidden = true;
-  if (options.length > 8) element.append(search);
-  element.append(list, empty);
+  box.append(tokens, input);
+  element.append(box, listbox, empty);
 
-  let selected = new Set();
-  const rows = [];
-  for (const option of options) {
-    const row = make("label", "check-option");
-    const box = make("input");
-    box.type = "checkbox";
-    box.value = option.value;
-    box.addEventListener("change", () => {
-      if (box.checked) selected.add(option.value);
-      else selected.delete(option.value);
-      onChange([...selected]);
-    });
-    row.append(box, make("span", "check-text", option.label));
-    if (option.count !== undefined) row.append(make("span", "count", String(option.count)));
-    list.append(row);
-    rows.push({ row, box, text: foldText(`${option.label} ${option.value}`), option });
+  const byValue = new Map(options.map((option) => [option.value, option]));
+  const folded = options.map((option) => ({ option, text: foldText(`${option.label} ${option.value}`) }));
+  let selected = [];
+  let shown = [];
+  let active = -1;
+
+  function closeList() {
+    listbox.hidden = true;
+    empty.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+    active = -1;
   }
-  search.addEventListener("input", () => {
-    const words = foldText(search.value).split(/\s+/).filter(Boolean);
-    let shown = 0;
-    for (const { row, text } of rows) {
-      const visible = words.every((word) => text.includes(word));
-      row.hidden = !visible;
-      if (visible) shown += 1;
+
+  function setActive(index) {
+    active = index;
+    [...listbox.children].forEach((item, at) => item.setAttribute("aria-selected", String(at === index)));
+    const item = listbox.children[index];
+    if (item) {
+      input.setAttribute("aria-activedescendant", item.id);
+      item.scrollIntoView({ block: "nearest" });
+    } else input.removeAttribute("aria-activedescendant");
+  }
+
+  function choose(value) {
+    if (!selected.includes(value)) onChange([...selected, value]);
+    input.value = "";
+    closeList();
+    input.focus();
+  }
+
+  function drawList() {
+    const words = foldText(input.value).split(/\s+/).filter(Boolean);
+    if (!words.length) {
+      closeList();
+      return;
     }
-    empty.hidden = shown > 0;
+    const taken = new Set(selected);
+    shown = folded
+      .filter(({ option, text }) => !taken.has(option.value) && words.every((word) => text.includes(word)))
+      .map(({ option }) => option)
+      .slice(0, MAX_SUGGESTIONS);
+    listbox.replaceChildren();
+    if (!shown.length) {
+      closeList();
+      empty.hidden = false;
+      return;
+    }
+    for (const option of shown) {
+      const item = make("li", "combo-option");
+      item.id = newId("co");
+      item.setAttribute("role", "option");
+      item.setAttribute("aria-selected", "false");
+      item.append(make("span", "combo-text", option.label));
+      if (option.count !== undefined) item.append(make("span", "count", String(option.count)));
+      // Keep the focus in the field while the pointer picks an option.
+      item.addEventListener("pointerdown", (event) => event.preventDefault());
+      item.addEventListener("click", () => choose(option.value));
+      listbox.append(item);
+    }
+    empty.hidden = true;
+    listbox.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    setActive(0);
+  }
+
+  input.addEventListener("input", drawList);
+  input.addEventListener("blur", () => setTimeout(() => {
+    if (document.activeElement !== input) closeList();
+  }, 0));
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (listbox.hidden || !shown.length) return;
+      event.preventDefault();
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      setActive((active + step + shown.length) % shown.length);
+    } else if (event.key === "Enter") {
+      if (!listbox.hidden && shown[active]) {
+        event.preventDefault();
+        choose(shown[active].value);
+      }
+    } else if (event.key === "Escape") {
+      if (!listbox.hidden || !empty.hidden || input.value) {
+        // Close the list first, the panel on the next Escape.
+        event.stopPropagation();
+        input.value = "";
+        closeList();
+      }
+    } else if (event.key === "Backspace" && !input.value && selected.length) {
+      onChange(selected.slice(0, -1));
+    }
   });
+  box.addEventListener("click", (event) => {
+    if (event.target === box || event.target === tokens) input.focus();
+  });
+
   return {
     element,
     sync(values) {
-      selected = new Set(values);
-      for (const { box, option } of rows) box.checked = selected.has(option.value);
+      selected = [...values];
+      const hadFocus = tokens.contains(document.activeElement);
+      tokens.replaceChildren();
+      for (const value of selected) {
+        const label = byValue.has(value) ? byValue.get(value).label : value;
+        const token = make("span", "combo-token");
+        token.append(make("span", "combo-token-text", label));
+        const remove = make("button", "combo-token-remove");
+        remove.type = "button";
+        remove.innerHTML = CROSS;
+        remove.setAttribute("aria-label", t("filter.remove_value", { name: label }));
+        remove.addEventListener("click", () => {
+          onChange(selected.filter((item) => item !== value));
+          input.focus();
+        });
+        token.append(remove);
+        tokens.append(token);
+      }
+      input.placeholder = selected.length ? "" : t("filter.all");
+      if (hadFocus) input.focus();
+      if (!listbox.hidden) drawList();
     },
   };
 }
@@ -373,7 +479,7 @@ export function createFilters(parts, data, onChange) {
   // Topic
   {
     const section = part(t("filter.topic"));
-    const list = checkList(t("filter.topic"), optionsFrom(facetCounts("topics", topicsOf), (value) => labelOf("topics", value)),
+    const list = comboBox(t("filter.topic"), optionsFrom(facetCounts("topics", topicsOf), (value) => labelOf("topics", value)),
       (values) => update({ topics: values }));
     section.element.append(list.element);
     body.append(section.element);
@@ -384,7 +490,7 @@ export function createFilters(parts, data, onChange) {
   // Country
   {
     const section = part(t("filter.country"));
-    const list = checkList(t("filter.country"), optionsFrom(facetCounts("countries", countryKey), (value) => (value === ONLINE ? t("filter.online") : countryName(value))),
+    const list = comboBox(t("filter.country"), optionsFrom(facetCounts("countries", countryKey), (value) => (value === ONLINE ? t("filter.online") : countryName(value))),
       (values) => update({ countries: values }));
     section.element.append(list.element);
     body.append(section.element);

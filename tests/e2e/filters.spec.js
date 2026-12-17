@@ -178,7 +178,7 @@ test("a topic in the URL restores that filter", async ({ page }) => {
   await chip.click();
   const dialog = page.getByRole("dialog", { name: "Filters" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("checkbox", { name: new RegExp(SAMPLE_TOPIC.name) })).toBeChecked();
+  await expect(dialog.getByRole("button", { name: `Remove ${SAMPLE_TOPIC.name}` })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(chip).toBeFocused();
@@ -294,4 +294,31 @@ test("search finds an unranked conference and opens it though the calendar hides
   await expect(detail.locator("#detail-title")).toContainText("UNK");
   await expect(page).toHaveURL(/edition=unknown-place-2027/);
   await expect(eventsOf(page, "unknown-place-2027")).toHaveCount(0);
+});
+
+test("topic and country are typeahead boxes that read All and list matches only while typing", async ({ page }) => {
+  await openSite(page, `date=${SAMPLE_MONTH}`);
+  await filterButton(page).click();
+  const dialog = page.getByRole("dialog", { name: "Filters" });
+  const topic = dialog.getByRole("combobox", { name: "Type to search topic" });
+  const country = dialog.getByRole("combobox", { name: "Type to search country" });
+  await expect(topic).toHaveAttribute("placeholder", "All");
+  await expect(country).toHaveAttribute("placeholder", "All");
+  // No list is on screen until the user types.
+  await expect(dialog.getByRole("option")).toHaveCount(0);
+  await topic.click();
+  await expect(dialog.getByRole("option")).toHaveCount(0);
+  await topic.fill("signal");
+  const option = dialog.getByRole("option", { name: new RegExp(SAMPLE_TOPIC.name) });
+  await expect(option).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(new RegExp(`topic=${SAMPLE_TOPIC.id}`));
+  await expect(dialog.getByRole("option")).toHaveCount(0);
+  await expect(topic).toHaveAttribute("placeholder", "");
+  const remove = dialog.getByRole("button", { name: `Remove ${SAMPLE_TOPIC.name}` });
+  await expect(remove).toBeVisible();
+  // The token removes the filter again.
+  await remove.click();
+  await expect(page).not.toHaveURL(/topic=/);
+  await expect(topic).toHaveAttribute("placeholder", "All");
 });

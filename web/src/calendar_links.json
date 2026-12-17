@@ -4,12 +4,16 @@
     "base": "https://calendar.google.com/calendar/render",
     "params": {"action": "TEMPLATE", "text": "{title}", "dates": "{dates}", "details": "{details}", "location": "{location}"}
   },
+  "google_subscribe": {
+    "base": "https://calendar.google.com/calendar/r",
+    "params": {"cid": "{webcal}"}
+  },
   "outlook_personal": {
     "base": "https://outlook.live.com/calendar/0/action/compose",
     "params": {"path": "/calendar/action/compose", "rru": "addevent", "subject": "{title}", "body": "{details}", "location": "{location}", "startdt": "{start}", "enddt": "{end}", "allday": "{allday}"}
   },
-  "outlook_work": {
-    "base": "https://outlook.office.com/calendar/0/action/compose",
-    "params": {"path": "/calendar/action/compose", "rru": "addevent", "subject": "{title}", "body": "{details}", "location": "{location}", "startdt": "{start}", "enddt": "{end}", "allday": "{allday}"}
+  "outlook_subscribe": {
+    "base": "https://outlook.live.com/calendar/0/addfromweb",
+    "params": {"url": "{url}", "name": "{name}"}
   }
 }

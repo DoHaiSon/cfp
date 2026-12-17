@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { calendarItems } from "../../web/src/calendar_items.js";
-import { googleLink, outlookLink } from "../../web/src/calendar_links.js";
+import { googleLink, outlookLink, subscribeLinks } from "../../web/src/calendar_links.js";
 import { edition } from "./helpers.js";
 
 const labels = { submission: "Submission", conference: "Conference", deadline: "Deadline" };
@@ -38,29 +38,52 @@ describe("Google link", () => {
   });
 });
 
-describe("Outlook links", () => {
-  it("fills the compose page for personal and work accounts", () => {
+describe("Outlook link", () => {
+  it("fills the outlook.com compose page", () => {
     const [item] = calendarItems(vietnamese, [{ type: "submission", track: "main", at: "2027-02-01T23:59:00-12:00" }], options);
-    const personal = new URL(outlookLink(item, "personal"));
-    const work = new URL(outlookLink(item, "work"));
-    expect(personal.host).toBe("outlook.live.com");
-    expect(work.host).toBe("outlook.office.com");
-    for (const url of [personal, work]) {
-      expect(url.pathname).toBe("/calendar/0/action/compose");
-      expect(url.searchParams.get("rru")).toBe("addevent");
-      expect(url.searchParams.get("startdt")).toBe("2027-02-02T11:29:00Z");
-      expect(url.searchParams.get("enddt")).toBe("2027-02-02T11:59:00Z");
-      expect(url.searchParams.get("subject")).toBe("TEST 2027 · Submission");
-      expect(url.searchParams.get("location")).toBe("Đà Nẵng, Vietnam");
-      expect(url.searchParams.has("allday")).toBe(false);
-    }
+    const url = new URL(outlookLink(item));
+    expect(url.host).toBe("outlook.live.com");
+    expect(url.pathname).toBe("/calendar/0/action/compose");
+    expect(url.searchParams.get("rru")).toBe("addevent");
+    expect(url.searchParams.get("startdt")).toBe("2027-02-02T11:29:00Z");
+    expect(url.searchParams.get("enddt")).toBe("2027-02-02T11:59:00Z");
+    expect(url.searchParams.get("subject")).toBe("TEST 2027 · Submission");
+    expect(url.searchParams.get("location")).toBe("Đà Nẵng, Vietnam");
+    expect(url.searchParams.has("allday")).toBe(false);
   });
 
   it("marks all day events", () => {
     const [item] = calendarItems(vietnamese, [{ type: "conference" }], options);
-    const url = new URL(outlookLink(item, "personal"));
+    const url = new URL(outlookLink(item));
     expect(url.searchParams.get("allday")).toBe("true");
     expect(url.searchParams.get("startdt")).toBe("2027-06-01");
     expect(url.searchParams.get("enddt")).toBe("2027-06-04");
+  });
+});
+
+describe("subscribe links", () => {
+  const ics = "https://dohaison.github.io/cfp/ics/test.ics";
+  const links = subscribeLinks(ics, "TEST 2027");
+
+  it("gives Apple Calendar a webcal address", () => {
+    expect(links.apple).toBe("webcal://dohaison.github.io/cfp/ics/test.ics");
+  });
+
+  it("gives Google the webcal address in cid", () => {
+    const url = new URL(links.google);
+    expect(url.origin + url.pathname).toBe("https://calendar.google.com/calendar/r");
+    expect(url.searchParams.get("cid")).toBe("webcal://dohaison.github.io/cfp/ics/test.ics");
+  });
+
+  it("gives Outlook the https address and a name", () => {
+    const url = new URL(links.outlook);
+    expect(url.origin + url.pathname).toBe("https://outlook.live.com/calendar/0/addfromweb");
+    expect(url.searchParams.get("url")).toBe(ics);
+    expect(url.searchParams.get("name")).toBe("TEST 2027");
+  });
+
+  it("has no work or school Outlook template", async () => {
+    const config = (await import("../../web/src/calendar_links.json")).default;
+    expect(config.outlook_work).toBeUndefined();
   });
 });
