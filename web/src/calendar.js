@@ -117,7 +117,8 @@ function eventLabel(event) {
  * ``title()``.
  */
 export function createCalendar(element, options) {
-  const calendar = new Calendar(element, {
+  /** Options that the calendar and its copy for the pages beside share. */
+  const look = {
     plugins: [dayGridPlugin],
     initialView: "dayGridMonth",
     initialDate: options.date || undefined,
@@ -140,6 +141,9 @@ export function createCalendar(element, options) {
       target.setAttribute("aria-label", eventLabel(arg.event));
       target.setAttribute("role", "button");
     },
+  };
+  const calendar = new Calendar(element, {
+    ...look,
     eventClick(arg) {
       arg.jsEvent.preventDefault();
       options.onEventClick(arg.event.extendedProps.editionId, arg.el);
@@ -152,13 +156,129 @@ export function createCalendar(element, options) {
   });
   calendar.render();
 
+  // The months before and after the one shown, drawn by a second calendar
+  // off the page and copied, for the wheel to pull into view. The copies
+  // are kept by month until the events change.
+  let events = [];
+  let copier = null;
+  let holder = null;
+  const copies = new Map();
+
+  /** Put the copier on the page, off sight, showing a month. */
+  function showCopier(month) {
+    const width = element.offsetWidth;
+    const height = element.offsetHeight;
+    if (!width || !height || !element.parentElement) return false;
+    if (!holder) {
+      holder = document.createElement("section");
+      holder.className = element.className;
+      holder.setAttribute("aria-hidden", "true");
+      holder.inert = true;
+      holder.style.position = "absolute";
+      holder.style.visibility = "hidden";
+      holder.style.pointerEvents = "none";
+      holder.style.left = "0";
+      holder.style.top = "0";
+    }
+    holder.style.width = `${width}px`;
+    holder.style.height = `${height}px`;
+    // On the page only while it draws, so nothing else finds it.
+    element.parentElement.append(holder);
+    if (!copier) {
+      copier = new Calendar(holder, { ...look, initialDate: month, events });
+      copier.render();
+    } else {
+      copier.gotoDate(month);
+      copier.updateSize();
+    }
+    return true;
+  }
+
+  /** Copy what the copier shows and take it off the page. */
+  function takeCopy(month) {
+    const copy = holder.cloneNode(true);
+    holder.remove();
+    for (const node of [copy, ...copy.querySelectorAll("[id]")]) node.removeAttribute("id");
+    for (const node of copy.querySelectorAll("[tabindex]")) node.removeAttribute("tabindex");
+    copy.removeAttribute("style");
+    copy.dataset.month = month;
+    return copy;
+  }
+
+  function keep(key, copy) {
+    // Keep the few months a reader pages through, not every one.
+    if (copies.size >= 6) copies.delete(copies.keys().next().value);
+    copies.set(key, copy);
+  }
+
+  function besideMonth(step) {
+    const day = calendar.getDate();
+    const month = new Date(day.getFullYear(), day.getMonth() + (step === "next" ? 1 : -1), 1);
+    return toDay(month);
+  }
+
+  function keyOf(month) {
+    return `${month}|${element.offsetWidth}x${element.offsetHeight}`;
+  }
+
+  /** Whether a copy is being drawn over a few frames now. */
+  let drawing = false;
+
+  /**
+   * Draw the months beside ahead, each over two frames so the calendar
+   * has measured its days and cut them to the "+N more" link.
+   */
+  async function prepareSides() {
+    if (drawing) return;
+    drawing = true;
+    try {
+      for (const step of ["next", "prev"]) {
+        const month = besideMonth(step);
+        const key = keyOf(month);
+        if (copies.has(key) || !showCopier(month)) continue;
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        // The page may have moved on meanwhile: keep the copy only if the
+        // copier still shows that month.
+        const copy = takeCopy(month);
+        if (toDay(copier.getDate()).slice(0, 7) === month.slice(0, 7)) keep(keyOf(month), copy);
+      }
+    } finally {
+      if (holder) holder.remove();
+      drawing = false;
+    }
+  }
+
   return {
-    setEvents(events) {
+    setEvents(next) {
+      events = next;
+      copies.clear();
+      if (copier) {
+        copier.batchRendering(() => {
+          copier.removeAllEventSources();
+          copier.addEventSource(next);
+        });
+      }
       calendar.batchRendering(() => {
         calendar.removeAllEventSources();
-        calendar.addEventSource(events);
+        calendar.addEventSource(next);
       });
     },
+    /**
+     * The month before or after the one shown, drawn like it, or null when
+     * the calendar is hidden. Each call gives a new element.
+     */
+    side(step) {
+      const month = besideMonth(step);
+      const key = keyOf(month);
+      if (!copies.has(key)) {
+        // Drawn at once when not drawn ahead, unless a copy is on its way.
+        if (drawing || !showCopier(month)) return null;
+        keep(key, takeCopy(month));
+      }
+      return copies.get(key).cloneNode(true);
+    },
+    /** Draw both months beside ahead, so a pull finds them ready. */
+    prepareSides,
     // The calendar may have been hidden behind the year view, so measure it
     // again when it shows.
     resize: () => calendar.updateSize(),

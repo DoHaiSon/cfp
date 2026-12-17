@@ -383,10 +383,23 @@ test.describe("wheel on a wide screen", () => {
   test("a short pull shows the next month coming and springs back", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
     await hover(page, "#calendar");
+    // Every place the month is pulled to, as it glides after the wheel.
+    await page.locator("#calendar").evaluate((node) => {
+      window.cfpPulls = [];
+      new MutationObserver(() => {
+        const match = /translateY\((-?[\d.]+)px\)/.exec(node.style.transform);
+        if (match) window.cfpPulls.push(Number(match[1]));
+      }).observe(node, { attributes: true, attributeFilter: ["style"] });
+    });
     await flick(page, 15, 2);
-    expect(await page.locator("#calendar").evaluate((node) => node.style.transform)).toBe("translateY(-30px)");
-    await expect(page.locator(".pages > .cfp-side")).toHaveText("April 2027");
+    // April comes in drawn as a month, as the next month does on a phone.
+    await expect(page.locator('.pages > .cfp-side [data-date="2027-04-15"]')).toHaveCount(1);
     await expect(page.locator(".pages > .cfp-side")).toHaveCount(0);
+    const pulls = await page.evaluate(() => window.cfpPulls);
+    // It glides to the pull of 30 px over a few frames and no further.
+    expect(pulls.length).toBeGreaterThan(2);
+    expect(Math.min(...pulls)).toBeGreaterThanOrEqual(-30);
+    expect(Math.min(...pulls)).toBeLessThan(-25);
     await expect.poll(() => page.locator("#calendar").evaluate((node) => node.style.transform)).toBe("");
     await page.waitForTimeout(300);
     await expect(page.locator("#range-title")).toHaveText("March 2027");

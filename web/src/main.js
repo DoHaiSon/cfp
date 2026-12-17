@@ -32,7 +32,7 @@ import { isPhone } from "./screen.js";
 import { createSearch } from "./search_ui.js";
 import { applyTheme, nextTheme, storedTheme } from "./theme.js";
 import { formatDay } from "./timefmt.js";
-import { afterMotion, followWheel, isMoving, slideOnChange, zoomView } from "./transitions.js";
+import { afterMotion, followWheel, isMoving, slideOnChange, whenIdle, zoomView } from "./transitions.js";
 import { daysUntil, searchTarget, upcomingDeadlines } from "./upcoming.js";
 import { decodeState, encodeState } from "./url_state.js";
 import { addYears, yearOf } from "./year_math.js";
@@ -517,6 +517,14 @@ async function start() {
     if (events === calendarFed) return;
     calendarFed = events;
     calendar.setEvents(events);
+    prepareMonthSides();
+  }
+
+  /** Draw the months beside the one shown while the browser is idle. */
+  function prepareMonthSides() {
+    whenIdle(() => {
+      if (view() !== "year" && parts().calendar && !isPhone(window.innerWidth)) calendar.prepareSides();
+    });
   }
 
   const calendar = createCalendar($("calendar"), {
@@ -531,6 +539,7 @@ async function start() {
       keepDate(selected);
       drawTitle();
       drawDays();
+      prepareMonthSides();
     },
   });
   // The calendar fills its area, so measure it again when the area changes,
@@ -783,6 +792,9 @@ async function start() {
         page.append(grid);
         return page;
       }
+      // The month beside, drawn like the one shown, as on a phone.
+      const month = calendar.side(step);
+      if (month) return month;
       const label = document.createElement("p");
       label.className = "cfp-pull-label";
       label.style.alignItems = sign > 0 ? "flex-start" : "flex-end";
