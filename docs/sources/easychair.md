@@ -18,7 +18,9 @@ adapter only reads the saved files.
 3. Either
    - upload the `.html` files on GitHub to `data/inbox/easychair/` (Add file,
      Upload files) and commit to `master`. The workflow converts them,
-     removes them from the inbox and starts normalization; or
+     removes them from the inbox and starts normalization. The Monday weekly
+     sync also converts any page left in the inbox, and does nothing when it
+     is empty. Or
    - run it locally and commit only the result:
      `python -m pipeline.adapters.easychair_html page1.html page2.html`.
 

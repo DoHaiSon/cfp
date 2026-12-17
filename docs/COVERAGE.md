@@ -2,7 +2,8 @@
 
 The database should hold every well-known and long-running conference and
 workshop of each field. `pipeline/coverage.py` checks this after every
-normalization (workflow `Check series coverage`) and writes:
+normalization (workflow `Check series coverage`, which "Normalize data"
+starts) and writes:
 
 - `data/review/series_coverage.md`: a table per field and the series that are
   missing or whose last edition is older than a year;
@@ -46,9 +47,12 @@ fetcher.
 
 ## How gaps close by themselves
 
-`Fetch official pages` reads, every day, the official address of each
-reference series that is not covered (section 3 of `docs/sources/official.md`)
-and writes a raw record for the edition it finds there. The deadline lists,
+The official pages job of the weekly sync (`.github/workflows/weekly-sync.yml`)
+reads, every Monday, the official address of each reference series that is
+not covered (section 3 of `docs/sources/official.md`) and writes a raw record
+for the edition it finds there. It also looks for the next edition of every
+series listed in `data/state/series.json` (section 5 of the same file), so a
+series seen once in any source keeps being looked for. The deadline lists,
 WikiCFP and OpenReview fill in the rest. Nothing in `data/` is edited by hand.
 
 ## Keeping the list current

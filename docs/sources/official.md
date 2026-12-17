@@ -1,8 +1,8 @@
 # Source `official`: conference homepages
 
 Adapter: `pipeline/adapters/official_pages.py`. Workflow:
-`.github/workflows/fetch-official.yml`, every day at 04:07 UTC, after the other
-fetchers. Output: `data/raw/official/<YYYY-MM-DD>.jsonl` and a run log
+`.github/workflows/weekly-sync.yml`, Mondays 00:10 UTC, in its own job at the
+same time as the other sources (`fetch-official.yml` runs it alone by hand). Output: `data/raw/official/<YYYY-MM-DD>.jsonl` and a run log
 `data/raw/official/runs/<YYYY-MM-DD>.json` (every page read and its status).
 The HTML itself is not kept: pages can be large (one is 16 MB) and the HTTP
 cache (`data/cache/http`, kept by `actions/cache`) is enough to rebuild a run
@@ -55,6 +55,15 @@ within 6 days.
    held before the rules read "Nov.22-25, 2026 @ KitaKyushu, Japan", and
    nothing else would have read it again.
 
+5. **The next edition of every series seen before.** `data/state/series.json`,
+   written by each normalization (`pipeline/normalize/series_state.py`),
+   lists every series that any source has ever given. For each series whose
+   newest edition is older than the year wanted, the edition address with the
+   next year (`https://iccais.info/{year}`) or the series' homepage without a
+   year is read, and a record is kept only when the page names the series and
+   that year. Series not seen for more than three years are left out. So a
+   conference found once, in any source, is looked for again in later years.
+
 For each site the homepage is read; when it shows no important dates, at most
 two links of the same host whose text or address says "important dates",
 "dates", "deadlines", "call for papers", "CFP" or "submission" are read too.
@@ -78,9 +87,15 @@ site.
 - `PoliteClient`: robots.txt honoured, at least 3 s between two requests to one
   host (more if `Crawl-delay` says so), cache of 6 days, one retry on network
   errors and 5xx, timeout 40 s.
-- At most 200 requests per run (`--max-requests`), robots.txt included. Pages
-  still in the cache cost nothing, so a run walks further down the list each
-  day.
+- Up to 48 sites are read at the same time (`--workers`), one request at a
+  time per host.
+- A cap on requests per run (`--max-requests`), robots.txt included: 3000 in
+  the weekly sync, 1500 by default for a run by hand, 200 for the adapter run
+  from a shell. Pages still in the cache cost nothing, so a run walks further
+  down the list each time.
+- A time budget (`--time-budget`): 25 minutes in the weekly sync, 8 by
+  default otherwise. After it no new request starts and the run keeps what it
+  finished, so the job ends cleanly instead of being stopped.
 - A refused page is logged with its status code and skipped.
 - Links are encoded the way a browser encodes them before asking, so a link
   typed with spaces (`Call For Papers.html`) or accents still downloads. An
