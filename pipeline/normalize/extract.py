@@ -538,7 +538,12 @@ def extract(raw, source_info):
         location = ", ".join(str(part) for part in (city, country) if part)
     homepage = first(raw, "homepage", "website", "web", "conference_url", "event_url")
     source_url = first(raw, "source_url", "link", "url", "cfp_url")
-    if not homepage and source_url and not host_of(source_url).endswith(("edas.info", "easychair.org", "wikicfp.com", "openreview.net", "myhuiban.com")):
+    # A listing page stands in for a missing homepage, except the pages of a
+    # submission system or aggregator and a file in a deadline list's
+    # repository on github.com: those name no event's site, and taken as one
+    # they would give every edition of the list the same site.
+    if not homepage and source_url and not host_of(source_url).endswith(
+            ("edas.info", "easychair.org", "wikicfp.com", "openreview.net", "myhuiban.com", "github.com")):
         homepage = source_url
     topics = first(raw, "topics", "categories", "tags", "keywords") or []
     if isinstance(topics, str):

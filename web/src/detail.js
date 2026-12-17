@@ -34,6 +34,7 @@ const SOURCE_LABELS = {
   conferencepartner: "Conference Partner",
   easychair: "EasyChair",
   edas: "EDAS",
+  ieeecalendar: "IEEE Conference Calendar",
   official: "Official website",
   openreview: "OpenReview",
   sample: "Sample data",

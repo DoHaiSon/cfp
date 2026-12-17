@@ -1,6 +1,6 @@
 """Read community deadline lists kept on GitHub and write raw records.
 
-Three openly maintained lists are read, each with its own source name:
+Four openly maintained lists are read, each with its own source name:
 
 - ``ccfddl``: https://github.com/ccfddl/ccf-deadlines (MIT), the files
   ``conference/<SUB>/*.yml``, downloaded as one tarball per run.
@@ -9,6 +9,11 @@ Three openly maintained lists are read, each with its own source name:
 - ``secdeadlines``: https://github.com/sec-deadlines/sec-deadlines.github.io,
   the file ``_data/conferences.yml``. Its license is not confirmed, so the
   config keeps it disabled until the owner decides.
+- ``ieeecalendar``: https://github.com/klb2/conference-calendar (GPL-3.0),
+  the files ``data/*.yml``: IEEE conferences of the Communications, Signal
+  Processing, Information Theory and Vehicular Technology societies, most of
+  which take papers through EDAS. EDAS itself refuses GitHub's runners, so
+  this list is how those deadlines reach the weekly sync.
 
 Each edition of each list becomes one ``cfp.raw/1`` record in
 ``data/raw/<source>/<YYYY-MM-DD>.jsonl``. The lists are aggregators, so the
@@ -22,6 +27,7 @@ Usage::
     python -m pipeline.adapters.deadline_lists fetch all
     python -m pipeline.adapters.deadline_lists fetch ccfddl --limit 20
     python -m pipeline.adapters.deadline_lists convert aideadlines ai-deadlines.tar.gz
+    python -m pipeline.adapters.deadline_lists convert ieeecalendar conference-calendar.tar.gz
 """
 
 import argparse
@@ -29,6 +35,7 @@ import io
 import re
 import sys
 import tarfile
+import urllib.parse
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -39,7 +46,7 @@ from pipeline.adapters.http import PoliteClient, milestone, now_iso, raw_record,
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = Path(__file__).resolve().parent / "config" / "deadline_lists.yaml"
 OUT_ROOT = ROOT / "data" / "raw"
-SOURCES = ("ccfddl", "aideadlines", "secdeadlines")
+SOURCES = ("ccfddl", "aideadlines", "secdeadlines", "ieeecalendar")
 # A list file larger than this is not read: the real files are a few kB.
 MAX_FILE_BYTES = 5 * 1024 * 1024
 
@@ -846,6 +853,255 @@ def aideadlines_records(files, fetched_at, settings, min_year=None, commit=None,
     return records, skipped
 
 
+# ieeecalendar: an entry whose abbreviation ends like this is the workshop
+# programme of another entry on the same site ("ICC Workshops", "GC Wkshps").
+IEEE_WORKSHOP_PROGRAMME_RE = re.compile(r"\s+(?:workshops?|wkshps?)\s*$", re.I)
+# Years written in a site address: "2027.ieeeicassp.org", "eusipco2027.de",
+# "mlsp26.ieeesps.org", "camsap25.ig.umons.ac.be", "vtc2027-spring".
+URL_YEAR_RE = re.compile(r"(?<!\d)(20\d\d)(?!\d)")
+# A paper deadline comes at least this long before its conference, and at
+# most this long.
+IEEE_MIN_LEAD_DAYS = 42
+IEEE_MAX_LEAD_DAYS = 548
+# An edition without a deadline is kept only when it starts within this many
+# days of the run.
+IEEE_DATES_ONLY_DAYS = 400
+URL_SHORT_YEAR_RE = re.compile(r"(?<=[a-z])([2-4]\d)(?=[./-]|$)", re.I)
+
+
+def as_date(value):
+    """A YAML date or ISO date text as a ``date``.
+
+    Parameters
+    ----------
+    value
+        ``date`` read by PyYAML, or text such as ``2027-05-30``.
+
+    Returns
+    -------
+    The date, or ``None`` when the value is not one.
+    """
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    try:
+        return date.fromisoformat(str(value).strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def site_host(url):
+    """Host of a site address without ``www.``, for comparing two entries.
+
+    Parameters
+    ----------
+    url
+        Address such as ``http://www.ieee-wcnc.org/``.
+
+    Returns
+    -------
+    ``ieee-wcnc.org``, or ``""`` when the address has no host.
+    """
+    host = urllib.parse.urlsplit(text(url) or "").netloc.lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+def url_year(url):
+    """Edition year written in a site address, or ``None`` for a stable site.
+
+    Parameters
+    ----------
+    url
+        Conference address.
+
+    Returns
+    -------
+    The year as an int (two-digit years read as 20xx), or ``None``.
+    """
+    value = text(url) or ""
+    parts = urllib.parse.urlsplit(value)
+    where = f"{parts.netloc}{parts.path}"
+    match = URL_YEAR_RE.search(where)
+    if match:
+        return int(match.group(1))
+    match = URL_SHORT_YEAR_RE.search(parts.netloc.split(".")[0] if parts.netloc else "")
+    return 2000 + int(match.group(1)) if match else None
+
+
+def ieee_editions(entry):
+    """Editions of one ieeecalendar entry, each with its submission deadline.
+
+    The list keeps one list of conference dates and one list of deadlines per
+    series, not paired. A deadline belongs to the first edition that starts
+    at least six weeks (:data:`IEEE_MIN_LEAD_DAYS`) after it, and at most 18
+    months: ITW's deadline of 2026-10-11 is the call of ITW 2027 in April,
+    not of ITW 2026 one month later. When several deadlines fall to one
+    edition, the latest is its deadline. Dates whose end lies before their
+    start (a typing slip such as ``[2026-09-06, 2025-09-09]``) keep the start
+    only.
+
+    Parameters
+    ----------
+    entry
+        One series dict of the list.
+
+    Returns
+    -------
+    A list of ``(start, end, deadline, earlier)`` in date order, where
+    ``deadline`` is a ``date`` or ``None`` and ``earlier`` lists the other
+    deadlines given to the same edition, oldest first. Those are kept in the
+    record's ``original`` only: the list does not say whether they were
+    extended, so they are not read as an earlier date of the deadline.
+    """
+    spans = []
+    for item in entry.get("dates") or []:
+        if not isinstance(item, (list, tuple)) or not item:
+            continue
+        start = as_date(item[0])
+        end = as_date(item[1]) if len(item) > 1 else None
+        if start is None:
+            continue
+        if end is not None and end < start:
+            end = None
+        spans.append((start, end))
+    spans.sort()
+    deadlines = sorted(day for day in (as_date(value) for value in entry.get("deadline") or []) if day)
+    given = {start: [] for start, _ in spans}
+    for day in deadlines:
+        for start, _ in spans:
+            lead = (start - day).days
+            if lead >= IEEE_MIN_LEAD_DAYS:
+                if lead <= IEEE_MAX_LEAD_DAYS:
+                    given[start].append(day)
+                break
+    return [(start, end, given[start][-1] if given[start] else None, given[start][:-1])
+            for start, end in spans]
+
+
+def ieeecalendar_records(files, fetched_at, settings, min_year=None, commit=None, today=None):
+    """Raw records for the klb2 IEEE conference calendar.
+
+    One record per series and conference year. The workshop programme of a
+    conference ("ICC Workshops", "GC Wkshps": an entry whose abbreviation
+    ends in Workshops on the site of another entry) is not an event of its
+    own: its deadline joins that conference's edition on the ``workshops``
+    track. The list's ``type`` (flagship, conference, workshop) is the size
+    of the event, not its kind, so it goes to ``extra.size`` only.
+
+    An edition with no deadline yet is kept only when it starts within
+    :data:`IEEE_DATES_ONLY_DAYS` days of the run.
+
+    A stable address (``https://www.ieee-icc.org/``) shows one edition, so
+    it is the homepage of the next edition that has not started yet only. An
+    address that names a year is the homepage of that year's edition only.
+
+    Parameters
+    ----------
+    files
+        Dict from repository path to file text, ``data/*.yml``.
+    fetched_at
+        ISO time of the download.
+    settings
+        The source's config block (``repo``, ``path``).
+    min_year
+        Smallest edition year kept, or ``None``.
+    commit
+        Commit id of the download, or ``None``.
+    today
+        Date of the run, today in UTC by default.
+
+    Returns
+    -------
+    A tuple ``(records, skipped)``.
+    """
+    repo = settings.get("repo", "klb2/conference-calendar")
+    folder = settings.get("path", "data").strip("/")
+    today = today or datetime.now(timezone.utc).date()
+    series, skipped = [], 0
+    for path in sorted(files):
+        if not path.startswith(folder + "/") or "/" in path[len(folder) + 1:]:
+            continue
+        entries, bad = list_entries(files[path], path)
+        skipped += bad
+        for entry in entries:
+            abbreviation = text(entry.get("abbreviation"))
+            if not abbreviation or not (entry.get("dates") or entry.get("deadline")):
+                skipped += 1
+                continue
+            series.append((path, entry, abbreviation))
+    # Main entries by site host, so that a workshop programme finds its
+    # conference. Only an entry that is not a programme itself is a parent.
+    parents = {}
+    for path, entry, abbreviation in series:
+        if not IEEE_WORKSHOP_PROGRAMME_RE.search(abbreviation):
+            parents.setdefault(site_host(entry.get("url")), []).append(abbreviation)
+    records, by_key, programmes = [], {}, []
+    for path, entry, abbreviation in series:
+        host = site_host(entry.get("url"))
+        if IEEE_WORKSHOP_PROGRAMME_RE.search(abbreviation) and len(parents.get(host, [])) == 1:
+            programmes.append((path, entry, abbreviation, parents[host][0]))
+            continue
+        url = text(entry.get("url"))
+        written_year = url_year(url)
+        editions = ieee_editions(entry)
+        next_start = min((start for start, _, _, _ in editions if start >= today), default=None)
+        for start, end, deadline, earlier in editions:
+            year = start.year
+            if not keep_year(year, min_year):
+                continue
+            if deadline is None and (start - today).days > IEEE_DATES_ONLY_DAYS:
+                # Dates booked years ahead (ICASSP 2029) with no call yet
+                # would only fill the calendar with bare events.
+                continue
+            milestones = []
+            if deadline:
+                milestones.append(milestone("submission", "Paper submission deadline", deadline.isoformat()))
+            if written_year is not None:
+                homepage = url if written_year == year else None
+            else:
+                homepage = url if start == next_start else None
+            record = raw_record(
+                "ieeecalendar", slug(f"{abbreviation}-{year}"), fetched_at,
+                source_url=blob_url(repo, path),
+                title=f"{abbreviation} {year}",
+                acronym=abbreviation,
+                year=year,
+                name=text(entry.get("name")),
+                start=start.isoformat(),
+                end=end.isoformat() if end else None,
+                homepage=homepage,
+                milestones=milestones,
+                topics=[text(entry.get("topic"))] if text(entry.get("topic")) else [],
+                extra={
+                    "organization": text(entry.get("organization")),
+                    "size": text(entry.get("type")),
+                    "site": url,
+                    "commit": commit,
+                    "list": "klb2/conference-calendar",
+                },
+                original={"series": {key: jsonable(value) for key, value in entry.items()
+                                     if key not in ("dates", "deadline", "description")},
+                          "edition": {"dates": [start.isoformat(), end.isoformat() if end else None],
+                                      "deadline": deadline.isoformat() if deadline else None,
+                                      "other_deadlines": [day.isoformat() for day in earlier]}},
+            )
+            records.append(record)
+            by_key[(abbreviation, start)] = record
+    for path, entry, abbreviation, parent in programmes:
+        for start, _end, deadline, earlier in ieee_editions(entry):
+            record = by_key.get((parent, start))
+            if record is None or deadline is None:
+                continue
+            record["milestones"].append(milestone(
+                "submission", f"{abbreviation}: paper submission deadline", deadline.isoformat(),
+                track="workshops"))
+            record["original"].setdefault("programmes", []).append(
+                {"abbreviation": abbreviation, "source_url": blob_url(repo, path),
+                 "deadline": deadline.isoformat()})
+    return records, skipped
+
+
 def sec_source_ids(entries):
     """Stable ids ``<name>-<year>`` for sec-deadlines entries.
 
@@ -1045,9 +1301,10 @@ def convert(source, payload, fetched_at, settings, min_year=None):
     Parameters
     ----------
     source
-        ``ccfddl``, ``aideadlines`` or ``secdeadlines``.
+        ``ccfddl``, ``aideadlines``, ``secdeadlines`` or ``ieeecalendar``.
     payload
-        Tarball bytes for the first two, YAML text (or bytes) for the third.
+        YAML text (or bytes) for ``secdeadlines``, tarball bytes for the
+        others.
     fetched_at
         ISO time of the download.
     settings
@@ -1063,6 +1320,10 @@ def convert(source, payload, fetched_at, settings, min_year=None):
         content = payload.decode("utf-8", errors="replace") if isinstance(payload, bytes) else payload
         records, skipped = secdeadlines_records(content, fetched_at, settings, min_year)
         return records, skipped, None
+    if source == "ieeecalendar":
+        files, commit = tar_files(payload, settings.get("path", "data"))
+        records, skipped = ieeecalendar_records(files, fetched_at, settings, min_year, commit)
+        return records, skipped, commit
     folder = "conference" if source == "ccfddl" else settings.get("path", "src/data/conferences")
     files, commit = tar_files(payload, folder)
     if source == "ccfddl":

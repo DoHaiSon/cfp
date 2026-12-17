@@ -38,3 +38,16 @@ secdeadlines:
   url: https://raw.githubusercontent.com/sec-deadlines/sec-deadlines.github.io/master/_data/conferences.yml
   enabled: false
   min_year_offset: -1
+
+ieeecalendar:
+  label: IEEE Conference Calendar
+  # GPL-3.0, the same license as this repository. IEEE conferences of the
+  # Communications, Signal Processing, Information Theory and Vehicular
+  # Technology societies; most of them take papers through EDAS, which
+  # refuses GitHub's runners, so this list carries their deadlines.
+  license: GPL-3.0
+  repo: klb2/conference-calendar
+  path: data
+  url: https://codeload.github.com/klb2/conference-calendar/tar.gz/HEAD
+  enabled: true
+  min_year_offset: -1

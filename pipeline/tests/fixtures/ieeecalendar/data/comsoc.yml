@@ -1,0 +1,114 @@
+# Copied from https://github.com/klb2/conference-calendar (GPL-3.0), data/comsoc.yml, 2026-12-17.
+- name: "IEEE International Conference on Communications"
+  abbreviation: "ICC"
+  url: "https://www.ieee-icc.org/"
+  organization: "comsoc"
+  topic: "Communications"
+  type: "flagship"
+  description: >
+    Featuring the latest developments in telecommunications from a technical
+    perspective. Subjects include Communications Theory, Wireless
+    Communications, Wireless Networking, Optical Networking, Next Generation
+    Networks for Universal Services, Multimedia Communication and Home
+    Networking, Signal Processing for Communications, Communications QoS,
+    Reliability and Performance Modeling.
+  dates: !!seq
+    - [2023-05-28, 2023-06-01]
+    - [2024-06-09, 2024-06-13]
+    - [2025-06-08, 2025-06-12]
+    - [2026-05-24, 2026-05-28]
+    - [2027-05-30, 2027-06-03]
+  deadline:
+    - 2022-11-13
+    - 2023-11-12
+    - 2024-11-08
+    - 2025-11-10
+    - 2026-10-30
+
+- name: "IEEE ICC Workshops"
+  abbreviation: "ICC Workshops"
+  url: "https://www.ieee-icc.org/"
+  organization: "comsoc"
+  topic: "Communications"
+  type: "workshop"
+  dates: !!seq
+    - [2023-05-28, 2023-06-01]
+    - [2024-06-09, 2024-06-13]
+    - [2025-06-08, 2025-06-12]
+    - [2026-05-24, 2026-05-28]
+    - [2027-05-30, 2027-06-03]
+  deadline:
+    - 2023-02-03
+    - 2024-02-04
+    - 2025-01-31
+    - 2026-01-31
+    - 2027-01-17
+
+- name: "IEEE Global Communications Conference"
+  abbreviation: "GLOBECOM"
+  url: "https://www.ieee-globecom.org/"
+  organization: "comsoc"
+  topic: "Communications"
+  type: "flagship"
+  description: >
+    IEEE Global Communications Conference (GLOBECOM) is one of the IEEE
+    Communications organization’s two flagship conferences dedicated to driving
+    innovation in nearly every aspect of communications. Each year, more than
+    2,900 scientific researchers and their management submit proposals for
+    program sessions to be held at the annual conference. After extensive peer
+    review, the best of the proposals are selected for the conference program,
+    which includes technical papers, tutorials, workshops and industry sessions
+    designed specifically to advance technologies, systems and infrastructure
+    that are continuing to reshape the world and provide all users with access
+    to an unprecedented spectrum of high-speed, seamless and cost-effective
+    global telecommunications services.
+  dates: !!seq
+    - [2023-12-04, 2023-12-08]
+    - [2024-12-08, 2024-12-12]
+    - [2025-12-08, 2025-12-12]
+    - [2026-12-07, 2026-12-11]
+  deadline:
+    - 2023-05-21
+    - 2024-04-30
+    - 2025-05-02
+    - 2026-05-03
+
+- name: "IEEE Globecom Workshops"
+  abbreviation: "GC Wkshps"
+  url: "https://www.ieee-globecom.org/"
+  organization: "comsoc"
+  topic: "Communications"
+  type: "workshop"
+  dates: !!seq
+    - [2023-12-04, 2023-12-08]
+    - [2024-12-08, 2024-12-12]
+    - [2025-12-08, 2025-12-12]
+    - [2026-12-07, 2026-12-11]
+  deadline:
+    - 2023-08-12
+    - 2024-08-20
+    - 2025-08-07
+    - 2026-08-19
+
+- name: "IEEE International Symposium on Personal, Indoor and Mobile Radio Communications"
+  abbreviation: "PIMRC"
+  url: "http://www.ieee-pimrc.org/"
+  organization: "comsoc"
+  topic: "Communications"
+  type: "workshop"
+  description: >
+    PIMRC has attracted major figures in the cellular, PCS, wireless LAN, and
+    mobile data industries. Conference topics are presented in keynotes,
+    tutorials, technical, and panel sessions.
+  dates: !!seq
+    - [2023-09-05, 2023-09-08]
+    - [2024-09-02, 2024-09-05]
+    - [2025-09-01, 2025-09-04]
+    - [2026-09-01, 2026-09-04]
+    - [2027-09-07, 2027-09-10]
+  deadline:
+    - 2023-03-18
+    - 2024-02-24
+    - 2025-04-13
+    - 2026-04-16
+    - 2027-03-12

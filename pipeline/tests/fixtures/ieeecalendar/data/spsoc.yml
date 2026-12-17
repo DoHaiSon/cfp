@@ -1,0 +1,45 @@
+# Copied from https://github.com/klb2/conference-calendar (GPL-3.0), data/spsoc.yml, 2026-12-17.
+- name: "IEEE International Conference on Acoustics, Speech, and Signal Processing"
+  abbreviation: "ICASSP"
+  url: "https://2027.ieeeicassp.org/"
+  organization: "spsoc"
+  topic: "Signal Processing"
+  type: "flagship"
+  description: >
+    ICASSP is the world's largest and most comprehensive technical conference
+    on signal processing and its applications. It provides a fantastic
+    networking opportunity for like-minded professionals from around the world.
+  dates: !!seq
+    - [2023-06-04, 2023-06-10]
+    - [2024-04-14, 2024-04-19]
+    - [2025-04-06, 2025-04-11]
+    - [2026-05-03, 2026-05-08]
+    - [2027-05-16, 2027-05-21]
+    - [2028-05-28, 2028-06-02]
+    - [2029-04-22, 2029-04-27]
+  deadline:
+    - 2022-10-26
+    - 2023-09-06
+    - 2024-09-09
+    - 2025-09-17
+    - 2026-09-23
+
+- name: "IEEE Workshop on Signal Processing Advances in Wireless Communications"
+  abbreviation: "SPAWC"
+  url: "https://2026.ieeespawc.org/"
+  organization: "spsoc"
+  topic: "Signal Processing"
+  type: "workshop"
+  description: >
+    SPAWC features the latest scientific results on wireless communication
+    systems and networks.
+  dates: !!seq
+    - [2023-09-25, 2023-09-28]
+    - [2024-09-10, 2024-09-13]
+    - [2025-07-07, 2025-07-10]
+    - [2026-09-06, 2025-09-09]
+  deadline:
+    - 2023-04-16
+    - 2024-04-26
+    - 2025-04-13
+    - 2026-04-05
