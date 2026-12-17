@@ -87,11 +87,17 @@ test.describe("wheel paging on a wide screen", () => {
     const heading = page.locator("#range-title");
     // What became of the moves, for the message of a failure.
     await page.evaluate(() => {
-      window.cfpWheel = { seen: 0, taken: 0, scrolled: 0 };
+      window.cfpWheel = { seen: 0, taken: 0, scrolled: 0, gaps: [], handled: [], frames: 0 };
+      let last = 0;
       window.addEventListener("wheel", (event) => {
         window.cfpWheel.seen += 1;
         if (event.defaultPrevented) window.cfpWheel.taken += 1;
+        if (last) window.cfpWheel.gaps.push(Math.round(event.timeStamp - last));
+        window.cfpWheel.handled.push(Math.round(performance.now() - event.timeStamp));
+        last = event.timeStamp;
       });
+      const count = () => { window.cfpWheel.frames += 1; requestAnimationFrame(count); };
+      requestAnimationFrame(count);
       window.addEventListener("scroll", () => { window.cfpWheel.scrolled += 1; }, true);
     });
     // A swipe grows, then glides on and fades after the fingers lift. The
