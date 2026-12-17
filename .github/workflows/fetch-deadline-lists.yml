@@ -1,7 +1,8 @@
 name: Fetch deadline lists
 
-# Downloads three community deadline lists kept on GitHub once a week
-# (ccfddl/ccf-deadlines, huggingface/ai-deadlines, sec-deadlines), converts
+# Downloads four community deadline lists kept on GitHub once a week
+# (ccfddl/ccf-deadlines, huggingface/ai-deadlines, sec-deadlines,
+# klb2/conference-calendar), converts
 # each edition to a raw record and commits data/raw/<source>/<date>.jsonl.
 # A list switched off in pipeline/adapters/config/deadline_lists.yaml is
 # skipped. One failing list does not stop the others, but the job ends red.
@@ -57,14 +58,21 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: python -m pipeline.adapters.deadline_lists fetch secdeadlines
+      # IEEE communications, signal processing, information theory and
+      # vehicular conferences, most of them on EDAS (which refuses the runners).
+      - name: Fetch ieeecalendar
+        id: ieeecalendar
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python -m pipeline.adapters.deadline_lists fetch ieeecalendar
       - name: Commit
         id: commit
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p data/raw/ccfddl data/raw/aideadlines data/raw/secdeadlines
-          git add data/raw/ccfddl data/raw/aideadlines data/raw/secdeadlines
+          mkdir -p data/raw/ccfddl data/raw/aideadlines data/raw/secdeadlines data/raw/ieeecalendar
+          git add data/raw/ccfddl data/raw/aideadlines data/raw/secdeadlines data/raw/ieeecalendar
           if git diff --cached --quiet; then
             echo "No change"
             echo "committed=false" >> "$GITHUB_OUTPUT"
@@ -86,7 +94,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/normalize.yml/dispatches" -f ref="${{ github.event.repository.default_branch }}"
       - name: Fail when a list failed
-        if: steps.ccfddl.outcome == 'failure' || steps.aideadlines.outcome == 'failure' || steps.secdeadlines.outcome == 'failure'
+        if: steps.ccfddl.outcome == 'failure' || steps.aideadlines.outcome == 'failure' || steps.secdeadlines.outcome == 'failure' || steps.ieeecalendar.outcome == 'failure'
         run: |
-          echo "::error::ccfddl=${{ steps.ccfddl.outcome }} aideadlines=${{ steps.aideadlines.outcome }} secdeadlines=${{ steps.secdeadlines.outcome }}"
+          echo "::error::ccfddl=${{ steps.ccfddl.outcome }} aideadlines=${{ steps.aideadlines.outcome }} secdeadlines=${{ steps.secdeadlines.outcome }} ieeecalendar=${{ steps.ieeecalendar.outcome }}"
           exit 1

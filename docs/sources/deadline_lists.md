@@ -1,8 +1,8 @@
-# Community deadline lists (`ccfddl`, `aideadlines`, `secdeadlines`)
+# Community deadline lists (`ccfddl`, `aideadlines`, `secdeadlines`, `ieeecalendar`)
 
 Adapter: `pipeline/adapters/deadline_lists.py`. Config:
 `pipeline/adapters/config/deadline_lists.yaml`. Workflow:
-`.github/workflows/fetch-deadline-lists.yml` (daily at 02:29 UTC).
+`.github/workflows/fetch-deadline-lists.yml` (weekly, Mondays at 00:10 UTC).
 
 These lists are kept by volunteers on GitHub. They are aggregators, not the
 events' own pages, so their dates count as tentative (`official: false`).
@@ -12,6 +12,7 @@ events' own pages, so their dates count as tentative (`official: false`).
 | `ccfddl` | [ccfddl/ccf-deadlines](https://github.com/ccfddl/ccf-deadlines) | `conference/<SUB>/*.yml`, `conference/types.yml` | MIT |
 | `aideadlines` | [huggingface/ai-deadlines](https://github.com/huggingface/ai-deadlines) | `src/data/conferences/*.yml` | MIT |
 | `secdeadlines` | [sec-deadlines/sec-deadlines.github.io](https://github.com/sec-deadlines/sec-deadlines.github.io) | `_data/conferences.yml` | not confirmed, disabled |
+| `ieeecalendar` | [klb2/conference-calendar](https://github.com/klb2/conference-calendar) | `data/*.yml` | GPL-3.0 |
 
 ## Downloads
 
@@ -25,6 +26,8 @@ to one host, retries only on network errors and 5xx).
   (about 0.6 MB).
 - `secdeadlines`: `https://raw.githubusercontent.com/sec-deadlines/sec-deadlines.github.io/master/_data/conferences.yml`
   (about 70 kB), only when `enabled: true`.
+- `ieeecalendar`: `https://codeload.github.com/klb2/conference-calendar/tar.gz/HEAD`
+  (well under 1 MB).
 
 Tarballs are read in memory with `tarfile`. Nothing is extracted to disk and
 only regular YAML files under the list's folder are opened. No copy of a
@@ -85,6 +88,39 @@ Time zones: `Etc/GMT+N` names (sec-deadlines) have an inverted sign and are
 written as `UTC-N`. Every other zone is kept as written (`AoE`, `UTC+8`,
 `UTC+02`, `PT`, `Asia/Shanghai`).
 
+### `ieeecalendar`
+
+The IEEE Conference Calendar lists conferences of the IEEE Communications,
+Signal Processing, Information Theory and Vehicular Technology societies.
+Most of them take papers on EDAS, which refuses GitHub's runners (see
+[RESEARCH.md](../RESEARCH.md)), so this list is how their deadlines reach the
+weekly data. Each series gives `dates` (a list of `[start, end]`) and
+`deadline` (a list of dates) with no link between the two, so the adapter
+pairs them:
+
+- A deadline belongs to the first edition that starts at least 42 days
+  after it, and is dropped when that edition starts more than 548 days later.
+  An edition with several deadlines keeps the latest one; the others stay in
+  `original.edition.other_deadlines`.
+- An edition with no deadline that starts more than 400 days from now is
+  left out, because the list fills far dates in before the call is out.
+- An end date before the start is read as missing.
+- One record per series and year: `source_id` is `<abbreviation>-<year>`,
+  `title` is `<abbreviation> <year>`, `acronym` the abbreviation, `name`
+  the series name, `topics` the society topic, the main milestone a
+  `submission` labelled `Paper submission deadline`.
+- `homepage`: a URL with a year in it (`icc2027.ieee-icc.org`, `mlsp26`)
+  goes only to that year's edition; a URL without one goes only to the next
+  edition that has not started.
+- A workshop programme (`ICC Workshops`, `GC Wkshps`) with exactly one parent
+  series on the same site is not an event of its own: its deadline becomes a
+  `submission` milestone on track `workshops` of the parent edition with the
+  same start date.
+- `extra`: `organization`, `size` (the list's `type`: flagship, conference,
+  workshop), `site`, `commit`, `list`.
+- The `source_url` points to the list's file on GitHub. The normalizer never
+  takes a github.com page as an event's homepage.
+
 ## Known limits
 
 - ccfddl's README says that `23:59:59` and `AoE` are the repository's
@@ -99,7 +135,9 @@ written as `UTC-N`. Every other zone is kept as written (`AoE`, `UTC+8`,
 ## Attribution
 
 Data from these lists is used under their licenses. The notices below are
-reproduced as required by the MIT License.
+reproduced as required by the MIT License. The IEEE Conference Calendar by
+Karl-Ludwig Besser is used under the GNU General Public License v3, the
+license of this project too.
 
 ### ccfddl/ccf-deadlines
 
