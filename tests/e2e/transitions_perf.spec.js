@@ -236,8 +236,8 @@ test("frame times of the phone transitions", async ({ page, browserName }, testI
  *
  * Returns
  * -------
- * ``{ tailDropped, settleDropped, worst, gaps }``, with the gaps of every
- * swipe.
+ * ``{ tailDropped, settleDropped, worst, gaps, later }``, with the gaps of
+ * every swipe over its finish and after it.
  */
 function sumFinishes(finishes) {
   return finishes.filter(Boolean).reduce((sum, item) => ({
@@ -245,7 +245,8 @@ function sumFinishes(finishes) {
     settleDropped: sum.settleDropped + item.settle.dropped,
     worst: Math.max(sum.worst, item.tail.worst, item.settle.worst),
     gaps: [...sum.gaps, item.gaps.join(" ") || "-"],
-  }), { tailDropped: 0, settleDropped: 0, worst: 0, gaps: [] });
+    later: [...sum.later, item.later.join(" ") || "-"],
+  }), { tailDropped: 0, settleDropped: 0, worst: 0, gaps: [], later: [] });
 }
 
 // What the page does as a year swipe ends, one cause at a time: years that

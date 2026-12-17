@@ -134,7 +134,11 @@ export function afterMotion(job) {
 
 /**
  * Run a job once the browser is idle and nothing moves, for work that can
- * wait, such as drawing the pages beside the one shown.
+ * wait, such as drawing the pages beside the one shown. When a motion runs
+ * at that time, the wait starts again once it has ended: run right as it
+ * ends, the job would hold up the frames that show the page come to rest.
+ * Safari has no idle callback and waits 300 ms in its place, which falls
+ * in the last frames of a slide.
  *
  * Parameters
  * ----------
@@ -145,7 +149,11 @@ export function whenIdle(job) {
   const later = typeof requestIdleCallback === "function"
     ? requestIdleCallback
     : (callback) => setTimeout(callback, 300);
-  later(() => afterMotion(job), { timeout: 2000 });
+  const wait = () => later(() => {
+    if (moving) afterMotion(wait);
+    else job();
+  }, { timeout: 2000 });
+  wait();
 }
 
 /**

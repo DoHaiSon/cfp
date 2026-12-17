@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { pageKey, pageStep, zoomTransform } from "../../web/src/calendar_view.js";
 import { createWheelPull, dragAxis, dragOffset, SETTLE, swipeSettle, WHEEL, wheelDelta } from "../../web/src/gestures.js";
-import { afterMotion, isMoving, slideOnChange, zoomView } from "../../web/src/transitions.js";
+import { afterMotion, isMoving, slideOnChange, whenIdle, zoomView } from "../../web/src/transitions.js";
 
 describe("pages of the calendar", () => {
   it("keys a month page by its month and a year page by its year", () => {
@@ -88,6 +88,20 @@ describe("work that waits for the motion", () => {
     expect(isMoving()).toBe(false);
     afterMotion(job);
     expect(job).toHaveBeenCalledTimes(1);
+  });
+
+  it("waits for an idle moment, 300 ms where the browser has no idle callback", () => {
+    vi.useFakeTimers();
+    try {
+      const job = vi.fn();
+      whenIdle(job);
+      vi.advanceTimersByTime(299);
+      expect(job).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(1);
+      expect(job).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 
