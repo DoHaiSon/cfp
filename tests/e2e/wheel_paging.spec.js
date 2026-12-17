@@ -1,0 +1,81 @@
+/**
+ * The wheel of a mouse turns page after page on a wide screen with no click
+ * in between, and each new month or year starts at the top of the page.
+ *
+ * The notches come 300 ms apart, as a hand turns a wheel notch by notch.
+ * Chrome sends every wheel event of such a run to the element under the
+ * pointer when the run began, until the wheel rests for about half a
+ * second or the mouse moves. That element is a day or a month of the page
+ * just turned, which the next page replaces, so these tests check that the
+ * page still turns once the element the wheel latched on is gone.
+ */
+import { expect, test } from "@playwright/test";
+import { SAMPLE_MONTH, openSite } from "./helpers.js";
+
+/** Pause between two notches, shorter than the end of a wheel run. */
+const NOTCH_GAP_MS = 300;
+
+/** Put the real mouse over the middle of an element, once. */
+async function pointAt(page, selector) {
+  const box = await page.locator(selector).boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + Math.min(box.height / 2, 300));
+}
+
+/** Where the page and the box of the page shown are scrolled. */
+async function scrolled(page) {
+  return page.evaluate(() => {
+    const box = ["year-view", "calendar"].map((id) => document.getElementById(id)).find((node) => node && !node.hidden);
+    return { window: window.scrollY, box: box ? box.scrollTop : 0 };
+  });
+}
+
+/**
+ * Turn the wheel notch by notch, without moving the mouse, until the title
+ * reads ``title``.
+ *
+ * Returns
+ * -------
+ * The number of notches it took.
+ */
+async function wheelTo(page, dy, title, most = 40) {
+  const heading = page.locator("#range-title");
+  for (let notch = 1; notch <= most; notch += 1) {
+    await page.mouse.wheel(0, dy);
+    await page.waitForTimeout(NOTCH_GAP_MS);
+    if ((await heading.textContent()) === title) return notch;
+  }
+  throw new Error(`the wheel did not reach ${title} in ${most} notches, the title reads ${await heading.textContent()}`);
+}
+
+test.describe("wheel paging on a wide screen", () => {
+  test("months turn one after another with no click", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    await pointAt(page, "#calendar");
+    const down = ["April 2027", "May 2027", "June 2027", "July 2027", "August 2027", "September 2027", "October 2027"];
+    for (const title of down) {
+      await wheelTo(page, 100, title);
+      expect(await scrolled(page)).toEqual({ window: 0, box: 0 });
+    }
+    for (const title of ["September 2027", "August 2027", "July 2027"]) {
+      await wheelTo(page, -100, title);
+      expect(await scrolled(page)).toEqual({ window: 0, box: 0 });
+    }
+  });
+
+  test("years turn one after another with no click and start at the top", async ({ page }) => {
+    // The year is taller than this window, so the wheel scrolls it first.
+    await page.setViewportSize({ width: 1280, height: 620 });
+    await openSite(page, `date=${SAMPLE_MONTH}&view=year`);
+    const box = page.locator("#year-view");
+    expect(await box.evaluate((node) => node.scrollHeight > node.clientHeight + 1)).toBe(true);
+    await pointAt(page, "#year-view");
+    for (const title of ["2028", "2029", "2030", "2031", "2032", "2033"]) {
+      await wheelTo(page, 100, title);
+      expect(await scrolled(page)).toEqual({ window: 0, box: 0 });
+    }
+    for (const title of ["2032", "2031"]) {
+      await wheelTo(page, -100, title);
+      expect(await scrolled(page)).toEqual({ window: 0, box: 0 });
+    }
+  });
+});
