@@ -1,10 +1,14 @@
 """Convert the EDAS "conferences accepting submissions" RSS feed to raw records.
 
-The feed is ``https://edas.info/rssConferences.php``. The fetch workflow keeps
-every download as ``data/raw/edas/rss/<YYYY-MM-DD>.xml`` and this module turns
-each one into ``data/raw/edas/<YYYY-MM-DD>.jsonl`` in the raw record format of
-``docs/DATA_MODEL.md``. Running it again over all kept files applies parser
-fixes to past downloads too.
+The feed is ``https://edas.info/rssConferences.php``. EDAS refuses GitHub's
+runners, so nothing here downloads it: a copy saved from a browser is put in
+``data/inbox/edas/`` under any name. ``--inbox`` keeps each readable copy as
+``data/raw/edas/rss/<YYYY-MM-DD>.xml`` (the day it was taken in) and removes
+it from the inbox; a file that holds no conference stays there untouched.
+Each kept file becomes ``data/raw/edas/<YYYY-MM-DD>.jsonl`` in the raw record
+format of ``docs/DATA_MODEL.md``. Running it again over all kept files applies
+parser fixes to past copies too. With no copy at all the other sources carry
+the data and nothing here changes.
 
 The feed only carries a short title, a link and one sentence of description,
 so most fields of the raw format stay ``null``. Nothing is invented: the
@@ -14,6 +18,7 @@ Usage::
 
     python -m pipeline.adapters.edas_rss data/raw/edas/rss/2026-12-15.xml
     python -m pipeline.adapters.edas_rss --all
+    python -m pipeline.adapters.edas_rss --inbox --all
 """
 
 import argparse
@@ -31,6 +36,7 @@ from pipeline.adapters.http import write_atomic
 ROOT = Path(__file__).resolve().parents[2]
 RSS_DIR = ROOT / "data" / "raw" / "edas" / "rss"
 OUT_DIR = ROOT / "data" / "raw" / "edas"
+INBOX = ROOT / "data" / "inbox" / "edas"
 FEED_URL = "https://edas.info/rssConferences.php"
 SCHEMA_ID = "cfp.raw/1"
 
@@ -450,6 +456,56 @@ def convert_file(path, out_dir=OUT_DIR):
     return target
 
 
+def take_inbox(inbox=INBOX, rss_dir=RSS_DIR, today=None):
+    """Keep the feeds saved by hand in the inbox.
+
+    Each file that holds at least one conference is moved to
+    ``<rss_dir>/<today>.xml``; of several files the last by name wins, and a
+    copy kept earlier the same day is replaced. A file that cannot be read or
+    holds no conference stays in the inbox and is reported, so a wrong upload
+    never replaces a good copy.
+
+    Parameters
+    ----------
+    inbox
+        Folder of the files saved by hand.
+    rss_dir
+        Folder of the kept feeds.
+    today
+        Day to name the kept copy after, defaults to today (UTC).
+
+    Returns
+    -------
+    ``(kept, skipped)``: the path written, or ``None``, and the names of the
+    files left in the inbox.
+    """
+    inbox, rss_dir = Path(inbox), Path(rss_dir)
+    day = (today or datetime.now(timezone.utc).date()).isoformat()
+    fetched_at = f"{day}T00:00:00Z"
+    kept, skipped = None, []
+    names = sorted(p for p in inbox.glob("*") if p.is_file() and not p.name.startswith(".")
+                   and p.name.lower() != "readme.md")
+    for path in names:
+        try:
+            text = path.read_text(encoding="utf-8")
+            count = len(convert(text, fetched_at))
+        except (OSError, UnicodeDecodeError, ElementTree.ParseError, ValueError) as error:
+            print(f"{path.name}: not an EDAS feed ({error.__class__.__name__}), left in the inbox",
+                  file=sys.stderr)
+            skipped.append(path.name)
+            continue
+        if not count:
+            print(f"{path.name}: holds no conference, left in the inbox", file=sys.stderr)
+            skipped.append(path.name)
+            continue
+        rss_dir.mkdir(parents=True, exist_ok=True)
+        kept = rss_dir / f"{day}.xml"
+        write_atomic(kept, text)
+        path.unlink()
+        print(f"{path.name}: {count} conferences -> {kept.name}")
+    return kept, skipped
+
+
 def main(argv=None):
     """Command line entry point.
 
@@ -465,8 +521,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("files", nargs="*", help="RSS files to convert")
     parser.add_argument("--all", action="store_true", help="convert every file in data/raw/edas/rss")
+    parser.add_argument("--inbox", action="store_true",
+                        help="first keep the feeds saved by hand in data/inbox/edas")
     args = parser.parse_args(argv)
     files = [Path(name) for name in args.files]
+    if args.inbox:
+        kept, _ = take_inbox()
+        if kept and not args.all:
+            files.append(kept)
     if args.all:
         files = sorted(RSS_DIR.glob("*.xml"))
     if not files:

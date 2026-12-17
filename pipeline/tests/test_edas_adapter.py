@@ -116,3 +116,46 @@ def test_journals_are_left_out():
     assert [record["acronym"] for record in records] == ["JCSSE"]
     assert edas_rss.is_journal("Journal of Robotics Research (JRR)", "The JRR", None)
     assert not edas_rss.is_journal("Conference on Journal Systems", "CJS 2027", None)
+
+
+FEED = ('<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>'
+        '<item><title>JCSSE 2027</title><link>https://edas.info/newPaper.php?c=2</link>'
+        '<description>International Joint Conference on Computer Science and Software Engineering '
+        'takes place in Bangkok June 1-3, 2027. Papers can be registered until February 1, 2027. '
+        'The conference home page is at https://jcsse.example/</description></item>'
+        '</channel></rss>')
+
+
+def test_inbox_feed_is_kept_under_the_day_and_removed(tmp_path):
+    inbox, rss_dir = tmp_path / "inbox", tmp_path / "rss"
+    inbox.mkdir()
+    (inbox / "README.md").write_text("how to upload\n")
+    (inbox / "rssConferences.php.xml").write_text(FEED)
+    kept, skipped = edas_rss.take_inbox(inbox, rss_dir, today=date(2026, 12, 17))
+    assert kept == rss_dir / "2026-12-17.xml"
+    assert kept.read_text() == FEED
+    assert skipped == []
+    assert sorted(p.name for p in inbox.iterdir()) == ["README.md"]
+    target = edas_rss.convert_file(kept, out_dir=tmp_path)
+    assert target.name == "2026-12-17.jsonl"
+    assert target.read_text().count("\n") == 1
+
+
+def test_wrong_upload_changes_nothing(tmp_path):
+    inbox, rss_dir = tmp_path / "inbox", tmp_path / "rss"
+    inbox.mkdir()
+    rss_dir.mkdir()
+    (rss_dir / "2026-12-17.xml").write_text(FEED)
+    (inbox / "page.html").write_text("<html><body>Access denied</body></html>")
+    (inbox / "empty.xml").write_text('<?xml version="1.0"?><rss version="2.0"><channel></channel></rss>')
+    (inbox / "broken.xml").write_text("<rss><channel>")
+    kept, skipped = edas_rss.take_inbox(inbox, rss_dir, today=date(2026, 12, 17))
+    assert kept is None
+    assert sorted(skipped) == ["broken.xml", "empty.xml", "page.html"]
+    assert (rss_dir / "2026-12-17.xml").read_text() == FEED
+    assert len(list(inbox.iterdir())) == 3
+
+
+def test_empty_inbox_does_nothing(tmp_path):
+    assert edas_rss.take_inbox(tmp_path / "missing", tmp_path / "rss") == (None, [])
+    assert not (tmp_path / "rss").exists()
