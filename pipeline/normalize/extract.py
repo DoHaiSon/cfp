@@ -8,7 +8,7 @@ them, and only needs code here when its records are unusual.
 import re
 
 from . import dates
-from .text import find_year, host_of, names_other_year, normalize_acronym, site_of, strip_index_tags
+from .text import find_year, host_of, is_news_line, names_other_year, normalize_acronym, site_of, strip_index_tags
 
 MILESTONE_TYPES = (
     "abstract", "submission", "notification", "rebuttal", "camera_ready",
@@ -329,6 +329,9 @@ def read_all_milestones(raw, official):
             if not isinstance(entry, dict):
                 continue
             label = first(entry, "type", "label", "name", "what") or ""
+            if is_news_line(first(entry, "label", "name", "what")):
+                # "Call for Papers has been updated": when a page changed.
+                continue
             items.append({
                 "label": label,
                 "wording": first(entry, "label", "name", "what") or label,
