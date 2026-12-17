@@ -310,7 +310,12 @@ when the series do.
 
 ## 5. Overrides
 
-YAML lists in `data/overrides/*.yaml`, applied before every automatic rule:
+YAML lists in `data/overrides/*.yaml`, applied before every automatic rule.
+The format is described here because the code still reads it. It is not how
+data problems are fixed: a wrong or missing value is fixed in the pipeline
+rule or the source adapter, so the weekly run stays correct every year
+without hand edits, and no new override file is added.
+
 
 ```yaml
 - edition: euspico-2027        # edition id, or a source ref such as edas:36063
