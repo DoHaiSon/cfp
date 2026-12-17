@@ -1,0 +1,143 @@
+/**
+ * Frame times of the view transitions on an iPhone sized screen.
+ *
+ * Runs only with ``PERF=1``, on the build with the real data, so the month
+ * and year chunks have their real size. Chromium runs with the CPU slowed
+ * four times, as a phone, and WebKit runs as it is. Each motion is measured
+ * from the tap or the swipe to 1.2 s later:
+ *
+ * - ``frames``: frames drawn.
+ * - ``dropped``: frames missed, counted from the gaps between frames.
+ * - ``worst``: longest gap between two frames in ms.
+ * - ``longTasks``, ``longMs``: tasks over 50 ms and their time (Chromium).
+ *
+ * The numbers are printed and saved in test-results/transition-perf.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { test } from "@playwright/test";
+import { waitReady } from "./helpers.js";
+
+const OUT = path.join("test-results", "transition-perf");
+/** Frame time of a 60 Hz screen. */
+const FRAME_MS = 1000 / 60;
+/** How long after the tap or the swipe a motion is measured. */
+const WINDOW_MS = 1200;
+
+test.skip(!process.env.PERF, "Frame times are measured only with PERF=1.");
+test.describe.configure({ mode: "serial" });
+test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+
+/** Record the frames and the long tasks from now on. */
+async function startRecording(page) {
+  await page.evaluate(() => {
+    const record = { stamps: [], long: [], on: true };
+    window.__perf = record;
+    const tick = (time) => {
+      if (!record.on) return;
+      record.stamps.push(time);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    if (window.PerformanceObserver && PerformanceObserver.supportedEntryTypes.includes("longtask")) {
+      record.observer = new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) record.long.push(entry.duration);
+      });
+      record.observer.observe({ type: "longtask" });
+    }
+  });
+}
+
+/** Stop recording and sum up the frames. */
+async function stopRecording(page) {
+  const { stamps, long, hasLong } = await page.evaluate(() => {
+    const record = window.__perf;
+    record.on = false;
+    if (record.observer) record.observer.disconnect();
+    return { stamps: record.stamps, long: record.long, hasLong: Boolean(record.observer) };
+  });
+  let dropped = 0;
+  let worst = 0;
+  for (let index = 1; index < stamps.length; index += 1) {
+    const gap = stamps[index] - stamps[index - 1];
+    worst = Math.max(worst, gap);
+    dropped += Math.max(0, Math.round(gap / FRAME_MS) - 1);
+  }
+  return {
+    frames: stamps.length,
+    dropped,
+    worst: Math.round(worst),
+    longTasks: hasLong ? long.length : null,
+    longMs: hasLong ? Math.round(long.reduce((sum, value) => sum + value, 0)) : null,
+  };
+}
+
+/**
+ * Measure one motion.
+ *
+ * Parameters
+ * ----------
+ * page
+ *     Playwright page.
+ * act
+ *     Async function that starts the motion.
+ */
+async function measure(page, act) {
+  await page.waitForTimeout(400);
+  await startRecording(page);
+  await act();
+  await page.waitForTimeout(WINDOW_MS);
+  const numbers = await stopRecording(page);
+  // Let late data land before the next motion.
+  await page.waitForTimeout(600);
+  return numbers;
+}
+
+/** Swipe the phone month to the next month with a finger. */
+async function swipeNext(page) {
+  await page.evaluate(() => {
+    const element = document.getElementById("phone-grid");
+    const box = element.getBoundingClientRect();
+    const y = box.top + box.height / 2;
+    const touch = (x) => new Touch({ identifier: 1, target: element, clientX: x, clientY: y });
+    const send = (type, x, list) => element.dispatchEvent(new TouchEvent(type, {
+      bubbles: true, touches: list ? [touch(x)] : [], changedTouches: [touch(x)],
+    }));
+    const start = box.right - 20;
+    send("touchstart", start, true);
+    for (let step = 1; step <= 6; step += 1) send("touchmove", start - (box.width * 0.5 * step) / 6, true);
+    send("touchend", start - box.width * 0.5, false);
+  });
+}
+
+test("frame times of the phone transitions", async ({ page, browserName }, testInfo) => {
+  test.setTimeout(120000);
+  if (browserName === "chromium") {
+    const client = await page.context().newCDPSession(page);
+    await client.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  }
+  await page.goto("./");
+  await waitReady(page);
+
+  const results = {};
+  for (let turn = 1; turn <= 3; turn += 1) {
+    results[`swipe month ${turn}`] = await measure(page, () => swipeNext(page));
+  }
+  for (let turn = 1; turn <= 2; turn += 1) {
+    results[`next month ${turn}`] = await measure(page, () => page.locator("#nav-next").click());
+  }
+  results["month to year"] = await measure(page, () => page.locator('#view-switch [data-view="year"]').click());
+  results["next year"] = await measure(page, () => page.locator("#nav-next").click());
+  results["year to month"] = await measure(page, () => page.locator("#year-view .ym button[data-month]").nth(5).click());
+
+  const total = Object.values(results).reduce((sum, item) => ({
+    dropped: sum.dropped + item.dropped,
+    longMs: item.longMs === null ? null : (sum.longMs || 0) + item.longMs,
+  }), { dropped: 0, longMs: 0 });
+  results.total = total;
+
+  const name = `${testInfo.project.name}.json`;
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(path.join(OUT, name), JSON.stringify(results, null, 2));
+  console.log(`transition-perf ${testInfo.project.name} ${JSON.stringify(results)}`);
+});
