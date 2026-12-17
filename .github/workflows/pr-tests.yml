@@ -69,3 +69,22 @@ jobs:
           if-no-files-found: ignore
       - name: Build with real data
         run: npm run build
+      # Frame times of the view transitions on an iPhone sized screen, on the
+      # real data, in Chromium with a slowed CPU and in WebKit. Only measured,
+      # printed in the log and kept as an artifact, never a failure.
+      - name: Measure the frame times of the transitions
+        continue-on-error: true
+        env:
+          CI: "true"
+          PERF: "1"
+        run: |
+          npx playwright install --with-deps webkit
+          npx playwright test
+      - name: Upload the frame times
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: transition-perf
+          path: test-results/transition-perf/
+          retention-days: 14
+          if-no-files-found: ignore
