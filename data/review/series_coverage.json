@@ -135,10 +135,10 @@
    "covered": 7,
    "field": "control",
    "label": "Control",
-   "missing": 2,
-   "share": 0.778,
+   "missing": 3,
+   "share": 0.7,
    "stale": 0,
-   "total": 9
+   "total": 10
   },
   {
    "between": 1,
@@ -1463,6 +1463,19 @@
    "field": "control",
    "kind": "conference",
    "name": "IFAC World Congress",
+   "name_mismatch": false,
+   "rank": null,
+   "source": "reference_series",
+   "status": "missing",
+   "upcoming": []
+  },
+  {
+   "acronym": "ICCAIS",
+   "address": "https://iccais.info/",
+   "editions": [],
+   "field": "control",
+   "kind": "conference",
+   "name": "International Conference on Control, Automation and Information Sciences",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
@@ -4671,5 +4684,5 @@
    ]
   }
  ],
- "share": 0.912
+ "share": 0.908
 }

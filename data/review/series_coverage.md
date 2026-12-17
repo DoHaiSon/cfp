@@ -17,7 +17,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Signal processing | 15 | 12 | 0 | 0 | 3 | 80% |
 | Information theory | 7 | 2 | 1 | 0 | 4 | 43% |
 | Information fusion and tracking | 3 | 1 | 0 | 0 | 2 | 33% |
-| Control | 9 | 7 | 0 | 0 | 2 | 78% |
+| Control | 10 | 7 | 0 | 0 | 3 | 70% |
 | Robotics | 9 | 5 | 1 | 0 | 3 | 67% |
 | Theory and algorithms | 16 | 12 | 2 | 1 | 1 | 88% |
 | Programming languages | 9 | 8 | 1 | 0 | 0 | 100% |
@@ -29,12 +29,13 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Computing education | 6 | 4 | 1 | 0 | 1 | 83% |
 | Applied computing | 6 | 4 | 1 | 0 | 1 | 83% |
 | Information systems | 1 | 1 | 0 | 0 | 0 | 100% |
-| **All** | 249 | 186 | 41 | 1 | 21 | 91% |
+| **All** | 250 | 186 | 41 | 1 | 22 | 91% |
 
-## Missing (21)
+## Missing (22)
 
 - FOGA (Artificial intelligence, A): ACM/SIGEVO Conference on Foundations of Genetic Algorithms; official page known
 - AMIA (Applied computing): AMIA Annual Symposium; official page known
+- ICCAIS (Control): International Conference on Control, Automation and Information Sciences; official page known
 - IFAC WC (Control): IFAC World Congress; official page known
 - MTNS (Control): International Symposium on Mathematical Theory of Networks and Systems; no official page in the list
 - Koli Calling (Computing education): Koli Calling International Conference on Computing Education Research; official page known
