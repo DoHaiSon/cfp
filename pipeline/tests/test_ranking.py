@@ -5,6 +5,8 @@ import pytest
 from pipeline.normalize.ranking import (is_verdict, latest_rank, load_table, match_series, normalize_rank,
                                         rank_series)
 
+from pipeline.normalize.text import normalize_acronym
+
 from .conftest import FIXTURES
 
 
@@ -39,9 +41,10 @@ def test_generic_title_inside_a_longer_name_is_not_a_match():
     assert result["match"] == "none" and result["rank"] is None
 
 
-def test_acronym_with_unrelated_title_is_ambiguous():
+def test_acronym_with_unrelated_title_gives_no_rank():
     result = match_series("WCNC", "Workshop on Clouds and Networked Computing", rows())
-    assert result["match"] == "ambiguous" and result["rank"] is None
+    assert result["match"] == "none" and result["rank"] is None
+    assert result["rejected"] and result["rejected"][0]["agreement"] == "different"
 
 
 def test_no_match():
@@ -147,9 +150,9 @@ OTHER_ICSE = "2026 3rd International Conference on Intelligent Communication, Se
 def test_series_sharing_an_acronym_needs_a_matching_title():
     """The lone ICSE row is not the rank of another ICSE that kept a hashed id."""
     lax = match_series("ICSE", OTHER_ICSE, [ICSE_ROW])
-    assert lax["rank"] == "A*"  # generic words alone pass the old sanity check
+    assert lax["rank"] is None  # generic words alone never confirm a title
     strict = match_series("ICSE", OTHER_ICSE, [ICSE_ROW], strict=True)
-    assert strict["rank"] is None and strict["match"] == "ambiguous"
+    assert strict["rank"] is None and strict["match"] == "none"
     series = [{"id": "icse", "acronym_norm": "ICSE", "name": ICSE_ROW["title"]},
               {"id": "icse-0c1f", "acronym_norm": "ICSE", "name": OTHER_ICSE}]
     ranks = rank_series(series, {"ICORE2026": [ICSE_ROW]}, [{"id": "ICORE2026", "latest": True}], {})
@@ -166,3 +169,71 @@ def test_renamed_series_is_found_by_an_older_name():
                "names": ["The Web Conference", "International World Wide Web Conferences"]}]
     ranks = rank_series(series, {"ICORE2026": [row, other]}, [{"id": "ICORE2026", "latest": True}], {})
     assert (ranks["www"]["ICORE2026"]["rank"], ranks["www"]["ICORE2026"]["title"]) == ("A*", row["title"])
+
+
+def row(title, acronym, rank="C"):
+    """One ranking-table row."""
+    return {"title": title, "acronym": acronym, "acronym_norm": normalize_acronym(acronym), "rank": rank,
+            "for_codes": []}
+
+
+TRUSTED_ATC = row("International Conference on Advanced and Trusted Computing "
+                  "(was International Conference on Autonomic and Trusted Computing)", "ATC")
+
+
+def test_atc_communications_conference_is_not_trusted_computing():
+    """The acronym ATC alone does not give the communications conference the C of trusted computing."""
+    result = match_series("ATC", "International Conference on Advanced Technologies for Communications (ATC)",
+                          [TRUSTED_ATC])
+    assert result["match"] == "none" and result["rank"] is None
+    assert [item["title"] for item in result["rejected"]] == [TRUSTED_ATC["title"]]
+    assert result["rejected"][0]["agreement"] == "different"
+
+
+@pytest.mark.parametrize("name", [
+    "International Conference on Advanced and Trusted Computing",
+    "IEEE International Conference on Autonomic and Trusted Computing",  # the former name in brackets
+])
+def test_atc_trusted_computing_keeps_its_rank(name):
+    assert match_series("ATC", name, [TRUSTED_ATC])["rank"] == "C"
+
+
+@pytest.mark.parametrize("acronym, name, title, row_acronym, rank", [
+    # Renamed series whose table keeps the old name.
+    ("AAAI", "The Forty-First AAAI Conference on Artificial Intelligence",
+     "National Conference of the American Association for Artificial Intelligence", "AAAI", "A*"),
+    ("SIGCSE", "Technical Symposium on Computer Science Education Conference",
+     "ACM Special Interest Group on Computer Science Education Conference", "SIGCSE", "A"),
+    ("CCGRID", "IEEE International Symposium on Cluster, Cloud and Internet Computing",
+     "IEEE International Symposium on Cluster, Cloud and Grid Computing", "CCGRID", "B"),
+    ("IEA/AIE", "The 40th International Conference on Industrial, Engineering & Other Applications of "
+     "Applied Intelligent Systems", "International Conference on Industrial and Engineering Applications of "
+     "Artificial Intelligence and Expert Systems", "IEA/AIE", "C"),
+    ("NeurIPS", "The Fortieth Annual Conference on Neural Information Processing Systems",
+     "Advances in Neural Information Processing Systems (was NIPS)", "NeurIPS", "A*"),
+    ("ICSOFT", "22nd International Conference on Software Technologies",
+     "International Conference on Software and Data Technologies", "ICSOFT", "C"),
+    # A table title that is only the acronym.
+    ("EuroSys", "European Conference on Computer Systems", "Eurosys Conference", "EuroSys", "A"),
+    # Another acronym in the table, spelled by the same title.
+    ("AJCAI", "Australasian Joint Conference on Artificial Intelligence 2027",
+     "Australasian Joint Conference on Artificial Intelligence", "AI", "B"),
+])
+def test_renamed_and_respelled_series_keep_their_rank(acronym, name, title, row_acronym, rank):
+    result = match_series(normalize_acronym(acronym), name, [row(title, row_acronym, rank)])
+    assert result["rank"] == rank, result
+
+
+@pytest.mark.parametrize("acronym, name, title", [
+    ("ICCC", "2026 the 12th International Conference on Computer and Communications",
+     "International Conference on Computational Creativity"),
+    ("ITC", "International Test Conference", "International Teletraffic Congress"),
+    ("WISA", "Web Information Systems and Applications",
+     "International Workshop on Information Security Applications"),
+    ("SAS", "2027 IEEE Sensors Applications Symposium (SAS)", "Static Analysis Symposium"),
+    ("ICISS", "2027 The 10th International Conference on Information Science and Systems",
+     "International Conference on Information Systems Security"),
+])
+def test_shared_acronym_with_another_event_gives_no_rank(acronym, name, title):
+    result = match_series(normalize_acronym(acronym), name, [row(title, acronym)])
+    assert result["match"] == "none" and result["rank"] is None

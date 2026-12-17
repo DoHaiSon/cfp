@@ -73,21 +73,6 @@
     CORE2013: none
     ERA2010: none
 
-# sas: source: https://sensorapps.org/ "2027 IEEE Sensors Applications Symposium (IEEE SAS 2027)", Ho Chi Minh City, sponsored by IEEE IMS; CORE record 1763 (https://portal.core.edu.au/conf-ranks/1763/) is "Static Analysis Symposium", DBLP conf/sas, FoR 4612 software engineering, a different series.
-
-- series: sas
-  ranking:
-    ICORE2026: none
-    CORE2023: none
-    CORE2021: none
-    CORE2020: none
-    CORE2018: none
-    CORE2017: none
-    CORE2014: none
-    CORE2013: none
-    ERA2010: none
-    CORE2008: none
-
 # scc: source: https://scc2027.uni-bremen.de/ "15th International ITG Conference on Systems, Communications, and Coding (SCC 2027)", organized by ITG of VDE, University of Bremen; ERA2010 row 1748 "Southern Conference on Computing" (FoR 0802) is a different series.
 
 - series: scc

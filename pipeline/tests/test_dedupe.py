@@ -273,3 +273,43 @@ def test_challenge_listed_under_the_host_does_not_name_the_conference():
         assert dedupe.representative(cluster)["ref"] == main["ref"]
         assert pick(cluster, "name") == main["name"]
         assert pick(cluster, "homepage") == main["homepage"]
+
+
+def test_signal_and_image_processing_is_not_biomedical_signal_and_image_processing():
+    """ICSIP 2027 and ICBIP 2027 share dates and an organizer but are two conferences."""
+    icsip = candidate(source="wikicfp", official=False, source_id="203043", acronym="ICSIP", year=2027,
+                      when="Jul 16, 2027 - Jul 18, 2027", homepage="http://www.icsip.org/",
+                      name="IEEE--2027 12th International Conference on Signal and Image Processing (ICSIP 2027)")
+    icbip = candidate(source="wikicfp", official=False, source_id="203774", acronym="ICBIP", year=2027,
+                      when="Jul 16, 2027 - Jul 18, 2027", homepage="http://www.icbip.org/",
+                      name="2027 12th International Conference on Biomedical Signal and Image Processing (ICBIP 2027)")
+    official = candidate(source_id="icbip-2027", acronym="ICBIP", year=2027, when="July 16-18, 2027",
+                         homepage="http://www.icbip.org/",
+                         name="2027 12th International Conference on Biomedical Signal and Image Processing (ICBIP 2027)")
+    clusters, _ = dedupe.merge_across_sources(dedupe.merge_within_source([icsip, icbip, official]))
+    acronyms = sorted(sorted({member["acronym"] for member in cluster}) for cluster in clusters)
+    assert acronyms == [["ICBIP"], ["ICSIP"]]
+
+
+def test_title_agreement_reads_former_names_and_drops_noise():
+    agreement = dedupe.title_agreement
+    assert agreement("2027 IEEE 12th International Conference on Autonomic and Trusted Computing",
+                     "International Conference on Advanced and Trusted Computing "
+                     "(was International Conference on Autonomic and Trusted Computing)", "ATC")["status"] == "same"
+    assert agreement("International Conference on Advanced Technologies for Communications (ATC)",
+                     "International Conference on Advanced and Trusted Computing", "ATC")["status"] == "different"
+    # Words that only name the society or the kind of meeting do not count.
+    assert agreement("Technical Symposium on Computer Science Education",
+                     "ACM Special Interest Group on Computer Science Education Conference",
+                     "SIGCSE")["status"] in ("same", "subset")
+    assert agreement("European Conference on Computer Systems", "Eurosys Conference",
+                     "EUROSYS")["status"] == "acronym_only"
+    assert dedupe.same_title("Design Automation Conference", "Design Automation Conf", "DAC", exact=True)
+    assert not dedupe.same_title("Conference on Signal and Image Processing",
+                                 "Conference on Biomedical Signal and Image Processing", "ICSIP", exact=True)
+
+
+def test_acronym_spelled_by_a_title():
+    assert dedupe.spells_acronym("AJCAI", "Australasian Joint Conference on Artificial Intelligence")
+    assert dedupe.spells_acronym("ISCAS", "IEEE International Symposium on Circuits and Systems")
+    assert not dedupe.spells_acronym("ICSIP", "International Conference on Biomedical Signal and Image Processing")

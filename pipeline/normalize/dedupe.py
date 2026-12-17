@@ -8,8 +8,8 @@ from pathlib import Path
 import yaml
 from rapidfuzz import fuzz, process
 
-from .text import (YEAR_RE, fold, is_shared_host, normalize_acronym, series_words, short_hash, site_stem,
-                   slugify)
+from .text import (GENERIC_WORDS, ORDINAL_WORDS, YEAR_RE, fold, is_shared_host, normalize_acronym, series_words,
+                   short_hash, site_stem, slugify, strip_accents)
 
 NAME_MATCH = 90
 SERIES_NAME_MATCH = 80
@@ -17,6 +17,9 @@ START_WINDOW_DAYS = 3
 AFFIXES_FILE = Path(__file__).resolve().parents[2] / "data" / "taxonomy" / "acronym_affixes.yaml"
 TRACKS_FILE = Path(__file__).resolve().parents[2] / "data" / "taxonomy" / "tracks.yaml"
 ORDINAL_RE = re.compile(r"\b\d+(?:st|nd|rd|th)\b")
+# The event a workshop is held at, written after its name: "Vision for
+# Biomedical Discovery (CVPath + Vision4Neuro) @ WACV2027".
+HELD_AT_RE = re.compile(r"\s+@\s*\S+$")
 
 
 class UnionFind:
@@ -573,10 +576,18 @@ def signals(left, right, titles=None):
         # name the same event (see same_acronym), ask for the whole names to
         # match, or for both to give the title that a ranking table lists
         # under one of the acronyms.
+        # The whole names must then also hold the same distinctive words
+        # (same_title with exact): "Signal and Image Processing" (ICSIP) is
+        # not "Biomedical Signal and Image Processing" (ICBIP), though the
+        # two whole names score 90.
         if same_acronym(left["acronym_norm"], right["acronym_norm"]):
             match = fuzz.token_set_ratio(fold(left["name"]), fold(right["name"])) >= NAME_MATCH
         else:
-            match = same_whole_name(left, right) or ranking_link(left, right, titles)
+            match = ((same_whole_name(left, right)
+                      and same_title(whole_name(HELD_AT_RE.sub("", left["name"]), left.get("track_raw")),
+                                     whole_name(HELD_AT_RE.sub("", right["name"]), right.get("track_raw")),
+                                     exact=True))
+                     or ranking_link(left, right, titles))
         if match:
             found.append("name")
     return found
@@ -855,6 +866,279 @@ def same_series_name(left, right, acronym_norm=""):
     return fuzz.token_set_ratio(left_words, right_words) >= SERIES_NAME_MATCH
 
 
+# Words that say what part of an event or which kind of meeting a name is
+# about, not which event: "Trade Show" in "IEEE RFID and Trade Show",
+# "long papers" in a track of The Web Conference. Like GENERIC_WORDS they
+# neither help nor hurt when two names are compared.
+FILLER_WORDS = frozenset("""
+    int intl conf symp proc proceedings joint forum series colloquium summit seminar
+    trade show expo exhibition track tracks doctoral consortium paper papers
+    long short demo demos demonstration demonstrations poster posters cycle deadline
+""".split())
+# A former name that a ranking table keeps in brackets after the title:
+# "(was International Conference on Autonomic and Trusted Computing)".
+FORMER_NAME_RE = re.compile(r"\(\s*(?:was|formerly|previously|earlier|renamed from|known as)\b\s*:?\s*([^)]*)\)", re.I)
+# Share of the distinctive words of each name that the other name must hold
+# when neither name holds all the words of the other. Tuned on the whole
+# join: true pairs such as CCGRID ("Cluster, Cloud and Internet Computing"
+# and "... Grid Computing", 0.75) and IEA/AIE (0.71) pass, while different
+# events that share two of three words, such as ICISS ("Information Science
+# and Systems" and "Information Systems Security", 0.67), do not.
+TITLE_OVERLAP = 0.7
+# What "SIG" stands for in a ranking title such as "ACM Special Interest
+# Group on Computer Science Education Conference" (SIGCSE): part of the
+# acronym, not of the event's name.
+SIG_RE = re.compile(r"\bspecial interest groups? (?:on |in |for )?")
+
+
+def _stem(word):
+    """A word without its plural ending: ``technologies`` gives ``technology``."""
+    if len(word) > 4 and word.endswith("ies"):
+        return word[:-3] + "y"
+    if len(word) > 3 and word.endswith("s") and not word.endswith(("ss", "us", "is")):
+        return word[:-1]
+    return word
+
+
+def title_words(text, acronym_norm=""):
+    """Distinctive words of a name or ranking title, to compare one with another.
+
+    Like :func:`~pipeline.normalize.text.series_words`, years, ordinals,
+    numbers, text in brackets and generic words go, and so do the
+    ``FILLER_WORDS``. Plural endings are dropped. A word written in capitals
+    that is part of the acronym goes too ("RFID" in "IEEE International
+    Conference on RFID", "AAAI" in "AAAI Conference on Artificial
+    Intelligence"), while a plain word that happens to be the acronym stays
+    ("Cloud" in "IEEE International Conference on Cloud Computing"). A name
+    left with only the acronym spelled as a word ("Eurosys Conference") has
+    no distinctive words.
+
+    Parameters
+    ----------
+    text
+        Full name of an edition, or a ranking-table title.
+    acronym_norm
+        Normalized acronym of the series.
+
+    Returns
+    -------
+    A list of words, in the order of the name.
+    """
+    acronym = re.sub(r"[^a-z0-9]", "", (acronym_norm or "").lower())
+    capitals = {token.lower() for token in re.findall(r"[A-Za-z0-9]+", strip_accents(text or ""))
+                if len(token) > 1 and token.isupper()}
+    folded = fold(text)
+    folded = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", folded)
+    folded = ORDINAL_WORDS.sub(" ", folded)
+    folded = SIG_RE.sub(" ", folded)
+    words, plain = [], []
+    for word in re.split(r"[^a-z0-9]+", folded):
+        if len(word) < 2 or any(ch.isdigit() for ch in word) or word in GENERIC_WORDS or word in FILLER_WORDS:
+            continue
+        if acronym and word in capitals and word in acronym:
+            continue
+        words.append(_stem(word))
+        plain.append(word)
+    if acronym and all(word == acronym for word in plain):
+        return []
+    return words
+
+
+def _same_word(left, right):
+    """Whether two stemmed words are one word in two spellings.
+
+    ``geometric`` and ``geometry``, ``data`` and ``databases``,
+    ``modelling`` and ``modeling``, ``communications`` and
+    ``telecommunications`` are; ``computing`` and ``communications`` or
+    ``science`` and ``security`` are not.
+    """
+    if left == right:
+        return True
+    short, long_ = sorted((left, right), key=len)
+    if len(short) >= 4 and long_.startswith(short):
+        return True
+    if len(short) >= 6 and long_.endswith(short):
+        return True
+    common = 0
+    for a, b in zip(left, right):
+        if a != b:
+            break
+        common += 1
+    if common >= 6 or (common >= 5 and common >= 0.7 * len(short)):
+        return True
+    return len(short) > 4 and fuzz.ratio(left, right) >= 88
+
+
+def _covered(words, other):
+    """Which of ``words`` the list ``other`` holds, compounds included.
+
+    "Very Large Data Bases" and "Very Large Databases", "Multi Agent" and
+    "MultiAgent" hold each other's words.
+    """
+    hits = [any(_same_word(word, item) for item in other) for word in words]
+    joined = {other[index] + other[index + 1] for index in range(len(other) - 1)}
+    for index, word in enumerate(words):
+        if word in joined:
+            hits[index] = True
+        if index + 1 < len(words) and words[index] + words[index + 1] in other:
+            hits[index] = hits[index + 1] = True
+    return hits
+
+
+def title_names(title):
+    """A ranking title and the former names it keeps in brackets.
+
+    Parameters
+    ----------
+    title
+        Title as written in the table.
+
+    Returns
+    -------
+    A list of names, the title first.
+    """
+    return [title] + [match.group(1) for match in FORMER_NAME_RE.finditer(title or "") if match.group(1).strip()]
+
+
+def title_agreement(name, title, acronym_norm=""):
+    """How well a series name and a ranking title, or two names, agree.
+
+    The names are compared on :func:`title_words`. Each former name that a
+    ranking title keeps in brackets (:func:`title_names`) is tried too.
+
+    Parameters
+    ----------
+    name
+        Full name of an edition.
+    title
+        Ranking-table title, or another edition's name.
+    acronym_norm
+        Normalized acronym shared by both.
+
+    Returns
+    -------
+    A dict with ``status`` and ``score``. ``status`` is ``same`` when both
+    names hold the same distinctive words, ``subset`` when one name holds
+    all the words of the other ("ACM Conference on Management of Data" and
+    "ACM Special Interest Group on Management of Data Conference"),
+    ``overlap`` when each holds at least ``TITLE_OVERLAP`` of the other's
+    words, ``acronym_only`` when one of the names has no distinctive words
+    ("Interspeech"), and ``different`` otherwise ("Advanced Technologies for
+    Communications" and "Advanced and Trusted Computing"). ``score`` is the
+    smaller of the two shares of words held, ``None`` for ``acronym_only``.
+    """
+    name_words = title_words(name, acronym_norm)
+    best = None
+    for candidate in title_names(title):
+        other = title_words(candidate, acronym_norm)
+        if not name_words or not other:
+            found = {"status": "acronym_only", "score": None}
+        else:
+            left = sum(_covered(name_words, other)) / len(name_words)
+            right = sum(_covered(other, name_words)) / len(other)
+            score = min(left, right)
+            if left == 1 and right == 1:
+                status = "same"
+            elif left == 1 or right == 1:
+                status = "subset"
+            elif score >= TITLE_OVERLAP:
+                status = "overlap"
+            else:
+                status = "different"
+            found = {"status": status, "score": score}
+        rank = ("different", "acronym_only", "overlap", "subset", "same").index(found["status"])
+        if best is None or (rank, found["score"] or 0) > best[0]:
+            best = ((rank, found["score"] or 0), found)
+    return best[1]
+
+
+def missing_words(name, other, acronym_norm=""):
+    """Distinctive words of one name that another name lacks.
+
+    Parameters
+    ----------
+    name, other
+        Two names.
+    acronym_norm
+        Normalized acronym, whose letters are not counted as words.
+
+    Returns
+    -------
+    The :func:`title_words` of ``name`` that no word of ``other`` matches,
+    in order. "Biomedical Signal and Image Processing" lacks nothing of
+    "Signal and Image Processing"; the other way round it lacks
+    ``biomedical``.
+    """
+    words = title_words(name, acronym_norm)
+    others = title_words(other, acronym_norm)
+    return [word for word, covered in zip(words, _covered(words, others)) if not covered]
+
+
+def same_title(name, title, acronym_norm="", exact=False):
+    """Whether a series name and a ranking title name the same event.
+
+    Parameters
+    ----------
+    name
+        Full name of an edition.
+    title
+        Ranking-table title, or another edition's name.
+    acronym_norm
+        Normalized acronym shared by both.
+    exact
+        Ask for the same distinctive words on both sides. Used when the
+        acronyms do not already say the two are one event.
+
+    Returns
+    -------
+    ``True`` for :func:`title_agreement` ``same``, ``subset`` and
+    ``overlap`` (only ``same`` when ``exact``). ``acronym_only`` is not a
+    title match: the caller decides whether the acronym is enough.
+    """
+    status = title_agreement(name, title, acronym_norm)["status"]
+    if exact:
+        return status == "same"
+    return status in ("same", "subset", "overlap")
+
+
+def spells_acronym(acronym_norm, title):
+    """Whether an acronym is made of the initials of a title's words.
+
+    ``ISCAS`` spells "International Symposium on Circuits and Systems",
+    ``AJCAI`` "Australasian Joint Conference on Artificial Intelligence";
+    ``ARIN`` does not spell "International Conference on Artificial
+    Intelligence". Each distinctive word gives its initial; generic words
+    ("International", "Conference", "on", "and") may give theirs or not.
+
+    Parameters
+    ----------
+    acronym_norm
+        Normalized acronym.
+    title
+        Ranking-table title.
+
+    Returns
+    -------
+    A bool.
+    """
+    letters = re.sub(r"[^a-z]", "", (acronym_norm or "").lower())
+    text = re.sub(r"\([^)]*\)", " ", fold(title))
+    words = [word for word in re.split(r"[^a-z]+", text) if word]
+    if len(letters) < 2 or not words:
+        return False
+    optional = [word in GENERIC_WORDS or word in FILLER_WORDS for word in words]
+
+    @lru_cache(maxsize=None)
+    def fits(position, at):
+        if at == len(words):
+            return position == len(letters)
+        if position < len(letters) and words[at][0] == letters[position] and fits(position + 1, at + 1):
+            return True
+        return optional[at] and fits(position, at + 1)
+
+    return fits(0, 0)
+
+
 RANK_ORDER = ("A*", "A", "B", "C")
 
 
@@ -886,7 +1170,8 @@ def ranked_tier(names, rows, acronym_norm):
     """How well a group of editions is ranked under its acronym.
 
     A group is ranked when one of its names matches the title of a ranking
-    row with the same acronym (see :func:`same_series_name`). The tier is the
+    row with the same acronym (see :func:`same_title`), as the ranking join
+    asks. The tier is the
     rank in the newest ``latest`` table that gives a verdict, as
     ``rank_latest`` does.
 
@@ -905,7 +1190,7 @@ def ranked_tier(names, rows, acronym_norm):
     ``RANK_ORDER`` (``len(RANK_ORDER)`` for any other label).
     """
     matched = [(source, row) for source, row in rows
-               if any(same_series_name(name, row["title"], acronym_norm) for name in names if name)]
+               if any(same_title(name, row["title"], acronym_norm) for name in names if name)]
     if not matched:
         return None
     for source, row in matched:

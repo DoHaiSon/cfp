@@ -6,14 +6,11 @@ from pathlib import Path
 
 from rapidfuzz import fuzz
 
-from .dedupe import same_series_name
+from .dedupe import same_acronym, same_title, spells_acronym, title_agreement
 from .text import fold, normalize_acronym, slugify
 
 TITLE_MATCH = 92
 MARGIN = 3
-# A unique acronym match whose title has almost nothing in common with the
-# series name is not trusted. ICCA, for example, names several unrelated series.
-ACRONYM_SANITY = 60
 
 RANK_ALIASES = {
     "a*": "A*", "a": "A", "b": "B", "c": "C",
@@ -187,8 +184,88 @@ def load_tables(folder, sources):
     return tables
 
 
+def related_acronyms(left, right):
+    """Whether a series acronym and a table row's acronym may name one event.
+
+    They may when either is missing, when they spell the same letters
+    (``S&P`` and ``SP``), when they are the same once the words that
+    sources add are taken off (:func:`~pipeline.normalize.dedupe.same_acronym`:
+    ``IEEE/ACM CGO`` and ``CGO``), or when one starts or ends with the other
+    and that one has three letters or more (``ICSE-CHASE`` and ``CHASE``,
+    ``CORIA-TALN`` and ``CORIA``).
+
+    Parameters
+    ----------
+    left, right
+        Normalized acronyms.
+
+    Returns
+    -------
+    A bool.
+    """
+    if not left or not right or same_acronym(left, right):
+        return True
+    left, right = re.sub(r"[^A-Z0-9]", "", left.upper()), re.sub(r"[^A-Z0-9]", "", right.upper())
+    if left == right:
+        return True
+    short, long_ = sorted((left, right), key=len)
+    return len(short) >= 3 and (long_.startswith(short) or long_.endswith(short))
+
+
+def title_check(acronym_norm, name, row, strict=False):
+    """Whether a ranking row's title confirms the series it is joined to.
+
+    Parameters
+    ----------
+    acronym_norm
+        Normalized acronym of the series.
+    name
+        Full name of the series' edition.
+    row
+        Ranking-table row.
+    strict
+        True for a series that shares its acronym with another series (see
+        :func:`match_series`): a name or title with no distinctive words
+        then confirms nothing.
+
+    Returns
+    -------
+    A dict with ``ok``, ``status`` and ``score`` from
+    :func:`~pipeline.normalize.dedupe.title_agreement`. When the acronyms
+    agree (:func:`related_acronyms`), the title must hold the series' words
+    or the other way round, or each most of the other's; a name with no
+    distinctive words ("Interspeech") is taken on the acronym unless
+    ``strict``. When they do not agree, the row stands for the series only
+    when the series' acronym spells the row's title
+    (:func:`~pipeline.normalize.dedupe.spells_acronym`: ``ISCAS`` and
+    CORE 2008's ``CIRSYS`` "International Symposium on Circuits and
+    Systems") and the two hold the same distinctive words.
+    """
+    agreement = title_agreement(name, row["title"], acronym_norm)
+    status = agreement["status"]
+    if related_acronyms(acronym_norm, row["acronym_norm"]):
+        ok = status in ("same", "subset", "overlap") or (status == "acronym_only" and not strict)
+    else:
+        ok = status == "same" and spells_acronym(acronym_norm, row["title"])
+    return {"ok": ok, "status": status, "score": agreement["score"]}
+
+
+def _candidate(row, score, check=None):
+    found = {"title": row["title"], "acronym": row["acronym"], "rank": row["rank"], "score": score}
+    if check is not None:
+        found["agreement"] = check["status"]
+    return found
+
+
 def match_series(acronym_norm, name, rows, override=None, strict=False):
     """Find the ranking row of one series in one table.
+
+    A row is joined only when the acronym and the full title both agree
+    (:func:`title_check`). A row with the series' acronym whose title names
+    another event, such as CORE's ATC "International Conference on Advanced
+    and Trusted Computing" for the "International Conference on Advanced
+    Technologies for Communications", gives no rank; the result keeps it in
+    ``rejected`` so that the audit can list it.
 
     Parameters
     ----------
@@ -204,16 +281,18 @@ def match_series(acronym_norm, name, rows, override=None, strict=False):
         the rank directly.
     strict
         True for a series that shares its acronym with another series and
-        does not keep the plain acronym as its id: the acronym alone then
-        does not say which row is its own, so a lone row with that acronym
-        counts only when its title matches the name on distinctive words
-        (:func:`~pipeline.normalize.dedupe.same_series_name`).
+        does not keep the plain acronym as its id: a lone row with that
+        acronym then counts only when its title matches the name on
+        distinctive words, never on the acronym alone.
 
     Returns
     -------
     A dict with ``rank``, ``match`` (``exact_acronym``, ``fuzzy_title``,
     ``override``, ``ambiguous`` or ``none``), ``title`` of the matched row,
-    ``score`` and ``candidates`` (for the review queue).
+    ``score``, ``agreement`` (how the titles agree, see
+    :func:`~pipeline.normalize.dedupe.title_agreement`), ``candidates`` (for
+    the review queue) and ``rejected`` (rows with the acronym whose title
+    disagrees).
     """
     if override is not None:
         if override == "none" or override is False:
@@ -229,46 +308,63 @@ def match_series(acronym_norm, name, rows, override=None, strict=False):
                     continue
                 return {"rank": row["rank"], "match": "override", "title": row["title"], "score": None, "candidates": []}
     folded_name = fold(name)
-    same_acronym = [row for row in rows if acronym_norm and row["acronym_norm"] == acronym_norm]
-    if len(same_acronym) == 1:
-        row = same_acronym[0]
-        score = fuzz.token_set_ratio(folded_name, fold(row["title"])) if folded_name else 100
-        trusted = same_series_name(name, row["title"], acronym_norm) if strict else score >= ACRONYM_SANITY
-        if trusted:
-            return {"rank": row["rank"], "match": "exact_acronym", "title": row["title"], "score": score, "candidates": []}
-        return {"rank": None, "match": "ambiguous", "title": None, "score": score,
-                "candidates": [{"title": row["title"], "acronym": row["acronym"], "rank": row["rank"], "score": score}],
-                "reason": "the acronym matches but the titles are very different"}
-    pool = same_acronym if same_acronym else rows
-    if not folded_name:
-        if same_acronym:
+    same_acronym_rows = [row for row in rows if acronym_norm and row["acronym_norm"] == acronym_norm]
+    if same_acronym_rows:
+        checks = [(row, title_check(acronym_norm, name, row, strict)) for row in same_acronym_rows]
+        rejected = [_candidate(row, round(check["score"] * 100) if check["score"] is not None else None, check)
+                    for row, check in checks if not check["ok"]][:5]
+        agreeing = [(row, check) for row, check in checks if check["ok"]]
+        if not agreeing:
+            reason = ("the acronym matches but the title names another event" if folded_name
+                      else "several rows share the acronym and the edition has no name to compare")
+            if not folded_name and len(same_acronym_rows) > 1:
+                return {"rank": None, "match": "ambiguous", "title": None, "score": None,
+                        "candidates": [_candidate(row, None) for row in same_acronym_rows[:5]], "reason": reason}
+            return {"rank": None, "match": "none", "title": None, "score": rejected[0]["score"] if rejected else None,
+                    "candidates": [], "rejected": rejected, "reason": reason}
+        if len(agreeing) == 1:
+            row, check = agreeing[0]
+            score = fuzz.token_set_ratio(folded_name, fold(row["title"])) if folded_name else 100
+            match = "exact_acronym" if len(same_acronym_rows) == 1 else "fuzzy_title"
+            return {"rank": row["rank"], "match": match, "title": row["title"], "score": score,
+                    "agreement": check["status"], "candidates": [], "rejected": rejected}
+        if not folded_name:
             return {"rank": None, "match": "ambiguous", "title": None, "score": None,
-                    "candidates": [{"title": row["title"], "acronym": row["acronym"], "rank": row["rank"], "score": None}
-                                   for row in same_acronym[:5]],
+                    "candidates": [_candidate(row, None) for row, _ in agreeing[:5]],
                     "reason": "several rows share the acronym and the edition has no name to compare"}
+        # Among rows that share the acronym, a lenient score is enough.
+        scored = sorted(((fuzz.token_set_ratio(folded_name, fold(row["title"])), index, row, check)
+                         for index, (row, check) in enumerate(agreeing)), key=lambda item: (-item[0], item[1]))
+        if scored[0][0] < TITLE_MATCH or (len(scored) > 1 and scored[0][0] - scored[1][0] < MARGIN):
+            reason = ("several rows share the acronym and no title is close enough" if scored[0][0] < TITLE_MATCH
+                      else "two rows are almost equally close")
+            return {"rank": None, "match": "ambiguous", "title": None, "score": scored[0][0],
+                    "candidates": [_candidate(row, score, check) for score, _, row, check in scored[:5]],
+                    "reason": reason}
+        score, _, row, check = scored[0]
+        return {"rank": row["rank"], "match": "fuzzy_title", "title": row["title"], "score": score,
+                "agreement": check["status"], "candidates": [], "rejected": rejected}
+    if not folded_name:
         return {"rank": None, "match": "none", "title": None, "score": None, "candidates": []}
-    # When the acronym agrees, a lenient score is enough. Without it, extra
-    # words must count against a row, or a short generic title such as
-    # "International Conference on Artificial Intelligence" would match every
-    # longer name that contains it.
-    score_of = fuzz.token_set_ratio if same_acronym else fuzz.token_sort_ratio
-    scored = sorted(((score_of(folded_name, fold(row["title"])), index)
-                     for index, row in enumerate(pool)), reverse=True)
-    scored = [(score, pool[index]) for score, index in scored[:5]]
-    if not scored or scored[0][0] < TITLE_MATCH:
-        if same_acronym:
-            return {"rank": None, "match": "ambiguous", "title": None, "score": scored[0][0] if scored else None,
-                    "candidates": [{"title": row["title"], "acronym": row["acronym"], "rank": row["rank"], "score": score}
-                                   for score, row in scored],
-                    "reason": "several rows share the acronym and no title is close enough"}
-        return {"rank": None, "match": "none", "title": None, "score": scored[0][0] if scored else None, "candidates": []}
-    if len(scored) > 1 and scored[0][0] - scored[1][0] < MARGIN and scored[1][0] >= TITLE_MATCH:
-        return {"rank": None, "match": "ambiguous", "title": None, "score": scored[0][0],
-                "candidates": [{"title": row["title"], "acronym": row["acronym"], "rank": row["rank"], "score": score}
-                               for score, row in scored if score >= TITLE_MATCH],
+    # Without the acronym, extra words must count against a row, or a short
+    # generic title such as "International Conference on Artificial
+    # Intelligence" would match every longer name that contains it.
+    scored = sorted(((fuzz.token_sort_ratio(folded_name, fold(row["title"])), index)
+                     for index, row in enumerate(rows)), reverse=True)
+    scored = [(score, rows[index]) for score, index in scored[:5] if score >= TITLE_MATCH]
+    checked = [(score, row, title_check(acronym_norm, name, row, strict)) for score, row in scored]
+    passing = [(score, row, check) for score, row, check in checked if check["ok"]]
+    rejected = [_candidate(row, score, check) for score, row, check in checked if not check["ok"]]
+    if not passing:
+        return {"rank": None, "match": "none", "title": None, "score": scored[0][0] if scored else None,
+                "candidates": [], "rejected": rejected}
+    if len(passing) > 1 and passing[0][0] - passing[1][0] < MARGIN:
+        return {"rank": None, "match": "ambiguous", "title": None, "score": passing[0][0],
+                "candidates": [_candidate(row, score, check) for score, row, check in passing],
                 "reason": "two rows are almost equally close"}
-    best_score, best = scored[0]
-    return {"rank": best["rank"], "match": "fuzzy_title", "title": best["title"], "score": best_score, "candidates": []}
+    best_score, best, check = passing[0]
+    return {"rank": best["rank"], "match": "fuzzy_title", "title": best["title"], "score": best_score,
+            "agreement": check["status"], "candidates": [], "rejected": rejected}
 
 
 def rank_series(series_list, tables, sources, overrides):
