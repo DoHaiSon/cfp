@@ -13,8 +13,11 @@ test.describe("wide screen", () => {
     const footer = page.locator("footer.foot");
     await expect(footer).toBeVisible();
     await expect(footer.getByRole("link", { name: "Source code" })).toHaveAttribute("href", "https://github.com/DoHaiSon/cfp");
-    await expect(footer.getByRole("link", { name: "Made by Do Hai Son" })).toHaveAttribute("href", "https://dohaison.github.io/");
-    await expect(footer.getByRole("link", { name: "GeoNames" })).toBeVisible();
+    await expect(footer.getByRole("link", { name: "© 2026 Do Hai Son" })).toHaveAttribute("href", "https://dohaison.github.io/");
+    await expect(footer.getByRole("link", { name: "About" })).toHaveAttribute("href", /docs\/ABOUT\.md$/);
+    await expect(footer.getByRole("link", { name: "Disclaimer" })).toHaveAttribute("href", /DISCLAIMER\.md$/);
+    // The sources and licences moved to the About page.
+    await expect(footer.getByRole("link", { name: "GeoNames" })).toHaveCount(0);
     await expect(page.locator("#updated")).toHaveText(/^Updated /);
     const sizes = await page.evaluate(() => ({
       scroll: document.documentElement.scrollHeight,

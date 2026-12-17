@@ -4,13 +4,26 @@
  * at once and fills in the full record when it has loaded.
  */
 import { calendarItems } from "./calendar_items.js";
-import { googleLink, outlookLink } from "./calendar_links.js";
+import { subscribeLinks } from "./calendar_links.js";
 import { loadEdition } from "./data.js";
 import { countryKey, rankIn } from "./filters.js";
 import { buildIcs } from "./ics.js";
+import { isSafeSeriesId } from "./series_ics.js";
 import { countryName, t, typeLabels } from "./i18n.js";
 import { extraLabel, isWorkshop, milestoneType, milestonesOf, shortName, sourceName, statusOf, valueOf } from "./model.js";
 import { countdown, formatLocal, formatOriginal, formatRange, formatDay } from "./timefmt.js";
+
+/**
+ * Small glyphs for the calendar choices. Apple and Google Calendar are from
+ * Simple Icons (CC0 1.0). Outlook and the download arrow are plain shapes.
+ * They draw with ``currentColor``, so they read in dark and light.
+ */
+const CALENDAR_ICONS = {
+  apple: '<svg class="cal-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>',
+  google: '<svg class="cal-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z"/></svg>',
+  outlook: '<svg class="cal-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 5.5 14 3v18L2 18.5zm6 3.2c-1.9 0-3.2 1.5-3.2 3.4S6.1 15.4 8 15.4s3.2-1.5 3.2-3.3S9.9 8.7 8 8.7zm0 1.6c.9 0 1.5.8 1.5 1.8S8.9 13.8 8 13.8s-1.5-.8-1.5-1.7.6-1.8 1.5-1.8zM15.5 7H21a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-5.5v-2.2l2.6 1.7 3.4-2.3V10l-3.4 2.3-2.6-1.7z"/></svg>',
+  ics: '<svg class="cal-icon line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>',
+};
 
 /**
  * Make an element with a class and text.
@@ -364,53 +377,59 @@ export function createDetail(panel, context) {
 
   function addSection(edition) {
     const element = section(t("detail.add"));
-    element.append(make("p", "note", t("detail.add_hint")));
     const labels = typeLabels();
-    const choices = [];
-    if (edition.start) choices.push({ type: "conference", track: "main", checked: true });
+    // Every dated milestone of every track, plus the event days once.
+    const all = [];
+    if (edition.start) all.push({ type: "conference", track: "main" });
     for (const track of tracksOf(edition)) {
       for (const milestone of track.milestones) {
-        // The event days are offered once above, from the start and end.
         if (!milestone.at || milestone.status === "tbd" || milestoneType(milestone.type) === "conference") continue;
-        choices.push({ ...milestone, track: milestone.track || track.id, checked: milestoneType(milestone.type) === "submission" });
+        all.push({ ...milestone, track: milestone.track || track.id });
       }
     }
     const options = { labels, siteUrl: window.location.href, countryName, locale: "en" };
-    const list = make("div", "add-list");
-    for (const choice of choices) {
-      const [item] = calendarItems(edition, [choice], options);
-      if (!item) continue;
-      const row = make("div", "add-row");
-      const label = make("label", "check");
-      const box = make("input");
-      box.type = "checkbox";
-      box.checked = choice.checked;
-      box.addEventListener("change", () => {
-        choice.checked = box.checked;
-      });
-      const when = item.allDay ? formatRange(item.start, edition.end || item.start) : formatLocal(choice.at);
-      label.append(box, make("span", "", `${item.title.split(" · ").slice(1).join(" · ")} · ${when}`));
-      row.append(label);
-      const buttons = make("div", "button-row add-links");
-      buttons.append(
-        link(googleLink(item), t("detail.google"), "btn"),
-        link(outlookLink(item, "personal"), t("detail.outlook_personal"), "btn"),
-        link(outlookLink(item, "work"), t("detail.outlook_work"), "btn"),
-      );
-      row.append(buttons);
-      list.append(row);
+    const items = calendarItems(edition, all, options);
+    const name = shortName(edition);
+    const download = () => downloadText(buildIcs(items, { name }), `${edition.id}.ics`);
+    // The series calendar holds every date of this edition and follows
+    // later extensions, so one click adds them all.
+    const feed = isSafeSeriesId(edition.series_id)
+      ? subscribeLinks(new URL(`ics/${encodeURIComponent(edition.series_id)}.ics`, document.baseURI).href, name)
+      : null;
+    const list = make("div", "add-cal");
+    const choice = (key, href, onClick) => {
+      const label = t(`detail.cal_${key}`);
+      let control;
+      if (href) {
+        control = make("a", "btn add-choice");
+        control.href = href;
+        if (/^https:/i.test(href)) {
+          control.target = "_blank";
+          control.rel = "noopener noreferrer";
+        }
+      } else {
+        control = make("button", "btn add-choice");
+        control.type = "button";
+        control.addEventListener("click", onClick);
+      }
+      control.dataset.calendar = key;
+      control.innerHTML = CALENDAR_ICONS[key];
+      control.append(make("span", "", label));
+      list.append(control);
+    };
+    if (!items.length) {
+      element.append(make("p", "note", t("detail.no_info")));
+      return element;
     }
+    choice("apple", feed && feed.apple, download);
+    if (feed) {
+      choice("google", feed.google);
+      choice("outlook", feed.outlook);
+    }
+    choice("ics", null, download);
     element.append(list);
+    element.append(make("p", "note", t(feed ? "detail.add_hint" : "detail.add_hint_file", { count: items.length })));
     const actions = make("div", "button-row");
-    const ics = make("button", "btn primary", t("detail.ics"));
-    ics.type = "button";
-    ics.addEventListener("click", () => {
-      const items = calendarItems(edition, choices.filter((choice) => choice.checked), options);
-      if (!items.length) return;
-      downloadText(buildIcs(items, { name: shortName(edition) }), `${edition.id}.ics`);
-    });
-    actions.append(ics);
-    if (edition.series_id) actions.append(link(new URL(`ics/${encodeURIComponent(edition.series_id)}.ics`, document.baseURI).href, t("detail.ics_series"), "btn"));
     const copy = make("button", "btn", t("detail.copy_link"));
     copy.type = "button";
     copy.addEventListener("click", async () => {
@@ -447,20 +466,23 @@ export function createDetail(panel, context) {
 
   function ranksSection(edition) {
     const element = section(t("detail.ranks"));
-    if (!context.rankSources.length) {
-      element.append(make("p", "note", t("detail.no_info")));
+    // Only the tables that list this conference, in the order of the
+    // tables, so a new table shows here without code changes.
+    const listed = context.rankSources.length ? ranksOf(edition).filter((entry) => entry.rank) : [];
+    if (!listed.length) {
+      element.append(make("p", "note", t("detail.rank_none")));
       return element;
     }
     const grid = make("ul", "rank-grid");
     let fuzzy = false;
-    for (const { source, rank, match } of ranksOf(edition)) {
+    for (const { source, rank, match } of listed) {
       const label = source.label || source.id;
-      const tile = make("li", rank ? "rank-tile" : "rank-tile none");
+      const tile = make("li", "rank-tile");
       tile.append(make("span", "rank-src", label));
-      const value = make("span", "rank-val", rank || "–");
+      const value = make("span", "rank-val", rank);
       tile.append(value);
-      let note = rank ? "" : t("detail.rank_not_in");
-      if (rank && match && match !== "none" && match !== "ambiguous" && match !== "exact_acronym") {
+      let note = "";
+      if (match && match !== "none" && match !== "ambiguous" && match !== "exact_acronym") {
         note = t(`detail.rank_match.${match}`);
         if (match === "fuzzy_title") {
           fuzzy = true;
@@ -468,7 +490,7 @@ export function createDetail(panel, context) {
         }
       }
       if (note) tile.title = note;
-      tile.setAttribute("aria-label", `${label}: ${rank || "–"}${note ? `, ${note}` : ""}`);
+      tile.setAttribute("aria-label", `${label}: ${rank}${note ? `, ${note}` : ""}`);
       grid.append(tile);
     }
     element.append(grid);

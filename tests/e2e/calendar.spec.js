@@ -47,14 +47,33 @@ test("conferences show as bars beside the deadline events", async ({ page }) => 
 });
 
 test.describe("detail panel", () => {
-  test("the details list the rank of every loaded table", async ({ page }) => {
-    await openSite(page, `date=${SAMPLE_MONTH}`);
-    await visibleEvents(page).first().click();
+  test("the details list only the tables that rank the conference", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}&edition=icassp-2027`);
     const detail = page.locator("#detail");
     await expect(detail).toBeVisible();
+    // ICASSP is in ICORE 2026 (A*) and CORE 2023 (A), not in CORE 2021.
     const tiles = detail.locator(".rank-tile");
-    await expect(tiles).toHaveCount(3);
+    await expect(tiles).toHaveCount(2);
     await expect(tiles.first()).toContainText("ICORE 2026");
+    await expect(detail.locator(".rank-grid")).not.toContainText("CORE 2021");
+    await expect(detail.locator(".rank-val", { hasText: "–" })).toHaveCount(0);
+  });
+
+  test("add to calendar has four choices that add every date at once", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}&edition=icassp-2027`);
+    const detail = page.locator("#detail");
+    const choices = detail.locator(".add-choice");
+    await expect(choices).toHaveText(["Apple Calendar", "Google Calendar", "Outlook", "Download .ics"]);
+    await expect(choices.locator(".cal-icon")).toHaveCount(4);
+    await expect(detail.getByRole("link", { name: "Apple Calendar" })).toHaveAttribute("href", /^webcal:\/\/.*\/ics\/icassp\.ics$/);
+    await expect(detail.getByRole("link", { name: "Google Calendar" })).toHaveAttribute("href", /calendar\.google\.com\/calendar\/r\?cid=webcal/);
+    await expect(detail.getByRole("link", { name: "Outlook" })).toHaveAttribute("href", /outlook\.live\.com\/calendar\/0\/addfromweb\?url=/);
+    await expect(detail.getByText(/work or school/i)).toHaveCount(0);
+    await expect(detail.locator('input[type="checkbox"]')).toHaveCount(0);
+    const download = page.waitForEvent("download");
+    await detail.getByRole("button", { name: "Download .ics" }).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toBe("icassp-2027.ics");
   });
 
   test("clicking an event opens the details with a Deadlines section and add to calendar", async ({ page }) => {
