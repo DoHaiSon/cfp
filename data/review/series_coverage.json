@@ -101,22 +101,22 @@
    "total": 8
   },
   {
-   "between": 1,
+   "between": 2,
    "covered": 12,
    "field": "signal-processing",
    "label": "Signal processing",
-   "missing": 2,
-   "share": 0.867,
+   "missing": 1,
+   "share": 0.933,
    "stale": 0,
    "total": 15
   },
   {
-   "between": 2,
-   "covered": 2,
+   "between": 3,
+   "covered": 3,
    "field": "information-theory",
    "label": "Information theory",
-   "missing": 3,
-   "share": 0.571,
+   "missing": 1,
+   "share": 0.857,
    "stale": 0,
    "total": 7
   },
@@ -141,8 +141,8 @@
    "total": 10
   },
   {
-   "between": 1,
-   "covered": 6,
+   "between": 2,
+   "covered": 5,
    "field": "robotics",
    "label": "Robotics",
    "missing": 2,
@@ -865,6 +865,10 @@
    "address": "https://events.vtsociety.org/vtc{year}-spring/",
    "editions": [
     "vtc-2027",
+    "vtcfall-2025",
+    "vtcfall-2026",
+    "vtcspring-2025",
+    "vtcspring-2026",
     "vtcspring-2027"
    ],
    "field": "communications",
@@ -883,6 +887,8 @@
    "acronym": "PIMRC",
    "address": "https://www.comsoc.org/conferences-events/ieee-international-symposium-personal-indoor-and-mobile-radio-communications-{year}",
    "editions": [
+    "pimrc-2025",
+    "pimrc-2026",
     "pimrc-2027"
    ],
    "field": "communications",
@@ -900,6 +906,8 @@
    "acronym": "SPAWC",
    "address": "https://signalprocessingsociety.org/event-names/spawc",
    "editions": [
+    "spawc-2025",
+    "spawc-2026",
     "spawc-2027"
    ],
    "field": "signal-processing",
@@ -937,6 +945,8 @@
    "address": "https://www.comsoc.org/conferences-events/ieee-consumer-communications-and-networking-conference-{year}",
    "editions": [
     "ccnc-2021",
+    "ccnc-2025",
+    "ccnc-2026",
     "ccnc-2027"
    ],
    "field": "communications",
@@ -1154,14 +1164,17 @@
   {
    "acronym": "Asilomar",
    "address": "https://www.asilomarsscconf.org/",
-   "editions": [],
+   "editions": [
+    "asilomar-2025",
+    "asilomar-2026"
+   ],
    "field": "signal-processing",
    "kind": "conference",
    "name": "Asilomar Conference on Signals, Systems, and Computers",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
+   "status": "between",
    "upcoming": []
   },
   {
@@ -1185,6 +1198,8 @@
    "acronym": "MLSP",
    "address": "https://signalprocessingsociety.org/event-names/mlsp",
    "editions": [
+    "mlsp-2025",
+    "mlsp-2026",
     "mlsp-2027"
    ],
    "field": "signal-processing",
@@ -1219,6 +1234,7 @@
    "acronym": "CAMSAP",
    "address": "https://signalprocessingsociety.org/event-names/camsap",
    "editions": [
+    "camsap-2025",
     "camsap-2027"
    ],
    "field": "signal-processing",
@@ -1332,6 +1348,8 @@
    "acronym": "ITW",
    "address": "https://itsoc.org/page/ieee-information-theory-workshop",
    "editions": [
+    "itw-2025",
+    "itw-2026",
     "itw-2027"
    ],
    "field": "information-theory",
@@ -1348,28 +1366,36 @@
   {
    "acronym": "Allerton",
    "address": "https://allerton.csl.illinois.edu/",
-   "editions": [],
+   "editions": [
+    "allerton-2025",
+    "allerton-2026"
+   ],
    "field": "information-theory",
    "kind": "conference",
    "name": "Annual Allerton Conference on Communication, Control, and Computing",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
+   "status": "between",
    "upcoming": []
   },
   {
    "acronym": "CISS",
    "address": "https://www.ciss.jhu.edu",
-   "editions": [],
+   "editions": [
+    "ciss-2025",
+    "ciss-2027"
+   ],
    "field": "information-theory",
    "kind": "conference",
    "name": "Conference on Information Sciences and Systems",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "ciss-2027"
+   ]
   },
   {
    "acronym": "ISITA",
@@ -1654,18 +1680,17 @@
    "acronym": "Humanoids",
    "address": null,
    "editions": [
-    "humanoids-2026"
+    "humanoids-2026",
+    "humanoids-975a-2026"
    ],
    "field": "robotics",
    "kind": "conference",
    "name": "IEEE-RAS International Conference on Humanoid Robots",
-   "name_mismatch": true,
+   "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "covered",
-   "upcoming": [
-    "humanoids-2026"
-   ]
+   "status": "between",
+   "upcoming": []
   },
   {
    "acronym": "ISRR",
@@ -4716,5 +4741,5 @@
    ]
   }
  ],
- "share": 0.924
+ "share": 0.936
 }
