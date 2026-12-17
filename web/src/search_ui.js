@@ -264,9 +264,19 @@ export function createSearch(parts, options) {
     options.onChoose(row.edition, row.kind === "upcoming" ? row.day : "");
   }
 
+  // On a phone the sheet keeps to the part of the screen above the
+  // keyboard, so its list scrolls there and no row hides under the keys.
+  const viewport = window.visualViewport;
+  function fitSheet() {
+    if (!viewport || !body.classList.contains("searching")) return;
+    box.style.setProperty("--sheet-height", `${Math.round(viewport.height)}px`);
+  }
+  if (viewport) viewport.addEventListener("resize", fitSheet);
+
   function close() {
     clearTimeout(timer);
     setOpen(false);
+    box.style.removeProperty("--sheet-height");
     if (body.classList.contains("searching")) {
       body.classList.remove("searching");
       if (toggle) toggle.setAttribute("aria-expanded", "false");
@@ -357,6 +367,7 @@ export function createSearch(parts, options) {
     toggle.addEventListener("click", () => {
       body.classList.add("searching");
       toggle.setAttribute("aria-expanded", "true");
+      fitSheet();
       input.focus();
     });
   }

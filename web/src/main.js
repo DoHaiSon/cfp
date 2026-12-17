@@ -33,7 +33,7 @@ import { createSearch } from "./search_ui.js";
 import { applyTheme, nextTheme, storedTheme } from "./theme.js";
 import { formatDay } from "./timefmt.js";
 import { afterMotion, followWheel, slideOnChange, zoomView } from "./transitions.js";
-import { daysUntil, jumpTarget, upcomingDeadlines } from "./upcoming.js";
+import { daysUntil, searchTarget, upcomingDeadlines } from "./upcoming.js";
 import { decodeState, encodeState } from "./url_state.js";
 import { addYears, yearOf } from "./year_math.js";
 import { createYearView } from "./year_view.js";
@@ -577,9 +577,9 @@ async function start() {
    *     Day to show, or empty to use the edition's next date.
    */
   function showEdition(edition, day = "") {
-    const target = day || (jumpTarget(edition, new Date(), shownTypes(page.filters)) || {}).day;
+    const target = day || searchTarget(edition, new Date(), shownTypes(page.filters));
     if (!editionsById.has(edition.id)) editionsById.set(edition.id, edition);
-    if (target) pickDay(target);
+    if (target) goToDate(target);
     detail.open(edition.id, null);
   }
 

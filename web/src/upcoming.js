@@ -66,6 +66,31 @@ export function jumpTarget(edition, now = new Date(), types = []) {
 }
 
 /**
+ * The day to show when an edition is picked in the search: the first day
+ * of the event, else its next deadline, else its next date of any kind.
+ *
+ * Parameters
+ * ----------
+ * edition
+ *     Edition summary.
+ * now
+ *     The current moment.
+ * types
+ *     Milestone types drawn on the calendar, or empty for all.
+ *
+ * Returns
+ * -------
+ * Day as ``YYYY-MM-DD``, or an empty string when the edition has no date.
+ */
+export function searchTarget(edition, now = new Date(), types = []) {
+  if (!edition) return "";
+  if (edition.start) return edition.start;
+  const deadlines = types.length ? types.filter((type) => DEADLINE_TYPES.includes(type)) : DEADLINE_TYPES;
+  const next = jumpTarget(edition, now, deadlines.length ? deadlines : types);
+  return next ? next.day : "";
+}
+
+/**
  * What a search row says about the dates of an edition.
  *
  * Parameters
