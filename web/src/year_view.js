@@ -207,5 +207,5 @@ export function createYearView(container, options) {
 
   if (options.onSwipe) followSwipe(container, () => container.querySelector(".year-grid"), options.onSwipe, side);
 
-  return { render, focus, cell };
+  return { render, focus, cell, side };
 }

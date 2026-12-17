@@ -19,8 +19,8 @@
 
 /* Copy of the old page that leaves the screen while the new one comes in,
    and the pages beside the grid that ride along with a dragging finger. */
-.cfp-ghost,
-.cfp-side {
+.cfp-ghost.cfp-ghost,
+.cfp-side.cfp-side {
   position: absolute;
   margin: 0;
   pointer-events: none;

@@ -725,8 +725,30 @@ async function start() {
     pickDay(today);
   });
 
-  // The wheel or two fingers on a trackpad turn the page, down for the next.
-  followWheel($("main"), (direction) => move(direction === "next" ? 1 : -1));
+  // The wheel or two fingers on a trackpad pull the next page in, down
+  // for the next. The year coming in is drawn, a month is named.
+  followWheel($("main"), (direction) => move(direction === "next" ? 1 : -1), {
+    neighbour(step, box) {
+      const sign = step === "next" ? 1 : -1;
+      if (view() === "year") {
+        const grid = yearView.side(step);
+        if (!grid) return null;
+        const page = box.cloneNode(false);
+        page.removeAttribute("id");
+        page.removeAttribute("aria-label");
+        const legend = box.querySelector(":scope > .year-legend");
+        if (legend) page.append(legend.cloneNode(true));
+        page.append(grid);
+        return page;
+      }
+      const label = document.createElement("p");
+      label.className = "cfp-pull-label";
+      label.style.alignItems = sign > 0 ? "flex-start" : "flex-end";
+      label.style.padding = "24px 0";
+      label.textContent = formatDayWith(`${addMonths(shown, sign)}-01`, { month: "long", year: "numeric" });
+      return label;
+    },
+  });
 
   // Page Up and Page Down turn the page, and so do the arrows while no
   // control has the focus. A grid with the focus moves its own day.
