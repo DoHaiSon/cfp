@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-17T06:13:41Z",
+ "data_generated_at": "2026-12-17T06:57:44Z",
  "year": 2026,
  "editions": 2740,
  "errors": 0,
  "errors_hidden_or_flagged": 12,
- "warnings": 325,
+ "warnings": 323,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
@@ -26136,8 +26136,8 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 34,
-   "open": 34,
+   "count": 32,
+   "open": 32,
    "items": [
     {
      "id": "aiih-2027",
@@ -26180,11 +26180,6 @@
      "status": "unknown"
     },
     {
-     "id": "globalsouthai-2026",
-     "location": "Sydney, Australia and Paris, France",
-     "status": "ambiguous"
-    },
-    {
      "id": "hepconf-2026",
      "location": "Melbourne-Australia Online Conference",
      "status": "unknown"
@@ -26203,11 +26198,6 @@
      "id": "icicip-2027",
      "location": "Vientiane and Luang Prabang",
      "status": "unknown"
-    },
-    {
-     "id": "icvrv-2025",
-     "location": "Bogota, Colombia and Tianjin, China (Hybrid)",
-     "status": "ambiguous"
     },
     {
      "id": "igg-2027",

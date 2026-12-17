@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T06:13:41Z",
+  "generated_at": "2026-12-17T06:57:44Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -40,7 +40,7 @@
       "id": "73661ddeceda",
       "kind": "country_ambiguous",
       "location": "London",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ecss-2027\n  country:   # CA, GB\n  city: London",
       "refs": [
         "wikicfp:203086"
@@ -56,7 +56,7 @@
       "id": "6098afb18ae6",
       "kind": "country_ambiguous",
       "location": "London",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: egen-2027\n  country:   # CA, GB\n  city: London",
       "refs": [
         "wikicfp:203087"
@@ -66,22 +66,6 @@
         "GB"
       ],
       "summary": "egen-2027: country ambiguous for \"London\" (London exists in several countries)"
-    },
-    {
-      "edition_id": "globalsouthai-2026",
-      "id": "212b5b451855",
-      "kind": "country_ambiguous",
-      "location": "Sydney, Australia and Paris, France",
-      "new": false,
-      "override_yaml": "- edition: globalsouthai-2026\n  country:   # AU, FR\n  city: Sydney",
-      "refs": [
-        "openreview:NeurIPS.cc/2026/Workshop/GlobalSouthAI"
-      ],
-      "suggestions": [
-        "AU",
-        "FR"
-      ],
-      "summary": "globalsouthai-2026: country ambiguous for \"Sydney, Australia and Paris, France\" (the location names more than one country)"
     },
     {
       "edition_id": "icdar-2027",
@@ -100,22 +84,6 @@
         "MY"
       ],
       "summary": "icdar-2027: country ambiguous for \"Shivakumara Palaiahnakote, UK\" (the location names more than one country)"
-    },
-    {
-      "edition_id": "icvrv-2025",
-      "id": "2679f5e1582d",
-      "kind": "country_ambiguous",
-      "location": "Bogota, Colombia and Tianjin, China (Hybrid)",
-      "new": false,
-      "override_yaml": "- edition: icvrv-2025\n  country:   # CN, CO\n  city: Bogota",
-      "refs": [
-        "ccfddl:icvrv25"
-      ],
-      "suggestions": [
-        "CN",
-        "CO"
-      ],
-      "summary": "icvrv-2025: country ambiguous for \"Bogota, Colombia and Tianjin, China (Hybrid)\" (the location names more than one country)"
     },
     {
       "edition_id": "kse-2026",
@@ -495,7 +463,7 @@
       "id": "2afacd50cf42",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: callforpapers-2026\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:203291"
@@ -534,7 +502,7 @@
       "id": "56ed4a5b20c0",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cfg-2027\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:190819"
@@ -573,7 +541,7 @@
       "id": "398c35772928",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: coin-2026\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:191411"
@@ -612,7 +580,7 @@
       "id": "296a05aca2bf",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: darkness-2027\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:203984"
@@ -691,7 +659,7 @@
       "id": "8d4a17b9d262",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ecophilosophy-2027\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:204843"
@@ -836,7 +804,7 @@
       "id": "242d20ecd4cf",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: glcspililj-2025\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:189650"
@@ -849,7 +817,7 @@
       "id": "a0935b6e800b",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: handbookoftransecology-2027\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:203341"
@@ -862,7 +830,7 @@
       "id": "c98c64e1ad8a",
       "kind": "country_unknown",
       "location": "Melbourne-Australia Online Conference",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: hepconf-2026\n  country:   # ?\n  city: Melbourne-Australia Online Conference",
       "refs": [
         "wikicfp:202606"
@@ -1440,7 +1408,7 @@
       "id": "6ca76c959afc",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ijmit-2026\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:199893"
@@ -1731,7 +1699,7 @@
       "id": "c92bdebce8bc",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jbem-2027\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:204479"
@@ -1757,7 +1725,7 @@
       "id": "a699fdb1e513",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jci-2026\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:192088"
@@ -1813,7 +1781,7 @@
       "id": "ef2ce79dac15",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jlsacfp-2026\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:192861"
@@ -1826,7 +1794,7 @@
       "id": "d2b5f1a0ad3e",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jlsacfpmarch-2027\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:202983"
@@ -1839,7 +1807,7 @@
       "id": "8f9549aa0400",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jlsaspecialissue-2027\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:202843"
@@ -1985,7 +1953,7 @@
       "id": "9b3acc105692",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: multipolarity-2025\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:186243"
@@ -2011,7 +1979,7 @@
       "id": "e5807c3903ba",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: niccolomachiavelliandspain-2025\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:187871"
@@ -2024,7 +1992,7 @@
       "id": "3069e7d8fbd8",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: nicolasmaquiaveloyespana-2025\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:187870"
@@ -2037,7 +2005,7 @@
       "id": "d16c6c8368f7",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: phiaianthologyii-2027\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:203714",
@@ -2051,7 +2019,7 @@
       "id": "fdd8942db6c8",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: philosophicalcounselor-2027\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:204844"
@@ -2103,7 +2071,7 @@
       "id": "dfdac116827a",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: postcovid-2027\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:204842"
@@ -2222,7 +2190,7 @@
       "id": "a5e07882295f",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: shift-2026\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:190949"
@@ -2331,7 +2299,7 @@
       "id": "f677f6ed0881",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: transecology-2026\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:203512",
@@ -2345,7 +2313,7 @@
       "id": "4ebcad003b5a",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: transgenderecology-2026\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:203682",
@@ -2370,7 +2338,7 @@
       "id": "facb5b7fc3e2",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: vibjha-2026\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:192887"
@@ -2437,7 +2405,7 @@
       "id": "ce5079c66de6",
       "kind": "country_unknown",
       "location": "University of Sheffield",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: womenincircus-2026\n  country:   # GB\n  city: University of Sheffield",
       "refs": [
         "wikicfp:192639"
@@ -2508,7 +2476,7 @@
       "edition_id": "depling-2023",
       "id": "f34dce7af950",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: depling-2023\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "wikicfp:169901"
@@ -2529,7 +2497,7 @@
       "edition_id": "jlsaspecialissue-2026",
       "id": "e95dcf855222",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jlsaspecialissue-2026\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "wikicfp:195455"
@@ -2550,7 +2518,7 @@
       "edition_id": "niccolomachiavelliandspain-2025",
       "id": "f7dee565636a",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: niccolomachiavelliandspain-2025\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "wikicfp:187871"
@@ -2571,7 +2539,7 @@
       "edition_id": "nicolasmaquiaveloyespana-2025",
       "id": "08b1f73d5146",
       "kind": "event_dates_dropped",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: nicolasmaquiaveloyespana-2025\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
         "wikicfp:187870"
@@ -2835,7 +2803,7 @@
         "International Conference on Business Process Management",
         "25th International Conference on Business Management"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:bpm-2027, wikicfp:204535]\n# or, when they are different events:\n- different: [official:bpm-2027, wikicfp:204535]",
       "refs": [
         "official:bpm-2027",
@@ -3779,7 +3747,7 @@
         "25th International Conference on Digital Marketing and Technology",
         "25th International Conference on Business Management"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icdmt-2027, wikicfp:204535]\n# or, when they are different events:\n- different: [official:icdmt-2027, wikicfp:204535]",
       "refs": [
         "official:icdmt-2027",
@@ -3795,7 +3763,7 @@
         "25th International Conference on Digital Marketing and Technology",
         "25th International Conference on African Economics and Development"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icdmt-2027, wikicfp:204670]\n# or, when they are different events:\n- different: [official:icdmt-2027, wikicfp:204670]",
       "refs": [
         "official:icdmt-2027",
@@ -3811,7 +3779,7 @@
         "25th International Conference on Digital Marketing and Technology",
         "25th International Conference on African Business and Technology"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icdmt-2027, wikicfp:204520]\n# or, when they are different events:\n- different: [official:icdmt-2027, wikicfp:204520]",
       "refs": [
         "official:icdmt-2027",
@@ -3827,7 +3795,7 @@
         "International Conference of Education, Research and Innovation",
         "EDULEARN27 (19th annual International Conference on Education and New Learning Technologies)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iceri-2027, wikicfp:204524]\n# or, when they are different events:\n- different: [official:iceri-2027, wikicfp:204524]",
       "refs": [
         "official:iceri-2027",
@@ -3843,7 +3811,7 @@
         "8th International Conference on Artificial Intelligence Research",
         "22nd European Conference on Innovation and Entrepreneurship"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iciar-2027, wikicfp:204071]\n# or, when they are different events:\n- different: [official:iciar-2027, wikicfp:204071]",
       "refs": [
         "official:iciar-2027",
@@ -4275,7 +4243,7 @@
         "International Technology, Education and Development Conference",
         "EDULEARN27 (19th annual International Conference on Education and New Learning Technologies)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:inted-2027, wikicfp:204524]\n# or, when they are different events:\n- different: [official:inted-2027, wikicfp:204524]",
       "refs": [
         "official:inted-2027",
@@ -4307,7 +4275,7 @@
         "International Semantic Web Conference",
         "8th International Conference on Semantic & Natural Language Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:iswc27, wikicfp:192674]\n# or, when they are different events:\n- different: [ccfddl:iswc27, wikicfp:192674]",
       "refs": [
         "ccfddl:iswc27",
@@ -4323,7 +4291,7 @@
         "International Semantic Web Conference",
         "8th International Conference on Semantic & Natural Language Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:iswc-2027, wikicfp:192674]\n# or, when they are different events:\n- different: [official:iswc-2027, wikicfp:192674]",
       "refs": [
         "official:iswc-2027",
@@ -6485,7 +6453,7 @@
       "id": "5476c8530c1d",
       "kind": "source_topic_unmapped",
       "label": "COMPUTATIONAL THINKING",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"COMPUTATIONAL THINKING\": []",
       "summary": "Source topic \"COMPUTATIONAL THINKING\" has no mapping (1 editions)"
     },
@@ -6496,7 +6464,7 @@
       "id": "37e6ab7cab31",
       "kind": "source_topic_unmapped",
       "label": "DEMOCRACY",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"DEMOCRACY\": []",
       "summary": "Source topic \"DEMOCRACY\" has no mapping (1 editions)"
     },
@@ -6529,7 +6497,7 @@
       "id": "e13a96d6bca6",
       "kind": "source_topic_unmapped",
       "label": "LEGISLATION",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"LEGISLATION\": []",
       "summary": "Source topic \"LEGISLATION\" has no mapping (1 editions)"
     },
@@ -6595,7 +6563,7 @@
       "id": "e99bf5281efd",
       "kind": "source_topic_unmapped",
       "label": "SOCIAL PSYCHOLOGY",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"SOCIAL PSYCHOLOGY\": []",
       "summary": "Source topic \"SOCIAL PSYCHOLOGY\" has no mapping (1 editions)"
     },
@@ -6663,7 +6631,7 @@
       "id": "8586bbc81b80",
       "kind": "source_topic_unmapped",
       "label": "african economics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"african economics\": []",
       "summary": "Source topic \"african economics\" has no mapping (1 editions)"
     },
@@ -6674,7 +6642,7 @@
       "id": "b028f18196e6",
       "kind": "source_topic_unmapped",
       "label": "african studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"african studies\": []",
       "summary": "Source topic \"african studies\" has no mapping (1 editions)"
     },
@@ -6685,7 +6653,7 @@
       "id": "396940b7e763",
       "kind": "source_topic_unmapped",
       "label": "ageing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ageing\": []",
       "summary": "Source topic \"ageing\" has no mapping (1 editions)"
     },
@@ -6719,7 +6687,7 @@
       "id": "015b19f11c3c",
       "kind": "source_topic_unmapped",
       "label": "ai agents",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ai agents\": []",
       "summary": "Source topic \"ai agents\" has no mapping (1 editions)"
     },
@@ -6754,7 +6722,7 @@
       "id": "3c63414fa782",
       "kind": "source_topic_unmapped",
       "label": "ai ethics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ai ethics\": []",
       "summary": "Source topic \"ai ethics\" has no mapping (3 editions)"
     },
@@ -6821,7 +6789,7 @@
       "id": "76d1654a730b",
       "kind": "source_topic_unmapped",
       "label": "america",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"america\": []",
       "summary": "Source topic \"america\" has no mapping (1 editions)"
     },
@@ -6861,7 +6829,7 @@
       "id": "6d5dd0ee36ac",
       "kind": "source_topic_unmapped",
       "label": "anthropology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"anthropology\": []",
       "summary": "Source topic \"anthropology\" has no mapping (8 editions)"
     },
@@ -6872,7 +6840,7 @@
       "id": "1e42ea9cd755",
       "kind": "source_topic_unmapped",
       "label": "anthroponymy",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"anthroponymy\": []",
       "summary": "Source topic \"anthroponymy\" has no mapping (1 editions)"
     },
@@ -6911,7 +6879,7 @@
       "id": "1b1bd4b30b4a",
       "kind": "source_topic_unmapped",
       "label": "applied psychology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"applied psychology\": []",
       "summary": "Source topic \"applied psychology\" has no mapping (1 editions)"
     },
@@ -6935,7 +6903,7 @@
       "id": "964d32cbd5ed",
       "kind": "source_topic_unmapped",
       "label": "archaeology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"archaeology\": []",
       "summary": "Source topic \"archaeology\" has no mapping (3 editions)"
     },
@@ -6969,7 +6937,7 @@
       "id": "73f3ec405288",
       "kind": "source_topic_unmapped",
       "label": "art history",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"art history\": []",
       "summary": "Source topic \"art history\" has no mapping (1 editions)"
     },
@@ -7030,7 +6998,7 @@
       "id": "dcebde034924",
       "kind": "source_topic_unmapped",
       "label": "artificial intelligene",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"artificial intelligene\": []",
       "summary": "Source topic \"artificial intelligene\" has no mapping (1 editions)"
     },
@@ -7074,7 +7042,7 @@
       "id": "4335d17c8c8d",
       "kind": "source_topic_unmapped",
       "label": "arts & humanities",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"arts & humanities\": []",
       "summary": "Source topic \"arts & humanities\" has no mapping (1 editions)"
     },
@@ -7109,7 +7077,7 @@
       "id": "f5c8e88757b1",
       "kind": "source_topic_unmapped",
       "label": "arts-based research",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"arts-based research\": []",
       "summary": "Source topic \"arts-based research\" has no mapping (1 editions)"
     },
@@ -7120,7 +7088,7 @@
       "id": "a906a2a1b0a9",
       "kind": "source_topic_unmapped",
       "label": "astrology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"astrology\": []",
       "summary": "Source topic \"astrology\" has no mapping (1 editions)"
     },
@@ -7284,7 +7252,7 @@
       "id": "b09d4fd18c7f",
       "kind": "source_topic_unmapped",
       "label": "banking",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"banking\": []",
       "summary": "Source topic \"banking\" has no mapping (2 editions)"
     },
@@ -7295,7 +7263,7 @@
       "id": "0768ec3e33dd",
       "kind": "source_topic_unmapped",
       "label": "behavioral addictions",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"behavioral addictions\": []",
       "summary": "Source topic \"behavioral addictions\" has no mapping (1 editions)"
     },
@@ -7318,7 +7286,7 @@
       "id": "c29e33944caf",
       "kind": "source_topic_unmapped",
       "label": "biology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"biology\": []",
       "summary": "Source topic \"biology\" has no mapping (2 editions)"
     },
@@ -7386,7 +7354,7 @@
       "id": "c8f98f494950",
       "kind": "source_topic_unmapped",
       "label": "biostatistics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"biostatistics\": []",
       "summary": "Source topic \"biostatistics\" has no mapping (1 editions)"
     },
@@ -7413,7 +7381,7 @@
       "id": "93221a2036bf",
       "kind": "source_topic_unmapped",
       "label": "business ethics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"business ethics\": []",
       "summary": "Source topic \"business ethics\" has no mapping (1 editions)"
     },
@@ -7425,7 +7393,7 @@
       "id": "01d40454deff",
       "kind": "source_topic_unmapped",
       "label": "business management",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"business management\": []",
       "summary": "Source topic \"business management\" has no mapping (2 editions)"
     },
@@ -7458,7 +7426,7 @@
       "id": "669899f0d316",
       "kind": "source_topic_unmapped",
       "label": "business studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"business studies\": []",
       "summary": "Source topic \"business studies\" has no mapping (1 editions)"
     },
@@ -7505,7 +7473,7 @@
       "id": "4b9edc2193f7",
       "kind": "source_topic_unmapped",
       "label": "caribbean studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"caribbean studies\": []",
       "summary": "Source topic \"caribbean studies\" has no mapping (1 editions)"
     },
@@ -7516,7 +7484,7 @@
       "id": "430742e34662",
       "kind": "source_topic_unmapped",
       "label": "causal inference",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"causal inference\": []",
       "summary": "Source topic \"causal inference\" has no mapping (1 editions)"
     },
@@ -7574,7 +7542,7 @@
       "id": "1065c6b87f1b",
       "kind": "source_topic_unmapped",
       "label": "clinical psychology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"clinical psychology\": []",
       "summary": "Source topic \"clinical psychology\" has no mapping (1 editions)"
     },
@@ -7950,7 +7918,7 @@
       "id": "78972f7f9fe7",
       "kind": "source_topic_unmapped",
       "label": "computer technology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computer technology\": []",
       "summary": "Source topic \"computer technology\" has no mapping (1 editions)"
     },
@@ -8033,7 +8001,7 @@
       "id": "6ff6742f9550",
       "kind": "source_topic_unmapped",
       "label": "constitution",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"constitution\": []",
       "summary": "Source topic \"constitution\" has no mapping (1 editions)"
     },
@@ -8090,7 +8058,7 @@
       "id": "d5aac58f8138",
       "kind": "source_topic_unmapped",
       "label": "corporate governance",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"corporate governance\": []",
       "summary": "Source topic \"corporate governance\" has no mapping (1 editions)"
     },
@@ -8101,7 +8069,7 @@
       "id": "183dd787b10c",
       "kind": "source_topic_unmapped",
       "label": "corporate purpose",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"corporate purpose\": []",
       "summary": "Source topic \"corporate purpose\" has no mapping (1 editions)"
     },
@@ -8112,7 +8080,7 @@
       "id": "06174f74093d",
       "kind": "source_topic_unmapped",
       "label": "creative arts",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"creative arts\": []",
       "summary": "Source topic \"creative arts\" has no mapping (1 editions)"
     },
@@ -8127,7 +8095,7 @@
       "id": "8d51a1a335a7",
       "kind": "source_topic_unmapped",
       "label": "creativity",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"creativity\": []",
       "summary": "Source topic \"creativity\" has no mapping (5 editions)"
     },
@@ -8149,7 +8117,7 @@
       "id": "b1d355298189",
       "kind": "source_topic_unmapped",
       "label": "criticism and theory",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"criticism and theory\": []",
       "summary": "Source topic \"criticism and theory\" has no mapping (1 editions)"
     },
@@ -8224,7 +8192,7 @@
       "id": "3854cdfe6423",
       "kind": "source_topic_unmapped",
       "label": "cuture studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cuture studies\": []",
       "summary": "Source topic \"cuture studies\" has no mapping (1 editions)"
     },
@@ -8463,7 +8431,7 @@
       "id": "1fbba1ec8c0a",
       "kind": "source_topic_unmapped",
       "label": "decision support",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"decision support\": []",
       "summary": "Source topic \"decision support\" has no mapping (1 editions)"
     },
@@ -8523,7 +8491,7 @@
       "id": "ba6d4b3a6e7e",
       "kind": "source_topic_unmapped",
       "label": "development studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"development studies\": []",
       "summary": "Source topic \"development studies\" has no mapping (1 editions)"
     },
@@ -8534,7 +8502,7 @@
       "id": "46b47248f239",
       "kind": "source_topic_unmapped",
       "label": "development",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"development\": []",
       "summary": "Source topic \"development\" has no mapping (1 editions)"
     },
@@ -8546,7 +8514,7 @@
       "id": "da085db580fb",
       "kind": "source_topic_unmapped",
       "label": "dialect",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"dialect\": []",
       "summary": "Source topic \"dialect\" has no mapping (2 editions)"
     },
@@ -8568,7 +8536,7 @@
       "id": "0c6747f75165",
       "kind": "source_topic_unmapped",
       "label": "digital competences",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"digital competences\": []",
       "summary": "Source topic \"digital competences\" has no mapping (1 editions)"
     },
@@ -8670,7 +8638,7 @@
       "id": "6d00ac31ae6a",
       "kind": "source_topic_unmapped",
       "label": "digital transformation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"digital transformation\": []",
       "summary": "Source topic \"digital transformation\" has no mapping (1 editions)"
     },
@@ -8821,7 +8789,7 @@
       "id": "b59d93b00dca",
       "kind": "source_topic_unmapped",
       "label": "ecocriticism",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ecocriticism\": []",
       "summary": "Source topic \"ecocriticism\" has no mapping (1 editions)"
     },
@@ -8834,7 +8802,7 @@
       "id": "e131e8512e06",
       "kind": "source_topic_unmapped",
       "label": "ecology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ecology\": []",
       "summary": "Source topic \"ecology\" has no mapping (3 editions)"
     },
@@ -8845,7 +8813,7 @@
       "id": "5d1b9d03c7ab",
       "kind": "source_topic_unmapped",
       "label": "economic development",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"economic development\": []",
       "summary": "Source topic \"economic development\" has no mapping (1 editions)"
     },
@@ -8883,7 +8851,7 @@
       "id": "cd240ac29e60",
       "kind": "source_topic_unmapped",
       "label": "educational psychology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"educational psychology\": []",
       "summary": "Source topic \"educational psychology\" has no mapping (1 editions)"
     },
@@ -8895,7 +8863,7 @@
       "id": "fd61ef89c063",
       "kind": "source_topic_unmapped",
       "label": "educational sciences",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"educational sciences\": []",
       "summary": "Source topic \"educational sciences\" has no mapping (2 editions)"
     },
@@ -8906,7 +8874,7 @@
       "id": "3e1c51af36a8",
       "kind": "source_topic_unmapped",
       "label": "educational structures",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"educational structures\": []",
       "summary": "Source topic \"educational structures\" has no mapping (1 editions)"
     },
@@ -8917,7 +8885,7 @@
       "id": "c09678f250b3",
       "kind": "source_topic_unmapped",
       "label": "elections",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"elections\": []",
       "summary": "Source topic \"elections\" has no mapping (1 editions)"
     },
@@ -9096,7 +9064,7 @@
       "id": "659a1928489a",
       "kind": "source_topic_unmapped",
       "label": "energy security",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"energy security\": []",
       "summary": "Source topic \"energy security\" has no mapping (1 editions)"
     },
@@ -9173,7 +9141,7 @@
       "id": "58f8d07ff8b0",
       "kind": "source_topic_unmapped",
       "label": "entrepreneurship",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"entrepreneurship\": []",
       "summary": "Source topic \"entrepreneurship\" has no mapping (3 editions)"
     },
@@ -9189,7 +9157,7 @@
       "id": "a3898ff9dde5",
       "kind": "source_topic_unmapped",
       "label": "environment",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"environment\": []",
       "summary": "Source topic \"environment\" has no mapping (6 editions)"
     },
@@ -9201,7 +9169,7 @@
       "id": "9b2784083caa",
       "kind": "source_topic_unmapped",
       "label": "environmental studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"environmental studies\": []",
       "summary": "Source topic \"environmental studies\" has no mapping (2 editions)"
     },
@@ -9224,7 +9192,7 @@
       "id": "eab8520a814a",
       "kind": "source_topic_unmapped",
       "label": "ethnicity",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ethnicity\": []",
       "summary": "Source topic \"ethnicity\" has no mapping (1 editions)"
     },
@@ -9269,7 +9237,7 @@
       "id": "8e80db28e1b8",
       "kind": "source_topic_unmapped",
       "label": "fantasy",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"fantasy\": []",
       "summary": "Source topic \"fantasy\" has no mapping (1 editions)"
     },
@@ -9319,7 +9287,7 @@
       "id": "13e295b30bbb",
       "kind": "source_topic_unmapped",
       "label": "film studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"film studies\": []",
       "summary": "Source topic \"film studies\" has no mapping (3 editions)"
     },
@@ -9334,7 +9302,7 @@
       "id": "3c2292d44cc5",
       "kind": "source_topic_unmapped",
       "label": "finance",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"finance\": []",
       "summary": "Source topic \"finance\" has no mapping (5 editions)"
     },
@@ -9345,7 +9313,7 @@
       "id": "7f0040e70299",
       "kind": "source_topic_unmapped",
       "label": "folklore",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"folklore\": []",
       "summary": "Source topic \"folklore\" has no mapping (1 editions)"
     },
@@ -9437,7 +9405,7 @@
       "id": "b9c541f75bbf",
       "kind": "source_topic_unmapped",
       "label": "game studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"game studies\": []",
       "summary": "Source topic \"game studies\" has no mapping (1 editions)"
     },
@@ -9472,7 +9440,7 @@
       "id": "2e9c3edb4dfb",
       "kind": "source_topic_unmapped",
       "label": "gender studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"gender studies\": []",
       "summary": "Source topic \"gender studies\" has no mapping (2 editions)"
     },
@@ -9497,7 +9465,7 @@
       "id": "420adb0bddb7",
       "kind": "source_topic_unmapped",
       "label": "geography",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"geography\": []",
       "summary": "Source topic \"geography\" has no mapping (1 editions)"
     },
@@ -9508,7 +9476,7 @@
       "id": "8539a902af49",
       "kind": "source_topic_unmapped",
       "label": "geopolitics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"geopolitics\": []",
       "summary": "Source topic \"geopolitics\" has no mapping (1 editions)"
     },
@@ -9519,7 +9487,7 @@
       "id": "243c8e6ba1a3",
       "kind": "source_topic_unmapped",
       "label": "gerontology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"gerontology\": []",
       "summary": "Source topic \"gerontology\" has no mapping (1 editions)"
     },
@@ -9530,7 +9498,7 @@
       "id": "f5c79233eee5",
       "kind": "source_topic_unmapped",
       "label": "global governance",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"global governance\": []",
       "summary": "Source topic \"global governance\" has no mapping (1 editions)"
     },
@@ -9655,7 +9623,7 @@
       "id": "15f341769ecc",
       "kind": "source_topic_unmapped",
       "label": "heritage",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"heritage\": []",
       "summary": "Source topic \"heritage\" has no mapping (1 editions)"
     },
@@ -9734,7 +9702,7 @@
       "id": "1f45817d0955",
       "kind": "source_topic_unmapped",
       "label": "history",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"history\": []",
       "summary": "Source topic \"history\" has no mapping (21 editions)"
     },
@@ -9772,7 +9740,7 @@
       "id": "677632fa84cb",
       "kind": "source_topic_unmapped",
       "label": "humanities & cultural studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"humanities & cultural studies\": []",
       "summary": "Source topic \"humanities & cultural studies\" has no mapping (1 editions)"
     },
@@ -9783,7 +9751,7 @@
       "id": "582c622846d6",
       "kind": "source_topic_unmapped",
       "label": "humanities and arts",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"humanities and arts\": []",
       "summary": "Source topic \"humanities and arts\" has no mapping (1 editions)"
     },
@@ -9827,7 +9795,7 @@
       "id": "364c5d08efcf",
       "kind": "source_topic_unmapped",
       "label": "idioms",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"idioms\": []",
       "summary": "Source topic \"idioms\" has no mapping (1 editions)"
     },
@@ -10110,7 +10078,7 @@
       "id": "9616e645e80a",
       "kind": "source_topic_unmapped",
       "label": "innovation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"innovation\": []",
       "summary": "Source topic \"innovation\" has no mapping (1 editions)"
     },
@@ -10284,7 +10252,7 @@
       "id": "85a7998bc675",
       "kind": "source_topic_unmapped",
       "label": "international development",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"international development\": []",
       "summary": "Source topic \"international development\" has no mapping (1 editions)"
     },
@@ -10295,7 +10263,7 @@
       "id": "e4e5485642b7",
       "kind": "source_topic_unmapped",
       "label": "international law",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"international law\": []",
       "summary": "Source topic \"international law\" has no mapping (1 editions)"
     },
@@ -10306,7 +10274,7 @@
       "id": "3628d491f489",
       "kind": "source_topic_unmapped",
       "label": "international legal order",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"international legal order\": []",
       "summary": "Source topic \"international legal order\" has no mapping (1 editions)"
     },
@@ -10324,7 +10292,7 @@
       "id": "7f64f576e079",
       "kind": "source_topic_unmapped",
       "label": "international relations",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"international relations\": []",
       "summary": "Source topic \"international relations\" has no mapping (8 editions)"
     },
@@ -10370,7 +10338,7 @@
       "id": "1e280fd987b3",
       "kind": "source_topic_unmapped",
       "label": "justice",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"justice\": []",
       "summary": "Source topic \"justice\" has no mapping (1 editions)"
     },
@@ -10453,7 +10421,7 @@
       "id": "4d8e156091d5",
       "kind": "source_topic_unmapped",
       "label": "labor studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"labor studies\": []",
       "summary": "Source topic \"labor studies\" has no mapping (1 editions)"
     },
@@ -10464,7 +10432,7 @@
       "id": "e7f6c84bf43c",
       "kind": "source_topic_unmapped",
       "label": "language & culture",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"language & culture\": []",
       "summary": "Source topic \"language & culture\" has no mapping (1 editions)"
     },
@@ -10475,7 +10443,7 @@
       "id": "d0b1c5a51f01",
       "kind": "source_topic_unmapped",
       "label": "language & psychology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"language & psychology\": []",
       "summary": "Source topic \"language & psychology\" has no mapping (1 editions)"
     },
@@ -10513,7 +10481,7 @@
       "id": "e6c9a6a49c22",
       "kind": "source_topic_unmapped",
       "label": "languages",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"languages\": []",
       "summary": "Source topic \"languages\" has no mapping (2 editions)"
     },
@@ -10559,7 +10527,7 @@
       "id": "a3e70ccab2a8",
       "kind": "source_topic_unmapped",
       "label": "law and society",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"law and society\": []",
       "summary": "Source topic \"law and society\" has no mapping (1 editions)"
     },
@@ -10570,7 +10538,7 @@
       "id": "7925b5c07643",
       "kind": "source_topic_unmapped",
       "label": "laws",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"laws\": []",
       "summary": "Source topic \"laws\" has no mapping (1 editions)"
     },
@@ -10581,7 +10549,7 @@
       "id": "19599dcfb07e",
       "kind": "source_topic_unmapped",
       "label": "leadership",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"leadership\": []",
       "summary": "Source topic \"leadership\" has no mapping (1 editions)"
     },
@@ -10621,7 +10589,7 @@
       "id": "f8330661b08b",
       "kind": "source_topic_unmapped",
       "label": "legal informatics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"legal informatics\": []",
       "summary": "Source topic \"legal informatics\" has no mapping (1 editions)"
     },
@@ -10632,7 +10600,7 @@
       "id": "d642468af63d",
       "kind": "source_topic_unmapped",
       "label": "legal studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"legal studies\": []",
       "summary": "Source topic \"legal studies\" has no mapping (1 editions)"
     },
@@ -10643,7 +10611,7 @@
       "id": "5f19a076489a",
       "kind": "source_topic_unmapped",
       "label": "life science",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"life science\": []",
       "summary": "Source topic \"life science\" has no mapping (1 editions)"
     },
@@ -10654,7 +10622,7 @@
       "id": "7f8347b7dfc5",
       "kind": "source_topic_unmapped",
       "label": "linguistic",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"linguistic\": []",
       "summary": "Source topic \"linguistic\" has no mapping (1 editions)"
     },
@@ -10666,7 +10634,7 @@
       "id": "653769fbb689",
       "kind": "source_topic_unmapped",
       "label": "literary studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"literary studies\": []",
       "summary": "Source topic \"literary studies\" has no mapping (2 editions)"
     },
@@ -10696,7 +10664,7 @@
       "id": "3bd2102a5ee7",
       "kind": "source_topic_unmapped",
       "label": "literature",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"literature\": []",
       "summary": "Source topic \"literature\" has no mapping (20 editions)"
     },
@@ -10740,7 +10708,7 @@
       "id": "53f35ba0df5d",
       "kind": "source_topic_unmapped",
       "label": "logic",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"logic\": []",
       "summary": "Source topic \"logic\" has no mapping (1 editions)"
     },
@@ -10807,7 +10775,7 @@
       "id": "8e5dd4c3d247",
       "kind": "source_topic_unmapped",
       "label": "management strategy",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"management strategy\": []",
       "summary": "Source topic \"management strategy\" has no mapping (1 editions)"
     },
@@ -10971,7 +10939,7 @@
       "id": "ee2243515c8d",
       "kind": "source_topic_unmapped",
       "label": "media studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"media studies\": []",
       "summary": "Source topic \"media studies\" has no mapping (2 editions)"
     },
@@ -10983,7 +10951,7 @@
       "id": "dd65e171aa28",
       "kind": "source_topic_unmapped",
       "label": "media",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"media\": []",
       "summary": "Source topic \"media\" has no mapping (2 editions)"
     },
@@ -11071,7 +11039,7 @@
       "id": "afe052b9cb51",
       "kind": "source_topic_unmapped",
       "label": "memory",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"memory\": []",
       "summary": "Source topic \"memory\" has no mapping (1 editions)"
     },
@@ -11085,7 +11053,7 @@
       "id": "523e8eef5039",
       "kind": "source_topic_unmapped",
       "label": "mental health",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"mental health\": []",
       "summary": "Source topic \"mental health\" has no mapping (4 editions)"
     },
@@ -11107,7 +11075,7 @@
       "id": "39b2a66a3aa0",
       "kind": "source_topic_unmapped",
       "label": "military history",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"military history\": []",
       "summary": "Source topic \"military history\" has no mapping (1 editions)"
     },
@@ -11372,7 +11340,7 @@
       "id": "9a3f98627bad",
       "kind": "source_topic_unmapped",
       "label": "multidisciplinary",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"multidisciplinary\": []",
       "summary": "Source topic \"multidisciplinary\" has no mapping (1 editions)"
     },
@@ -11383,7 +11351,7 @@
       "id": "0709cd08b6ba",
       "kind": "source_topic_unmapped",
       "label": "multimedia, digital",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"multimedia, digital\": []",
       "summary": "Source topic \"multimedia, digital\" has no mapping (1 editions)"
     },
@@ -11724,7 +11692,7 @@
       "id": "bdddae46d7b6",
       "kind": "source_topic_unmapped",
       "label": "onomastics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"onomastics\": []",
       "summary": "Source topic \"onomastics\" has no mapping (1 editions)"
     },
@@ -11831,7 +11799,7 @@
       "id": "960b0606a6fc",
       "kind": "source_topic_unmapped",
       "label": "paremiology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"paremiology\": []",
       "summary": "Source topic \"paremiology\" has no mapping (1 editions)"
     },
@@ -11853,7 +11821,7 @@
       "id": "da0afdee3138",
       "kind": "source_topic_unmapped",
       "label": "peace and conflict",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"peace and conflict\": []",
       "summary": "Source topic \"peace and conflict\" has no mapping (1 editions)"
     },
@@ -11911,7 +11879,7 @@
       "id": "73ae20b707e6",
       "kind": "source_topic_unmapped",
       "label": "phenomenology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"phenomenology\": []",
       "summary": "Source topic \"phenomenology\" has no mapping (1 editions)"
     },
@@ -11928,7 +11896,7 @@
       "id": "b79bfc55a752",
       "kind": "source_topic_unmapped",
       "label": "philosophy",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"philosophy\": []",
       "summary": "Source topic \"philosophy\" has no mapping (7 editions)"
     },
@@ -11961,7 +11929,7 @@
       "id": "41070a6fa17d",
       "kind": "source_topic_unmapped",
       "label": "phraseology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"phraseology\": []",
       "summary": "Source topic \"phraseology\" has no mapping (1 editions)"
     },
@@ -12007,7 +11975,7 @@
       "id": "47cf6100ed7b",
       "kind": "source_topic_unmapped",
       "label": "political economy",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"political economy\": []",
       "summary": "Source topic \"political economy\" has no mapping (3 editions)"
     },
@@ -12037,7 +12005,7 @@
       "id": "2a31899847fa",
       "kind": "source_topic_unmapped",
       "label": "political science",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"political science\": []",
       "summary": "Source topic \"political science\" has no mapping (20 editions)"
     },
@@ -12051,7 +12019,7 @@
       "id": "2fad36075f4b",
       "kind": "source_topic_unmapped",
       "label": "politics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"politics\": []",
       "summary": "Source topic \"politics\" has no mapping (4 editions)"
     },
@@ -12062,7 +12030,7 @@
       "id": "d75cd5cfb0e2",
       "kind": "source_topic_unmapped",
       "label": "popular culture",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"popular culture\": []",
       "summary": "Source topic \"popular culture\" has no mapping (1 editions)"
     },
@@ -12073,7 +12041,7 @@
       "id": "cb53a675d292",
       "kind": "source_topic_unmapped",
       "label": "postcolonial studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"postcolonial studies\": []",
       "summary": "Source topic \"postcolonial studies\" has no mapping (1 editions)"
     },
@@ -12184,7 +12152,7 @@
       "id": "695dae83ffa9",
       "kind": "source_topic_unmapped",
       "label": "project management",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"project management\": []",
       "summary": "Source topic \"project management\" has no mapping (1 editions)"
     },
@@ -12195,7 +12163,7 @@
       "id": "bab516f387c2",
       "kind": "source_topic_unmapped",
       "label": "property law",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"property law\": []",
       "summary": "Source topic \"property law\" has no mapping (1 editions)"
     },
@@ -12207,7 +12175,7 @@
       "id": "4bc70d31c350",
       "kind": "source_topic_unmapped",
       "label": "psychiatry",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"psychiatry\": []",
       "summary": "Source topic \"psychiatry\" has no mapping (2 editions)"
     },
@@ -12219,7 +12187,7 @@
       "id": "a81e88fdf434",
       "kind": "source_topic_unmapped",
       "label": "public policy",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"public policy\": []",
       "summary": "Source topic \"public policy\" has no mapping (2 editions)"
     },
@@ -12230,7 +12198,7 @@
       "id": "8c3455037312",
       "kind": "source_topic_unmapped",
       "label": "punjab",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"punjab\": []",
       "summary": "Source topic \"punjab\" has no mapping (1 editions)"
     },
@@ -12289,7 +12257,7 @@
       "id": "4e39e8934de7",
       "kind": "source_topic_unmapped",
       "label": "race",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"race\": []",
       "summary": "Source topic \"race\" has no mapping (1 editions)"
     },
@@ -12395,7 +12363,7 @@
       "id": "7c37fad76477",
       "kind": "source_topic_unmapped",
       "label": "religion",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"religion\": []",
       "summary": "Source topic \"religion\" has no mapping (2 editions)"
     },
@@ -12433,7 +12401,7 @@
       "id": "d01747f4e664",
       "kind": "source_topic_unmapped",
       "label": "research",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"research\": []",
       "summary": "Source topic \"research\" has no mapping (1 editions)"
     },
@@ -12560,7 +12528,7 @@
       "id": "00a66190f553",
       "kind": "source_topic_unmapped",
       "label": "science for humanity",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"science for humanity\": []",
       "summary": "Source topic \"science for humanity\" has no mapping (1 editions)"
     },
@@ -12573,7 +12541,7 @@
       "id": "1f18d1735c49",
       "kind": "source_topic_unmapped",
       "label": "science",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"science\": []",
       "summary": "Source topic \"science\" has no mapping (3 editions)"
     },
@@ -12584,7 +12552,7 @@
       "id": "5343f1de1729",
       "kind": "source_topic_unmapped",
       "label": "scientific conference",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"scientific conference\": []",
       "summary": "Source topic \"scientific conference\" has no mapping (1 editions)"
     },
@@ -12641,7 +12609,7 @@
       "id": "51f36262baee",
       "kind": "source_topic_unmapped",
       "label": "security/ defence studies/",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"security/ defence studies/\": []",
       "summary": "Source topic \"security/ defence studies/\" has no mapping (1 editions)"
     },
@@ -12884,7 +12852,7 @@
       "id": "7d9ad1997e0c",
       "kind": "source_topic_unmapped",
       "label": "social computing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"social computing\": []",
       "summary": "Source topic \"social computing\" has no mapping (2 editions)"
     },
@@ -12912,7 +12880,7 @@
       "id": "905479c1899b",
       "kind": "source_topic_unmapped",
       "label": "social science",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"social science\": []",
       "summary": "Source topic \"social science\" has no mapping (6 editions)"
     },
@@ -12942,7 +12910,7 @@
       "id": "939440b57eee",
       "kind": "source_topic_unmapped",
       "label": "social sciences",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"social sciences\": []",
       "summary": "Source topic \"social sciences\" has no mapping (25 editions)"
     },
@@ -12954,7 +12922,7 @@
       "id": "83f4d840f2d2",
       "kind": "source_topic_unmapped",
       "label": "social work",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"social work\": []",
       "summary": "Source topic \"social work\" has no mapping (2 editions)"
     },
@@ -12965,7 +12933,7 @@
       "id": "e8647bd13e20",
       "kind": "source_topic_unmapped",
       "label": "society",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"society\": []",
       "summary": "Source topic \"society\" has no mapping (1 editions)"
     },
@@ -12987,7 +12955,7 @@
       "id": "e7f9416b7327",
       "kind": "source_topic_unmapped",
       "label": "socilogy",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"socilogy\": []",
       "summary": "Source topic \"socilogy\" has no mapping (1 editions)"
     },
@@ -12998,7 +12966,7 @@
       "id": "13062f99b586",
       "kind": "source_topic_unmapped",
       "label": "sociolegal studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sociolegal studies\": []",
       "summary": "Source topic \"sociolegal studies\" has no mapping (1 editions)"
     },
@@ -13009,7 +12977,7 @@
       "id": "4485ed60f845",
       "kind": "source_topic_unmapped",
       "label": "sociolinguistics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sociolinguistics\": []",
       "summary": "Source topic \"sociolinguistics\" has no mapping (1 editions)"
     },
@@ -13119,7 +13087,7 @@
       "id": "ba583ed88c42",
       "kind": "source_topic_unmapped",
       "label": "spatial planning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"spatial planning\": []",
       "summary": "Source topic \"spatial planning\" has no mapping (1 editions)"
     },
@@ -13175,7 +13143,7 @@
       "id": "d838186d8636",
       "kind": "source_topic_unmapped",
       "label": "storytelling",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"storytelling\": []",
       "summary": "Source topic \"storytelling\" has no mapping (1 editions)"
     },
@@ -13230,7 +13198,7 @@
       "id": "565221318cec",
       "kind": "source_topic_unmapped",
       "label": "sustainable development",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sustainable development\": []",
       "summary": "Source topic \"sustainable development\" has no mapping (8 editions)"
     },
@@ -13306,7 +13274,7 @@
       "id": "019e5a7e4f17",
       "kind": "source_topic_unmapped",
       "label": "teaching & learning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"teaching & learning\": []",
       "summary": "Source topic \"teaching & learning\" has no mapping (1 editions)"
     },
@@ -13317,7 +13285,7 @@
       "id": "7034bbb341ac",
       "kind": "source_topic_unmapped",
       "label": "teaching and learning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"teaching and learning\": []",
       "summary": "Source topic \"teaching and learning\" has no mapping (1 editions)"
     },
@@ -13424,7 +13392,7 @@
       "id": "19e325d110ef",
       "kind": "source_topic_unmapped",
       "label": "theory and criticism",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"theory and criticism\": []",
       "summary": "Source topic \"theory and criticism\" has no mapping (1 editions)"
     },
@@ -13457,7 +13425,7 @@
       "id": "92583fec72a2",
       "kind": "source_topic_unmapped",
       "label": "toponymy",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"toponymy\": []",
       "summary": "Source topic \"toponymy\" has no mapping (1 editions)"
     },
@@ -13480,7 +13448,7 @@
       "id": "8c2796af82b5",
       "kind": "source_topic_unmapped",
       "label": "training",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"training\": []",
       "summary": "Source topic \"training\" has no mapping (1 editions)"
     },
@@ -13493,7 +13461,7 @@
       "id": "02f68dc486cd",
       "kind": "source_topic_unmapped",
       "label": "translation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"translation\": []",
       "summary": "Source topic \"translation\" has no mapping (3 editions)"
     },
@@ -13564,7 +13532,7 @@
       "id": "e7ba9bbe920a",
       "kind": "source_topic_unmapped",
       "label": "urban development",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"urban development\": []",
       "summary": "Source topic \"urban development\" has no mapping (1 editions)"
     },
@@ -13768,7 +13736,7 @@
       "id": "3a6892215541",
       "kind": "source_topic_unmapped",
       "label": "wellbeing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"wellbeing\": []",
       "summary": "Source topic \"wellbeing\" has no mapping (1 editions)"
     },
@@ -13813,7 +13781,7 @@
       "id": "a3020e59a478",
       "kind": "source_topic_unmapped",
       "label": "workshop",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"workshop\": []",
       "summary": "Source topic \"workshop\" has no mapping (1 editions)"
     },
@@ -14039,7 +14007,7 @@
       "id": "0775a8852d6e",
       "kind": "topics_unknown",
       "name": "Call for Abstracts for Issue 22 of On_Culture (Winter 2027): Darkness",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: darkness-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "wikicfp:203984"
@@ -14183,7 +14151,7 @@
       "id": "600b3c48771f",
       "kind": "topics_unknown",
       "name": "Australia in 1945 – Strategy, Victory, and Legacy One Day Conference",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: fightingtothefinish-2025\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "wikicfp:188277"
@@ -14267,7 +14235,7 @@
       "id": "f386841f671a",
       "kind": "topics_unknown",
       "name": "Climate Challenges in the (Dutch) Caribbean - Island(er)s at the Helm End Conference",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iathec-2025\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "wikicfp:186190"
@@ -14339,7 +14307,7 @@
       "id": "f52c80b9182f",
       "kind": "topics_unknown",
       "name": "International Conference on Geopolitics of Climate Change (The Lucknow Summit 2025)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icgcc-2025\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "wikicfp:188797"
@@ -14517,7 +14485,7 @@
       "id": "b107334e3f25",
       "kind": "topics_unknown",
       "name": "JOURNAL OF CAUSAL INFERENCE",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jci-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "wikicfp:192088"
@@ -14645,7 +14613,7 @@
       "id": "8a8672a45565",
       "kind": "topics_unknown",
       "name": "Multipolarity Debated: New Opportunities or New Instabilities?",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: multipolarity-2025\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "wikicfp:186243"
@@ -14662,7 +14630,7 @@
       "id": "6acf1422cd14",
       "kind": "topics_unknown",
       "name": "On the Death of the Florentine Secretary, 1527-2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: niccolomachiavelliandspain-2025\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "wikicfp:187871"
@@ -14679,7 +14647,7 @@
       "id": "4f4ec3979e11",
       "kind": "topics_unknown",
       "name": "Nicolás Maquiavelo y España. A la muerte del Secretario Florentino, 1527-2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: nicolasmaquiaveloyespana-2025\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "wikicfp:187870"
@@ -14748,7 +14716,7 @@
       "id": "8b3c60fe9083",
       "kind": "topics_unknown",
       "name": "Policy Vanguard",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: pv-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "wikicfp:194984"
@@ -15196,7 +15164,7 @@
       "id": "87399e37e1f7",
       "kind": "topics_unknown",
       "name": "Women In Circus Symposium 2026 - National Fairground and Circus Archive",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: womenincircus-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "wikicfp:192639"
