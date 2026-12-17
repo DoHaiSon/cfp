@@ -1,19 +1,35 @@
 name: Fetch official pages
 
 # Reads the homepages of upcoming editions that miss deadlines, event dates or
-# a place, and the edition pages of the conference series held in Vietnam
-# (pipeline/adapters/config/vietnam_series.yaml). Runs after the other
-# fetchers so that it works on the latest published editions. At most 200
-# requests per run, 3 s between two requests to one host, pages cached 6 days.
+# a place, the edition pages of the conference series held in Vietnam
+# (pipeline/adapters/config/vietnam_series.yaml) and the well-known series
+# missing from the data. Runs once a week, after the other fetchers of the
+# weekly sync (see docs in .github/workflows/normalize.yml).
+#
+# Up to 48 sites are read at the same time, with one request at a time and
+# at least 3 s between two requests to one host, and robots.txt respected.
+# The fetcher stops starting requests after its time budget and keeps what it
+# finished, so the step ends cleanly instead of being killed. Pages are
+# cached 6 days. A dry run fetches and reports but commits nothing.
 on:
   schedule:
-    - cron: "7 4 * * *"
+    # Mondays 01:40 UTC, after deadline lists, OpenReview and WikiCFP.
+    - cron: "40 1 * * 1"
   workflow_dispatch:
     inputs:
       max_requests:
         description: "Cap on network requests"
         required: false
-        default: "400"
+        default: "1500"
+      time_budget:
+        description: "Minutes after which no new request starts"
+        required: false
+        default: "8"
+      dry_run:
+        description: "Fetch and report only, commit nothing"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -26,7 +42,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 25
     steps:
       # The repository uses SHA-256 object ids, which actions/checkout cannot
       # fetch, so the clone is done with plain git.
@@ -45,10 +61,25 @@ jobs:
           key: http-official-${{ github.run_id }}
           restore-keys: http-official-
       - name: Fetch official pages
-        timeout-minutes: 45
-        run: python -m pipeline.adapters.official_pages fetch --max-requests "${{ github.event.inputs.max_requests || '400' }}"
+        # The fetcher stops by itself after its time budget; this limit is
+        # only a safety net.
+        timeout-minutes: 15
+        run: |
+          set -o pipefail
+          python -m pipeline.adapters.official_pages fetch \
+            --max-requests "${{ github.event.inputs.max_requests || '1500' }}" \
+            --time-budget "${{ github.event.inputs.time_budget || '8' }}" | tee fetch.log
+          {
+            echo "## Fetch official pages"
+            echo
+            echo '```'
+            grep -E '^(stop:|sites visited:|wrote )' fetch.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Commit
         id: commit
+        # Only a real run on the default branch commits.
+        if: ${{ github.event.inputs.dry_run != 'true' && github.ref_name == github.event.repository.default_branch }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -63,8 +94,10 @@ jobs:
             sleep $((attempt * 5))
           done
           echo "committed=true" >> "$GITHUB_OUTPUT"
+      # The weekly schedule normalizes once after all fetchers; a run started
+      # by hand normalizes right away.
       - name: Start normalization
-        if: steps.commit.outputs.committed == 'true'
+        if: ${{ github.event_name == 'workflow_dispatch' && steps.commit.outputs.committed == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/normalize.yml/dispatches" -f ref=master
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/normalize.yml/dispatches" -f ref="${{ github.event.repository.default_branch }}"

@@ -11,7 +11,7 @@ import "./styles/main.css";
 import { createAgenda } from "./agenda.js";
 import { createCalendar } from "./calendar.js";
 import { placeText } from "./calendar_items.js";
-import { mainParts, shownView } from "./calendar_view.js";
+import { mainParts, pageKey, shownView } from "./calendar_view.js";
 import { createStore, loadCatalog, loadManifest, rankSources } from "./data.js";
 import { addMonths } from "./data_codec.js";
 import { createDayList } from "./day_list.js";
@@ -30,6 +30,7 @@ import { isPhone } from "./screen.js";
 import { createSearch } from "./search_ui.js";
 import { applyTheme, nextTheme, storedTheme } from "./theme.js";
 import { formatDay } from "./timefmt.js";
+import { slideOnChange, zoomView } from "./transitions.js";
 import { daysUntil, jumpTarget, upcomingDeadlines } from "./upcoming.js";
 import { decodeState, encodeState } from "./url_state.js";
 import { addYears, yearOf } from "./year_math.js";
@@ -303,6 +304,7 @@ async function start() {
     $("range-title").textContent = view() === "year"
       ? String(yearOf(shown))
       : formatDayWith(monthStart(shown), { month: "long", year: "numeric" });
+    slideOnChange(view(), pageKey(view(), shown));
   };
 
   const phoneGrid = createMonthGrid($("phone-grid"), {
@@ -313,7 +315,6 @@ async function start() {
     onLeave: (day) => pickDay(day),
     onSwipe(direction) {
       move(direction === "next" ? 1 : -1);
-      phoneGrid.slide(direction);
     },
   });
   const agenda = createAgenda($("agenda"), openEdition);
@@ -323,8 +324,8 @@ async function start() {
       dayList.open(day, byDay.get(day) || [], cell);
     },
     onPickMonth(day) {
-      setView("month");
       pickDay(sameMonth(day, today) ? today : day);
+      setView("month");
       $("main").focus();
     },
     onSwipe(direction) {
@@ -564,10 +565,12 @@ async function start() {
    *     ``month`` or ``year``.
    */
   function setView(next) {
-    page = { ...page, view: shownView(next) };
-    dayList.close(false);
-    showView();
-    keepDate(view() === "year" ? shown : selected);
+    zoomView(view(), shownView(next), pageKey("month", shown), () => {
+      page = { ...page, view: shownView(next) };
+      dayList.close(false);
+      showView();
+      keepDate(view() === "year" ? shown : selected);
+    });
   }
 
   function showView() {

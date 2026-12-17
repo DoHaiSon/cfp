@@ -140,3 +140,62 @@ def test_malformed_address_fails_without_stopping_the_run():
     answer = client.get("https://example.org/dates")
     assert answer.status == -1
     assert "bad address" in answer.error
+
+
+def test_one_request_at_a_time_per_host_and_hosts_in_parallel():
+    import threading
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    active = {}
+    peak = {}
+    overlap = []
+    guard = threading.Lock()
+
+    def opener(request, timeout):
+        host = request.full_url.split("/")[2]
+        with guard:
+            active[host] = active.get(host, 0) + 1
+            peak[host] = max(peak.get(host, 0), active[host])
+            overlap.append(sum(active.values()))
+        time.sleep(0.05)
+        with guard:
+            active[host] -= 1
+        return FakeAnswer("ok")
+
+    client = PoliteClient(cache_dir=None, min_delay=0, opener=opener, sleep=lambda seconds: None)
+    urls = [f"https://h{index % 4}.example/{index}" for index in range(16)]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        answers = list(pool.map(client.get, urls))
+    assert all(answer.ok for answer in answers)
+    assert max(peak.values()) == 1
+    assert max(overlap) > 1
+    # robots.txt is read once per host, even with many threads.
+    robots = [url for url, _ in client.log if url.endswith("/robots.txt")]
+    assert sorted(robots) == sorted({f"https://h{index}.example/robots.txt" for index in range(4)})
+
+
+def test_empty_write_keeps_the_existing_file(tmp_path):
+    from pipeline.adapters.http import write_jsonl
+
+    path = tmp_path / "src" / "2026-12-17.jsonl"
+    write_jsonl([raw_record("src", "a", "2026-12-17T00:00:00Z")], path)
+    write_jsonl([], path)
+    assert len(path.read_text(encoding="utf-8").splitlines()) == 1
+    write_jsonl([], tmp_path / "src" / "2026-12-18.jsonl")
+    assert not (tmp_path / "src" / "2026-12-18.jsonl").exists()
+    assert not [item for item in path.parent.iterdir() if item.name.endswith(".tmp")]
+
+
+def test_snapshot_check_refuses_a_short_run(tmp_path):
+    from pipeline.adapters.http import snapshot_check, write_jsonl
+
+    folder = tmp_path / "src"
+    write_jsonl([raw_record("src", str(index), "2026-12-10T00:00:00Z") for index in range(10)],
+                folder / "2026-12-10.jsonl")
+    few = [raw_record("src", str(index), "2026-12-17T00:00:00Z") for index in range(3)]
+    enough = few + [raw_record("src", str(index), "2026-12-17T00:00:00Z") for index in range(3, 6)]
+    assert "below" in snapshot_check(few, folder / "2026-12-17.jsonl")
+    assert snapshot_check(enough, folder / "2026-12-17.jsonl") is None
+    assert snapshot_check([], folder / "2026-12-17.jsonl") == "no records"
+    assert snapshot_check(few, tmp_path / "new" / "2026-12-17.jsonl") is None

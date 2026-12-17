@@ -1,16 +1,19 @@
 name: Fetch WikiCFP
 
-# Reads WikiCFP once a day (RSS feeds, category listings, searches and event
+# Reads WikiCFP once a week (RSS feeds, category listings, searches and event
 # pages, see pipeline/adapters/config/wikicfp.yaml), writes
 # data/raw/wikicfp/<date>.jsonl, commits it and starts normalization.
 #
-# WikiCFP asks for 5 seconds between requests, so the download takes up to
-# about 35 minutes. It runs in its own job outside the data-commit group, so
-# it does not hold up the other fetchers; only the short commit job joins the
-# group.
+# WikiCFP asks for 5 seconds between requests and is one host, so requests go
+# one at a time and the download takes up to about 42 minutes; the fetcher
+# stops starting requests then and keeps what it read. A run that read far
+# fewer events than the last file writes nothing and ends red, so the earlier
+# files stay. It runs in its own job outside the data-commit group, so it does
+# not hold up the other fetchers; only the short commit job joins the group.
 on:
   schedule:
-    - cron: "41 2 * * *"
+    # Mondays 00:30 UTC, part of the weekly sync.
+    - cron: "30 0 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -20,7 +23,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 60
     steps:
       # The repository uses SHA-256 object ids, which actions/checkout cannot
       # fetch, so the clone is done with plain git.
@@ -40,7 +43,7 @@ jobs:
           key: http-wikicfp-${{ github.run_id }}
           restore-keys: http-wikicfp-
       - name: Fetch WikiCFP
-        timeout-minutes: 40
+        timeout-minutes: 50
         run: python -m pipeline.adapters.wikicfp fetch
       - name: Keep the raw records
         uses: actions/upload-artifact@v4
@@ -82,8 +85,10 @@ jobs:
             sleep $((attempt * 5))
           done
           echo "committed=true" >> "$GITHUB_OUTPUT"
+      # The weekly schedule normalizes once after all fetchers; a run started
+      # by hand normalizes right away.
       - name: Start normalization
-        if: steps.commit.outputs.committed == 'true'
+        if: ${{ github.event_name == 'workflow_dispatch' && steps.commit.outputs.committed == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/normalize.yml/dispatches" -f ref=master
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/normalize.yml/dispatches" -f ref="${{ github.event.repository.default_branch }}"

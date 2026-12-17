@@ -7,16 +7,13 @@ name: Check series coverage
 # The run fails when fewer than half of the series are in the database, which
 # points at a broken fetcher rather than at a gap in one field.
 #
-# A "Normalize data" run that another workflow dispatched with GITHUB_TOKEN
-# (every fetch does) does not start workflow_run here, so a daily schedule
-# after the morning fetches keeps the report current for the next day's
-# WikiCFP and official-pages runs, which read it.
+# "Normalize data" starts this check itself after it commits new data (a run
+# dispatched with GITHUB_TOKEN does not fire workflow_run), so it has no
+# schedule of its own: the weekly sync runs it after the weekly normalization.
 on:
   workflow_run:
     workflows: ["Normalize data"]
     types: [completed]
-  schedule:
-    - cron: "37 5 * * *"
   workflow_dispatch:
 
 permissions:

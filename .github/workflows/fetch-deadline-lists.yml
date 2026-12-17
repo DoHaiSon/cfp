@@ -1,13 +1,15 @@
 name: Fetch deadline lists
 
-# Downloads three community deadline lists kept on GitHub once a day
+# Downloads three community deadline lists kept on GitHub once a week
 # (ccfddl/ccf-deadlines, huggingface/ai-deadlines, sec-deadlines), converts
 # each edition to a raw record and commits data/raw/<source>/<date>.jsonl.
 # A list switched off in pipeline/adapters/config/deadline_lists.yaml is
 # skipped. One failing list does not stop the others, but the job ends red.
+# A list that gives far fewer editions than its last file is not written.
 on:
   schedule:
-    - cron: "29 2 * * *"
+    # Mondays 00:10 UTC, first of the weekly sync.
+    - cron: "10 0 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -76,11 +78,13 @@ jobs:
             sleep $((attempt * 5))
           done
           echo "committed=true" >> "$GITHUB_OUTPUT"
+      # The weekly schedule normalizes once after all fetchers; a run started
+      # by hand normalizes right away.
       - name: Start normalization
-        if: steps.commit.outputs.committed == 'true'
+        if: ${{ github.event_name == 'workflow_dispatch' && steps.commit.outputs.committed == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/normalize.yml/dispatches" -f ref=master
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/normalize.yml/dispatches" -f ref="${{ github.event.repository.default_branch }}"
       - name: Fail when a list failed
         if: steps.ccfddl.outcome == 'failure' || steps.aideadlines.outcome == 'failure' || steps.secdeadlines.outcome == 'failure'
         run: |

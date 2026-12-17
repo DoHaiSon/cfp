@@ -3,6 +3,14 @@ name: Build site
 # Checks the data, tests the site on the sample data, builds it from the real
 # data and publishes it to GitHub Pages. Runs when the site changes, when
 # "Normalize data" starts it after the data changed, and by hand.
+#
+# A build is never published when the real data has no edition, when the
+# build fell back to the sample data, or when the number of editions dropped
+# by more than 30% against the site that is live now (read from its
+# build-info.json, or from the previous version of data/public/index.json when
+# the live site has none). The job then fails before the deploy, and GitHub
+# Pages keeps serving the last good site. A run started by hand with
+# allow_shrink lets an intended large drop through.
 on:
   push:
     branches: [master]
@@ -17,6 +25,12 @@ on:
       - "playwright.config.js"
       - ".github/workflows/build-site.yml"
   workflow_dispatch:
+    inputs:
+      allow_shrink:
+        description: "Publish even when the number of editions drops by more than 30%"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -89,8 +103,85 @@ jobs:
             test-results/
           retention-days: 14
           if-no-files-found: ignore
+      - name: Upload the frames of the view transitions
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: transition-frames
+          path: test-results/transition-frames/
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Build with real data
         run: npm run build
+      # Stops a broken or empty site before the deploy. Writes
+      # dist/build-info.json, which the next build compares with.
+      - name: Check the built site before publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALLOW_SHRINK: ${{ github.event.inputs.allow_shrink || 'false' }}
+        run: |
+          set -euo pipefail
+          baseline=""
+          source="none"
+          pages_url=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .html_url 2>/dev/null || true)
+          if [ -n "$pages_url" ]; then
+            live=$(curl -sS -m 20 --retry 2 "${pages_url%/}/build-info.json" 2>/dev/null || true)
+            baseline=$(printf '%s' "$live" | jq -r '.editions // empty' 2>/dev/null || true)
+            [ -n "$baseline" ] && source="live site ${pages_url%/}/build-info.json"
+          fi
+          if [ -z "$baseline" ]; then
+            git fetch -q --depth=200 origin "$(git rev-parse --abbrev-ref HEAD)" || true
+            previous=$(git log --format=%H -n 2 -- data/public/index.json | sed -n 2p)
+            if [ -n "$previous" ]; then
+              baseline=$(git show "${previous}:data/public/index.json" | jq '(.editions // []) | length' 2>/dev/null || true)
+              [ -n "$baseline" ] && source="data/public/index.json at ${previous:0:12}"
+            fi
+          fi
+          BASELINE="$baseline" BASELINE_SOURCE="$source" python3 - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          problems = []
+          index = Path("data/public/index.json")
+          try:
+              editions = json.loads(index.read_text(encoding="utf-8")).get("editions") or []
+          except (OSError, ValueError):
+              editions = []
+          count = len(editions) if isinstance(editions, list) else 0
+          if count == 0:
+              problems.append("data/public/index.json has no edition")
+          served = Path("web/public/data/index.json")
+          if served.exists():
+              try:
+                  if json.loads(served.read_text(encoding="utf-8")).get("demo"):
+                      problems.append("the build used the sample data instead of the real data")
+              except ValueError:
+                  problems.append("web/public/data/index.json is not valid JSON")
+          if not Path("dist/index.html").exists():
+              problems.append("dist/index.html is missing")
+          baseline = os.environ.get("BASELINE") or ""
+          source = os.environ.get("BASELINE_SOURCE")
+          shrink = ""
+          if baseline.isdigit() and int(baseline) > 0 and count < 0.7 * int(baseline):
+              shrink = f"editions fell from {baseline} ({source}) to {count}, more than 30%"
+              if os.environ.get("ALLOW_SHRINK") == "true":
+                  print(f"::warning::{shrink}, published because allow_shrink is set")
+              else:
+                  problems.append(shrink + "; run by hand with allow_shrink if the drop is intended")
+          lines = ["## Publish check", "", f"- Editions: {count}",
+                   f"- Compared with: {baseline or 'nothing'} ({source})"]
+          lines += [f"- Blocked: {problem}" for problem in problems] or ["- Result: OK to publish"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          if problems:
+              for problem in problems:
+                  print(f"::error::{problem}. Nothing is published; the live site stays as it was.")
+              sys.exit(1)
+          commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+          generated = json.loads(index.read_text(encoding="utf-8")).get("generated_at")
+          Path("dist/build-info.json").write_text(json.dumps(
+              {"editions": count, "generated_at": generated, "commit": commit}) + "\n", encoding="utf-8")
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

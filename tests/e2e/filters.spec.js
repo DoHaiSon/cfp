@@ -304,16 +304,19 @@ test("topic and country are typeahead boxes that read All and list matches only 
   const country = dialog.getByRole("combobox", { name: "Type to search country" });
   await expect(topic).toHaveAttribute("placeholder", "All");
   await expect(country).toHaveAttribute("placeholder", "All");
-  // No list is on screen until the user types.
-  await expect(dialog.getByRole("option")).toHaveCount(0);
+  // No suggestion list is on screen until the user types. The ranking
+  // table is a native select, whose own options are not suggestions.
+  const suggestions = dialog.locator(".combo-list").getByRole("option");
+  await expect(dialog.locator(".combo-list").filter({ visible: true })).toHaveCount(0);
+  await expect(suggestions).toHaveCount(0);
   await topic.click();
-  await expect(dialog.getByRole("option")).toHaveCount(0);
+  await expect(suggestions).toHaveCount(0);
   await topic.fill("signal");
-  const option = dialog.getByRole("option", { name: new RegExp(SAMPLE_TOPIC.name) });
+  const option = dialog.getByRole("listbox", { name: "Topic" }).getByRole("option", { name: new RegExp(SAMPLE_TOPIC.name) });
   await expect(option).toBeVisible();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(new RegExp(`topic=${SAMPLE_TOPIC.id}`));
-  await expect(dialog.getByRole("option")).toHaveCount(0);
+  await expect(suggestions).toHaveCount(0);
   await expect(topic).toHaveAttribute("placeholder", "");
   const remove = dialog.getByRole("button", { name: `Remove ${SAMPLE_TOPIC.name}` });
   await expect(remove).toBeVisible();
