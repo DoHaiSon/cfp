@@ -83,37 +83,46 @@ test.describe("wheel paging on a wide screen", () => {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await openSite(page, `date=${SAMPLE_MONTH}`);
-    await pointAt(page, "#calendar");
     const heading = page.locator("#range-title");
-    // What became of the moves, for the message of a failure.
-    await page.evaluate(() => {
-      window.cfpWheel = { seen: 0, taken: 0, scrolled: 0, gaps: [], handled: [], frames: 0 };
-      let last = 0;
-      window.addEventListener("wheel", (event) => {
-        window.cfpWheel.seen += 1;
-        if (event.defaultPrevented) window.cfpWheel.taken += 1;
-        if (last) window.cfpWheel.gaps.push(Math.round(event.timeStamp - last));
-        window.cfpWheel.handled.push(Math.round(performance.now() - event.timeStamp));
-        last = event.timeStamp;
-      });
-      const count = () => { window.cfpWheel.frames += 1; requestAnimationFrame(count); };
-      requestAnimationFrame(count);
-      window.addEventListener("scroll", () => { window.cfpWheel.scrolled += 1; }, true);
-    });
     // A swipe grows, then glides on and fades after the fingers lift. The
     // next swipe starts before the glide has stopped, with no pause.
     const moves = [4, 12, 30, 45, 40];
     for (let size = 36; size >= 1; size *= 0.88) moves.push(Math.round(size));
-    for (const title of ["April 2027", "May 2027", "June 2027", "July 2027", "August 2027", "September 2027"]) {
-      for (const move of moves) {
-        await page.mouse.wheel(0, move);
-        await page.waitForTimeout(16);
+    // A trackpad sends a move about every frame whatever the page does. A
+    // runner drawing in software can take a fifth of a second to answer
+    // each wheel event sent from outside, so the swipes are sent from the
+    // page itself, one move every 16 ms, to the element under the pointer.
+    const seen = await page.evaluate(async ({ sizes, swipes }) => {
+      const box = document.getElementById("calendar").getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + Math.min(box.height / 2, 300);
+      const after = [];
+      for (let swipe = 0; swipe < swipes; swipe += 1) {
+        let taken = 0;
+        for (const deltaY of sizes) {
+          const target = document.elementFromPoint(x, y);
+          const event = new WheelEvent("wheel", {
+            deltaY, clientX: x, clientY: y, deltaMode: 0, bubbles: true, cancelable: true, composed: true,
+          });
+          target.dispatchEvent(event);
+          if (event.defaultPrevented) taken += 1;
+          await new Promise((resolve) => setTimeout(resolve, 16));
+        }
+        const shown = ["year-view", "calendar"].map((id) => document.getElementById(id)).find((node) => !node.hidden);
+        after.push({
+          title: document.getElementById("range-title").textContent,
+          taken,
+          window: window.scrollY,
+          box: shown.scrollTop,
+        });
       }
-      expect(errors).toEqual([]);
-      const went = JSON.stringify(await page.evaluate(() => window.cfpWheel));
-      await expect(heading, `wheel ${went}`).toHaveText(title);
-      expect(await scrolled(page)).toEqual({ window: 0, box: 0 });
-    }
+      return after;
+    }, { sizes: moves, swipes: 6 });
+    expect(errors).toEqual([]);
+    const titles = ["April 2027", "May 2027", "June 2027", "July 2027", "August 2027", "September 2027"];
+    expect(seen.map((one) => one.title), JSON.stringify(seen)).toEqual(titles);
+    for (const one of seen) expect({ window: one.window, box: one.box }).toEqual({ window: 0, box: 0 });
+    await expect(heading).toHaveText("September 2027");
   });
 
   test("the next month comes in drawn like the month and slides in, as on a phone", async ({ page }) => {

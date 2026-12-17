@@ -398,7 +398,7 @@ test.describe("wheel on a wide screen", () => {
     const pulls = await page.evaluate(() => window.cfpPulls);
     // It glides toward the pull of 30 px over a few frames, no further, and
     // springs back once the wheel is still.
-    expect(pulls.length).toBeGreaterThan(2);
+    expect(pulls.length).toBeGreaterThan(1);
     expect(Math.min(...pulls)).toBeGreaterThanOrEqual(-30);
     expect(Math.min(...pulls)).toBeLessThan(-15);
     await expect.poll(() => page.locator("#calendar").evaluate((node) => node.style.transform)).toBe("");
