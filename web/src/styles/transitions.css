@@ -30,30 +30,27 @@
   will-change: transform;
 }
 
-/* Zoom between a month tile of the year and the month view. */
-::view-transition-group(cfp-zoom) {
+/* Zoom between a month tile of the year and the month view. The month is
+   captured on one side only and moves between its own box and the box of
+   the tile with a transform, so nothing is laid out while it zooms. */
+::view-transition-group(cfp-month) {
+  z-index: 1;
+}
+
+::view-transition-old(cfp-month),
+::view-transition-new(cfp-month) {
+  transform-origin: 0 0;
   animation-duration: var(--zoom-time);
   animation-timing-function: var(--zoom-ease);
+  animation-fill-mode: both;
 }
 
-::view-transition-image-pair(cfp-zoom) {
-  isolation: isolate;
+::view-transition-new(cfp-month) {
+  animation-name: cfp-month-in;
 }
 
-::view-transition-old(cfp-zoom),
-::view-transition-new(cfp-zoom) {
-  height: 100%;
-  object-fit: fill;
-  animation-duration: var(--zoom-time);
-  animation-timing-function: var(--zoom-ease);
-}
-
-::view-transition-old(cfp-zoom) {
-  animation-name: cfp-out;
-}
-
-::view-transition-new(cfp-zoom) {
-  animation-name: cfp-in;
+::view-transition-old(cfp-month) {
+  animation-name: cfp-month-out;
 }
 
 /* The rest of the year grows past the reader as a month opens and comes
@@ -73,14 +70,16 @@ html[data-zoom]::view-transition-new(root) {
   animation-duration: 0.28s;
 }
 
-@keyframes cfp-out {
-  0% { opacity: 1; }
-  55%, 100% { opacity: 0; }
+@keyframes cfp-month-in {
+  0% { opacity: 0; transform: var(--zoom-from, scale(0.3)); }
+  35% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
 }
 
-@keyframes cfp-in {
-  0% { opacity: 0; }
-  50%, 100% { opacity: 1; }
+@keyframes cfp-month-out {
+  0% { opacity: 1; transform: none; }
+  55% { opacity: 1; }
+  100% { opacity: 0; transform: var(--zoom-from, scale(0.3)); }
 }
 
 @keyframes cfp-scene-out {
