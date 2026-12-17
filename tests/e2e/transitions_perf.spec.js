@@ -231,8 +231,11 @@ test("frame times of the phone transitions", async ({ page, browserName }, testI
 });
 
 test("frame times of the zooms without view transitions", async ({ page, browserName }, testInfo) => {
-  test.skip(browserName !== "webkit", "Compares the two kinds of zoom in WebKit only.");
   test.setTimeout(120000);
+  if (browserName === "chromium") {
+    const client = await page.context().newCDPSession(page);
+    await client.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  }
   // Without the API the zoom falls back to its own animation.
   await page.addInitScript(() => {
     delete Document.prototype.startViewTransition;
