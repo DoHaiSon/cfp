@@ -1,6 +1,9 @@
 # Maps a source's own topic label to topic ids from topics.yaml.
-# Labels are compared without case and accents. Add a line when the review
-# queue reports an unmapped source topic.
+# Labels are compared without case and accents. A label not listed here is
+# read by keyword (pipeline/normalize/label_topics.py and
+# source_label_rules.yaml) and counts only as a weak signal; list a label here
+# when it should always give its topics. When the review queue reports an
+# unmapped source topic, add a keyword to the right topic in topics.yaml.
 #
 # A label is mapped either to a list of ids, all of which are assigned, or,
 # when the label is a coarse category that covers several unrelated topics,

@@ -153,10 +153,23 @@ plan section 3.1: `series_id`, `name`, `kind`, `parent_id`, `country`,
   nearest other edition of the series (`inherited`), keywords and the
   broader `fallback_keywords` over the name, the sources' text about the
   event and its unmapped labels (`keyword_rule`), the conference a workshop
-  is held at (`inherited`) and the WikiCFP listing tags (`source_topic`).
+  is held at (`inherited`), the WikiCFP listing tags (`source_topic`), the
+  topics that source labels outside the map give by keyword (`source_topic`)
+  and, last, a general topic (`computing-general`, `engineering-general`)
+  named by `general_keywords` in the name or a label (`keyword_rule`).
   Unmapped labels and listing tags count only when the name has a word of
   `data/taxonomy/topic_fallback.yaml`, since organizers often tick every
   category. A fallback never changes an edition a stronger rule already set.
+- A source label that `source_topic_map.yaml` does not list is read by
+  `pipeline/normalize/label_topics.py`: list numbers, dashes and slashes are
+  taken off (`1. multi-agent systems`, `computer-graphics`), the cleaned label
+  is looked up in the map, then keywords of `topics.yaml` in the label give its
+  topics, a label one typing slip from a keyword or topic name
+  (`artificial intelligene`) takes that topic, and `general_keywords` give a
+  general topic. Labels that name no field are listed under `ignore` in
+  `data/taxonomy/source_label_rules.yaml`. Only labels none of these read stay
+  unmapped and go to the review queue; the fix for one is a keyword on the
+  right topic in `topics.yaml`, which also helps names.
 
 ### `editions/<id>.json`
 

@@ -17,8 +17,9 @@ def test_source_topic_first(taxonomy):
 
 
 def test_unmapped_source_topic_is_reported(taxonomy):
-    result = assign_topics("Some Symposium", ["Edge AI magic"], taxonomy)
-    assert result["unmapped"] == ["Edge AI magic"]
+    # A label that no keyword reads ("Edge AI magic" is now read as AI).
+    result = assign_topics("Some Symposium", ["Zorblax magic"], taxonomy)
+    assert result["unmapped"] == ["Zorblax magic"]
 
 
 def test_inherited_from_previous_year(taxonomy):
@@ -227,16 +228,22 @@ def test_parent_conference_after_keywords(taxonomy):
 def test_listing_tags_need_an_anchor_word_in_the_name(taxonomy):
     civil = assign_topics("10th International Conference on Civil Engineering and Urban Planning", [], taxonomy,
                           listed=["telecommunications", "machine learning"])
-    assert civil["value"] == [] and civil["status"] == "unknown"
+    assert civil["value"] == ["civil-engineering"] and civil["method"] == "keyword_rule"
+    darkness = assign_topics("Call for Abstracts: Darkness", [], taxonomy,
+                             listed=["telecommunications", "machine learning"])
+    assert darkness["value"] == [] and darkness["status"] == "unknown"
     it = assign_topics("13th International Conference on Information Technology Convergence and Services", [],
                        taxonomy, listed=["networking", "security", "computer science"])
     assert it["method"] == "source_topic" and it["value"] == ["networking", "security"] and it["fallback"]
 
 
 def test_unmapped_labels_need_an_anchor_word_in_the_name(taxonomy):
+    # Popular categories ticked on a listing site never beat the name; labels
+    # that a keyword reads no longer go to the review queue.
     civil = assign_topics("10th International Conference on Civil Engineering and Urban Planning",
                           ["civil engineering", "automation", "communication"], taxonomy)
-    assert civil["value"] == [] and civil["unmapped"] == ["civil engineering", "automation", "communication"]
+    assert civil["value"] == ["civil-engineering"] and civil["method"] == "keyword_rule"
+    assert civil["unmapped"] == []
     electrical = assign_topics("12th International Conference on Recent Trends in Electrical Engineering",
                                ["electrical engineering", "power electronics"], taxonomy)
     assert electrical["method"] == "keyword_rule" and "power-energy" in electrical["value"]

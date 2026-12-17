@@ -1,0 +1,52 @@
+# Settings for source topic labels that source_topic_map.yaml does not list
+# (read by pipeline/normalize/label_topics.py).
+#
+# Such a label is read with the keyword rules of topics.yaml after list
+# numbers, dashes and slashes are taken off ("1. multi-agent systems",
+# "computer-graphics"), and a label one typing slip away from a keyword
+# ("artificial intelligene") counts as that keyword. Only labels that name no
+# field at all are listed here; they give no topic and leave the review queue.
+# A label that names a field the taxonomy lacks is fixed in topics.yaml, by a
+# keyword on the right topic, not here.
+ignore:
+  - applications
+  - systems
+  - research
+  - development
+  - workshop
+  - scientific conference
+  - thesis competition
+  - training
+  - standards
+  - performance
+  - modeling
+  - modelling
+  - design
+  - planning
+  - safety
+  - resilience
+  - stabilization
+  - memory
+  - games
+  - fantasy
+  - storytelling
+  - creativity
+  - america
+  - punjab
+  - astrology
+  - user centric
+  - infrastructures
+  - critical infrastructure
+  - corporate purpose
+  - nation state
+  - open source
+  # Words that name several fields at once (building or computer
+  # architecture, education or machine learning, any science).
+  - architecture
+  - architectures
+  - learning
+  - science
+  - signal
+  - society
+  - race
+  - content analysis

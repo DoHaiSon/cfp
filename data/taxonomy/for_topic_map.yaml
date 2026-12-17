@@ -136,8 +136,8 @@ codes:
     allowed: [signal-processing, vlsi-circuits, power-energy, control, robotics, photonics, communications,
               embedded-systems, antennas-electromagnetics]
   "0909": {allowed: [databases, computational-science], fallback: [remote-sensing]}  # Geomatic engineering
-  "0910": {allowed: [robotics, control, computer-vision]}  # Manufacturing engineering
-  "0913": {allowed: [robotics, control]}  # Mechanical engineering
+  "0910": {allowed: [robotics, control, computer-vision, mechanical-engineering]}  # Manufacturing engineering
+  "0913": {allowed: [robotics, control, mechanical-engineering]}  # Mechanical engineering
   "0999": {allowed: all}
 
   # ANZSRC 2008, division 10: Technology
