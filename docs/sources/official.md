@@ -132,7 +132,9 @@ two links of the same host whose text or address says "important dates",
   full text goes to `extra.venue`.
 - **Sites** (`venues`), for an edition held in several places: a sentence
   about the event "... will be held in Sydney, Atlanta, and Paris" (cities,
-  each with an optional country), with the role ("Main", "Satellite",
+  each with an optional country or state code, the last two joined by "and"
+  or "&", so the commas of one address such as "Seattle, Washington" are
+  not a list; a university, hotel or venue hall is not a site), with the role ("Main", "Satellite",
   "Hub") and dates on or just after each city's own line, or, without such a
   sentence, two or more lines that each give a place and a role in brackets,
   one of them not the main one. A meeting room list is not read as sites.

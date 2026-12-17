@@ -27,6 +27,9 @@ from . import dates as date_parser
 from .dedupe import display_order
 from .text import fold
 
+# Version of the official page rules whose site lists need no role
+# (pipeline/adapters/official_pages.py, SITES_RULE).
+SITES_RULE = 2
 ROLE_WORDS = (
     ("main", re.compile(r"\b(?:main|primary|principal|central)\b", re.I)),
     ("satellite", re.compile(r"\b(?:satellite|hub|second(?:ary)?\s+(?:site|venue)|co-?host(?:ed)?\s+site)\b", re.I)),
@@ -203,7 +206,8 @@ def is_city(city, code, explicit, cities, regional=False):
     cities
         A :class:`country.CityTable`.
     """
-    if not city or not code:
+    if not city or not code or re.fullmatch(r"[A-Z]{2,3}", city):
+        # A state or province code ("Denver, CO, USA") is not a city.
         return False
     if cities.is_city_of(city, code):
         return True
@@ -276,6 +280,13 @@ def record_venues(candidate, names):
     raw = candidate.get("raw") or {}
     places = []
     listed = raw.get("venues")
+    extra = raw.get("extra") if isinstance(raw.get("extra"), dict) else {}
+    # The first rules that read sites from a page took the commas of one
+    # address ("Seattle, Washington") for a list. A list from those pages
+    # counts only when the page gave each site a role.
+    if isinstance(listed, list) and not (extra.get("sites_rule") or 0) >= SITES_RULE and not any(
+            isinstance(item, dict) and item.get("role") for item in listed):
+        listed = None
     if isinstance(listed, list):
         for item in listed:
             if isinstance(item, dict) and item.get("location"):
@@ -285,7 +296,6 @@ def record_venues(candidate, names):
                 places.append({"location": item.strip(), "role": None, "when": None})
     if len(places) < 2 and candidate.get("location"):
         places = split_text(candidate["location"], names)
-    extra = raw.get("extra") if isinstance(raw.get("extra"), dict) else {}
     if len(places) < 2 and isinstance(extra.get("venue"), str):
         places = split_text(extra["venue"], names)
     if len(places) < 2:
