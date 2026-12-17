@@ -52,10 +52,13 @@ test.describe("detail panel", () => {
     const detail = page.locator("#detail");
     await expect(detail).toBeVisible();
     // ICASSP is in ICORE 2026 (A*) and CORE 2023 (A), not in CORE 2021.
+    // Both are CORE tables, so they share one block.
     const tiles = detail.locator(".rank-tile");
-    await expect(tiles).toHaveCount(2);
-    await expect(tiles.first()).toContainText("ICORE 2026");
-    await expect(detail.locator(".rank-grid")).not.toContainText("CORE 2021");
+    await expect(tiles).toHaveCount(1);
+    await expect(tiles.first().locator(".rank-src")).toHaveText("CORE");
+    await expect(tiles.first().locator(".rank-year")).toHaveText("ICORE 2026");
+    await expect(tiles.first().locator(".rank-history")).toHaveText("A 2023");
+    await expect(detail.locator(".rank-grid")).not.toContainText("2021");
     await expect(detail.locator(".rank-val", { hasText: "–" })).toHaveCount(0);
   });
 
