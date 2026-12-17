@@ -77,7 +77,18 @@ export function createAgenda(container, onOpen, options = {}) {
   if (options.title) container.replaceChildren(list, empty);
   else container.replaceChildren(title, list, empty);
 
+  /** What the list shows, to leave it as it is when that stays the same. */
+  let drawn = null;
+
   function render(day, events) {
+    // Data that lands just after a page slides mostly brings the same
+    // events for the day: the list then stays as it is.
+    const shows = [lang(), day, ...events.map((event) => {
+      const props = event.extendedProps || {};
+      return [event.title, props.type, props.status, props.at, props.editionId, notesOf(props).join(" · ")].join("~");
+    })].join("|");
+    if (shows === drawn) return;
+    drawn = shows;
     title.textContent = day ? formatDayWith(day, { weekday: "long", month: "long", day: "numeric" }) : "";
     list.replaceChildren();
     empty.hidden = events.length > 0;

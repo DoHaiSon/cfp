@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { SHEET, SWIPE, sheetRelease, swipeDecision } from "../../web/src/gestures.js";
 import {
   MAX_SPAN_DAYS, addDays, addMonths, dayMarks, daysInMonth, eventDays, eventsByDay, isDay, localToday, monthMatrix,
-  monthStart, moveDay, nextSelection, sameMonth, weekStart, weekday,
+  monthShows, monthStart, moveDay, nextSelection, sameMonth, weekStart, weekday,
 } from "../../web/src/month_math.js";
 import { PHONE_WIDTH, isPhone } from "../../web/src/screen.js";
 
@@ -172,5 +172,31 @@ describe("screen size", () => {
     expect(isPhone(PHONE_WIDTH)).toBe(true);
     expect(isPhone(390)).toBe(true);
     expect(isPhone(PHONE_WIDTH + 1)).toBe(false);
+  });
+});
+
+describe("what a month grid shows", () => {
+  const event = (type) => ({ extendedProps: { type } });
+  const state = (byDay) => ({ month: "2027-01-01", selected: "2027-01-04", today: "2026-12-17", byDay });
+
+  it("stays the same for new data with the same marks", () => {
+    const before = new Map([["2027-01-04", [event("deadline")]]]);
+    const after = new Map([["2027-01-04", [event("deadline")]], ["2027-03-09", [event("conference")]]]);
+    expect(monthShows(state(after), "2027-01-04")).toBe(monthShows(state(before), "2027-01-04"));
+  });
+
+  it("changes when a day of the grid gets another mark", () => {
+    const before = new Map([["2027-01-04", [event("deadline")]]]);
+    const after = new Map([["2027-01-04", [event("deadline")]], ["2027-02-01", [event("conference")]]]);
+    // February 1 is in the last week of the grid of January.
+    expect(monthShows(state(after), "2027-01-04")).not.toBe(monthShows(state(before), "2027-01-04"));
+  });
+
+  it("changes with the selected day, the focus and the language", () => {
+    const byDay = new Map();
+    const shown = monthShows(state(byDay), "2027-01-04");
+    expect(monthShows({ ...state(byDay), selected: "2027-01-05" }, "2027-01-04")).not.toBe(shown);
+    expect(monthShows(state(byDay), "2027-01-05")).not.toBe(shown);
+    expect(monthShows(state(byDay), "2027-01-04", { lang: "vi" })).not.toBe(shown);
   });
 });

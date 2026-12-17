@@ -32,7 +32,7 @@ import { isPhone } from "./screen.js";
 import { createSearch } from "./search_ui.js";
 import { applyTheme, nextTheme, storedTheme } from "./theme.js";
 import { formatDay } from "./timefmt.js";
-import { afterMotion, followWheel, slideOnChange, zoomView } from "./transitions.js";
+import { afterMotion, followWheel, isMoving, slideOnChange, zoomView } from "./transitions.js";
 import { daysUntil, searchTarget, upcomingDeadlines } from "./upcoming.js";
 import { decodeState, encodeState } from "./url_state.js";
 import { addYears, yearOf } from "./year_math.js";
@@ -377,15 +377,25 @@ async function start() {
     yearDrawn = { key, byDay };
   }
 
-  let preparing = 0;
-  /** Draw the hidden year view once the browser is idle. */
+  let preparing = false;
+  /**
+   * Draw the hidden year view once the browser is idle and nothing moves.
+   * Safari, with no idle callback, would come back 300 ms into a slide, so
+   * the wait starts again once the slide has ended.
+   */
   function prepareYear() {
     if (preparing) return;
+    preparing = true;
     const later = window.requestIdleCallback || ((job) => setTimeout(job, 300));
-    preparing = later(() => {
-      preparing = 0;
-      if (!parts().year) afterMotion(drawYear);
+    const calm = () => later(() => {
+      if (isMoving()) {
+        afterMotion(calm);
+        return;
+      }
+      preparing = false;
+      if (!parts().year) drawYear();
     }, { timeout: 2000 });
+    calm();
   }
 
   /**
