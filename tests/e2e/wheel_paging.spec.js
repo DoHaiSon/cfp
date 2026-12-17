@@ -104,8 +104,8 @@ test.describe("wheel paging on a wide screen", () => {
         await page.waitForTimeout(16);
       }
       expect(errors).toEqual([]);
-      const moves = JSON.stringify(await page.evaluate(() => window.cfpWheel));
-      await expect(heading, `moves ${moves}`).toHaveText(title);
+      const went = JSON.stringify(await page.evaluate(() => window.cfpWheel));
+      await expect(heading, `wheel ${went}`).toHaveText(title);
       expect(await scrolled(page)).toEqual({ window: 0, box: 0 });
     }
   });
