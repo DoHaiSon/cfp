@@ -6,7 +6,7 @@ from pathlib import Path
 
 from rapidfuzz import fuzz
 
-from .dedupe import same_acronym, same_title, spells_acronym, title_agreement
+from .dedupe import event_types, generic_title, same_acronym, same_title, spells_acronym, title_agreement
 from .text import fold, normalize_acronym, slugify
 
 TITLE_MATCH = 92
@@ -240,6 +240,16 @@ def title_check(acronym_norm, name, row, strict=False):
     (:func:`~pipeline.normalize.dedupe.spells_acronym`: ``ISCAS`` and
     CORE 2008's ``CIRSYS`` "International Symposium on Circuits and
     Systems") and the two hold the same distinctive words.
+
+    Unless the acronyms are alike (:func:`alike_acronyms`), two more things
+    count against a row: a name or title with only field words
+    (:func:`~pipeline.normalize.dedupe.generic_title`: CICAI's "CAAI
+    International Conference on Artificial Intelligence" and the generic
+    ``IC-AI`` row), and names that say they are different kinds of event
+    (:func:`~pipeline.normalize.dedupe.event_types`: ITA's "International
+    Congress on Information, Technology and Applications" and ICITA's
+    "International Conference on Information Technology and
+    Applications"). Such a check carries a ``reason``.
     """
     agreement = title_agreement(name, row["title"], acronym_norm)
     status = agreement["status"]
@@ -247,13 +257,47 @@ def title_check(acronym_norm, name, row, strict=False):
         ok = status in ("same", "subset", "overlap") or (status == "acronym_only" and not strict)
     else:
         ok = status == "same" and spells_acronym(acronym_norm, row["title"])
-    return {"ok": ok, "status": status, "score": agreement["score"]}
+    check = {"ok": ok, "status": status, "score": agreement["score"]}
+    if ok and not alike_acronyms(acronym_norm, row["acronym_norm"]):
+        if generic_title(row["title"], acronym_norm) or generic_title(name, acronym_norm):
+            check.update(ok=False, reason="the title holds only field words and the acronyms differ")
+        else:
+            ours, theirs = event_types(name), event_types(row["title"])
+            if ours and theirs and not ours & theirs:
+                check.update(ok=False, reason="the titles name different kinds of event and the acronyms differ")
+    return check
+
+
+def alike_acronyms(left, right):
+    """Whether two acronyms are the same event's, not only related.
+
+    Stricter than :func:`related_acronyms`: both must be given and be the
+    same once the words that sources add are taken off, or spell the same
+    letters. ``ITA`` and ``ICITA`` are related (one ends with the other) but
+    not alike, and neither are a missing acronym and any other.
+
+    Parameters
+    ----------
+    left, right
+        Normalized acronyms.
+
+    Returns
+    -------
+    A bool.
+    """
+    if not left or not right:
+        return False
+    if same_acronym(left, right):
+        return True
+    return re.sub(r"[^A-Z0-9]", "", left.upper()) == re.sub(r"[^A-Z0-9]", "", right.upper())
 
 
 def _candidate(row, score, check=None):
     found = {"title": row["title"], "acronym": row["acronym"], "rank": row["rank"], "score": score}
     if check is not None:
         found["agreement"] = check["status"]
+        if check.get("reason"):
+            found["reason"] = check["reason"]
     return found
 
 

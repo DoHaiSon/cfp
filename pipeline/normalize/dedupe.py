@@ -900,6 +900,80 @@ def _stem(word):
     return word
 
 
+# Words that name a broad field rather than one event. A title whose
+# distinctive words are all field words ("International Conference on
+# Artificial Intelligence", "International Conference on Information
+# Technology and Applications") fits many events, so it confirms a ranking
+# row only together with the same acronym (see
+# :func:`~pipeline.normalize.ranking.title_check`). Words are in the form
+# :func:`title_words` gives them, without plural endings.
+FIELD_WORDS = frozenset("""
+    artificial intelligence intelligent ai computing computer computation computational
+    information it ict technology science engineering application system network networking
+    communication data software electronic electrical digital advanced advance recent trend
+    emerging innovation innovative applied research development
+""".split())
+# Kinds of event. Two names that each say what kind of event they are and
+# share no kind ("International Congress on ..." and "International
+# Conference on ...") name different events unless the acronyms agree.
+EVENT_TYPE_WORDS = {
+    "conference": "conference", "conferences": "conference", "congress": "congress",
+    "symposium": "symposium", "symposia": "symposium", "workshop": "workshop", "workshops": "workshop",
+    "colloquium": "colloquium", "summit": "summit", "forum": "forum",
+}
+
+
+def generic_title(text, acronym_norm=""):
+    """Whether a name or ranking title holds only field words.
+
+    Parameters
+    ----------
+    text
+        Full name of an edition, or a ranking-table title.
+    acronym_norm
+        Normalized acronym of the series.
+
+    Returns
+    -------
+    True when every distinctive word (:func:`title_words`) is one of the
+    ``FIELD_WORDS``, or there is none: "International Conference on
+    Artificial Intelligence" is generic, "CAAI International Conference on
+    Artificial Intelligence" and "Eurosys Conference" are not (an empty
+    list that comes from the acronym spelled as a word is not generic).
+    A title that keeps a former name in brackets is generic only when that
+    name is too.
+    """
+    if not fold(text):
+        return False
+    for name in title_names(text):
+        words = title_words(name, acronym_norm)
+        if not words:
+            plain = [word for word in re.split(r"[^a-z0-9]+", fold(name))
+                     if len(word) > 1 and not any(ch.isdigit() for ch in word)
+                     and word not in GENERIC_WORDS and word not in FILLER_WORDS]
+            if plain:
+                return False
+        elif not all(word in FIELD_WORDS for word in words):
+            return False
+    return True
+
+
+def event_types(text):
+    """Kinds of event a name says it is, from ``EVENT_TYPE_WORDS``.
+
+    Parameters
+    ----------
+    text
+        Full name of an edition, or a ranking-table title.
+
+    Returns
+    -------
+    A set such as ``{"congress"}``; empty when the name says no kind.
+    """
+    folded = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", fold(text))
+    return {EVENT_TYPE_WORDS[word] for word in re.split(r"[^a-z0-9]+", folded) if word in EVENT_TYPE_WORDS}
+
+
 def title_words(text, acronym_norm=""):
     """Distinctive words of a name or ranking title, to compare one with another.
 
