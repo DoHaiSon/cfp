@@ -35,7 +35,10 @@ within 6 days.
    is read when `data/public` holds no edition of it that has not ended yet.
    A `url_template` gives one page per year still missing (`{year}` is 2027,
    `{yy}` is 27; from October on only the next year is tried); a `homepage`
-   or `edition_url` is read once and must name `ACRONYM <year>`. No country
+   or `edition_url` is read once and must name `ACRONYM <year>`. A stable
+   `homepage` of a series the database holds no edition of is also read for
+   this year after September (the same page, no extra request), so a newly
+   listed series such as ICCAIS shows its latest edition. No country
    is assumed. The list and the per-field report are described in
    `docs/COVERAGE.md`.
 

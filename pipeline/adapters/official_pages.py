@@ -1694,7 +1694,10 @@ def reference_targets(reference, editions, today):
     -------
     Targets as :func:`series_targets` gives them, for every series with an
     address and no unfinished edition. A ``url_template`` gives one target
-    per year that the database does not hold yet.
+    per year that the database does not hold yet. From October on only the
+    next year is read, except that a stable ``homepage`` of a series the
+    database holds no edition of is read for this year too, so a newly
+    listed series shows its latest edition.
     """
     from pipeline import coverage
 
@@ -1712,6 +1715,13 @@ def reference_targets(reference, editions, today):
             continue
         held = {int(edition_id.rsplit("-", 1)[-1]) for edition_id in found["editions"]
                 if edition_id.rsplit("-", 1)[-1].isdigit()}
+        wanted = list(years)
+        if not found["editions"] and today.year not in wanted and item.get("homepage"):
+            # A series the database has never held: its stable page still
+            # names this year's edition, which then shows up and can be
+            # searched until the next one is announced. One page, no extra
+            # request.
+            wanted.insert(0, today.year)
         entry = {"slug": coverage.norm(item["acronym"]), "acronym": item["acronym"], "name": item.get("name"),
                  "kind": item.get("kind", "conference"), "country": None, "reference": True,
                  "topics": list(item.get("topics") or []), "organiser": None,
@@ -1721,7 +1731,7 @@ def reference_targets(reference, editions, today):
                 if year not in held:
                     targets.append({"series": entry, "url": fill_year(item["url_template"], year), "years": [year]})
         else:
-            targets.append({"series": entry, "url": item.get("homepage") or item["edition_url"], "years": list(years)})
+            targets.append({"series": entry, "url": item.get("homepage") or item["edition_url"], "years": wanted})
     return targets
 
 

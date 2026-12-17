@@ -736,6 +736,15 @@
   why: triennial flagship congress of the International Federation of Automatic Control
   checked: '2026-12-15: IFAC congresses page (ifac-control.org/conferences/ifac-congresses/) links ifac2014.org, ifac2017.org, ifac2020.org, ifac2023.org and ifac2026.org (23rd WC, Busan); www.ifac2026.org loads. Triennial; 24th WC 2029 Amsterdam and 25th 2032 Honolulu listed without sites, so fall back to that IFAC page if ifac2029.org does not appear'
 
+- acronym: ICCAIS
+  name: International Conference on Control, Automation and Information Sciences
+  field: control
+  kind: conference
+  since: 2012
+  homepage: https://iccais.info/
+  why: annual control, automation and information sciences conference with proceedings in IEEE Xplore, asked for by the user
+  checked: '2026-12-17: iccais.info shows ICCAIS 2026, 23-26 Nov 2026, Kita Kyushu, Japan, and links ICCAIS 2026 to iccais.info/2026, which redirects to ds2eldia.jp/iccais2026/ (15th ICCAIS, Nov 22-25 2026). iccais.info/2027 not found yet. No robots.txt on either host'
+
 - acronym: CCTA
   name: IEEE Conference on Control Technology and Applications
   field: control
