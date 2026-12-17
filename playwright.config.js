@@ -17,7 +17,7 @@ export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
-  retries: process.env.CI ? 1 : 0,
+  retries: process.env.CI && !process.env.PERF ? 1 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : [["list"]],
   use: {
     baseURL: `http://localhost:${PORT}/`,
@@ -26,9 +26,16 @@ export default defineConfig({
     viewport: { width: 1280, height: 800 },
     trace: "retain-on-failure",
   },
-  projects: [
-    { name: "chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
-  ],
+  // With PERF=1 only the frame times of the transitions run, in Chromium
+  // and WebKit, on whatever build dist holds (the real data on CI).
+  projects: process.env.PERF
+    ? [
+      { name: "chromium-phone", testMatch: /transitions_perf/, use: { browserName: "chromium" } },
+      { name: "webkit-phone", testMatch: /transitions_perf/, use: { browserName: "webkit" } },
+    ]
+    : [
+      { name: "chromium", testIgnore: /transitions_perf/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
+    ],
   webServer: {
     command: process.env.CI ? PREVIEW : `${SAMPLE_BUILD} && ${PREVIEW}`,
     url: `http://localhost:${PORT}/`,
