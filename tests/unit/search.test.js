@@ -281,12 +281,17 @@ describe("search speed", () => {
     const index = buildSearchIndex([...editions, icassp27], rows);
     const queries = ["i", "ic", "ica", "icas", "icass", "icassp", "icasp", "acoustics speech", "ieee icc 2027", "hanoi", "conference", pool[3], `${pool[7].slice(0, 4)} ${pool[8]}`];
     for (const q of queries) search(index, q, { now });
-    let worst = 0;
-    for (const q of queries) {
-      const started = performance.now();
-      search(index, q, { now });
-      worst = Math.max(worst, performance.now() - started);
-    }
+    // The median of 7 runs of each query, so one pause of a busy CI machine
+    // does not decide the result. A keystroke stays well under a frame.
+    const median = (q) => {
+      const times = Array.from({ length: 7 }, () => {
+        const started = performance.now();
+        search(index, q, { now });
+        return performance.now() - started;
+      }).sort((a, b) => a - b);
+      return times[3];
+    };
+    const worst = Math.max(...queries.map(median));
     expect(worst).toBeLessThan(20);
     expect(ids(search(index, "icassp", { now }))).toEqual(["icassp-2027"]);
   });
