@@ -86,8 +86,8 @@ jobs:
           '
       - name: Unit tests
         run: npx vitest run
-      - name: Install Chromium for Playwright
-        run: npx playwright install --with-deps chromium
+      - name: Install Chromium and WebKit for Playwright
+        run: npx playwright install --with-deps chromium webkit
       - name: Build with sample data
         run: node scripts/prepare_data.js --fixtures && npx vite build
       - name: End to end tests
