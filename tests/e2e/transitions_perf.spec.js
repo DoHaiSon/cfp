@@ -9,6 +9,8 @@
  * - ``frames``: frames drawn.
  * - ``dropped``: frames missed, counted from the gaps between frames.
  * - ``worst``: longest gap between two frames in ms.
+ * - ``moving``: frames missed while a motion runs (``html.cfp-moving``),
+ *   leaving out the work done once the motion has ended.
  * - ``longTasks``, ``longMs``: tasks over 50 ms and their time (Chromium).
  * - ``top``: functions that took the most time, for some motions
  *   (Chromium).
@@ -33,11 +35,12 @@ test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile
 /** Record the frames and the long tasks from now on. */
 async function startRecording(page) {
   await page.evaluate(() => {
-    const record = { stamps: [], long: [], on: true };
+    const record = { stamps: [], moving: [], long: [], on: true };
     window.__perf = record;
     const tick = (time) => {
       if (!record.on) return;
       record.stamps.push(time);
+      record.moving.push(document.documentElement.classList.contains("cfp-moving"));
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -52,22 +55,26 @@ async function startRecording(page) {
 
 /** Stop recording and sum up the frames. */
 async function stopRecording(page) {
-  const { stamps, long, hasLong } = await page.evaluate(() => {
+  const { stamps, moving, long, hasLong } = await page.evaluate(() => {
     const record = window.__perf;
     record.on = false;
     if (record.observer) record.observer.disconnect();
-    return { stamps: record.stamps, long: record.long, hasLong: Boolean(record.observer) };
+    return { stamps: record.stamps, moving: record.moving, long: record.long, hasLong: Boolean(record.observer) };
   });
   let dropped = 0;
+  let duringMotion = 0;
   let worst = 0;
   for (let index = 1; index < stamps.length; index += 1) {
     const gap = stamps[index] - stamps[index - 1];
+    const missed = Math.max(0, Math.round(gap / FRAME_MS) - 1);
     worst = Math.max(worst, gap);
-    dropped += Math.max(0, Math.round(gap / FRAME_MS) - 1);
+    dropped += missed;
+    if (moving[index] || moving[index - 1]) duringMotion += missed;
   }
   return {
     frames: stamps.length,
     dropped,
+    moving: duringMotion,
     worst: Math.round(worst),
     longTasks: hasLong ? long.length : null,
     longMs: hasLong ? Math.round(long.reduce((sum, value) => sum + value, 0)) : null,
@@ -185,8 +192,9 @@ test("frame times of the phone transitions", async ({ page, browserName }, testI
 
   const total = Object.values(results).reduce((sum, item) => ({
     dropped: sum.dropped + item.dropped,
+    moving: sum.moving + item.moving,
     longMs: item.longMs === null ? null : (sum.longMs || 0) + item.longMs,
-  }), { dropped: 0, longMs: 0 });
+  }), { dropped: 0, moving: 0, longMs: 0 });
   results.total = total;
 
   const name = `${testInfo.project.name}.json`;
