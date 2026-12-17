@@ -332,9 +332,44 @@ test.describe("wheel on a wide screen", () => {
     await hover(page, "#calendar");
     await flick(page, 120, 3);
     await expect(page.locator("#range-title")).toHaveText("April 2027");
-    expect(await running(page, "#calendar .fc-view-harness")).toBeGreaterThan(0);
-    expect(await running(page, "#calendar .cfp-ghost")).toBeGreaterThan(0);
+    expect(await running(page, "#calendar")).toBeGreaterThan(0);
+    expect(await running(page, ".pages > .cfp-ghost")).toBeGreaterThan(0);
     await film(page, "desktop-wheel-month", 4);
+  });
+
+  test("a short pull shows the next month coming and springs back", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    await hover(page, "#calendar");
+    await flick(page, 15, 2);
+    expect(await page.locator("#calendar").evaluate((node) => node.style.transform)).toBe("translateY(-30px)");
+    await expect(page.locator(".pages > .cfp-side")).toHaveText("April 2027");
+    await expect(page.locator(".pages > .cfp-side")).toHaveCount(0);
+    await expect.poll(() => page.locator("#calendar").evaluate((node) => node.style.transform)).toBe("");
+    await page.waitForTimeout(300);
+    await expect(page.locator("#range-title")).toHaveText("March 2027");
+  });
+
+  test("a pull long enough turns the month once the wheel is still", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    await hover(page, "#calendar");
+    await flick(page, -100, 1);
+    await expect(page.locator("#range-title")).toHaveText("February 2027");
+    await page.waitForTimeout(500);
+    await expect(page.locator("#range-title")).toHaveText("February 2027");
+    await expect(page.locator(".pages > .cfp-side")).toHaveCount(0);
+  });
+
+  test("a short pull on the year shows the next year coming and springs back", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}&view=year`);
+    await hover(page, "#year-view");
+    await page.locator("#year-view").evaluate((box) => { box.scrollTop = box.scrollHeight; });
+    await flick(page, 20, 2);
+    const coming = page.locator(".pages > .cfp-side .year-grid");
+    await expect(coming).toHaveCount(1);
+    await expect(coming.locator('[data-month^="2028-01"]')).toHaveCount(1);
+    await expect(page.locator(".pages > .cfp-side")).toHaveCount(0);
+    await page.waitForTimeout(300);
+    await expect(page.locator("#range-title")).toHaveText("2027");
   });
 
   test("one flick of the wheel turns exactly one year", async ({ page }) => {

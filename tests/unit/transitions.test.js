@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { pageKey, pageStep, zoomTransform } from "../../web/src/calendar_view.js";
-import { createWheelPager, dragAxis, dragOffset, SETTLE, swipeSettle, WHEEL, wheelDelta } from "../../web/src/gestures.js";
+import { createWheelPull, dragAxis, dragOffset, SETTLE, swipeSettle, WHEEL, wheelDelta } from "../../web/src/gestures.js";
 import { afterMotion, isMoving, slideOnChange, zoomView } from "../../web/src/transitions.js";
 
 describe("pages of the calendar", () => {
@@ -101,53 +101,55 @@ describe("wheel that turns pages", () => {
     expect(wheelDelta({ deltaX: 30, deltaY: 0, deltaMode: 0, shiftKey: true })).toEqual({ dx: 30, dy: 0 });
   });
 
-  it("turns one page for a notch of a mouse wheel, down or right for the next", () => {
-    const pager = createWheelPager();
-    expect(pager.feed({ dy: 100, time: 0 })).toBe("next");
-    expect(pager.feed({ dy: -100, time: 1000 })).toBe("prev");
-    expect(pager.feed({ dx: 120, time: 2000 })).toBe("next");
-    expect(pager.feed({ dx: -120, time: 3000 })).toBe("prev");
+  it("follows a short pull and springs back when the wheel goes still", () => {
+    const wheel = createWheelPull();
+    expect(wheel.feed(20, 0)).toEqual({ pull: 20, turn: null });
+    expect(wheel.feed(20, 16)).toEqual({ pull: 40, turn: null });
+    expect(wheel.pulling()).toBe(true);
+    expect(wheel.settle(200)).toBe(null);
+    expect(wheel.pulling()).toBe(false);
   });
 
-  it("adds up small moves of a trackpad until they pass the threshold", () => {
-    const pager = createWheelPager();
-    expect(pager.feed({ dy: 20, time: 0 })).toBe(null);
-    expect(pager.feed({ dy: 20, time: 16 })).toBe(null);
-    expect(pager.feed({ dy: 20, time: 32 })).toBe("next");
+  it("turns once the wheel goes still after a long enough pull", () => {
+    const wheel = createWheelPull();
+    expect(wheel.feed(-100, 0)).toEqual({ pull: -100, turn: null });
+    expect(wheel.settle(200)).toBe("prev");
+  });
+
+  it("turns at once past the commit, down for the next", () => {
+    const wheel = createWheelPull();
+    expect(wheel.feed(100, 0).turn).toBe(null);
+    expect(wheel.feed(100, 16)).toEqual({ pull: 200, turn: "next" });
   });
 
   it("turns a single page for a whole flick and its glide", () => {
-    const pager = createWheelPager();
+    const wheel = createWheelPull();
     const turns = [];
-    for (let time = 0; time < 1200; time += 16) turns.push(pager.feed({ dy: 120 - time / 12, time }));
+    for (let time = 0; time < 1200; time += 16) turns.push(wheel.feed(120 - time / 12, time).turn);
     expect(turns.filter(Boolean)).toEqual(["next"]);
-    // A new gesture after a pause turns the next page.
-    expect(pager.feed({ dy: 100, time: 1200 + WHEEL.quiet + 1 })).toBe("next");
+    expect(wheel.settle(1300)).toBe(null);
+    expect(wheel.feed(200, 1200 + WHEEL.quiet + 1).turn).toBe("next");
   });
 
   it("turns nothing while the slide runs, even after a pause", () => {
-    const pager = createWheelPager();
-    expect(pager.feed({ dy: 100, time: 0 })).toBe("next");
-    expect(pager.feed({ dy: 100, time: WHEEL.quiet + 10 })).toBe(null);
-    expect(pager.feed({ dy: 100, time: 2 * WHEEL.quiet + 20 })).toBe(null);
-    // Notches far apart are separate gestures, one page each.
-    expect(pager.feed({ dy: 100, time: 2000 })).toBe("next");
-    expect(pager.feed({ dy: 100, time: 3000 })).toBe("next");
+    const wheel = createWheelPull();
+    expect(wheel.feed(200, 0).turn).toBe("next");
+    expect(wheel.feed(200, WHEEL.quiet + 10).turn).toBe(null);
+    expect(wheel.feed(200, 2 * WHEEL.quiet + 20).turn).toBe(null);
+    expect(wheel.feed(200, 2000).turn).toBe("next");
   });
 
-  it("starts over when the move changes direction or axis", () => {
-    const pager = createWheelPager();
-    expect(pager.feed({ dy: 40, time: 0 })).toBe(null);
-    expect(pager.feed({ dy: -40, time: 10 })).toBe(null);
-    expect(pager.feed({ dx: 40, time: 20 })).toBe(null);
-    expect(pager.feed({ dx: 40, time: 30 })).toBe("next");
+  it("ends at rest when the pull is taken back past its start", () => {
+    const wheel = createWheelPull();
+    wheel.feed(50, 0);
+    expect(wheel.feed(-80, 10)).toEqual({ pull: 0, turn: null });
+    expect(wheel.settle(200)).toBe(null);
   });
 
   it("ignores the rest of a gesture spent scrolling something else", () => {
-    const pager = createWheelPager();
-    pager.hold(0);
-    expect(pager.feed({ dy: 200, time: 50 })).toBe(null);
-    expect(pager.feed({ dy: 200, time: 100 })).toBe(null);
-    expect(pager.feed({ dy: 200, time: 100 + WHEEL.quiet + 1 })).toBe("next");
+    const wheel = createWheelPull();
+    wheel.hold(0);
+    expect(wheel.feed(300, 50)).toEqual({ pull: 0, turn: null });
+    expect(wheel.feed(300, 100 + WHEEL.quiet + 1).turn).toBe("next");
   });
 });

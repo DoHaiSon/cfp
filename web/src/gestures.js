@@ -162,8 +162,11 @@ export function dragAxis(dx, dy) {
 
 /** Defaults of the wheel that turns pages. */
 export const WHEEL = {
-  /** Distance in CSS pixels that turns the page. */
-  threshold: 50,
+  /** Pull in CSS pixels that turns the page at once. */
+  commit: 160,
+  /** Pull in CSS pixels that turns the page once the wheel is still. A
+      shorter pull springs back. */
+  release: 60,
   /** Pause in milliseconds that ends a gesture. */
   quiet: 150,
   /** Time in milliseconds after a turn when the wheel turns nothing, the
@@ -203,29 +206,41 @@ export function wheelDelta(event, options = {}) {
 }
 
 /**
- * Turns the wheel events of one gesture into at most one page turn.
+ * Turns the wheel events of one gesture into a pull on the page and at
+ * most one page turn, as a page pulled past its end in iOS.
  *
- * The moves add up until they pass the threshold, which turns the page.
- * The rest of the gesture, as the glide of a trackpad after the fingers
- * lift, is ignored until the wheel has been still for a moment, so one
- * flick never skips several pages.
+ * The moves add up into a pull that the page follows. A pull past
+ * ``commit`` turns the page at once. When the wheel goes still, a pull past
+ * ``release`` turns it and a shorter one springs back. The rest of the
+ * gesture, as the glide of a trackpad after the fingers lift, pulls nothing
+ * until the wheel has been still and the slide is over, so one flick never
+ * skips pages.
  *
  * Parameters
  * ----------
  * options
- *     Object that overrides ``threshold``, ``quiet`` and ``lock`` of
- *     ``WHEEL``.
+ *     Object that overrides ``commit``, ``release``, ``quiet`` and
+ *     ``lock`` of ``WHEEL``.
  *
  * Returns
  * -------
- * Object with ``feed({dx, dy, time})``, which returns ``"next"``,
- * ``"prev"`` or null, and ``hold(time)``, which ignores the rest of the
- * gesture, for one spent scrolling something else.
+ * Object with
+ *
+ * ``feed(delta, time)``
+ *     Adds a move, positive down or right. Returns ``{pull, turn}``: the
+ *     pull to draw, and ``"next"`` or ``"prev"`` when the page turns.
+ * ``settle(time)``
+ *     For a wheel gone still. Returns ``"next"``, ``"prev"`` or null, a
+ *     spring back. The pull is 0 after it.
+ * ``hold(time)``
+ *     Ignores the rest of the gesture, for one spent scrolling something
+ *     else.
+ * ``pulling()``
+ *     Whether a pull is under way.
  */
-export function createWheelPager(options = {}) {
-  const { threshold, quiet, lock } = { ...WHEEL, ...options };
-  let sum = 0;
-  let axis = "";
+export function createWheelPull(options = {}) {
+  const { commit, release, quiet, lock } = { ...WHEEL, ...options };
+  let pull = 0;
   let last = -Infinity;
   let turned = -Infinity;
   let spent = false;
@@ -233,30 +248,39 @@ export function createWheelPager(options = {}) {
   function hold(time) {
     last = time;
     spent = true;
-    sum = 0;
+    pull = 0;
   }
 
-  function feed({ dx = 0, dy = 0, time = 0 } = {}) {
-    // A gesture ends once the wheel is still and the slide it started is over.
-    if (time - last > quiet && time - turned > lock) {
-      sum = 0;
-      axis = "";
-      spent = false;
-    }
-    last = time;
-    if (spent) return null;
-    const along = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
-    const delta = along === "x" ? dx : dy;
-    if (!delta) return null;
-    if (along !== axis || Math.sign(sum) !== Math.sign(delta)) sum = 0;
-    axis = along;
-    sum += delta;
-    if (Math.abs(sum) < threshold) return null;
-    const step = sum > 0 ? "next" : "prev";
+  function finish(time) {
+    const turn = pull > 0 ? "next" : "prev";
+    const reached = pull;
     hold(time);
     turned = time;
-    return step;
+    return { pull: reached, turn };
   }
 
-  return { feed, hold };
+  function feed(delta, time) {
+    // A gesture ends once the wheel is still and the slide it started is over.
+    if (time - last > quiet && time - turned > lock) {
+      spent = false;
+      pull = 0;
+    }
+    last = time;
+    const move = Number(delta) || 0;
+    if (spent || !move) return { pull, turn: null };
+    // A pull taken back past its start ends at rest.
+    pull = pull && Math.sign(pull + move) !== Math.sign(pull) ? 0 : pull + move;
+    if (Math.abs(pull) >= commit) return finish(time);
+    return { pull, turn: null };
+  }
+
+  function settle(time) {
+    if (!pull) return null;
+    if (Math.abs(pull) >= release) return finish(time).turn;
+    spent = true;
+    pull = 0;
+    return null;
+  }
+
+  return { feed, settle, hold, pulling: () => pull !== 0 };
 }
