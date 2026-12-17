@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-17T09:18:11Z",
+ "data_generated_at": "2026-12-17T09:25:55Z",
  "year": 2026,
  "editions": 3678,
  "errors": 0,
  "errors_hidden_or_flagged": 18,
- "warnings": 552,
+ "warnings": 375,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
@@ -32872,43 +32872,11 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 224,
-   "open": 218,
+   "count": 47,
+   "open": 43,
    "items": [
     {
-     "id": "abz-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "acess-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "acit-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "act-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "agentevalsci-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "ai4x-2027",
-     "status": "unknown"
-    },
-    {
      "id": "aial-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "ajcc-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "amtme-2027",
      "status": "unknown"
     },
     {
@@ -32916,23 +32884,7 @@
      "status": "unknown"
     },
     {
-     "id": "animex-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "arabicnlp-c531-2026",
-     "status": "unknown"
-    },
-    {
      "id": "arrsi-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "atigb-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "automl-2026",
      "status": "unknown"
     },
     {
@@ -32944,14 +32896,6 @@
      "status": "unknown"
     },
     {
-     "id": "beyondfacts-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "biosensors-2027",
-     "status": "unknown"
-    },
-    {
      "id": "causalityanduncertainty-2026",
      "status": "unknown"
     },
@@ -32960,75 +32904,11 @@
      "status": "unknown"
     },
     {
-     "id": "ccseit-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "ceac-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "ceu-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "cguodishacon-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "cied-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "citi-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "cobem-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "coit-2027",
-     "status": "unknown"
-    },
-    {
      "id": "conga-2026",
      "status": "unknown"
     },
     {
-     "id": "coolchips-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "cosite-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "coudp-2027",
-     "status": "unknown"
-    },
-    {
      "id": "csf-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "csita-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "dapps-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "darkness-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "debs-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "deon-2027",
      "status": "unknown"
     },
     {
@@ -33048,31 +32928,7 @@
      "status": "unknown"
     },
     {
-     "id": "digitas-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "dmii-2027",
-     "status": "unknown"
-    },
-    {
      "id": "dsm-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "eaaop8-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "eacl-37e4-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "earli-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "eca-2027",
      "status": "unknown"
     },
     {
@@ -33080,124 +32936,7 @@
      "status": "unknown"
     },
     {
-     "id": "ecgbl-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "eit-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "emmental-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "encode-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "es-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "esref-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "ests-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "ethics-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "eurobioc-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "faimibridgeepimi-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "ficc-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "fightingtothefinish-2025",
-     "status": "unknown"
-    },
-    {
-     "id": "fmat-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "forc-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "fscagri-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "ftc-2027",
-     "status": "unknown"
-    },
-    {
      "id": "goingromance-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "hpsripsc-2027",
-     "hidden": true,
-     "status": "unknown"
-    },
-    {
-     "id": "i4cs-2024",
-     "status": "unknown"
-    },
-    {
-     "id": "i4cs-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "iathec-2025",
-     "status": "unknown"
-    },
-    {
-     "id": "ic-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icace-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icacm-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icacte-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icapm-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icaset-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icast-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icbsbt-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "iccait-2027",
      "status": "unknown"
     },
     {
@@ -33205,59 +32944,7 @@
      "status": "unknown"
     },
     {
-     "id": "iccbe-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "iccc-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icccs-a298-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "iccea-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "iccet-5451-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "iccgi-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "iccoe-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "iccta-a518-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icctac-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icctech-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icdca-2027",
-     "status": "unknown"
-    },
-    {
      "id": "icdl-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icds-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icecer-2027",
      "status": "unknown"
     },
     {
@@ -33265,131 +32952,7 @@
      "status": "unknown"
     },
     {
-     "id": "iceim-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icfgit-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icfmce-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icgcc-2025",
-     "status": "unknown"
-    },
-    {
-     "id": "icgcet-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icgst-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icicit-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icict-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icict-2b4d-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icimia-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icirca-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icirtt-2027",
-     "status": "unknown"
-    },
-    {
      "id": "icis-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "icit-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icita-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icitcs-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icitl-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icmdrse-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icmece-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icmic-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icmpme-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icms-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icmsn-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icmssm-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icngcit-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icnst-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icoce-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icoms-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icpst-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icset-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icsports-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "icssit-2027",
      "status": "unknown"
     },
     {
@@ -33397,68 +32960,7 @@
      "status": "unknown"
     },
     {
-     "id": "idetccie-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "iesti-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "ietc-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "igg-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "ihm-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "iirw-2027",
-     "status": "unknown"
-    },
-    {
      "id": "imeko-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "imfuture-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "imps-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "irceas-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "isas-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "iseda-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "ismsit-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "isociety-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "jci-2026",
-     "hidden": true,
-     "status": "unknown"
-    },
-    {
-     "id": "jita-2026",
      "status": "unknown"
     },
     {
@@ -33471,67 +32973,11 @@
      "status": "unknown"
     },
     {
-     "id": "lmgi-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "lssc-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "mat-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "mcsi-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "meacm-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "mema-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "mercon-2027",
-     "status": "unknown"
-    },
-    {
      "id": "miccai-1369-2026",
      "status": "unknown"
     },
     {
-     "id": "mmie-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "mmse-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "mobiuk-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "msme-2027",
-     "status": "unknown"
-    },
-    {
      "id": "multilll-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "multipolarity-2025",
-     "status": "unknown"
-    },
-    {
-     "id": "nano-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "naome-2027",
      "status": "unknown"
     },
     {
@@ -33543,39 +32989,7 @@
      "status": "unknown"
     },
     {
-     "id": "niccolomachiavelliandspain-2025",
-     "status": "unknown"
-    },
-    {
-     "id": "nicolasmaquiaveloyespana-2025",
-     "status": "unknown"
-    },
-    {
-     "id": "norsk-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "odin-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "picet-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "pmi-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "pmsn-2028",
-     "status": "unknown"
-    },
-    {
      "id": "poleval-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "powertech-2027",
      "status": "unknown"
     },
     {
@@ -33583,43 +32997,7 @@
      "status": "unknown"
     },
     {
-     "id": "pv-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "qr2mse-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "rqd-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "rsce-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "rtsi-2027",
-     "status": "unknown"
-    },
-    {
      "id": "saas-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "sai-2025",
-     "status": "unknown"
-    },
-    {
-     "id": "sai-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "sai-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "sampta-2027",
      "status": "unknown"
     },
     {
@@ -33632,23 +33010,7 @@
      "status": "unknown"
     },
     {
-     "id": "sea-2027",
-     "status": "unknown"
-    },
-    {
      "id": "sepln-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "siet-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "simc-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "smartagri-susy-2027",
      "status": "unknown"
     },
     {
@@ -33656,23 +33018,7 @@
      "status": "unknown"
     },
     {
-     "id": "sose-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "spower-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "sscet-2027",
-     "status": "unknown"
-    },
-    {
      "id": "sspp-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "stc-2027",
      "status": "unknown"
     },
     {
@@ -33680,27 +33026,11 @@
      "status": "unknown"
     },
     {
-     "id": "sustainableaiotafrasia-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "sustech-2027",
-     "status": "unknown"
-    },
-    {
      "id": "syntaxfest-2027",
      "status": "unknown"
     },
     {
-     "id": "taasp-2026",
-     "status": "unknown"
-    },
-    {
      "id": "tau-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "technovagrace-2027",
      "status": "unknown"
     },
     {
@@ -33718,10 +33048,6 @@
      "status": "unknown"
     },
     {
-     "id": "thermprocessforum-2027",
-     "status": "unknown"
-    },
-    {
      "id": "time-2027",
      "status": "unknown"
     },
@@ -33734,47 +33060,11 @@
      "status": "unknown"
     },
     {
-     "id": "ucberkeley-2026",
-     "status": "unknown"
-    },
-    {
      "id": "ufms-2026",
      "status": "unknown"
     },
     {
      "id": "unicornsummit-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "wat-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "wcmnm-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "wcse-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "womenincircus-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "woot-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "wses-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "ysda-2026",
-     "status": "unknown"
-    },
-    {
-     "id": "zinc-2027",
      "status": "unknown"
     }
    ]

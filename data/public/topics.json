@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T09:18:11Z",
+  "generated_at": "2026-12-17T09:25:55Z",
   "schema_version": 1,
   "topics": [
     {
@@ -213,9 +213,9 @@
       "vi": "Giao thông và phương tiện"
     },
     {
-      "en": "Antennas",
+      "en": "Antennas, microwaves and electromagnetics",
       "id": "antennas-electromagnetics",
-      "vi": "Anten"
+      "vi": "Anten, vi ba và điện từ"
     },
     {
       "en": "Remote sensing and geoscience",
@@ -278,9 +278,9 @@
       "vi": "Ngôn ngữ học và ngoại ngữ"
     },
     {
-      "en": "Humanities",
+      "en": "Humanities, history and arts",
       "id": "humanities",
-      "vi": "Nhân văn"
+      "vi": "Nhân văn, lịch sử và nghệ thuật"
     },
     {
       "en": "Law",
@@ -301,6 +301,41 @@
       "en": "Information and library science",
       "id": "information-science",
       "vi": "Khoa học thông tin và thư viện"
+    },
+    {
+      "en": "Civil engineering and architecture",
+      "id": "civil-engineering",
+      "vi": "Xây dựng và kiến trúc"
+    },
+    {
+      "en": "Mechanical and manufacturing engineering",
+      "id": "mechanical-engineering",
+      "vi": "Cơ khí và chế tạo"
+    },
+    {
+      "en": "Materials and chemical engineering",
+      "id": "materials",
+      "vi": "Vật liệu và kỹ thuật hóa học"
+    },
+    {
+      "en": "Mathematics and statistics",
+      "id": "mathematics",
+      "vi": "Toán học và thống kê"
+    },
+    {
+      "en": "Environment, agriculture and sustainability",
+      "id": "environment",
+      "vi": "Môi trường, nông nghiệp và phát triển bền vững"
+    },
+    {
+      "en": "Computing and IT (general)",
+      "id": "computing-general",
+      "vi": "Máy tính và công nghệ thông tin (chung)"
+    },
+    {
+      "en": "Engineering and technology (general)",
+      "id": "engineering-general",
+      "vi": "Kỹ thuật và công nghệ (chung)"
     }
   ]
 }

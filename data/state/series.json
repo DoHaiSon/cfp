@@ -164,7 +164,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "vlsi-circuits"
+    "vlsi-circuits",
+    "mechanical-engineering"
    ],
    "url_template": null,
    "years": [
@@ -768,7 +769,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "formal-methods"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -949,7 +952,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "civil-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -1084,7 +1089,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -1209,7 +1216,8 @@
    ],
    "stable_homepage": "http://www.acmme.org",
    "topics": [
-    "robotics"
+    "robotics",
+    "materials"
    ],
    "url_template": null,
    "years": [
@@ -1398,7 +1406,9 @@
     "openreview"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "theory"
+   ],
    "url_template": "https://zardini.mit.edu/act{year}/",
    "years": [
     2027
@@ -1587,7 +1597,8 @@
    ],
    "stable_homepage": "https://majancollege.edu.om",
    "topics": [
-    "artificial-intelligence"
+    "artificial-intelligence",
+    "environment"
    ],
    "url_template": null,
    "years": [
@@ -1811,7 +1822,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "power-energy"
+    "power-energy",
+    "materials"
    ],
    "url_template": null,
    "years": [
@@ -1831,7 +1843,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "aerospace"
+    "aerospace",
+    "materials"
    ],
    "url_template": null,
    "years": [
@@ -2093,7 +2106,9 @@
     "openreview"
    ],
    "stable_homepage": "https://evalscience.org/",
-   "topics": [],
+   "topics": [
+    "artificial-intelligence"
+   ],
    "url_template": null,
    "years": [
     2026
@@ -2335,7 +2350,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "artificial-intelligence"
+    "artificial-intelligence",
+    "environment"
    ],
    "url_template": "https://agriai-workshop.github.io/aaai{year}/",
    "years": [
@@ -2580,7 +2596,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "artificial-intelligence"
+    "artificial-intelligence",
+    "mechanical-engineering"
    ],
    "url_template": "https://iamtirthankar.github.io/AI4Factory-{year}/",
    "years": [
@@ -2647,7 +2664,8 @@
    ],
    "stable_homepage": "https://sites.google.com/view/ai4mat/home",
    "topics": [
-    "artificial-intelligence"
+    "artificial-intelligence",
+    "materials"
    ],
    "url_template": null,
    "years": [
@@ -2849,7 +2867,9 @@
     "openreview"
    ],
    "stable_homepage": "https://ai4x.cc/",
-   "topics": [],
+   "topics": [
+    "artificial-intelligence"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -5031,7 +5051,10 @@
     "official"
    ],
    "stable_homepage": "https://www.ajcc-conf.net",
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -5285,7 +5308,7 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "artificial-intelligence"
+    "nlp"
    ],
    "url_template": "https://alta{year}.alta.asn.au/",
    "years": [
@@ -5355,7 +5378,8 @@
    "topics": [
     "distributed-systems",
     "computer-architecture",
-    "computational-science"
+    "computational-science",
+    "mathematics"
    ],
    "url_template": null,
    "years": [
@@ -5513,7 +5537,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mechanical-engineering",
+    "materials"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -5603,7 +5630,9 @@
     "openreview"
    ],
    "stable_homepage": "https://www.tees.ac.uk/animexconference/index.cfm",
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2026
@@ -6321,7 +6350,9 @@
     "openreview"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "nlp"
+   ],
    "url_template": "https://qatardebate.org/programs/academic-programs/daleel{year}-shared-task/",
    "years": [
     2026
@@ -6430,6 +6461,7 @@
    ],
    "stable_homepage": null,
    "topics": [
+    "artificial-intelligence",
     "nlp",
     "linguistics"
    ],
@@ -7182,7 +7214,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "civil-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -7203,7 +7237,8 @@
    ],
    "stable_homepage": "https://atlas.liris.cnrs.fr/",
    "topics": [
-    "artificial-intelligence"
+    "artificial-intelligence",
+    "environment"
    ],
    "url_template": null,
    "years": [
@@ -7227,7 +7262,8 @@
    "stable_homepage": null,
    "topics": [
     "power-energy",
-    "transportation"
+    "transportation",
+    "mechanical-engineering"
    ],
    "url_template": "https://atmae{year}.udn.vn/",
    "years": [
@@ -7411,7 +7447,9 @@
     "openreview"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "machine-learning"
+   ],
    "url_template": "https://{year}.automl.cc/",
    "years": [
     2026
@@ -8241,7 +8279,9 @@
     "openreview"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "nlp"
+   ],
    "url_template": "https://www{year}.thewebconf.org/",
    "years": [
     2027
@@ -8667,7 +8707,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "health"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -10556,7 +10598,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -10691,7 +10736,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "civil-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -10828,7 +10875,9 @@
     "wikicfp"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "civil-engineering"
+   ],
    "url_template": "https://ceu{year}.org/",
    "years": [
     2027
@@ -11037,7 +11086,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -11624,7 +11676,9 @@
     "openreview"
    ],
    "stable_homepage": "https://www.cecyt18.ipn.mx/congreso-internacional-de-educaci%c3%b3n-digital.html",
-   "topics": [],
+   "topics": [
+    "education"
+   ],
    "url_template": null,
    "years": [
     2026
@@ -12032,7 +12086,9 @@
     "openreview"
    ],
    "stable_homepage": "https://congresos.uagraria.edu.ec/",
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -12224,7 +12280,8 @@
    ],
    "stable_homepage": "https://nlp4climate.github.io/",
    "topics": [
-    "nlp"
+    "nlp",
+    "environment"
    ],
    "url_template": null,
    "years": [
@@ -12607,7 +12664,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mechanical-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -12681,7 +12740,7 @@
    ],
    "stable_homepage": "https://codata.design/",
    "topics": [
-    "hci"
+    "artificial-intelligence"
    ],
    "url_template": null,
    "years": [
@@ -12915,7 +12974,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -13503,7 +13564,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "vlsi-circuits"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -13612,7 +13675,10 @@
     "edas"
    ],
    "stable_homepage": "https://cosite.usk.ac.id/",
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -13630,7 +13696,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "civil-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -14507,7 +14575,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -14988,7 +15058,8 @@
    ],
    "stable_homepage": "https://cv4e-workshop.github.io",
    "topics": [
-    "computer-vision"
+    "computer-vision",
+    "environment"
    ],
    "url_template": null,
    "years": [
@@ -15251,8 +15322,7 @@
    "topics": [
     "computer-vision",
     "image-processing",
-    "distributed-systems",
-    "computer-architecture"
+    "cloud"
    ],
    "url_template": null,
    "years": [
@@ -15369,7 +15439,8 @@
    ],
    "stable_homepage": "https://www.aischolar.com/u/AFvAZb",
    "topics": [
-    "computer-vision"
+    "computer-vision",
+    "hci"
    ],
    "url_template": null,
    "years": [
@@ -15698,7 +15769,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "blockchain"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -15718,7 +15791,10 @@
     "wikicfp"
    ],
    "stable_homepage": "https://www.on-culture.org/cfa22/",
-   "topics": [],
+   "topics": [
+    "sociology",
+    "humanities"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -15822,7 +15898,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "data-mining"
+    "data-mining",
+    "environment"
    ],
    "url_template": null,
    "years": [
@@ -16060,7 +16137,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "distributed-systems"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -16189,7 +16268,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "formal-methods"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -16278,6 +16359,7 @@
    ],
    "stable_homepage": null,
    "topics": [
+    "artificial-intelligence",
     "databases"
    ],
    "url_template": null,
@@ -16523,7 +16605,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -16839,7 +16923,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mechanical-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -17473,7 +17559,10 @@
     "official"
    ],
    "stable_homepage": "http://www.eaaop8.com/",
-   "topics": [],
+   "topics": [
+    "materials",
+    "environment"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -17520,7 +17609,9 @@
     "openreview"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "nlp"
+   ],
    "url_template": "https://www.globalframenet.org/ifnw-{year}",
    "years": [
     2027
@@ -17925,7 +18016,9 @@
     "official"
    ],
    "stable_homepage": "https://earli.org/",
-   "topics": [],
+   "topics": [
+    "education"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -17973,7 +18066,8 @@
    "stable_homepage": null,
    "topics": [
     "robotics",
-    "control"
+    "control",
+    "mechanical-engineering"
    ],
    "url_template": null,
    "years": [
@@ -18040,7 +18134,9 @@
     "openreview"
    ],
    "stable_homepage": "https://ecargument.org/",
-   "topics": [],
+   "topics": [
+    "artificial-intelligence"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -18318,7 +18414,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "education"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -19511,7 +19609,8 @@
    ],
    "stable_homepage": "https://sites.google.com/view/entangledhistories/home",
    "topics": [
-    "aerospace"
+    "aerospace",
+    "environment"
    ],
    "url_template": null,
    "years": [
@@ -19731,7 +19830,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "power-energy"
+    "power-energy",
+    "environment"
    ],
    "url_template": "https://ami.gov.vn/eier{year}/",
    "years": [
@@ -19774,7 +19874,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -20080,7 +20182,9 @@
     "openreview"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "nlp"
+   ],
    "url_template": "https://openreview.net/group?id=ATALA.org/EMMenTAL/{year}/Conference",
    "years": [
     2027
@@ -20192,7 +20296,9 @@
     "openreview"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": "https://www.eur.nl/en/esphil/events/encode-closing-conference-{year}-11-11",
    "years": [
     2026
@@ -20350,7 +20456,9 @@
     "wikicfp"
    ],
    "stable_homepage": "https://www.esociety-conf.org/",
-   "topics": [],
+   "topics": [
+    "sociology"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -20562,7 +20670,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "vlsi-circuits"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -20626,7 +20736,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "nlp"
+    "nlp",
+    "formal-methods"
    ],
    "url_template": "https://{year}.esslli.eu",
    "years": [
@@ -20645,7 +20756,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "power-energy"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -20760,7 +20873,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "humanities"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -21014,7 +21129,9 @@
     "openreview"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "bioinformatics"
+   ],
    "url_template": "https://eurobioc{year}.bioconductor.org/",
    "years": [
     2027
@@ -21407,7 +21524,8 @@
    ],
    "stable_homepage": "https://e-values-workshop.github.io/",
    "topics": [
-    "machine-learning"
+    "machine-learning",
+    "mathematics"
    ],
    "url_template": null,
    "years": [
@@ -21745,7 +21863,9 @@
     "openreview"
    ],
    "stable_homepage": "https://sites.google.com/view/faimi-epimi-miccai",
-   "topics": [],
+   "topics": [
+    "health"
+   ],
    "url_template": null,
    "years": [
     2026
@@ -22044,6 +22164,7 @@
    "topics": [
     "programming-languages",
     "theory",
+    "business-informatics",
     "management"
    ],
    "url_template": "https://fcst{year}.org/",
@@ -22220,7 +22341,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -22308,7 +22431,10 @@
     "wikicfp"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "humanities",
+    "political-science"
+   ],
    "url_template": null,
    "years": [
     2025
@@ -22684,7 +22810,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "materials"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -22863,7 +22991,8 @@
    ],
    "stable_homepage": "https://construction-robots.github.io/",
    "topics": [
-    "robotics"
+    "robotics",
+    "mechanical-engineering"
    ],
    "url_template": null,
    "years": [
@@ -22931,7 +23060,9 @@
     "openreview"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": "https://responsiblecomputing.org/forc-{year}-call-for-papers/",
    "years": [
     2027
@@ -23119,7 +23250,9 @@
     "edas"
    ],
    "stable_homepage": "https://matac-conf.uowasit.edu.iq",
-   "topics": [],
+   "topics": [
+    "environment"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -23245,7 +23378,9 @@
     "official"
    ],
    "stable_homepage": "https://saiconference.com/FTC",
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -24548,7 +24683,8 @@
    "stable_homepage": null,
    "topics": [
     "computer-vision",
-    "hpc"
+    "hpc",
+    "environment"
    ],
    "url_template": "https://icicle-ai.github.io/harvest/vision-{year}",
    "years": [
@@ -25021,7 +25157,7 @@
    ],
    "stable_homepage": "https://www.hotchips.org/",
    "topics": [
-    "distributed-systems"
+    "vlsi-circuits"
    ],
    "url_template": "https://hc{year}.hotchips.org/",
    "years": [
@@ -25330,7 +25466,9 @@
     "edas"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "networking"
+   ],
    "url_template": "https://hpsr{year}.ieee-hpsr.org/",
    "years": [
     2027
@@ -25530,7 +25668,7 @@
    ],
    "stable_homepage": "https://chi26workshop-human-agent-collaboration.hailab.io/",
    "topics": [
-    "hci"
+    "artificial-intelligence"
    ],
    "url_template": null,
    "years": [
@@ -25772,7 +25910,9 @@
     "wikicfp"
    ],
    "stable_homepage": "http://www.i4cs-conference.org/",
-   "topics": [],
+   "topics": [
+    "sociology"
+   ],
    "url_template": null,
    "years": [
     2024,
@@ -25819,7 +25959,7 @@
    ],
    "stable_homepage": "https://iab-agents.github.io/",
    "topics": [
-    "machine-learning"
+    "artificial-intelligence"
    ],
    "url_template": null,
    "years": [
@@ -25910,7 +26050,8 @@
    "stable_homepage": "http://iaict.org/",
    "topics": [
     "artificial-intelligence",
-    "communications"
+    "communications",
+    "mechanical-engineering"
    ],
    "url_template": null,
    "years": [
@@ -26108,7 +26249,9 @@
     "wikicfp"
    ],
    "stable_homepage": "https://www.kitlv.nl/news/call-for-papers-climate-challenges-in-the-dutch-caribbean~L84idLkT/",
-   "topics": [],
+   "topics": [
+    "environment"
+   ],
    "url_template": null,
    "years": [
     2025
@@ -26217,7 +26360,9 @@
     "openreview"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "artificial-intelligence"
+   ],
    "url_template": "https://pfia{year}.lirmm.fr/IC.html",
    "years": [
     2027
@@ -26493,7 +26638,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "civil-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -26511,7 +26658,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "materials"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -26596,7 +26745,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -27100,7 +27252,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "artificial-intelligence"
+    "artificial-intelligence",
+    "materials"
    ],
    "url_template": null,
    "years": [
@@ -27258,7 +27411,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "artificial-intelligence"
+    "artificial-intelligence",
+    "mechanical-engineering"
    ],
    "url_template": null,
    "years": [
@@ -27410,7 +27564,8 @@
    "stable_homepage": null,
    "topics": [
     "communications",
-    "networking"
+    "networking",
+    "mathematics"
    ],
    "url_template": null,
    "years": [
@@ -27502,7 +27657,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mathematics"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -27702,7 +27859,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -27772,7 +27931,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -28253,7 +28414,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "bioinformatics"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -28517,7 +28680,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -28660,7 +28825,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -28730,7 +28898,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "artificial-intelligence"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -28971,7 +29141,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -29132,7 +29304,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -29307,7 +29481,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -29415,7 +29591,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -29435,8 +29613,7 @@
    "stable_homepage": null,
    "topics": [
     "graphics",
-    "distributed-systems",
-    "computer-architecture"
+    "cloud"
    ],
    "url_template": null,
    "years": [
@@ -29898,7 +30075,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "civil-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -30425,7 +30604,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -30443,7 +30624,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -30461,7 +30644,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -30720,7 +30905,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -31069,7 +31256,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "sociology"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -31372,7 +31561,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -31550,7 +31742,8 @@
    "stable_homepage": "https://www.iceeep.com/",
    "topics": [
     "economics",
-    "management"
+    "management",
+    "environment"
    ],
    "url_template": null,
    "years": [
@@ -31696,7 +31889,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "materials"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -31917,7 +32112,8 @@
    ],
    "stable_homepage": "https://icerss.com/",
    "topics": [
-    "management"
+    "management",
+    "environment"
    ],
    "url_template": null,
    "years": [
@@ -32313,7 +32509,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -32375,7 +32573,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "materials"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -32466,7 +32666,10 @@
     "wikicfp"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "political-science",
+    "environment"
+   ],
    "url_template": "https://www.efsle.org/lucknow-summit-{year}/",
    "years": [
     2025
@@ -32484,7 +32687,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -32584,7 +32790,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -33054,7 +33263,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -33245,7 +33457,10 @@
     "openreview"
    ],
    "stable_homepage": "https://icict.org/",
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -33263,7 +33478,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -33510,7 +33728,7 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "management"
+    "business-informatics"
    ],
    "url_template": null,
    "years": [
@@ -33549,7 +33767,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -33717,7 +33937,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -33735,7 +33958,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -34081,7 +34306,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -34099,7 +34326,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -34186,7 +34415,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -34229,7 +34460,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -34530,7 +34763,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "aerospace"
+    "aerospace",
+    "mechanical-engineering"
    ],
    "url_template": null,
    "years": [
@@ -34655,7 +34889,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -34701,7 +34937,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mechanical-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -34745,7 +34983,8 @@
    "stable_homepage": "https://www.icmerr.com/",
    "topics": [
     "robotics",
-    "control"
+    "control",
+    "mechanical-engineering"
    ],
    "url_template": null,
    "years": [
@@ -34832,7 +35071,10 @@
     "official"
    ],
    "stable_homepage": "https://icmic-conf.org/",
-   "topics": [],
+   "topics": [
+    "wireless",
+    "transportation"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -35093,7 +35335,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "robotics"
+    "robotics",
+    "mechanical-engineering"
    ],
    "url_template": null,
    "years": [
@@ -35112,7 +35355,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mechanical-engineering",
+    "materials"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -35182,7 +35428,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "materials"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -35200,7 +35448,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "materials"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -35244,7 +35494,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mechanical-engineering",
+    "materials"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -35263,7 +35516,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "robotics"
+    "robotics",
+    "mechanical-engineering"
    ],
    "url_template": null,
    "years": [
@@ -35480,7 +35734,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -35634,7 +35891,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "materials"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -35681,7 +35940,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "civil-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -35968,7 +36229,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mathematics"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -36216,7 +36479,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "vlsi-circuits"
+    "vlsi-circuits",
+    "materials"
    ],
    "url_template": null,
    "years": [
@@ -36536,7 +36800,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "power-energy"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -36615,7 +36881,7 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "education"
+    "mathematics"
    ],
    "url_template": "https://icramcs{year}.sciencesconf.org/data/",
    "years": [
@@ -36730,7 +36996,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "robotics"
+    "robotics",
+    "mechanical-engineering"
    ],
    "url_template": null,
    "years": [
@@ -37049,7 +37316,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "software-engineering"
+    "software-engineering",
+    "mechanical-engineering"
    ],
    "url_template": null,
    "years": [
@@ -37115,7 +37383,8 @@
    "stable_homepage": null,
    "topics": [
     "power-energy",
-    "economics"
+    "economics",
+    "environment"
    ],
    "url_template": "https://ecsdev.org/conference/15th-icsd-{year}",
    "years": [
@@ -37297,7 +37566,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -37410,7 +37681,8 @@
     "iot",
     "security",
     "software-engineering",
-    "data-mining"
+    "data-mining",
+    "business-informatics"
    ],
    "url_template": null,
    "years": [
@@ -37639,7 +37911,7 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "distributed-systems"
+    "cloud"
    ],
    "url_template": "https://icsoc{year}.it.p.lodz.pl/",
    "years": [
@@ -37767,7 +38039,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "health"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -37849,7 +38123,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -37919,7 +38196,8 @@
    ],
    "stable_homepage": "http://www.icstm.org/",
    "topics": [
-    "management"
+    "management",
+    "environment"
    ],
    "url_template": null,
    "years": [
@@ -38472,7 +38750,8 @@
    ],
    "stable_homepage": "https://www.icwpt.net/",
    "topics": [
-    "management"
+    "management",
+    "environment"
    ],
    "url_template": null,
    "years": [
@@ -38704,7 +38983,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -39104,6 +39386,7 @@
    "stable_homepage": null,
    "topics": [
     "communications",
+    "wireless",
     "networking",
     "vlsi-circuits"
    ],
@@ -39171,7 +39454,9 @@
     "edas"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -39215,7 +39500,10 @@
     "edas"
    ],
    "stable_homepage": "https://www.uvu.edu/scet/i-etc/",
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -39331,7 +39619,9 @@
     "openreview"
    ],
    "stable_homepage": "https://sites.google.com/view/igg52",
-   "topics": [],
+   "topics": [
+    "linguistics"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -39395,7 +39685,9 @@
     "openreview"
    ],
    "stable_homepage": "https://ihm26.afihm.org/aac/tec",
-   "topics": [],
+   "topics": [
+    "hci"
+   ],
    "url_template": "https://ihm{yy}.afihm.org/aac/tec",
    "years": [
     2026
@@ -39527,7 +39819,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "vlsi-circuits"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -40989,7 +41283,9 @@
     "edas"
    ],
    "stable_homepage": "https://imfuture.net",
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -41076,7 +41372,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "artificial-intelligence"
+    "mechanical-engineering",
+    "materials"
    ],
    "url_template": null,
    "years": [
@@ -41191,7 +41488,9 @@
     "openreview"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "psychology"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -41235,7 +41534,8 @@
    ],
    "stable_homepage": "https://imws-amp.av.it.pt/",
    "topics": [
-    "antennas-electromagnetics"
+    "antennas-electromagnetics",
+    "materials"
    ],
    "url_template": null,
    "years": [
@@ -41436,7 +41736,8 @@
    "topics": [
     "networking",
     "information-theory",
-    "transportation"
+    "transportation",
+    "environment"
    ],
    "url_template": null,
    "years": [
@@ -42410,7 +42711,9 @@
     "official"
    ],
    "stable_homepage": "https://irceas.aliraqia.edu.iq/",
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -42719,7 +43022,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -42741,7 +43047,8 @@
    ],
    "stable_homepage": "https://www.is-bdas.org/",
    "topics": [
-    "data-mining"
+    "data-mining",
+    "mathematics"
    ],
    "url_template": null,
    "years": [
@@ -43288,7 +43595,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "vlsi-circuits"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -43683,7 +43992,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -43748,7 +44059,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "sociology"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -44396,7 +44709,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "education"
+    "education",
+    "mathematics"
    ],
    "url_template": null,
    "years": [
@@ -44752,7 +45066,7 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "artificial-intelligence"
+    "environment"
    ],
    "url_template": null,
    "years": [
@@ -44820,7 +45134,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "iot"
+    "iot",
+    "transportation"
    ],
    "url_template": null,
    "years": [
@@ -45312,7 +45627,9 @@
     "wikicfp"
    ],
    "stable_homepage": "https://www.degruyterbrill.com/jci",
-   "topics": [],
+   "topics": [
+    "mathematics"
+   ],
    "url_template": null,
    "years": [
     2026
@@ -45422,7 +45739,9 @@
     "openreview"
    ],
    "stable_homepage": "https://www.jita.universite-paris-saclay.fr/",
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2026
@@ -45719,8 +46038,7 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "databases",
-    "data-mining"
+    "artificial-intelligence"
    ],
    "url_template": null,
    "years": [
@@ -46701,7 +47019,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "artificial-intelligence",
+    "machine-learning"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -46992,7 +47313,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computational-science"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -47306,7 +47629,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "artificial-intelligence"
+    "artificial-intelligence",
+    "materials"
    ],
    "url_template": null,
    "years": [
@@ -47439,7 +47763,9 @@
     "wikicfp"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "materials"
+   ],
    "url_template": "https://mat{year}.org/",
    "years": [
     2026
@@ -47662,7 +47988,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mathematics"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -47820,7 +48148,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mechanical-engineering",
+    "materials"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -48040,7 +48371,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mechanical-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -48169,7 +48502,9 @@
     "official"
    ],
    "stable_homepage": "https://mercon.uom.lk/",
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -48445,7 +48780,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "image-processing"
+    "image-processing",
+    "health"
    ],
    "url_template": "https://sites.google.com/view/{year}-colas/",
    "years": [
@@ -49367,7 +49703,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "machine-learning"
+    "machine-learning",
+    "mathematics"
    ],
    "url_template": "https://mlxor-{year}.github.io/",
    "years": [
@@ -49523,7 +49860,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mechanical-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -49590,7 +49929,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mechanical-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -49861,7 +50202,9 @@
     "openreview"
    ],
    "stable_homepage": "https://mobiuk.org/",
-   "topics": [],
+   "topics": [
+    "hci"
+   ],
    "url_template": null,
    "years": [
     2026
@@ -49931,7 +50274,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "nlp"
+    "nlp",
+    "mathematics"
    ],
    "url_template": "https://mol{year}.molweb.xyz/",
    "years": [
@@ -50176,7 +50520,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mechanical-engineering",
+    "materials"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -50365,7 +50712,9 @@
     "wikicfp"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "political-science"
+   ],
    "url_template": "https://www.globalgeopoliticsjournal.com/wp-content/uploads/{year}/02/1-Call-for-Papers-Multipolarity.pdf",
    "years": [
     2025
@@ -50682,7 +51031,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "materials"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -50742,7 +51093,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mechanical-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -51003,7 +51356,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "power-energy"
+    "power-energy",
+    "materials"
    ],
    "url_template": null,
    "years": [
@@ -51071,7 +51425,8 @@
    "stable_homepage": null,
    "topics": [
     "vlsi-circuits",
-    "power-energy"
+    "power-energy",
+    "materials"
    ],
    "url_template": null,
    "years": [
@@ -51752,7 +52107,10 @@
     "wikicfp"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "humanities",
+    "political-science"
+   ],
    "url_template": null,
    "years": [
     2025
@@ -51770,7 +52128,10 @@
     "wikicfp"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "humanities",
+    "political-science"
+   ],
    "url_template": null,
    "years": [
     2025
@@ -52205,7 +52566,9 @@
     "openreview"
    ],
    "stable_homepage": "https://norsk-sprakteknologikonferanse.github.io/nettside/",
-   "topics": [],
+   "topics": [
+    "nlp"
+   ],
    "url_template": null,
    "years": [
     2026
@@ -52420,7 +52783,8 @@
    "stable_homepage": "https://www.aischolar.com/u/yIV7vy",
    "topics": [
     "signal-processing",
-    "photonics"
+    "photonics",
+    "materials"
    ],
    "url_template": null,
    "years": [
@@ -52463,7 +52827,9 @@
     "openreview"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "health"
+   ],
    "url_template": "https://odin-workshops.org/{year}/",
    "years": [
     2026
@@ -53669,7 +54035,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -53810,7 +54178,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mathematics"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -53828,7 +54198,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "materials"
+   ],
    "url_template": null,
    "years": [
     2028
@@ -54015,7 +54387,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "power-energy"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -54676,7 +55050,10 @@
     "wikicfp"
    ],
    "stable_homepage": "https://www.policyvanguard.com/index.php/pv/index",
-   "topics": [],
+   "topics": [
+    "security",
+    "political-science"
+   ],
    "url_template": null,
    "years": [
     2026
@@ -54790,7 +55167,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mechanical-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -55152,7 +55531,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "robotics"
+    "robotics",
+    "mechanical-engineering"
    ],
    "url_template": null,
    "years": [
@@ -55404,6 +55784,7 @@
    ],
    "stable_homepage": "https://realm-workshop.github.io/",
    "topics": [
+    "artificial-intelligence",
     "nlp"
    ],
    "url_template": null,
@@ -56262,7 +56643,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "mechanical-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -56325,7 +56708,9 @@
     "official"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "materials"
+   ],
    "url_template": "https://chemeng.ugm.ac.id/RSCE-{year}/",
    "years": [
     2027
@@ -56572,7 +56957,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -57014,7 +57401,9 @@
     "official"
    ],
    "stable_homepage": "https://saiconference.com/Computing",
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": "https://saiconference.com/Conferences/Computing{year}",
    "years": [
     2025,
@@ -57238,7 +57627,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "signal-processing"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -57961,7 +58352,10 @@
     "official"
    ],
    "stable_homepage": "https://ieeesea.net/",
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -58377,6 +58771,7 @@
    ],
    "stable_homepage": "https://ksiresearch.org/seke/seke26.html",
    "topics": [
+    "artificial-intelligence",
     "software-engineering"
    ],
    "url_template": "https://ksiresearch.org/seke/seke{yy}.html",
@@ -58565,6 +58960,7 @@
    "stable_homepage": null,
    "topics": [
     "networking",
+    "iot",
     "embedded-systems"
    ],
    "url_template": "https://sensys.acm.org/{year}/",
@@ -58837,7 +59233,10 @@
     "edas"
    ],
    "stable_homepage": "http://siet.ub.ac.id/",
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -59366,7 +59765,8 @@
    ],
    "stable_homepage": "https://www.simbiochem.com",
    "topics": [
-    "machine-learning"
+    "bioinformatics",
+    "materials"
    ],
    "url_template": null,
    "years": [
@@ -59388,7 +59788,9 @@
     "official"
    ],
    "stable_homepage": "http://simc-conf.org",
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -59791,7 +60193,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "power-energy"
+    "power-energy",
+    "materials"
    ],
    "url_template": null,
    "years": [
@@ -59813,7 +60216,9 @@
     "official"
    ],
    "stable_homepage": "https://www.smartagrisusy.eu/",
-   "topics": [],
+   "topics": [
+    "environment"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -59973,7 +60378,8 @@
    ],
    "stable_homepage": "https://smashcon.org/",
    "topics": [
-    "health"
+    "health",
+    "environment"
    ],
    "url_template": null,
    "years": [
@@ -60385,7 +60791,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "cloud"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -61286,7 +61694,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "power-energy"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -61485,6 +61895,7 @@
    ],
    "stable_homepage": "http://icmlsc.org",
    "topics": [
+    "artificial-intelligence",
     "machine-learning",
     "image-processing",
     "software-engineering",
@@ -61742,7 +62153,9 @@
     "official"
    ],
    "stable_homepage": "https://www.arengforum.org/",
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -62131,7 +62544,9 @@
     "wikicfp"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general"
+   ],
    "url_template": "https://ieeecompsac.computer.org/{year}/student-thesis-in-4-minutes-competition-track/",
    "years": [
     2027
@@ -62288,7 +62703,9 @@
     "openreview"
    ],
    "stable_homepage": "https://easychair.org/account/signin?l=1367000274794219504.1790581769.ddbed505",
-   "topics": [],
+   "topics": [
+    "iot"
+   ],
    "url_template": null,
    "years": [
     2026
@@ -62309,7 +62726,8 @@
    ],
    "stable_homepage": "https://anon-oss-rgb.github.io/ACML-SustainableML/",
    "topics": [
-    "machine-learning"
+    "machine-learning",
+    "environment"
    ],
    "url_template": null,
    "years": [
@@ -62330,7 +62748,9 @@
     "edas"
    ],
    "stable_homepage": "https://ieee-sustech.org",
-   "topics": [],
+   "topics": [
+    "environment"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -62686,7 +63106,9 @@
     "openreview"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "artificial-intelligence"
+   ],
    "url_template": "http://taasp.at/{year}/",
    "years": [
     2026
@@ -62842,7 +63264,8 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "machine-learning"
+    "machine-learning",
+    "environment"
    ],
    "url_template": "https://www.climatechange.ai/events/neurips{year}",
    "years": [
@@ -62933,7 +63356,10 @@
     "edas"
    ],
    "stable_homepage": "https://technova-grace.umy.ac.id",
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -63128,7 +63554,9 @@
     "edas"
    ],
    "stable_homepage": "https://www.vdma-services.eu/eventmanagement",
-   "topics": [],
+   "topics": [
+    "mechanical-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -63451,7 +63879,8 @@
     "psychology",
     "sociology",
     "humanities",
-    "law"
+    "law",
+    "environment"
    ],
    "url_template": null,
    "years": [
@@ -63704,7 +64133,8 @@
    ],
    "stable_homepage": "https://ts-limits.github.io/",
    "topics": [
-    "privacy"
+    "privacy",
+    "environment"
    ],
    "url_template": null,
    "years": [
@@ -63873,7 +64303,9 @@
     "openreview"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "nlp"
+   ],
    "url_template": "https://tada{year}.org/",
    "years": [
     2026
@@ -63942,6 +64374,7 @@
    "stable_homepage": null,
    "topics": [
     "communications",
+    "wireless",
     "networking",
     "hci",
     "vlsi-circuits"
@@ -65501,7 +65934,9 @@
     "openreview"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "nlp"
+   ],
    "url_template": "https://lotus.kuee.kyoto-u.ac.jp/WAT/WAT{year}/",
    "years": [
     2026
@@ -65590,7 +66025,9 @@
     "openreview"
    ],
    "stable_homepage": "https://na.eventscloud.com/website/93824/",
-   "topics": [],
+   "topics": [
+    "mechanical-engineering"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -65717,7 +66154,10 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "computing-general",
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -66747,7 +67187,9 @@
     "wikicfp"
    ],
    "stable_homepage": "https://sheffield.ac.uk/library/news/present-women-circus-symposium",
-   "topics": [],
+   "topics": [
+    "humanities"
+   ],
    "url_template": null,
    "years": [
     2026
@@ -66817,7 +67259,9 @@
     "official"
    ],
    "stable_homepage": "https://www.usenix.org/conference/woot27",
-   "topics": [],
+   "topics": [
+    "security"
+   ],
    "url_template": "https://www.usenix.org/conference/woot{yy}",
    "years": [
     2027
@@ -67049,7 +67493,9 @@
     "conferencepartner"
    ],
    "stable_homepage": null,
-   "topics": [],
+   "topics": [
+    "power-energy"
+   ],
    "url_template": null,
    "years": [
     2027
@@ -67296,7 +67742,9 @@
     "openreview"
    ],
    "stable_homepage": "https://github.com/andkhalov/AI4Science",
-   "topics": [],
+   "topics": [
+    "artificial-intelligence"
+   ],
    "url_template": null,
    "years": [
     2026
@@ -67317,7 +67765,9 @@
     "official"
    ],
    "stable_homepage": "http://www.gozinc.org/",
-   "topics": [],
+   "topics": [
+    "engineering-general"
+   ],
    "url_template": null,
    "years": [
     2027
