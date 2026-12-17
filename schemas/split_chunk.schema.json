@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dohaison.github.io/cfp/schemas/split_chunk.schema.json",
+  "title": "Part of the split site data",
+  "description": "web/public/data/split/m/YYYY-MM.json, y/YYYY.json and search.json, written by scripts/build_chunks.js. Each edition is in the short form of web/src/data_codec.js.",
+  "type": "object",
+  "required": ["editions"],
+  "properties": {
+    "editions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["i", "a", "y"],
+        "properties": {
+          "i": { "type": "string", "description": "id" },
+          "a": { "type": "string", "description": "acronym" },
+          "y": { "type": "integer", "description": "year" },
+          "s": { "type": "string", "description": "series_id" },
+          "n": { "type": "string", "description": "name, in search.json only" },
+          "C": { "$ref": "#/$defs/wrapped", "description": "country" },
+          "t": { "$ref": "#/$defs/wrapped", "description": "topics" },
+          "r": { "type": "array", "minItems": 3, "maxItems": 3, "description": "rank_latest as [source, match, rank]" },
+          "m": {
+            "type": "array",
+            "description": "milestones as [at, type, status, other keys]",
+            "items": { "type": "array", "minItems": 3, "maxItems": 4 }
+          },
+          "x": { "type": "object", "description": "Fields kept as they are." }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "wrapped": { "type": "array", "minItems": 3, "maxItems": 3, "description": "[value, status, method]" }
+  }
+}
