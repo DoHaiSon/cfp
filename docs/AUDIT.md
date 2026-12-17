@@ -83,5 +83,6 @@ fails when open errors number more than `max_errors`. Warnings never fail it.
 }
 ```
 
-Fix a finding with an override in `data/overrides/` or in the adapter or
-normalizer rule that produced it, not by editing `data/public`.
+Fix a finding in the adapter or normalizer rule that produced it, so the
+weekly run gets it right every year without hand edits. Never fix it by
+editing `data/public` or by adding a file to `data/overrides/`.
