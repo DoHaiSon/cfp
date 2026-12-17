@@ -177,7 +177,8 @@ test.describe("phone", () => {
     const box = await dialog.boundingBox();
     expect(box.x).toBeLessThanOrEqual(1);
     expect(Math.round(box.y + box.height)).toBeGreaterThanOrEqual(843);
-    await dialog.getByRole("checkbox", { name: /Signal processing/ }).check();
+    await dialog.getByRole("combobox", { name: "Type to search topic" }).fill("signal");
+    await dialog.getByRole("listbox", { name: "Topic" }).getByRole("option", { name: /Signal processing/ }).click();
     await expect(page).toHaveURL(/topic=signal-processing/);
     await dialog.getByRole("button", { name: "Done" }).click();
     await expect(dialog).toBeHidden();
