@@ -1,6 +1,6 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-17T05:52:23Z",
+ "data_generated_at": "2026-12-17T05:57:08Z",
  "year": 2026,
  "editions": 2529,
  "errors": 0,
@@ -9,8 +9,8 @@
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
-  "series": 545,
-  "joins": 4095,
+  "series": 543,
+  "joins": 4079,
   "withheld": 554,
   "not_joined": 109,
   "items": [
@@ -3454,50 +3454,6 @@
       "match": "withheld",
       "agreement": "different",
       "score": 0.33
-     }
-    ]
-   },
-   {
-    "series": "cicai",
-    "acronym": "CICAI",
-    "names": [
-     "CAAI International Conference on Artificial Intelligence"
-    ],
-    "joins": [
-     {
-      "title": "International Conference on Artificial Intelligence",
-      "joined": true,
-      "tables": [
-       "CORE2008",
-       "CORE2013",
-       "CORE2014",
-       "CORE2017",
-       "CORE2018",
-       "CORE2020",
-       "CORE2021",
-       "CORE2023",
-       "ERA2010",
-       "ICORE2026",
-       "MSAR2014",
-       "Qualis2012"
-      ],
-      "ranks": {
-       "CORE2008": "C",
-       "CORE2013": "C",
-       "CORE2014": "C",
-       "CORE2017": "C",
-       "CORE2018": "C",
-       "CORE2020": "National",
-       "CORE2021": "National",
-       "CORE2023": "National",
-       "ERA2010": "C",
-       "ICORE2026": "National",
-       "MSAR2014": "19",
-       "Qualis2012": "B2"
-      },
-      "match": "fuzzy_title",
-      "agreement": "subset",
-      "score": 0.67
      }
     ]
    },
@@ -15360,21 +15316,6 @@
     ],
     "joins": [
      {
-      "title": "International Conference on Information Technology and Applications",
-      "joined": true,
-      "tables": [
-       "CORE2008",
-       "Qualis2012"
-      ],
-      "ranks": {
-       "CORE2008": "C",
-       "Qualis2012": "B2"
-      },
-      "match": "fuzzy_title",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
       "title": "International Conference on Internet Technologies and Applications",
       "joined": false,
       "tables": [
@@ -17792,41 +17733,6 @@
       "match": "exact_acronym",
       "agreement": "subset",
       "score": 0.8
-     }
-    ]
-   },
-   {
-    "series": "net",
-    "acronym": "NET",
-    "names": [
-     "11th International Conference on Networks and Communications"
-    ],
-    "joins": [
-     {
-      "title": "International Conference on Networks & Communications",
-      "joined": true,
-      "tables": [
-       "Qualis2012"
-      ],
-      "ranks": {
-       "Qualis2012": "B4"
-      },
-      "match": "fuzzy_title",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
-      "title": "International Conference on Networks and Communications",
-      "joined": true,
-      "tables": [
-       "ERA2010"
-      ],
-      "ranks": {
-       "ERA2010": "C"
-      },
-      "match": "fuzzy_title",
-      "agreement": "same",
-      "score": 1.0
      }
     ]
    },
