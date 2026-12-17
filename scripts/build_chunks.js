@@ -124,7 +124,8 @@ export function buildChunks(dataDir, filters, sources) {
   for (const [year, rows] of byYear) write(`y/${year}.json`, { editions: rows });
   write("search.json", { editions: editions.map((edition) => encodeEdition(edition, SEARCH_DROP)) });
 
-  const offered = sources(rankings);
+  // Field rating tables (MSAR) are not offered in the rank filter.
+  const offered = filters.tierSources(sources(rankings));
   const counts = (keyOf) => [...filters.countValues(editions, keyOf)];
   const ranks = {};
   for (const source of offered) ranks[source.id] = filters.rankValues(editions, source.id, rankings);

@@ -81,6 +81,48 @@ export function shownTypes(state) {
 /** Families whose tables use the CORE letter scale. */
 export const LETTER_FAMILIES = ["CORE", "ERA"];
 
+/**
+ * Families whose tables give a number per research field, not a tier.
+ *
+ * Microsoft Academic Search (MSAR) rated each conference inside its field,
+ * so 47 in one field says nothing about 47 in another. These numbers are
+ * shown as "Field rating 47" in the detail view and are left out of the rank
+ * filter, the rank pills and the header badge.
+ */
+export const RATING_FAMILIES = ["MSAR"];
+
+/**
+ * Whether a family's table gives field ratings instead of a tier.
+ *
+ * Parameters
+ * ----------
+ * family
+ *     Family name such as ``MSAR``, or ``null``.
+ *
+ * Returns
+ * -------
+ * ``true`` for the families in ``RATING_FAMILIES``.
+ */
+export function isRatingFamily(family) {
+  return RATING_FAMILIES.includes(String(family || ""));
+}
+
+/**
+ * Ranking sources that rank by tier, for the rank filter and the pills.
+ *
+ * Parameters
+ * ----------
+ * sources
+ *     ``{ id, family }`` source entries.
+ *
+ * Returns
+ * -------
+ * The same list without field rating tables.
+ */
+export function tierSources(sources) {
+  return (sources || []).filter((source) => source && !isRatingFamily(source.family));
+}
+
 const UNRANKED_RE = /^(unranked|not ranked|n\/a|-+)$|^(national|regional)\b/i;
 
 /**
