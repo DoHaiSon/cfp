@@ -1,7 +1,6 @@
 /**
  * Opening the details of a conference on a phone: the sheet keeps its size
- * and nothing moves when the full record arrives, so the layout shift score
- * stays near 0.
+ * and nothing on screen moves when the full record arrives.
  */
 import { expect, test } from "@playwright/test";
 import { openSite } from "./helpers.js";
@@ -25,23 +24,43 @@ test.describe("phone details", () => {
     });
   });
 
+  /** Sum of the layout shifts since a time. */
+  const shiftSince = (page, from) => page.evaluate((start) => window.__shifts.filter((shift) => shift.time >= start).reduce((sum, shift) => sum + shift.value, 0), from);
+
+  /** Where the sheet, the facts and the Deadlines heading are on screen. */
+  const anchors = (page) => page.evaluate(() => {
+    const panel = document.getElementById("detail");
+    const top = (element) => (element ? Math.round(element.getBoundingClientRect().top) : null);
+    const heading = [...panel.querySelectorAll(".detail-section h3")].find((element) => element.textContent.trim() === "Deadlines");
+    return { sheet: top(panel), facts: top(panel.querySelector(".facts")), deadlines: top(heading) };
+  });
+
   test("opening a conference moves nothing when its details arrive", async ({ page }) => {
-    // INFOCOM is held on March 5.
+    // INFOCOM is held on March 5, and more conferences run on March 9.
     await openSite(page, "date=2027-03-05");
-    const row = page.locator("#agenda .agenda-row").first();
-    await expect(row).toBeVisible();
+    const shownFirst = await page.locator("#agenda [data-edition]").evaluateAll((rows) => rows.map((row) => row.dataset.edition));
+    await page.locator('#phone-grid [data-day="2027-03-09"]').tap();
+    await expect(page.locator("#agenda-title")).toHaveText("Tuesday, March 9");
+    // A conference that was not on screen before, so it was not loaded ahead.
+    const ids = await page.locator("#agenda [data-edition]").evaluateAll((rows) => rows.map((row) => row.dataset.edition));
+    const id = ids.find((one) => !shownFirst.includes(one));
+    expect(id).toBeTruthy();
     await page.waitForTimeout(300);
     const start = await page.evaluate(() => performance.now());
-    await row.click();
+    await page.locator(`#agenda [data-edition="${id}"]`).click();
     const detail = page.locator("#detail");
-    await expect(detail).toBeVisible();
+    await expect(detail.getByText("Loading details")).toBeAttached();
+    // Let the sheet finish sliding up before measuring.
+    await page.waitForTimeout(450);
+    const before = await anchors(page);
+    await expect(detail.getByText("Loading details")).toHaveCount(0, { timeout: DELAY_MS + 3000 });
     await expect(detail.locator(".detail-section h3", { hasText: "Rankings" })).toBeVisible();
-    await expect(detail).not.toContainText("Loading details");
-    await page.waitForTimeout(DELAY_MS + 400);
-    await expect(detail.locator(".rank-tile, .note").first()).toBeVisible();
-    const score = await page.evaluate((from) => window.__shifts.filter((shift) => shift.time >= from).reduce((sum, shift) => sum + shift.value, 0), start);
-    console.log(`CLS while opening the details: ${score.toFixed(4)}`);
-    test.info().annotations.push({ type: "cls", description: score.toFixed(4) });
+    await page.waitForTimeout(400);
+    const after = await anchors(page);
+    const score = await shiftSince(page, start);
+    const moved = { sheet: after.sheet - before.sheet, facts: after.facts - before.facts, deadlines: after.deadlines - before.deadlines };
+    console.log(`CLS while opening the details: ${score.toFixed(4)}, moved px: ${JSON.stringify(moved)}`);
+    test.info().annotations.push({ type: "cls", description: `${score.toFixed(4)} ${JSON.stringify(moved)}` });
     expect(score).toBeLessThan(0.01);
   });
 });
