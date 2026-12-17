@@ -613,6 +613,8 @@ export function followWheel(surface, onTurn, options = {}) {
       box.after(page);
       scrollToEdge(page, sign);
     }
+    drawRowsSeen(box);
+    if (page) drawRowsSeen(page);
     box.classList.add("cfp-dragging");
     return { box, axis, size, sign, page, value: 0 };
   }
