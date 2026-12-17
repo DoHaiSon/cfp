@@ -253,7 +253,7 @@ function sumFinishes(finishes) {
 // still load, then with every year loaded, so nothing is fetched or
 // decoded: what is left is the page itself coming to rest.
 test("the end of year swipes back and forth", async ({ page, browserName }, testInfo) => {
-  test.setTimeout(120000);
+  test.setTimeout(360000);
   if (browserName === "chromium") {
     const client = await page.context().newCDPSession(page);
     await client.send("Emulation.setCPUThrottlingRate", { rate: 4 });
@@ -290,12 +290,38 @@ test("the end of year swipes back and forth", async ({ page, browserName }, test
     busy.pingTimer = window.setTimeout.bind(window);
     ping();
   });
+  // Ways to try one at a time: keep the copy of the old year until idle,
+  // keep the new year on a layer of its own, and leave the class on the
+  // page as it is while it moves.
+  await page.addInitScript(() => {
+    const ways = { keep: false, layer: false, still: false };
+    window.__ways = ways;
+    const remove = Element.prototype.remove;
+    Element.prototype.remove = function kept() {
+      if (ways.keep && this.classList && this.classList.contains("cfp-ghost")) {
+        setTimeout(() => remove.call(this), 900);
+        return;
+      }
+      remove.call(this);
+    };
+    const toggle = DOMTokenList.prototype.toggle;
+    DOMTokenList.prototype.toggle = function still(name, ...rest) {
+      if (ways.still && name === "cfp-moving") return false;
+      return toggle.call(this, name, ...rest);
+    };
+  });
   await installFinishProbe(page);
   await page.goto("./#date=2026-06-01&view=year");
   await waitReady(page);
   await page.waitForTimeout(1500);
+  await page.addStyleTag({ content: "html.cfp-layer #year-view > .year-grid { will-change: transform; }" });
   const results = {};
-  const swipes = async (label, count) => {
+  const swipes = async (label, count, ways = {}) => {
+    await page.evaluate((set) => {
+      Object.assign(window.__ways, { keep: false, layer: false, still: false }, set);
+      document.documentElement.classList.toggle("cfp-layer", window.__ways.layer);
+    }, ways);
+    await page.waitForTimeout(300);
     const finishes = [];
     for (let turn = 0; turn < count; turn += 1) {
       await swipeNext(page, "year-view", turn % 2 ? "prev" : "next");
@@ -327,6 +353,13 @@ test("the end of year swipes back and forth", async ({ page, browserName }, test
   await swipes("loading", 4);
   await page.waitForTimeout(2000);
   await swipes("loaded", 8);
+  for (const round of [1, 2]) {
+    await swipes(`base ${round}`, 8);
+    await swipes(`copy kept ${round}`, 8, { keep: true });
+    await swipes(`own layer ${round}`, 8, { layer: true });
+    await swipes(`class still ${round}`, 8, { still: true });
+    await swipes(`all ${round}`, 8, { keep: true, layer: true, still: true });
+  }
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, `${testInfo.project.name}-back-and-forth.json`), JSON.stringify(results, null, 2));
   console.log(`year-back-and-forth ${testInfo.project.name} ${JSON.stringify(results)}`);
