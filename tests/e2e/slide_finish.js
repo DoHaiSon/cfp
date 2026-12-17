@@ -155,7 +155,8 @@ export async function readFinish(page) {
 }
 
 /**
- * Swipe a part of the page to the next page with a finger, half its width.
+ * Swipe a part of the page to the next or the previous page with a finger,
+ * half its width.
  * The touch events are plain events with the touch lists set on them, as
  * WebKit has no ``Touch`` constructor.
  *
@@ -165,9 +166,11 @@ export async function readFinish(page) {
  *     Playwright page.
  * id
  *     Id of the element that takes the touches.
+ * step
+ *     ``"next"`` (right to left) or ``"prev"``.
  */
-export async function swipeNext(page, id) {
-  await page.evaluate((target) => {
+export async function swipeNext(page, id, step = "next") {
+  await page.evaluate(([target, way]) => {
     const element = document.getElementById(target);
     const box = element.getBoundingClientRect();
     const y = box.top + Math.min(box.height / 2, 200);
@@ -178,9 +181,10 @@ export async function swipeNext(page, id) {
       Object.defineProperty(event, "changedTouches", { value: [point] });
       element.dispatchEvent(event);
     };
-    const start = box.right - 20;
+    const sign = way === "prev" ? -1 : 1;
+    const start = sign > 0 ? box.right - 20 : box.left + 20;
     send("touchstart", start, true);
-    for (let step = 1; step <= 6; step += 1) send("touchmove", start - (box.width * 0.5 * step) / 6, true);
-    send("touchend", start - box.width * 0.5, false);
-  }, id);
+    for (let move = 1; move <= 6; move += 1) send("touchmove", start - (sign * box.width * 0.5 * move) / 6, true);
+    send("touchend", start - sign * box.width * 0.5, false);
+  }, [id, step]);
 }

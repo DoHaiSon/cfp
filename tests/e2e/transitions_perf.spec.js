@@ -173,6 +173,12 @@ async function run(page, name, profiler) {
     results[`swipe year ${swipe}`] = await measure(page, () => swipeNext(page, "year-view"), swipe === 1 ? profiler : null);
     results[`swipe year ${swipe}`].finish = await readFinish(page);
   }
+  // Back past the year shown first, so a year beside one that comes in is
+  // loaded while it slides.
+  for (let swipe = 1; swipe <= 3; swipe += 1) {
+    results[`swipe year back ${swipe}`] = await measure(page, () => swipeNext(page, "year-view", "prev"));
+    results[`swipe year back ${swipe}`].finish = await readFinish(page);
+  }
   results["year to month"] = await measure(page, () => page.locator("#year-view .ym button[data-month]").nth(5).click(), profiler);
 
   const finishes = Object.values(results).map((item) => item.finish).filter(Boolean);
