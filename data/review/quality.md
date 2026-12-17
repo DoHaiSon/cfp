@@ -1,4 +1,4 @@
-# Data quality (2026-12-17T08:22:54Z)
+# Data quality (2026-12-17T08:28:58Z)
 
 > [!WARNING]
 > Editions joined to a ranking (series listed in ICORE only) crossed the limit.
@@ -12,8 +12,8 @@
 
 | Count | Value |
 |---|---|
-| Raw records read | 8747 |
-| Distinct source records | 5089 |
+| Raw records read | 8750 |
+| Distinct source records | 5092 |
 | Editions published | 3532 |
 | Editions with flags | 97 |
 | Records not parsed (in queue) | 1 |

@@ -132,7 +132,7 @@
   "a2netops-ad68-2026": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-10-30T23:59:00-12:00",
         "old": "2026-12-22T03:59:00+00:00",
@@ -191,7 +191,7 @@
         "source": "openreview"
       },
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-10-01T23:59:00-12:00",
         "old": "2026-10-02T11:59:00+00:00",
@@ -239,7 +239,7 @@
         "source": "openreview"
       },
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-10-08T23:59:00-12:00",
         "old": "2026-10-02T11:59:00+00:00",
@@ -281,7 +281,7 @@
   "acl-2027": {
     "main/notification": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-05-07T23:59:00-12:00",
         "old": "2027-05-07T23:59:59-12:00",
@@ -290,11 +290,11 @@
     ],
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:07:28Z",
         "kind": "source_change",
         "new": "2027-01-04T23:59:00-12:00",
         "old": "2027-01-04T23:59:59-12:00",
-        "source": "official"
+        "source": "conferencepartner"
       }
     ]
   },
@@ -332,7 +332,7 @@
   "agenticls-2026": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-09-26T23:59:00-12:00",
         "old": "2026-09-27T11:59:00+00:00",
@@ -343,7 +343,7 @@
   "aics-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-10-04T23:59:00-12:00",
         "old": "2026-11-21T13:59:00+00:00",
@@ -388,7 +388,7 @@
   "aiih-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-08-23T23:59:00-12:00",
         "old": "2027-04-09T23:59:00-12:00",
@@ -589,7 +589,7 @@
   "apnoms-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-04-30T23:59:00-12:00",
         "old": "2027-05-01T23:59:00-12:00",
@@ -634,7 +634,7 @@
         "source": "openreview"
       },
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-12-31T23:59:00-12:00",
         "old": "2026-12-31T22:59:00+00:00",
@@ -871,7 +871,7 @@
   "cade-2027": {
     "main/abstract": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-02-15T23:59:00-12:00",
         "old": "2027-02-15T23:59:59-12:00",
@@ -880,11 +880,11 @@
     ],
     "main/notification": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:07:28Z",
         "kind": "source_change",
         "new": "2027-05-17T23:59:00-12:00",
         "old": "2027-05-17T23:59:59-12:00",
-        "source": "official"
+        "source": "conferencepartner"
       }
     ],
     "main/submission": [
@@ -893,6 +893,20 @@
         "kind": "source_change",
         "new": "2027-02-22T23:59:00-12:00",
         "old": "2027-02-22T23:59:59-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-02-15T23:59:00-12:00",
+        "old": "2027-02-22T23:59:59-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-02-22T23:59:00-12:00",
+        "old": "2027-02-15T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -911,7 +925,7 @@
   "calipose-2027": {
     "main/camera_ready": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "extended",
         "new": "2026-11-25T23:59:00-12:00",
         "old": "2026-11-20T23:59:00-12:00",
@@ -921,7 +935,7 @@
     ],
     "main/notification": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "changed",
         "new": "2026-11-05T23:59:00-12:00",
         "old": "2026-10-30T23:59:00-12:00",
@@ -931,7 +945,7 @@
     ],
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-10-22T23:59:00-12:00",
         "old": "2026-10-23T07:59:00+00:00",
@@ -1197,7 +1211,7 @@
   "ch-2027": {
     "main/notification": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-12-29T23:59:00-12:00",
         "old": "2027-04-15T23:59:00-12:00",
@@ -1548,7 +1562,7 @@
   "cmit-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-12-15T23:59:00-12:00",
         "old": "2026-12-26T23:59:00-12:00",
@@ -1642,7 +1656,7 @@
   "codemates-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-01-07T23:59:00-12:00",
         "old": "2027-01-04T00:00:00+00:00",
@@ -1844,7 +1858,7 @@
   "crv-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-02-20T23:59:00-12:00",
         "old": "2027-02-12T05:00:00+00:00",
@@ -2228,7 +2242,7 @@
   "dai-708a-2027": {
     "main/notification": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "changed",
         "new": "2026-12-10T23:59:00-12:00",
         "old": "2026-12-02T23:59:00-12:00",
@@ -2238,7 +2252,7 @@
     ],
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-11-20T23:59:00-12:00",
         "old": "2026-11-21T12:00:00+00:00",
@@ -2418,7 +2432,7 @@
   "dorobotsneedworldmodels-2026": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-10-12T23:59:00-12:00",
         "old": "2026-10-14T06:59:00+00:00",
@@ -2482,6 +2496,38 @@
         "kind": "source_change",
         "new": "2026-12-31T23:59:00-12:00",
         "old": "2027-02-01T23:59:00-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-04-15T23:59:00-12:00",
+        "old": "2027-02-01T23:59:00-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2026-12-31T23:59:00-12:00",
+        "old": "2027-04-15T23:59:00-12:00",
+        "source": "official"
+      }
+    ]
+  },
+  "eaivaluetools-2027": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-04-02T23:59:00-12:00",
+        "old": "2027-04-09T23:59:00-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-04-09T23:59:00-12:00",
+        "old": "2027-04-02T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -2566,7 +2612,7 @@
   "ecai-2027": {
     "main/abstract": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-04-26T23:59:00-12:00",
         "old": "2027-04-26T23:59:59-12:00",
@@ -2580,6 +2626,20 @@
         "new": "2027-07-16T23:59:00-12:00",
         "old": "2027-07-16T23:59:59-12:00",
         "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-07-15T23:59:00-12:00",
+        "old": "2027-07-16T23:59:59-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-07-16T23:59:00-12:00",
+        "old": "2027-07-15T23:59:00-12:00",
+        "source": "official"
       }
     ],
     "main/submission": [
@@ -2588,6 +2648,20 @@
         "kind": "source_change",
         "new": "2027-04-30T23:59:00-12:00",
         "old": "2027-04-30T23:59:59-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-04-14T23:59:00-12:00",
+        "old": "2027-04-30T23:59:59-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-04-30T23:59:00-12:00",
+        "old": "2027-04-14T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -3074,7 +3148,7 @@
   "etecom-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-09-10T23:59:00-12:00",
         "old": "2027-06-15T23:59:00-12:00",
@@ -3319,11 +3393,11 @@
   "eusipco-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:07:28Z",
         "kind": "source_change",
         "new": "2027-02-06T23:59:00-12:00",
         "old": "2027-02-06T23:59:59-12:00",
-        "source": "official"
+        "source": "conferencepartner"
       }
     ]
   },
@@ -3669,7 +3743,7 @@
   "flores-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-01-19T23:59:00-12:00",
         "old": "2027-01-20T12:00:00+00:00",
@@ -3727,7 +3801,7 @@
   "fscd-2027": {
     "main/abstract": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-02-15T23:59:00-12:00",
         "old": "2027-04-19T23:59:59-12:00",
@@ -3741,6 +3815,20 @@
         "new": "2027-05-17T23:59:00-12:00",
         "old": "2027-06-28T23:59:59-12:00",
         "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-06-28T23:59:00-12:00",
+        "old": "2027-06-28T23:59:59-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-05-17T23:59:00-12:00",
+        "old": "2027-06-28T23:59:00-12:00",
+        "source": "official"
       }
     ],
     "main/submission": [
@@ -3749,6 +3837,20 @@
         "kind": "source_change",
         "new": "2027-02-22T23:59:00-12:00",
         "old": "2027-04-26T23:59:59-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-04-19T23:59:00-12:00",
+        "old": "2027-04-26T23:59:59-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-02-22T23:59:00-12:00",
+        "old": "2027-04-19T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -3767,7 +3869,7 @@
   "gaie-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-02-19T23:59:00-12:00",
         "old": "2026-12-25T23:59:00-12:00",
@@ -3818,7 +3920,7 @@
   "gembio-2026": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-08-30T23:59:00-12:00",
         "old": "2026-09-07T11:59:00+00:00",
@@ -3849,7 +3951,7 @@
   "glocal-2027": {
     "main/registration": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "extended",
         "new": "2027-03-31T23:59:00-12:00",
         "old": "2027-01-01T23:59:00-12:00",
@@ -4007,7 +4109,7 @@
   "humanoids-2026": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-11-12T23:59:00-12:00",
         "old": "2026-11-13T11:59:00+00:00",
@@ -4173,10 +4275,24 @@
   "icann-2027": {
     "main/notification": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:07:28Z",
         "kind": "source_change",
         "new": "2027-06-02T23:59:00-12:00",
         "old": "2027-06-02T23:59:59-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "changed",
+        "new": "2027-09-12T23:59:00-12:00",
+        "old": "2027-06-02T23:59:00-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-06-02T23:59:00-12:00",
+        "old": "2027-09-12T23:59:00-12:00",
         "source": "official"
       }
     ],
@@ -4327,6 +4443,17 @@
       }
     ]
   },
+  "icbet-2027": {
+    "main/notification": [
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-03-20T23:59:00-12:00",
+        "old": "2027-03-10T23:59:00-12:00",
+        "source": "official"
+      }
+    ]
+  },
   "icbip-2027": {
     "main/submission": [
       {
@@ -4357,6 +4484,40 @@
         "new": "2026-10-02T23:59:00-12:00",
         "old": "2026-04-24T23:59:59-12:00",
         "source": "wikicfp"
+      }
+    ]
+  },
+  "iccbd-2027": {
+    "main/notification": [
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "changed",
+        "new": "2027-06-01T23:59:00-12:00",
+        "old": "2027-04-01T23:59:00-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-04-01T23:59:00-12:00",
+        "old": "2027-06-01T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "extended",
+        "new": "2027-05-01T23:59:00-12:00",
+        "old": "2027-03-01T23:59:00-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-03-01T23:59:00-12:00",
+        "old": "2027-05-01T23:59:00-12:00",
+        "source": "official"
       }
     ]
   },
@@ -4411,7 +4572,7 @@
         "source": "official"
       },
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "changed",
         "new": "2027-04-16T23:59:00-12:00",
         "old": "2027-02-15T23:59:00-12:00",
@@ -4448,7 +4609,7 @@
         "source": "official"
       },
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "extended",
         "new": "2027-02-19T23:59:00-12:00",
         "old": "2027-01-15T23:59:00-12:00",
@@ -4501,7 +4662,7 @@
   "iccem-2027": {
     "main/abstract": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-12-15T23:59:00-12:00",
         "old": "2026-10-23T23:59:00-12:00",
@@ -4510,7 +4671,7 @@
     ],
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-01-22T23:59:00-12:00",
         "old": "2027-01-08T23:59:00-12:00",
@@ -4714,7 +4875,7 @@
   "iceb-2027": {
     "main/camera_ready": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-01-10T23:59:00-12:00",
         "old": "2026-12-25T23:59:00-12:00",
@@ -4723,7 +4884,7 @@
     ],
     "main/notification": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-12-25T23:59:00-12:00",
         "old": "2026-12-14T23:59:00-12:00",
@@ -4732,7 +4893,7 @@
     ],
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-11-22T23:59:00-12:00",
         "old": "2026-11-08T23:59:00-12:00",
@@ -4754,7 +4915,7 @@
   "iceeie-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-06-01T23:59:00-12:00",
         "old": "2027-06-02T23:59:00-12:00",
@@ -4815,6 +4976,24 @@
         "new": "2027-01-31T08:00:00+00:00",
         "old": "2026-10-15T11:59:00+00:00",
         "source": "openreview"
+      }
+    ]
+  },
+  "ichvr-2027": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-04-02T23:59:00-12:00",
+        "old": "2027-04-16T23:59:00-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-04-16T23:59:00-12:00",
+        "old": "2027-04-02T23:59:00-12:00",
+        "source": "official"
       }
     ]
   },
@@ -4900,11 +5079,11 @@
   "icip-2027": {
     "main/notification": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:07:28Z",
         "kind": "source_change",
         "new": "2027-08-06T23:59:00-12:00",
         "old": "2027-08-06T23:59:59-12:00",
-        "source": "official"
+        "source": "conferencepartner"
       }
     ],
     "main/submission": [
@@ -4913,6 +5092,20 @@
         "kind": "source_change",
         "new": "2027-04-23T23:59:00-12:00",
         "old": "2027-03-31T23:59:59-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-03-31T23:59:00-12:00",
+        "old": "2027-03-31T23:59:59-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-04-23T23:59:00-12:00",
+        "old": "2027-03-31T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -4931,7 +5124,7 @@
   "icitconf-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-06-01T23:59:00-12:00",
         "old": "2027-05-02T23:59:00-12:00",
@@ -4942,7 +5135,7 @@
   "icite-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-12-15T23:59:00-12:00",
         "old": "2026-12-26T23:59:00-12:00",
@@ -5066,6 +5259,20 @@
         "new": "2027-03-22T23:59:00-12:00",
         "old": "2027-06-16T04:59:59-12:00",
         "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-06-15T23:59:00-12:00",
+        "old": "2027-06-16T04:59:59-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-03-22T23:59:00-12:00",
+        "old": "2027-06-15T23:59:00-12:00",
+        "source": "official"
       }
     ],
     "main/submission": [
@@ -5074,6 +5281,20 @@
         "kind": "source_change",
         "new": "2027-03-08T23:59:00-12:00",
         "old": "2027-05-15T23:59:59-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-05-15T23:59:00-12:00",
+        "old": "2027-05-15T23:59:59-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-03-08T23:59:00-12:00",
+        "old": "2027-05-15T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -5209,7 +5430,7 @@
   "iconiq-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-05-12T23:59:00-12:00",
         "old": "2027-03-12T23:59:00-12:00",
@@ -5254,15 +5475,29 @@
         "new": "2027-06-14T23:59:00-12:00",
         "old": "2027-06-14T23:59:59-12:00",
         "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-05-31T23:59:00-12:00",
+        "old": "2027-06-14T23:59:59-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-06-14T23:59:00-12:00",
+        "old": "2027-05-31T23:59:00-12:00",
+        "source": "official"
       }
     ],
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:07:28Z",
         "kind": "source_change",
         "new": "2027-03-01T23:59:00-12:00",
         "old": "2027-03-08T23:59:59-12:00",
-        "source": "official"
+        "source": "conferencepartner"
       }
     ]
   },
@@ -5408,6 +5643,20 @@
         "new": "2027-07-30T23:59:00-12:00",
         "old": "2027-03-10T23:59:00-12:00",
         "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-06-15T23:59:00-12:00",
+        "old": "2027-03-10T23:59:00-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-07-30T23:59:00-12:00",
+        "old": "2027-06-15T23:59:00-12:00",
+        "source": "official"
       }
     ]
   },
@@ -5482,7 +5731,7 @@
   "icsecs-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-05-30T23:59:00-12:00",
         "old": "2027-06-20T23:59:00-12:00",
@@ -5643,7 +5892,7 @@
   "ieca-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-01-08T23:59:00-12:00",
         "old": "2026-12-25T23:59:00-12:00",
@@ -5676,7 +5925,7 @@
         "source": "openreview"
       },
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-11-20T23:59:00-12:00",
         "old": "2026-11-20T22:59:00+00:00",
@@ -5725,11 +5974,11 @@
     ],
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:07:28Z",
         "kind": "source_change",
         "new": "2027-04-09T23:59:00-12:00",
         "old": "2027-04-09T23:59:59-12:00",
-        "source": "official"
+        "source": "conferencepartner"
       }
     ]
   },
@@ -5792,7 +6041,7 @@
   "iju-2026": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-12-26T23:59:00-12:00",
         "old": "2026-12-15T23:59:00-12:00",
@@ -5803,7 +6052,7 @@
   "ijwest-2026": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-12-26T23:59:00-12:00",
         "old": "2026-12-15T23:59:00-12:00",
@@ -5814,7 +6063,7 @@
   "imeko-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-02-28T23:59:00-12:00",
         "old": "2027-01-15T23:59:00-12:00",
@@ -5910,6 +6159,20 @@
         "kind": "source_change",
         "new": "2027-02-22T23:59:00-12:00",
         "old": "2027-06-03T11:59:59+00:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-06-02T23:59:00-12:00",
+        "old": "2027-06-03T11:59:59+00:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-02-22T23:59:00-12:00",
+        "old": "2027-06-02T23:59:00-12:00",
         "source": "official"
       }
     ],
@@ -6160,7 +6423,7 @@
   "issta-2027": {
     "main/abstract": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-01-08T23:59:00-12:00",
         "old": "2027-01-08T23:59:59-12:00",
@@ -6174,6 +6437,20 @@
         "new": "2027-04-20T23:59:00-12:00",
         "old": "2027-06-17T23:59:59-12:00",
         "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-06-17T23:59:00-12:00",
+        "old": "2027-06-17T23:59:59-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-04-20T23:59:00-12:00",
+        "old": "2027-06-17T23:59:00-12:00",
+        "source": "official"
       }
     ],
     "main/submission": [
@@ -6182,6 +6459,20 @@
         "kind": "source_change",
         "new": "2027-01-11T23:59:00-12:00",
         "old": "2027-01-11T23:59:59-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-01-08T23:59:00-12:00",
+        "old": "2027-01-11T23:59:59-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-01-11T23:59:00-12:00",
+        "old": "2027-01-08T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -6345,7 +6636,7 @@
   "lcs-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-06-30T23:59:00-12:00",
         "old": "2027-05-15T23:59:00-12:00",
@@ -6396,7 +6687,7 @@
   "lla-2026": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-10-10T23:59:00-12:00",
         "old": "2026-10-12T11:59:00+00:00",
@@ -6493,7 +6784,7 @@
   "mdtt-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-01-19T23:59:00-12:00",
         "old": "2026-12-28T23:59:00-12:00",
@@ -6515,7 +6806,7 @@
   "medwm-2027": {
     "main/camera_ready": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "extended",
         "new": "2027-01-15T23:59:00-12:00",
         "old": "2026-12-20T23:59:00-12:00",
@@ -6525,7 +6816,7 @@
     ],
     "main/notification": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "changed",
         "new": "2026-12-11T23:59:00-12:00",
         "old": "2026-12-02T23:59:00-12:00",
@@ -6535,7 +6826,7 @@
     ],
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "extended",
         "new": "2026-11-20T23:59:00-12:00",
         "old": "2026-11-15T23:59:00-12:00",
@@ -6543,7 +6834,7 @@
         "source": "official"
       },
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-11-20T23:59:00-12:00",
         "old": "2026-11-21T11:59:00+00:00",
@@ -6727,7 +7018,7 @@
   "mobilehci-2027": {
     "main/abstract": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-02-10T23:59:00-12:00",
         "old": "2027-02-10T23:59:59-12:00",
@@ -6736,11 +7027,11 @@
     ],
     "main/notification": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:07:28Z",
         "kind": "source_change",
         "new": "2027-04-15T23:59:00-12:00",
         "old": "2027-06-17T23:59:59-12:00",
-        "source": "official"
+        "source": "conferencepartner"
       }
     ],
     "main/submission": [
@@ -6749,6 +7040,20 @@
         "kind": "source_change",
         "new": "2027-02-17T23:59:00-12:00",
         "old": "2027-02-17T23:59:59-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-02-10T23:59:00-12:00",
+        "old": "2027-02-17T23:59:59-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-02-17T23:59:00-12:00",
+        "old": "2027-02-10T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -6785,7 +7090,7 @@
   "models-2027": {
     "main/abstract": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-03-12T23:59:00-12:00",
         "old": "2027-03-12T23:59:59-12:00",
@@ -6794,11 +7099,11 @@
     ],
     "main/notification": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:07:28Z",
         "kind": "source_change",
         "new": "2027-06-11T23:59:00-12:00",
         "old": "2027-06-11T23:59:59-12:00",
-        "source": "official"
+        "source": "conferencepartner"
       }
     ],
     "main/submission": [
@@ -6808,13 +7113,27 @@
         "new": "2027-03-19T23:59:00-12:00",
         "old": "2027-03-19T23:59:59-12:00",
         "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-03-12T23:59:00-12:00",
+        "old": "2027-03-19T23:59:59-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-03-19T23:59:00-12:00",
+        "old": "2027-03-12T23:59:00-12:00",
+        "source": "official"
       }
     ]
   },
   "mplrfm-2026": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-08-29T23:59:00-12:00",
         "old": "2026-09-06T12:00:00+00:00",
@@ -6962,7 +7281,7 @@
         "source": "openreview"
       },
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-06-02T23:59:00-12:00",
         "old": "2027-06-02T21:59:00+00:00",
@@ -7499,7 +7818,7 @@
   "re-2027": {
     "main/abstract": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-02-22T23:59:00-12:00",
         "old": "2027-02-22T23:59:59-12:00",
@@ -7508,11 +7827,11 @@
     ],
     "main/notification": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:07:28Z",
         "kind": "source_change",
         "new": "2027-05-14T23:59:00-12:00",
         "old": "2027-05-14T23:59:59-12:00",
-        "source": "official"
+        "source": "conferencepartner"
       }
     ],
     "main/submission": [
@@ -7521,6 +7840,20 @@
         "kind": "source_change",
         "new": "2027-03-01T23:59:00-12:00",
         "old": "2027-03-01T23:59:59-12:00",
+        "source": "official"
+      },
+      {
+        "detected_at": "2026-12-17T08:07:28Z",
+        "kind": "source_change",
+        "new": "2027-02-22T23:59:00-12:00",
+        "old": "2027-03-01T23:59:59-12:00",
+        "source": "conferencepartner"
+      },
+      {
+        "detected_at": "2026-12-17T08:22:44Z",
+        "kind": "source_change",
+        "new": "2027-03-01T23:59:00-12:00",
+        "old": "2027-02-22T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -8617,7 +8950,7 @@
   "snlp-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-12-15T23:59:00-12:00",
         "old": "2026-12-26T23:59:00-12:00",
@@ -8710,7 +9043,7 @@
   "sscet-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-06-15T23:59:00-12:00",
         "old": "2027-05-02T23:59:00-12:00",
@@ -8882,7 +9215,7 @@
   "tag-2026": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-10-14T23:59:00-12:00",
         "old": "2026-10-18T11:59:00+00:00",
@@ -9308,7 +9641,7 @@
   "wafr-2026": {
     "main/notification": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "changed",
         "new": "2026-04-01T23:59:00-12:00",
         "old": "2026-03-15T23:59:00-12:00",
@@ -9318,7 +9651,7 @@
     ],
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "extended",
         "new": "2026-02-01T23:59:00-12:00",
         "old": "2026-01-15T23:59:00-12:00",
@@ -9330,7 +9663,7 @@
   "wassa-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-01-19T23:59:00-12:00",
         "old": "2027-01-04T21:00:00+00:00",
@@ -9366,7 +9699,7 @@
         "source": "openreview"
       },
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2026-01-09T23:59:00-12:00",
         "old": "2026-12-31T23:59:00+00:00",
@@ -9492,7 +9825,7 @@
   "wincom-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-05-31T23:59:00-12:00",
         "old": "2027-06-01T23:59:00-12:00",
@@ -9515,7 +9848,7 @@
   "wisee-2027": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2027-06-17T23:59:00-12:00",
         "old": "2027-05-01T23:59:00-12:00",
@@ -9946,7 +10279,7 @@
   "xgimpactonitandsystems-2022": {
     "main/submission": [
       {
-        "detected_at": "2026-12-17T08:05:37Z",
+        "detected_at": "2026-12-17T08:22:44Z",
         "kind": "source_change",
         "new": "2022-11-25T23:59:00-12:00",
         "old": "2021-11-25T23:59:00-12:00",
