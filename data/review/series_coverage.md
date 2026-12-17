@@ -1,4 +1,4 @@
-# Series coverage (2026-12-16)
+# Series coverage (2026-12-17)
 
 Covered: the database holds an edition that has not ended yet. Between editions: the last edition ended less than 330 days ago. Stale: the last edition is older. Share counts covered and between editions.
 
@@ -7,7 +7,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Artificial intelligence | 13 | 10 | 2 | 0 | 1 | 92% |
 | Machine learning | 9 | 5 | 4 | 0 | 0 | 100% |
 | Computer vision | 8 | 5 | 3 | 0 | 0 | 100% |
-| NLP and speech | 13 | 7 | 4 | 0 | 2 | 85% |
+| NLP and speech | 13 | 6 | 5 | 0 | 2 | 85% |
 | Data, databases and IR | 18 | 15 | 3 | 0 | 0 | 100% |
 | Multimedia | 3 | 3 | 0 | 0 | 0 | 100% |
 | Security, privacy and cryptography | 18 | 14 | 4 | 0 | 0 | 100% |
@@ -29,7 +29,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Computing education | 6 | 4 | 1 | 0 | 1 | 83% |
 | Applied computing | 6 | 4 | 1 | 0 | 1 | 83% |
 | Information systems | 1 | 1 | 0 | 0 | 0 | 100% |
-| **All** | 249 | 186 | 41 | 1 | 21 | 91% |
+| **All** | 249 | 185 | 42 | 1 | 21 | 91% |
 
 ## Missing (21)
 
