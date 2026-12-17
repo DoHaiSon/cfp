@@ -419,29 +419,30 @@ async function start() {
   /** Pages being loaded ahead, as a key, so they are asked for once. */
   let prefetching = "";
   /**
-   * Load the pages next to the shown one while nothing moves, so the next
-   * swipe finds its data and draws it at once: two months away in the
-   * month, as the months beside it are already loaded, or the years beside
-   * it in the year.
+   * Load ahead, once the browser is idle, what the next motion of the month
+   * view will need: the whole shown year, for the zoom out to the year,
+   * then the months two away, for the next swipe, where they fall in
+   * another year. The year view loads the year beside it only when asked,
+   * as a year is large.
    */
   function prefetch() {
-    let need;
-    if (view() === "year") {
-      const year = yearOf(shown);
-      need = [String(year - 1), String(year + 1)].map((one) => ({ year: one }));
-    } else {
-      const month = String(shown).slice(0, 7);
-      need = [{ months: [addMonths(month, -2), addMonths(month, 2)] }];
-    }
-    const missing = need.filter((part) => !store.covers(part));
-    const key = JSON.stringify(missing);
-    if (!missing.length || key === prefetching) return;
+    if (view() === "year") return;
+    const month = String(shown).slice(0, 7);
+    const year = String(yearOf(shown));
+    const months = { months: [addMonths(month, -2), addMonths(month, 2)] };
+    if (store.covers({ year }) && store.covers(months)) return;
+    const key = `${year} ${months.months.join(" ")}`;
+    if (key === prefetching) return;
     prefetching = key;
-    const load = (part) => (part.year ? store.loadYear(part.year) : store.loadMonths(part.months));
-    Promise.all(missing.map(load)).then(() => afterMotion(refresh), (error) => console.warn(error))
-      .finally(() => {
-        if (prefetching === key) prefetching = "";
-      });
+    const later = window.requestIdleCallback || ((job) => setTimeout(job, 300));
+    later(() => {
+      store.loadYear(year)
+        .then(() => store.loadMonths(months.months))
+        .then(() => afterMotion(refresh), (error) => console.warn(error))
+        .finally(() => {
+          if (prefetching === key) prefetching = "";
+        });
+    }, { timeout: 2000 });
   }
 
   /**
