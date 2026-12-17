@@ -36,6 +36,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE_FILE = ROOT / "pipeline" / "adapters" / "config" / "reference_series.yaml"
+SOCIAL_FILE = ROOT / "pipeline" / "adapters" / "config" / "social_series.yaml"
+REFERENCE_FILES = (REFERENCE_FILE, SOCIAL_FILE)
 SOURCES_FILE = ROOT / "data" / "taxonomy" / "ranking_sources.yaml"
 LETTERS = ("A*", "A")
 LIST_LIMIT = 60
@@ -69,6 +71,20 @@ FIELDS = {
     "education": "Computing education",
     "applied-computing": "Applied computing",
     "information-systems": "Information systems",
+    # Social sciences and humanities (social_series.yaml).
+    "economics": "Economics",
+    "finance": "Finance and accounting",
+    "management": "Management and business",
+    "marketing": "Marketing",
+    "education-research": "Education research",
+    "psychology": "Psychology and cognitive science",
+    "sociology": "Sociology and anthropology",
+    "linguistics": "Linguistics and language teaching",
+    "humanities": "Humanities, history and geography",
+    "law": "Law",
+    "political-science": "Political science and public policy",
+    "communication": "Communication and media",
+    "information-science": "Information science",
 }
 
 # Field of research codes of the CORE tables.
@@ -101,12 +117,19 @@ def similar(left, right):
     return shared >= 0.5 or difflib.SequenceMatcher(None, " ".join(sorted(a)), " ".join(sorted(b))).ratio() >= 0.6
 
 
-def load_hand_list(path=REFERENCE_FILE):
-    """Entries of ``reference_series.yaml``."""
-    path = Path(path)
-    if not path.exists():
-        return []
-    return yaml.safe_load(path.read_text(encoding="utf-8")) or []
+def load_hand_list(paths=REFERENCE_FILES):
+    """Entries of ``reference_series.yaml`` and ``social_series.yaml``.
+
+    ``paths`` is one file or several; a missing file gives no entries.
+    """
+    if isinstance(paths, (str, Path)):
+        paths = [paths]
+    entries = []
+    for path in paths:
+        path = Path(path)
+        if path.exists():
+            entries.extend(yaml.safe_load(path.read_text(encoding="utf-8")) or [])
+    return entries
 
 
 def load_ranked(folder, sources_file=SOURCES_FILE):
@@ -314,7 +337,7 @@ def load_editions(folder):
     return editions
 
 
-def run(root=ROOT, today=None, reference_file=REFERENCE_FILE):
+def run(root=ROOT, today=None, reference_file=REFERENCE_FILES):
     """Compute the coverage and write the report files.
 
     Returns

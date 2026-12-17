@@ -75,6 +75,8 @@ OUT_DIR = ROOT / "data" / "raw" / SOURCE
 EDITIONS_DIR = ROOT / "data" / "public" / "editions"
 SERIES_FILE = Path(__file__).resolve().parent / "config" / "vietnam_series.yaml"
 REFERENCE_FILE = Path(__file__).resolve().parent / "config" / "reference_series.yaml"
+SOCIAL_FILE = Path(__file__).resolve().parent / "config" / "social_series.yaml"
+REFERENCE_FILES = (REFERENCE_FILE, SOCIAL_FILE)
 COUNTRY_ALIASES = ROOT / "data" / "taxonomy" / "country_aliases.yaml"
 DEFAULT_MAX_REQUESTS = 200
 DEFAULT_WORKERS = 48  # sites read at the same time, one request at a time per host
@@ -1141,7 +1143,12 @@ def date_links(page_url, links, limit=MAX_FOLLOW):
     return [url for _, _, url in sorted(ranked)[:limit]]
 
 
-def edition_link(page_url, links, acronym, year):
+def registrable(url):
+    """Last two labels of a URL's host, ``meetings.aera.net`` -> ``aera.net``."""
+    return ".".join(host_of(url).split(".")[-2:])
+
+
+def edition_link(page_url, links, acronym, year, names=()):
     """Link from a series page to the site of one edition, or ``None``.
 
     A series page (``conf.laas.fr/esorics``, ``ieee-icnp.org``) often names
@@ -1158,6 +1165,11 @@ def edition_link(page_url, links, acronym, year):
         ``(href, text)`` pairs read on it.
     acronym, year
         Edition looked for.
+    names
+        Other words of the series (``edition_names``). A link that names one
+        of them with the year (``2027 Annual Meeting``) counts too, but only
+        on the series' own site or its subdomains, since a society page also
+        links to other societies' meetings.
 
     Returns
     -------
@@ -1178,6 +1190,13 @@ def edition_link(page_url, links, acronym, year):
         words = re.sub(r"[^a-z0-9]", "", str(text or "").lower())
         if any(key + form in address or key + form in words for form in forms):
             return url
+        if registrable(url) != registrable(page_url):
+            continue
+        for name in names or ():
+            other = re.sub(r"[^a-z0-9]", "", str(name).lower())
+            if other and any(other + form in text_or_address or form + other in text_or_address
+                             for form in forms for text_or_address in (words, address)):
+                return url
     return None
 
 
@@ -1328,9 +1347,26 @@ def load_series(path=SERIES_FILE):
     return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or []
 
 
-def mentions_edition(text, acronym, year):
-    """Whether a page names the edition, as ``ACRONYM 2027`` or ``ACRONYM'2027``."""
-    return bool(re.search(rf"(?<![\w-]){re.escape(acronym)}\s*['’\-]?\s*{year}(?!\d)", text or "", re.I))
+def mentions_edition(text, acronym, year, names=()):
+    """Whether a page names the edition.
+
+    The acronym followed by the year (``ACRONYM 2027``, ``ACRONYM'2027``)
+    always counts. ``names`` are other words a series puts next to the year
+    (``2027 Annual Meeting``, ``Annual Meeting 2027``): they count on either
+    side of the year, with at most a few characters between.
+    """
+    text = text or ""
+    if re.search(rf"(?<![\w-]){re.escape(acronym)}\s*['’\-]?\s*{year}(?!\d)", text, re.I):
+        return True
+    for name in names or ():
+        words = r"\s+".join(re.escape(part) for part in str(name).split())
+        if not words:
+            continue
+        if re.search(rf"(?<!\d){year}(?:st|nd|rd|th)?[\s:,–\-]{{1,4}}(?:the\s+)?{words}(?!\w)", text, re.I):
+            return True
+        if re.search(rf"(?<!\w){words}[\s:,–\-]{{1,4}}{year}(?!\d)", text, re.I):
+            return True
+    return False
 
 
 def fill_year(template, year):
@@ -1364,12 +1400,21 @@ def series_targets(series, today):
     return targets
 
 
-def load_reference(path=REFERENCE_FILE):
-    """Entries of ``reference_series.yaml``, or an empty list."""
-    path = Path(path)
-    if not path.exists():
-        return []
-    return yaml.safe_load(path.read_text(encoding="utf-8")) or []
+def load_reference(paths=REFERENCE_FILES):
+    """Entries of the reference files, or an empty list.
+
+    ``paths`` is one file or several: ``reference_series.yaml`` (computing and
+    engineering) and ``social_series.yaml`` (social sciences and humanities).
+    A missing file gives no entries.
+    """
+    if isinstance(paths, (str, Path)):
+        paths = [paths]
+    entries = []
+    for path in paths:
+        path = Path(path)
+        if path.exists():
+            entries.extend(yaml.safe_load(path.read_text(encoding="utf-8")) or [])
+    return entries
 
 
 def reference_targets(reference, editions, today):
@@ -1408,7 +1453,8 @@ def reference_targets(reference, editions, today):
                 if edition_id.rsplit("-", 1)[-1].isdigit()}
         entry = {"slug": coverage.norm(item["acronym"]), "acronym": item["acronym"], "name": item.get("name"),
                  "kind": item.get("kind", "conference"), "country": None, "reference": True,
-                 "topics": [], "organiser": None}
+                 "topics": list(item.get("topics") or []), "organiser": None,
+                 "edition_names": list(item.get("edition_names") or [])}
         if item.get("url_template"):
             for year in years:
                 if year not in held:
@@ -1627,7 +1673,8 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
             year = target["years"][0]
             mentioned = [year] if str(year) in result["text"] else []
         else:
-            mentioned = [year for year in target["years"] if mentions_edition(result["text"], entry["acronym"], year)]
+            mentioned = [year for year in target["years"]
+                         if mentions_edition(result["text"], entry["acronym"], year, entry.get("edition_names"))]
             mentioned = mentioned[-1:]
         if not mentioned:
             lines.append(f"{entry['slug']}: {target['url']} -> HTTP {result['status']}, no edition of {target['years']} named")
@@ -1639,7 +1686,8 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
                                series_budget) or result
         if entry.get("reference") and not result["milestones"]:
             # A series page that names the edition: its own site has the dates.
-            linked = edition_link(target["url"], result.get("links") or [], entry["acronym"], year)
+            linked = edition_link(target["url"], result.get("links") or [], entry["acronym"], year,
+                                  entry.get("edition_names"))
             if linked:
                 site = read_site(metered, linked, entry["acronym"], year, entry.get("name"), countries, series_budget)
                 if site and site["status"] in (200, 304) and (site["milestones"] or site["when"]):
@@ -1761,7 +1809,8 @@ def main(argv=None):
     fetch.add_argument("--series", default=str(SERIES_FILE), help="Vietnam series file")
     fetch.add_argument("--no-series", action="store_true", help="skip the Vietnam series")
     fetch.add_argument("--no-editions", action="store_true", help="skip the gap filling of editions")
-    fetch.add_argument("--reference", default=str(REFERENCE_FILE), help="well-known series file")
+    fetch.add_argument("--reference", nargs="+", default=[str(path) for path in REFERENCE_FILES],
+                       help="well-known series files")
     fetch.add_argument("--no-reference", action="store_true", help="skip the well-known series")
     fetch.add_argument("--workers", type=int, default=DEFAULT_WORKERS, help="sites read at the same time")
     fetch.add_argument("--time-budget", type=float, default=DEFAULT_MINUTES,

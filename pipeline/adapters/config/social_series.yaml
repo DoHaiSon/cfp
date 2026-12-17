@@ -1,0 +1,503 @@
+# Well-known conference series of the social sciences and humanities.
+#
+# Same format and same readers as reference_series.yaml: pipeline/coverage.py
+# counts them per field, and pipeline/adapters/official_pages.py (source
+# "official") reads the stable page of every series here that has no
+# current or next edition in the database yet. Nothing here holds the dates
+# of one edition: the fetcher finds each year's edition on the series' own
+# page (and on the edition site that page links to), so the weekly run keeps
+# finding 2028, 2029 and later editions on its own.
+#
+# Built 2026-12-17 from the best-known meeting of each field (the flagship
+# meeting of the field's main learned society, or its main European or
+# international congress). The addresses are the society's stable meeting
+# page; .github/workflows/probe-sources.yml reads them from GitHub Actions
+# and "checked" says what that run found.
+#
+# Extra fields (on top of those of reference_series.yaml):
+#   edition_names  words the series puts next to the year instead of, or as
+#                  well as, its acronym ("2027 Annual Meeting"). A page names
+#                  the edition when it shows the acronym or one of these
+#                  together with the year.
+#   topics         topic labels, matched through
+#                  data/taxonomy/source_topic_map.yaml
+#
+# Fields here (see FIELDS in pipeline/coverage.py): economics, finance,
+# management, marketing, education-research, psychology, sociology, linguistics,
+# humanities, law, political-science, communication, information-science.
+
+# --- Economics -------------------------------------------------------------
+
+- acronym: ASSA
+  name: ASSA Annual Meeting (Allied Social Science Associations, American Economic Association)
+  field: economics
+  kind: conference
+  aliases: [AEA Annual Meeting, AEA]
+  edition_names: [ASSA Annual Meeting, AEA/ASSA Annual Meeting, Annual Meeting]
+  homepage: https://www.aeaweb.org/conference/
+  topics: [Economics]
+  why: the yearly meeting of the American Economic Association and some 60 allied societies
+
+- acronym: EEA-ESEM
+  name: Annual Congress of the European Economic Association and European Meeting of the Econometric Society
+  field: economics
+  kind: conference
+  aliases: [EEA, ESEM, EEA ESEM]
+  edition_names: [EEA-ESEM Congress, EEA Congress]
+  homepage: https://eea-esem-congresses.org/
+  topics: [Economics]
+  why: joint yearly congress of the European Economic Association and the Econometric Society
+
+- acronym: RES
+  name: Royal Economic Society Annual Conference
+  field: economics
+  kind: conference
+  edition_names: [RES Annual Conference, Annual Conference]
+  homepage: https://res.org.uk/conferences-events/
+  topics: [Economics]
+  why: yearly conference of the Royal Economic Society, the main UK economics meeting
+
+- acronym: VEAM
+  name: Vietnam Economist Annual Meeting
+  field: economics
+  kind: conference
+  edition_names: [Vietnam Economist Annual Meeting]
+  homepage: https://veam.org/
+  topics: [Economics]
+  why: the main yearly economics meeting in Vietnam, held since 2008
+
+# --- Finance and accounting ------------------------------------------------
+
+- acronym: EFA
+  name: European Finance Association Annual Meeting
+  field: finance
+  kind: conference
+  edition_names: [EFA Annual Meeting, Annual Meeting]
+  homepage: https://www.europeanfinanceassociation.org/
+  topics: [Finance]
+  why: the main European finance meeting
+
+- acronym: WFA
+  name: Western Finance Association Annual Meeting
+  field: finance
+  kind: conference
+  edition_names: [WFA Annual Meeting, Annual Meeting]
+  homepage: https://www.westernfinance.org/
+  topics: [Finance]
+  why: one of the three top finance meetings with AFA and EFA
+
+- acronym: FMA
+  name: Financial Management Association Annual Meeting
+  field: finance
+  kind: conference
+  edition_names: [FMA Annual Meeting, Annual Meeting]
+  homepage: https://www.fma.org/
+  topics: [Finance]
+  why: the largest yearly finance meeting for academics
+
+- acronym: AAA Accounting
+  name: American Accounting Association Annual Meeting
+  field: finance
+  kind: conference
+  edition_names: [AAA Annual Meeting, Annual Meeting]
+  homepage: https://aaahq.org/Meetings-Events
+  topics: [Accounting]
+  why: the main yearly accounting research meeting
+
+# --- Management and business -----------------------------------------------
+
+- acronym: AOM
+  name: Academy of Management Annual Meeting
+  field: management
+  kind: conference
+  edition_names: [AOM Annual Meeting, Annual Meeting]
+  homepage: https://aom.org/events/annual-meeting
+  topics: [Management]
+  why: the largest management research meeting
+
+- acronym: SMS
+  name: Strategic Management Society Annual Conference
+  field: management
+  kind: conference
+  edition_names: [SMS Annual Conference, Annual Conference]
+  homepage: https://www.strategicmanagement.net/conferences/
+  topics: [Management]
+  why: the main strategy research meeting
+
+- acronym: EURAM
+  name: European Academy of Management Conference
+  field: management
+  kind: conference
+  edition_names: [EURAM Conference, EURAM Annual Conference]
+  homepage: https://euram.academy/
+  topics: [Management]
+  why: the main European management meeting
+
+- acronym: EGOS
+  name: EGOS Colloquium (European Group for Organizational Studies)
+  field: management
+  kind: conference
+  edition_names: [EGOS Colloquium]
+  homepage: https://www.egos.org/
+  topics: [Management, Sociology]
+  why: the main European organization studies meeting
+
+- acronym: AIB
+  name: Academy of International Business Annual Meeting
+  field: management
+  kind: conference
+  edition_names: [AIB Annual Meeting, Annual Meeting]
+  homepage: https://www.aib.world/events/
+  topics: [Management]
+  why: the main international business meeting
+
+# --- Marketing --------------------------------------------------------------
+
+- acronym: EMAC
+  name: European Marketing Academy Annual Conference
+  field: marketing
+  kind: conference
+  edition_names: [EMAC Annual Conference, Annual Conference]
+  homepage: https://www.emac-online.org/
+  topics: [Marketing]
+  why: the main European marketing meeting
+
+- acronym: ACR
+  name: Association for Consumer Research Conference
+  field: marketing
+  kind: conference
+  edition_names: [ACR Conference, North American Conference]
+  homepage: https://www.acrwebsite.org/
+  topics: [Marketing]
+  why: the main consumer research meeting
+
+# --- Education --------------------------------------------------------------
+
+- acronym: AERA
+  name: American Educational Research Association Annual Meeting
+  field: education-research
+  kind: conference
+  edition_names: [AERA Annual Meeting, Annual Meeting]
+  homepage: https://www.aera.net/Events-Meetings/Annual-Meeting
+  topics: [Education]
+  why: the largest education research meeting
+
+- acronym: ECER
+  name: European Conference on Educational Research
+  field: education-research
+  kind: conference
+  edition_names: [ECER]
+  homepage: https://eera-ecer.de/
+  topics: [Education]
+  why: the yearly conference of the European Educational Research Association
+
+- acronym: EARLI
+  name: EARLI Biennial Conference (European Association for Research on Learning and Instruction)
+  field: education-research
+  kind: conference
+  edition_names: [EARLI Conference, EARLI Biennial Conference]
+  homepage: https://earli.org/
+  topics: [Education, Psychology]
+  why: the main European learning and instruction meeting, every two years
+
+- acronym: EDULEARN
+  name: International Conference on Education and New Learning Technologies
+  field: education-research
+  kind: conference
+  homepage: https://iated.org/edulearn/
+  topics: [Education]
+  why: large yearly education conference run by IATED
+
+- acronym: INTED
+  name: International Technology, Education and Development Conference
+  field: education-research
+  kind: conference
+  homepage: https://iated.org/inted/
+  topics: [Education]
+  why: large yearly education conference run by IATED
+
+- acronym: ICERI
+  name: International Conference of Education, Research and Innovation
+  field: education-research
+  kind: conference
+  homepage: https://iated.org/iceri/
+  topics: [Education]
+  why: large yearly education conference run by IATED
+
+# --- Psychology and cognitive science --------------------------------------
+
+- acronym: APA Convention
+  name: American Psychological Association Convention
+  field: psychology
+  kind: conference
+  edition_names: [APA Convention]
+  homepage: https://convention.apa.org/
+  topics: [Psychology]
+  why: the largest psychology meeting
+
+- acronym: APS
+  name: Association for Psychological Science Annual Convention
+  field: psychology
+  kind: conference
+  edition_names: [APS Annual Convention, Annual Convention]
+  homepage: https://www.psychologicalscience.org/conventions
+  topics: [Psychology]
+  why: the main meeting for scientific psychology
+
+- acronym: SPSP
+  name: Society for Personality and Social Psychology Annual Convention
+  field: psychology
+  kind: conference
+  edition_names: [SPSP Annual Convention, Annual Convention]
+  homepage: https://spsp.org/events/annual-convention
+  topics: [Psychology]
+  why: the main social and personality psychology meeting
+
+- acronym: SRCD
+  name: Society for Research in Child Development Biennial Meeting
+  field: psychology
+  kind: conference
+  edition_names: [SRCD Biennial Meeting, Biennial Meeting]
+  homepage: https://www.srcd.org/events
+  topics: [Psychology]
+  why: the main child development meeting, every two years
+
+- acronym: CogSci
+  name: Annual Meeting of the Cognitive Science Society
+  field: psychology
+  kind: conference
+  edition_names: [CogSci]
+  homepage: https://cognitivesciencesociety.org/
+  topics: [Psychology, Cognitive Science]
+  why: the main cognitive science meeting
+
+# --- Sociology and anthropology ---------------------------------------------
+
+- acronym: ASA Annual Meeting
+  name: American Sociological Association Annual Meeting
+  field: sociology
+  kind: conference
+  edition_names: [ASA Annual Meeting, Annual Meeting]
+  homepage: https://www.asanet.org/annual-meeting/
+  topics: [Sociology]
+  why: the largest sociology meeting
+
+- acronym: ESA Conference
+  name: European Sociological Association Conference
+  field: sociology
+  kind: conference
+  edition_names: [ESA Conference]
+  homepage: https://www.europeansociology.org/conferences
+  topics: [Sociology]
+  why: the main European sociology meeting, every two years
+
+- acronym: AAA Anthropology
+  name: American Anthropological Association Annual Meeting
+  field: sociology
+  kind: conference
+  edition_names: [AAA Annual Meeting, Annual Meeting]
+  homepage: https://americananthro.org/annual-meeting/
+  topics: [Anthropology]
+  why: the largest anthropology meeting
+
+# --- Linguistics and language teaching -------------------------------------
+
+- acronym: LSA
+  name: Linguistic Society of America Annual Meeting
+  field: linguistics
+  kind: conference
+  edition_names: [LSA Annual Meeting, Annual Meeting]
+  homepage: https://www.linguisticsociety.org/annual-meeting
+  topics: [Linguistics]
+  why: the main North American linguistics meeting
+
+- acronym: AAAL
+  name: American Association for Applied Linguistics Conference
+  field: linguistics
+  kind: conference
+  edition_names: [AAAL Conference, AAAL Annual Conference]
+  homepage: https://www.aaal.org/conference
+  topics: [Linguistics, Education]
+  why: the main applied linguistics meeting
+
+- acronym: TESOL
+  name: TESOL International Convention
+  field: linguistics
+  kind: conference
+  edition_names: [TESOL Convention, TESOL International Convention]
+  homepage: https://www.tesol.org/convention
+  topics: [Linguistics, Education]
+  why: the largest meeting on teaching English to speakers of other languages
+
+# --- Humanities -------------------------------------------------------------
+
+- acronym: DH
+  name: Digital Humanities Conference (ADHO)
+  field: humanities
+  kind: conference
+  edition_names: [DH]
+  homepage: https://adho.org/conference/
+  topics: [Humanities]
+  why: the yearly conference of the Alliance of Digital Humanities Organizations
+
+- acronym: MLA Convention
+  name: Modern Language Association Annual Convention
+  field: humanities
+  kind: conference
+  edition_names: [MLA Convention, MLA Annual Convention]
+  homepage: https://www.mla.org/Convention
+  topics: [Humanities, Linguistics]
+  why: the largest literature and languages meeting
+
+- acronym: AHA Annual Meeting
+  name: American Historical Association Annual Meeting
+  field: humanities
+  kind: conference
+  edition_names: [AHA Annual Meeting, Annual Meeting]
+  homepage: https://www.historians.org/annual-meeting/
+  topics: [History]
+  why: the largest history meeting
+
+- acronym: OAH
+  name: Organization of American Historians Conference on American History
+  field: humanities
+  kind: conference
+  edition_names: [OAH Conference, OAH Annual Meeting]
+  homepage: https://www.oah.org/meetings-events/
+  topics: [History]
+  why: the main meeting on American history
+
+- acronym: AAG
+  name: American Association of Geographers Annual Meeting
+  field: humanities
+  kind: conference
+  edition_names: [AAG Annual Meeting, Annual Meeting]
+  homepage: https://www.aag.org/events/
+  topics: [Geography]
+  why: the largest geography meeting
+
+# --- Law -------------------------------------------------------------------
+
+- acronym: CPDP
+  name: Computers, Privacy and Data Protection Conference
+  field: law
+  kind: conference
+  edition_names: [CPDP]
+  homepage: https://www.cpdpconferences.org/
+  topics: [Law, Privacy]
+  why: the main meeting on data protection law and policy
+
+- acronym: ALEA
+  name: American Law and Economics Association Annual Meeting
+  field: law
+  kind: conference
+  edition_names: [ALEA Annual Meeting, Annual Meeting]
+  homepage: https://www.amlecon.org/
+  topics: [Law, Economics]
+  why: the main law and economics meeting
+
+# --- Political science and public policy ------------------------------------
+
+- acronym: APSA
+  name: American Political Science Association Annual Meeting
+  field: political-science
+  kind: conference
+  edition_names: [APSA Annual Meeting, Annual Meeting]
+  homepage: https://apsanet.org/annual-meeting/
+  topics: [Political Science]
+  why: the largest political science meeting
+
+- acronym: MPSA
+  name: Midwest Political Science Association Annual Conference
+  field: political-science
+  kind: conference
+  edition_names: [MPSA Conference, MPSA Annual Conference, Annual Conference]
+  homepage: https://www.mpsanet.org/conference/
+  topics: [Political Science]
+  why: one of the largest political science meetings
+
+- acronym: ECPR
+  name: ECPR General Conference (European Consortium for Political Research)
+  field: political-science
+  kind: conference
+  edition_names: [ECPR General Conference, General Conference]
+  homepage: https://ecpr.eu/Events/
+  topics: [Political Science]
+  why: the main European political science meeting
+
+- acronym: ISA
+  name: International Studies Association Annual Convention
+  field: political-science
+  kind: conference
+  edition_names: [ISA Annual Convention, Annual Convention]
+  homepage: https://www.isanet.org/Conferences
+  topics: [Political Science]
+  why: the main international relations meeting
+
+- acronym: APPAM
+  name: APPAM Fall Research Conference (Association for Public Policy Analysis and Management)
+  field: political-science
+  kind: conference
+  edition_names: [APPAM Fall Research Conference, Fall Research Conference]
+  homepage: https://www.appam.org/conference-events/
+  topics: [Political Science, Economics]
+  why: the main public policy research meeting
+
+# --- Communication and media -------------------------------------------------
+
+- acronym: ICA
+  name: International Communication Association Annual Conference
+  field: communication
+  kind: conference
+  edition_names: [ICA Annual Conference, Annual Conference]
+  homepage: https://www.icahdq.org/
+  topics: [Media and Communication]
+  why: the main communication research meeting
+
+- acronym: NCA
+  name: National Communication Association Annual Convention
+  field: communication
+  kind: conference
+  edition_names: [NCA Annual Convention, Annual Convention]
+  homepage: https://www.natcom.org/convention-events/
+  topics: [Media and Communication]
+  why: the largest communication studies meeting
+
+- acronym: AEJMC
+  name: AEJMC Annual Conference (Association for Education in Journalism and Mass Communication)
+  field: communication
+  kind: conference
+  edition_names: [AEJMC Conference, AEJMC Annual Conference]
+  homepage: https://www.aejmc.org/events/
+  topics: [Media and Communication]
+  why: the main journalism and mass communication meeting
+
+- acronym: IAMCR
+  name: IAMCR Annual Conference (International Association for Media and Communication Research)
+  field: communication
+  kind: conference
+  edition_names: [IAMCR Conference, IAMCR Annual Conference]
+  homepage: https://iamcr.org/conferences
+  topics: [Media and Communication]
+  why: the main international media research meeting
+
+# --- Information science ----------------------------------------------------
+
+- acronym: iConference
+  name: iConference (iSchools)
+  field: information-science
+  kind: conference
+  edition_names: [iConference]
+  homepage: https://www.ischools.org/iconference
+  topics: [Information Science]
+  why: yearly conference of the iSchools organization
+
+- acronym: ASIS&T
+  name: ASIS&T Annual Meeting (Association for Information Science and Technology)
+  field: information-science
+  kind: conference
+  aliases: [ASIST]
+  edition_names: [ASIS&T Annual Meeting, Annual Meeting]
+  homepage: https://www.asist.org/meetings-events/
+  topics: [Information Science]
+  why: the main information science meeting
