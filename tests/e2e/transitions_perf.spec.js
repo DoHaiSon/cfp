@@ -210,6 +210,21 @@ async function run(page, name, profiler) {
   console.log(`transition-perf ${name} ${JSON.stringify(results)}`);
 }
 
+// A WebKit that has just started draws no frame for about a second around
+// the first swipe of whichever test runs first, even after a blank page
+// with an animation, and no callback of the page runs longer than 30 ms in
+// that time. It is the engine starting, not the page, so that swipe is
+// kept apart and the other numbers are taken on a warm browser.
+test("first swipe on a browser that has just started", async ({ page }, testInfo) => {
+  test.setTimeout(60000);
+  await page.goto("./");
+  await waitReady(page);
+  const results = { "cold swipe month": await measure(page, () => swipeNext(page, "phone-grid")) };
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(path.join(OUT, `${testInfo.project.name}-cold.json`), JSON.stringify(results, null, 2));
+  console.log(`transition-perf ${testInfo.project.name}-cold ${JSON.stringify(results)}`);
+});
+
 test("frame times of the phone transitions", async ({ page, browserName }, testInfo) => {
   test.setTimeout(120000);
   let profiler = null;
