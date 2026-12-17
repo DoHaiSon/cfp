@@ -227,21 +227,35 @@ export function createCalendar(element, options) {
   /**
    * Draw the months beside ahead, each over two frames so the calendar
    * has measured its days and cut them to the "+N more" link.
+   *
+   * Parameters
+   * ----------
+   * calm
+   *     Whether the page is still, asked before each drawing.
+   *
+   * Returns
+   * -------
+   * A promise of ``false`` when the page moved and the drawing stopped.
    */
-  async function prepareSides() {
-    if (drawing) return;
+  async function prepareSides(calm = () => true) {
+    if (drawing) return true;
     drawing = true;
     try {
       for (const step of ["next", "prev"]) {
+        // A page pulled or sliding now draws its own month beside, and a
+        // drawing here would hold up the wheel events that move it.
+        if (!calm()) return false;
         const month = besideMonth(step);
         const key = keyOf(month);
         if (copies.has(key) || !showCopier(month)) continue;
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        if (!calm()) return false;
         // The page may have moved on meanwhile: keep the copy only if the
         // copier still shows that month.
         const copy = takeCopy(month);
         if (toDay(copier.getDate()).slice(0, 7) === month.slice(0, 7)) keep(keyOf(month), copy);
       }
+      return true;
     } finally {
       if (holder) holder.remove();
       drawing = false;

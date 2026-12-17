@@ -522,8 +522,11 @@ async function start() {
 
   /** Draw the months beside the one shown while the browser is idle. */
   function prepareMonthSides() {
-    whenIdle(() => {
-      if (view() !== "year" && parts().calendar && !isPhone(window.innerWidth)) calendar.prepareSides();
+    whenIdle(async () => {
+      if (view() !== "year" && parts().calendar && !isPhone(window.innerWidth)) {
+        // Put off while a page moves, and tried again once it is still.
+        if (!(await calendar.prepareSides(() => !isMoving()))) prepareMonthSides();
+      }
     });
   }
 
