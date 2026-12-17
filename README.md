@@ -31,7 +31,7 @@
 - 🏆 **Rankings:** CORE / ICORE, ERA, Qualis and MSAR, shown only for the tables that list a conference.
 - 🔎 **Search and filters:** find a conference by acronym or name, filter by rank, topic and country.
 - ➕ **Add to calendar:** Apple Calendar, Google Calendar, Outlook or an .ics file, and later extensions follow.
-- 🆓 **Free**, no account, no ads.
+- 🆓 **Free**, no account, no ads, no logs.
 
 ## Use it
 
