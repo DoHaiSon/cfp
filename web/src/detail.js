@@ -10,6 +10,7 @@ import { countryKey, rankIn } from "./filters.js";
 import { buildIcs } from "./ics.js";
 import { isSafeSeriesId } from "./series_ics.js";
 import { countryName, t, typeLabels } from "./i18n.js";
+import { groupRanks, runsText } from "./rank_groups.js";
 import { extraLabel, isWorkshop, milestoneType, milestonesOf, shortName, sourceName, statusOf, valueOf } from "./model.js";
 import { countdown, formatLocal, formatOriginal, formatRange, formatDay } from "./timefmt.js";
 
@@ -534,12 +535,16 @@ export function createDetail(panel, context) {
     }
     const grid = make("ul", "rank-grid");
     let fuzzy = false;
-    for (const { source, rank, match } of listed) {
+    // One block per family: the newest rank large, the other years below.
+    for (const { family, latest, runs } of groupRanks(listed)) {
+      const { source, rank, match } = latest;
       const label = source.label || source.id;
       const tile = make("li", "rank-tile");
-      tile.append(make("span", "rank-src", label));
+      tile.append(make("span", "rank-src", family));
+      const line = make("span", "rank-line");
       const value = make("span", "rank-val", rank);
-      tile.append(value);
+      line.append(value, make("span", "rank-year", label));
+      tile.append(line);
       let note = "";
       if (match && match !== "none" && match !== "ambiguous" && match !== "exact_acronym") {
         note = t(`detail.rank_match.${match}`);
@@ -549,7 +554,14 @@ export function createDetail(panel, context) {
         }
       }
       if (note) tile.title = note;
-      tile.setAttribute("aria-label", `${label}: ${rank}${note ? `, ${note}` : ""}`);
+      let spoken = t("detail.rank_aria", { family, rank, table: label }) + (note ? `, ${note}` : "");
+      if (runs.length) {
+        const text = runsText(runs);
+        tile.append(make("span", "rank-history", text));
+        if (runs.some((run) => run.fuzzy)) fuzzy = true;
+        spoken += `. ${t("detail.rank_earlier", { history: text })}`;
+      }
+      tile.setAttribute("aria-label", spoken);
       grid.append(tile);
     }
     element.append(grid);

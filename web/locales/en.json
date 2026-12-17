@@ -157,5 +157,7 @@
   "filter.all": "All",
   "filter.type_to_search": "Type to search {name}",
   "filter.remove_value": "Remove {name}",
-  "footer.label": "Site links"
+  "footer.label": "Site links",
+  "detail.rank_earlier": "Earlier years {history}",
+  "detail.rank_aria": "{family}: {rank} in {table}"
 }
