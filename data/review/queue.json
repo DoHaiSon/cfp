@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T08:40:28Z",
+  "generated_at": "2026-12-17T08:46:32Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -938,19 +938,6 @@
       ],
       "suggestions": [],
       "summary": "icaib-2027: country unknown for \"\" (no location given)"
-    },
-    {
-      "edition_id": "iccais-2026",
-      "id": "b66febd36ba9",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: iccais-2026\n  country:   # ?\n  city: ",
-      "refs": [
-        "official:iccais-2026"
-      ],
-      "suggestions": [],
-      "summary": "iccais-2026: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "iceri-2027",
