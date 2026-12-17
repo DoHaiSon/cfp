@@ -109,7 +109,7 @@ test("results stay under the field after every keystroke while the keyboard move
     5: { offsetTop: 220 },
     6: { height: fullHeight - 336, offsetTop: 60 },
   };
-  const text = "icasspx";
+  const text = "icassp";
   for (let at = 0; at < text.length; at += 1) {
     await page.keyboard.type(text[at]);
     const query = text.slice(0, at + 1);
@@ -119,9 +119,6 @@ test("results stay under the field after every keystroke while the keyboard move
       expectPinned(await measure(page, query), start.fieldTop, `"${query}", screen moved`);
     }
   }
-  // The last letter matches nothing, so the note says so under the field.
-  await expect(page.locator("#search-panel .sr-empty")).toBeVisible();
-
   // Deleting letters brings the results back under the field.
   for (let length = text.length - 2; length >= 1; length -= 2) {
     await page.keyboard.press("Backspace");
@@ -129,6 +126,16 @@ test("results stay under the field after every keystroke while the keyboard move
     const query = text.slice(0, length);
     expectPinned(await measure(page, query), start.fieldTop, `deleted to "${query}"`);
   }
+
+  // Text that matches nothing: the note says so right under the field.
+  await page.getByRole("combobox", { name: "Search conferences" }).fill("");
+  const nothing = "zzqxv";
+  for (let at = 0; at < nothing.length; at += 1) {
+    await page.keyboard.type(nothing[at]);
+    const query = nothing.slice(0, at + 1);
+    expectPinned(await measure(page, query), start.fieldTop, `typed "${query}"`);
+  }
+  await expect(page.locator("#search-panel .sr-empty")).toBeVisible();
 });
 
 test("new results start under the field when the last list was scrolled", async ({ page }) => {
