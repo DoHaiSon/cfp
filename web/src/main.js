@@ -328,9 +328,10 @@ async function start() {
       dayList.open(day, byDay.get(day) || [], cell);
     },
     onPickMonth(day) {
-      pickDay(sameMonth(day, today) ? today : day);
+      // The year is not drawn again for the month that opens over it.
+      pickDay(sameMonth(day, today) ? today : day, false);
       setView("month");
-      $("main").focus();
+      $("main").focus({ preventScroll: true });
     },
     onSwipe(direction) {
       move(direction === "next" ? 1 : -1);
@@ -493,12 +494,16 @@ async function start() {
    * ----------
    * day
    *     Day as ``YYYY-MM-DD``.
+   * draw
+   *     Whether to draw the view now. A change of view right after draws
+   *     it anyway.
    */
-  function pickDay(day) {
+  function pickDay(day, draw = true) {
     selected = day;
     shown = day;
     calendar.gotoDate(day);
     keepDate(day);
+    if (!draw) return;
     drawTitle();
     drawDays();
   }
