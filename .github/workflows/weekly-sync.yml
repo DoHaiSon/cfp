@@ -1,0 +1,243 @@
+name: Weekly sync
+
+# Pulls every conference and workshop from every source once a week, in one
+# run, with the sources fetched at the same time:
+#
+#   ccfddl, aideadlines, secdeadlines, ieeecalendar   community deadline lists
+#   conferencepartner                                  Conference Partner
+#   openreview                                         OpenReview API
+#   wikicfp                                            WikiCFP
+#   official                                           official pages
+#
+# Each source runs in its own job, so a source that fails or is slow does not
+# hold up or stop the others. Each fetcher keeps its own limits (request
+# pauses, robots.txt, time budget) and writes nothing when it read far fewer
+# events than its last file. The "official" job also reads
+# data/state/series.json, the list of every series seen before, and looks for
+# the next edition of each series that has none in the data yet, so a
+# conference seen once in any source is not missed in later years.
+#
+# The "collect" job then takes the files of the sources that finished,
+# converts what someone uploaded to data/inbox/edas or data/inbox/easychair
+# (nothing happens when the inboxes are empty), commits everything in one
+# commit and starts "Normalize data". The normalization merges duplicates
+# across sources, updates data/state/series.json and starts "Build site",
+# which never publishes an empty or shrunken site (see build-site.yml). When a
+# source failed, the other sources are still committed and the run ends red.
+#
+# The per-source workflows (fetch-*.yml) have no schedule of their own any
+# more; they stay for a run of one source by hand. A run of this workflow
+# started by hand on another branch fetches but commits nothing.
+on:
+  schedule:
+    # Mondays 00:10 UTC (08:10 in Perth).
+    - cron: "10 0 * * 1"
+  workflow_dispatch:
+    inputs:
+      official_minutes:
+        description: "Time budget of the official pages, in minutes"
+        required: false
+        default: "25"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: weekly-sync
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    name: fetch ${{ matrix.source }}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.timeout }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # One request per list and run (plus robots.txt once per host).
+          - source: ccfddl
+            command: python -m pipeline.adapters.deadline_lists fetch ccfddl
+            timeout: 10
+          - source: aideadlines
+            command: python -m pipeline.adapters.deadline_lists fetch aideadlines
+            timeout: 10
+          - source: secdeadlines
+            command: python -m pipeline.adapters.deadline_lists fetch secdeadlines
+            timeout: 10
+          - source: ieeecalendar
+            command: python -m pipeline.adapters.deadline_lists fetch ieeecalendar
+            timeout: 10
+          # The GitHub snapshot plus at most 10 API requests, 2 s apart.
+          - source: conferencepartner
+            command: python -m pipeline.adapters.conferencepartner fetch
+            timeout: 15
+          # 20 requests a minute from one host: about 22 minutes.
+          - source: openreview
+            command: python -m pipeline.adapters.openreview fetch
+            timeout: 45
+          # 5 seconds between requests: up to about 42 minutes.
+          - source: wikicfp
+            command: python -m pipeline.adapters.wikicfp fetch
+            timeout: 60
+          # Up to 48 sites at once, 3 s between two requests to one host;
+          # stops starting requests after its time budget.
+          - source: official
+            command: >-
+              python -m pipeline.adapters.official_pages fetch --max-requests 3000
+              --time-budget "${OFFICIAL_MINUTES}"
+            timeout: 45
+    steps:
+      # The repository uses SHA-256 object ids, which actions/checkout cannot
+      # fetch, so the clone is done with plain git.
+      - name: Check out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r pipeline/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: data/cache/http
+          key: http-${{ matrix.source }}-${{ github.run_id }}
+          restore-keys: http-${{ matrix.source }}-
+      - name: Fetch ${{ matrix.source }}
+        id: fetch
+        env:
+          OFFICIAL_MINUTES: ${{ github.event.inputs.official_minutes || '25' }}
+        run: |
+          set -o pipefail
+          ${{ matrix.command }} 2>&1 | tee fetch.log
+      # Only the files this run wrote or changed are handed to the collect
+      # job, so an older file that another workflow changed meanwhile is
+      # never written back.
+      - name: Keep the new files
+        id: keep
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          git ls-files --modified --others --exclude-standard -- "data/raw/${{ matrix.source }}" > out/files.txt
+          count=$(wc -l < out/files.txt)
+          echo "count=${count}" >> "$GITHUB_OUTPUT"
+          if [ "$count" -gt 0 ]; then tar -cf out/raw.tar -T out/files.txt; fi
+          cat out/files.txt
+      - uses: actions/upload-artifact@v4
+        if: steps.keep.outputs.count != '0'
+        with:
+          name: raw-${{ matrix.source }}
+          path: out/raw.tar
+          retention-days: 3
+      - name: Note the result
+        if: ${{ always() }}
+        run: |
+          mkdir -p status
+          lines=$(tail -n 3 fetch.log 2>/dev/null | tr '\n' ' ' | tr '|' '/' | cut -c1-300 || true)
+          echo "${{ matrix.source }}|${{ steps.fetch.outcome }}|${{ steps.keep.outputs.count || 0 }}|${lines}" > status/${{ matrix.source }}.txt
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: status-${{ matrix.source }}
+          path: status/
+          retention-days: 3
+
+  collect:
+    needs: fetch
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r pipeline/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw-*
+          path: ${{ runner.temp }}/raw
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: status-*
+          path: ${{ runner.temp }}/status
+          merge-multiple: true
+      - name: Put the new files in place
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for archive in "${RUNNER_TEMP}"/raw/raw-*/raw.tar; do
+            echo "$(basename "$(dirname "$archive")"): $(tar -tf "$archive" | wc -l) files"
+            tar -xf "$archive"
+          done
+      # Uploads to the inboxes; both do nothing when the inbox holds only
+      # its README.
+      - name: Convert uploaded EDAS feeds
+        run: python -m pipeline.adapters.edas_rss --inbox --all
+      - name: Convert saved EasyChair pages
+        run: python -m pipeline.adapters.easychair_html --inbox --remove
+      - name: Summary
+        id: summary
+        env:
+          SOURCES: ccfddl aideadlines secdeadlines ieeecalendar conferencepartner openreview wikicfp official
+        run: |
+          set -euo pipefail
+          failed=""
+          {
+            echo "## Weekly sync"
+            echo
+            echo "| Source | Fetch | Files written | Last lines of the log |"
+            echo "|---|---|---|---|"
+            for source in $SOURCES; do
+              file="${RUNNER_TEMP}/status/${source}.txt"
+              if [ -f "$file" ]; then
+                IFS='|' read -r _ outcome count lines < "$file"
+              else
+                # A job stopped by its time limit leaves no note.
+                outcome="no result"; count=0; lines=""
+              fi
+              echo "| ${source} | ${outcome} | ${count} | ${lines} |"
+              if [ "$outcome" != "success" ]; then failed="${failed} ${source}"; fi
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"
+          echo "failed=${failed# }" >> "$GITHUB_OUTPUT"
+      - name: Commit
+        id: commit
+        # Only a run on the default branch commits.
+        if: ${{ github.ref_name == github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/raw data/inbox
+          if git diff --cached --quiet; then echo "No change"; echo "committed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "data: weekly sync $(date -u +%F)"
+          # Other data workflows push to master too, so retry on a race.
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash && git push && break
+            if [ "$attempt" = 5 ]; then exit 1; fi
+            sleep $((attempt * 5))
+          done
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+      # A push made with the workflow's own token starts no other workflow,
+      # so the normalization is started here. It also runs when nothing new
+      # was fetched, so the weekly normalization (which used to have its own
+      # schedule) still happens: dates move on and the series list is
+      # refreshed.
+      - name: Start normalization
+        if: ${{ github.ref_name == github.event.repository.default_branch }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/normalize.yml/dispatches" -f ref="${{ github.event.repository.default_branch }}"
+      - name: Fail when a source failed
+        if: ${{ steps.summary.outputs.failed != '' }}
+        run: |
+          echo "::error::These sources failed: ${{ steps.summary.outputs.failed }}. The others were committed."
+          exit 1

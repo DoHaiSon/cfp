@@ -2,7 +2,7 @@
 
 Adapter: `pipeline/adapters/conferencepartner.py`. Config:
 `pipeline/adapters/config/conferencepartner.yaml`. Workflow:
-`.github/workflows/fetch-conferencepartner.yml` (Mondays 00:15 UTC). Output:
+`.github/workflows/weekly-sync.yml` (Mondays 00:10 UTC, with the other sources; `fetch-conferencepartner.yml` runs it alone by hand). Output:
 `data/raw/conferencepartner/<YYYY-MM-DD>.jsonl`.
 
 [Conference Partner](https://www.myhuiban.com) lists the calls for papers of

@@ -24,6 +24,15 @@ C. Cover well-known series. ``pipeline/adapters/config/reference_series.yaml``
    Vietnam series, without assuming a country, so a series that the deadline
    lists and aggregators miss still gets its next edition.
 
+D. Find the next edition of every series seen before. ``data/state/
+   series.json`` (written by the normalizer, see
+   :mod:`pipeline.normalize.series_state`) lists every series any source
+   has ever given. For each series whose newest edition is older than the
+   year wanted, the edition address with the next year
+   (``https://iccais.info/{year}``) or the series' homepage without a year
+   is read, and a record is kept only when the page names the series and
+   that year. Series not seen for more than three years are left out.
+
 Pages are parsed with :mod:`html.parser` only. The parser is precise rather
 than greedy: a date is kept only when a recognised label (submission,
 abstract, notification, camera-ready, registration, conference dates, in
@@ -77,6 +86,8 @@ SERIES_FILE = Path(__file__).resolve().parent / "config" / "vietnam_series.yaml"
 REFERENCE_FILE = Path(__file__).resolve().parent / "config" / "reference_series.yaml"
 SOCIAL_FILE = Path(__file__).resolve().parent / "config" / "social_series.yaml"
 REFERENCE_FILES = (REFERENCE_FILE, SOCIAL_FILE)
+SERIES_LIST = ROOT / "data" / "state" / "series.json"
+DORMANT_YEARS = 3  # a series with no edition for longer is not looked for
 COUNTRY_ALIASES = ROOT / "data" / "taxonomy" / "country_aliases.yaml"
 DEFAULT_MAX_REQUESTS = 200
 DEFAULT_WORKERS = 48  # sites read at the same time, one request at a time per host
@@ -1833,6 +1844,72 @@ def reread_targets(series, reference, stale_series, done=()):
     return targets
 
 
+def load_series_list(path=SERIES_LIST):
+    """Entries of ``data/state/series.json``, ``{}`` when missing."""
+    from pipeline.normalize import series_state
+
+    return series_state.load(path)
+
+
+def listed_targets(listed, editions, today, taken=()):
+    """Pages to read for the next edition of series seen before.
+
+    Parameters
+    ----------
+    listed
+        Entries of ``data/state/series.json``, series id to entry.
+    editions
+        Published edition dicts, so a series whose next edition is already
+        in the data is skipped.
+    today
+        Date of the run.
+    taken
+        Slugs and normalized acronyms already read as Vietnam or reference
+        series, which are not read twice.
+
+    Returns
+    -------
+    Targets as :func:`series_targets` gives them. The wanted years are the
+    current and next year (only the next one from October on), newer than
+    the newest edition seen. An ``url_template`` gives one target per year,
+    a ``stable_homepage`` one target with every wanted year. A series with
+    neither, or with its address on a submission system or an aggregator,
+    is skipped.
+    """
+    from pipeline import coverage
+
+    years = [today.year + 1] if today.month >= 10 else [today.year, today.year + 1]
+    held = {}
+    for edition in editions:
+        if edition.get("series_id") and str(edition.get("year") or "").isdigit():
+            held.setdefault(edition["series_id"], set()).add(int(edition["year"]))
+    taken = {str(item).lower() for item in taken}
+    targets = []
+    for series_id in sorted(listed):
+        item = listed[series_id]
+        if not isinstance(item, dict) or not item.get("acronym"):
+            continue
+        if series_id.lower() in taken or coverage.norm(item["acronym"]) in taken:
+            continue
+        latest = max([int(item.get("latest_year") or 0)] + sorted(held.get(series_id, ())))
+        if latest < today.year - DORMANT_YEARS:
+            continue
+        wanted = [year for year in years if year > latest and year not in held.get(series_id, ())]
+        if not wanted:
+            continue
+        entry = {"slug": series_id, "acronym": item["acronym"], "name": item.get("name"),
+                 "kind": item.get("kind") or "conference", "country": None, "listed": True,
+                 "topics": list(item.get("topics") or []), "organiser": None, "edition_names": []}
+        template = item.get("url_template")
+        homepage = item.get("stable_homepage")
+        if template and not is_submission_host(template.replace("{year}", "2000").replace("{yy}", "00")):
+            for year in wanted:
+                targets.append({"series": entry, "url": fill_year(template, year), "years": [year]})
+        elif homepage and not is_submission_host(homepage):
+            targets.append({"series": entry, "url": homepage, "years": wanted})
+    return targets
+
+
 def dropped_extra(result):
     """Dates the page had that the record leaves out, for its ``extra``.
 
@@ -1869,7 +1946,8 @@ def series_record(target, result, fetched_at):
     return raw_record(
         SOURCE, f"{entry['slug']}-{year}", fetched_at,
         source_url=result["source_url"], title=f"{entry['acronym']} {year}", acronym=entry["acronym"], year=year,
-        name=entry.get("name"), kind=entry.get("kind") if entry.get("reference") else "conference",
+        name=entry.get("name"),
+        kind=entry.get("kind") if entry.get("reference") or entry.get("listed") else "conference",
         location=result["location"], country=entry.get("country", "Vietnam"),
         when=result["when"], homepage=result.get("edition_site") or target["url"], milestones=result["milestones"],
         topics=list(entry.get("topics") or []),
@@ -1933,7 +2011,7 @@ class _Metered:
 
 def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_REQUESTS, limit=None, log=print,
         reference=(), published=None, reference_share=REFERENCE_SHARE, workers=DEFAULT_WORKERS, deadline=None,
-        stale=None):
+        stale=None, listed=None):
     """Fetch every target and build the raw records.
 
     Sites are read by ``workers`` threads at once. The client keeps one
@@ -1983,6 +2061,10 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
         Output of :func:`stale_records`: held editions read under older
         page rules. They are read again after the other series and gaps,
         so they use what the run has left.
+    listed
+        Entries of ``data/state/series.json``. Series of the list whose next
+        edition is not in the data are read after the Vietnam and reference
+        series, from a different place in the list each day.
 
     Returns
     -------
@@ -2045,6 +2127,13 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
         wanted = wanted[shift:] + wanted[:shift]
     targets = series_targets(series, today) + wanted
     targets += reread_targets(series, reference, stale["series"], targets)
+    taken = {target["series"]["slug"] for target in targets}
+    taken |= {coverage_key(target["series"]["acronym"]) for target in targets}
+    following = listed_targets(listed or {}, known, today, taken)
+    if following:
+        shift = today.toordinal() % len(following)
+        following = following[shift:] + following[:shift]
+    targets += following
     if limit is not None:
         targets = targets[:limit]
         gaps = gaps[:max(0, limit - len(targets))]
@@ -2059,7 +2148,7 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
         if result["status"] not in (200, 304):
             lines.append(f"{entry['slug']}: {target['url']} -> HTTP {result['status']}")
             return None, {"target": entry["slug"], "url": target["url"], "status": result["status"], "found": []}, lines
-        if len(target["years"]) == 1:
+        if len(target["years"]) == 1 and not entry.get("listed"):
             year = target["years"][0]
             mentioned = [year] if str(year) in result["text"] else []
         else:
@@ -2074,7 +2163,7 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
         if year != max(target["years"]):
             result = read_site(metered, target["url"], entry["acronym"], year, entry.get("name"), countries,
                                series_budget) or result
-        if entry.get("reference") and not result["milestones"]:
+        if (entry.get("reference") or entry.get("listed")) and not result["milestones"]:
             # A series page that names the edition: the edition's own site,
             # or its key dates or call page, has the dates.
             names = entry.get("edition_names")
@@ -2220,6 +2309,8 @@ def main(argv=None):
     fetch.add_argument("--reference", nargs="+", default=[str(path) for path in REFERENCE_FILES],
                        help="well-known series files")
     fetch.add_argument("--no-reference", action="store_true", help="skip the well-known series")
+    fetch.add_argument("--series-list", default=str(SERIES_LIST), help="list of every series seen before")
+    fetch.add_argument("--no-series-list", action="store_true", help="skip the next editions of listed series")
     fetch.add_argument("--workers", type=int, default=DEFAULT_WORKERS, help="sites read at the same time")
     fetch.add_argument("--time-budget", type=float, default=DEFAULT_MINUTES,
                        help="minutes after which no new request starts; finished sites are kept")
@@ -2239,7 +2330,8 @@ def main(argv=None):
     print(f"read under older page rules: {len(stale['series'])} series editions, {len(stale['editions'])} editions")
     records, visits = run(client, today, editions, series, fetched_at, args.max_requests, args.limit,
                           reference=reference, published=published, workers=args.workers, deadline=deadline,
-                          stale=stale)
+                          stale=stale,
+                          listed={} if args.no_series_list else load_series_list(args.series_list))
     target = OUT_DIR / f"{today.isoformat()}.jsonl"
     written = keep_earlier_records(records, target)
     write_jsonl(written, target)

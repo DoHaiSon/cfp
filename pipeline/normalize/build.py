@@ -11,6 +11,7 @@ import yaml
 from . import country as country_mod
 from . import venues as venues_mod
 from . import dedupe, event_dates, history, order as order_mod, overrides as overrides_mod, ranking, review
+from . import series_state
 from .dates import to_utc
 from .extract import extract
 from .flags import compute_flags, edition_base_year, is_placeholder
@@ -933,6 +934,11 @@ def run(root, generated_at=None, geonames=None, write=True):
     queue_out = {"generated_at": generated_at, "items": queue}
     issue_md = review.issue_markdown(queue, metrics, generated_at)
 
+    # Every series seen so far, this run's added to the last list, for the
+    # next fetch of official pages to look for new editions from.
+    known_series = series_state.update(series_state.load(data / "state" / "series.json"), details.values(),
+                                       str(generated_at)[:10])
+
     if write:
         public = data / "public"
         editions_dir = public / "editions"
@@ -951,10 +957,11 @@ def run(root, generated_at=None, geonames=None, write=True):
         (review_dir / "quality.md").write_text(quality_md, encoding="utf-8")
         (review_dir / "issue.md").write_text(issue_md, encoding="utf-8")
         write_json(data / "state" / "history.json", new_state)
+        series_state.write(data / "state" / "series.json", known_series)
 
     return {"index": index_out, "editions": details, "rankings": rankings_out, "topics": topics_out,
             "queue": queue_out, "quality": quality_md, "metrics": metrics, "coverage": coverage,
-            "issue": issue_md, "state": new_state}
+            "issue": issue_md, "state": new_state, "series": known_series}
 
 
 def write_json(path, value, compact=False):

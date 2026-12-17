@@ -2,7 +2,7 @@
 
 Adapter: `pipeline/adapters/deadline_lists.py`. Config:
 `pipeline/adapters/config/deadline_lists.yaml`. Workflow:
-`.github/workflows/fetch-deadline-lists.yml` (weekly, Mondays at 00:10 UTC).
+`.github/workflows/weekly-sync.yml` (Mondays at 00:10 UTC, with the other sources; `fetch-deadline-lists.yml` runs the lists alone by hand).
 
 These lists are kept by volunteers on GitHub. They are aggregators, not the
 events' own pages, so their dates count as tentative (`official: false`).

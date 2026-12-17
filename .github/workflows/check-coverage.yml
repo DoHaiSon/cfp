@@ -9,7 +9,8 @@ name: Check series coverage
 #
 # "Normalize data" starts this check itself after it commits new data (a run
 # dispatched with GITHUB_TOKEN does not fire workflow_run), so it has no
-# schedule of its own: the weekly sync runs it after the weekly normalization.
+# schedule of its own: it follows the normalization that the weekly sync
+# (weekly-sync.yml) starts.
 on:
   workflow_run:
     workflows: ["Normalize data"]

@@ -6,19 +6,18 @@ name: Normalize data
 # "Data review queue". The data audit (docs/AUDIT.md) runs after the
 # normalization, and its report data/review/audit.json is part of the data commit.
 #
-# Weekly sync, every Monday (UTC), one step after the other:
-#   00:10 Fetch deadline lists   00:20 Fetch OpenReview   00:30 Fetch WikiCFP
-#   01:40 Fetch official pages   02:40 Normalize data (this workflow)
-#   then Build site and Check series coverage, which this run starts when the
-#   data changed. A fetcher started by hand starts normalization itself.
+# Every Monday the weekly sync (weekly-sync.yml) fetches all sources at the
+# same time, commits them once and starts this workflow, which then starts
+# Build site and Check series coverage when the data changed. A fetcher
+# started by hand starts normalization itself. The normalization also writes
+# data/state/series.json, the list of every series seen so far, which the
+# next fetch of official pages looks for new editions from.
 #
 # The outputs are not committed when the normalization fails or when the
 # number of published editions falls to zero or by more than 30% against the
 # last commit, so a broken fetch never empties the site. A run started by
 # hand with allow_shrink lets an intended large drop through.
 on:
-  schedule:
-    - cron: "40 2 * * 1"
   workflow_run:
     workflows: ["Fetch rankings"]
     types: [completed]
