@@ -507,3 +507,71 @@ def stable_json_key(*parts):
     The joined key.
     """
     return "|".join("" if part is None else str(part) for part in parts)
+
+
+YEAR_IN_URL_RE = re.compile(r"(?<!\d)(?:19[89]\d|20\d\d)(?!\d)(?!/\d{1,2}(?:/|$))")
+
+
+def url_years(url, acronym=None, near=None):
+    """Years an address names, as in ``pimrc2026.ieee-pimrc.org``.
+
+    Four-digit years from 1980 to 2099 in the host and path count, except the
+    date of a blog post (``/2026/06/25/``), which says when a call was posted.
+    A two-digit year counts only right after the acronym (``icassp26``,
+    ``pimrc-26``), so ``web3`` or a page number is not read as one. The query
+    and fragment are left out, as they often hold dates of a calendar or a
+    session.
+
+    Many series number their editions in the address (``micro58``,
+    ``sub32``, ``LCN50``). With ``near`` given, a number counts as a year only
+    within three years of it (two for two digits), so an edition number or an
+    event id is not taken for a year.
+
+    Parameters
+    ----------
+    url
+        Address, or ``None``.
+    acronym
+        Acronym of the event, used for two-digit years.
+    near
+        Edition year, or ``None`` to count every year found.
+
+    Returns
+    -------
+    A set of years, empty when the address names none.
+    """
+    if not url:
+        return set()
+    parsed = urlparse(url if "://" in url else f"//{url}")
+    text = f"{parsed.netloc}{parsed.path}".lower()
+    found = {(int(item), 3) for item in YEAR_IN_URL_RE.findall(text)}
+    letters = re.sub(r"[^a-z]", "", fold(normalize_acronym(acronym) if acronym else "") or "")
+    if len(letters) >= 2:
+        for match in re.finditer(rf"(?<![a-z]){re.escape(letters)}[-_]?(\d\d)(?!\d)", text):
+            found.add((2000 + int(match.group(1)), 2))
+    if near is None:
+        return {year for year, _ in found}
+    return {year for year, window in found if abs(year - int(near)) <= window}
+
+
+def names_other_year(url, year, acronym=None):
+    """Whether an address names a year and none of them is the edition year.
+
+    Parameters
+    ----------
+    url
+        Address, or ``None``.
+    year
+        Edition year, or ``None`` (then nothing is another year).
+    acronym
+        Acronym of the event, see :func:`url_years`.
+
+    Returns
+    -------
+    True for ``pimrc2026.ieee-pimrc.org`` given 2027, False for
+    ``microarch.org/micro58`` given 2025.
+    """
+    if not year:
+        return False
+    years = url_years(url, acronym, near=year)
+    return bool(years) and int(year) not in years

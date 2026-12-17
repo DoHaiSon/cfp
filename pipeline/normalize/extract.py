@@ -8,7 +8,7 @@ them, and only needs code here when its records are unusual.
 import re
 
 from . import dates
-from .text import find_year, host_of, normalize_acronym, site_of, strip_index_tags
+from .text import find_year, host_of, names_other_year, normalize_acronym, site_of, strip_index_tags
 
 MILESTONE_TYPES = (
     "abstract", "submission", "notification", "rebuttal", "camera_ready",
@@ -466,6 +466,13 @@ def extract(raw, source_info):
     ``acronym`` and ``name`` are read without the indexing tags of
     :func:`~pipeline.normalize.text.strip_index_tags`; ``index_tags_removed``
     holds the raw value of each field that had some.
+
+    A homepage whose address names another year (``pimrc2026.ieee-pimrc.org``
+    for PIMRC 2027) is the site of another edition and is left out.
+    ``other_year_page`` is true for a record of the official pages adapter
+    read from such a page: nothing in it belongs to this edition, and the
+    build leaves it out. Other sources keep their record, as their dates do
+    not come from that page.
     """
     source = str(raw.get("source") or "unknown")
     source_id = str(raw.get("source_id") or "")
@@ -545,12 +552,18 @@ def extract(raw, source_info):
     if not homepage and source_url and not host_of(source_url).endswith(
             ("edas.info", "easychair.org", "wikicfp.com", "openreview.net", "github.com")):
         homepage = source_url
+    official = bool(source_info.get("official", False))
+    extra = raw.get("extra") if isinstance(raw.get("extra"), dict) else {}
+    short = acronym or (re.sub(r"[-_ ]?(19|20)\d\d$", "", source_id) if source_id else None)
+    other_year_page = source == "official" and any(names_other_year(str(url), year, short)
+                                       for url in (source_url, homepage, extra.get("edition_site")) if url)
+    if homepage and names_other_year(str(homepage), year, short):
+        # The site of another edition, kept up or linked by a listing.
+        homepage = None
     topics = first(raw, "topics", "categories", "tags", "keywords") or []
     if isinstance(topics, str):
         topics = [part.strip() for part in re.split(r"[;,|]", topics) if part.strip()]
     proceedings = first(raw, "proceedings", "proceedings_url")
-    official = bool(source_info.get("official", False))
-    extra = raw.get("extra") if isinstance(raw.get("extra"), dict) else {}
     every_milestone = read_all_milestones(raw, official)
     parent_venue, own_track = track_of(raw)
     if parent_venue and own_track:
@@ -591,6 +604,7 @@ def extract(raw, source_info):
         "venue_id": str(extra.get("venue_id") or source_id) if source == "openreview" else None,
         "proceedings": proceedings,
         "official": official,
+        "other_year_page": other_year_page,
         "listing_only": extra.get("partial") is True,
         "index_tags_removed": index_tags_removed,
         "raw": raw,
