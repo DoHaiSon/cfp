@@ -14,6 +14,9 @@
  * - ``longTasks``, ``longMs``: tasks over 50 ms and their time (Chromium).
  * - ``top``: functions that took the most time, for some motions
  *   (Chromium).
+ * - ``finish``: for the swipes, the frames of the last 30 % of the slide
+ *   (``tail``) and of the 300 ms after it (``settle``), and the changes to
+ *   the grid shown in that time (``changes``), from slide_finish.js.
  *
  * The numbers are printed and saved in test-results/transition-perf.
  */
@@ -21,6 +24,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { test } from "@playwright/test";
 import { waitReady } from "./helpers.js";
+import { installFinishProbe, readFinish, swipeNext } from "./slide_finish.js";
 
 const OUT = path.join("test-results", "transition-perf");
 /** Frame time of a 60 Hz screen. */
@@ -143,37 +147,6 @@ function profilerOf(client) {
 }
 
 /**
- * Swipe a part of the page to the next page with a finger. The touch
- * events are plain events with the touch lists set on them, as WebKit has
- * no ``Touch`` constructor.
- *
- * Parameters
- * ----------
- * page
- *     Playwright page.
- * id
- *     Id of the element that takes the touches.
- */
-async function swipeNext(page, id) {
-  await page.evaluate((target) => {
-    const element = document.getElementById(target);
-    const box = element.getBoundingClientRect();
-    const y = box.top + Math.min(box.height / 2, 200);
-    const send = (type, x, down) => {
-      const point = { identifier: 1, target: element, clientX: x, clientY: y };
-      const event = new Event(type, { bubbles: true, cancelable: true });
-      Object.defineProperty(event, "touches", { value: down ? [point] : [] });
-      Object.defineProperty(event, "changedTouches", { value: [point] });
-      element.dispatchEvent(event);
-    };
-    const start = box.right - 20;
-    send("touchstart", start, true);
-    for (let step = 1; step <= 6; step += 1) send("touchmove", start - (box.width * 0.5 * step) / 6, true);
-    send("touchend", start - box.width * 0.5, false);
-  }, id);
-}
-
-/**
  * Run the motions and save their numbers.
  *
  * Parameters
@@ -186,20 +159,29 @@ async function swipeNext(page, id) {
  *     Profiler from ``profilerOf``, or null.
  */
 async function run(page, name, profiler) {
+  await installFinishProbe(page);
   await page.goto("./");
   await waitReady(page);
 
   const results = {};
   for (let turn = 1; turn <= 4; turn += 1) {
     results[`swipe month ${turn}`] = await measure(page, () => swipeNext(page, "phone-grid"), turn === 2 ? profiler : null);
+    results[`swipe month ${turn}`].finish = await readFinish(page);
   }
   results["month to year"] = await measure(page, () => page.locator('#view-switch [data-view="year"]').click(), profiler);
   for (let swipe = 1; swipe <= 2; swipe += 1) {
     results[`swipe year ${swipe}`] = await measure(page, () => swipeNext(page, "year-view"), swipe === 1 ? profiler : null);
+    results[`swipe year ${swipe}`].finish = await readFinish(page);
   }
   results["year to month"] = await measure(page, () => page.locator("#year-view .ym button[data-month]").nth(5).click(), profiler);
 
-  results.total = Object.values(results).reduce((sum, item) => ({
+  const finishes = Object.values(results).map((item) => item.finish).filter(Boolean);
+  results.finish = finishes.reduce((sum, item) => ({
+    tailDropped: sum.tailDropped + item.tail.dropped,
+    settleDropped: sum.settleDropped + item.settle.dropped,
+    changes: sum.changes + item.changes,
+  }), { tailDropped: 0, settleDropped: 0, changes: 0 });
+  results.total = Object.values(results).filter((item) => "dropped" in item).reduce((sum, item) => ({
     dropped: sum.dropped + item.dropped,
     moving: sum.moving + item.moving,
     longMs: item.longMs === null ? null : (sum.longMs || 0) + item.longMs,
