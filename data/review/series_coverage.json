@@ -101,22 +101,22 @@
    "total": 8
   },
   {
-   "between": 0,
+   "between": 1,
    "covered": 12,
    "field": "signal-processing",
    "label": "Signal processing",
-   "missing": 3,
-   "share": 0.8,
+   "missing": 2,
+   "share": 0.867,
    "stale": 0,
    "total": 15
   },
   {
-   "between": 1,
+   "between": 2,
    "covered": 2,
    "field": "information-theory",
    "label": "Information theory",
-   "missing": 4,
-   "share": 0.429,
+   "missing": 3,
+   "share": 0.571,
    "stale": 0,
    "total": 7
   },
@@ -131,22 +131,22 @@
    "total": 3
   },
   {
-   "between": 0,
+   "between": 1,
    "covered": 7,
    "field": "control",
    "label": "Control",
-   "missing": 3,
-   "share": 0.7,
+   "missing": 2,
+   "share": 0.8,
    "stale": 0,
    "total": 10
   },
   {
    "between": 1,
-   "covered": 5,
+   "covered": 6,
    "field": "robotics",
    "label": "Robotics",
-   "missing": 3,
-   "share": 0.667,
+   "missing": 2,
+   "share": 0.778,
    "stale": 0,
    "total": 9
   },
@@ -1316,14 +1316,16 @@
   {
    "acronym": "GRCon",
    "address": "https://www.gnuradio.org/categories/grcon/",
-   "editions": [],
+   "editions": [
+    "grcon-2026"
+   ],
    "field": "signal-processing",
    "kind": "conference",
    "name": "GNU Radio Conference",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
+   "status": "between",
    "upcoming": []
   },
   {
@@ -1400,14 +1402,16 @@
   {
    "acronym": "IZS",
    "address": "https://www.izs.ethz.ch/",
-   "editions": [],
+   "editions": [
+    "izs-2026"
+   ],
    "field": "information-theory",
    "kind": "conference",
    "name": "International Zurich Seminar on Information and Communication",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
+   "status": "between",
    "upcoming": []
   },
   {
@@ -1477,14 +1481,16 @@
   {
    "acronym": "ICCAIS",
    "address": "https://iccais.info/",
-   "editions": [],
+   "editions": [
+    "iccais-2026"
+   ],
    "field": "control",
    "kind": "conference",
    "name": "International Conference on Control, Automation and Information Sciences",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
+   "status": "between",
    "upcoming": []
   },
   {
@@ -1690,15 +1696,19 @@
   {
    "acronym": "WAFR",
    "address": "https://algorithmic-robotics.org/",
-   "editions": [],
+   "editions": [
+    "wafr-2026"
+   ],
    "field": "robotics",
    "kind": "workshop",
    "name": "Workshop on the Algorithmic Foundations of Robotics",
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "wafr-2026"
+   ]
   },
   {
    "acronym": "FUSION",
@@ -4706,5 +4716,5 @@
    ]
   }
  ],
- "share": 0.908
+ "share": 0.924
 }

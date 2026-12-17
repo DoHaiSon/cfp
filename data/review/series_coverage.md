@@ -14,11 +14,11 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Networking | 12 | 11 | 1 | 0 | 0 | 100% |
 | Communications | 6 | 6 | 0 | 0 | 0 | 100% |
 | Mobile and IoT | 8 | 6 | 1 | 0 | 1 | 88% |
-| Signal processing | 15 | 12 | 0 | 0 | 3 | 80% |
-| Information theory | 7 | 2 | 1 | 0 | 4 | 43% |
+| Signal processing | 15 | 12 | 1 | 0 | 2 | 87% |
+| Information theory | 7 | 2 | 2 | 0 | 3 | 57% |
 | Information fusion and tracking | 3 | 1 | 0 | 0 | 2 | 33% |
-| Control | 10 | 7 | 0 | 0 | 3 | 70% |
-| Robotics | 9 | 5 | 1 | 0 | 3 | 67% |
+| Control | 10 | 7 | 1 | 0 | 2 | 80% |
+| Robotics | 9 | 6 | 1 | 0 | 2 | 78% |
 | Theory and algorithms | 16 | 12 | 2 | 1 | 1 | 88% |
 | Programming languages | 9 | 8 | 1 | 0 | 0 | 100% |
 | Software engineering | 18 | 17 | 1 | 0 | 0 | 100% |
@@ -29,13 +29,12 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Computing education | 6 | 5 | 0 | 0 | 1 | 83% |
 | Applied computing | 6 | 4 | 1 | 0 | 1 | 83% |
 | Information systems | 1 | 1 | 0 | 0 | 0 | 100% |
-| **All** | 250 | 191 | 36 | 1 | 22 | 91% |
+| **All** | 250 | 192 | 39 | 1 | 18 | 92% |
 
-## Missing (22)
+## Missing (18)
 
 - FOGA (Artificial intelligence, A): ACM/SIGEVO Conference on Foundations of Genetic Algorithms; official page known
 - AMIA (Applied computing): AMIA Annual Symposium; official page known
-- ICCAIS (Control): International Conference on Control, Automation and Information Sciences; official page known
 - IFAC WC (Control): IFAC World Congress; official page known
 - MTNS (Control): International Symposium on Mathematical Theory of Networks and Systems; no official page in the list
 - Koli Calling (Computing education): Koli Calling International Conference on Computing Education Research; official page known
@@ -44,15 +43,12 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 - Allerton (Information theory): Annual Allerton Conference on Communication, Control, and Computing; official page known
 - CISS (Information theory): Conference on Information Sciences and Systems; official page known
 - ISITA (Information theory): International Symposium on Information Theory and Its Applications; official page known
-- IZS (Information theory): International Zurich Seminar on Information and Communication; official page known
 - HotMobile (Mobile and IoT): ACM International Workshop on Mobile Computing Systems and Applications; no official page in the list
 - ASRU (NLP and speech): IEEE Automatic Speech Recognition and Understanding Workshop; official page known
 - WMT (NLP and speech): Conference on Machine Translation; official page known
 - ISER (Robotics): International Symposium on Experimental Robotics; no official page in the list
 - ISRR (Robotics): International Symposium of Robotics Research; no official page in the list
-- WAFR (Robotics): Workshop on the Algorithmic Foundations of Robotics; official page known
 - Asilomar (Signal processing): Asilomar Conference on Signals, Systems, and Computers; official page known
-- GRCon (Signal processing): GNU Radio Conference; official page known
 - RADAR (Signal processing): IEEE International Radar Conference; no official page in the list
 - APPROX/RANDOM (Theory and algorithms, A): International Conference on Approximation Algorithms for Combinatorial Optimization Problems / Randomization and Computation; no official page in the list
 
