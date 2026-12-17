@@ -258,6 +258,38 @@ test("the end of year swipes back and forth", async ({ page, browserName }, test
     const client = await page.context().newCDPSession(page);
     await client.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   }
+  // Where the time goes at the end: timer and frame callbacks over 8 ms,
+  // and gaps in a loop of short timers, which runs whenever the page's
+  // own thread is free, so a gap in the frames with none in the loop is
+  // spent drawing, not running the page.
+  await page.addInitScript(() => {
+    const busy = { calls: [], pings: [] };
+    window.__busy = busy;
+    const wrap = (name, original) => function wrapped(callback, ...rest) {
+      if (typeof callback !== "function") return original.call(this, callback, ...rest);
+      const label = `${name} ${String(callback.name || callback).replace(/\s+/g, " ").slice(0, 60)}`;
+      return original.call(this, function timed(...args) {
+        const start = performance.now();
+        try {
+          return callback.apply(this, args);
+        } finally {
+          const ms = performance.now() - start;
+          if (ms > 8) busy.calls.push({ at: start, ms: Math.round(ms), label });
+        }
+      }, ...rest);
+    };
+    window.setTimeout = wrap("timeout", window.setTimeout);
+    window.requestAnimationFrame = wrap("frame", window.requestAnimationFrame);
+    let last = performance.now();
+    const ping = () => {
+      const now = performance.now();
+      if (now - last > 25) busy.pings.push({ at: last, ms: Math.round(now - last) });
+      last = now;
+      busy.pingTimer(ping, 0);
+    };
+    busy.pingTimer = window.setTimeout.bind(window);
+    ping();
+  });
   await installFinishProbe(page);
   await page.goto("./#date=2026-06-01&view=year");
   await waitReady(page);
@@ -268,9 +300,29 @@ test("the end of year swipes back and forth", async ({ page, browserName }, test
     for (let turn = 0; turn < count; turn += 1) {
       await swipeNext(page, "year-view", turn % 2 ? "prev" : "next");
       await page.waitForTimeout(1500);
-      finishes.push(await readFinish(page));
+      const finish = await readFinish(page);
+      finishes.push(finish);
+      // The busy spells of the page's thread around the end of the slide.
+      const spells = await page.evaluate(() => {
+        const probe = window.__finish;
+        const slide = probe.slides[probe.slides.length - 1];
+        const busy = window.__busy;
+        const from = slide.start + slide.duration * 0.7;
+        const to = slide.start + slide.duration + 300;
+        const near = (item) => item.at + item.ms >= from && item.at <= to;
+        const at = (item) => `${Math.round(item.at - slide.start)}ms+${item.ms}`;
+        const result = {
+          calls: busy.calls.filter(near).map((item) => `${at(item)} ${item.label}`),
+          pings: busy.pings.filter(near).map(at),
+        };
+        busy.calls.length = 0;
+        busy.pings.length = 0;
+        return result;
+      });
+      if (finish) finish.spells = spells;
     }
     results[label] = sumFinishes(finishes);
+    results[label].spells = finishes.map((finish) => finish && finish.spells);
   };
   await swipes("loading", 4);
   await page.waitForTimeout(2000);
