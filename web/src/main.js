@@ -26,6 +26,7 @@ import { countryName, t, typeLabels } from "./i18n.js";
 import { shortName } from "./model.js";
 import { createMonthGrid, formatDayWith } from "./month_grid.js";
 import { eventsByDay, localToday, monthStart, nextSelection, sameMonth } from "./month_math.js";
+import { flashDay, goToDate, setDateHandler } from "./nav.js";
 import { watchPrefetch } from "./prefetch.js";
 import { isPhone } from "./screen.js";
 import { createSearch } from "./search_ui.js";
@@ -264,6 +265,11 @@ async function start() {
     rankSources: sources,
     topics: topicNames,
     editionsById,
+    onGoToDate(day) {
+      goToDate(day);
+      // On a phone the sheet covers the calendar, so it makes way.
+      if (isPhone(window.innerWidth)) detail.close();
+    },
     onOpen(id) {
       detailScrim.hidden = false;
       page = { ...page, edition: id };
@@ -540,6 +546,25 @@ async function start() {
     drawTitle();
     drawDays();
   }
+
+  // Jump to a day from the search or the details: load its month first, so
+  // its events are there when it shows, then the month view, then mark it.
+  setDateHandler(async (day) => {
+    const month = day.slice(0, 7);
+    const missing = !store.covers({ months: [month] });
+    if (missing) {
+      setLoading(true);
+      await store.loadMonths([month]).catch((error) => console.warn(error));
+    }
+    if (view() === "year") {
+      pickDay(day, false);
+      setView("month");
+    } else {
+      pickDay(day);
+    }
+    if (missing) refresh();
+    afterMotion(() => requestAnimationFrame(() => flashDay(document, day)));
+  });
 
   /**
    * Show an edition: move the calendar to a date of it and open it.

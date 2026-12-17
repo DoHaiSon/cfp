@@ -140,3 +140,29 @@ test.describe("detail panel", () => {
     await expect(detail.getByRole("button", { name: "Close details" })).toBeFocused();
   });
 });
+
+test.describe("going to a date from the details", () => {
+  test("the conference dates move the calendar and keep the panel open", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}&edition=icassp-2027`);
+    const detail = page.locator("#detail");
+    await expect(detail).toBeVisible();
+    await expect(detail).not.toContainText("The file holds");
+    await expect(detail.locator(".ms-go").first()).toHaveAttribute("title", /^Show /);
+    await detail.locator(".fact-go").click();
+    await expect(page.locator('#calendar td.fc-day[data-date="2027-01-10"]')).toBeVisible();
+    await expect(detail).toBeVisible();
+  });
+});
+
+test.describe("going to a date from the details on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test("a date closes the sheet and shows that month", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}&edition=icassp-2027`);
+    const detail = page.locator("#detail");
+    await expect(detail).toBeVisible();
+    await detail.locator(".fact-go").click();
+    await expect(detail).toBeHidden();
+    await expect(page.locator('#phone-grid [data-day="2027-01-10"]')).toBeVisible();
+  });
+});

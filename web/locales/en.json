@@ -85,7 +85,6 @@
   "detail.history.reported": "Reported",
   "detail.history_line": "{from} → {to}, seen {seen}",
   "detail.add": "Add to calendar",
-  "detail.add_hint": "Apple, Google and Outlook add every date of this conference series at once and follow later changes. The file holds the {count} dates of this edition.",
   "detail.proceedings": "Past proceedings",
   "detail.flags": "Notes",
   "detail.sources": "Data from",
@@ -146,7 +145,6 @@
   "filter.button_count": "Filters, {count} on",
   "footer.source": "Source code",
   "footer.author": "© 2026 Do Hai Son",
-  "detail.add_hint_file": "The file holds all {count} dates of this conference.",
   "detail.cal_apple": "Apple Calendar",
   "detail.cal_google": "Google Calendar",
   "detail.cal_outlook": "Outlook",
@@ -160,5 +158,6 @@
   "footer.label": "Site links",
   "detail.rank_earlier": "Earlier years {history}",
   "detail.rank_aria": "{family}: {rank} in {table}",
-  "detail.field_rating": "Field rating {rating}"
+  "detail.field_rating": "Field rating {rating}",
+  "detail.show_in_calendar": "Show {day} in the calendar"
 }
