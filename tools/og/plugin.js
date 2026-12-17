@@ -9,7 +9,7 @@ import { createHash } from "node:crypto";
 export const SITE = "https://dohaison.github.io/cfp/";
 
 export const PAGE = {
-  title: "CFP Tracker",
+  title: "Calls For Papers Tracker",
   description:
     "Calls for papers of conferences and workshops on one calendar, with deadline extensions and CORE rankings. Free and open source.",
   heading: "Calls for papers on one calendar",

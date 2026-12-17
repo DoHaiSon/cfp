@@ -1,17 +1,17 @@
 import { expect, test } from "@playwright/test";
 import { openSite } from "./helpers.js";
 
-test("the page is titled CFP Tracker and carries the share card tags", async ({ page }) => {
+test("the page is titled Calls For Papers Tracker and carries the share card tags", async ({ page }) => {
   await openSite(page);
-  await expect(page).toHaveTitle("CFP Tracker");
+  await expect(page).toHaveTitle("Calls For Papers Tracker");
   const content = (selector) => page.locator(selector).getAttribute("content");
-  expect(await content('meta[property="og:title"]')).toBe("CFP Tracker");
+  expect(await content('meta[property="og:title"]')).toBe("Calls For Papers Tracker");
   expect(await content('meta[property="og:url"]')).toBe("https://dohaison.github.io/cfp/");
   expect(await content('meta[property="og:image"]')).toMatch(/^https:\/\/dohaison\.github\.io\/cfp\/og\/cfp\.png\?v=/);
   expect(await content('meta[name="twitter:card"]')).toBe("summary_large_image");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://dohaison.github.io/cfp/");
   const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-  expect(data.name).toBe("CFP Tracker");
+  expect(data.name).toBe("Calls For Papers Tracker");
 });
 
 test("the share picture, robots.txt and sitemap.xml are served", async ({ request }) => {

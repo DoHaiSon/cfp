@@ -6,7 +6,7 @@ import { SAMPLE_MONTH, openSite, visibleEvents } from "./helpers.js";
 
 test("page loads and shows the sample data banner", async ({ page }) => {
   await openSite(page);
-  await expect(page).toHaveTitle(/CFP Tracker/);
+  await expect(page).toHaveTitle(/Calls For Papers Tracker/);
   const banner = page.locator("#demo-banner");
   await expect(banner).toBeVisible();
   await expect(banner).toHaveText(/sample data/i);

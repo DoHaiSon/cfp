@@ -1,11 +1,11 @@
 # Research purpose and data sources
 
-CFP Tracker is a non-commercial research project by
+Calls For Papers Tracker is a non-commercial research project by
 [Do Hai Son](https://dohaison.github.io/). It collects the
 public calls for papers of scientific conferences and workshops so that
 researchers can find deadlines, see how often they are extended and compare
-conferences by ranking. The site has no accounts, no advertising, no tracking
-of its readers and no paid features. The code is free software under the
+conferences by ranking. The site has no accounts, no advertising and no paid
+features. Visits are counted with Google Analytics. The code is free software under the
 GNU GPL v3, and the data keeps the terms of its sources.
 
 ## Principles

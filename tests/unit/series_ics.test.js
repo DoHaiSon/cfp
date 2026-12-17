@@ -34,7 +34,7 @@ describe("series calendars", () => {
   it("gives files that parse with ical.js, with unique UIDs", () => {
     for (const [id, text] of calendars) {
       const { component, events } = parse(text);
-      expect(component.getFirstPropertyValue("x-wr-calname")).toMatch(/ · CFP Tracker$/);
+      expect(component.getFirstPropertyValue("x-wr-calname")).toMatch(/ · Calls For Papers Tracker$/);
       const uids = events.map((event) => event.uid);
       expect(new Set(uids).size, id).toBe(uids.length);
       for (const line of text.split("\r\n")) expect(new TextEncoder().encode(line).length).toBeLessThanOrEqual(75);
@@ -44,7 +44,7 @@ describe("series calendars", () => {
   it("holds every dated milestone and the event days, and leaves out tbd", () => {
     const icassp = details.find((item) => item.id === "icassp-2027");
     const { component, events } = parse(calendars.get("icassp"));
-    expect(component.getFirstPropertyValue("x-wr-calname")).toBe("ICASSP · CFP Tracker");
+    expect(component.getFirstPropertyValue("x-wr-calname")).toBe("ICASSP · Calls For Papers Tracker");
     const uids = events.map((event) => event.uid);
     expect(uids).toContain("icassp-2027-main-conference@cfp-tracker");
     const dated = editionMilestones(icassp).filter((milestone) => milestone.at && milestone.status !== "tbd");
