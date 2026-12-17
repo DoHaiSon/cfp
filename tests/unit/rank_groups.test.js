@@ -11,14 +11,14 @@ describe("rank groups", () => {
     expect(yearOf(source("ERA2010", "ERA", 2010))).toBe(2010);
   });
 
-  it("joins runs of the same rank", () => {
+  it("joins runs of the same rank, newest first", () => {
     const runs = rankRuns([
-      { rank: "A", year: 2008 },
-      { rank: "A*", year: 2013 },
-      { rank: "A*", year: 2014 },
       { rank: "A*", year: 2023 },
+      { rank: "A*", year: 2014 },
+      { rank: "A*", year: 2013 },
+      { rank: "A", year: 2008 },
     ]);
-    expect(runsText(runs)).toBe("A 2008, A* 2013–2023");
+    expect(runsText(runs)).toBe("A* 2023–2013, A 2008");
   });
 
   it("puts every year of a family in one group with the newest rank first", () => {
@@ -33,7 +33,7 @@ describe("rank groups", () => {
     expect(groups.map((group) => group.family)).toEqual(["CORE", "ERA"]);
     expect(groups[0].latest.rank).toBe("A*");
     expect(groups[0].latest.source.id).toBe("ICORE2026");
-    expect(runsText(groups[0].runs)).toBe("A ≈ 2008, A* 2018–2023");
+    expect(runsText(groups[0].runs)).toBe("A* 2023–2018, A ≈ 2008");
     expect(groups[1].runs).toEqual([]);
   });
 

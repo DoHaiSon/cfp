@@ -12,7 +12,7 @@ import { createAgenda } from "./agenda.js";
 import { createCalendar } from "./calendar.js";
 import { placeText } from "./calendar_items.js";
 import { mainParts, pageKey, shownView } from "./calendar_view.js";
-import { createStore, loadCatalog, loadManifest, rankSources } from "./data.js";
+import { createStore, loadCatalog, loadManifest, prefetchEditions, rankSources } from "./data.js";
 import { addMonths } from "./data_codec.js";
 import { createDayList } from "./day_list.js";
 import { createDetail } from "./detail.js";
@@ -26,6 +26,7 @@ import { countryName, t, typeLabels } from "./i18n.js";
 import { shortName } from "./model.js";
 import { createMonthGrid, formatDayWith } from "./month_grid.js";
 import { eventsByDay, localToday, monthStart, nextSelection, sameMonth } from "./month_math.js";
+import { watchPrefetch } from "./prefetch.js";
 import { isPhone } from "./screen.js";
 import { createSearch } from "./search_ui.js";
 import { applyTheme, nextTheme, storedTheme } from "./theme.js";
@@ -283,6 +284,8 @@ async function start() {
     },
   });
   detailScrim.addEventListener("click", () => detail.close());
+  // Ask for a conference's record before its details open.
+  const prefetchShown = watchPrefetch(document, prefetchEditions);
   setupSheetDrag($("detail"), () => detail.close());
 
   /**
@@ -418,6 +421,7 @@ async function start() {
         setLoading(false);
       }
       prefetch();
+      prefetchShown([$("agenda"), $("calendar")]);
       return;
     }
     if (loadingKey === need.key) return;
