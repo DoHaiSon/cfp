@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T08:12:54Z",
+  "generated_at": "2026-12-17T08:22:54Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -171,7 +171,7 @@
       "id": "088ef06ffa90",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: aaaanthropology-2026\n  country:   # ?\n  city: ",
       "refs": [
         "official:aaaanthropology-2026"
@@ -813,7 +813,7 @@
       "id": "473004e51336",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: grcon-2026\n  country:   # ?\n  city: ",
       "refs": [
         "official:grcon-2026"
@@ -944,7 +944,7 @@
       "id": "b66febd36ba9",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccais-2026\n  country:   # ?\n  city: ",
       "refs": [
         "official:iccais-2026"
@@ -1722,7 +1722,7 @@
       "id": "295c4f91e09a",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: izs-2026\n  country:   # ?\n  city: ",
       "refs": [
         "official:izs-2026"
