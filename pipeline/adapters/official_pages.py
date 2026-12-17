@@ -1143,6 +1143,11 @@ def date_links(page_url, links, limit=MAX_FOLLOW):
     return [url for _, _, url in sorted(ranked)[:limit]]
 
 
+def coverage_key(acronym):
+    """Slug of a reference series, ``USENIX Security`` -> ``usenixsecurity``."""
+    return re.sub(r"[^a-z0-9]", "", str(acronym or "").lower())
+
+
 def registrable(url):
     """Last two labels of a URL's host, ``meetings.aera.net`` -> ``aera.net``."""
     return ".".join(host_of(url).split(".")[-2:])
