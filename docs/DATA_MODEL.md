@@ -390,11 +390,24 @@ without hand edits, and no new override file is added.
   method `venues`. The site shows the edition under every venue country.
 - A city found in several countries stays `ambiguous` unless the homepage
   domain points to one of them. The domain alone never decides.
+- The place of an edition is chosen from every record that names one
+  (`pipeline/normalize/places.py`). Placeholders ("TBD", "N/A") and echoes of
+  the title are no place. The first record whose every part is a place of
+  its country stands. Otherwise the records vote for a country, one vote per
+  source, a reading with a part that is no place counting half, and a tie
+  goes to the record shown first. A co-located workshop with no place of its
+  own takes its main event's. An edition no source gives a place for is
+  counted, not queued, and the next fetch fills it once a source names it.
 - Two editions that share only a start date are not reported as possible
   duplicates, because many unrelated events start on the same day.
-- A ranking row matched by acronym alone is accepted only when its title is at
-  least 60% similar to the edition name, so `WCNC` (Wireless Communications
-  and Networking Conference) is not given to a workshop with the same acronym.
+- A ranking row with the series' acronym is joined only when its title and
+  the edition name share their distinctive words, or one holds the other's
+  (`pipeline/normalize/ranking.py`, `title_check`). A name with no
+  distinctive words ("Interspeech") is taken on the acronym, unless another
+  series shares that acronym. A row with another acronym counts only when the
+  series' acronym spells its title. So the communications conference ATC does
+  not get the rank of "Advanced and Trusted Computing", and `WCNC` is not
+  given to a workshop with the same acronym.
 - `kind` defaults to `conference` with method `default` when nothing says
   workshop.
 - Event dates are checked against the edition year before use
@@ -406,7 +419,11 @@ without hand edits, and no new override file is added.
   range is preferred to a lone date. Each record offers its date fields
   first, then its free-text range, and records are tried in the usual order
   (official first, then the newest snapshot). When nothing is plausible, `start` and `end` are `null`,
-  the edition gets the `event_dates_dropped` flag and a review queue entry.
+  the edition gets the `event_dates_dropped` flag. It also gets a review
+  queue entry, unless every dropped reading is known noise of its source
+  (`pipeline/normalize/date_noise.py`): a span of more than a month (a call
+  window or a typo in a listing) or a lone date in another year (OpenReview's
+  venue start date). Nobody can look those up, so they are only counted.
   An override's `start`/`end` always wins.
 - Topics come from the ranking tables before the aggregators. CORE and ICORE
   give each conference one to three ANZSRC Field of Research codes (2020
@@ -427,8 +444,7 @@ without hand edits, and no new override file is added.
   for graphics and multimedia) map to `{topics, allowed, fallback}` in
   `source_topic_map.yaml`, read the same way, so the name picks the topic
   inside the category. Fix a wrong topic by changing the category or code
-  mapping, not with a per-conference override, unless the conference is
-  genuinely unusual.
+  mapping, not with a per-conference override.
 - No `predicted` milestones are generated yet.
 - Ranking CSVs in `pipeline/tests/fixtures` are test data only. Real tables go
   in `data/raw/rankings/<id>.csv`.

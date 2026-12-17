@@ -1,7 +1,7 @@
 # OpenReview
 
-Adapter: `pipeline/adapters/openreview.py`, workflow `.github/workflows/fetch-openreview.yml`
-(daily at 01:53 UTC). Raw records go to `data/raw/openreview/<YYYY-MM-DD>.jsonl`.
+Adapter: `pipeline/adapters/openreview.py`. Workflow: `.github/workflows/weekly-sync.yml`
+(Mondays 00:10 UTC, with the other sources. `fetch-openreview.yml` runs it alone by hand). Raw records go to `data/raw/openreview/<YYYY-MM-DD>.jsonl`.
 
 OpenReview is the submission system of the venues it lists, so its dates are the
 venues' own (`official: true` in `data/taxonomy/sources.yaml`).

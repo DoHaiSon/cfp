@@ -2,7 +2,7 @@
 
 - Site: http://www.wikicfp.com/cfp/
 - Adapter: `pipeline/adapters/wikicfp.py`, settings in `pipeline/adapters/config/wikicfp.yaml`
-- Workflow: `.github/workflows/fetch-wikicfp.yml`, daily at 02:41 UTC
+- Workflow: `.github/workflows/weekly-sync.yml`, Mondays 00:10 UTC with the other sources (`fetch-wikicfp.yml` runs it alone by hand)
 - Output: `data/raw/wikicfp/<YYYY-MM-DD>.jsonl` (`cfp.raw/1`)
 - Trust: aggregator, `official: false` in `data/taxonomy/sources.yaml`, so its dates are `tentative`
 
@@ -34,22 +34,25 @@ log and the run exits with code 1; it is never retried with other headers.
      ...). `year=f` means this year and later; `year=t` is this year only and
      finds nothing for next year's events.
    - `call?conference=<category>&page=N`: category listings, 20 rows per
-     page, ordered by deadline from today on. Pages 1-2 are read every day,
-     deeper pages (up to the category's `pages`) are kept in the cache for 3
-     days. A category stops at an empty page, its last page, or a page whose
+     page, ordered by deadline from today on. Pages 1-2 (`fresh_pages`) are
+     read again every run, deeper pages (up to the category's `pages`) are
+     kept in the cache for 3 days. A category stops at an empty page, its last page, or a page whose
      deadlines are all past. Pages are read breadth first (page 1 of every
      category, then page 2...), so a used up budget drops deep pages first.
    - Events are deduplicated by `eventid`; `extra.listed_in` says where each
      was found (`category:signal processing`, `rss:all`, `search:vietnam`).
 2. Event pages, `servlet/event.showcfp?eventid=N` (without the
-   `copyownerid` of a user's list). At most `max_event_requests` (250) are
-   downloaded per run; a page stays in the cache for 6 days, so a daily run
-   refreshes a rolling subset. Events never fetched come first, then those
+   `copyownerid` of a user's list). At most `max_event_requests` (330) are
+   downloaded per run, and a page stays in the cache for 6 days, so each weekly
+   run reads it again, and when more events are listed than the cap, a
+   rolling subset is refreshed. Events never fetched come first, then those
    with the nearest upcoming deadline.
 
-Budget: about 90 requests for discovery and up to 250 for event pages, which
-is about 28 minutes at one request every 5 seconds. `max_minutes` (35) stops
-new requests in time for the step timeout (40 minutes).
+Budget: up to 160 requests for feeds, searches and listing pages
+(`max_listing_requests`) and up to 330 for event pages, about 41 minutes at
+one request every 5 seconds. `max_minutes` (42) stops new requests in time
+for the step timeout (50 minutes in `fetch-wikicfp.yml`, a 60-minute job in
+the weekly sync).
 
 ## Field mapping
 
