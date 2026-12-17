@@ -673,3 +673,37 @@ def test_time_budget_stops_cleanly_and_keeps_finished_sites():
     records, _ = official.run(client, date(2026, 12, 15), [], series[:1], "2026-12-15T04:07:00Z",
                               log=lambda line: None, workers=4, deadline=clock.monotonic() + 60)
     assert [record["source_id"] for record in records] == ["s0-2027"]
+
+
+def test_mentions_edition_by_edition_names():
+    text = "Join us for the 2027 Annual Meeting in Chicago, August 6-10."
+    assert not official.mentions_edition(text, "AOM", 2027)
+    assert official.mentions_edition(text, "AOM", 2027, ["Annual Meeting"])
+    assert official.mentions_edition("AERA Annual Meeting 2029 call for submissions", "AERA", 2029, ["Annual Meeting"])
+    assert official.mentions_edition("Program of the 2028: Annual Convention", "APS", 2028, ["Annual Convention"])
+    assert not official.mentions_edition("2026 Annual Meeting recordings", "AOM", 2027, ["Annual Meeting"])
+    assert not official.mentions_edition("Annual Meetings 2027", "AOM", 2027, ["Annual Meeting"])
+
+
+def test_edition_link_by_edition_names_same_site_only():
+    links = [("https://www.othersociety.org/annual-meeting-2027", "2027 Annual Meeting"),
+             ("https://meetings.aera.net/2027", "2027 Annual Meeting")]
+    assert official.edition_link("https://www.aera.net/Events-Meetings/Annual-Meeting", links, "AERA", 2027,
+                                 ["Annual Meeting"]) == "https://meetings.aera.net/2027"
+    assert official.edition_link("https://www.aera.net/Events-Meetings/Annual-Meeting", links, "AERA", 2027) is None
+
+
+def test_reference_targets_carry_topics_and_names():
+    entry = {"acronym": "XYZS", "name": "XYZ Society Annual Meeting", "field": "economics",
+             "homepage": "https://xyz.example.org/", "edition_names": ["Annual Meeting"], "topics": ["Economics"]}
+    targets = official.reference_targets([entry], [], date(2027, 3, 1))
+    assert targets and targets[0]["series"]["topics"] == ["Economics"]
+    assert targets[0]["series"]["edition_names"] == ["Annual Meeting"]
+    assert targets[0]["years"] == [2027, 2028]
+
+
+def test_load_reference_reads_both_files():
+    entries = official.load_reference()
+    acronyms = {entry["acronym"] for entry in entries}
+    assert {"NDSS", "AERA", "ASSA"} <= acronyms
+    assert official.load_reference(official.SOCIAL_FILE)[0]["acronym"] == "ASSA"

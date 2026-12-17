@@ -3,9 +3,13 @@
 import re
 from datetime import date
 
+import yaml
+
 from pipeline import coverage
 from pipeline.adapters import official_pages
 from pipeline.tests.conftest import REPO
+
+SOCIAL = REPO / "pipeline" / "adapters" / "config" / "social_series.yaml"
 
 TODAY = date(2026, 12, 15)
 
@@ -128,3 +132,22 @@ def test_series_that_ended_are_left_out():
                          "rank": "A", "table": "ICORE2026"}}
     assert coverage.build_reference(hand, ranked) == []
     assert official_pages.reference_targets(hand, [], date(2026, 12, 15)) == []
+
+
+def test_social_series_file():
+    import re as _re
+    social = yaml.safe_load(SOCIAL.read_text(encoding="utf-8"))
+    computing = yaml.safe_load((REPO / "pipeline" / "adapters" / "config" / "reference_series.yaml").read_text(encoding="utf-8"))
+    slug = lambda text: _re.sub(r"[^a-z0-9]", "", text.lower())  # noqa: E731
+    slugs = [slug(entry["acronym"]) for entry in social]
+    assert len(slugs) == len(set(slugs)), "two social series share a slug"
+    assert not set(slugs) & {slug(entry["acronym"]) for entry in computing}
+    for entry in social:
+        assert entry["field"] in coverage.FIELDS, entry["acronym"]
+        assert entry.get("homepage") or entry.get("url_template"), entry["acronym"]
+        address = entry.get("homepage") or entry["url_template"]
+        assert address.startswith("https://"), entry["acronym"]
+        # A series page, never the page of one edition: no year in the address.
+        assert not _re.search(r"20\d\d", address), entry["acronym"]
+        assert entry.get("topics"), entry["acronym"]
+    assert len(coverage.load_hand_list()) == len(social) + len(computing)

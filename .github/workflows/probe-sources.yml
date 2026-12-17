@@ -1,0 +1,72 @@
+name: Probe sources
+
+# Checks from GitHub Actions which sources answer before the weekly fetchers
+# rely on them, and commits nothing:
+#   - WikiCFP categories (pipeline/probe_sources.py wikicfp): listed on
+#     cfp/allcat, RSS and first listing page, calls of this year or later;
+#   - series pages: a dry run of the official pages fetcher over one reference
+#     file only (no gap filling, no Vietnam series), as the weekly run reads
+#     them, with robots.txt respected.
+# Started by hand, or by a push to a branch named probe/..., so a change of
+# the series lists can be checked before its pull request.
+on:
+  workflow_dispatch:
+    inputs:
+      reference:
+        description: "Series file to read"
+        required: false
+        default: "pipeline/adapters/config/social_series.yaml"
+      categories:
+        description: "WikiCFP categories, separated by commas"
+        required: false
+        default: "social sciences,humanities,economics,finance,management,business,marketing,education,psychology,sociology,linguistics,law,political science,communication,history,philosophy,anthropology,tourism"
+  push:
+    branches: ["probe/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      REFERENCE: ${{ github.event.inputs.reference || 'pipeline/adapters/config/social_series.yaml' }}
+      CATEGORIES: ${{ github.event.inputs.categories || 'social sciences,humanities,economics,finance,management,business,marketing,education,psychology,sociology,linguistics,law,political science,communication,history,philosophy,anthropology,tourism' }}
+    steps:
+      # SHA-256 repository: actions/checkout cannot fetch it, so plain git.
+      - name: Check out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r pipeline/requirements.txt
+      - name: Series pages (dry run of the official fetcher)
+        timeout-minutes: 15
+        run: |
+          set -o pipefail
+          python -m pipeline.adapters.official_pages fetch --no-editions --no-series \
+            --reference "$REFERENCE" --time-budget 8 | tee series.log
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json
+          path = sorted(glob.glob("data/raw/official/*.jsonl"))[-1]
+          rows = [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
+          print("## Series pages\n")
+          print(f"{len(rows)} series gave an edition record.\n")
+          print("| edition | dates found | when | where | page |")
+          print("|---|---|---|---|---|")
+          for row in sorted(rows, key=lambda r: r["source_id"]):
+              kinds = sorted({m.get("type") for m in row.get("milestones") or []})
+              print(f"| {row['source_id']} | {', '.join(kinds) or '-'} | {row.get('when') or '-'} | "
+                    f"{row.get('location') or '-'} | {row.get('homepage') or row.get('source_url')} |")
+          PY
+          { echo; echo '```'; cat series.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: WikiCFP categories
+        timeout-minutes: 8
+        run: |
+          set -o pipefail
+          IFS=',' read -ra cats <<< "$CATEGORIES"
+          { echo "## WikiCFP categories"; echo; python -m pipeline.probe_sources wikicfp "${cats[@]}"; } | tee -a "$GITHUB_STEP_SUMMARY"
