@@ -1,6 +1,5 @@
 {
   "app.title": "CFP Tracker",
-  "app.tagline": "Calls for papers on one calendar",
   "app.demo": "Sample data. The real list is not published yet.",
   "app.loading": "Loading conferences…",
   "app.load_error": "The conference list could not be loaded. Try again later.",

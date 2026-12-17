@@ -49,7 +49,7 @@ function translatePage() {
   for (const element of document.querySelectorAll("[data-i18n-placeholder]")) {
     element.setAttribute("placeholder", t(element.dataset.i18nPlaceholder));
   }
-  document.title = `${t("app.title")} · ${t("app.tagline")}`;
+  document.title = t("app.title");
 }
 
 /** Wire the theme button of the bar. */
