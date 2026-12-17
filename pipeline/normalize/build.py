@@ -11,8 +11,11 @@ import yaml
 from . import country as country_mod
 from . import venues as venues_mod
 from . import dedupe, event_dates, history, order as order_mod, overrides as overrides_mod, ranking, review
+from . import date_noise
+from . import places as places_mod
 from . import series_state, settle
 from .dates import to_utc
+from pipeline.adapters import openreview as openreview_adapter
 from .extract import extract
 from .flags import compute_flags, edition_base_year, is_placeholder
 from .text import fold, host_of, normalize_acronym, site_of
@@ -467,6 +470,9 @@ def run(root, generated_at=None, geonames=None, write=True):
         if candidate["other_year_page"]:
             # Read from the site of another edition: none of it is this one's.
             continue
+        if candidate["source"] == "openreview" and openreview_adapter.is_course(candidate["venue_id"] or ""):
+            # Fetched before the adapter skipped courses: a class, not an event.
+            continue
         ref_fix = overrides["editions"].get(candidate["ref"], {})
         for field in SOURCE_REF_FIELDS:
             if field in ref_fix:
@@ -554,8 +560,8 @@ def run(root, generated_at=None, geonames=None, write=True):
             edition["country_reason"] = None
             edition["country_candidates"] = []
         else:
-            result = country_mod.resolve_country(edition["location"], edition["homepage"], cities, country_index,
-                                                 edition["country_hint"])
+            result = places_mod.choose(dedupe.display_order(cluster), edition["homepage"], cities, country_index)
+            edition["location"] = result["location"]
             edition["country"] = {"value": result["value"], "status": result["status"], "method": result["method"]}
             edition["city"] = fix.get("city") or result["city"]
             edition["country_reason"] = result["reason"]
@@ -580,6 +586,7 @@ def run(root, generated_at=None, geonames=None, write=True):
                 if len(matches) == 1:
                     parent_id = matches[0]
         edition["parent_id"] = parent_id
+    places_mod.inherit_from_parent(editions)
 
     new_state = {}
     for edition in editions:
@@ -755,8 +762,13 @@ def run(root, generated_at=None, geonames=None, write=True):
             "\n".join(lines), series_id=series["id"], ranking_sources=[table_id for table_id, _ in unsure],
             suggestions=suggestions))
 
+    no_place = 0
+    dates_noise = 0
     for edition in editions:
-        if edition["country"]["status"] != "resolved":
+        if edition["country"]["status"] == "unknown" and not edition["location"]:
+            # No record names a place: nothing for a person to look up.
+            no_place += 1
+        elif edition["country"]["status"] != "resolved":
             options = ", ".join(edition["country_candidates"]) or "?"
             queue.append(review.item(
                 f"country_{edition['country']['status']}", edition["id"],
@@ -771,7 +783,10 @@ def run(root, generated_at=None, geonames=None, write=True):
                 f"- edition: {edition['id']}\n  topics: []   # ids from data/taxonomy/topics.yaml",
                 edition_id=edition["id"], refs=edition["refs"], name=edition["name"],
                 unmapped=edition["topics_unmapped"]))
-        if edition["event_dates_dropped"]:
+        if edition["event_dates_dropped"] and date_noise.only_noise(edition["dates_provenance"]["rejected"]):
+            # Only a submission window or a placeholder date: no event date to look up.
+            dates_noise += 1
+        elif edition["event_dates_dropped"]:
             rejected = edition["dates_provenance"]["rejected"]
             readings = "; ".join(f"{entry['ref']} {entry['start']}..{entry['end']} ({entry['reason']})" for entry in rejected)
             queue.append(review.item(
@@ -928,7 +943,10 @@ def run(root, generated_at=None, geonames=None, write=True):
     counts = {
         "Raw records read": len(raw_records), "Distinct source records": len(all_refs),
         "Editions published": len(index_entries), "Editions with flags": len(flagged),
-        "Records not parsed (in queue)": len(queued_refs), "Review queue entries": len(queue),
+        "Records not parsed (in queue)": len(queued_refs),
+        "Editions with no place in any source (not queued)": no_place,
+        "Editions whose sources give only a submission window or placeholder as event dates (not queued)": dates_noise,
+        "Review queue entries": len(queue),
         "New review entries": sum(1 for entry in queue if entry["new"]),
         "City table": cities.source, "Ranking tables loaded": ", ".join(sorted(tables)) or "none",
     }

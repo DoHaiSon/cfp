@@ -81,6 +81,9 @@ ACADEMIC_RE = re.compile(r"\.edu(?:\.|/|$)|\.ac\.[a-z]{2}(?:/|$)|Universit", re.
 TERM_RE = re.compile(r"(?<![A-Za-z])(Fall|Spring|Autumn|Winter)(?![A-Za-z])", re.I)
 COURSE_CODE_RE = re.compile(r"(?<![A-Za-z])[A-Z]{2,5}[-_]?\d{3,5}(?!\d)")
 INSTITUTION_RE = re.compile(r"Universit|College|Institute", re.I)
+# A term with its year as one id segment ("Spring_2027"), which conferences
+# never use: with a course code it is a course on any domain (SFU.ca/Spring_2027/CMPT105W).
+TERM_YEAR_RE = re.compile(r"(?<![A-Za-z])(Fall|Spring|Autumn|Winter|Summer)[_ -]?(?:19|20)\d\d(?!\d)", re.I)
 KIND_WORDS = {
     "conference": "conference", "symposium": "symposium", "workshop": "workshop",
     "meeting": "meeting", "annual_meeting": "meeting",
@@ -236,11 +239,29 @@ def skip_reason(venue_id, current_year):
         return "non-event"
     if ARR_CYCLE_RE.search(venue_id):
         return "review cycle"
-    if ACADEMIC_RE.search(venue_id):
-        tail = venue_id.split("/", 1)[1] if "/" in venue_id else ""
-        if TERM_RE.search(tail) or COURSE_CODE_RE.search(tail):
-            return "course"
+    if is_course(venue_id):
+        return "course"
     return None
+
+
+def is_course(venue_id):
+    """Whether a venue id is a university course, not an event.
+
+    Parameters
+    ----------
+    venue_id
+        OpenReview group id.
+
+    Returns
+    -------
+    ``True`` for an academic domain with a term or a course code after it
+    (``HKUST.edu/2024/AIAA5027``), and for a term with its year next to a
+    course code on any domain (``SFU.ca/Spring_2027/CMPT105W``).
+    """
+    tail = venue_id.split("/", 1)[1] if "/" in venue_id else ""
+    if ACADEMIC_RE.search(venue_id) and (TERM_RE.search(tail) or COURSE_CODE_RE.search(tail)):
+        return True
+    return bool(TERM_YEAR_RE.search(tail) and COURSE_CODE_RE.search(tail))
 
 
 def strip_domain(segment):
