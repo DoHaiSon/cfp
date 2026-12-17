@@ -7,10 +7,10 @@
  * The whole year is one set of grids with a single focusable day that the
  * arrow keys move, so the view costs one stop of the Tab key.
  */
-import { swipeDecision } from "./gestures.js";
 import { t } from "./i18n.js";
 import { dayLabel, formatDayWith } from "./month_grid.js";
 import { monthMatrix, moveDay, sameMonth } from "./month_math.js";
+import { followSwipe } from "./transitions.js";
 import { DOT_ORDER, stayInYear, yearDigest, yearMonths, yearOf } from "./year_math.js";
 
 /** Day the week starts on, as in the month views. */
@@ -63,7 +63,8 @@ function legendHtml(shown = []) {
  *     Object with ``onPickDay(day, cell)``, called when a day is clicked or
  *     chosen with Enter, ``onPickMonth(day)``, called with the first day of
  *     a month whose name is pressed, and ``onSwipe(direction)``,
- *     ``"next"`` or ``"prev"``.
+ *     ``"next"`` or ``"prev"``. The grid follows a finger that drags it
+ *     sideways.
  *
  * Returns
  * -------
@@ -89,7 +90,7 @@ export function createYearView(container, options) {
     const weekdays = monthMatrix(months[0], { firstDay: FIRST_DAY, weeks: 1 })[0]
       .map(({ day }) => `<th scope="col" aria-label="${escape(formatDayWith(day, { weekday: "long" }))}"><span aria-hidden="true">${escape(formatDayWith(day, { weekday: "narrow" }))}</span></th>`)
       .join("");
-    const parts = [legendHtml(state.types || []), '<div class="year-grid">'];
+    const parts = [];
     for (const month of months) {
       const titleId = `ym-${month.slice(0, 7)}`;
       const name = formatDayWith(month, { month: "long" });
@@ -119,8 +120,16 @@ export function createYearView(container, options) {
       }
       parts.push("</tbody></table></section>");
     }
-    parts.push("</div>");
-    container.innerHTML = parts.join("");
+    // Keep the grid element, so a slide that runs while the data of the
+    // year arrives goes on, and a copy of the old year sliding away stays.
+    let grid = container.querySelector(":scope > .year-grid:not(.cfp-ghost)");
+    if (!grid) {
+      container.innerHTML = `${legendHtml(state.types || [])}<div class="year-grid"></div>`;
+      grid = container.querySelector(".year-grid");
+    } else {
+      container.querySelector(":scope > .year-legend").outerHTML = legendHtml(state.types || []);
+    }
+    grid.innerHTML = parts.join("");
     if (hadFocus) cell(focusDay)?.focus();
   }
 
@@ -160,27 +169,7 @@ export function createYearView(container, options) {
     if (day) focus(day);
   });
 
-  if (options.onSwipe) {
-    let start = null;
-    container.addEventListener("touchstart", (event) => {
-      if (event.touches.length !== 1) {
-        start = null;
-        return;
-      }
-      const touch = event.touches[0];
-      start = { x: touch.clientX, y: touch.clientY, time: Date.now() };
-    }, { passive: true });
-    container.addEventListener("touchend", (event) => {
-      if (!start || !event.changedTouches.length) return;
-      const touch = event.changedTouches[0];
-      const direction = swipeDecision({ dx: touch.clientX - start.x, dy: touch.clientY - start.y, dt: Date.now() - start.time });
-      start = null;
-      if (direction) options.onSwipe(direction);
-    }, { passive: true });
-    container.addEventListener("touchcancel", () => {
-      start = null;
-    }, { passive: true });
-  }
+  if (options.onSwipe) followSwipe(container, () => container.querySelector(".year-grid"), options.onSwipe);
 
   return { render, focus, cell };
 }

@@ -3,9 +3,9 @@
  * grid with one focusable day that the arrow keys move. The day arithmetic
  * is in month_math.js.
  */
-import { swipeDecision } from "./gestures.js";
 import { lang, t } from "./i18n.js";
 import { dayMarks, monthMatrix, monthStart, moveDay, sameMonth } from "./month_math.js";
+import { followSwipe } from "./transitions.js";
 
 /** Day the week starts on, as in the main calendar. */
 const FIRST_DAY = 1;
@@ -77,13 +77,14 @@ export function dayLabel(day, count) {
  *     (id of the element that names the grid), ``weeks`` (6 or ``"auto"``),
  *     ``selectOnFocus`` (the arrow keys also pick the day), ``onPick(day)``,
  *     ``onLeave(day)``, called when the keys move to a day of another month,
- *     and ``onSwipe(direction)`` for swipes, ``"next"`` or ``"prev"``.
+ *     and ``onSwipe(direction)`` for swipes, ``"next"`` or ``"prev"``. The
+ *     grid follows a finger that drags it sideways.
  *
  * Returns
  * -------
  * An object with ``render(state)``, where state has ``month`` (a day of the
  * month to draw), ``selected``, ``today`` and ``byDay`` (a ``Map`` from day
- * to its events), ``focus(day)`` and ``slide(direction)``.
+ * to its events), and ``focus(day)``.
  */
 export function createMonthGrid(container, options) {
   const table = document.createElement("table");
@@ -204,34 +205,7 @@ export function createMonthGrid(container, options) {
     }
   });
 
-  if (options.onSwipe) {
-    let start = null;
-    container.addEventListener("touchstart", (event) => {
-      if (event.touches.length !== 1) {
-        start = null;
-        return;
-      }
-      const touch = event.touches[0];
-      start = { x: touch.clientX, y: touch.clientY, time: Date.now() };
-    }, { passive: true });
-    container.addEventListener("touchend", (event) => {
-      if (!start || !event.changedTouches.length) return;
-      const touch = event.changedTouches[0];
-      const direction = swipeDecision({ dx: touch.clientX - start.x, dy: touch.clientY - start.y, dt: Date.now() - start.time });
-      start = null;
-      if (direction) options.onSwipe(direction);
-    }, { passive: true });
-    container.addEventListener("touchcancel", () => {
-      start = null;
-    }, { passive: true });
-  }
+  if (options.onSwipe) followSwipe(container, () => table, options.onSwipe);
 
-  function slide(direction) {
-    table.classList.remove("mg-slide-next", "mg-slide-prev");
-    // Read the layout so the animation starts again.
-    void table.offsetWidth;
-    table.classList.add(direction === "prev" ? "mg-slide-prev" : "mg-slide-next");
-  }
-
-  return { render, focus, slide };
+  return { render, focus };
 }

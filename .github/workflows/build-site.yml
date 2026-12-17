@@ -89,6 +89,14 @@ jobs:
             test-results/
           retention-days: 14
           if-no-files-found: ignore
+      - name: Upload the frames of the view transitions
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: transition-frames
+          path: test-results/transition-frames/
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Build with real data
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
