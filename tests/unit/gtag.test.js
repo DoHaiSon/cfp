@@ -20,10 +20,13 @@ function fakePage(hostname, readyState = "complete") {
 }
 
 describe("google tag", () => {
-  it("is off while the measurement ID is empty", () => {
-    expect(GTAG_ID).toBe("");
+  it("uses the measurement ID shared with File Drop", () => {
+    expect(GTAG_ID).toBe("G-F4TYWWTYBS");
+  });
+
+  it("is off when the measurement ID is empty", () => {
     const page = fakePage("dohaison.github.io");
-    expect(startTag(page.win, page.doc)).toBe(false);
+    expect(startTag(page.win, page.doc, "")).toBe(false);
     expect(page.added).toHaveLength(0);
     expect(page.win.gtag).toBeUndefined();
   });
