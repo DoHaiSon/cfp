@@ -100,10 +100,24 @@ test.describe("wheel paging on a wide screen", () => {
   test("the next month comes in drawn like the month and slides in, as on a phone", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
     await pointAt(page, "#calendar");
+    // Every page that comes in beside the month, as the wheel pulls it.
+    await page.evaluate(() => {
+      window.cfpSides = [];
+      new MutationObserver((records) => {
+        for (const record of records) {
+          for (const node of record.addedNodes) {
+            if (node.nodeType !== 1 || !node.classList.contains("cfp-side")) continue;
+            window.cfpSides.push({
+              hidden: node.getAttribute("aria-hidden"),
+              april: node.querySelectorAll('[data-date="2027-04-15"]').length,
+              events: node.querySelectorAll(".fc-event").length,
+            });
+          }
+        }
+      }).observe(document.getElementById("pages"), { childList: true });
+    });
     // One notch pulls the month up and April in after it, with its days.
     await page.mouse.wheel(0, 100);
-    await expect(page.locator('.pages > .cfp-side [data-date="2027-04-15"]')).toHaveCount(1);
-    expect(await page.locator(".pages > .cfp-side").getAttribute("aria-hidden")).toBe("true");
     // The wheel rests past the turn point: April slides in from where the
     // pull left it while a copy of March slides away.
     await expect(page.locator("#range-title")).toHaveText("April 2027");
@@ -121,6 +135,10 @@ test.describe("wheel paging on a wide screen", () => {
     expect(slide.ghost).toBe(true);
     expect(slide.duration).toBeGreaterThanOrEqual(380);
     expect(slide.duration).toBeLessThanOrEqual(570);
+    const sides = await page.evaluate(() => window.cfpSides);
+    expect(sides).toHaveLength(1);
+    expect(sides[0].hidden).toBe("true");
+    expect(sides[0].april).toBe(1);
     await expect(page.locator(".pages > .cfp-ghost")).toHaveCount(0);
     await expect(page.locator(".pages > .cfp-side")).toHaveCount(0);
     await expect.poll(() => page.locator("#calendar").evaluate((node) => node.getAnimations().length)).toBe(0);
