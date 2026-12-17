@@ -2,15 +2,17 @@
  * The filters: one "Filters" button that opens a glass panel (a bottom
  * sheet on phones) with three switches (unranked conferences, all
  * milestones, still accepting papers), the rank, and the topic and the
- * country as typeahead combo boxes, and a row of removable chips that shows only the filters that
+ * country as combo boxes that list every choice as soon as they are
+ * tapped, and a row of removable chips that shows only the filters that
  * are on. "Ranked only" is on by default, so its chip shows from the
  * start. The matching itself is in filters.js and the chip texts in
  * filter_chips.js.
  */
 import { FILTER_CHIPS, activeChips, chipSummary, clearAll, clearChip } from "./filter_chips.js";
 import {
-  ONLINE, UNKNOWN, UNRANKED, countValues, countryKeys, defaultFilters, foldText, rankValues, topicsOf,
+  ONLINE, UNKNOWN, UNRANKED, countValues, countryKeys, defaultFilters, rankValues, topicsOf,
 } from "./filters.js";
+import { ALL, comboRows, listRoom, pickRow } from "./combo_rows.js";
 import { countryName, t } from "./i18n.js";
 import { isPhone } from "./screen.js";
 
@@ -124,13 +126,13 @@ function chipGroup(options, labelledBy, onToggle) {
   };
 }
 
-/** Most suggestions shown at once under a combo box. */
-const MAX_SUGGESTIONS = 8;
-
 /**
- * A combo box with typeahead. It reads "All" while nothing is chosen, shows
- * matching options only while the user types, and lists the chosen values
- * as removable tokens.
+ * A combo box with typeahead. It reads "All" while nothing is chosen and
+ * lists the chosen values as removable tokens. A click, a tap or the focus
+ * opens the whole list under it at once: "All" first, then every option
+ * with its count, the chosen ones ticked. Typing narrows the list, a click
+ * or Enter on a row picks it (or drops it if it was chosen), and Escape, Tab
+ * or a press outside closes it.
  *
  * Parameters
  * ----------
@@ -140,12 +142,15 @@ const MAX_SUGGESTIONS = 8;
  *     List of ``{ value, label, count }``.
  * onChange
  *     Called with the new list of chosen values.
+ * fit
+ *     Called with the field and the list each time the list opens or
+ *     changes, to size it and scroll it into view. May be empty.
  *
  * Returns
  * -------
- * ``{ element, sync(selected) }``.
+ * ``{ element, sync(selected), refit() }``.
  */
-function comboBox(name, options, onChange) {
+function comboBox(name, options, onChange, fit = null) {
   const element = make("div", "combo");
   element.setAttribute("role", "group");
   element.setAttribute("aria-label", name);
@@ -158,12 +163,14 @@ function comboBox(name, options, onChange) {
   input.setAttribute("enterkeyhint", "done");
   input.setAttribute("role", "combobox");
   input.setAttribute("aria-autocomplete", "list");
+  input.setAttribute("aria-haspopup", "listbox");
   input.setAttribute("aria-expanded", "false");
   input.setAttribute("aria-label", t("filter.type_to_search", { name: name.toLowerCase() }));
   const listbox = make("ul", "combo-list");
   listbox.id = newId("cl");
   listbox.setAttribute("role", "listbox");
   listbox.setAttribute("aria-label", name);
+  listbox.setAttribute("aria-multiselectable", "true");
   listbox.hidden = true;
   input.setAttribute("aria-controls", listbox.id);
   const empty = make("p", "combo-empty", t("filter.no_options"));
@@ -173,14 +180,19 @@ function comboBox(name, options, onChange) {
   element.append(box, listbox, empty);
 
   const byValue = new Map(options.map((option) => [option.value, option]));
-  const folded = options.map((option) => ({ option, text: foldText(`${option.label} ${option.value}`) }));
   let selected = [];
   let shown = [];
   let active = -1;
+  // Focus that the box gives itself (after a token is removed) does not
+  // open the list.
+  let quiet = false;
+
+  const isOpen = () => !listbox.hidden;
 
   function closeList() {
     listbox.hidden = true;
     empty.hidden = true;
+    listbox.style.maxHeight = "";
     input.setAttribute("aria-expanded", "false");
     input.removeAttribute("aria-activedescendant");
     active = -1;
@@ -188,73 +200,120 @@ function comboBox(name, options, onChange) {
 
   function setActive(index) {
     active = index;
-    [...listbox.children].forEach((item, at) => item.setAttribute("aria-selected", String(at === index)));
+    [...listbox.children].forEach((item, at) => item.classList.toggle("is-active", at === index));
     const item = listbox.children[index];
-    if (item) {
-      input.setAttribute("aria-activedescendant", item.id);
-      item.scrollIntoView({ block: "nearest" });
-    } else input.removeAttribute("aria-activedescendant");
-  }
-
-  function choose(value) {
-    if (!selected.includes(value)) onChange([...selected, value]);
-    input.value = "";
-    closeList();
-    input.focus();
-  }
-
-  function drawList() {
-    const words = foldText(input.value).split(/\s+/).filter(Boolean);
-    if (!words.length) {
-      closeList();
+    if (!item) {
+      input.removeAttribute("aria-activedescendant");
       return;
     }
-    const taken = new Set(selected);
-    shown = folded
-      .filter(({ option, text }) => !taken.has(option.value) && words.every((word) => text.includes(word)))
-      .map(({ option }) => option)
-      .slice(0, MAX_SUGGESTIONS);
+    input.setAttribute("aria-activedescendant", item.id);
+    // Scroll the list only, never the panel or the page behind it.
+    if (item.offsetTop < listbox.scrollTop) listbox.scrollTop = item.offsetTop;
+    else if (item.offsetTop + item.offsetHeight > listbox.scrollTop + listbox.clientHeight) {
+      listbox.scrollTop = item.offsetTop + item.offsetHeight - listbox.clientHeight;
+    }
+  }
+
+  function pick(value) {
+    const next = pickRow(selected, value);
+    input.value = "";
+    closeList();
+    if (document.activeElement !== input) {
+      quiet = true;
+      input.focus();
+      quiet = false;
+    }
+    if (next.length !== selected.length || next.some((item, at) => item !== selected[at])) onChange(next);
+  }
+
+  /**
+   * Draw the list for the text in the field.
+   *
+   * Parameters
+   * ----------
+   * typed
+   *     True when the user typed, so the first match is ready for Enter.
+   */
+  function drawList(typed = false) {
+    shown = comboRows(options, selected, input.value, t("filter.all"));
     listbox.replaceChildren();
     if (!shown.length) {
-      closeList();
+      listbox.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+      active = -1;
       empty.hidden = false;
       return;
     }
-    for (const option of shown) {
-      const item = make("li", "combo-option");
+    for (const row of shown) {
+      const item = make("li", row.value === ALL ? "combo-option combo-all" : "combo-option");
       item.id = newId("co");
       item.setAttribute("role", "option");
-      item.setAttribute("aria-selected", "false");
-      item.append(make("span", "combo-text", option.label));
-      if (option.count !== undefined) item.append(make("span", "count", String(option.count)));
-      // Keep the focus in the field while the pointer picks an option.
+      item.setAttribute("aria-selected", String(row.selected));
+      item.append(make("span", "combo-check"), make("span", "combo-text", row.label));
+      if (row.count !== undefined) item.append(make("span", "count", String(row.count)));
+      // Keep the focus in the field while the pointer picks a row.
       item.addEventListener("pointerdown", (event) => event.preventDefault());
-      item.addEventListener("click", () => choose(option.value));
+      item.addEventListener("mousedown", (event) => event.preventDefault());
+      item.addEventListener("click", () => pick(row.value));
       listbox.append(item);
     }
     empty.hidden = true;
+    const opening = listbox.hidden;
     listbox.hidden = false;
     input.setAttribute("aria-expanded", "true");
-    setActive(0);
+    if (opening) listbox.scrollTop = 0;
+    setActive(typed ? 0 : -1);
+    if (fit) fit(input, listbox);
   }
 
-  input.addEventListener("input", drawList);
+  function openList() {
+    if (!isOpen()) drawList(false);
+  }
+
+  input.addEventListener("input", () => drawList(Boolean(input.value.trim())));
+  input.addEventListener("focus", () => {
+    if (quiet) return;
+    // Show every choice, not the matches of what was left typed.
+    input.value = "";
+    drawList(false);
+  });
+  input.addEventListener("click", openList);
   input.addEventListener("blur", () => setTimeout(() => {
-    if (document.activeElement !== input) closeList();
+    if (document.activeElement === input) return;
+    input.value = "";
+    closeList();
   }, 0));
   input.addEventListener("keydown", (event) => {
+    if (event.isComposing) return;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      if (listbox.hidden || !shown.length) return;
       event.preventDefault();
+      if (!isOpen()) {
+        drawList(false);
+        if (isOpen()) setActive(event.key === "ArrowDown" ? 0 : shown.length - 1);
+        return;
+      }
+      if (event.altKey && event.key === "ArrowUp") {
+        closeList();
+        return;
+      }
       const step = event.key === "ArrowDown" ? 1 : -1;
-      setActive((active + step + shown.length) % shown.length);
+      const from = active < 0 ? (step > 0 ? -1 : 0) : active;
+      setActive((from + step + shown.length) % shown.length);
+    } else if (event.key === "Home" || event.key === "End") {
+      if (!isOpen() || input.value) return;
+      event.preventDefault();
+      setActive(event.key === "Home" ? 0 : shown.length - 1);
     } else if (event.key === "Enter") {
-      if (!listbox.hidden && shown[active]) {
+      if (isOpen() && shown[active]) {
         event.preventDefault();
-        choose(shown[active].value);
+        pick(shown[active].value);
+      } else if (isOpen()) {
+        event.preventDefault();
+        closeList();
       }
     } else if (event.key === "Escape") {
-      if (!listbox.hidden || !empty.hidden || input.value) {
+      if (isOpen() || !empty.hidden || input.value) {
         // Close the list first, the panel on the next Escape.
         event.stopPropagation();
         input.value = "";
@@ -265,7 +324,15 @@ function comboBox(name, options, onChange) {
     }
   });
   box.addEventListener("click", (event) => {
-    if (event.target === box || event.target === tokens) input.focus();
+    if (event.target === box || event.target === tokens) {
+      input.focus();
+      openList();
+    }
+  });
+  // A tap outside closes the list, also where it does not move the focus,
+  // as on an iPhone.
+  document.addEventListener("pointerdown", (event) => {
+    if (isOpen() && !element.contains(event.target)) closeList();
   });
 
   return {
@@ -282,16 +349,28 @@ function comboBox(name, options, onChange) {
         remove.type = "button";
         remove.innerHTML = CROSS;
         remove.setAttribute("aria-label", t("filter.remove_value", { name: label }));
+        // Removing a token keeps the list as it was, open or closed.
+        remove.addEventListener("pointerdown", (event) => event.preventDefault());
+        remove.addEventListener("mousedown", (event) => event.preventDefault());
         remove.addEventListener("click", () => {
-          onChange(selected.filter((item) => item !== value));
+          quiet = true;
           input.focus();
+          quiet = false;
+          onChange(selected.filter((item) => item !== value));
         });
         token.append(remove);
         tokens.append(token);
       }
       input.placeholder = selected.length ? "" : t("filter.all");
-      if (hadFocus) input.focus();
-      if (!listbox.hidden) drawList();
+      if (hadFocus) {
+        quiet = true;
+        input.focus();
+        quiet = false;
+      }
+      if (isOpen()) drawList(Boolean(input.value.trim()));
+    },
+    refit() {
+      if (isOpen() && fit) fit(input, listbox);
     },
   };
 }
@@ -416,6 +495,77 @@ export function createFilters(parts, data, onChange) {
   const sections = new Map();
   const syncers = [];
   const body = make("div", "pop-body");
+  const combos = [];
+  // Both are filled in with the panel below. fitList only runs once the
+  // panel is built.
+  let head = null;
+  let foot = null;
+  const viewport = window.visualViewport;
+
+  /**
+   * Height of the on-screen keyboard over the page, or 0.
+   *
+   * Returns
+   * -------
+   * CSS pixels between the bottom of the visible screen and the bottom of
+   * the window.
+   */
+  function keyboardInset() {
+    if (!viewport) return 0;
+    const inset = Math.round(window.innerHeight - viewport.height - viewport.offsetTop);
+    // Small gaps are browser bars, not a keyboard.
+    return inset > 80 ? inset : 0;
+  }
+
+  /** Put the sheet back at the bottom of the screen. */
+  function unfitSheet() {
+    panel.style.bottom = "";
+    panel.style.maxHeight = "";
+  }
+
+  /**
+   * Size the open list of a combo box and scroll the panel so that the
+   * field and the list both show, above the keyboard on a phone.
+   *
+   * Parameters
+   * ----------
+   * input
+   *     The field of the combo box.
+   * listbox
+   *     Its list.
+   */
+  function fitList(input, listbox) {
+    if (panel.hidden || listbox.hidden || !head) return;
+    if (panel.classList.contains("sheet")) {
+      // The sheet sits on the keyboard rather than under it.
+      const inset = keyboardInset();
+      if (inset) {
+        panel.style.bottom = `${inset}px`;
+        panel.style.maxHeight = `${Math.round(viewport.height - 8)}px`;
+      } else unfitSheet();
+    }
+    listbox.style.maxHeight = "";
+    const field = input.closest(".combo-box").getBoundingClientRect();
+    const shown = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+    const box = panel.getBoundingClientRect();
+    const top = head.getBoundingClientRect().bottom + 4;
+    const bottom = Math.min(shown, box.bottom - foot.offsetHeight) - 4;
+    const { scroll, height } = listRoom({ fieldTop: field.top, fieldBottom: field.bottom, top, bottom, wanted: listbox.scrollHeight });
+    listbox.style.maxHeight = `${height}px`;
+    if (scroll) panel.scrollTop += scroll;
+  }
+  if (viewport) {
+    const refit = () => {
+      if (panel.hidden) return;
+      if (!panel.contains(document.activeElement)) unfitSheet();
+      for (const combo of combos) combo.refit();
+    };
+    viewport.addEventListener("resize", refit);
+    viewport.addEventListener("scroll", refit);
+  }
+  panel.addEventListener("focusout", () => setTimeout(() => {
+    if (!panel.hidden && !panel.contains(document.activeElement)) unfitSheet();
+  }, 0));
 
   // What to show: unranked conferences, every milestone, open calls only
   {
@@ -480,10 +630,11 @@ export function createFilters(parts, data, onChange) {
   {
     const section = part(t("filter.topic"));
     const list = comboBox(t("filter.topic"), optionsFrom(facetCounts("topics", topicsOf), (value) => labelOf("topics", value)),
-      (values) => update({ topics: values }));
+      (values) => update({ topics: values }), fitList);
     section.element.append(list.element);
     body.append(section.element);
     sections.set("topic", section.element);
+    combos.push(list);
     syncers.push(() => list.sync(state.topics));
   }
 
@@ -491,22 +642,23 @@ export function createFilters(parts, data, onChange) {
   {
     const section = part(t("filter.country"));
     const list = comboBox(t("filter.country"), optionsFrom(facetCounts("countries", countryKeys), (value) => (value === ONLINE ? t("filter.online") : countryName(value))),
-      (values) => update({ countries: values }));
+      (values) => update({ countries: values }), fitList);
     section.element.append(list.element);
     body.append(section.element);
     sections.set("country", section.element);
+    combos.push(list);
     syncers.push(() => list.sync(state.countries));
   }
 
   // The panel: a title with Done, the sections, and Clear all at the end
-  const head = make("div", "pop-head");
+  head = make("div", "pop-head");
   const title = make("h2", "pop-title", t("filter.title"));
   title.id = newId("pop-title");
   const done = make("button", "btn plain pop-done", t("filter.done"));
   done.type = "button";
   done.addEventListener("click", () => close());
   head.append(title, done);
-  const foot = make("div", "pop-foot");
+  foot = make("div", "pop-foot");
   const clearButton = make("button", "btn subtle", t("filter.clear_all"));
   clearButton.type = "button";
   clearButton.addEventListener("click", () => {
@@ -533,6 +685,7 @@ export function createFilters(parts, data, onChange) {
       panel.style.top = "";
       return;
     }
+    unfitSheet();
     const anchor = button.getBoundingClientRect();
     const width = panel.offsetWidth;
     const left = Math.max(8, Math.min(anchor.right - width, window.innerWidth - width - 8));
@@ -568,6 +721,7 @@ export function createFilters(parts, data, onChange) {
     if (panel.hidden) return;
     panel.hidden = true;
     scrim.hidden = true;
+    unfitSheet();
     button.setAttribute("aria-expanded", "false");
     const back = opener && document.contains(opener) && !opener.closest("[hidden]") ? opener : button;
     opener = null;
@@ -586,7 +740,10 @@ export function createFilters(parts, data, onChange) {
     if (button.contains(event.target) || (opener && opener.contains(event.target))) return;
     close(false);
   });
-  window.addEventListener("resize", place);
+  window.addEventListener("resize", () => {
+    place();
+    for (const combo of combos) combo.refit();
+  });
 
   // The row of active filters: the search text, then each filter that is
   // on, then Clear all.
