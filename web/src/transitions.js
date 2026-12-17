@@ -729,8 +729,28 @@ export function followWheel(surface, onTurn, options = {}) {
     if (current) queueMicrotask(end);
   }
 
+  /** When the wheel counts as still, or 0 while no wait runs. */
+  let due = 0;
+
+  /**
+   * Wait for the wheel to go still. A timer that comes late tells of a
+   * busy page whose next wheel events may still wait their turn, so it
+   * waits once more for them rather than end the pull short.
+   */
+  function waitStill() {
+    const wait = (options.quiet || WHEEL_QUIET) + 20;
+    due = performance.now() + wait;
+    timer = setTimeout(settle, wait);
+  }
+
   function settle() {
     timer = null;
+    if (due && performance.now() - due > 40) {
+      due = 0;
+      timer = setTimeout(settle, 20);
+      return;
+    }
+    due = 0;
     const direction = wheel.settle(performance.now());
     const current = pull;
     pull = null;
@@ -789,7 +809,7 @@ export function followWheel(surface, onTurn, options = {}) {
     }
     if (sign && !pull) pull = start(along, sign);
     if (pull) draw(pull, result.pull);
-    if (wheel.pulling()) timer = setTimeout(settle, (options.quiet || WHEEL_QUIET) + 20);
+    if (wheel.pulling()) waitStill();
   }
 
   /** Element the last run of wheel events began on, followed off the page. */
