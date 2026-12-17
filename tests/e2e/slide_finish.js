@@ -108,6 +108,32 @@ export function framesIn(stamps, from, to) {
 }
 
 /**
+ * Gaps between two frames longer than two frames, that end in a span.
+ *
+ * Parameters
+ * ----------
+ * stamps
+ *     Times of the frames drawn, in ms, in order.
+ * from, to
+ *     The span.
+ *
+ * Returns
+ * -------
+ * A list of ``{ at, ms }``: when the gap starts and its length, in ms.
+ */
+export function gapsIn(stamps, from, to) {
+  const gaps = [];
+  for (let index = 1; index < stamps.length; index += 1) {
+    const time = stamps[index];
+    if (time <= from) continue;
+    const gap = time - stamps[index - 1];
+    if (gap > 2.5 * (1000 / 60)) gaps.push({ at: stamps[index - 1], ms: Math.round(gap) });
+    if (time > to) break;
+  }
+  return gaps;
+}
+
+/**
  * Read the finish of the last slide once it has ended.
  *
  * Parameters
@@ -118,10 +144,11 @@ export function framesIn(stamps, from, to) {
  * Returns
  * -------
  * ``null`` with no slide, else ``{ duration, tail, settle, changes,
- * hiddenChanges, offScreen }``: the length of the slide in ms, the frames
+ * hiddenChanges, gaps, offScreen }``: the length of the slide in ms, the frames
  * of its last 30 % and of the 300 ms after it as from ``framesIn``, the
  * changes to the grid shown and to the day list under it from the start
- * of the tail to the end of the settle, those to a hidden view, and the
+ * of the tail to the end of the settle, those to a hidden view, the gaps
+ * of more than two frames in that time, as "start ms+length", and the
  * months of a year on the screen at the end that the browser may skip
  * drawing (with no ``cfp-on``).
  */
@@ -156,6 +183,7 @@ export async function readFinish(page) {
     changes: changes.length,
     hiddenChanges: during.length - changes.length,
     changed: [...new Set(changes.map((change) => `${Math.round(change.time - raw.start)}ms ${change.what}`))].slice(0, 6),
+    gaps: gapsIn(raw.stamps, tailFrom, end + SETTLE_MS).map(({ at, ms }) => `${Math.round(at - raw.start)}ms+${ms}`),
     offScreen: raw.offScreen,
   };
 }
