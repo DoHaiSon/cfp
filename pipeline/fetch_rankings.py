@@ -117,7 +117,7 @@ def due_reason(source, manifest, table_dir=TABLE_DIR, now=None):
     """
     now = now or now_utc()
     path = Path(table_dir) / f"{source['id']}.csv"
-    if not source.get("portal"):
+    if not downloadable(source):
         return None
     if not path.exists():
         return "no kept copy"
@@ -399,8 +399,127 @@ def probe(urls, user_agent=USER_AGENT):
         lines = [line.strip() for line in text.splitlines() if line.strip()]
         ranked = [line for line in lines if rank_line.search(line)]
         report.update(lines=len(lines), rank_lines=len(ranked), sample=ranked[:25], head=lines[:15])
+        if "html" in report.get("content_type", ""):
+            # Files a static page loads, so its data files can be found.
+            report["loads"] = sorted(set(re.findall(r"""(?:src|href)\s*=\s*["']([^"'#]+)["']""", text)))[:80]
         reports.append(report)
     return reports
+
+
+def downloadable(source):
+    """Whether a source has a download configured.
+
+    Parameters
+    ----------
+    source
+        Source dict from ``ranking_sources.yaml``.
+
+    Returns
+    -------
+    True for a CORE portal source and for a source with a ``url`` and a
+    known ``format``.
+    """
+    return bool(source.get("portal")) or (bool(source.get("url")) and source.get("format") in PAGE_FORMATS)
+
+
+def parse_conferenceranks(script_text, family):
+    """Read a conferenceranks.com data file into ranking rows.
+
+    The site keeps each table as a script that calls ``setData<Name>(...)``
+    with a comment and a JSON list of conferences. Qualis rows carry a rank
+    (A1 to B5); MSAR rows carry the field rating (the H-index in the
+    field), which is kept as the rank.
+
+    Parameters
+    ----------
+    script_text
+        Text of the ``.min.js`` file.
+    family
+        ``Qualis`` or ``MSAR``.
+
+    Returns
+    -------
+    A list of dicts with ``title``, ``acronym``, ``rank`` and, for MSAR,
+    ``field``. Raises ``ValueError`` when the file is not a whole table.
+    """
+    if script_text.lstrip().lower().startswith(("<!doctype", "<html")):
+        raise ValueError("the site sent a web page instead of the data file")
+    start, end = script_text.find("["), script_text.rfind("]")
+    if start < 0 or end < start:
+        raise ValueError("no list of conferences in the data file")
+    try:
+        entries = json.loads(script_text[start:end + 1])
+    except json.JSONDecodeError as error:
+        raise ValueError(f"the data file is cut short or broken: {error}") from error
+    rows = []
+    for number, entry in enumerate(entries, start=1):
+        title = " ".join(str(entry.get("name") or "").split())
+        if not title:
+            raise ValueError(f"entry {number} has no name: {entry}")
+        acronym = " ".join(str(entry.get("abbrv") or "").split())
+        if family == "MSAR":
+            rank = entry.get("H")
+            if rank in (None, ""):
+                raise ValueError(f"entry {number} has no field rating: {entry}")
+            rows.append({"title": title, "acronym": acronym, "rank": str(rank),
+                         "field": " ".join(str(entry.get("category") or "").split())})
+        else:
+            rank = " ".join(str(entry.get("rank") or "").split())
+            if not rank:
+                raise ValueError(f"entry {number} has no rank: {entry}")
+            rows.append({"title": title, "acronym": acronym, "rank": rank})
+    return rows
+
+
+PAGE_FORMATS = {"conferenceranks": parse_conferenceranks}
+
+
+def fetch_page_source(source, manifest, table_dir=TABLE_DIR, get=http_get):
+    """Download, check and keep a table that a web page serves as a data file.
+
+    Parameters
+    ----------
+    source
+        Source dict with ``id``, ``family``, ``url``, ``format`` and
+        ``min_rows``.
+    manifest
+        Records from :func:`load_manifest`, updated in place.
+    table_dir
+        Folder of the kept CSV files.
+    get
+        Function that downloads a URL and returns its text.
+
+    Returns
+    -------
+    The new manifest record.
+    """
+    rows = PAGE_FORMATS[source["format"]](get(source["url"]), source.get("family"))
+    least = int(source.get("min_rows") or MIN_ROWS)
+    if len(rows) < least:
+        raise ValueError(f"the data file has only {len(rows)} rows, expected at least {least}")
+    previous = (manifest.get(source["id"]) or {}).get("rows")
+    if previous and len(rows) < previous * 0.9:
+        raise ValueError(f"the data file has {len(rows)} rows, far fewer than the {previous} kept before")
+    columns = ["title", "acronym", "rank"] + (["field"] if any("field" in row for row in rows) else [])
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=columns, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    text = buffer.getvalue()
+    table_dir = Path(table_dir)
+    table_dir.mkdir(parents=True, exist_ok=True)
+    target = table_dir / f"{source['id']}.csv"
+    temporary = target.with_suffix(".csv.part")
+    temporary.write_text(text, encoding="utf-8")
+    temporary.replace(target)
+    record = {
+        "fetched_at": now_utc().replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "url": source["url"],
+        "rows": len(rows),
+        "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+    }
+    manifest[source["id"]] = record
+    return record
 
 
 def write_manifest(manifest, path=MANIFEST):
@@ -443,8 +562,8 @@ def main(argv=None):
     manifest = load_manifest()
     failures = []
     for source in load_sources():
-        reason = "asked for" if source["id"] in args.force and source.get("portal") else due_reason(source, manifest)
-        if not source.get("portal"):
+        reason = "asked for" if source["id"] in args.force and downloadable(source) else due_reason(source, manifest)
+        if not downloadable(source):
             print(f"{source['id']}: no download configured, kept by hand")
             continue
         if reason is None:
@@ -454,8 +573,12 @@ def main(argv=None):
         if args.check:
             continue
         try:
-            record = fetch_source(source, manifest)
-            print(f"{source['id']}: kept {record['rows']} rows (portal shows {record['portal_count']})")
+            if source.get("portal"):
+                record = fetch_source(source, manifest)
+                print(f"{source['id']}: kept {record['rows']} rows (portal shows {record['portal_count']})")
+            else:
+                record = fetch_page_source(source, manifest)
+                print(f"{source['id']}: kept {record['rows']} rows from {record['url']}")
         except (RuntimeError, ValueError) as error:
             failures.append(source["id"])
             print(f"{source['id']}: FAILED, nothing written: {error}", file=sys.stderr)

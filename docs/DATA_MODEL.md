@@ -362,4 +362,7 @@ decides when a table is downloaded again:
 A download is kept only when it is complete: every row belongs to the asked
 source, and the row count equals the count the CORE portal shows. Otherwise
 the run fails and nothing is written. Qualis 2012 and MSAR 2014 are not on
-the CORE portal, so they have no download yet and their CSV is added by hand.
+the CORE portal. They are `fixed` tables read once from the data files of
+conferenceranks.com (`format: conferenceranks`), and the download is kept only
+when it has at least `min_rows` rows. MSAR gives a field rating, not a tier,
+so its rows have `rank` set to the rating and a `field` column.

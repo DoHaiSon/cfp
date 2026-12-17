@@ -1273,6 +1273,7 @@ input.switch:checked::before { transform: translateX(18px); }
 .rank-src { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rank-line { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
 .rank-val { font-weight: 750; font-size: 17px; }
+.rank-val.rating { font-size: 15px; }
 .rank-year { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rank-approx { margin-left: 3px; color: var(--muted); font-weight: 500; }
 .rank-history { color: var(--muted); font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }

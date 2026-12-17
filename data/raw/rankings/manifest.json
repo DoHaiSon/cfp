@@ -79,6 +79,18 @@
       "rows": 987,
       "sha256": "757faf33cc31fd29a7c56fddf8a149cebd68e798afcc15fa55bb580c6cd4b2d6",
       "url": "https://portal.core.edu.au/conf-ranks/?search=&by=all&source=ICORE2026&sort=atitle&page=1&do=Export"
+    },
+    "MSAR2014": {
+      "fetched_at": "2026-12-17T05:35:48Z",
+      "rows": 2854,
+      "sha256": "4b47b53e873d41d6e5dd7309d43ebe0a4ccd50857ad4e91e4df11f2dedb78502",
+      "url": "http://www.conferenceranks.com/data/msar.min.js"
+    },
+    "Qualis2012": {
+      "fetched_at": "2026-12-17T05:35:48Z",
+      "rows": 1703,
+      "sha256": "f358fb222ef83f79727640181b525d76a8b5f9a358b434083cdb7eab21979faa",
+      "url": "http://www.conferenceranks.com/data/qualis2012.min.js"
     }
   }
 }

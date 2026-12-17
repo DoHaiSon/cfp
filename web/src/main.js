@@ -18,7 +18,7 @@ import { createDayList } from "./day_list.js";
 import { createDetail } from "./detail.js";
 import { toEvents } from "./events.js";
 import {
-  UNKNOWN, UNRANKED, applyFilters, defaultFilters, rankBucket, rankFamily, rankIn, shownTypes, withKnownRankSource,
+  UNKNOWN, UNRANKED, applyFilters, defaultFilters, rankBucket, rankFamily, rankIn, shownTypes, tierSources, withKnownRankSource,
 } from "./filters.js";
 import { createFilters } from "./filters_ui.js";
 import { sheetRelease } from "./gestures.js";
@@ -184,7 +184,9 @@ async function start() {
   }
 
   const sources = rankSources(data.rankings);
-  const defaultRank = sources[0] ? sources[0].id : null;
+  // The rank filter offers tier tables only. Field ratings show in the detail.
+  const filterSources = tierSources(sources);
+  const defaultRank = filterSources[0] ? filterSources[0].id : null;
   const labels = typeLabels();
   const editionsById = store.byId;
   const topicNames = new Map(data.topics.map((topic) => [topic.id, topic.en]));
@@ -207,7 +209,7 @@ async function start() {
     },
   );
 
-  const sourceIds = sources.map((source) => source.id);
+  const sourceIds = filterSources.map((source) => source.id);
   // A link may name a ranking that is not loaded. The panel cannot show it,
   // so use the default one, or the panel and the calendar would disagree.
   const readUrl = () => {
@@ -562,7 +564,7 @@ async function start() {
       return store.editions();
     },
     topics: data.topics,
-    rankSources: sources,
+    rankSources: filterSources,
     rankings: data.rankings,
     facets: data.facets,
   }, (next) => {

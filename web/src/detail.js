@@ -6,11 +6,11 @@
 import { calendarItems } from "./calendar_items.js";
 import { subscribeLinks } from "./calendar_links.js";
 import { loadEdition, loadedEdition } from "./data.js";
-import { countryKey, rankIn } from "./filters.js";
+import { countryKey, isRatingFamily, rankIn } from "./filters.js";
 import { buildIcs } from "./ics.js";
 import { isSafeSeriesId } from "./series_ics.js";
 import { countryName, t, typeLabels } from "./i18n.js";
-import { groupRanks, runsText } from "./rank_groups.js";
+import { familyOf, groupRanks, runsText } from "./rank_groups.js";
 import { extraLabel, isWorkshop, milestoneType, milestonesOf, shortName, sourceName, statusOf, valueOf } from "./model.js";
 import { countdown, formatLocal, formatOriginal, formatRange, formatDay } from "./timefmt.js";
 
@@ -351,7 +351,9 @@ export function createDetail(panel, context) {
    */
   function rankBadge(edition) {
     if (edition.missing || !context.rankSources.length) return null;
-    const best = ranksOf(edition).find((entry) => entry.rank);
+    // A field rating (MSAR) is a number within one field, not a tier, so
+    // it never stands as the conference's headline rank.
+    const best = ranksOf(edition).find((entry) => entry.rank && !isRatingFamily(familyOf(entry.source)));
     if (!best) return null;
     const badge = make("p", "head-rank");
     badge.append(make("span", "rank-pill", best.rank), document.createTextNode(` ${best.source.label || best.source.id}`));
@@ -624,7 +626,9 @@ export function createDetail(panel, context) {
       const tile = make("li", "rank-tile");
       tile.append(make("span", "rank-src", family));
       const line = make("span", "rank-line");
-      const value = make("span", "rank-val", rank);
+      const rating = isRatingFamily(family);
+      const shown = rating ? t("detail.field_rating", { rating: rank }) : rank;
+      const value = make("span", rating ? "rank-val rating" : "rank-val", shown);
       line.append(value, make("span", "rank-year", label));
       tile.append(line);
       let note = "";
@@ -636,7 +640,7 @@ export function createDetail(panel, context) {
         }
       }
       if (note) tile.title = note;
-      let spoken = t("detail.rank_aria", { family, rank, table: label }) + (note ? `, ${note}` : "");
+      let spoken = t("detail.rank_aria", { family, rank: shown, table: label }) + (note ? `, ${note}` : "");
       if (runs.length) {
         const text = runsText(runs);
         tile.append(make("span", "rank-history", text));
