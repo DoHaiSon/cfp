@@ -248,53 +248,76 @@ export function createWheelPull(options = {}) {
   let last = -Infinity;
   let turned = -Infinity;
   let spent = false;
-  /** Sizes of the moves since the gesture was spent, the latest last. */
-  let sizes = [];
+  /** Speeds of the moves since the gesture was spent, the latest last. */
+  let speeds = [];
   let lastSign = 0;
+  let lastTime = -Infinity;
+  /** Speed of the fading glide when the moves began to grow, or 0. */
+  let base = 0;
 
-  function note(move) {
-    const size = Math.abs(Number(move) || 0);
-    if (!size) return;
-    sizes.push(size);
-    if (sizes.length > 30) sizes.shift();
+  /**
+   * Speed of a move in CSS pixels per millisecond. A browser that is busy
+   * sends several moves as one, so the size alone would jump.
+   */
+  function speedOf(move, time) {
+    const gap = Math.min(Math.max(time - lastTime, 8), 100);
+    return Math.abs(move) / gap;
+  }
+
+  function note(move, time) {
+    if (!move) return;
+    speeds.push(speedOf(move, time));
+    if (speeds.length > 30) speeds.shift();
     lastSign = Math.sign(move);
   }
 
   /**
    * Whether a move starts a new gesture though the wheel never went still:
    * a trackpad glides on after the fingers lift, and a new swipe started
-   * during that glide grows the moves again, or turns them the other way,
-   * where a glide only fades.
+   * during that glide speeds the moves up again for two moves in a row, or
+   * turns them the other way, where a glide only slows down.
    */
-  function startsAnew(move) {
-    const size = Math.abs(move);
-    if (size < rise || sizes.length < 3) return false;
+  function startsAnew(move, time) {
+    if (Math.abs(move) < rise || speeds.length < 3) {
+      base = 0;
+      return false;
+    }
     if (lastSign && Math.sign(move) !== lastSign) return true;
-    const recent = sizes.slice(-3);
+    const recent = speeds.slice(-3);
     const mean = (recent[0] + recent[1] + recent[2]) / 3;
-    return size > 2 * mean && mean < Math.max(...sizes) / 2;
+    const speed = speedOf(move, time);
+    if (base) {
+      if (speed > 2 * base) return true;
+      base = 0;
+      return false;
+    }
+    if (speed > 2 * mean && mean < Math.max(...speeds) / 2) base = mean;
+    return false;
   }
 
   function reset() {
     spent = false;
     pull = 0;
-    sizes = [];
+    speeds = [];
     lastSign = 0;
+    base = 0;
   }
 
   function hold(time, move = 0) {
-    last = time;
     spent = true;
     pull = 0;
-    note(move);
+    note(move, time);
+    last = time;
+    lastTime = time;
   }
 
   function finish(time) {
     const turn = pull > 0 ? "next" : "prev";
     const reached = pull;
     hold(time);
-    sizes = [];
+    speeds = [];
     lastSign = 0;
+    base = 0;
     turned = time;
     return { pull: reached, turn };
   }
@@ -304,9 +327,10 @@ export function createWheelPull(options = {}) {
     const free = time - turned > lock;
     // A gesture ends once the wheel is still and the slide it started is
     // over, or once a new swipe starts after the slide.
-    if (free && (time - last > quiet || (spent && startsAnew(move)))) reset();
+    if (free && (time - last > quiet || (spent && startsAnew(move, time)))) reset();
+    if (spent) note(move, time);
     last = time;
-    if (spent) note(move);
+    lastTime = time;
     if (spent || !move) return { pull, turn: null };
     // A pull taken back past its start ends at rest.
     pull = pull && Math.sign(pull + move) !== Math.sign(pull) ? 0 : pull + move;

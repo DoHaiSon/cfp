@@ -187,6 +187,26 @@ describe("wheel that turns pages", () => {
     expect(turns.filter(Boolean)).toEqual([]);
   });
 
+  it("takes no moves sent together by a busy browser for a new swipe", () => {
+    const wheel = createWheelPull();
+    expect(wheel.feed(200, 0).turn).toBe("next");
+    const turns = [];
+    let time = 0;
+    let size = 40;
+    for (let index = 0; index < 60; index += 1) {
+      // Every fifth time, three frames of the glide come as one move.
+      const frames = index % 5 === 4 ? 3 : 1;
+      let move = 0;
+      for (let frame = 0; frame < frames; frame += 1) {
+        size *= 0.95;
+        move += size;
+      }
+      time += 16 * frames;
+      turns.push(wheel.feed(move, time).turn);
+    }
+    expect(turns.filter(Boolean)).toEqual([]);
+  });
+
   it("keeps to the scroll a swipe that reaches the end of what it scrolls", () => {
     const wheel = createWheelPull();
     // The swipe grows while it scrolls a list, then the list ends.
