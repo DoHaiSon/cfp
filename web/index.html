@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#e6ebf1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#07090d" media="(prefers-color-scheme: dark)" />
     <meta name="description" content="Calls for papers of conferences and workshops on one calendar, with deadline extensions and rankings." />
     <title>CFP Tracker</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -91,14 +93,14 @@
         </section>
         <section id="year-view" class="year-view" data-i18n-label="view.year_label" hidden></section>
         <footer class="foot">
-          <p class="foot-note" data-i18n="footer.note">Dates are collected automatically from public listings. Check the conference website before you submit.</p>
-          <p class="foot-links">
-            <span><span data-i18n="footer.places">Places from</span> <a href="https://www.geonames.org/" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>)</span>
-            <span><span data-i18n="footer.ranks">Ranks from</span> <a href="https://portal.core.edu.au/conf-ranks/" rel="noopener">CORE</a></span>
-            <a href="https://github.com/DoHaiSon/cfp" rel="noopener" data-i18n="footer.source">Source code</a>
-            <span id="updated" hidden></span>
-            <a href="https://dohaison.github.io/" rel="author noopener" data-i18n="footer.author">Made by Do Hai Son</a>
-          </p>
+          <a class="foot-brand" href="./" data-i18n="app.title">CFP Tracker</a>
+          <nav class="foot-links" data-i18n-label="footer.label">
+            <a href="https://dohaison.github.io/" rel="author noopener" target="_blank" data-i18n="footer.author">© 2026 Do Hai Son</a>
+            <a href="https://github.com/DoHaiSon/cfp" rel="noopener" target="_blank" data-i18n="footer.source">Source code</a>
+            <a href="https://github.com/DoHaiSon/cfp/blob/master/docs/ABOUT.md" rel="noopener" target="_blank" data-i18n="footer.about">About</a>
+            <a href="https://github.com/DoHaiSon/cfp/blob/master/DISCLAIMER.md" rel="noopener" target="_blank" data-i18n="footer.disclaimer">Disclaimer</a>
+          </nav>
+          <span id="updated" class="foot-updated" hidden></span>
         </footer>
       </main>
 

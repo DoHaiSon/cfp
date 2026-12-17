@@ -57,14 +57,12 @@ export function googleLink(item, config = templates) {
 }
 
 /**
- * Outlook link for one item.
+ * Outlook.com link for one item.
  *
  * Parameters
  * ----------
  * item
  *     Item from ``calendarItems``.
- * account
- *     ``personal`` for outlook.live.com or ``work`` for outlook.office.com.
  * config
  *     Templates, defaults to ``calendar_links.json``.
  *
@@ -72,10 +70,38 @@ export function googleLink(item, config = templates) {
  * -------
  * The URL. All day items use ``YYYY-MM-DD`` and ``allday=true``.
  */
-export function outlookLink(item, account = "personal", config = templates) {
-  const template = account === "work" ? config.outlook_work : config.outlook_personal;
+export function outlookLink(item, config = templates) {
   const values = item.allDay
     ? { start: item.start, end: item.end, allday: "true" }
     : { start: item.start.replace(/\.\d{3}Z$/, "Z"), end: item.end.replace(/\.\d{3}Z$/, "Z"), allday: "" };
-  return fillTemplate(template, { ...values, title: item.title, details: item.details, location: item.location });
+  return fillTemplate(config.outlook_personal, { ...values, title: item.title, details: item.details, location: item.location });
+}
+
+/**
+ * Links that add a whole .ics calendar at once, so every date of a
+ * conference lands in the user's calendar with one click and later changes
+ * follow.
+ *
+ * Parameters
+ * ----------
+ * icsUrl
+ *     Absolute http or https address of the .ics file.
+ * name
+ *     Calendar name shown by Outlook.
+ * config
+ *     Templates, defaults to ``calendar_links.json``.
+ *
+ * Returns
+ * -------
+ * ``{ apple, google, outlook }``. Apple Calendar opens ``webcal:`` links on
+ * iOS and macOS, Google takes the ``webcal:`` address in ``cid`` and Outlook
+ * the ``https:`` address in ``url``.
+ */
+export function subscribeLinks(icsUrl, name, config = templates) {
+  const webcal = String(icsUrl).replace(/^https?:\/\//i, "webcal://");
+  return {
+    apple: webcal,
+    google: fillTemplate(config.google_subscribe, { webcal }),
+    outlook: fillTemplate(config.outlook_subscribe, { url: icsUrl, name }),
+  };
 }
