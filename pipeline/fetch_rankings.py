@@ -399,6 +399,9 @@ def probe(urls, user_agent=USER_AGENT):
         lines = [line.strip() for line in text.splitlines() if line.strip()]
         ranked = [line for line in lines if rank_line.search(line)]
         report.update(lines=len(lines), rank_lines=len(ranked), sample=ranked[:25], head=lines[:15])
+        if "html" in report.get("content_type", ""):
+            # Files a static page loads, so its data files can be found.
+            report["loads"] = sorted(set(re.findall(r"""(?:src|href)\s*=\s*["']([^"'#]+)["']""", text)))[:80]
         reports.append(report)
     return reports
 
