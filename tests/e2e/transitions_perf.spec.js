@@ -186,7 +186,8 @@ async function run(page, name, profiler) {
     tailDropped: sum.tailDropped + item.tail.dropped,
     settleDropped: sum.settleDropped + item.settle.dropped,
     changes: sum.changes + item.changes,
-  }), { tailDropped: 0, settleDropped: 0, changes: 0 });
+    hiddenChanges: sum.hiddenChanges + item.hiddenChanges,
+  }), { tailDropped: 0, settleDropped: 0, changes: 0, hiddenChanges: 0 });
   results.total = Object.values(results).filter((item) => "dropped" in item).reduce((sum, item) => ({
     dropped: sum.dropped + item.dropped,
     moving: sum.moving + item.moving,
