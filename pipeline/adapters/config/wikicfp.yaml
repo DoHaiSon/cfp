@@ -16,7 +16,7 @@ fresh_pages: 2            # pages 1..fresh_pages are refreshed every run
 listing_max_age_hours: 20 # cache age for RSS, search and fresh listing pages
 deep_page_max_age_hours: 72  # cache age for listing pages after fresh_pages
 event_max_age_hours: 144  # cache age for event pages (6 days)
-max_listing_requests: 140 # network requests for RSS, search and listing pages
+max_listing_requests: 160 # network requests for RSS, search and listing pages
 max_event_requests: 330   # network requests for event pages
 max_minutes: 42           # no new request after this many minutes (step stops at 50)
 search_year: f            # t = this year, n = next year, f = this year and later, a = all
@@ -46,6 +46,21 @@ categories:
   - {name: internet of things}
   - {name: robotics}
   - {name: data mining}
+  # Social sciences and humanities: checked from GitHub Actions on 2026-12-17
+  # (.github/workflows/probe-sources.yml), each listed on cfp/allcat with a
+  # full RSS feed and listing page of current calls. One listing page each,
+  # since the feed already gives the newest calls; the series pages of
+  # social_series.yaml cover the flagship meetings.
+  - {name: social sciences, pages: 1}
+  - {name: humanities, pages: 1}
+  - {name: economics, pages: 1}
+  - {name: management, pages: 1}
+  - {name: education, pages: 1}
+  - {name: psychology, pages: 1}
+  - {name: linguistics, pages: 1}
+  - {name: law, pages: 1}
+  - {name: political science, pages: 1}
+  - {name: history, pages: 1}
 
 searches:
   - vietnam

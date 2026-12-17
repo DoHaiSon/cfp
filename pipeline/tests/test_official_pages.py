@@ -719,3 +719,29 @@ def test_probe_picks_undated_series_from_a_dry_run_log():
         "earli-2027: https://earli.org/ -> HTTP 200, found place_title",
     ])
     assert undated_slugs(log) == {"aom", "veam", "earli"}
+
+
+def test_edition_when_reads_prose_on_a_series_page():
+    asa = "2027 Annual Meeting\nJoin us August 6–10, 2027 in downtown Chicago for the 122nd ASA Annual Meeting!"
+    assert official.edition_when(asa, "ASA Annual Meeting", 2027, ["ASA Annual Meeting"]) == "August 6–10, 2027"
+    spsp = "Annual Convention\nFebruary 11 - 13, 2027 — Philadelphia, PA\nSPSP 2027\nJoin us"
+    assert official.edition_when(spsp, "SPSP", 2027) == "February 11 - 13, 2027"
+    tesol = "Learn more about TESOL 2027\n2027\n15–18 March 2027"
+    assert official.edition_when(tesol, "TESOL", 2027) == "15–18 March 2027"
+    # A range of another event on the same page, or of another year, does not count.
+    other = "Join us for the Summer Institute, July 6–9, 2027, in Boston.\nSPSP 2027"
+    assert official.edition_when(other, "SPSP", 2027) is None
+    assert official.edition_when("ASA Annual Meeting\nAugust 8–11, 2026", "ASA", 2027) is None
+
+
+def test_edition_links_rank_key_dates_first_and_skip_news():
+    links = [("https://www.aeaweb.org/news/assa-2027-joint-reception", "Join us"),
+             ("https://www.aeaweb.org/conference/2027-housing-information", "ASSA 2027 Housing Information"),
+             ("https://www.aeaweb.org/conference/2027-general-information", "ASSA 2027 General Information"),
+             ("https://aom.org/annual-meeting/key-dates", "AOM 2027 Key Dates"),
+             ("https://www.aeaweb.org/conference/2027/call-for-papers", "ASSA 2027 Call for Papers")]
+    found = official.edition_links("https://www.aeaweb.org/conference/", links, "ASSA", 2027)
+    assert found == ["https://www.aeaweb.org/conference/2027/call-for-papers",
+                     "https://www.aeaweb.org/conference/2027-general-information"]
+    assert official.edition_links("https://aom.org/events/annual-meeting", links, "AOM", 2027) == [
+        "https://aom.org/annual-meeting/key-dates"]
