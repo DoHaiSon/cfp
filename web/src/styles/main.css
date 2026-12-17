@@ -1521,6 +1521,8 @@ a.link-tile:hover .link-tile-arrow { color: var(--accent); }
     border-radius: 0;
     box-shadow: none;
     padding-bottom: calc(68px + env(safe-area-inset-bottom));
+    /* A month scrolled into sight stops above the bottom bar. */
+    scroll-padding-bottom: calc(68px + env(safe-area-inset-bottom));
   }
   .main { isolation: auto; }
   .main::before { display: none; }

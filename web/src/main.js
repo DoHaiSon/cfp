@@ -727,6 +727,13 @@ async function start() {
   $("nav-today").addEventListener("click", () => {
     today = localToday(new Date());
     pickDay(today);
+    // In the year, once the year has slid in and settled, show this month:
+    // the frame lets the slide start, so the scroll waits for its end.
+    if (view() === "year") {
+      requestAnimationFrame(() => afterMotion(() => {
+        if (view() === "year" && yearOf(shown) === yearOf(today)) yearView.reveal(today);
+      }));
+    }
   });
 
   // The wheel or two fingers on a trackpad pull the next page in, down
