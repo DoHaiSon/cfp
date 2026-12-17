@@ -277,7 +277,21 @@ Vietnamese labels from `data/taxonomy/topics.yaml`. Country names come from
   entry has a stable `id`, `kind`, `summary`, `override_yaml` (what the rule
   could not decide, as a record only: fixes go into the pipeline code),
   suggestions and `new` (not in the last run).
-- `data/review/quality.md`: the metrics of plan section 4.8.
+- `data/review/quality.md`: the metrics of plan section 4.8. The ICORE join
+  share counts only series that ICORE lists: a row with the series' acronym
+  whose title names another event (ATC "Advanced and Trusted Computing" for
+  "Advanced Technologies for Communications") does not list it. A series
+  renamed since the table was made (ABZ, now "Rigorous State-Based Methods")
+  is left out the same way, since only the acronym would join it.
+- Settled in code, not queued (`pipeline/normalize/settle.py`): two records
+  that share only their event site (SAI's Computing, IntelliSys, FTC and CVC
+  on one site) or only their acronym and year while one is a workshop,
+  challenge or other satellite of the event (MICCAI's SynthOCT Challenge);
+  ranking rows that list one event twice or under several MSAR fields (the
+  highest field rating stands), that give the same rank, or of which one is
+  clearly closer to the full name; and names that name several publishers,
+  kept in the order named (`IEEE/ACM`). A publisher filter on either name
+  shows such an event.
 - `data/review/issue.md`: body of the "Data review queue" issue, a short
   summary: crossed quality limits, a table of cases per kind with the
   pipeline file whose rule decides that kind, and a few examples of each.

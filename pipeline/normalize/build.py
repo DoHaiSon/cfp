@@ -11,7 +11,7 @@ import yaml
 from . import country as country_mod
 from . import venues as venues_mod
 from . import dedupe, event_dates, history, order as order_mod, overrides as overrides_mod, ranking, review
-from . import series_state
+from . import series_state, settle
 from .dates import to_utc
 from .extract import extract
 from .flags import compute_flags, edition_base_year, is_placeholder
@@ -162,18 +162,16 @@ def resolve_publisher(cluster, name, override):
         return {"value": override, "status": "resolved", "method": "override"}
     raw_value = pick(cluster, "publisher_raw")
     text = fold(" ".join(str(part) for part in (raw_value, name, pick(cluster, "acronym")) if part))
-    found = [label for label, pattern in PUBLISHER_RULES if re.search(pattern, text)]
-    original = " ".join(str(part) for part in (raw_value, name, pick(cluster, "acronym")) if part)
-    if "ACM" not in found and SIG_RE.search(original):
-        found.append("ACM")
+    sig = SIG_RE.search(" ".join(str(part) for part in (raw_value, name, pick(cluster, "acronym")) if part))
+    # Every publisher named, in the order named: "IEEE/ACM ..." is
+    # published by both, so it is "IEEE/ACM" and no one has to choose.
+    found = settle.publisher_labels(text, PUBLISHER_RULES, [("ACM", sig.start())] if sig else ())
     if raw_value and found:
         return {"value": found[0], "status": "resolved", "method": "source"}
     if raw_value:
         return {"value": str(raw_value).strip(), "status": "resolved", "method": "source"}
-    if len(found) == 1:
-        return {"value": found[0], "status": "resolved", "method": "keyword_rule"}
-    if len(found) > 1:
-        return {"value": found[0], "status": "ambiguous", "method": "keyword_rule"}
+    if found:
+        return {"value": "/".join(found), "status": "resolved", "method": "keyword_rule"}
     return {"value": None, "status": "unknown", "method": "none"}
 
 
@@ -686,7 +684,10 @@ def run(root, generated_at=None, geonames=None, write=True):
         per_table = ranks.get(edition["series_id"], {})
         edition["rank_latest"] = ranking.latest_rank(per_table, ranking_sources)
         edition["ranks"] = per_table
-        if newest_icore and ranking.in_table(edition["acronym_norm"], tables[newest_icore]):
+        # Only series that ICORE lists count: a row with the acronym whose
+        # title names another event (settle.listed_in) does not list it.
+        if (newest_icore and ranking.in_table(edition["acronym_norm"], tables[newest_icore])
+                and settle.listed_in(per_table.get(newest_icore, {}))):
             eligible += 1
             if per_table.get(newest_icore, {}).get("match") in ("exact_acronym", "fuzzy_title", "override"):
                 joined += 1

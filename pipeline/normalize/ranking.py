@@ -6,6 +6,7 @@ from pathlib import Path
 
 from rapidfuzz import fuzz, process
 
+from . import settle
 from .dedupe import event_types, generic_title, same_acronym, same_title, spells_acronym, title_agreement
 from .text import fold, normalize_acronym, slugify
 
@@ -393,7 +394,10 @@ def match_series(acronym_norm, name, rows, override=None, strict=False):
         checks = [(row, title_check(acronym_norm, name, row, strict)) for row in same_acronym_rows]
         rejected = [_candidate(row, round(check["score"] * 100) if check["score"] is not None else None, check)
                     for row, check in checks if not check["ok"]][:5]
-        agreeing = [(row, check) for row, check in checks if check["ok"]]
+        # One event listed under one title more than once (MSAR's field
+        # ratings, rows copied twice) is one row (settle.collapse_rows).
+        agreeing = [(row, check) for row, check, _ in settle.collapse_rows(
+            [(row, check) for row, check in checks if check["ok"]])]
         if not agreeing:
             reason = ("the acronym matches but the title names another event" if folded_name
                       else "several rows share the acronym and the edition has no name to compare")
@@ -415,6 +419,13 @@ def match_series(acronym_norm, name, rows, override=None, strict=False):
         # Among rows that share the acronym, a lenient score is enough.
         scored = sorted(((fuzz.token_set_ratio(folded_name, fold(row["title"])), index, row, check)
                          for index, (row, check) in enumerate(agreeing)), key=lambda item: (-item[0], item[1]))
+        if scored[0][0] >= TITLE_MATCH and len(scored) > 1 and scored[0][0] - scored[1][0] < MARGIN:
+            tied = [(score, row, check) for score, _, row, check in scored if scored[0][0] - score < MARGIN]
+            settled = settle.break_tie(name, acronym_norm, tied)
+            if settled:
+                score, row, check, how = settled
+                return {"rank": row["rank"], "match": "fuzzy_title", "title": row["title"], "score": score,
+                        "agreement": check["status"], "candidates": [], "rejected": rejected, "tie_break": how}
         if scored[0][0] < TITLE_MATCH or (len(scored) > 1 and scored[0][0] - scored[1][0] < MARGIN):
             reason = ("several rows share the acronym and no title is close enough" if scored[0][0] < TITLE_MATCH
                       else "two rows are almost equally close")
@@ -442,6 +453,15 @@ def match_series(acronym_norm, name, rows, override=None, strict=False):
         return {"rank": None, "match": "none", "title": None, "score": scored[0][0] if scored else None,
                 "candidates": [], "rejected": rejected}
     if len(passing) > 1 and passing[0][0] - passing[1][0] < MARGIN:
+        # Without the acronym only rows that give the same rank are settled
+        # (CORE's "AI" and "AusAI" for AJCAI): the rank does not depend on
+        # the choice, while rows with other ranks may be two events.
+        tied = [item for item in passing if passing[0][0] - item[0] < MARGIN]
+        settled = settle.break_tie(name, acronym_norm, tied)
+        if settled and settled[3] == "same_rank":
+            score, row, check, how = settled
+            return {"rank": row["rank"], "match": "fuzzy_title", "title": row["title"], "score": score,
+                    "agreement": check["status"], "candidates": [], "rejected": rejected, "tie_break": how}
         return {"rank": None, "match": "ambiguous", "title": None, "score": passing[0][0],
                 "candidates": [_candidate(row, score, check) for score, row, check in passing],
                 "reason": "two rows are almost equally close"}

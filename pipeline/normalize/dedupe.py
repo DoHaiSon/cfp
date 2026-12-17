@@ -8,6 +8,7 @@ from pathlib import Path
 import yaml
 from rapidfuzz import fuzz, process
 
+from . import settle
 from .text import (GENERIC_WORDS, ORDINAL_WORDS, YEAR_RE, fold, is_shared_host, normalize_acronym, series_words,
                    short_hash, site_stem, slugify, strip_accents)
 
@@ -710,9 +711,14 @@ def one_signal_verdict(left, right, shared):
     Returns
     -------
     ``"merge"``, ``"different"`` or ``None`` (the usual rule applies).
+    A pair that shares only the event site, or only the acronym and year
+    while one record is a satellite of the event, is settled in
+    :func:`~pipeline.normalize.settle.one_signal`.
     """
     if len(shared) != 1:
         return None
+    if settle.one_signal(left, right, shared, same_acronym(left["acronym_norm"], right["acronym_norm"])):
+        return "different"
     if different_events(left, right, shared[0]):
         return "different"
     if (shared == ["name"] and not same_acronym(left["acronym_norm"], right["acronym_norm"])
