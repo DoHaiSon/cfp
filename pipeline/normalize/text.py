@@ -579,9 +579,12 @@ def names_other_year(url, year, acronym=None):
 
 # A news line that a date heads ("Aug. 19, 2026 : Call for Papers and
 # Submission have been updated") tells when a page changed, never a deadline.
-# "has been extended" is no news line: it is the deadline moving.
-NEWS_RE = re.compile(r"\b(?:has|have)\s+been\s+(?:up\w*dated|posted|announced|added|uploaded|released|published"
-                     r"|revised|joined|launched)\b|\bhas\s+joined\b", re.I)
+# "Details are modified : Call for Contributions" is one too. "has been
+# extended" is no news line: it is the deadline moving.
+NEWS_RE = re.compile(r"\b(?:has|have)\s+been\s+(?:up\w*dated|modified|changed|posted|announced|added|uploaded|released"
+                     r"|published|revised|joined|launched)\b|\bhas\s+joined\b"
+                     r"|\b(?:is|are|was|were)\s+(?:now\s+)?(?:up\w*dated|modified|changed|revised|posted|uploaded|added)\b",
+                     re.I)
 
 
 def is_news_line(label):
