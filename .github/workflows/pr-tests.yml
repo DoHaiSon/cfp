@@ -1,0 +1,71 @@
+name: PR tests
+
+# Runs the checks of "Build site" on every pull request to master, so a change
+# is tested before it is merged: data schemas, pipeline tests, unit tests, a
+# build on the sample data with the Playwright end to end tests, and a build
+# on the real data. Nothing is deployed and the token can only read.
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # SHA-256 repository: actions/checkout cannot fetch it, so plain git.
+      # The pull request's own head is checked out, also from a fork.
+      - name: Check out
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --no-checkout "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          git fetch --depth 1 origin "refs/pull/${PR_NUMBER}/head"
+          git checkout --detach FETCH_HEAD
+          git log --oneline -1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          npm ci
+          python -m pip install -r pipeline/requirements.txt
+      - name: Check data against the schemas
+        run: npm run check:data
+      - name: Pipeline tests
+        run: python -m pytest pipeline/tests -q
+      - name: Unit tests
+        run: npx vitest run
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Build with sample data
+        run: node scripts/prepare_data.js --fixtures && npx vite build
+      - name: End to end tests
+        env:
+          CI: "true"
+        run: npx playwright test
+      - name: Upload the Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Build with real data
+        run: npm run build
