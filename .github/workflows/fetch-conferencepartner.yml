@@ -1,0 +1,66 @@
+name: Fetch Conference Partner
+
+# Reads upcoming submission deadlines from Conference Partner (myhuiban.com)
+# once a week, writes raw records and commits them. Its terms allow automated
+# use with attribution and ask bulk users to take the daily snapshot it
+# publishes on GitHub, so the run downloads that file (one request) and then
+# asks the anonymous API, at most 10 requests 2 s apart, only for the
+# deadlines after the snapshot's last one. When the API refuses, the snapshot
+# alone is kept. A run that read far fewer conferences than the last file
+# writes nothing and ends red. See docs/sources/conferencepartner.md.
+on:
+  schedule:
+    # Mondays 00:15 UTC, part of the weekly sync.
+    - cron: "15 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: commit-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # The repository uses SHA-256 object ids, which actions/checkout cannot
+      # fetch, so the clone is done with plain git.
+      - name: Check out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r pipeline/requirements.txt
+      - name: Fetch upcoming deadlines
+        timeout-minutes: 10
+        run: python -m pipeline.adapters.conferencepartner fetch
+      - name: Commit
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/conferencepartner
+          if git diff --cached --quiet; then echo "No change"; echo "committed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "data: Conference Partner deadlines $(date -u +%F)"
+          # Other data workflows push to master too, so retry on a race.
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash && git push && break
+            if [ "$attempt" = 5 ]; then exit 1; fi
+            sleep $((attempt * 5))
+          done
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+      # The weekly schedule normalizes once after all fetchers; a run started
+      # by hand normalizes right away.
+      - name: Start normalization
+        if: ${{ github.event_name == 'workflow_dispatch' && steps.commit.outputs.committed == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/normalize.yml/dispatches" -f ref="${{ github.event.repository.default_branch }}"

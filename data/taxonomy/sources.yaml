@@ -28,3 +28,6 @@ aideadlines:
 secdeadlines:
   label: Security and Privacy Deadlines
   official: false
+conferencepartner:
+  label: Conference Partner (myhuiban.com)
+  official: false

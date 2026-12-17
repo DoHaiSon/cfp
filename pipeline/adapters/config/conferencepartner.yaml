@@ -1,0 +1,50 @@
+# Conference Partner (https://www.myhuiban.com), read by
+# pipeline/adapters/conferencepartner.py.
+#
+# Terms (https://www.myhuiban.com/developers, read 2026-12-17): free to use,
+# commercial use included, with attribution: the name "Conference Partner
+# (myhuiban.com)" and a link to each venue's page (``detail_page``, written as
+# the record's source_url, which the site shows under Sources). Crawl the API
+# at one request per second or slower, and take bulk data from the daily
+# snapshot on GitHub rather than a crawl of one's own.
+#
+# A run reads the snapshot first (one request). The snapshot holds at most
+# about 1,000 upcoming deadlines, soonest first, so the deadlines after its
+# last one are then asked from the anonymous API (50 requests a day per IP).
+# When the API refuses or fails, the snapshot alone is written.
+
+label: Conference Partner
+snapshot_url: https://raw.githubusercontent.com/sundou82/conference-partner-mcp/main/data/upcoming-deadlines.json
+api_url: https://www.myhuiban.com/api/conferences
+api_max_pages: 10       # API requests per run, at most
+api_per_page: 100       # the API's maximum
+min_delay_seconds: 2    # between two API requests
+# A snapshot with fewer rows than this is treated as broken upstream (their own
+# CI refuses to commit below 50) and is not used.
+min_snapshot_rows: 50
+
+# Research field slugs of the API (spec/openapi.json in the snapshot
+# repository) as labels that data/taxonomy/source_topic_map.yaml knows.
+# Fields the taxonomy has no topic for let the edition name pick one.
+fields:
+  ai: Artificial Intelligence
+  vision: Computer Vision
+  nlp: Natural Language Processing
+  data: Database/Data Mining/Information Retrieval
+  network: Network System
+  security: Network and System Security
+  se: Software Engineering/Operating System/Programming Language Design
+  systems: Computer Architecture/Parallel Programming/Storage Technology
+  theory: Computing Theory
+  hci: Computer-Human Interaction
+  graphics: Graphics
+  bio: Bioinformatics
+  robotics: Robotics
+  web: Interdiscipline/Mixture/Emerging
+  ee: Electronics
+  energy: Power Systems
+  materials: Interdiscipline/Mixture/Emerging
+  civil: Interdiscipline/Mixture/Emerging
+  education: Education
+  management: SSH Management
+  math: Interdiscipline/Mixture/Emerging

@@ -31,6 +31,7 @@ const CALENDAR_ICONS = {
 const SOURCE_LABELS = {
   aideadlines: "AI Deadlines",
   ccfddl: "CCF Deadlines",
+  conferencepartner: "Conference Partner",
   easychair: "EasyChair",
   edas: "EDAS",
   official: "Official website",

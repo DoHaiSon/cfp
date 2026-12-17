@@ -45,6 +45,7 @@ The data is rebuilt every Monday (UTC) by GitHub Actions, with no one at the key
 | Time (UTC) | Workflow | What it does |
 |---|---|---|
 | 00:10 | [Fetch deadline lists](.github/workflows/fetch-deadline-lists.yml) | Public deadline lists |
+| 00:15 | [Fetch Conference Partner](.github/workflows/fetch-conferencepartner.yml) | Upcoming deadlines from Conference Partner (myhuiban.com) |
 | 00:20 | [Fetch OpenReview](.github/workflows/fetch-openreview.yml) | OpenReview venues |
 | 00:30 | [Fetch WikiCFP](.github/workflows/fetch-wikicfp.yml) | WikiCFP calls |
 | 01:40 | [Fetch official pages](.github/workflows/fetch-official.yml) | Dates from the conference websites |
@@ -57,7 +58,7 @@ The site is never published from empty or broken data. The build stops when the 
 - **EasyChair** does not allow automated access, so its pages are saved by hand and converted by [Convert EasyChair pages](.github/workflows/convert-easychair.yml).
 - **Rankings** come from [Fetch rankings](.github/workflows/fetch-rankings.yml), which runs monthly: past tables are downloaded once, the current ICORE table again only when the kept copy is more than a year old.
 
-Sources, ranking tables and their credits are in [docs/ABOUT.md](docs/ABOUT.md), the notes on each source in [docs/sources/](docs/sources), and the data format in [docs/DATA_MODEL.md](docs/DATA_MODEL.md).
+The project's research purpose and the basis for using each source are in [docs/RESEARCH.md](docs/RESEARCH.md). Sources, ranking tables and their credits are in [docs/ABOUT.md](docs/ABOUT.md), the notes on each source in [docs/sources/](docs/sources), and the data format in [docs/DATA_MODEL.md](docs/DATA_MODEL.md).
 
 ## Develop
 

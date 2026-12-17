@@ -538,7 +538,7 @@ def extract(raw, source_info):
         location = ", ".join(str(part) for part in (city, country) if part)
     homepage = first(raw, "homepage", "website", "web", "conference_url", "event_url")
     source_url = first(raw, "source_url", "link", "url", "cfp_url")
-    if not homepage and source_url and not host_of(source_url).endswith(("edas.info", "easychair.org", "wikicfp.com", "openreview.net")):
+    if not homepage and source_url and not host_of(source_url).endswith(("edas.info", "easychair.org", "wikicfp.com", "openreview.net", "myhuiban.com")):
         homepage = source_url
     topics = first(raw, "topics", "categories", "tags", "keywords") or []
     if isinstance(topics, str):
