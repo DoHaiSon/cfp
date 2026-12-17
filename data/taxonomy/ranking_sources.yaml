@@ -20,5 +20,10 @@
 - {id: CORE2013, family: CORE, year: 2013, label: CORE 2013, latest: true, refresh: fixed, portal: CORE2013}
 - {id: CORE2008, family: CORE, year: 2008, label: CORE 2008, latest: true, refresh: fixed, portal: CORE2008}
 - {id: ERA2010, family: ERA, year: 2010, label: ERA 2010, latest: false, refresh: fixed, portal: ERA2010}
+# Qualis2012 and MSAR2014 have no official download. CAPES no longer serves
+# the 2012 conference list (only method notes, checked Dec 2026 with
+# fetch_rankings --probe) and Microsoft Academic Search is gone (its host no
+# longer resolves). Their CSV is added by hand with a header row of title,
+# acronym and rank.
 - {id: Qualis2012, family: Qualis, year: 2012, label: Qualis 2012, latest: false, refresh: fixed}
 - {id: MSAR2014, family: MSAR, year: 2014, label: MSAR 2014, latest: false, refresh: fixed}

@@ -93,3 +93,23 @@ def test_total_stops_when_a_page_repeats():
         return search_page(range(50))
 
     assert fr.portal_total("ICORE2026", get, pause=0) == (50, "2 pages read")
+
+
+def test_probe_keeps_away_when_robots_disallows(monkeypatch):
+    class Robots:
+        def set_url(self, url):
+            self.url = url
+
+        def read(self):
+            pass
+
+        def can_fetch(self, agent, url):
+            return False
+
+    def no_download(*args, **kwargs):
+        raise AssertionError("downloaded although robots.txt disallows it")
+
+    monkeypatch.setattr(fr.urllib.robotparser, "RobotFileParser", Robots)
+    monkeypatch.setattr(fr.urllib.request, "urlopen", no_download)
+    [report] = fr.probe(["https://example.org/table.pdf"])
+    assert report == {"url": "https://example.org/table.pdf", "robots_allowed": False}
