@@ -80,9 +80,20 @@ test.describe("wheel paging on a wide screen", () => {
   });
 
   test("a trackpad turns a month for each swipe, each started during the glide of the last", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
     await openSite(page, `date=${SAMPLE_MONTH}`);
     await pointAt(page, "#calendar");
     const heading = page.locator("#range-title");
+    // What became of the moves, for the message of a failure.
+    await page.evaluate(() => {
+      window.cfpWheel = { seen: 0, taken: 0, scrolled: 0 };
+      window.addEventListener("wheel", (event) => {
+        window.cfpWheel.seen += 1;
+        if (event.defaultPrevented) window.cfpWheel.taken += 1;
+      });
+      window.addEventListener("scroll", () => { window.cfpWheel.scrolled += 1; }, true);
+    });
     // A swipe grows, then glides on and fades after the fingers lift. The
     // next swipe starts before the glide has stopped, with no pause.
     const moves = [4, 12, 30, 45, 40];
@@ -92,7 +103,9 @@ test.describe("wheel paging on a wide screen", () => {
         await page.mouse.wheel(0, move);
         await page.waitForTimeout(16);
       }
-      await expect(heading).toHaveText(title);
+      expect(errors).toEqual([]);
+      const moves = JSON.stringify(await page.evaluate(() => window.cfpWheel));
+      await expect(heading, `moves ${moves}`).toHaveText(title);
       expect(await scrolled(page)).toEqual({ window: 0, box: 0 });
     }
   });
