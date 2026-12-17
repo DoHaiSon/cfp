@@ -31,6 +31,8 @@ test("a year swipe ends with nothing drawn anew", async ({ page }, testInfo) => 
     expect(finish.offScreen, "every month on the screen stays drawn").toBe(0);
     // Held where it ends while it comes to rest, then let go once idle.
     expect(await page.locator("#year-view > .year-grid").evaluate((grid) => grid.getAnimations().length)).toBe(0);
+    // On a touch screen the grid stays on a layer of its own at rest too.
+    expect(await page.locator("#year-view > .year-grid").evaluate((grid) => getComputedStyle(grid).willChange)).toBe("transform");
   }
   await expect(page.locator("#year-view .cfp-ghost, #year-view .cfp-side")).toHaveCount(0);
   console.log(`slide-finish ${testInfo.project.name} ${JSON.stringify(numbers)}`);
