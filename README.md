@@ -55,7 +55,6 @@ The data is rebuilt every Monday (UTC) by GitHub Actions, with no one at the key
 
 The site is never published from empty or broken data. The build stops when the data has no edition, falls back to the sample data, or loses more than 30% of its editions, and GitHub Pages keeps the last good site.
 
-- **EDAS** answers GitHub's runners with HTTP 403, so its feed is saved from a browser and converted by [Fetch EDAS](.github/workflows/fetch-edas.yml), run by hand. The IEEE conferences on EDAS also come weekly from the IEEE Conference Calendar. See [docs/RESEARCH.md](docs/RESEARCH.md).
 - **Rankings** come from [Fetch rankings](.github/workflows/fetch-rankings.yml), which runs monthly: past tables are downloaded once, the current ICORE table again only when the kept copy is more than a year old.
 
 Sources, ranking tables and their credits are in [docs/ABOUT.md](docs/ABOUT.md), the notes on each source in [docs/sources/](docs/sources), and the data format in [docs/DATA_MODEL.md](docs/DATA_MODEL.md).

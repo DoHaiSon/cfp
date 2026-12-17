@@ -464,6 +464,9 @@ def run(root, generated_at=None, geonames=None, write=True):
     for raw in raw_records:
         info = sources_info.get(str(raw.get("source")), {})
         candidate = extract(raw, info)
+        if candidate["other_year_page"]:
+            # Read from the site of another edition: none of it is this one's.
+            continue
         ref_fix = overrides["editions"].get(candidate["ref"], {})
         for field in SOURCE_REF_FIELDS:
             if field in ref_fix:

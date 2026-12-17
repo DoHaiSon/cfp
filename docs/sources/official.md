@@ -43,6 +43,20 @@ For each site the homepage is read; when it shows no important dates, at most
 two links of the same host whose text or address says "important dates",
 "dates", "deadlines", "call for papers", "CFP" or "submission" are read too.
 
+A page of another year is never read for an edition. A series often keeps
+last year's site up and a listing can give it for the next edition (EDAS
+named `pimrc2026.ieee-pimrc.org` for PIMRC 2027). A page is of another year
+when its address names a year and none is the edition year
+(`pimrc2026`, `/2026/`, `icassp26` right after the acronym), or when its
+`<title>` names years and none is the edition year. Only years within three
+of the edition year count (two for `yy`), so edition numbers such as
+`micro58` or `LCN50` and the date of a blog post (`/2025/11/20/`) are no
+years. Such a page gives nothing, the log says `page of <year>, not read`
+and the visit carries `other_year`. The normalizer also leaves out an
+official record whose `source_url`, `homepage` or `extra.edition_site`
+names another year, so records stored before this rule never reach the
+site.
+
 ## Requests
 
 - `PoliteClient`: robots.txt honoured, at least 3 s between two requests to one
@@ -132,7 +146,9 @@ two links of the same host whose text or address says "important dates",
   full text goes to `extra.venue`.
 - **Sites** (`venues`), for an edition held in several places: a sentence
   about the event "... will be held in Sydney, Atlanta, and Paris" (cities,
-  each with an optional country), with the role ("Main", "Satellite",
+  each with an optional country or state code, the last two joined by "and"
+  or "&", so the commas of one address such as "Seattle, Washington" are
+  not a list; a university, hotel or venue hall is not a site), with the role ("Main", "Satellite",
   "Hub") and dates on or just after each city's own line, or, without such a
   sentence, two or more lines that each give a place and a role in brackets,
   one of them not the main one. A meeting room list is not read as sites.

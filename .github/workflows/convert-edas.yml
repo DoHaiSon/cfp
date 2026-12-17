@@ -1,0 +1,66 @@
+name: Convert EDAS feed
+
+# EDAS answers GitHub's runners with HTTP 403, so nothing here downloads from
+# EDAS. When someone saves the feed https://edas.info/rssConferences.php from a
+# browser and uploads it to data/inbox/edas/ (any file name), this workflow
+# keeps it as data/raw/edas/rss/<YYYY-MM-DD>.xml, converts every kept feed to
+# raw records and starts normalization. A file that holds no conference stays
+# in the inbox and changes nothing. With no upload the other sources carry the
+# data on their own.
+on:
+  push:
+    branches: [master]
+    paths:
+      - "data/inbox/edas/**"
+      - "data/raw/edas/rss/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: commit-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The repository uses SHA-256 object ids, which actions/checkout cannot
+      # fetch, so the clone is done with plain git.
+      - name: Check out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # The saved feeds are converted again every time, so a change to the
+      # adapter reaches the raw records too.
+      - name: Keep uploaded feeds and convert
+        run: python -m pipeline.adapters.edas_rss --inbox --all
+      - name: Commit
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/raw/edas data/inbox/edas
+          if git diff --cached --quiet; then echo "No change"; echo "committed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "data: EDAS feed saved by hand $(date -u +%F)"
+          # Other data workflows push to master too, so retry on a race.
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash && git push && break
+            if [ "$attempt" = 5 ]; then exit 1; fi
+            sleep $((attempt * 5))
+          done
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+      # A push made with the workflow's own token starts no other workflow,
+      # so normalization is started here.
+      - name: Start normalization
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/normalize.yml/dispatches" -f ref=master
