@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T05:39:01Z",
+  "generated_at": "2026-12-17T05:47:57Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -2768,6 +2768,38 @@
       "summary": "ICDM (aideadlines:icdm26) and SDM (ccfddl:sdm2026) share only the name signal"
     },
     {
+      "id": "7f6fbc5efdb3",
+      "kind": "possible_duplicate",
+      "names": [
+        "The IEEE International Conference on Image Processing",
+        "11th International Conference on Signal, Image Processing"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icip27, official:sipo-2027]\n# or, when they are different events:\n- different: [ccfddl:icip27, official:sipo-2027]",
+      "refs": [
+        "ccfddl:icip27",
+        "official:sipo-2027"
+      ],
+      "signal": "name",
+      "summary": "ICIP (ccfddl:icip27) and SIPO (official:sipo-2027) share only the name signal"
+    },
+    {
+      "id": "2def219744af",
+      "kind": "possible_duplicate",
+      "names": [
+        "The IEEE International Conference on Image Processing",
+        "11th International Conference on Signal, Image Processing"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icip27, wikicfp:199836]\n# or, when they are different events:\n- different: [ccfddl:icip27, wikicfp:199836]",
+      "refs": [
+        "ccfddl:icip27",
+        "wikicfp:199836"
+      ],
+      "signal": "name",
+      "summary": "ICIP (ccfddl:icip27) and SIPO (wikicfp:199836) share only the name signal"
+    },
+    {
       "id": "73b8019fa4f0",
       "kind": "possible_duplicate",
       "names": [
@@ -2814,6 +2846,22 @@
       ],
       "signal": "acronym_year",
       "summary": "ICSE (ccfddl:icse26) and ICSE (wikicfp:203809) share only the acronym_year signal"
+    },
+    {
+      "id": "07c1a470428e",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Software Engineering",
+        "IEEE/ACM International Conference on Automated Software Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icse27, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:icse27, official:ase-2027]",
+      "refs": [
+        "ccfddl:icse27",
+        "official:ase-2027"
+      ],
+      "signal": "name",
+      "summary": "ICSE (ccfddl:icse27) and ASE (official:ase-2027) share only the name signal"
     },
     {
       "id": "8966abd6b05c",
@@ -3757,6 +3805,38 @@
       "summary": "soda-2027: several publishers named in \"ACM-SIAM Symposium on Discrete Algorithms\""
     },
     {
+      "id": "b036e3383543",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: aied\n  ranking:\n    MSAR2014: {acronym: \"AIED\", title: \"Artificial Intelligence in Education\"}\n    # or {acronym: \"AIED\", title: \"Artificial Intelligence in Education\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "aied",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "AIED",
+              "agreement": "same",
+              "rank": "44",
+              "score": 100.0,
+              "title": "Artificial Intelligence in Education"
+            },
+            {
+              "acronym": "AIED",
+              "agreement": "same",
+              "rank": "44",
+              "score": 100.0,
+              "title": "Artificial Intelligence in Education"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "AIED (aied) in MSAR2014: two rows are almost equally close"
+    },
+    {
       "id": "7fac38eb98bb",
       "kind": "rank_ambiguous",
       "new": false,
@@ -3849,6 +3929,635 @@
       "summary": "AJCAI (ajcai) in CORE2018, CORE2017, CORE2014, CORE2013: two rows are almost equally close"
     },
     {
+      "id": "a3de5c742d2b",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: ase\n  ranking:\n    MSAR2014: {acronym: \"ASE\", title: \"Automated Software Engineering\"}\n    # or {acronym: \"ASE\", title: \"Automated Software Engineering\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "ase",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "ASE",
+              "agreement": "same",
+              "rank": "44",
+              "score": 100.0,
+              "title": "Automated Software Engineering"
+            },
+            {
+              "acronym": "ASE",
+              "agreement": "same",
+              "rank": "44",
+              "score": 100.0,
+              "title": "Automated Software Engineering"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "ASE (ase) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "c19119d1c7e1",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: asplos\n  ranking:\n    MSAR2014: {acronym: \"ASPLOS\", title: \"Architectural Support for Programming Languages and Operating Systems\"}\n    # or {acronym: \"ASPLOS\", title: \"Architectural Support for Programming Languages and Operating Systems\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "asplos",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "ASPLOS",
+              "agreement": "same",
+              "rank": "44",
+              "score": 100.0,
+              "title": "Architectural Support for Programming Languages and Operating Systems"
+            },
+            {
+              "acronym": "ASPLOS",
+              "agreement": "same",
+              "rank": "44",
+              "score": 100.0,
+              "title": "Architectural Support for Programming Languages and Operating Systems"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "ASPLOS (asplos) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "3ed9c5e55779",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: cdc\n  ranking:\n    MSAR2014: {acronym: \"CDC\", title: \"Conference on Decision and Control\"}\n    # or {acronym: \"CDC\", title: \"Conference on Decision and Control\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "cdc",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "CDC",
+              "agreement": "same",
+              "rank": "84",
+              "score": 100.0,
+              "title": "Conference on Decision and Control"
+            },
+            {
+              "acronym": "CDC",
+              "agreement": "same",
+              "rank": "30",
+              "score": 100.0,
+              "title": "Conference on Decision and Control"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "CDC (cdc) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "f6933bb9499e",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: cgo\n  ranking:\n    MSAR2014: {acronym: \"CGO\", title: \"Symposium on Code Generation and Optimization\"}\n    # or {acronym: \"CGO\", title: \"Symposium on Code Generation and Optimization\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "cgo",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "CGO",
+              "agreement": "same",
+              "rank": "29",
+              "score": 100.0,
+              "title": "Symposium on Code Generation and Optimization"
+            },
+            {
+              "acronym": "CGO",
+              "agreement": "same",
+              "rank": "29",
+              "score": 100.0,
+              "title": "Symposium on Code Generation and Optimization"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "CGO (cgo) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "fb3cbd1a9087",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: ches\n  ranking:\n    MSAR2014: {acronym: \"CHES\", title: \"Cryptographic Hardware and Embedded Systems\"}\n    # or {acronym: \"CHES\", title: \"Cryptographic Hardware and Embedded Systems\"}\n    # or {acronym: \"CHES\", title: \"Cryptographic Hardware and Embedded Systems\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "ches",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "CHES",
+              "agreement": "same",
+              "rank": "53",
+              "score": 100.0,
+              "title": "Cryptographic Hardware and Embedded Systems"
+            },
+            {
+              "acronym": "CHES",
+              "agreement": "same",
+              "rank": "53",
+              "score": 100.0,
+              "title": "Cryptographic Hardware and Embedded Systems"
+            },
+            {
+              "acronym": "CHES",
+              "agreement": "same",
+              "rank": "53",
+              "score": 100.0,
+              "title": "Cryptographic Hardware and Embedded Systems"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "CHES (ches) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "e39fd90c7d87",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: cikm\n  ranking:\n    MSAR2014: {acronym: \"CIKM\", title: \"International Conference on Information and Knowledge Management\"}\n    # or {acronym: \"CIKM\", title: \"International Conference on Information and Knowledge Management\"}\n    # or {acronym: \"CIKM\", title: \"International Conference on Information and Knowledge Management\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "cikm",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "CIKM",
+              "agreement": "same",
+              "rank": "67",
+              "score": 100.0,
+              "title": "International Conference on Information and Knowledge Management"
+            },
+            {
+              "acronym": "CIKM",
+              "agreement": "same",
+              "rank": "67",
+              "score": 100.0,
+              "title": "International Conference on Information and Knowledge Management"
+            },
+            {
+              "acronym": "CIKM",
+              "agreement": "same",
+              "rank": "67",
+              "score": 100.0,
+              "title": "International Conference on Information and Knowledge Management"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "CIKM (cikm) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "cdd5bdf1c386",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: cisis\n  ranking:\n    MSAR2014: {acronym: \"CISIS\", title: \"International Conference on Complex, Intelligent and Software Intensive Systems\"}\n    # or {acronym: \"CISIS\", title: \"International Conference on Complex, Intelligent and Software Intensive Systems\"}\n    # or {acronym: \"CISIS\", title: \"International Conference on Complex, Intelligent and Software Intensive Systems\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "cisis",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "CISIS",
+              "agreement": "subset",
+              "rank": "0",
+              "score": 91.78082191780823,
+              "title": "International Conference on Complex, Intelligent and Software Intensive Systems"
+            },
+            {
+              "acronym": "CISIS",
+              "agreement": "subset",
+              "rank": "8",
+              "score": 91.78082191780823,
+              "title": "International Conference on Complex, Intelligent and Software Intensive Systems"
+            },
+            {
+              "acronym": "CISIS",
+              "agreement": "subset",
+              "rank": "8",
+              "score": 91.78082191780823,
+              "title": "International Conference on Complex, Intelligent and Software Intensive Systems"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "CISIS (cisis) in MSAR2014: several rows share the acronym and no title is close enough"
+    },
+    {
+      "id": "134a46926d02",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: colt\n  ranking:\n    MSAR2014: {acronym: \"COLT\", title: \"Computational Learning Theory\"}\n    # or {acronym: \"COLT\", title: \"Computational Learning Theory\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "colt",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "COLT",
+              "agreement": "subset",
+              "rank": "58",
+              "score": 68.18181818181819,
+              "title": "Computational Learning Theory"
+            },
+            {
+              "acronym": "COLT",
+              "agreement": "subset",
+              "rank": "58",
+              "score": 68.18181818181819,
+              "title": "Computational Learning Theory"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "COLT (colt) in MSAR2014: several rows share the acronym and no title is close enough"
+    },
+    {
+      "id": "25c6d75370d9",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: cp\n  ranking:\n    MSAR2014: {acronym: \"CP\", title: \"Principles and Practice of Constraint Programming\"}\n    # or {acronym: \"CP\", title: \"Principles and Practice of Constraint Programming\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "cp",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "CP",
+              "agreement": "same",
+              "rank": "54",
+              "score": 100.0,
+              "title": "Principles and Practice of Constraint Programming"
+            },
+            {
+              "acronym": "CP",
+              "agreement": "same",
+              "rank": "54",
+              "score": 100.0,
+              "title": "Principles and Practice of Constraint Programming"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "CP (cp) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "4ee181bb5588",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: dasfaa\n  ranking:\n    MSAR2014: {acronym: \"DASFAA\", title: \"Database Systems for Advanced Applications\"}\n    # or {acronym: \"DASFAA\", title: \"Database Systems for Advanced Applications\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "dasfaa",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "DASFAA",
+              "agreement": "same",
+              "rank": "26",
+              "score": 100.0,
+              "title": "Database Systems for Advanced Applications"
+            },
+            {
+              "acronym": "DASFAA",
+              "agreement": "same",
+              "rank": "26",
+              "score": 100.0,
+              "title": "Database Systems for Advanced Applications"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "DASFAA (dasfaa) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "3054f6cc02f4",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: eurosys\n  ranking:\n    MSAR2014: {acronym: \"EUROSYS\", title: \"EuroSys Conference\"}\n    # or {acronym: \"EUROSYS\", title: \"EuroSys Conference\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "eurosys",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "EUROSYS",
+              "agreement": "acronym_only",
+              "rank": "30",
+              "score": 71.42857142857143,
+              "title": "EuroSys Conference"
+            },
+            {
+              "acronym": "EUROSYS",
+              "agreement": "acronym_only",
+              "rank": "30",
+              "score": 71.42857142857143,
+              "title": "EuroSys Conference"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "EuroSys (eurosys) in MSAR2014: several rows share the acronym and no title is close enough"
+    },
+    {
+      "id": "83a2e6e36563",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: forte\n  ranking:\n    MSAR2014: {acronym: \"FORTE\", title: \"Formal Techniques for Networked and Distributed Systems\"}\n    # or {acronym: \"FORTE\", title: \"Formal Techniques for Networked and Distributed Systems\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "forte",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "FORTE",
+              "agreement": "subset",
+              "rank": "28",
+              "score": 85.41666666666667,
+              "title": "Formal Techniques for Networked and Distributed Systems"
+            },
+            {
+              "acronym": "FORTE",
+              "agreement": "subset",
+              "rank": "28",
+              "score": 85.41666666666667,
+              "title": "Formal Techniques for Networked and Distributed Systems"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "FORTE (forte) in MSAR2014: several rows share the acronym and no title is close enough"
+    },
+    {
+      "id": "290331b9610c",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: ica3pp\n  ranking:\n    MSAR2014: {acronym: \"ICA3PP\", title: \"International Conference on Algorithms and Architectures for Parallel Processing\"}\n    # or {acronym: \"ICA3PP\", title: \"International Conference on Algorithms and Architectures for Parallel Processing\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "ica3pp",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "ICA3PP",
+              "agreement": "same",
+              "rank": "11",
+              "score": 100.0,
+              "title": "International Conference on Algorithms and Architectures for Parallel Processing"
+            },
+            {
+              "acronym": "ICA3PP",
+              "agreement": "same",
+              "rank": "11",
+              "score": 100.0,
+              "title": "International Conference on Algorithms and Architectures for Parallel Processing"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "ICA3PP (ica3pp) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "3061d9b1f596",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: iccs\n  ranking:\n    MSAR2014: {acronym: \"ICCS\", title: \"International Conference on Computational Science\"}\n    # or {acronym: \"ICCS\", title: \"International Conference on Computational Science\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "iccs",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "ICCS",
+              "agreement": "same",
+              "rank": "27",
+              "score": 100.0,
+              "title": "International Conference on Computational Science"
+            },
+            {
+              "acronym": "ICCS",
+              "agreement": "same",
+              "rank": "27",
+              "score": 100.0,
+              "title": "International Conference on Computational Science"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "ICCS (iccs) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "9cf03d554176",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: icde\n  ranking:\n    MSAR2014: {acronym: \"ICDE\", title: \"International Conference on Data Engineering\"}\n    # or {acronym: \"ICDE\", title: \"International Conference on Data Engineering\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "icde",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "ICDE",
+              "agreement": "same",
+              "rank": "104",
+              "score": 100.0,
+              "title": "International Conference on Data Engineering"
+            },
+            {
+              "acronym": "ICDE",
+              "agreement": "same",
+              "rank": "104",
+              "score": 100.0,
+              "title": "International Conference on Data Engineering"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "ICDE (icde) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "7701ae8fb639",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: icml\n  ranking:\n    MSAR2014: {acronym: \"ICML\", title: \"International Conference on Machine Learning\"}\n    # or {acronym: \"ICML\", title: \"International Conference on Machine Learning\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "icml",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "ICML",
+              "agreement": "same",
+              "rank": "127",
+              "score": 100.0,
+              "title": "International Conference on Machine Learning"
+            },
+            {
+              "acronym": "ICML",
+              "agreement": "same",
+              "rank": "127",
+              "score": 100.0,
+              "title": "International Conference on Machine Learning"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "ICML (icml) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "6d32b7d92577",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: icpc\n  ranking:\n    MSAR2014: {acronym: \"ICPC\", title: \"International Conference on Program Comprehension\"}\n    # or {acronym: \"ICPC\", title: \"International Conference on Program Comprehension\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "icpc",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "ICPC",
+              "agreement": "same",
+              "rank": "37",
+              "score": 100.0,
+              "title": "International Conference on Program Comprehension"
+            },
+            {
+              "acronym": "ICPC",
+              "agreement": "same",
+              "rank": "37",
+              "score": 100.0,
+              "title": "International Conference on Program Comprehension"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "ICPC (icpc) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "ef658f5e2d01",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: idc\n  ranking:\n    MSAR2014: {acronym: \"IDC\", title: \"Interaction Design And Children\"}\n    # or {acronym: \"IDC\", title: \"Interaction Design and Children\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "idc",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "IDC",
+              "agreement": "same",
+              "rank": "19",
+              "score": 100.0,
+              "title": "Interaction Design And Children"
+            },
+            {
+              "acronym": "IDC",
+              "agreement": "same",
+              "rank": "4",
+              "score": 100.0,
+              "title": "Interaction Design and Children"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "IDC (idc) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "8aa3e22806aa",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: pimrc\n  ranking:\n    MSAR2014: {acronym: \"PIMRC\", title: \"IEEE International Symposium on Personal, Indoor and Mobile Radio Communications\"}\n    # or {acronym: \"PIMRC\", title: \"IEEE International Symposium on Personal, Indoor and Mobile Radio Communications\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "pimrc",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "PIMRC",
+              "agreement": "same",
+              "rank": "43",
+              "score": 100.0,
+              "title": "IEEE International Symposium on Personal, Indoor and Mobile Radio Communications"
+            },
+            {
+              "acronym": "PIMRC",
+              "agreement": "same",
+              "rank": "14",
+              "score": 100.0,
+              "title": "IEEE International Symposium on Personal, Indoor and Mobile Radio Communications"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "IEEE PIMRC (pimrc) in MSAR2014: two rows are almost equally close"
+    },
+    {
       "id": "37e3dccf4319",
       "kind": "rank_ambiguous",
       "new": false,
@@ -3879,6 +4588,461 @@
         }
       ],
       "summary": "IMC (imc) in ERA2010: two rows are almost equally close"
+    },
+    {
+      "id": "2f41bbdb989a",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: iros\n  ranking:\n    MSAR2014: {acronym: \"IROS\", title: \"International Conference on Intelligent RObots and Systems\"}\n    # or {acronym: \"IROS\", title: \"International Conference on Intelligent RObots and Systems\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "iros",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "IROS",
+              "agreement": "subset",
+              "rank": "70",
+              "score": 100.0,
+              "title": "International Conference on Intelligent RObots and Systems"
+            },
+            {
+              "acronym": "IROS",
+              "agreement": "subset",
+              "rank": "70",
+              "score": 100.0,
+              "title": "International Conference on Intelligent RObots and Systems"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "IROS (iros) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "74626e2ffb25",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: iswc\n  ranking:\n    MSAR2014: {acronym: \"ISWC\", title: \"International Semantic Web Conference\"}\n    # or {acronym: \"ISWC\", title: \"International Semantic Web Conference\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "iswc",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "ISWC",
+              "agreement": "same",
+              "rank": "69",
+              "score": 100.0,
+              "title": "International Semantic Web Conference"
+            },
+            {
+              "acronym": "ISWC",
+              "agreement": "same",
+              "rank": "69",
+              "score": 100.0,
+              "title": "International Semantic Web Conference"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "ISWC (iswc) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "4512eaf544b8",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: mswim\n  ranking:\n    MSAR2014: {acronym: \"MSWiM\", title: \"International Workshop on Modeling Analysis and Simulation of Wireless and Mobile Systems\"}\n    # or {acronym: \"MSWiM\", title: \"International Workshop on Modeling Analysis and Simulation of Wireless and Mobile Systems\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "mswim",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "MSWiM",
+              "agreement": "same",
+              "rank": "35",
+              "score": 88.15789473684211,
+              "title": "International Workshop on Modeling Analysis and Simulation of Wireless and Mobile Systems"
+            },
+            {
+              "acronym": "MSWiM",
+              "agreement": "same",
+              "rank": "35",
+              "score": 88.15789473684211,
+              "title": "International Workshop on Modeling Analysis and Simulation of Wireless and Mobile Systems"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "MSWiM (mswim) in MSAR2014: several rows share the acronym and no title is close enough"
+    },
+    {
+      "id": "56ceb2c46eea",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: models\n  ranking:\n    MSAR2014: {acronym: \"MODELS\", title: \"Model Driven Engineering Languages and Systems\"}\n    # or {acronym: \"MODELS\", title: \"Model Driven Engineering Languages and Systems\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "models",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "MODELS",
+              "agreement": "same",
+              "rank": "22",
+              "score": 100.0,
+              "title": "Model Driven Engineering Languages and Systems"
+            },
+            {
+              "acronym": "MODELS",
+              "agreement": "same",
+              "rank": "22",
+              "score": 100.0,
+              "title": "Model Driven Engineering Languages and Systems"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "MoDELS (models) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "999a842739a8",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: noms\n  ranking:\n    MSAR2014: {acronym: \"NOMS\", title: \"IEEE/IFIP Network Operations and Management Symposium\"}\n    # or {acronym: \"NOMS\", title: \"IEEE/IFIP Network Operations and Management Symposium\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "noms",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "NOMS",
+              "agreement": "same",
+              "rank": "3",
+              "score": 100.0,
+              "title": "IEEE/IFIP Network Operations and Management Symposium"
+            },
+            {
+              "acronym": "NOMS",
+              "agreement": "same",
+              "rank": "1",
+              "score": 100.0,
+              "title": "IEEE/IFIP Network Operations and Management Symposium"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "NOMS (noms) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "faa0884add09",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: nossdav\n  ranking:\n    MSAR2014: {acronym: \"NOSSDAV\", title: \"Network and Operating System Support for Digital Audio and Video\"}\n    # or {acronym: \"NOSSDAV\", title: \"Network and Operating System Support for Digital Audio and Video\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "nossdav",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "NOSSDAV",
+              "agreement": "same",
+              "rank": "59",
+              "score": 100.0,
+              "title": "Network and Operating System Support for Digital Audio and Video"
+            },
+            {
+              "acronym": "NOSSDAV",
+              "agreement": "same",
+              "rank": "59",
+              "score": 100.0,
+              "title": "Network and Operating System Support for Digital Audio and Video"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "NOSSDAV (nossdav) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "a86d2e2c0ba5",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: nsdi\n  ranking:\n    MSAR2014: {acronym: \"NSDI\", title: \"Networked Systems Design and Implementation\"}\n    # or {acronym: \"NSDI\", title: \"Networked Systems Design and Implementation\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "nsdi",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "NSDI",
+              "agreement": "subset",
+              "rank": "58",
+              "score": 100.0,
+              "title": "Networked Systems Design and Implementation"
+            },
+            {
+              "acronym": "NSDI",
+              "agreement": "subset",
+              "rank": "58",
+              "score": 100.0,
+              "title": "Networked Systems Design and Implementation"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "NSDI (nsdi) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "415ebe35756f",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: oopsla\n  ranking:\n    MSAR2014: {acronym: \"OOPSLA\", title: \"Conference on Object-Oriented Programming Systems, Languages, and Applications\"}\n    # or {acronym: \"OOPSLA\", title: \"Conference on Object-Oriented Programming Systems, Languages, and Applications\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "oopsla",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "OOPSLA",
+              "agreement": "same",
+              "rank": "59",
+              "score": 100.0,
+              "title": "Conference on Object-Oriented Programming Systems, Languages, and Applications"
+            },
+            {
+              "acronym": "OOPSLA",
+              "agreement": "same",
+              "rank": "59",
+              "score": 100.0,
+              "title": "Conference on Object-Oriented Programming Systems, Languages, and Applications"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "OOPSLA (oopsla) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "34d7bb2b38ce",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: pact\n  ranking:\n    MSAR2014: {acronym: \"PACT\", title: \"International Conference on Parallel Architectures and Compilation Techniques\"}\n    # or {acronym: \"PACT\", title: \"International Conference on Parallel Architectures and Compilation Techniques\"}\n    # or {acronym: \"IFIP PACT\", title: \"Parallel Architectures and Compilation Techniques\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "pact",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "PACT",
+              "agreement": "same",
+              "rank": "48",
+              "score": 100.0,
+              "title": "International Conference on Parallel Architectures and Compilation Techniques"
+            },
+            {
+              "acronym": "PACT",
+              "agreement": "same",
+              "rank": "48",
+              "score": 100.0,
+              "title": "International Conference on Parallel Architectures and Compilation Techniques"
+            },
+            {
+              "acronym": "IFIP PACT",
+              "agreement": "same",
+              "rank": "8",
+              "score": 100.0,
+              "title": "Parallel Architectures and Compilation Techniques"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "PACT (pact) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "81959dcfc857",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: sensys\n  ranking:\n    MSAR2014: {acronym: \"SenSys\", title: \"Conference On Embedded Networked Sensor Systems\"}\n    # or {acronym: \"SenSys\", title: \"Conference On Embedded Networked Sensor Systems\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "sensys",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "SenSys",
+              "agreement": "same",
+              "rank": "69",
+              "score": 100.0,
+              "title": "Conference On Embedded Networked Sensor Systems"
+            },
+            {
+              "acronym": "SenSys",
+              "agreement": "same",
+              "rank": "69",
+              "score": 100.0,
+              "title": "Conference On Embedded Networked Sensor Systems"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "SenSys (sensys) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "94d25a716940",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: uai\n  ranking:\n    MSAR2014: {acronym: \"UAI\", title: \"Uncertainty in Artificial Intelligence\"}\n    # or {acronym: \"UAI\", title: \"Uncertainty in Artificial Intelligence\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "uai",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "UAI",
+              "agreement": "same",
+              "rank": "82",
+              "score": 100.0,
+              "title": "Uncertainty in Artificial Intelligence"
+            },
+            {
+              "acronym": "UAI",
+              "agreement": "same",
+              "rank": "82",
+              "score": 100.0,
+              "title": "Uncertainty in Artificial Intelligence"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "UAI (uai) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "475738ce7ab7",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: visapp\n  ranking:\n    MSAR2014: {acronym: \"VISAPP\", title: \"Computer Vision Theory and Applications\"}\n    # or {acronym: \"VISAPP\", title: \"International Conference on Computer Vision Theory and Applications\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "visapp",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "VISAPP",
+              "agreement": "same",
+              "rank": "10",
+              "score": 100.0,
+              "title": "Computer Vision Theory and Applications"
+            },
+            {
+              "acronym": "VISAPP",
+              "agreement": "same",
+              "rank": "0",
+              "score": 100.0,
+              "title": "International Conference on Computer Vision Theory and Applications"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "VISAPP (visapp) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "b4389364916f",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: wcnc\n  ranking:\n    MSAR2014: {acronym: \"WCNC\", title: \"IEEE Wireless Communications & Networking Conference\"}\n    # or {acronym: \"WCNC\", title: \"IEEE Wireless Communications & Networking Conference\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "wcnc",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "WCNC",
+              "agreement": "same",
+              "rank": "18",
+              "score": 98.03921568627452,
+              "title": "IEEE Wireless Communications & Networking Conference"
+            },
+            {
+              "acronym": "WCNC",
+              "agreement": "same",
+              "rank": "0",
+              "score": 98.03921568627452,
+              "title": "IEEE Wireless Communications & Networking Conference"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "WCNC (wcnc) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "ab2548a2da11",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: wsdm\n  ranking:\n    MSAR2014: {acronym: \"WSDM\", title: \"Web Search and Data Mining\"}\n    # or {acronym: \"WSDM\", title: \"Web Search and Data Mining\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "wsdm",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "WSDM",
+              "agreement": "same",
+              "rank": "19",
+              "score": 100.0,
+              "title": "Web Search and Data Mining"
+            },
+            {
+              "acronym": "WSDM",
+              "agreement": "same",
+              "rank": "19",
+              "score": 100.0,
+              "title": "Web Search and Data Mining"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "WSDM (wsdm) in MSAR2014: two rows are almost equally close"
     },
     {
       "editions": [
