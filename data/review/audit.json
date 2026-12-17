@@ -1,17 +1,17 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-17T05:57:08Z",
+ "data_generated_at": "2026-12-17T06:02:31Z",
  "year": 2026,
- "editions": 2529,
+ "editions": 2565,
  "errors": 0,
- "errors_hidden_or_flagged": 11,
- "warnings": 296,
+ "errors_hidden_or_flagged": 12,
+ "warnings": 301,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
-  "series": 543,
-  "joins": 4079,
-  "withheld": 554,
+  "series": 548,
+  "joins": 4082,
+  "withheld": 579,
   "not_joined": 109,
   "items": [
    {
@@ -1388,6 +1388,39 @@
     ]
    },
    {
+    "series": "aom",
+    "acronym": "AOM",
+    "names": [
+     "Academy of Management Annual Meeting"
+    ],
+    "joins": [
+     {
+      "title": "Aspect-Oriented Modeling Workshop",
+      "joined": false,
+      "tables": [
+       "Qualis2012"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     },
+     {
+      "title": "Workshop on Aspect-Oriented Modelling",
+      "joined": false,
+      "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "ERA2010"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     }
+    ]
+   },
+   {
     "series": "apbc",
     "acronym": "APBC",
     "names": [
@@ -1826,6 +1859,41 @@
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "asis-t",
+    "acronym": "ASIS&T",
+    "names": [
+     "ASIS&T Annual Meeting (Association for Information Science and Technology)"
+    ],
+    "joins": [
+     {
+      "title": "Annual Conference of the American Society for Information Science and Technology",
+      "joined": true,
+      "tables": [
+       "Qualis2012"
+      ],
+      "ranks": {
+       "Qualis2012": "B4"
+      },
+      "match": "exact_acronym",
+      "agreement": "acronym_only",
+      "score": 0.0
+     },
+     {
+      "title": "Annual conference of American Society for Information Science and Technology",
+      "joined": true,
+      "tables": [
+       "CORE2008"
+      ],
+      "ranks": {
+       "CORE2008": "A"
+      },
+      "match": "exact_acronym",
+      "agreement": "acronym_only",
+      "score": 0.0
      }
     ]
    },
@@ -4437,6 +4505,7 @@
     "series": "conll",
     "acronym": "CoNLL",
     "names": [
+     "Conference on Computational Natural Language Learning",
      "The SIGNLL Conference on Computational Natural Language Learning"
     ],
     "joins": [
@@ -4468,8 +4537,8 @@
        "ICORE2026": "B"
       },
       "match": "exact_acronym",
-      "agreement": "subset",
-      "score": 0.8
+      "agreement": "same",
+      "score": 1.0
      },
      {
       "title": "Conference on Natural Language Learning",
@@ -4482,7 +4551,7 @@
       },
       "match": "exact_acronym",
       "agreement": "subset",
-      "score": 0.6
+      "score": 0.75
      }
     ]
    },
@@ -13956,6 +14025,28 @@
     ]
    },
    {
+    "series": "inted",
+    "acronym": "INTED",
+    "names": [
+     "International Technology, Education and Development Conference"
+    ],
+    "joins": [
+     {
+      "title": "International Technology Education and Development Conference",
+      "joined": true,
+      "tables": [
+       "Qualis2012"
+      ],
+      "ranks": {
+       "Qualis2012": "B4"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
     "series": "interact",
     "acronym": "INTERACT",
     "names": [
@@ -14263,6 +14354,49 @@
       "match": "ambiguous",
       "agreement": "subset",
       "score": 0.75
+     }
+    ]
+   },
+   {
+    "series": "isa",
+    "acronym": "ISA",
+    "names": [
+     "International Studies Association Annual Convention"
+    ],
+    "joins": [
+     {
+      "title": "Information Security and Assurance",
+      "joined": false,
+      "tables": [
+       "MSAR2014"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     },
+     {
+      "title": "International Conference on Information Security and Assurance",
+      "joined": false,
+      "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "ERA2010"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     },
+     {
+      "title": "International Symposium on Algorithms",
+      "joined": false,
+      "tables": [
+       "MSAR2014"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
      }
     ]
    },
@@ -17667,6 +17801,45 @@
       "match": "exact_acronym",
       "agreement": "subset",
       "score": 0.8
+     }
+    ]
+   },
+   {
+    "series": "nca",
+    "acronym": "NCA",
+    "names": [
+     "National Communication Association Annual Convention"
+    ],
+    "joins": [
+     {
+      "title": "IEEE International Symposium on Network Computing and Applications",
+      "joined": false,
+      "tables": [
+       "CORE2008",
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026",
+       "Qualis2012"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     },
+     {
+      "title": "Network Computing and Applications",
+      "joined": false,
+      "tables": [
+       "MSAR2014"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
      }
     ]
    },
@@ -24773,8 +24946,8 @@
   ]
  },
  "merges": {
-  "editions": 16,
-  "records": 22,
+  "editions": 18,
+  "records": 26,
   "items": [
    {
     "edition": "aaclijcnlp-2026",
@@ -24827,6 +25000,27 @@
       "ref": "ccfddl:securecomm27",
       "acronym": "SecureComm",
       "name": "International Conference on Security and Privacy in Communication Networks",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "edition": "fcst-2027",
+    "acronym": "FCST",
+    "name": "15th International Conference of Advanced Computer Science & Information Technology",
+    "records": [
+     {
+      "ref": "official:acsit-2027",
+      "acronym": "ACSIT",
+      "name": "15th International Conference of Advanced Computer Science & Information Technology",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "ref": "wikicfp:200044",
+      "acronym": "ACSIT",
+      "name": "15th International Conference of Advanced Computer Science & Information Technology",
       "agreement": "same",
       "score": 1.0
      }
@@ -24973,6 +25167,27 @@
     ]
    },
    {
+    "edition": "springerccce-2027",
+    "acronym": "Springer CCCE",
+    "name": "2027 7th International Conference on Computer and Communication Engineering (CCCE 2027)",
+    "records": [
+     {
+      "ref": "official:ccce-2027",
+      "acronym": "CCCE",
+      "name": "2027 7th International Conference on Computer and Communication Engineering (CCCE 2027)",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "ref": "wikicfp:203838",
+      "acronym": "CCCE",
+      "name": "Springer--2027 7th International Conference on Computer and Communication Engineering (CCCE 2027)",
+      "agreement": "subset",
+      "score": 0.75
+     }
+    ]
+   },
+   {
     "edition": "springericiea-2027",
     "acronym": "Springer ICIEA",
     "name": "2027 14th International Conference on Industrial Engineering and Applications (ICIEA 2027)",
@@ -25069,7 +25284,7 @@
   "deadline_after_end": {
    "severity": "error",
    "description": "Abstract or submission deadline after the event ended",
-   "count": 11,
+   "count": 12,
    "open": 0,
    "items": [
     {
@@ -25079,6 +25294,14 @@
      "track": "main",
      "type": "submission",
      "at": "2026-09-01T12:00:00+00:00"
+    },
+    {
+     "id": "acr-2027",
+     "flagged": "deadline_after_event",
+     "end": "2027-01-10",
+     "track": "main",
+     "type": "submission",
+     "at": "2027-03-15T23:59:00-12:00"
     },
     {
      "id": "advancingsustainablefutures-2026",
@@ -25600,8 +25823,8 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 32,
-   "open": 32,
+   "count": 30,
+   "open": 30,
    "items": [
     {
      "id": "aiih-2027",
@@ -25624,11 +25847,6 @@
      "status": "ambiguous"
     },
     {
-     "id": "fasal-2027",
-     "location": "UMass Amherst",
-     "status": "unknown"
-    },
-    {
      "id": "fc-2026",
      "location": "St. Kitts",
      "status": "unknown"
@@ -25636,11 +25854,6 @@
     {
      "id": "fllmptneurips-2026",
      "location": "NeurIPS Paris 2026",
-     "status": "unknown"
-    },
-    {
-     "id": "fods-2027",
-     "location": "University of Konstanz",
      "status": "unknown"
     },
     {
@@ -25795,8 +26008,8 @@
   "rank_title_mismatch": {
    "severity": "warning",
    "description": "Ranking row with the series acronym left unjoined because its title names another event",
-   "count": 170,
-   "open": 169,
+   "count": 177,
+   "open": 176,
    "items": [
     {
      "id": "aaai-8120",
@@ -25977,6 +26190,28 @@
      "id": "aitc-d90a",
      "name": "MAIN TRACK - Second international conference on transparent and human-compatible AI",
      "title": "Advances in the Theory of Computing",
+     "tables": [
+      "CORE2013",
+      "CORE2014",
+      "CORE2017",
+      "CORE2018",
+      "ERA2010"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "aom",
+     "name": "Academy of Management Annual Meeting",
+     "title": "Aspect-Oriented Modeling Workshop",
+     "tables": [
+      "Qualis2012"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "aom",
+     "name": "Academy of Management Annual Meeting",
+     "title": "Workshop on Aspect-Oriented Modelling",
      "tables": [
       "CORE2013",
       "CORE2014",
@@ -27065,6 +27300,37 @@
      "score": 0.0
     },
     {
+     "id": "isa",
+     "name": "International Studies Association Annual Convention",
+     "title": "Information Security and Assurance",
+     "tables": [
+      "MSAR2014"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "isa",
+     "name": "International Studies Association Annual Convention",
+     "title": "International Conference on Information Security and Assurance",
+     "tables": [
+      "CORE2013",
+      "CORE2014",
+      "CORE2017",
+      "CORE2018",
+      "ERA2010"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "isa",
+     "name": "International Studies Association Annual Convention",
+     "title": "International Symposium on Algorithms",
+     "tables": [
+      "MSAR2014"
+     ],
+     "score": 0.0
+    },
+    {
      "id": "isec",
      "name": "2027 IEEE Integrated STEM Education Conference (ISEC)",
      "title": "India Software Engineering Conference",
@@ -27345,6 +27611,34 @@
       "MSAR2014"
      ],
      "score": 0.5
+    },
+    {
+     "id": "nca",
+     "name": "National Communication Association Annual Convention",
+     "title": "IEEE International Symposium on Network Computing and Applications",
+     "tables": [
+      "CORE2008",
+      "CORE2013",
+      "CORE2014",
+      "CORE2017",
+      "CORE2018",
+      "CORE2020",
+      "CORE2021",
+      "CORE2023",
+      "ERA2010",
+      "ICORE2026",
+      "Qualis2012"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "nca",
+     "name": "National Communication Association Annual Convention",
+     "title": "Network Computing and Applications",
+     "tables": [
+      "MSAR2014"
+     ],
+     "score": 0.0
     },
     {
      "id": "networks",

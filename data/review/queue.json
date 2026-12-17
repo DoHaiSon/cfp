@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T05:57:08Z",
+  "generated_at": "2026-12-17T06:02:31Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -9,6 +9,7 @@
       "new": false,
       "override_yaml": "- edition: aiih-2027\n  country:   # GB, US\n  city: Oxford",
       "refs": [
+        "official:aiih-2027",
         "wikicfp:204676"
       ],
       "suggestions": [
@@ -184,6 +185,45 @@
       "summary": "wimlneurips-2026: country ambiguous for \"Sydney, Paris, Atlanta\" (the location names cities in more than one country)"
     },
     {
+      "edition_id": "aaaaccounting-2027",
+      "id": "efe37e5dac03",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: aaaaccounting-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:aaaaccounting-2027"
+      ],
+      "suggestions": [],
+      "summary": "aaaaccounting-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "aaal-2027",
+      "id": "9dc9b7a5ab52",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: aaal-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:aaal-2027"
+      ],
+      "suggestions": [],
+      "summary": "aaal-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "acr-2027",
+      "id": "ca73852f0039",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: acr-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:acr-2027"
+      ],
+      "suggestions": [],
+      "summary": "acr-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "advancingsustainablefutures-2026",
       "id": "a4fcbdcca13a",
       "kind": "country_unknown",
@@ -195,6 +235,32 @@
       ],
       "suggestions": [],
       "summary": "advancingsustainablefutures-2026: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "aejmc-2027",
+      "id": "4ae2c538ef9b",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: aejmc-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:aejmc-2027"
+      ],
+      "suggestions": [],
+      "summary": "aejmc-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "aera-2027",
+      "id": "c977880590d5",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: aera-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:aera-2027"
+      ],
+      "suggestions": [],
+      "summary": "aera-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "ai5gbeyond-2027",
@@ -210,6 +276,84 @@
       "summary": "ai5gbeyond-2027: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "aib-2027",
+      "id": "909f760fefe5",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: aib-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:aib-2027"
+      ],
+      "suggestions": [],
+      "summary": "aib-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "alea-2027",
+      "id": "069652d75ff2",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: alea-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:alea-2027"
+      ],
+      "suggestions": [],
+      "summary": "alea-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "apaconvention-2027",
+      "id": "a7b0601ea51f",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: apaconvention-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:apaconvention-2027"
+      ],
+      "suggestions": [],
+      "summary": "apaconvention-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "appam-2027",
+      "id": "1dfb6b3f5879",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: appam-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:appam-2027"
+      ],
+      "suggestions": [],
+      "summary": "appam-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "aps-2027",
+      "id": "8f152b070892",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: aps-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:aps-2027"
+      ],
+      "suggestions": [],
+      "summary": "aps-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "apsa-2027",
+      "id": "392f8ae6819c",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: apsa-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:apsa-2027"
+      ],
+      "suggestions": [],
+      "summary": "apsa-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "aptwarfare-2027",
       "id": "cd2f9c2d94f0",
       "kind": "country_unknown",
@@ -223,6 +367,32 @@
       "summary": "aptwarfare-2027: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "asaannualmeeting-2027",
+      "id": "fc141c2227b5",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: asaannualmeeting-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:asaannualmeeting-2027"
+      ],
+      "suggestions": [],
+      "summary": "asaannualmeeting-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "asis-t-2027",
+      "id": "f645df9def30",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: asis-t-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:asist-2027"
+      ],
+      "suggestions": [],
+      "summary": "asis-t-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "aspdac-2026",
       "id": "f5ce8d488e12",
       "kind": "country_unknown",
@@ -234,6 +404,19 @@
       ],
       "suggestions": [],
       "summary": "aspdac-2026: country unknown for \"Hong Kong Disneyland\" (no country or known city in the location)"
+    },
+    {
+      "edition_id": "assa-2027",
+      "id": "28f465ee1445",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: assa-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:assa-2027"
+      ],
+      "suggestions": [],
+      "summary": "assa-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "atn-2019",
@@ -256,6 +439,7 @@
       "new": false,
       "override_yaml": "- edition: avc-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:avc-2026",
         "wikicfp:191951"
       ],
       "suggestions": [],
@@ -327,6 +511,32 @@
       "summary": "cissecybersecurityeducationcon-2026: country unknown for \"Sheraton Indianapolis City Centre Hotel\" (no country or known city in the location)"
     },
     {
+      "edition_id": "conll-2027",
+      "id": "a5e4a47fd592",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: conll-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:conll-2027"
+      ],
+      "suggestions": [],
+      "summary": "conll-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "cpdp-2027",
+      "id": "64910f769a46",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: cpdp-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:cpdp-2027"
+      ],
+      "suggestions": [],
+      "summary": "cpdp-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "daseai-2026",
       "id": "11fdb533b946",
       "kind": "country_unknown",
@@ -340,6 +550,19 @@
       "summary": "daseai-2026: country unknown for \"N/A\" (no location given)"
     },
     {
+      "edition_id": "dh-2027",
+      "id": "42c17d861f3a",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: dh-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:dh-2027"
+      ],
+      "suggestions": [],
+      "summary": "dh-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "dtrsj-2026",
       "id": "62ca77e6f559",
       "kind": "country_unknown",
@@ -347,6 +570,7 @@
       "new": false,
       "override_yaml": "- edition: dtrsj-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:dtrsj-2026",
         "wikicfp:203582"
       ],
       "suggestions": [],
@@ -377,6 +601,32 @@
       ],
       "suggestions": [],
       "summary": "ecc-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "edulearn-2027",
+      "id": "10f149470dd6",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: edulearn-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:edulearn-2027"
+      ],
+      "suggestions": [],
+      "summary": "edulearn-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "eeaesem-2027",
+      "id": "2170bdd07017",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: eeaesem-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:eeaesem-2027"
+      ],
+      "suggestions": [],
+      "summary": "eeaesem-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "efficientreasoning-2026",
@@ -418,18 +668,17 @@
       "summary": "eurad-2027: country unknown for \"\" (no location given)"
     },
     {
-      "edition_id": "fasal-2027",
-      "id": "549abab33e22",
+      "edition_id": "euram-2027",
+      "id": "043c5755f69b",
       "kind": "country_unknown",
-      "location": "UMass Amherst",
-      "new": false,
-      "override_yaml": "- edition: fasal-2027\n  country:   # ?\n  city: UMass Amherst",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: euram-2027\n  country:   # ?\n  city: ",
       "refs": [
-        "official:fasal-2027",
-        "openreview:umass.edu/University_of_Massachusetts/2027/FASAL"
+        "official:euram-2027"
       ],
       "suggestions": [],
-      "summary": "fasal-2027: country unknown for \"UMass Amherst\" (no country or known city in the location)"
+      "summary": "euram-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "fc-2026",
@@ -460,20 +709,17 @@
       "summary": "fllmptneurips-2026: country unknown for \"NeurIPS Paris 2026\" (no country or known city in the location)"
     },
     {
-      "edition_id": "fods-2027",
-      "id": "6ff6c4b1ee06",
+      "edition_id": "fma-2027",
+      "id": "1027ee0fd540",
       "kind": "country_unknown",
-      "location": "University of Konstanz",
-      "new": false,
-      "override_yaml": "- edition: fods-2027\n  country:   # IO\n  city: University of Konstanz",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: fma-2027\n  country:   # ?\n  city: ",
       "refs": [
-        "official:fods-2027",
-        "openreview:uni-konstanz.de/Universität_Konstanz/2027/FoDS"
+        "official:fma-2027"
       ],
-      "suggestions": [
-        "IO"
-      ],
-      "summary": "fods-2027: country unknown for \"University of Konstanz\" (no country or known city in the location (homepage domain suggests IO, not used alone))"
+      "suggestions": [],
+      "summary": "fma-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "fusion-2027",
@@ -509,6 +755,7 @@
       "new": false,
       "override_yaml": "- edition: hiij-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:hiij-2026",
         "wikicfp:194438"
       ],
       "suggestions": [],
@@ -539,6 +786,19 @@
       ],
       "suggestions": [],
       "summary": "hri-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "iamcr-2027",
+      "id": "2022c87f3d69",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: iamcr-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:iamcr-2027"
+      ],
+      "suggestions": [],
+      "summary": "iamcr-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "icact-2024",
@@ -580,6 +840,19 @@
       "summary": "iccs-2027: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "iceri-2027",
+      "id": "a6b9a927e5de",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: iceri-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:iceri-2027"
+      ],
+      "suggestions": [],
+      "summary": "iceri-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "icicip-2027",
       "id": "9733e820c7c6",
       "kind": "country_unknown",
@@ -593,6 +866,19 @@
         "HK"
       ],
       "summary": "icicip-2027: country unknown for \"Vientiane and Luang Prabang\" (no country or known city in the location (homepage domain suggests HK, not used alone))"
+    },
+    {
+      "edition_id": "iconference-2027",
+      "id": "c42c1d6e2d7d",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: iconference-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:iconference-2027"
+      ],
+      "suggestions": [],
+      "summary": "iconference-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "icsa-2027",
@@ -642,6 +928,7 @@
       "new": false,
       "override_yaml": "- edition: ijaia-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijaia-2026",
         "wikicfp:191849"
       ],
       "suggestions": [],
@@ -655,6 +942,7 @@
       "new": false,
       "override_yaml": "- edition: ijait-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijait-2026",
         "wikicfp:192885"
       ],
       "suggestions": [],
@@ -668,6 +956,7 @@
       "new": false,
       "override_yaml": "- edition: ijbb-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijbb-2026",
         "wikicfp:199582"
       ],
       "suggestions": [],
@@ -681,6 +970,7 @@
       "new": false,
       "override_yaml": "- edition: ijccms-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijccms-2026",
         "wikicfp:193037"
       ],
       "suggestions": [],
@@ -694,6 +984,7 @@
       "new": false,
       "override_yaml": "- edition: ijccsa-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijccsa-2026",
         "wikicfp:195330"
       ],
       "suggestions": [],
@@ -707,6 +998,7 @@
       "new": false,
       "override_yaml": "- edition: ijcga-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijcga-2026",
         "wikicfp:191743"
       ],
       "suggestions": [],
@@ -720,6 +1012,7 @@
       "new": false,
       "override_yaml": "- edition: ijci-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijci-2026",
         "wikicfp:192996"
       ],
       "suggestions": [],
@@ -733,6 +1026,7 @@
       "new": false,
       "override_yaml": "- edition: ijcis-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijcis-2026",
         "wikicfp:200236"
       ],
       "suggestions": [],
@@ -746,6 +1040,7 @@
       "new": false,
       "override_yaml": "- edition: ijcnc-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijcnc-2026",
         "wikicfp:195389"
       ],
       "suggestions": [],
@@ -759,6 +1054,7 @@
       "new": false,
       "override_yaml": "- edition: ijcsa-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijcsa-2026",
         "wikicfp:202605"
       ],
       "suggestions": [],
@@ -772,6 +1068,7 @@
       "new": false,
       "override_yaml": "- edition: ijcsea-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijcsea-2026",
         "wikicfp:191359"
       ],
       "suggestions": [],
@@ -785,6 +1082,7 @@
       "new": false,
       "override_yaml": "- edition: ijcseit-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijcseit-2026",
         "wikicfp:203478"
       ],
       "suggestions": [],
@@ -798,6 +1096,7 @@
       "new": false,
       "override_yaml": "- edition: ijcses-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijcses-2026",
         "wikicfp:194798"
       ],
       "suggestions": [],
@@ -811,6 +1110,7 @@
       "new": false,
       "override_yaml": "- edition: ijcsit-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijcsit-2026",
         "wikicfp:192075"
       ],
       "suggestions": [],
@@ -824,6 +1124,7 @@
       "new": false,
       "override_yaml": "- edition: ijcsitce-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijcsitce-2026",
         "wikicfp:191400"
       ],
       "suggestions": [],
@@ -837,6 +1138,7 @@
       "new": false,
       "override_yaml": "- edition: ijcsity-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijcsity-2026",
         "wikicfp:191647"
       ],
       "suggestions": [],
@@ -850,6 +1152,7 @@
       "new": false,
       "override_yaml": "- edition: ijdkp-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijdkp-2026",
         "wikicfp:199584"
       ],
       "suggestions": [],
@@ -863,6 +1166,7 @@
       "new": false,
       "override_yaml": "- edition: ijdms-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijdms-2026",
         "wikicfp:194972"
       ],
       "suggestions": [],
@@ -876,6 +1180,7 @@
       "new": false,
       "override_yaml": "- edition: ijdps-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijdps-2026",
         "wikicfp:199638"
       ],
       "suggestions": [],
@@ -889,6 +1194,7 @@
       "new": false,
       "override_yaml": "- edition: ije-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ije-2026",
         "wikicfp:200354"
       ],
       "suggestions": [],
@@ -902,6 +1208,7 @@
       "new": false,
       "override_yaml": "- edition: ijesa-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijesa-2026",
         "wikicfp:194152"
       ],
       "suggestions": [],
@@ -915,6 +1222,7 @@
       "new": false,
       "override_yaml": "- edition: ijfcst-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijfcst-2026",
         "wikicfp:191584"
       ],
       "suggestions": [],
@@ -928,6 +1236,7 @@
       "new": false,
       "override_yaml": "- edition: ijgca-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijgca-2026",
         "wikicfp:199503"
       ],
       "suggestions": [],
@@ -941,6 +1250,7 @@
       "new": false,
       "override_yaml": "- edition: ijgtt-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijgtt-2026",
         "wikicfp:199977"
       ],
       "suggestions": [],
@@ -954,6 +1264,7 @@
       "new": false,
       "override_yaml": "- edition: ijist-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijist-2026",
         "wikicfp:194649"
       ],
       "suggestions": [],
@@ -967,6 +1278,7 @@
       "new": false,
       "override_yaml": "- edition: ijitcs-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijitcs-2026",
         "wikicfp:195437"
       ],
       "suggestions": [],
@@ -980,6 +1292,7 @@
       "new": false,
       "override_yaml": "- edition: ijite-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijite-2026",
         "wikicfp:195298"
       ],
       "suggestions": [],
@@ -993,6 +1306,7 @@
       "new": false,
       "override_yaml": "- edition: ijma-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijma-2026",
         "wikicfp:200174"
       ],
       "suggestions": [],
@@ -1006,6 +1320,7 @@
       "new": false,
       "override_yaml": "- edition: ijmnct-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijmnct-2026",
         "wikicfp:192934"
       ],
       "suggestions": [],
@@ -1019,6 +1334,7 @@
       "new": false,
       "override_yaml": "- edition: ijmpict-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijmpict-2026",
         "wikicfp:191952"
       ],
       "suggestions": [],
@@ -1032,6 +1348,7 @@
       "new": false,
       "override_yaml": "- edition: ijmvsc-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijmvsc-2026",
         "wikicfp:194196"
       ],
       "suggestions": [],
@@ -1045,6 +1362,7 @@
       "new": false,
       "override_yaml": "- edition: ijngn-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijngn-2026",
         "wikicfp:191992"
       ],
       "suggestions": [],
@@ -1058,6 +1376,7 @@
       "new": false,
       "override_yaml": "- edition: ijnlc-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijnlc-2026",
         "wikicfp:199502"
       ],
       "suggestions": [],
@@ -1071,6 +1390,7 @@
       "new": false,
       "override_yaml": "- edition: ijnsa-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijnsa-2026",
         "wikicfp:201562"
       ],
       "suggestions": [],
@@ -1084,6 +1404,7 @@
       "new": false,
       "override_yaml": "- edition: ijsc-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijsc-2026",
         "wikicfp:199639"
       ],
       "suggestions": [],
@@ -1097,6 +1418,7 @@
       "new": false,
       "override_yaml": "- edition: ijscai-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijscai-2026",
         "wikicfp:199700"
       ],
       "suggestions": [],
@@ -1110,6 +1432,7 @@
       "new": false,
       "override_yaml": "- edition: ijsea-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijsea-2026",
         "wikicfp:194120"
       ],
       "suggestions": [],
@@ -1123,6 +1446,7 @@
       "new": false,
       "override_yaml": "- edition: ijsptm-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijsptm-2026",
         "wikicfp:195010"
       ],
       "suggestions": [],
@@ -1136,6 +1460,7 @@
       "new": false,
       "override_yaml": "- edition: iju-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:iju-2026",
         "wikicfp:191401"
       ],
       "suggestions": [],
@@ -1149,6 +1474,7 @@
       "new": false,
       "override_yaml": "- edition: ijwest-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijwest-2026",
         "wikicfp:192578"
       ],
       "suggestions": [],
@@ -1162,6 +1488,7 @@
       "new": false,
       "override_yaml": "- edition: ijwmn-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijwmn-2026",
         "wikicfp:194593"
       ],
       "suggestions": [],
@@ -1175,10 +1502,24 @@
       "new": false,
       "override_yaml": "- edition: ijwsc-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijwsc-2026",
         "wikicfp:192427"
       ],
       "suggestions": [],
       "summary": "ijwsc-2026: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "inted-2027",
+      "id": "f19e7173f1f4",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: inted-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:inted-2027"
+      ],
+      "suggestions": [],
+      "summary": "inted-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "intellisys-2027",
@@ -1194,6 +1535,19 @@
       ],
       "suggestions": [],
       "summary": "intellisys-2027: country unknown for \"Mercure Amsterdam City Hotel\" (no country or known city in the location)"
+    },
+    {
+      "edition_id": "isa-2027",
+      "id": "a3722e29e223",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: isa-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:isa-2027"
+      ],
+      "suggestions": [],
+      "summary": "isa-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "itcs-2027",
@@ -1347,6 +1701,19 @@
       "summary": "lcsai-2026: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "lsa-2027",
+      "id": "2a025b7f8947",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: lsa-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:lsa-2027"
+      ],
+      "suggestions": [],
+      "summary": "lsa-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "mdpielectronicsnanonets-2021",
       "id": "eaffc0680f5f",
       "kind": "country_unknown",
@@ -1367,6 +1734,7 @@
       "new": false,
       "override_yaml": "- edition: mlaij-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:mlaij-2026",
         "wikicfp:199941"
       ],
       "suggestions": [],
@@ -1386,6 +1754,19 @@
       "summary": "mobicom-2027: country unknown for \"TBD\" (no location given)"
     },
     {
+      "edition_id": "mpsa-2027",
+      "id": "4de201439521",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: mpsa-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:mpsa-2027"
+      ],
+      "suggestions": [],
+      "summary": "mpsa-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "msst-2027",
       "id": "faa779f5f96d",
       "kind": "country_unknown",
@@ -1397,6 +1778,19 @@
       ],
       "suggestions": [],
       "summary": "msst-2027: country unknown for \"TBD\" (no location given)"
+    },
+    {
+      "edition_id": "nca-2027",
+      "id": "c6d86a98031c",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: nca-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:nca-2027"
+      ],
+      "suggestions": [],
+      "summary": "nca-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "phystat-2027",
@@ -1492,6 +1886,19 @@
       "summary": "radioelektronika-2026: country unknown for \"Hradec nad Moravicí\" (no country or known city in the location (homepage domain suggests CZ, not used alone))"
     },
     {
+      "edition_id": "res-2027",
+      "id": "d02a7f431b89",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: res-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:res-2027"
+      ],
+      "suggestions": [],
+      "summary": "res-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "seams-2027",
       "id": "177b23a67be1",
       "kind": "country_unknown",
@@ -1538,6 +1945,7 @@
       "new": false,
       "override_yaml": "- edition: sipij-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:sipij-2026",
         "wikicfp:195150"
       ],
       "suggestions": [],
@@ -1570,6 +1978,19 @@
       ],
       "suggestions": [],
       "summary": "spawc-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "spsp-2027",
+      "id": "ec352e2837e1",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: spsp-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:spsp-2027"
+      ],
+      "suggestions": [],
+      "summary": "spsp-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "sss-2026",
@@ -1620,6 +2041,7 @@
       "new": false,
       "override_yaml": "- edition: vlsics-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:vlsics-2026",
         "wikicfp:194548"
       ],
       "suggestions": [],
@@ -1653,6 +2075,19 @@
       "summary": "wcmnm-2027: country unknown for \"Arizona State University\" (no country or known city in the location)"
     },
     {
+      "edition_id": "wfa-2027",
+      "id": "5860c841ea1c",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: wfa-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:wfa-2027"
+      ],
+      "suggestions": [],
+      "summary": "wfa-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "xgimpactonitandsystems-2022",
       "id": "015222ecf4cd",
       "kind": "country_unknown",
@@ -1660,6 +2095,7 @@
       "new": false,
       "override_yaml": "- edition: xgimpactonitandsystems-2022\n  country:   # ?\n  city: IT Professional Magazine",
       "refs": [
+        "official:xgimpactonitandsystems-2022",
         "wikicfp:165116"
       ],
       "suggestions": [],
@@ -1693,6 +2129,7 @@
       "new": false,
       "override_yaml": "- edition: calipose-2027\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
+        "official:calipose-2027",
         "openreview:thecvf.com/WACV/2027/Workshop/CALIPOSE"
       ],
       "rejected": [
@@ -1706,27 +2143,6 @@
         }
       ],
       "summary": "calipose-2027: no plausible event dates for 2027 (openreview:thecvf.com/WACV/2027/Workshop/CALIPOSE 2026-12-04..2026-12-04 (wrong_year))"
-    },
-    {
-      "edition_id": "gai-2027",
-      "id": "3a8b6f466f24",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: gai-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "wikicfp:204813"
-      ],
-      "rejected": [
-        {
-          "end": "2027-09-07",
-          "lone": false,
-          "origin": "fields",
-          "reason": "too_long",
-          "ref": "wikicfp:204813",
-          "start": "2027-07-05"
-        }
-      ],
-      "summary": "gai-2027: no plausible event dates for 2027 (wikicfp:204813 2027-07-05..2027-09-07 (too_long))"
     },
     {
       "edition_id": "spiecsitc-2027",
@@ -1777,6 +2193,7 @@
       "new": false,
       "override_yaml": "- edition: xgimpactonitandsystems-2022\n  start:   # YYYY-MM-DD\n  end: ",
       "refs": [
+        "official:xgimpactonitandsystems-2022",
         "wikicfp:165116"
       ],
       "rejected": [
@@ -1888,22 +2305,6 @@
       "summary": "AAAI (official:aaai-8120-2027) and AAAI (openreview:AAAI.org/2027/Bridge/ClimateSignal) share only the acronym_year signal"
     },
     {
-      "id": "9e1bb94bd33f",
-      "kind": "possible_duplicate",
-      "names": [
-        "15th International Conference of Advanced Computer Science & Information Technology",
-        "15th International Conference of Advanced Computer Science & Information Technology"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:acsit-2027, wikicfp:202738]\n# or, when they are different events:\n- different: [official:acsit-2027, wikicfp:202738]",
-      "refs": [
-        "official:acsit-2027",
-        "wikicfp:202738"
-      ],
-      "signal": "name",
-      "summary": "ACSIT (official:acsit-2027) and FCST (wikicfp:202738) share only the name signal"
-    },
-    {
       "id": "f26a33abb085",
       "kind": "possible_duplicate",
       "names": [
@@ -1920,20 +2321,20 @@
       "summary": "AISCA (official:aisca-2027) and SIPO (wikicfp:199836) share only the host signal"
     },
     {
-      "id": "1290ff720f32",
+      "id": "7da09168bbb8",
       "kind": "possible_duplicate",
       "names": [
         "2027 9th International Artificial Intelligence Technology Conference (AITC 2027)",
         "MAIN TRACK - Second international conference on transparent and human-compatible AI"
       ],
-      "new": false,
-      "override_yaml": "- same: [official:aitcei-2027, openreview:AITC/2027/Auto_Track]\n# or, when they are different events:\n- different: [official:aitcei-2027, openreview:AITC/2027/Auto_Track]",
+      "new": true,
+      "override_yaml": "- same: [official:aitc-2027, openreview:AITC/2027/Auto_Track]\n# or, when they are different events:\n- different: [official:aitc-2027, openreview:AITC/2027/Auto_Track]",
       "refs": [
-        "official:aitcei-2027",
+        "official:aitc-2027",
         "openreview:AITC/2027/Auto_Track"
       ],
       "signal": "acronym_year",
-      "summary": "AITC (official:aitcei-2027) and AITC (openreview:AITC/2027/Auto_Track) share only the acronym_year signal"
+      "summary": "AITC (official:aitc-2027) and AITC (openreview:AITC/2027/Auto_Track) share only the acronym_year signal"
     },
     {
       "id": "364740d1bdce",
@@ -2304,6 +2705,118 @@
       "summary": "CVC (official:cvc-2027) and IntelliSys (wikicfp:203996) share only the host signal"
     },
     {
+      "id": "500ea98bd014",
+      "kind": "possible_duplicate",
+      "names": [
+        "Next-Gen Code Development with Collaborative AI Agents",
+        "7th International Workshop on Computational Methods for Online Discourse Analysis"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/BeyondFacts]\n# or, when they are different events:\n- different: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/BeyondFacts]",
+      "refs": [
+        "official:codemates-2027",
+        "openreview:ACM.org/TheWebConf/2027/Workshop/BeyondFacts"
+      ],
+      "signal": "host",
+      "summary": "CodeMates (official:codemates-2027) and BeyondFacts (openreview:ACM.org/TheWebConf/2027/Workshop/BeyondFacts) share only the host signal"
+    },
+    {
+      "id": "5f3b6360ce2f",
+      "kind": "possible_duplicate",
+      "names": [
+        "Next-Gen Code Development with Collaborative AI Agents",
+        "4th Workshop on Frontiers in Graph Machine Learning for the Large Model Era"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/GMLLM]\n# or, when they are different events:\n- different: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/GMLLM]",
+      "refs": [
+        "official:codemates-2027",
+        "openreview:ACM.org/TheWebConf/2027/Workshop/GMLLM"
+      ],
+      "signal": "host",
+      "summary": "CodeMates (official:codemates-2027) and GMLLM (openreview:ACM.org/TheWebConf/2027/Workshop/GMLLM) share only the host signal"
+    },
+    {
+      "id": "b1a37da054e2",
+      "kind": "possible_duplicate",
+      "names": [
+        "Next-Gen Code Development with Collaborative AI Agents",
+        "GreenWeb 2027: First International Workshop on Sustainable and Energy-Efficient Web and AI"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/GreenWeb]\n# or, when they are different events:\n- different: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/GreenWeb]",
+      "refs": [
+        "official:codemates-2027",
+        "openreview:ACM.org/TheWebConf/2027/Workshop/GreenWeb"
+      ],
+      "signal": "host",
+      "summary": "CodeMates (official:codemates-2027) and GreenWeb (openreview:ACM.org/TheWebConf/2027/Workshop/GreenWeb) share only the host signal"
+    },
+    {
+      "id": "7e7b9ad41dc9",
+      "kind": "possible_duplicate",
+      "names": [
+        "Next-Gen Code Development with Collaborative AI Agents",
+        "The First International Workshop on Item IDentifiers Design, Evaluation, and Adaptation"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/IDEA]\n# or, when they are different events:\n- different: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/IDEA]",
+      "refs": [
+        "official:codemates-2027",
+        "openreview:ACM.org/TheWebConf/2027/Workshop/IDEA"
+      ],
+      "signal": "host",
+      "summary": "CodeMates (official:codemates-2027) and IDEA (openreview:ACM.org/TheWebConf/2027/Workshop/IDEA) share only the host signal"
+    },
+    {
+      "id": "fc00f18721a3",
+      "kind": "possible_duplicate",
+      "names": [
+        "Next-Gen Code Development with Collaborative AI Agents",
+        "The Web Conference 2027 - Resource Papers"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Conference_Short_Papers]\n# or, when they are different events:\n- different: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Conference_Short_Papers]",
+      "refs": [
+        "official:codemates-2027",
+        "openreview:ACM.org/TheWebConf/2027/Conference_Short_Papers"
+      ],
+      "signal": "host",
+      "summary": "CodeMates (official:codemates-2027) and TheWebConf (openreview:ACM.org/TheWebConf/2027/Conference_Short_Papers) share only the host signal"
+    },
+    {
+      "id": "c7f4faaaed81",
+      "kind": "possible_duplicate",
+      "names": [
+        "Next-Gen Code Development with Collaborative AI Agents",
+        "The Web Conference 2027 - long papers"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Conference_Long_Papers]\n# or, when they are different events:\n- different: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Conference_Long_Papers]",
+      "refs": [
+        "official:codemates-2027",
+        "openreview:ACM.org/TheWebConf/2027/Conference_Long_Papers"
+      ],
+      "signal": "host",
+      "summary": "CodeMates (official:codemates-2027) and WWW (openreview:ACM.org/TheWebConf/2027/Conference_Long_Papers) share only the host signal"
+    },
+    {
+      "id": "54a52bffe915",
+      "kind": "possible_duplicate",
+      "names": [
+        "Next-Gen Code Development with Collaborative AI Agents",
+        "13th WebAndTheCity: the Web for AI-Driven Citiverse"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/WebAndTheCity]\n# or, when they are different events:\n- different: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/WebAndTheCity]",
+      "refs": [
+        "official:codemates-2027",
+        "openreview:ACM.org/TheWebConf/2027/Workshop/WebAndTheCity"
+      ],
+      "signal": "host",
+      "summary": "CodeMates (official:codemates-2027) and WebAndTheCity (openreview:ACM.org/TheWebConf/2027/Workshop/WebAndTheCity) share only the host signal"
+    },
+    {
       "id": "32dbe672a5f5",
       "kind": "possible_duplicate",
       "names": [
@@ -2592,6 +3105,22 @@
       "summary": "FTC (official:ftc-2027) and IntelliSys (wikicfp:203996) share only the host signal"
     },
     {
+      "id": "d2391d483c57",
+      "kind": "possible_duplicate",
+      "names": [
+        "ICLR 2027 Workshop on Generation Under Constraints (GUC 2027)",
+        "The Fifteenth International Conference on Learning Representations"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:guc-2027, openreview:ICLR.cc/2027/BlogPosts]\n# or, when they are different events:\n- different: [official:guc-2027, openreview:ICLR.cc/2027/BlogPosts]",
+      "refs": [
+        "official:guc-2027",
+        "openreview:ICLR.cc/2027/BlogPosts"
+      ],
+      "signal": "host",
+      "summary": "GUC (official:guc-2027) and ICLR (openreview:ICLR.cc/2027/BlogPosts) share only the host signal"
+    },
+    {
       "id": "2566217f8da1",
       "kind": "possible_duplicate",
       "names": [
@@ -2654,6 +3183,22 @@
       ],
       "signal": "name",
       "summary": "ICCA (edas:35014) and ICCTA (wikicfp:202646) share only the name signal"
+    },
+    {
+      "id": "e4fb5634e248",
+      "kind": "possible_duplicate",
+      "names": [
+        "19th International Conference on Computational Collective Intelligence",
+        "2027 9th International Conference on Computer Communication and the Internet (ICCCI 2027)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:iccci-2027, wikicfp:201551]\n# or, when they are different events:\n- different: [official:iccci-2027, wikicfp:201551]",
+      "refs": [
+        "official:iccci-2027",
+        "wikicfp:201551"
+      ],
+      "signal": "acronym_year",
+      "summary": "ICCCI (official:iccci-2027) and ICCCI (wikicfp:201551) share only the acronym_year signal"
     },
     {
       "id": "06f6ffe6a0d5",
@@ -2800,6 +3345,54 @@
       "summary": "ICIP (ccfddl:icip27) and SIPO (wikicfp:199836) share only the name signal"
     },
     {
+      "id": "071c8b798929",
+      "kind": "possible_duplicate",
+      "names": [
+        "The IEEE International Conference on Image Processing",
+        "11th International Conference on Signal, Image Processing"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:icip-2027, wikicfp:199836]\n# or, when they are different events:\n- different: [official:icip-2027, wikicfp:199836]",
+      "refs": [
+        "official:icip-2027",
+        "wikicfp:199836"
+      ],
+      "signal": "name",
+      "summary": "ICIP (official:icip-2027) and SIPO (wikicfp:199836) share only the name signal"
+    },
+    {
+      "id": "69a2387a1b84",
+      "kind": "possible_duplicate",
+      "names": [
+        "The Fifteenth International Conference on Learning Representations",
+        "ICLR 2027 Workshop on Generation Under Constraints (GUC 2027)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [aideadlines:iclr27, official:guc-2027]\n# or, when they are different events:\n- different: [aideadlines:iclr27, official:guc-2027]",
+      "refs": [
+        "aideadlines:iclr27",
+        "official:guc-2027"
+      ],
+      "signal": "host",
+      "summary": "ICLR (aideadlines:iclr27) and GUC (official:guc-2027) share only the host signal"
+    },
+    {
+      "id": "c6dfee95680d",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Learning Representations",
+        "ICLR 2027 Workshop on Generation Under Constraints (GUC 2027)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:iclr27, official:guc-2027]\n# or, when they are different events:\n- different: [ccfddl:iclr27, official:guc-2027]",
+      "refs": [
+        "ccfddl:iclr27",
+        "official:guc-2027"
+      ],
+      "signal": "host",
+      "summary": "ICLR (ccfddl:iclr27) and GUC (official:guc-2027) share only the host signal"
+    },
+    {
       "id": "73b8019fa4f0",
       "kind": "possible_duplicate",
       "names": [
@@ -2830,6 +3423,22 @@
       ],
       "signal": "name",
       "summary": "ICPR (ccfddl:icpr27) and ICPRS (wikicfp:191886) share only the name signal"
+    },
+    {
+      "id": "bca4199c0fbb",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Pattern Recognition",
+        "16th International Conference on Pattern Recognition Systems"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:icpr-2027, wikicfp:191886]\n# or, when they are different events:\n- different: [official:icpr-2027, wikicfp:191886]",
+      "refs": [
+        "official:icpr-2027",
+        "wikicfp:191886"
+      ],
+      "signal": "name",
+      "summary": "ICPR (official:icpr-2027) and ICPRS (wikicfp:191886) share only the name signal"
     },
     {
       "id": "c4b0018c8f1a",
@@ -2878,6 +3487,22 @@
       ],
       "signal": "name",
       "summary": "ICSE (ccfddl:icse27) and ICSECS (edas:35978) share only the name signal"
+    },
+    {
+      "id": "cf5514d634ec",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Software Engineering",
+        "2027 IEEE 10th International Conference on Software Engineering & Computer Systems (ICSECS)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:icse27, official:icsecs-2027]\n# or, when they are different events:\n- different: [ccfddl:icse27, official:icsecs-2027]",
+      "refs": [
+        "ccfddl:icse27",
+        "official:icsecs-2027"
+      ],
+      "signal": "name",
+      "summary": "ICSE (ccfddl:icse27) and ICSECS (official:icsecs-2027) share only the name signal"
     },
     {
       "id": "354ca76f073e",
@@ -2942,6 +3567,22 @@
       ],
       "signal": "host",
       "summary": "ICST (official:icst-2027) and SAFE-ML (wikicfp:204638) share only the host signal"
+    },
+    {
+      "id": "90bff8522e91",
+      "kind": "possible_duplicate",
+      "names": [
+        "Workshop for Humanoids at the Edge: From Hazardous Operations to Space Exploration",
+        "IEEE IROS 2026 Space Robotics Workshop: Space Exploration and Sustained Operations Beyond Earth"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:humanoids-2026, openreview:IEEE.org/IROS/2026/Workshop/SRW]\n# or, when they are different events:\n- different: [official:humanoids-2026, openreview:IEEE.org/IROS/2026/Workshop/SRW]",
+      "refs": [
+        "official:humanoids-2026",
+        "openreview:IEEE.org/IROS/2026/Workshop/SRW"
+      ],
+      "signal": "host",
+      "summary": "IEEE Humanoids (official:humanoids-2026) and IEEE IROS (openreview:IEEE.org/IROS/2026/Workshop/SRW) share only the host signal"
     },
     {
       "id": "294b5ade4dea",
@@ -3038,6 +3679,38 @@
       ],
       "signal": "name",
       "summary": "IJCAI (official:ijcai-2027) and ARIN (wikicfp:191883) share only the name signal"
+    },
+    {
+      "id": "e92bd24c4509",
+      "kind": "possible_duplicate",
+      "names": [
+        "The International Journal of Computational Science, Information Technology and Control Engineering",
+        "International Journal of Education"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:ijcsitce-2026, wikicfp:200354]\n# or, when they are different events:\n- different: [official:ijcsitce-2026, wikicfp:200354]",
+      "refs": [
+        "official:ijcsitce-2026",
+        "wikicfp:200354"
+      ],
+      "signal": "host",
+      "summary": "IJCSITCE (official:ijcsitce-2026) and IJE (wikicfp:200354) share only the host signal"
+    },
+    {
+      "id": "c21edc13feb1",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Journal of Education",
+        "The International Journal of Computational Science, Information Technology and Control Engineering"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:ije-2026, wikicfp:191400]\n# or, when they are different events:\n- different: [official:ije-2026, wikicfp:191400]",
+      "refs": [
+        "official:ije-2026",
+        "wikicfp:191400"
+      ],
+      "signal": "host",
+      "summary": "IJE (official:ije-2026) and IJCSITCE (wikicfp:191400) share only the host signal"
     },
     {
       "id": "1bfd1812fbf2",
@@ -3472,6 +4145,22 @@
       "summary": "WCNC (ccfddl:wcnc27) and IEEE WCNC | AI4SecureNets (official:wcncai4securenets-2027) share only the host signal"
     },
     {
+      "id": "e69de137c8bf",
+      "kind": "possible_duplicate",
+      "names": [
+        "The Web Conference",
+        "Next-Gen Code Development with Collaborative AI Agents"
+      ],
+      "new": true,
+      "override_yaml": "- same: [aideadlines:www27, official:codemates-2027]\n# or, when they are different events:\n- different: [aideadlines:www27, official:codemates-2027]",
+      "refs": [
+        "aideadlines:www27",
+        "official:codemates-2027"
+      ],
+      "signal": "host",
+      "summary": "WWW (aideadlines:www27) and CodeMates (official:codemates-2027) share only the host signal"
+    },
+    {
       "id": "a246dd2d6851",
       "kind": "possible_duplicate",
       "names": [
@@ -3486,6 +4175,22 @@
       ],
       "signal": "host",
       "summary": "WWW (aideadlines:www27) and CodeMates (openreview:ACM.org/TheWebConf/2027/Workshop/CodeMates) share only the host signal"
+    },
+    {
+      "id": "82856dd4211c",
+      "kind": "possible_duplicate",
+      "names": [
+        "International World Wide Web Conferences",
+        "Next-Gen Code Development with Collaborative AI Agents"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:www27, official:codemates-2027]\n# or, when they are different events:\n- different: [ccfddl:www27, official:codemates-2027]",
+      "refs": [
+        "ccfddl:www27",
+        "official:codemates-2027"
+      ],
+      "signal": "host",
+      "summary": "WWW (ccfddl:www27) and CodeMates (official:codemates-2027) share only the host signal"
     },
     {
       "id": "2b26cb184695",
@@ -5079,12 +5784,12 @@
     },
     {
       "editions": [
+        "xgimpactonitandsystems-2022",
         "eaiwicon-2021",
         "eai6gxcom-2022",
         "eai6gn-2021",
         "ai6g-2022",
         "as6gss-2022",
-        "xgimpactonitandsystems-2022",
         "jictstd-2023",
         "eai6gn-2022",
         "grows-2023",
@@ -5106,16 +5811,16 @@
         "adiot-2026",
         "artificialintelligence-2027",
         "cvaihongkong-2027",
+        "dtrsj-2026",
+        "iciar-2027",
         "mlnlp-2026",
         "netai-2025",
         "aisra-2026",
         "cyberai-2027",
         "icaips-2026",
         "icact-2027",
-        "dtrsj-2026",
         "bandit-2026",
         "aiown-2027",
-        "iciar-2027",
         "mesm-2019",
         "new2an-2021"
       ],
@@ -5440,13 +6145,13 @@
     },
     {
       "editions": [
+        "ijccsa-2026",
+        "ijcsea-2026",
+        "wirelessanalytics-2027",
         "atoms-2024",
         "dsa-2025",
-        "ijcsea-2026",
         "cic-2026",
-        "ijccsa-2026",
-        "wirelessanalytics-2026",
-        "wirelessanalytics-2027"
+        "wirelessanalytics-2026"
       ],
       "id": "b88ecdf2194d",
       "kind": "source_topic_unmapped",
@@ -5669,14 +6374,14 @@
         "prai-2027",
         "rcae-2027",
         "tsinghuauniversitycacre-2027",
+        "crc-2027",
         "icrpa-2027",
         "aisra-2026",
         "auen-2027",
         "ceu-2027",
         "iccre-2027",
         "smarthomes-2027",
-        "icdma-2027",
-        "crc-2027"
+        "icdma-2027"
       ],
       "id": "c2e3f0701509",
       "kind": "source_topic_unmapped",
@@ -5814,8 +6519,8 @@
         "bios-2026",
         "icbea-2027",
         "icbip-2027",
-        "ijbb-2026",
-        "icbet-2027"
+        "icbet-2027",
+        "ijbb-2026"
       ],
       "id": "536db69bfbab",
       "kind": "source_topic_unmapped",
@@ -6093,11 +6798,11 @@
         "ieaaie-2027",
         "mlcipr-2026",
         "ssci-2027",
+        "ijcsa-2026",
+        "sami-2028",
         "cicom-2021",
         "latis-2026",
-        "sami-2028",
-        "mlci-2027",
-        "ijcsa-2026"
+        "mlci-2027"
       ],
       "id": "6bfd32ad5a78",
       "kind": "source_topic_unmapped",
@@ -6108,9 +6813,9 @@
     },
     {
       "editions": [
+        "ijcsity-2026",
         "argmining-2027",
-        "chomps-2027",
-        "ijcsity-2026"
+        "chomps-2027"
       ],
       "id": "2c437b7f882e",
       "kind": "source_topic_unmapped",
@@ -6145,8 +6850,8 @@
     {
       "editions": [
         "cseitt-2026",
-        "ijcses-2026",
-        "ijcsa-2026"
+        "ijcsa-2026",
+        "ijcses-2026"
       ],
       "id": "d9795eb86476",
       "kind": "source_topic_unmapped",
@@ -6157,7 +6862,7 @@
     },
     {
       "editions": [
-        "acsit-2027",
+        "fcst-2027",
         "cseitt-2026",
         "fcce-2027",
         "icccm-2027",
@@ -6168,12 +6873,12 @@
         "icicse-2026",
         "icsca-2027",
         "mlmi-2027",
+        "springerccce-2027",
         "nlaicse-2026",
         "iccc-2026",
         "incc-2026",
         "ccai-2027",
         "mlci-2027",
-        "springerccce-2027",
         "aipr-2027"
       ],
       "id": "aba838c862a0",
@@ -6194,8 +6899,8 @@
         "spieicmva-2027",
         "spieivsp-2027",
         "wscg-2027",
-        "spt-2026",
         "ijcga-2026",
+        "spt-2026",
         "cgasp-2026",
         "asig-2026",
         "icaip-2026",
@@ -6218,7 +6923,7 @@
         "chi-2026",
         "cf-2027",
         "3cvip-2027",
-        "acsit-2027",
+        "fcst-2027",
         "bdicn-2027",
         "blockdlt-2027",
         "caice-2027",
@@ -6241,12 +6946,12 @@
       "label": "computer science",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computer science\": []",
-      "summary": "Source topic \"computer science\" has no mapping (77 editions)"
+      "summary": "Source topic \"computer science\" has no mapping (76 editions)"
     },
     {
       "editions": [
-        "icissp-2027",
         "ijnsa-2026",
+        "icissp-2027",
         "secrypt-2027",
         "csisws-2027"
       ],
@@ -6602,8 +7307,8 @@
         "icadis-2027",
         "mavas-2026",
         "scibt-2027",
-        "aimds-2026",
         "ijmnct-2026",
+        "aimds-2026",
         "lcsai-2026"
       ],
       "id": "d905948e0a9f",
@@ -6706,8 +7411,8 @@
       "editions": [
         "asip-2026",
         "spieicdip-2027",
-        "hcics-2026",
         "vlsics-2026",
+        "hcics-2026",
         "springerisdea-2027"
       ],
       "id": "cb871bacece9",
@@ -7024,12 +7729,12 @@
         "icece-2026",
         "icect-2027",
         "mere-2027",
+        "aeet-2027",
         "wcsa-2022",
         "wcsa-2023",
         "wcsa-2024",
         "wece-2026",
-        "iecc-2026",
-        "aeet-2027"
+        "iecc-2026"
       ],
       "id": "31c01c704d0b",
       "kind": "source_topic_unmapped",
@@ -7079,11 +7784,11 @@
         "icons-2027",
         "meco-2027",
         "sigem-2026",
+        "ijesa-2026",
         "spices-2024",
         "spices-2025",
         "ewsn-2026",
         "scm-2026",
-        "ijesa-2026",
         "cisc-2027"
       ],
       "id": "402a3f43fcd3",
@@ -7155,12 +7860,12 @@
         "iccss-2027",
         "icece-2026",
         "icect-2027",
+        "wirelessanalytics-2027",
         "fsrannualconference-2021",
         "eaismartgift-2021",
         "wece-2026",
         "mat-2026",
-        "wirelessanalytics-2026",
-        "wirelessanalytics-2027"
+        "wirelessanalytics-2026"
       ],
       "id": "87a8aa767517",
       "kind": "source_topic_unmapped",
@@ -7190,7 +7895,7 @@
         "mere-2027",
         "natap-2027",
         "soea-2027",
-        "ieet-2021"
+        "crc-2027"
       ],
       "id": "06812fa4dcca",
       "kind": "source_topic_unmapped",
@@ -7386,8 +8091,8 @@
     },
     {
       "editions": [
-        "genxnet-2026",
         "gai-2027",
+        "genxnet-2026",
         "agenai-2027"
       ],
       "id": "6b42e9ffc389",
@@ -7456,8 +8161,8 @@
     {
       "editions": [
         "aimlnet-2026",
-        "ijsptm-2026",
-        "ijgca-2026"
+        "ijgca-2026",
+        "ijsptm-2026"
       ],
       "id": "f2a948b9638b",
       "kind": "source_topic_unmapped",
@@ -7696,10 +8401,10 @@
     },
     {
       "editions": [
-        "cits-2023",
-        "cits-2024",
+        "hiij-2026",
         "ijci-2026",
-        "hiij-2026"
+        "cits-2023",
+        "cits-2024"
       ],
       "id": "6dc285a2811c",
       "kind": "source_topic_unmapped",
@@ -7722,18 +8427,18 @@
     },
     {
       "editions": [
-        "acsit-2027",
+        "fcst-2027",
         "es-2027",
         "iadisis-2027",
         "icim-2027",
         "ickea-2027",
         "icsim-2027",
         "itet-2027",
+        "hiij-2026",
+        "icica-2027",
         "ijait-2026",
         "icicm-2026",
-        "hiij-2026",
-        "icbda-2027",
-        "icica-2027"
+        "icbda-2027"
       ],
       "id": "d7e601855cdc",
       "kind": "source_topic_unmapped",
@@ -7777,10 +8482,10 @@
         "icits-2027",
         "ictc-2027",
         "ictce-2027",
-        "iccfi-2026",
-        "ijist-2026",
+        "icica-2027",
         "icicn-2027",
-        "icica-2027"
+        "ijist-2026",
+        "iccfi-2026"
       ],
       "id": "910f0a3cee1b",
       "kind": "source_topic_unmapped",
@@ -7834,7 +8539,7 @@
         "iemtronics-2027",
         "aaip-2027",
         "acie-2027",
-        "acsit-2027",
+        "fcst-2027",
         "apdsp-2027",
         "cseitt-2026",
         "csty-2026",
@@ -7856,7 +8561,7 @@
       "label": "information technology",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information technology\": []",
-      "summary": "Source topic \"information technology\" has no mapping (77 editions)"
+      "summary": "Source topic \"information technology\" has no mapping (76 editions)"
     },
     {
       "editions": [
@@ -8092,10 +8797,10 @@
     },
     {
       "editions": [
-        "bdab-2027",
-        "ijmvsc-2026",
         "hiij-2026",
-        "iccci-2027"
+        "iccci-2027",
+        "ijmvsc-2026",
+        "bdab-2027"
       ],
       "id": "41a46db81404",
       "kind": "source_topic_unmapped",
@@ -8450,9 +9155,9 @@
         "airc-2027",
         "mere-2027",
         "rcae-2027",
+        "crc-2027",
         "iccar-2027",
-        "rtme-2027",
-        "crc-2027"
+        "rtme-2027"
       ],
       "id": "587476e64056",
       "kind": "source_topic_unmapped",
@@ -8526,9 +9231,9 @@
     {
       "editions": [
         "icbea-2027",
-        "spieimip-2027",
+        "aiih-2027",
         "icbet-2027",
-        "aiih-2027"
+        "spieimip-2027"
       ],
       "id": "58997dff5426",
       "kind": "source_topic_unmapped",
@@ -8653,12 +9358,12 @@
         "icmu-2027",
         "icons-2027",
         "icwmc-2027",
+        "icsnc-2027",
+        "ijwmn-2026",
         "wcsa-2022",
         "mobislice-2022",
         "wcsa-2023",
-        "wcsa-2024",
-        "ijwmn-2026",
-        "icsnc-2027"
+        "wcsa-2024"
       ],
       "id": "1ff4c32ce92e",
       "kind": "source_topic_unmapped",
@@ -8994,15 +9699,15 @@
         "nbiot-2027",
         "networks-2026",
         "nmco-2027",
+        "anfc-2027",
+        "icicn-2027",
+        "ijcsa-2026",
+        "ijngn-2026",
+        "ijsptm-2026",
         "mobislice-2022",
         "grows-2023",
         "mobislice-2023",
-        "apcc-2025",
-        "wd-2025",
-        "m2ec-2026",
-        "cncit-2027",
-        "icait-2026",
-        "ijngn-2026"
+        "apcc-2025"
       ],
       "id": "16596d990cec",
       "kind": "source_topic_unmapped",
@@ -9052,9 +9757,9 @@
         "cvnn-2027",
         "icaisc-2027",
         "mlann-2027",
-        "ncta-2026",
         "ijsc-2026",
-        "ijscai-2026"
+        "ijscai-2026",
+        "ncta-2026"
       ],
       "id": "ba9a91289866",
       "kind": "source_topic_unmapped",
@@ -9142,8 +9847,8 @@
     },
     {
       "editions": [
-        "ijwest-2026",
-        "ijnlc-2026"
+        "ijnlc-2026",
+        "ijwest-2026"
       ],
       "id": "9a6920dff617",
       "kind": "source_topic_unmapped",
@@ -9422,9 +10127,9 @@
     },
     {
       "editions": [
+        "fcst-2027",
         "prisc-2027",
         "ijfcst-2026",
-        "fcst-2027",
         "flops-2026"
       ],
       "id": "008e42086c98",
@@ -9766,8 +10471,8 @@
     },
     {
       "editions": [
-        "ijwest-2026",
         "ijdms-2026",
+        "ijwest-2026",
         "cyberhunt-2026"
       ],
       "id": "7297021084ea",
@@ -9791,8 +10496,8 @@
     },
     {
       "editions": [
-        "semapro-2027",
-        "innov-2027"
+        "innov-2027",
+        "semapro-2027"
       ],
       "id": "3b6a67d5b986",
       "kind": "source_topic_unmapped",
@@ -9827,9 +10532,9 @@
     },
     {
       "editions": [
-        "darwin-2023",
+        "ijwmn-2026",
         "vlsics-2026",
-        "ijwmn-2026"
+        "darwin-2023"
       ],
       "id": "6d14a2e432d8",
       "kind": "source_topic_unmapped",
@@ -9910,8 +10615,8 @@
     },
     {
       "editions": [
-        "wirelessanalytics-2026",
-        "wirelessanalytics-2027"
+        "wirelessanalytics-2027",
+        "wirelessanalytics-2026"
       ],
       "id": "12ad42dd2263",
       "kind": "source_topic_unmapped",
@@ -9924,13 +10629,13 @@
       "editions": [
         "digitwin-2027",
         "iccss-2027",
+        "eaivaluetools-2027",
+        "ijccms-2026",
         "spectscns-2022",
         "amms-2026",
-        "ijccms-2026",
         "cmsda-2026",
         "mesm-2019",
-        "spects-2020",
-        "eaivaluetools-2027"
+        "spects-2020"
       ],
       "id": "ab8ed87fa0ab",
       "kind": "source_topic_unmapped",
@@ -9943,8 +10648,8 @@
       "editions": [
         "icscis-2027",
         "ie-2027",
-        "sensors-2021",
-        "anfc-2027"
+        "anfc-2027",
+        "sensors-2021"
       ],
       "id": "b2edd473e83b",
       "kind": "source_topic_unmapped",
@@ -9956,11 +10661,11 @@
     {
       "editions": [
         "icecc-2027",
+        "aeet-2027",
         "eaismartgift-2020",
         "eaismartgift-2021",
         "eaismartgift-2022",
         "eei-2026",
-        "aeet-2027",
         "smartgift-2019"
       ],
       "id": "e984c5fd5f61",
@@ -10022,10 +10727,10 @@
         "icaisc-2027",
         "mlsc-2027",
         "saim-2027",
-        "scm-2026",
         "ijite-2026",
         "ijsc-2026",
-        "ijscai-2026"
+        "ijscai-2026",
+        "scm-2026"
       ],
       "id": "0e0937a6edb0",
       "kind": "source_topic_unmapped",
@@ -10051,9 +10756,9 @@
       "editions": [
         "seapp-2026",
         "soea-2027",
-        "iotsec-2026",
+        "ijsea-2026",
         "ijwest-2026",
-        "ijsea-2026"
+        "iotsec-2026"
       ],
       "id": "fe729202370b",
       "kind": "source_topic_unmapped",
@@ -10070,8 +10775,8 @@
         "icns-2027",
         "itcss-2027",
         "seapp-2026",
-        "ijesa-2026",
-        "dtrsj-2026"
+        "dtrsj-2026",
+        "ijesa-2026"
       ],
       "id": "578d4444ed4a",
       "kind": "source_topic_unmapped",
@@ -10219,10 +10924,10 @@
       "editions": [
         "ifsp-2027",
         "prml-2027",
+        "icoias-2027",
         "isse-f9a8-2021",
         "springericcpr-2026",
-        "icccas-2027",
-        "icoias-2027"
+        "icccas-2027"
       ],
       "id": "b25c61c97e38",
       "kind": "source_topic_unmapped",
@@ -10245,9 +10950,9 @@
     {
       "editions": [
         "iariacongress-2027",
-        "3s-2025",
         "dtrsj-2026",
-        "icsnc-2027"
+        "icsnc-2027",
+        "3s-2025"
       ],
       "id": "a8aca435dbee",
       "kind": "source_topic_unmapped",
@@ -10283,10 +10988,10 @@
       "editions": [
         "aics-8a3f-2026",
         "ijfcst-2026",
-        "ijite-2026",
-        "ijitcs-2026",
-        "ccitt-2027",
         "ijgtt-2026",
+        "ijitcs-2026",
+        "ijite-2026",
+        "ccitt-2027",
         "auen-2027",
         "edutec-2027"
       ],
@@ -10606,8 +11311,8 @@
     },
     {
       "editions": [
-        "icact-2024",
-        "ijwsc-2026"
+        "ijwsc-2026",
+        "icact-2024"
       ],
       "id": "5e98d22fa498",
       "kind": "source_topic_unmapped",
@@ -10696,6 +11401,7 @@
       "new": false,
       "override_yaml": "- edition: ai4x-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "official:ai4x-2027",
         "openreview:AI4X.cc/2027/Conference"
       ],
       "summary": "ai4x-2027: no topic for \"AI4X 2027 International Conference\"",
@@ -11237,7 +11943,8 @@
       "new": false,
       "override_yaml": "- edition: imeko-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "edas:35447"
+        "edas:35447",
+        "official:imeko-2027"
       ],
       "summary": "imeko-2027: no topic for \"IMEKO 2027 - XXV IMEKO World Congress\"",
       "unmapped": []
@@ -11347,7 +12054,8 @@
       "new": false,
       "override_yaml": "- edition: mercon-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "edas:35877"
+        "edas:35877",
+        "official:mercon-2027"
       ],
       "summary": "mercon-2027: no topic for \"2027 Moratuwa Engineering Research Conference (MERCon)\"",
       "unmapped": []
@@ -11451,7 +12159,8 @@
       "new": false,
       "override_yaml": "- edition: rsce-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "edas:36029"
+        "edas:36029",
+        "official:rsce-2027"
       ],
       "summary": "rsce-2027: no topic for \"The 31st Regional Symposium on Chemical Engineering (RSCE) 2027\"",
       "unmapped": []
@@ -11570,7 +12279,8 @@
       "new": false,
       "override_yaml": "- edition: simc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "edas:36006"
+        "edas:36006",
+        "official:simc-2027"
       ],
       "summary": "simc-2027: no topic for \"Second International Conference on Semantic Intelligence in Massive Computing 2027\"",
       "unmapped": []
@@ -11610,7 +12320,8 @@
       "new": false,
       "override_yaml": "- edition: sscet-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "edas:36046"
+        "edas:36046",
+        "official:sscet-2027"
       ],
       "summary": "sscet-2027: no topic for \"2027 Southeast Symposium on Contemporary Engineering Topics (SSCET)\"",
       "unmapped": []
