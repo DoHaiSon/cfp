@@ -61,8 +61,8 @@
    "total": 3
   },
   {
-   "between": 4,
-   "covered": 14,
+   "between": 3,
+   "covered": 15,
    "field": "security",
    "label": "Security, privacy and cryptography",
    "missing": 0,
@@ -181,8 +181,8 @@
    "total": 18
   },
   {
-   "between": 5,
-   "covered": 8,
+   "between": 3,
+   "covered": 10,
    "field": "architecture-eda",
    "label": "Architecture and EDA",
    "missing": 0,
@@ -191,8 +191,8 @@
    "total": 13
   },
   {
-   "between": 5,
-   "covered": 9,
+   "between": 4,
+   "covered": 10,
    "field": "systems",
    "label": "Systems",
    "missing": 0,
@@ -221,8 +221,8 @@
    "total": 7
   },
   {
-   "between": 1,
-   "covered": 4,
+   "between": 0,
+   "covered": 5,
    "field": "education",
    "label": "Computing education",
    "missing": 1,
@@ -542,7 +542,8 @@
    "address": "https://www.sigsac.org/wisec/",
    "editions": [
     "wisec-2025",
-    "wisec-2026"
+    "wisec-2026",
+    "wisec-2027"
    ],
    "field": "security",
    "kind": "conference",
@@ -550,8 +551,10 @@
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "wisec-2027"
+   ]
   },
   {
    "acronym": "WOOT",
@@ -861,6 +864,7 @@
    "acronym": "VTC",
    "address": "https://events.vtsociety.org/vtc{year}-spring/",
    "editions": [
+    "vtc-2027",
     "vtcspring-2027"
    ],
    "field": "communications",
@@ -871,6 +875,7 @@
    "source": "reference_series",
    "status": "covered",
    "upcoming": [
+    "vtc-2027",
     "vtcspring-2027"
    ]
   },
@@ -1783,7 +1788,8 @@
    "editions": [
     "ecai-2025",
     "ecai-2026",
-    "ecai-2027"
+    "ecai-2027",
+    "ecai-2027-aad1"
    ],
    "field": "ai",
    "kind": "conference",
@@ -1793,6 +1799,7 @@
    "source": "reference_series",
    "status": "covered",
    "upcoming": [
+    "ecai-2027-aad1",
     "ecai-2027"
    ]
   },
@@ -3117,7 +3124,8 @@
    "address": "https://iccad.com/",
    "editions": [
     "iccad-2025",
-    "iccad-2026"
+    "iccad-2026",
+    "iccad-378e-2027"
    ],
    "field": "architecture-eda",
    "kind": "conference",
@@ -3570,7 +3578,8 @@
    "acronym": "AIED",
    "address": null,
    "editions": [
-    "aied-2026"
+    "aied-2026",
+    "aied-2027"
    ],
    "field": "education",
    "kind": "conference",
@@ -3578,8 +3587,10 @@
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "aied-2027"
+   ]
   },
   {
    "acronym": "LAK",
@@ -3794,7 +3805,8 @@
    "acronym": "ISLPED",
    "address": "https://islped.org/{year}/",
    "editions": [
-    "islped-2026"
+    "islped-2026",
+    "islped-2027"
    ],
    "field": "architecture-eda",
    "kind": "conference",
@@ -3802,8 +3814,10 @@
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "islped-2027"
+   ]
   },
   {
    "acronym": "IVCNZ",
@@ -4252,7 +4266,8 @@
    "editions": [
     "icst-2025",
     "icst-2026",
-    "icst-2027"
+    "icst-2027",
+    "icst-cecf-2027"
    ],
    "field": "software-engineering",
    "kind": "conference",
@@ -4262,7 +4277,8 @@
    "source": "ICORE2026",
    "status": "covered",
    "upcoming": [
-    "icst-2027"
+    "icst-2027",
+    "icst-cecf-2027"
    ]
   },
   {
@@ -4270,7 +4286,8 @@
    "address": null,
    "editions": [
     "icws-2025",
-    "icws-2026"
+    "icws-2026",
+    "icws-2027"
    ],
    "field": "systems",
    "kind": "conference",
@@ -4278,8 +4295,10 @@
    "name_mismatch": false,
    "rank": "A",
    "source": "ICORE2026",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "icws-2027"
+   ]
   },
   {
    "acronym": "ICWSM",
@@ -4377,7 +4396,8 @@
    "address": null,
    "editions": [
     "itc-2025",
-    "itc-2026"
+    "itc-2026",
+    "itc-2027"
    ],
    "field": "architecture-eda",
    "kind": "conference",
@@ -4385,8 +4405,10 @@
    "name_mismatch": false,
    "rank": "A",
    "source": "ICORE2026",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "itc-2027"
+   ]
   },
   {
    "acronym": "LICS",
