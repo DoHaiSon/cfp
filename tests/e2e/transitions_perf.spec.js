@@ -225,3 +225,58 @@ test("frame times of the phone transitions", async ({ page, browserName }, testI
   await run(page, testInfo.project.name, profiler);
 });
 
+
+/**
+ * Sum the finishes of some swipes.
+ *
+ * Parameters
+ * ----------
+ * finishes
+ *     Results of ``readFinish``.
+ *
+ * Returns
+ * -------
+ * ``{ tailDropped, settleDropped, worst, gaps }``, with the gaps of every
+ * swipe.
+ */
+function sumFinishes(finishes) {
+  return finishes.filter(Boolean).reduce((sum, item) => ({
+    tailDropped: sum.tailDropped + item.tail.dropped,
+    settleDropped: sum.settleDropped + item.settle.dropped,
+    worst: Math.max(sum.worst, item.tail.worst, item.settle.worst),
+    gaps: [...sum.gaps, item.gaps.join(" ") || "-"],
+  }), { tailDropped: 0, settleDropped: 0, worst: 0, gaps: [] });
+}
+
+// What the page does as a year swipe ends, one cause at a time: years that
+// are all loaded already, so nothing is fetched or decoded, and then the
+// grid kept on a layer of its own, so the browser does not paint it again
+// once its animation ends.
+test("what holds up the end of a year swipe", async ({ page, browserName }, testInfo) => {
+  test.setTimeout(120000);
+  if (browserName === "chromium") {
+    const client = await page.context().newCDPSession(page);
+    await client.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  }
+  await installFinishProbe(page);
+  await page.goto("./#date=2026-06-01&view=year");
+  await waitReady(page);
+  await page.waitForTimeout(1500);
+  const results = {};
+  const swipes = async (label, count) => {
+    const finishes = [];
+    for (let turn = 0; turn < count; turn += 1) {
+      await swipeNext(page, "year-view", turn % 2 ? "prev" : "next");
+      await page.waitForTimeout(1500);
+      finishes.push(await readFinish(page));
+    }
+    results[label] = sumFinishes(finishes);
+  };
+  await swipes("loading", 4);
+  await page.waitForTimeout(2000);
+  await swipes("loaded", 6);
+  await page.addStyleTag({ content: "#year-view > .year-grid { will-change: transform; }" });
+  await page.waitForTimeout(500);
+  await swipes("own layer", 6);
+  console.log(`year-finish-causes ${testInfo.project.name} ${JSON.stringify(results)}`);
+});
