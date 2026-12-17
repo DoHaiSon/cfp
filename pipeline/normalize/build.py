@@ -13,7 +13,7 @@ from . import venues as venues_mod
 from . import dedupe, event_dates, history, order as order_mod, overrides as overrides_mod, ranking, review
 from . import date_noise
 from . import places as places_mod
-from . import series_state, settle
+from . import series_state, settle, stamps
 from .dates import to_utc
 from pipeline.adapters import openreview as openreview_adapter
 from .extract import extract
@@ -433,6 +433,9 @@ def run(root, generated_at=None, geonames=None, write=True):
         table in ``data/taxonomy`` is used and the report says so.
     write
         Write files when true. Tests can read the returned dict instead.
+
+    The index carries ``data_updated_at``, the time the published content
+    last changed (see :mod:`.stamps`), beside the run's ``generated_at``.
 
     Returns
     -------
@@ -928,6 +931,10 @@ def run(root, generated_at=None, geonames=None, write=True):
                   "topics": [{"id": topic["id"], "en": topic["en"], "vi": topic.get("vi")} for topic in topic_list]}
     index_out = {"schema_version": SCHEMA_VERSION, "generated_at": generated_at, "demo": False,
                  "editions": index_entries}
+    # The site's "Updated" date: the last run's when the published content is
+    # the same as before, so a run with nothing new leaves the date alone.
+    index_out["data_updated_at"] = stamps.data_updated_at(
+        data / "public", stamps.published_hash(index_out, rankings_out, topics_out, details), generated_at)
 
     published_refs = {ref for edition in editions for ref in edition["refs"]}
     queued_refs = set(unparsed_refs)

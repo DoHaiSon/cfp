@@ -140,6 +140,7 @@ export function buildChunks(dataDir, filters, sources) {
     schema_version: 1,
     version,
     generated_at: index.generated_at || null,
+    data_updated_at: index.data_updated_at || null,
     demo: Boolean(index.demo),
     counts: { editions: editions.length, undated },
     topics: (topicsFile && Array.isArray(topicsFile.topics) && topicsFile.topics) || [],
