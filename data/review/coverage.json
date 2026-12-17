@@ -1,9 +1,9 @@
 {
-  "flagged_editions": 84,
-  "generated_at": "2026-12-17T06:02:31Z",
+  "flagged_editions": 96,
+  "generated_at": "2026-12-17T06:13:41Z",
   "missing": [],
-  "published_refs": 3736,
+  "published_refs": 3939,
   "queued_refs": 1,
-  "raw_records": 6606,
-  "raw_refs": 3737
+  "raw_records": 7587,
+  "raw_refs": 3940
 }

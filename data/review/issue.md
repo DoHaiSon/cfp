@@ -1,426 +1,619 @@
-Updated 2026-12-17T06:02:31Z.
+Updated 2026-12-17T06:13:41Z.
 
-**889** entries in the queue, **52** new since the last run. The full list is in `data/review/queue.json`.
+**1079** entries in the queue, **191** new since the last run. The full list is in `data/review/queue.json`.
 
 To fix an entry, add its YAML block to a file in `data/overrides/` in a pull request. The next run applies it and the entry leaves the queue.
 
-### Country unknown (32 new)
+### Country ambiguous (2 new)
 
-- aaaaccounting-2027: country unknown for "" (no location given)
+- ecss-2027: country ambiguous for "London" (London exists in several countries)
 
   ```yaml
-  - edition: aaaaccounting-2027
+  - edition: ecss-2027
+    country:   # CA, GB
+    city: London
+  ```
+
+- egen-2027: country ambiguous for "London" (London exists in several countries)
+
+  ```yaml
+  - edition: egen-2027
+    country:   # CA, GB
+    city: London
+  ```
+
+### Country unknown (25 new)
+
+- callforpapers-2026: country unknown for "" (no location given)
+
+  ```yaml
+  - edition: callforpapers-2026
     country:   # ?
     city: 
   ```
 
-- aaal-2027: country unknown for "" (no location given)
+- cfg-2027: country unknown for "" (no location given)
 
   ```yaml
-  - edition: aaal-2027
+  - edition: cfg-2027
     country:   # ?
     city: 
   ```
 
-- acr-2027: country unknown for "" (no location given)
+- coin-2026: country unknown for "" (no location given)
 
   ```yaml
-  - edition: acr-2027
+  - edition: coin-2026
     country:   # ?
     city: 
   ```
 
-- aejmc-2027: country unknown for "" (no location given)
+- darkness-2027: country unknown for "" (no location given)
 
   ```yaml
-  - edition: aejmc-2027
+  - edition: darkness-2027
     country:   # ?
     city: 
   ```
 
-- aera-2027: country unknown for "" (no location given)
+- ecophilosophy-2027: country unknown for "" (no location given)
 
   ```yaml
-  - edition: aera-2027
+  - edition: ecophilosophy-2027
     country:   # ?
     city: 
   ```
 
-- aib-2027: country unknown for "" (no location given)
+- glcspililj-2025: country unknown for "" (no location given)
 
   ```yaml
-  - edition: aib-2027
+  - edition: glcspililj-2025
     country:   # ?
     city: 
   ```
 
-- alea-2027: country unknown for "" (no location given)
+- handbookoftransecology-2027: country unknown for "" (no location given)
 
   ```yaml
-  - edition: alea-2027
+  - edition: handbookoftransecology-2027
     country:   # ?
     city: 
   ```
 
-- apaconvention-2027: country unknown for "" (no location given)
+- hepconf-2026: country unknown for "Melbourne-Australia Online Conference" (no country or known city in the location)
 
   ```yaml
-  - edition: apaconvention-2027
+  - edition: hepconf-2026
+    country:   # ?
+    city: Melbourne-Australia Online Conference
+  ```
+
+- ijmit-2026: country unknown for "" (no location given)
+
+  ```yaml
+  - edition: ijmit-2026
     country:   # ?
     city: 
   ```
 
-- appam-2027: country unknown for "" (no location given)
+- jbem-2027: country unknown for "" (no location given)
 
   ```yaml
-  - edition: appam-2027
+  - edition: jbem-2027
     country:   # ?
     city: 
   ```
 
-- aps-2027: country unknown for "" (no location given)
+- jci-2026: country unknown for "" (no location given)
 
   ```yaml
-  - edition: aps-2027
+  - edition: jci-2026
     country:   # ?
     city: 
   ```
 
-- apsa-2027: country unknown for "" (no location given)
+- jlsacfp-2026: country unknown for "" (no location given)
 
   ```yaml
-  - edition: apsa-2027
+  - edition: jlsacfp-2026
     country:   # ?
     city: 
   ```
 
-- asaannualmeeting-2027: country unknown for "" (no location given)
+- jlsacfpmarch-2027: country unknown for "" (no location given)
 
   ```yaml
-  - edition: asaannualmeeting-2027
+  - edition: jlsacfpmarch-2027
     country:   # ?
     city: 
   ```
 
-- asis-t-2027: country unknown for "" (no location given)
+- jlsaspecialissue-2027: country unknown for "" (no location given)
 
   ```yaml
-  - edition: asis-t-2027
+  - edition: jlsaspecialissue-2027
     country:   # ?
     city: 
   ```
 
-- assa-2027: country unknown for "" (no location given)
+- multipolarity-2025: country unknown for "" (no location given)
 
   ```yaml
-  - edition: assa-2027
+  - edition: multipolarity-2025
     country:   # ?
     city: 
   ```
 
-- conll-2027: country unknown for "" (no location given)
+- niccolomachiavelliandspain-2025: country unknown for "" (no location given)
 
   ```yaml
-  - edition: conll-2027
+  - edition: niccolomachiavelliandspain-2025
     country:   # ?
     city: 
   ```
 
-- cpdp-2027: country unknown for "" (no location given)
+- nicolasmaquiaveloyespana-2025: country unknown for "" (no location given)
 
   ```yaml
-  - edition: cpdp-2027
+  - edition: nicolasmaquiaveloyespana-2025
     country:   # ?
     city: 
   ```
 
-- dh-2027: country unknown for "" (no location given)
+- phiaianthologyii-2027: country unknown for "" (no location given)
 
   ```yaml
-  - edition: dh-2027
+  - edition: phiaianthologyii-2027
     country:   # ?
     city: 
   ```
 
-- edulearn-2027: country unknown for "" (no location given)
+- philosophicalcounselor-2027: country unknown for "" (no location given)
 
   ```yaml
-  - edition: edulearn-2027
+  - edition: philosophicalcounselor-2027
     country:   # ?
     city: 
   ```
 
-- eeaesem-2027: country unknown for "" (no location given)
+- postcovid-2027: country unknown for "" (no location given)
 
   ```yaml
-  - edition: eeaesem-2027
+  - edition: postcovid-2027
     country:   # ?
     city: 
   ```
 
-- euram-2027: country unknown for "" (no location given)
+- shift-2026: country unknown for "" (no location given)
 
   ```yaml
-  - edition: euram-2027
+  - edition: shift-2026
     country:   # ?
     city: 
   ```
 
-- fma-2027: country unknown for "" (no location given)
+- transecology-2026: country unknown for "" (no location given)
 
   ```yaml
-  - edition: fma-2027
+  - edition: transecology-2026
     country:   # ?
     city: 
   ```
 
-- iamcr-2027: country unknown for "" (no location given)
+- transgenderecology-2026: country unknown for "" (no location given)
 
   ```yaml
-  - edition: iamcr-2027
+  - edition: transgenderecology-2026
     country:   # ?
     city: 
   ```
 
-- iceri-2027: country unknown for "" (no location given)
+- vibjha-2026: country unknown for "" (no location given)
 
   ```yaml
-  - edition: iceri-2027
+  - edition: vibjha-2026
     country:   # ?
     city: 
   ```
 
-- iconference-2027: country unknown for "" (no location given)
+- womenincircus-2026: country unknown for "University of Sheffield" (no country or known city in the location (homepage domain suggests GB, not used alone))
 
   ```yaml
-  - edition: iconference-2027
-    country:   # ?
-    city: 
+  - edition: womenincircus-2026
+    country:   # GB
+    city: University of Sheffield
   ```
 
-- inted-2027: country unknown for "" (no location given)
+### Event dates dropped (4 new)
+
+- depling-2023: no plausible event dates for 2023 (wikicfp:169901 2023-03-09..2023-09-12 (too_long))
 
   ```yaml
-  - edition: inted-2027
-    country:   # ?
-    city: 
+  - edition: depling-2023
+    start:   # YYYY-MM-DD
+    end: 
   ```
 
-- isa-2027: country unknown for "" (no location given)
+- jlsaspecialissue-2026: no plausible event dates for 2026 (wikicfp:195455 2026-05-21..2026-09-15 (too_long))
 
   ```yaml
-  - edition: isa-2027
-    country:   # ?
-    city: 
+  - edition: jlsaspecialissue-2026
+    start:   # YYYY-MM-DD
+    end: 
   ```
 
-- lsa-2027: country unknown for "" (no location given)
+- niccolomachiavelliandspain-2025: no plausible event dates for 2025 (wikicfp:187871 2025-04-26..2026-12-31 (too_long))
 
   ```yaml
-  - edition: lsa-2027
-    country:   # ?
-    city: 
+  - edition: niccolomachiavelliandspain-2025
+    start:   # YYYY-MM-DD
+    end: 
   ```
 
-- mpsa-2027: country unknown for "" (no location given)
+- nicolasmaquiaveloyespana-2025: no plausible event dates for 2025 (wikicfp:187870 2025-04-26..2026-12-31 (too_long))
 
   ```yaml
-  - edition: mpsa-2027
-    country:   # ?
-    city: 
+  - edition: nicolasmaquiaveloyespana-2025
+    start:   # YYYY-MM-DD
+    end: 
   ```
 
-- nca-2027: country unknown for "" (no location given)
+### Possible duplicate (9 new)
+
+- BPM (official:bpm-2027) and 25th ICBM (wikicfp:204535) share only the name signal
 
   ```yaml
-  - edition: nca-2027
-    country:   # ?
-    city: 
-  ```
-
-- res-2027: country unknown for "" (no location given)
-
-  ```yaml
-  - edition: res-2027
-    country:   # ?
-    city: 
-  ```
-
-- spsp-2027: country unknown for "" (no location given)
-
-  ```yaml
-  - edition: spsp-2027
-    country:   # ?
-    city: 
-  ```
-
-- wfa-2027: country unknown for "" (no location given)
-
-  ```yaml
-  - edition: wfa-2027
-    country:   # ?
-    city: 
-  ```
-
-### Possible duplicate (20 new)
-
-- AITC (official:aitc-2027) and AITC (openreview:AITC/2027/Auto_Track) share only the acronym_year signal
-
-  ```yaml
-  - same: [official:aitc-2027, openreview:AITC/2027/Auto_Track]
+  - same: [official:bpm-2027, wikicfp:204535]
   # or, when they are different events:
-  - different: [official:aitc-2027, openreview:AITC/2027/Auto_Track]
+  - different: [official:bpm-2027, wikicfp:204535]
   ```
 
-- CodeMates (official:codemates-2027) and BeyondFacts (openreview:ACM.org/TheWebConf/2027/Workshop/BeyondFacts) share only the host signal
+- ICDMT (official:icdmt-2027) and 25th ICBM (wikicfp:204535) share only the host signal
 
   ```yaml
-  - same: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/BeyondFacts]
+  - same: [official:icdmt-2027, wikicfp:204535]
   # or, when they are different events:
-  - different: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/BeyondFacts]
+  - different: [official:icdmt-2027, wikicfp:204535]
   ```
 
-- CodeMates (official:codemates-2027) and GMLLM (openreview:ACM.org/TheWebConf/2027/Workshop/GMLLM) share only the host signal
+- ICDMT (official:icdmt-2027) and 25th IGAED (wikicfp:204670) share only the host signal
 
   ```yaml
-  - same: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/GMLLM]
+  - same: [official:icdmt-2027, wikicfp:204670]
   # or, when they are different events:
-  - different: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/GMLLM]
+  - different: [official:icdmt-2027, wikicfp:204670]
   ```
 
-- CodeMates (official:codemates-2027) and GreenWeb (openreview:ACM.org/TheWebConf/2027/Workshop/GreenWeb) share only the host signal
+- ICDMT (official:icdmt-2027) and ICABT (wikicfp:204520) share only the host signal
 
   ```yaml
-  - same: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/GreenWeb]
+  - same: [official:icdmt-2027, wikicfp:204520]
   # or, when they are different events:
-  - different: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/GreenWeb]
+  - different: [official:icdmt-2027, wikicfp:204520]
   ```
 
-- CodeMates (official:codemates-2027) and IDEA (openreview:ACM.org/TheWebConf/2027/Workshop/IDEA) share only the host signal
+- ICERI (official:iceri-2027) and EDULEARN (wikicfp:204524) share only the host signal
 
   ```yaml
-  - same: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/IDEA]
+  - same: [official:iceri-2027, wikicfp:204524]
   # or, when they are different events:
-  - different: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/IDEA]
+  - different: [official:iceri-2027, wikicfp:204524]
   ```
 
-- CodeMates (official:codemates-2027) and TheWebConf (openreview:ACM.org/TheWebConf/2027/Conference_Short_Papers) share only the host signal
+- ICIAR (official:iciar-2027) and ECIE (wikicfp:204071) share only the host signal
 
   ```yaml
-  - same: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Conference_Short_Papers]
+  - same: [official:iciar-2027, wikicfp:204071]
   # or, when they are different events:
-  - different: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Conference_Short_Papers]
+  - different: [official:iciar-2027, wikicfp:204071]
   ```
 
-- CodeMates (official:codemates-2027) and WWW (openreview:ACM.org/TheWebConf/2027/Conference_Long_Papers) share only the host signal
+- INTED (official:inted-2027) and EDULEARN (wikicfp:204524) share only the host signal
 
   ```yaml
-  - same: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Conference_Long_Papers]
+  - same: [official:inted-2027, wikicfp:204524]
   # or, when they are different events:
-  - different: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Conference_Long_Papers]
+  - different: [official:inted-2027, wikicfp:204524]
   ```
 
-- CodeMates (official:codemates-2027) and WebAndTheCity (openreview:ACM.org/TheWebConf/2027/Workshop/WebAndTheCity) share only the host signal
+- ISWC (ccfddl:iswc27) and SNLP (wikicfp:192674) share only the name signal
 
   ```yaml
-  - same: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/WebAndTheCity]
+  - same: [ccfddl:iswc27, wikicfp:192674]
   # or, when they are different events:
-  - different: [official:codemates-2027, openreview:ACM.org/TheWebConf/2027/Workshop/WebAndTheCity]
+  - different: [ccfddl:iswc27, wikicfp:192674]
   ```
 
-- GUC (official:guc-2027) and ICLR (openreview:ICLR.cc/2027/BlogPosts) share only the host signal
+- ISWC (official:iswc-2027) and SNLP (wikicfp:192674) share only the name signal
 
   ```yaml
-  - same: [official:guc-2027, openreview:ICLR.cc/2027/BlogPosts]
+  - same: [official:iswc-2027, wikicfp:192674]
   # or, when they are different events:
-  - different: [official:guc-2027, openreview:ICLR.cc/2027/BlogPosts]
+  - different: [official:iswc-2027, wikicfp:192674]
   ```
 
-- ICCCI (official:iccci-2027) and ICCCI (wikicfp:201551) share only the acronym_year signal
+### Source topic unmapped (141 new)
+
+- Source topic "COMPUTATIONAL THINKING" has no mapping (1 editions)
 
   ```yaml
-  - same: [official:iccci-2027, wikicfp:201551]
-  # or, when they are different events:
-  - different: [official:iccci-2027, wikicfp:201551]
+  # data/taxonomy/source_topic_map.yaml
+  "COMPUTATIONAL THINKING": []
   ```
 
-- ICIP (official:icip-2027) and SIPO (wikicfp:199836) share only the name signal
+- Source topic "DEMOCRACY" has no mapping (1 editions)
 
   ```yaml
-  - same: [official:icip-2027, wikicfp:199836]
-  # or, when they are different events:
-  - different: [official:icip-2027, wikicfp:199836]
+  # data/taxonomy/source_topic_map.yaml
+  "DEMOCRACY": []
   ```
 
-- ICLR (aideadlines:iclr27) and GUC (official:guc-2027) share only the host signal
+- Source topic "LEGISLATION" has no mapping (1 editions)
 
   ```yaml
-  - same: [aideadlines:iclr27, official:guc-2027]
-  # or, when they are different events:
-  - different: [aideadlines:iclr27, official:guc-2027]
+  # data/taxonomy/source_topic_map.yaml
+  "LEGISLATION": []
   ```
 
-- ICLR (ccfddl:iclr27) and GUC (official:guc-2027) share only the host signal
+- Source topic "SOCIAL PSYCHOLOGY" has no mapping (1 editions)
 
   ```yaml
-  - same: [ccfddl:iclr27, official:guc-2027]
-  # or, when they are different events:
-  - different: [ccfddl:iclr27, official:guc-2027]
+  # data/taxonomy/source_topic_map.yaml
+  "SOCIAL PSYCHOLOGY": []
   ```
 
-- ICPR (official:icpr-2027) and ICPRS (wikicfp:191886) share only the name signal
+- Source topic "african economics" has no mapping (1 editions)
 
   ```yaml
-  - same: [official:icpr-2027, wikicfp:191886]
-  # or, when they are different events:
-  - different: [official:icpr-2027, wikicfp:191886]
+  # data/taxonomy/source_topic_map.yaml
+  "african economics": []
   ```
 
-- ICSE (ccfddl:icse27) and ICSECS (official:icsecs-2027) share only the name signal
+- Source topic "african studies" has no mapping (1 editions)
 
   ```yaml
-  - same: [ccfddl:icse27, official:icsecs-2027]
-  # or, when they are different events:
-  - different: [ccfddl:icse27, official:icsecs-2027]
+  # data/taxonomy/source_topic_map.yaml
+  "african studies": []
   ```
 
-- IEEE Humanoids (official:humanoids-2026) and IEEE IROS (openreview:IEEE.org/IROS/2026/Workshop/SRW) share only the host signal
+- Source topic "ageing" has no mapping (1 editions)
 
   ```yaml
-  - same: [official:humanoids-2026, openreview:IEEE.org/IROS/2026/Workshop/SRW]
-  # or, when they are different events:
-  - different: [official:humanoids-2026, openreview:IEEE.org/IROS/2026/Workshop/SRW]
+  # data/taxonomy/source_topic_map.yaml
+  "ageing": []
   ```
 
-- IJCSITCE (official:ijcsitce-2026) and IJE (wikicfp:200354) share only the host signal
+- Source topic "ai agents" has no mapping (1 editions)
 
   ```yaml
-  - same: [official:ijcsitce-2026, wikicfp:200354]
-  # or, when they are different events:
-  - different: [official:ijcsitce-2026, wikicfp:200354]
+  # data/taxonomy/source_topic_map.yaml
+  "ai agents": []
   ```
 
-- IJE (official:ije-2026) and IJCSITCE (wikicfp:191400) share only the host signal
+- Source topic "ai ethics" has no mapping (3 editions)
 
   ```yaml
-  - same: [official:ije-2026, wikicfp:191400]
-  # or, when they are different events:
-  - different: [official:ije-2026, wikicfp:191400]
+  # data/taxonomy/source_topic_map.yaml
+  "ai ethics": []
   ```
 
-- WWW (aideadlines:www27) and CodeMates (official:codemates-2027) share only the host signal
+- Source topic "america" has no mapping (1 editions)
 
   ```yaml
-  - same: [aideadlines:www27, official:codemates-2027]
-  # or, when they are different events:
-  - different: [aideadlines:www27, official:codemates-2027]
+  # data/taxonomy/source_topic_map.yaml
+  "america": []
   ```
 
-- WWW (ccfddl:www27) and CodeMates (official:codemates-2027) share only the host signal
+- Source topic "anthropology" has no mapping (8 editions)
 
   ```yaml
-  - same: [ccfddl:www27, official:codemates-2027]
-  # or, when they are different events:
-  - different: [ccfddl:www27, official:codemates-2027]
+  # data/taxonomy/source_topic_map.yaml
+  "anthropology": []
   ```
 
+- Source topic "anthroponymy" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "anthroponymy": []
+  ```
+
+- Source topic "applied psychology" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "applied psychology": []
+  ```
+
+- Source topic "archaeology" has no mapping (3 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "archaeology": []
+  ```
+
+- Source topic "art history" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "art history": []
+  ```
+
+- Source topic "artificial intelligene" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "artificial intelligene": []
+  ```
+
+- Source topic "arts & humanities" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "arts & humanities": []
+  ```
+
+- Source topic "arts-based research" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "arts-based research": []
+  ```
+
+- Source topic "astrology" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "astrology": []
+  ```
+
+- Source topic "banking" has no mapping (2 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "banking": []
+  ```
+
+- Source topic "behavioral addictions" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "behavioral addictions": []
+  ```
+
+- Source topic "biology" has no mapping (2 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "biology": []
+  ```
+
+- Source topic "biostatistics" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "biostatistics": []
+  ```
+
+- Source topic "business ethics" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "business ethics": []
+  ```
+
+- Source topic "business management" has no mapping (2 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "business management": []
+  ```
+
+- Source topic "business studies" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "business studies": []
+  ```
+
+- Source topic "caribbean studies" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "caribbean studies": []
+  ```
+
+- Source topic "causal inference" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "causal inference": []
+  ```
+
+- Source topic "clinical psychology" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "clinical psychology": []
+  ```
+
+- Source topic "computer technology" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "computer technology": []
+  ```
+
+- Source topic "constitution" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "constitution": []
+  ```
+
+- Source topic "corporate governance" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "corporate governance": []
+  ```
+
+- Source topic "corporate purpose" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "corporate purpose": []
+  ```
+
+- Source topic "creative arts" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "creative arts": []
+  ```
+
+- Source topic "creativity" has no mapping (5 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "creativity": []
+  ```
+
+- Source topic "criticism and theory" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "criticism and theory": []
+  ```
+
+- Source topic "cuture studies" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "cuture studies": []
+  ```
+
+- Source topic "decision support" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "decision support": []
+  ```
+
+- Source topic "development studies" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "development studies": []
+  ```
+
+- Source topic "development" has no mapping (1 editions)
+
+  ```yaml
+  # data/taxonomy/source_topic_map.yaml
+  "development": []
+  ```
+
+### Topics unknown (10 new)
+
+…and 111 more new entries in `data/review/queue.json`.

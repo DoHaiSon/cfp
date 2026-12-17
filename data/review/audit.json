@@ -1,17 +1,17 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-17T06:02:31Z",
+ "data_generated_at": "2026-12-17T06:13:41Z",
  "year": 2026,
- "editions": 2565,
+ "editions": 2740,
  "errors": 0,
  "errors_hidden_or_flagged": 12,
- "warnings": 301,
+ "warnings": 325,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
-  "series": 548,
-  "joins": 4082,
-  "withheld": 579,
+  "series": 557,
+  "joins": 4094,
+  "withheld": 598,
   "not_joined": 109,
   "items": [
    {
@@ -751,6 +751,25 @@
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "ags",
+    "acronym": "AGS",
+    "names": [
+     "The 20th Annual American Graduate School in Paris International Graduate Student Conference 2026"
+    ],
+    "joins": [
+     {
+      "title": "Agents for Games and Simulations",
+      "joined": false,
+      "tables": [
+       "Qualis2012"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
      }
     ]
    },
@@ -4140,6 +4159,25 @@
     ]
    },
    {
+    "series": "coin",
+    "acronym": "COIN",
+    "names": [
+     "Constitutional order in America"
+    ],
+    "joins": [
+     {
+      "title": "Workshop on Coordination Organization Institutions and Norms in Agent Systems",
+      "joined": false,
+      "tables": [
+       "Qualis2012"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     }
+    ]
+   },
+   {
     "series": "colcom",
     "acronym": "COLCOM",
     "names": [
@@ -4922,6 +4960,47 @@
        "ERA2010": "B",
        "ICORE2026": "C",
        "Qualis2012": "B2"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "csedu",
+    "acronym": "CSEDU",
+    "names": [
+     "19th International Conference on Computer Supported Education"
+    ],
+    "joins": [
+     {
+      "title": "Internation Conference on Computer Supported Education",
+      "joined": true,
+      "tables": [
+       "Qualis2012"
+      ],
+      "ranks": {
+       "Qualis2012": "B4"
+      },
+      "match": "exact_acronym",
+      "agreement": "subset",
+      "score": 0.75
+     },
+     {
+      "title": "International Conference on Computer Supported Education",
+      "joined": true,
+      "tables": [
+       "CORE2021",
+       "CORE2023",
+       "ICORE2026",
+       "MSAR2014"
+      ],
+      "ranks": {
+       "CORE2021": "B",
+       "CORE2023": "B",
+       "ICORE2026": "B",
+       "MSAR2014": "2"
       },
       "match": "exact_acronym",
       "agreement": "same",
@@ -5784,6 +5863,25 @@
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "dtm",
+    "acronym": "DTM",
+    "names": [
+     "2026 2nd International Conference on Digital Transformation and Management"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on Design Theory and Methodology (ASME)",
+      "joined": false,
+      "tables": [
+       "ERA2010"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
      }
     ]
    },
@@ -10326,6 +10424,25 @@
     ]
    },
    {
+    "series": "iccem",
+    "acronym": "ICCEM",
+    "names": [
+     "2nd International Conference on Creativity, Entrepreneurship and Management"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on Construction Engineering and Management",
+      "joined": false,
+      "tables": [
+       "ERA2010"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.33
+     }
+    ]
+   },
+   {
     "series": "icci",
     "acronym": "ICCI",
     "names": [
@@ -10904,6 +11021,61 @@
     ]
    },
    {
+    "series": "iceb",
+    "acronym": "ICEB",
+    "names": [
+     "International Conference on Economics & Business"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on e-Business",
+      "joined": true,
+      "tables": [
+       "CORE2008",
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "ERA2010"
+      ],
+      "ranks": {
+       "CORE2008": "C",
+       "CORE2013": "B",
+       "CORE2014": "B",
+       "CORE2017": "B",
+       "CORE2018": "B",
+       "ERA2010": "B"
+      },
+      "match": "exact_acronym",
+      "agreement": "subset",
+      "score": 0.5
+     },
+     {
+      "title": "International Conference on e-Business",
+      "joined": true,
+      "tables": [
+       "Qualis2012"
+      ],
+      "ranks": {
+       "Qualis2012": "B4"
+      },
+      "match": "fuzzy_title",
+      "agreement": "subset",
+      "score": 0.5
+     },
+     {
+      "title": "International Conference on Electronic Business",
+      "joined": false,
+      "tables": [
+       "MSAR2014"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.5
+     }
+    ]
+   },
+   {
     "series": "iceccs",
     "acronym": "ICECCS",
     "names": [
@@ -11340,6 +11512,25 @@
       "match": "withheld",
       "agreement": "different",
       "score": 0.67
+     }
+    ]
+   },
+   {
+    "series": "iciis",
+    "acronym": "ICIIS",
+    "names": [
+     "2027 4th International Conference on Innovation Management and Information Systems"
+    ],
+    "joins": [
+     {
+      "title": "IEEE International Conference on Industrial and Information Systems",
+      "joined": false,
+      "tables": [
+       "ERA2010"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.5
      }
     ]
    },
@@ -12890,6 +13081,25 @@
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "icstm",
+    "acronym": "ICSTM",
+    "names": [
+     "2027 11th International Conference on Sustainable Tourism Management (ICSTM 2027)"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on Systems Thinking in Management",
+      "joined": false,
+      "tables": [
+       "MSAR2014"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.33
      }
     ]
    },
@@ -21185,6 +21395,54 @@
     ]
    },
    {
+    "series": "seaa",
+    "acronym": "SEAA",
+    "names": [
+     "2026 5th International Conference on Science Education and Art Appreciation"
+    ],
+    "joins": [
+     {
+      "title": "Euromicro Conference on Software Engineering and Advanced Applications",
+      "joined": false,
+      "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026",
+       "Qualis2012"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     },
+     {
+      "title": "Software Engineering and Advanced Applications",
+      "joined": false,
+      "tables": [
+       "MSAR2014"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     },
+     {
+      "title": "Software Engineering and Applications",
+      "joined": false,
+      "tables": [
+       "Qualis2012"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     }
+    ]
+   },
+   {
     "series": "seams",
     "acronym": "SEAMS",
     "names": [
@@ -24946,8 +25204,8 @@
   ]
  },
  "merges": {
-  "editions": 18,
-  "records": 26,
+  "editions": 19,
+  "records": 27,
   "items": [
    {
     "edition": "aaclijcnlp-2026",
@@ -25093,6 +25351,20 @@
       "name": "ACM Knowledge Discovery and Data Mining",
       "agreement": "subset",
       "score": 0.57
+     }
+    ]
+   },
+   {
+    "edition": "loyalagents-2027",
+    "acronym": "LoyalAgents",
+    "name": "Who Does Your AI Agent Work For? A Workshop on Loyal Agents",
+    "records": [
+     {
+      "ref": "wikicfp:203987",
+      "acronym": "LoyalAgents@AAAI",
+      "name": "Who Does Your AI Agent Work For? A Workshop on Loyal Agents",
+      "agreement": "same",
+      "score": 1.0
      }
     ]
    },
@@ -25438,8 +25710,8 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 93,
-   "open": 88,
+   "count": 103,
+   "open": 97,
    "items": [
     {
      "id": "act-2027",
@@ -25506,6 +25778,10 @@
      "status": "unknown"
     },
     {
+     "id": "darkness-2027",
+     "status": "unknown"
+    },
+    {
      "id": "dgfs-2027",
      "status": "unknown"
     },
@@ -25542,6 +25818,10 @@
      "status": "unknown"
     },
     {
+     "id": "fightingtothefinish-2025",
+     "status": "unknown"
+    },
+    {
      "id": "forc-2027",
      "status": "unknown"
     },
@@ -25563,6 +25843,10 @@
      "status": "unknown"
     },
     {
+     "id": "iathec-2025",
+     "status": "unknown"
+    },
+    {
      "id": "ic-2027",
      "status": "unknown"
     },
@@ -25576,6 +25860,10 @@
     },
     {
      "id": "icefea-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "icgcc-2025",
      "status": "unknown"
     },
     {
@@ -25627,6 +25915,11 @@
      "status": "unknown"
     },
     {
+     "id": "jci-2026",
+     "hidden": true,
+     "status": "unknown"
+    },
+    {
      "id": "jita-2026",
      "status": "unknown"
     },
@@ -25660,6 +25953,18 @@
      "status": "unknown"
     },
     {
+     "id": "multipolarity-2025",
+     "status": "unknown"
+    },
+    {
+     "id": "niccolomachiavelliandspain-2025",
+     "status": "unknown"
+    },
+    {
+     "id": "nicolasmaquiaveloyespana-2025",
+     "status": "unknown"
+    },
+    {
      "id": "norsk-2026",
      "status": "unknown"
     },
@@ -25673,6 +25978,10 @@
     },
     {
      "id": "protolang-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "pv-2026",
      "status": "unknown"
     },
     {
@@ -25807,6 +26116,10 @@
      "status": "unknown"
     },
     {
+     "id": "womenincircus-2026",
+     "status": "unknown"
+    },
+    {
      "id": "woot-2027",
      "status": "unknown"
     },
@@ -25823,8 +26136,8 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 30,
-   "open": 30,
+   "count": 34,
+   "open": 34,
    "items": [
     {
      "id": "aiih-2027",
@@ -25847,6 +26160,16 @@
      "status": "ambiguous"
     },
     {
+     "id": "ecss-2027",
+     "location": "London",
+     "status": "ambiguous"
+    },
+    {
+     "id": "egen-2027",
+     "location": "London",
+     "status": "ambiguous"
+    },
+    {
      "id": "fc-2026",
      "location": "St. Kitts",
      "status": "unknown"
@@ -25860,6 +26183,11 @@
      "id": "globalsouthai-2026",
      "location": "Sydney, Australia and Paris, France",
      "status": "ambiguous"
+    },
+    {
+     "id": "hepconf-2026",
+     "location": "Melbourne-Australia Online Conference",
+     "status": "unknown"
     },
     {
      "id": "icact-2024",
@@ -25972,6 +26300,11 @@
      "status": "ambiguous"
     },
     {
+     "id": "womenincircus-2026",
+     "location": "University of Sheffield",
+     "status": "unknown"
+    },
+    {
      "id": "xgimpactonitandsystems-2022",
      "location": "IT Professional Magazine",
      "status": "unknown"
@@ -26008,8 +26341,8 @@
   "rank_title_mismatch": {
    "severity": "warning",
    "description": "Ranking row with the series acronym left unjoined because its title names another event",
-   "count": 177,
-   "open": 176,
+   "count": 187,
+   "open": 186,
    "items": [
     {
      "id": "aaai-8120",
@@ -26081,6 +26414,15 @@
       "CORE2008"
      ],
      "score": 0.25
+    },
+    {
+     "id": "ags",
+     "name": "The 20th Annual American Graduate School in Paris International Graduate Student Conference 2026",
+     "title": "Agents for Games and Simulations",
+     "tables": [
+      "Qualis2012"
+     ],
+     "score": 0.0
     },
     {
      "id": "ai",
@@ -26441,6 +26783,15 @@
      "score": 0.33
     },
     {
+     "id": "coin",
+     "name": "Constitutional order in America",
+     "title": "Workshop on Coordination Organization Institutions and Norms in Agent Systems",
+     "tables": [
+      "Qualis2012"
+     ],
+     "score": 0.0
+    },
+    {
      "id": "colcom",
      "name": "IEEE Colombian Conference on Communications and Computing",
      "title": "Collaborative Computing",
@@ -26490,6 +26841,15 @@
      "title": "Distributed Artificial Intelligence",
      "tables": [
       "MSAR2014"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "dtm",
+     "name": "2026 2nd International Conference on Digital Transformation and Management",
+     "title": "International Conference on Design Theory and Methodology (ASME)",
+     "tables": [
+      "ERA2010"
      ],
      "score": 0.0
     },
@@ -26845,6 +27205,15 @@
      "score": 0.0
     },
     {
+     "id": "iccem",
+     "name": "2nd International Conference on Creativity, Entrepreneurship and Management",
+     "title": "International Conference on Construction Engineering and Management",
+     "tables": [
+      "ERA2010"
+     ],
+     "score": 0.33
+    },
+    {
      "id": "icci",
      "name": "The 6th International Conference on Cybernetics and Innovations",
      "title": "IEEE International Conference on Cognitive Informatics",
@@ -26930,6 +27299,15 @@
      "score": 0.0
     },
     {
+     "id": "iceb",
+     "name": "International Conference on Economics & Business",
+     "title": "International Conference on Electronic Business",
+     "tables": [
+      "MSAR2014"
+     ],
+     "score": 0.5
+    },
+    {
      "id": "icece",
      "name": "2026 the 9th International Conference on Electronics and Communication Engineering (ICECE 2026)",
      "title": "International Conference on Engineering and Computer Education",
@@ -26990,6 +27368,15 @@
       "ERA2010"
      ],
      "score": 0.67
+    },
+    {
+     "id": "iciis",
+     "name": "2027 4th International Conference on Innovation Management and Information Systems",
+     "title": "IEEE International Conference on Industrial and Information Systems",
+     "tables": [
+      "ERA2010"
+     ],
+     "score": 0.5
     },
     {
      "id": "icis",
@@ -27161,6 +27548,15 @@
       "MSAR2014"
      ],
      "score": 0.0
+    },
+    {
+     "id": "icstm",
+     "name": "2027 11th International Conference on Sustainable Tourism Management (ICSTM 2027)",
+     "title": "International Conference on Systems Thinking in Management",
+     "tables": [
+      "MSAR2014"
+     ],
+     "score": 0.33
     },
     {
      "id": "icwsm",
@@ -27744,6 +28140,42 @@
      "id": "sea",
      "name": "2027 IEEE International Conference on Smart Engineering and Advanced Technologies",
      "title": "Symposium on Experimental Algorithms",
+     "tables": [
+      "Qualis2012"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "seaa",
+     "name": "2026 5th International Conference on Science Education and Art Appreciation",
+     "title": "Euromicro Conference on Software Engineering and Advanced Applications",
+     "tables": [
+      "CORE2013",
+      "CORE2014",
+      "CORE2017",
+      "CORE2018",
+      "CORE2020",
+      "CORE2021",
+      "CORE2023",
+      "ERA2010",
+      "ICORE2026",
+      "Qualis2012"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "seaa",
+     "name": "2026 5th International Conference on Science Education and Art Appreciation",
+     "title": "Software Engineering and Advanced Applications",
+     "tables": [
+      "MSAR2014"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "seaa",
+     "name": "2026 5th International Conference on Science Education and Art Appreciation",
+     "title": "Software Engineering and Applications",
      "tables": [
       "Qualis2012"
      ],

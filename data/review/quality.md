@@ -1,20 +1,20 @@
-# Data quality (2026-12-17T06:02:31Z)
+# Data quality (2026-12-17T06:13:41Z)
 
 | Metric | Value | Warning when |
 |---|---|---|
-| Editions with a resolved country | 94.0% | under 90% |
-| Editions with at least one topic | 96.4% | under 80% |
-| Editions joined to a ranking (series listed in ICORE only) | 96.1% | under 95% |
-| New possible duplicates | 20 | over 20 |
+| Editions with a resolved country | 93.5% | under 90% |
+| Editions with at least one topic | 96.2% | under 80% |
+| Editions joined to a ranking (series listed in ICORE only) | 96.0% | under 95% |
+| New possible duplicates | 9 | over 20 |
 
 | Count | Value |
 |---|---|
-| Raw records read | 6606 |
-| Distinct source records | 3737 |
-| Editions published | 2565 |
-| Editions with flags | 84 |
+| Raw records read | 7587 |
+| Distinct source records | 3940 |
+| Editions published | 2740 |
+| Editions with flags | 96 |
 | Records not parsed (in queue) | 1 |
-| Review queue entries | 889 |
-| New review entries | 52 |
+| Review queue entries | 1079 |
+| New review entries | 191 |
 | City table | geonames |
 | Ranking tables loaded | CORE2008, CORE2013, CORE2014, CORE2017, CORE2018, CORE2020, CORE2021, CORE2023, ERA2010, ICORE2026, MSAR2014, Qualis2012 |
