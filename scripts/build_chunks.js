@@ -146,7 +146,7 @@ export function buildChunks(dataDir, filters, sources) {
     rankings: compactRankings(rankings),
     facets: {
       topics: counts(filters.topicsOf),
-      countries: counts(filters.countryKey),
+      countries: counts(filters.countryKeys),
       ranks,
     },
     months: sortedObject(byMonth),

@@ -110,6 +110,30 @@ test("a click on a conference opens it too", async ({ page }) => {
   await expect(page).toHaveURL(/edition=neurips-2027/);
 });
 
+test("a conference held in several places shows every venue", async ({ page }) => {
+  await openSite(page, `date=${SAMPLE_MONTH}`);
+  // The sample NeurIPS has a satellite site in Nairobi.
+  await searchField(page).fill("nairobi");
+  const row = conferenceRows(page).first();
+  await expect(row).toContainText("NeurIPS");
+  await expect(row.locator(".sr-place")).toHaveText("Hà Nội, Vietnam +1");
+  await row.click();
+  const venues = page.locator("#detail .venue-list .venue");
+  await expect(venues).toHaveCount(2);
+  await expect(venues.nth(0)).toContainText("Hà Nội, Vietnam");
+  await expect(venues.nth(0)).toContainText("Main");
+  await expect(venues.nth(1)).toContainText("Nairobi, Kenya");
+  await expect(venues.nth(1)).toContainText("Satellite");
+});
+
+test("the country list has the country of every venue", async ({ page }) => {
+  await openSite(page, `date=${SAMPLE_MONTH}`);
+  await filterButton(page).click();
+  const dialog = page.getByRole("dialog", { name: "Filters" });
+  await dialog.getByRole("combobox", { name: "Type to search country" }).fill("keny");
+  await expect(dialog.getByRole("listbox", { name: "Country" }).getByRole("option", { name: /Kenya/ })).toBeVisible();
+});
+
 test("a search with no match says so", async ({ page }) => {
   await openSite(page);
   await searchField(page).fill("zzqxv");

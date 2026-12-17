@@ -18,7 +18,9 @@ within 6 days.
    not a submission system or aggregator (EDAS, EasyChair, OpenReview,
    WikiCFP, CMT, Softconf, ConfTool, Linklings, ...) and that miss a main
    submission deadline, start/end, a resolved country, or have only
-   tentative or time-assumed deadlines. Editions without a submission
+   tentative or time-assumed deadlines, or that other sources list in
+   several places (`venues`) while no official page has been read for them
+   yet. Editions without a submission
    deadline come first, then by start date.
 2. **Series held in Vietnam**, listed in
    `pipeline/adapters/config/vietnam_series.yaml`. For each series the page of
@@ -128,6 +130,12 @@ two links of the same host whose text or address says "important dates",
   <place>" about the event. The place must end with a country name known to
   the taxonomy. A long address keeps its last two parts in `location`, the
   full text goes to `extra.venue`.
+- **Sites** (`venues`), for an edition held in several places: a sentence
+  about the event "... will be held in Sydney, Atlanta, and Paris" (cities,
+  each with an optional country), with the role ("Main", "Satellite",
+  "Hub") and dates on or just after each city's own line, or, without such a
+  sentence, two or more lines that each give a place and a role in brackets,
+  one of them not the main one. A meeting room list is not read as sites.
 
 ## Raw record
 
@@ -139,6 +147,7 @@ two links of the same host whose text or address says "important dates",
 | `homepage` | the homepage read |
 | `milestones` | `{type, label, track: main, at, timezone, previous}` |
 | `when`, `location` | as written on the page |
+| `venues` | sites of an edition held in several places, `{location, role, when}`, only when the page lists two or more |
 | `country` | `Vietnam` for series records only |
 | `topics` | series topic labels (Vietnam records) |
 | `extra` | `edition_id` or `series`, `series_kind`, `organiser`, `venue`, `pages_read`, `found` |

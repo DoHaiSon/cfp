@@ -57,6 +57,7 @@
   "detail.no_info": "No information yet",
   "detail.kind": "Kind",
   "detail.place": "Place",
+  "detail.places": "Places",
   "detail.dates": "Dates",
   "detail.homepage": "Homepage",
   "detail.publisher": "Publisher",
@@ -158,5 +159,8 @@
   "detail.rank_earlier": "Earlier years {history}",
   "detail.rank_aria": "{family}: {rank} in {table}",
   "detail.field_rating": "Field rating {rating}",
-  "detail.show_in_calendar": "Show {day} in the calendar"
+  "detail.show_in_calendar": "Show {day} in the calendar",
+  "venue.main": "Main",
+  "venue.satellite": "Satellite",
+  "venue.hub": "Hub"
 }

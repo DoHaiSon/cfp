@@ -34,6 +34,7 @@ normalizer reads only these fields, so a new source needs only a new adapter.
 | `parent` | | Host event of a workshop, as text (`ICASSP 2027`) |
 | `location` | | Place as written (`Toronto, ON, Canada`, `Istambul`, `unknown`, `Online`) |
 | `city`, `country` | | Only when the source has separate fields |
+| `venues` | | Sites of an edition held in several places, each `{location, role, when}`, in the order the source lists them (only the official pages give it for now) |
 | `start`, `end` | | Event dates when the source gives them as dates |
 | `when` | | Event dates as text (`June 10-13, 2026`) when the source gives only text |
 | `homepage` | | Event homepage, not the submission system |
@@ -106,6 +107,13 @@ plan section 3.1: `series_id`, `name`, `kind`, `parent_id`, `country`,
   are plain values here and full `{value, status, method}` objects in the
   detail file.
 - `country.value` is an ISO 3166-1 alpha-2 code or `ONLINE`.
+- `venues` is present only for an edition held in two or more places (NeurIPS
+  2026 in Sydney, Atlanta and Paris). Each item is `{city, country, start,
+  end, role}`: `country` an alpha-2 code or `null`, `start`/`end` the days
+  of that site when a source gives them, `role` one of `main`, `satellite`,
+  `hub`, `primary` when a source says it. The main venue comes first, and
+  `city` and `country` of the edition are those of the first venue. Built by
+  `pipeline/normalize/venues.py` (see Decisions).
 - `rank_latest` is `{source, rank, match}`: the rank of the series in the
   newest ranking table that gives a verdict on it, and `source` names that
   table. The tables marked `latest: true` in
@@ -302,6 +310,17 @@ YAML lists in `data/overrides/*.yaml`, applied before every automatic rule:
   `zone_assumed: true`.
 - A hybrid event with a physical place keeps that country. A purely online
   event gets `ONLINE`.
+- An edition held in several places gets `venues`. The list comes from the
+  first record in display order (official pages first) that names two or
+  more places: a `venues` field, else its place text or `extra.venue` split
+  at `;` or `|`, or at "and", "&" or "/" when every part ends with a country
+  (so "Trinidad and Tobago" and "Paris, France and Online" stay one place).
+  Every place must read as a city, or the record's list is dropped and the
+  next record's is tried, so a street address or a hotel name never becomes
+  a venue. Other records add the role, the days ("December 8-10 (Sydney),
+  December 9-11 (Atlanta and Paris)") or the country of the same city. When
+  the edition country is not resolved, it takes the main venue's, with
+  method `venues`. The site shows the edition under every venue country.
 - A city found in several countries stays `ambiguous` unless the homepage
   domain points to one of them. The domain alone never decides.
 - Two editions that share only a start date are not reported as possible

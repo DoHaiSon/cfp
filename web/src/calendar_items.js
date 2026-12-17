@@ -6,12 +6,40 @@
 
 import { formatOriginal } from "./timefmt.js";
 import { nextDay } from "./events.js";
-import { milestoneType, milestonesOf, shortName, valueOf } from "./model.js";
+import { milestoneType, milestonesOf, shortName, valueOf, venuesOf } from "./model.js";
 
 export const DEADLINE_MINUTES = 30;
 
 /**
+ * One place as ``City, Country``.
+ *
+ * Parameters
+ * ----------
+ * city
+ *     City name, or nothing.
+ * country
+ *     Country code, ``ONLINE`` or nothing.
+ * countryName
+ *     Function from a country code to its name.
+ *
+ * Returns
+ * -------
+ * The text, empty when both are missing.
+ */
+export function cityCountry(city, country, countryName = (code) => code) {
+  const parts = [];
+  if (city) parts.push(city);
+  if (country === "ONLINE") parts.push("Online");
+  else if (country) parts.push(countryName(country));
+  return parts.join(", ");
+}
+
+/**
  * Place of an edition as one line.
+ *
+ * An edition held in more than one place shows its main venue and the
+ * number of the others, as in ``Sydney, Australia +2``, or with ``all``
+ * every venue, joined by `` · ``.
  *
  * Parameters
  * ----------
@@ -19,18 +47,20 @@ export const DEADLINE_MINUTES = 30;
  *     Edition summary or detail.
  * countryName
  *     Function from a country code to its name.
+ * all
+ *     True to name every venue.
  *
  * Returns
  * -------
  * Text such as ``Toronto, Canada``, or an empty string.
  */
-export function placeText(edition, countryName = (code) => code) {
-  const country = valueOf(edition.country);
-  const parts = [];
-  if (edition.city) parts.push(edition.city);
-  if (country === "ONLINE") parts.push("Online");
-  else if (country) parts.push(countryName(country));
-  return parts.join(", ");
+export function placeText(edition, countryName = (code) => code, all = false) {
+  const venues = venuesOf(edition);
+  if (venues.length) {
+    const names = venues.map((venue) => cityCountry(venue.city, venue.country, countryName));
+    return all ? names.join(" · ") : `${names[0]} +${venues.length - 1}`;
+  }
+  return cityCountry(edition.city, valueOf(edition.country), countryName);
 }
 
 /**
@@ -61,7 +91,7 @@ export function calendarItems(edition, milestones, options = {}) {
   const labels = options.labels || {};
   const siteUrl = options.siteUrl || "";
   const link = siteUrl ? `${siteUrl.replace(/#.*$/, "")}#edition=${encodeURIComponent(edition.id)}` : "";
-  const location = placeText(edition, options.countryName);
+  const location = placeText(edition, options.countryName, true);
   const items = [];
   for (const milestone of milestones) {
     const type = milestone.type === "conference" ? "conference" : milestoneType(milestone.type);

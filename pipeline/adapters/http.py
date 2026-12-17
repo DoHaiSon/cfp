@@ -430,6 +430,10 @@ def snapshot_check(records, path, min_share=0.5):
     return None
 
 
+# Raw fields left out of a record that has no value for them.
+OPTIONAL_FIELDS = ("venues",)
+
+
 def raw_record(source, source_id, fetched_at, **fields):
     """A ``cfp.raw/1`` record with every field of the data model present.
 
@@ -459,6 +463,11 @@ def raw_record(source, source_id, fetched_at, **fields):
     for key, value in fields.items():
         if key in record:
             record[key] = value
+        elif key in OPTIONAL_FIELDS:
+            # Written only when the source gives it, so records of sources
+            # that never do stay as they were.
+            if value not in (None, [], ""):
+                record[key] = value
         else:
             record["extra"][key] = value
     return record

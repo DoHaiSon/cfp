@@ -155,6 +155,13 @@ VENUE_RE = re.compile(
     r"^\W*(?:conference\s+)?(?:venue|location|place|địa\s+điểm(?:\s+tổ\s+chức)?)s?\b\s*[:：]?\s*(?P<rest>.*)$",
     re.I,
 )
+# "This year NeurIPS will be held in Sydney, Atlanta, and Paris.": the list
+# after "held in" names the sites of an edition held in several places.
+HELD_LIST_RE = re.compile(
+    r"\b(?:will\s+be\s+held|is\s+held|be\s+held|will\s+take\s+place|takes\s+place|take\s+place)\b[^.;!?]*?"
+    r"\b(?:in|at)\s+(?P<list>[^.;!?]+)", re.I)
+SITE_ROLE_RE = re.compile(r"\(\s*(?P<role>main|satellite|hub|primary)(?:\s+(?:site|venue|location|event))?\s*\)", re.I)
+SITE_NAME_RE = re.compile(r"^[A-Z][\w.'’-]*(?:\s+[A-Z][\w.'’-]*){0,3}$")
 HELD_RE = re.compile(
     r"\b(?:will\s+be\s+held|is\s+held|be\s+held|will\s+take\s+place|takes\s+place|take\s+place|will\s+be\s+organi[sz]ed"
     r"|is\s+organi[sz]ed|được\s+tổ\s+chức|diễn\s+ra)\b[^.;]*?\b(?:in|at|tại)\s+(?P<place>[^.;!?]+)",
@@ -907,7 +914,7 @@ def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
     parsed = page_text(html_text)
     lines = parsed.lines
     result = {"milestones": [], "when": None, "location": None, "venue": None, "found": [], "links": parsed.links,
-              "text": "\n".join(line["text"] for line in lines), "title": parsed.title.strip()}
+              "text": "\n".join(line["text"] for line in lines), "title": parsed.title.strip(), "venues": []}
     deadline_years = (-1, 0) if year else None
     by_type = {}
     when_labelled = []
@@ -1091,7 +1098,117 @@ def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
         result["location"] = ", ".join(kept)
         result["venue"] = place
         result["found"].append(how)
+    # 6. Sites of an edition held in several places.
+    result["venues"] = extract_sites(lines, year, countries, acronym)
+    if result["venues"]:
+        result["found"].append("venues")
     return result
+
+
+def site_list(text, countries):
+    """Places listed after "held in" when there are two or more.
+
+    ``Sydney, Atlanta, and Paris`` gives three names; ``Sydney, Australia and
+    Atlanta, USA`` gives two places with their countries.
+    """
+    text = re.split(r"\s+(?:from|on|between|during|this|next|(?:in|at)\s+(?:19|20)\d\d)\b|\s*\(", text, maxsplit=1)[0]
+    items = [item.strip(" .") for item in re.split(r",\s*(?:and\s+|&\s*)?|\s+(?:and|&)\s+", text) if item.strip(" .")]
+    places = []
+    for item in items:
+        if places and fold(item) in countries and "," not in places[-1]:
+            places[-1] = f"{places[-1]}, {item}"
+        elif SITE_NAME_RE.match(item) and fold(item) not in countries:
+            places.append(item)
+        else:
+            return []
+    return places if len(places) > 1 else []
+
+
+def extract_sites(lines, year, countries, acronym=None):
+    """Sites of an edition held in several places, as the page lists them.
+
+    Two layouts are read. A sentence "... will be held in Sydney, Atlanta, and
+    Paris" lists the sites; each site's own entry ("Sydney", "(Main)", "Dec 6
+    - 12", on one line or the next two) gives its role and dates. Without
+    the sentence, two or more such entries with a role in brackets, one of
+    them not the main site, make the list.
+
+    Parameters
+    ----------
+    lines
+        Lines of :func:`page_text`.
+    year
+        Edition year, added to dates written without one.
+    countries
+        Folded country names.
+    acronym
+        Edition acronym. The "held in" sentence must name it or say that it
+        is about the conference, so the rooms of a session are not read.
+
+    Returns
+    -------
+    A list of ``{location, role, when}``, empty when the page names fewer
+    than two sites.
+    """
+    texts = [line["text"].strip() for line in lines]
+    names = []
+    for text in texts:
+        if len(text) > 300:
+            continue
+        match = HELD_LIST_RE.search(text)
+        about = r"\b(?:conference|symposium|workshop|congress|meeting|this\s+year)\b"
+        if acronym:
+            about += r"|" + re.escape(str(acronym))
+        if match and re.search(about, text[:match.start("list")], re.I):
+            names = site_list(match.group("list"), countries)
+            if names:
+                break
+
+    def entry(index):
+        """Role and dates next to a site line."""
+        window = " ".join(texts[index:index + 3])
+        role = SITE_ROLE_RE.search(window)
+        when = WHEN_RE.search(window) or DATE_RE.search(window)
+        when_text = None
+        if when:
+            when_text = when.group(0)
+        else:
+            short = re.search(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}"
+                              r"(?:\s*[-–—]\s*\d{1,2})?\b", window, re.I)
+            when_text = short.group(0) if short else None
+        if when_text and year and not re.search(r"\b(?:19|20)\d\d\b", when_text):
+            when_text = f"{when_text}, {year}"
+        return (role.group("role").lower() if role else None), when_text
+
+    def site_line(name):
+        for index, text in enumerate(texts):
+            role = SITE_ROLE_RE.search(text)
+            head = (text[:role.start()] if role else text).strip(" -–—:|")
+            if fold(head.split(",")[0]) == fold(name.split(",")[0]) and len(text) <= 80:
+                return index
+        return None
+
+    sites = []
+    if names:
+        for name in names:
+            index = site_line(name)
+            role, when = entry(index) if index is not None else (None, None)
+            sites.append({"location": name, "role": role, "when": when})
+        return sites
+    for index, text in enumerate(texts):
+        role = SITE_ROLE_RE.search(text)
+        head = (text[:role.start()] if role else text).strip(" -–—:|")
+        if not role and index + 1 < len(texts) and SITE_ROLE_RE.fullmatch(texts[index + 1]):
+            role = SITE_ROLE_RE.search(texts[index + 1])
+        if not role or not SITE_NAME_RE.match(head) or fold(head) in countries:
+            continue
+        if any(fold(site["location"]) == fold(head) for site in sites):
+            continue
+        _, when = entry(index)
+        sites.append({"location": head, "role": role.group("role").lower(), "when": when})
+    if len(sites) > 1 and any(site["role"] != "main" for site in sites):
+        return sites
+    return []
 
 
 def same_site(left, right):
@@ -1315,12 +1432,13 @@ def read_site(client, url, acronym, year, name, countries, budget):
     response = client.get(url)
     pages = [{"url": url, "status": response.status}]
     result = {"status": response.status, "pages": pages, "source_url": url, "milestones": [], "when": None,
-              "location": None, "venue": None, "found": [], "text": "", "dropped": [], "review_rounds": []}
+              "location": None, "venue": None, "found": [], "text": "", "dropped": [], "review_rounds": [],
+              "venues": []}
     if not response.ok:
         return result
     first = extract_page(response.text, acronym, year, name, countries)
     result.update({key: first[key] for key in ("milestones", "when", "location", "venue", "text", "dropped",
-                                               "review_rounds")})
+                                               "review_rounds", "venues")})
     result["links"] = first["links"]
     result["found"] = list(first["found"])
     if not first["milestones"]:
@@ -1340,6 +1458,9 @@ def read_site(client, url, acronym, year, name, countries, budget):
                 result["found"] += [item for item in more["found"] if item in ("important_dates", "labelled_dates")]
             if not result["location"] and more["location"]:
                 result["venue"] = more["venue"]
+            if not result["venues"] and more["venues"]:
+                result["venues"] = more["venues"]
+                result["found"].append("venues")
             for key in ("when", "location"):
                 if not result[key] and more[key]:
                     result[key] = more[key]
@@ -1372,7 +1493,9 @@ def missing_parts(edition):
 
     Returns
     -------
-    A list among ``submission``, ``dates``, ``country`` and ``confirmed``.
+    A list among ``submission``, ``dates``, ``country``, ``confirmed`` and
+    ``venues`` (sites listed by other sources, not yet read from the
+    conference's own page).
     """
     milestones = edition.get("milestones") or []
     main = [item for item in milestones if (item.get("track") or "main") == "main"]
@@ -1386,6 +1509,11 @@ def missing_parts(edition):
         missing.append("country")
     if main and all(item.get("status") == "tentative" or item.get("time_assumed") for item in main):
         missing.append("confirmed")
+    # Sites that only the curated lists give are read again from the
+    # conference's own page, which says which one is the main venue.
+    if len(edition.get("venues") or []) > 1 and not any(
+            str(source.get("source")) == SOURCE for source in edition.get("sources") or []):
+        missing.append("venues")
     return missing
 
 
@@ -1609,7 +1737,7 @@ def edition_record(edition, result, fetched_at):
         SOURCE, edition["id"], fetched_at,
         source_url=result["source_url"], acronym=edition.get("acronym"), year=edition.get("year"),
         name=edition.get("name"), location=result["location"], when=result["when"],
-        homepage=edition.get("homepage"), milestones=result["milestones"],
+        homepage=edition.get("homepage"), milestones=result["milestones"], venues=result.get("venues") or None,
         extra={"edition_id": edition["id"], "venue": result.get("venue"), "pages_read": result["pages"],
                "found": result["found"], **dropped_extra(result)},
     )
@@ -1805,7 +1933,7 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
         lines = [f"{edition['id']}: {edition['homepage']} -> HTTP {statuses}; missing {', '.join(missing)}; "
                  f"found {', '.join(result['found']) or 'nothing'}"]
         record = None
-        if result["milestones"] or result["when"] or result["location"]:
+        if result["milestones"] or result["when"] or result["location"] or result.get("venues"):
             record = edition_record(edition, result, fetched_at)
         return record, visit, lines
 

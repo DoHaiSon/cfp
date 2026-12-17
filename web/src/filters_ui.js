@@ -9,7 +9,7 @@
  */
 import { FILTER_CHIPS, activeChips, chipSummary, clearAll, clearChip } from "./filter_chips.js";
 import {
-  ONLINE, UNKNOWN, UNRANKED, countValues, countryKey, defaultFilters, foldText, rankValues, topicsOf,
+  ONLINE, UNKNOWN, UNRANKED, countValues, countryKeys, defaultFilters, foldText, rankValues, topicsOf,
 } from "./filters.js";
 import { countryName, t } from "./i18n.js";
 import { isPhone } from "./screen.js";
@@ -490,7 +490,7 @@ export function createFilters(parts, data, onChange) {
   // Country
   {
     const section = part(t("filter.country"));
-    const list = comboBox(t("filter.country"), optionsFrom(facetCounts("countries", countryKey), (value) => (value === ONLINE ? t("filter.online") : countryName(value))),
+    const list = comboBox(t("filter.country"), optionsFrom(facetCounts("countries", countryKeys), (value) => (value === ONLINE ? t("filter.online") : countryName(value))),
       (values) => update({ countries: values }));
     section.element.append(list.element);
     body.append(section.element);

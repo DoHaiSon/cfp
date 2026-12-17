@@ -3,7 +3,7 @@
  * rankings and the buttons to add dates to a calendar. It shows the summary
  * at once and fills in the full record when it has loaded.
  */
-import { calendarItems } from "./calendar_items.js";
+import { calendarItems, cityCountry } from "./calendar_items.js";
 import { subscribeLinks } from "./calendar_links.js";
 import { loadEdition, loadedEdition } from "./data.js";
 import { countryKey, isRatingFamily, rankIn } from "./filters.js";
@@ -11,7 +11,7 @@ import { buildIcs } from "./ics.js";
 import { isSafeSeriesId } from "./series_ics.js";
 import { countryName, t, typeLabels } from "./i18n.js";
 import { familyOf, groupRanks, runsText } from "./rank_groups.js";
-import { extraLabel, isWorkshop, milestoneType, milestonesOf, shortName, sourceName, statusOf, valueOf } from "./model.js";
+import { extraLabel, isWorkshop, milestoneType, milestonesOf, shortName, sourceName, statusOf, valueOf, venuesOf } from "./model.js";
 import { localDay } from "./events.js";
 import { countdown, formatLocal, formatOriginal, formatRange, formatDay } from "./timefmt.js";
 
@@ -453,7 +453,20 @@ export function createDetail(panel, context) {
     const status = statusOf(edition.country);
     let placeText = place || t("detail.unknown_country");
     if (place && status === "ambiguous") placeText += ` (${t("detail.ambiguous_country").toLowerCase()})`;
-    fact(t("detail.place"), placeText);
+    const venues = venuesOf(edition);
+    if (venues.length) {
+      // One line for each venue: the place, then its role and own days.
+      const list = make("ul", "venue-list");
+      for (const venue of venues) {
+        const item = make("li", "venue");
+        item.append(make("span", "venue-place", cityCountry(venue.city, venue.country, countryName)));
+        const role = venue.role === "primary" ? "main" : venue.role;
+        const notes = [role ? t(`venue.${role}`) : null, venue.start ? formatRange(venue.start, venue.end) : null].filter(Boolean);
+        if (notes.length) item.append(make("span", "venue-note", notes.join(" · ")));
+        list.append(item);
+      }
+      fact(t(venues.length > 1 ? "detail.places" : "detail.place"), list);
+    } else fact(t("detail.place"), placeText);
     if (edition.homepage) fact(t("detail.homepage"), link(edition.homepage, edition.homepage.replace(/^https?:\/\//, "").replace(/\/$/, "")));
     fact(t("detail.publisher"), valueOf(edition.publisher));
     const topics = valueOf(edition.topics);

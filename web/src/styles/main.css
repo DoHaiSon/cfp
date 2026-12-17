@@ -1240,6 +1240,9 @@ input.switch:checked::before { transform: translateX(18px); }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.venue-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.venue { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.venue-note { color: var(--muted); font-size: 12.5px; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .tag {
   padding: 2px 9px;

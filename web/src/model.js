@@ -33,6 +33,24 @@ export function valueOf(field) {
 }
 
 /**
+ * Venues of an edition held in more than one place.
+ *
+ * Parameters
+ * ----------
+ * edition
+ *     Edition summary or detail.
+ *
+ * Returns
+ * -------
+ * The list of ``{city, country, start, end, role}``, main venue first, or
+ * an empty list when the edition has one place.
+ */
+export function venuesOf(edition) {
+  const list = edition && Array.isArray(edition.venues) ? edition.venues.filter((venue) => venue && venue.city) : [];
+  return list.length >= 2 ? list : [];
+}
+
+/**
  * Status of a normalized field.
  *
  * Parameters

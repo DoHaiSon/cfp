@@ -123,7 +123,7 @@ describe("split files and the store", () => {
   it("counts the filter values over every edition", () => {
     const manifest = json(join(dir, "split", "manifest.json"));
     expect(new Map(manifest.facets.topics)).toEqual(filters.countValues(editions, filters.topicsOf));
-    expect(new Map(manifest.facets.countries)).toEqual(filters.countValues(editions, filters.countryKey));
+    expect(new Map(manifest.facets.countries)).toEqual(filters.countValues(editions, filters.countryKeys));
     for (const rank of rankSources(rankings)) {
       if (filters.isRatingFamily(rank.family)) {
         expect(manifest.facets.ranks[rank.id]).toBeUndefined();

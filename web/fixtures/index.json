@@ -2193,6 +2193,20 @@
      "security"
     ]
    },
+   "venues": [
+    {
+     "city": "Hà Nội",
+     "country": "VN",
+     "end": "2027-01-28",
+     "role": "main",
+     "start": "2027-01-28"
+    },
+    {
+     "city": "Nairobi",
+     "country": "KE",
+     "role": "satellite"
+    }
+   ],
    "year": 2027
   },
   {
