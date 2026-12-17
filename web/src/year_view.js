@@ -309,7 +309,9 @@ export function createYearView(container, options) {
     // Above the part in sight, or taller than it: show its top.
     if (box.top - delta < top) delta = box.top - top;
     if (Math.abs(delta) < 1) return;
-    scroller.scrollBy({ top: delta, behavior: reducedMotion() ? "auto" : "smooth" });
+    // To a place, not by a distance: asked again while a smooth scroll
+    // runs, WebKit would add the distance to where that scroll ends.
+    scroller.scrollTo({ top: scroller.scrollTop + delta, behavior: reducedMotion() ? "auto" : "smooth" });
   }
 
   return { render, focus, cell, side, reveal };

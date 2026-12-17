@@ -92,9 +92,14 @@ export async function pressTodayInYear(page, today) {
   await page.locator("#nav-today").click();
   await expect(page.locator("#range-title")).toHaveText(today.slice(0, 4));
   await expect(page.locator(`#year-view td[data-day="${today}"]`)).toHaveAttribute("aria-current", "date");
-  // The whole read is compared, so a failure shows where the month was.
-  await expect.poll(() => monthInSight(page, today), { timeout: 5000 })
-    .toMatchObject({ whole: true, sliding: false });
+  let read = null;
+  await expect.poll(async () => {
+    read = await monthInSight(page, today);
+    return read.whole && !read.sliding;
+  }, { timeout: 5000 }).toBe(true).catch((error) => {
+    // Where the month was, to tell a scroll too short from none.
+    throw new Error(`${error.message}\nLast read: ${JSON.stringify(read)}`);
+  });
   // A scroll that is still easing has come to rest.
   await page.waitForTimeout(400);
   const last = await monthInSight(page, today);
