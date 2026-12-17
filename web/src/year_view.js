@@ -238,10 +238,16 @@ export function createYearView(container, options) {
     return sides.get(step);
   }
 
+  /**
+   * Draw the pages beside ahead, one at a time, each once the browser is
+   * idle, so no one task holds up the frames for long.
+   */
   function prepareSides() {
     if (!last || !container.getClientRects().length) return;
-    side("prev");
     side("next");
+    whenIdle(() => {
+      if (last && container.getClientRects().length) side("prev");
+    });
   }
 
   function focus(day) {

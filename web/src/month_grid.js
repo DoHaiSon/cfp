@@ -240,10 +240,16 @@ export function createMonthGrid(container, options) {
     return page;
   }
 
+  /**
+   * Draw the pages beside ahead, one at a time, each once the browser is
+   * idle, so no one task holds up the frames for long.
+   */
   function prepareSides() {
     if (!state || !table.getClientRects().length) return;
-    side("prev");
     side("next");
+    whenIdle(() => {
+      if (state && table.getClientRects().length) side("prev");
+    });
   }
 
   function focus(day) {

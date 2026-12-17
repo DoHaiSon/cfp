@@ -15,6 +15,11 @@
 export const TAIL = 0.3;
 /** Time after the slide that still counts as its finish, in ms. */
 export const SETTLE_MS = 300;
+/**
+ * Time after the slide up to which the gaps are listed apart, in ms, to
+ * show where work that waits for the page to rest has gone.
+ */
+export const LATER_MS = 1000;
 
 /**
  * Install the probe. Call it before ``page.goto``.
@@ -144,11 +149,12 @@ export function gapsIn(stamps, from, to) {
  * Returns
  * -------
  * ``null`` with no slide, else ``{ duration, tail, settle, changes,
- * hiddenChanges, gaps, offScreen }``: the length of the slide in ms, the frames
+ * hiddenChanges, gaps, later, offScreen }``: the length of the slide in ms, the frames
  * of its last 30 % and of the 300 ms after it as from ``framesIn``, the
  * changes to the grid shown and to the day list under it from the start
  * of the tail to the end of the settle, those to a hidden view, the gaps
- * of more than two frames in that time, as "start ms+length", and the
+ * of more than two frames in that time, as "start ms+length", the same
+ * from then to 1 s after the slide (``later``), and the
  * months of a year on the screen at the end that the browser may skip
  * drawing (with no ``cfp-on``).
  */
@@ -184,6 +190,7 @@ export async function readFinish(page) {
     hiddenChanges: during.length - changes.length,
     changed: [...new Set(changes.map((change) => `${Math.round(change.time - raw.start)}ms ${change.what}`))].slice(0, 6),
     gaps: gapsIn(raw.stamps, tailFrom, end + SETTLE_MS).map(({ at, ms }) => `${Math.round(at - raw.start)}ms+${ms}`),
+    later: gapsIn(raw.stamps, end + SETTLE_MS, end + LATER_MS).map(({ at, ms }) => `${Math.round(at - raw.start)}ms+${ms}`),
     offScreen: raw.offScreen,
   };
 }
