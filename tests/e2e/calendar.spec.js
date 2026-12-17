@@ -76,6 +76,18 @@ test.describe("detail panel", () => {
     expect(file.suggestedFilename()).toBe("icassp-2027.ics");
   });
 
+  test("the details have no Copy link or Open homepage and list sources as tiles", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}&edition=icassp-2027`);
+    const detail = page.locator("#detail");
+    await expect(detail.locator(".add-choice")).toHaveCount(4);
+    await expect(detail.getByRole("button", { name: "Copy link" })).toHaveCount(0);
+    await expect(detail.getByText("Open homepage")).toHaveCount(0);
+    const tiles = detail.locator(".link-grid .link-tile");
+    await expect(detail.getByRole("link", { name: /2026/ })).toHaveAttribute("href", "https://example.org/proceedings/icassp/2026");
+    await expect(tiles.filter({ hasText: "EasyChair" })).toHaveCount(1);
+    await expect(detail.locator(".tag-list .tag", { hasText: /easychair/i })).toHaveCount(0);
+  });
+
   test("clicking an event opens the details with a Deadlines section and add to calendar", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
     const event = visibleEvents(page).first();
