@@ -172,6 +172,9 @@ export const WHEEL = {
   /** Time in milliseconds after a turn when the wheel turns nothing, the
       length of the slide and a little more. */
   lock: 450,
+  /** Smallest move in CSS pixels that can start a new swipe during the
+      glide of the last one. */
+  rise: 6,
   /** CSS pixels in a line and in a page, for wheels that count those. */
   line: 20,
   page: 600,
@@ -213,14 +216,15 @@ export function wheelDelta(event, options = {}) {
  * ``commit`` turns the page at once. When the wheel goes still, a pull past
  * ``release`` turns it and a shorter one springs back. The rest of the
  * gesture, as the glide of a trackpad after the fingers lift, pulls nothing
- * until the wheel has been still and the slide is over, so one flick never
- * skips pages.
+ * until the slide is over and the wheel has been still or a new swipe has
+ * started, so one flick never skips pages and the next swipe never waits
+ * for the glide of the last to stop.
  *
  * Parameters
  * ----------
  * options
- *     Object that overrides ``commit``, ``release``, ``quiet`` and
- *     ``lock`` of ``WHEEL``.
+ *     Object that overrides ``commit``, ``release``, ``quiet``, ``lock``
+ *     and ``rise`` of ``WHEEL``.
  *
  * Returns
  * -------
@@ -232,41 +236,77 @@ export function wheelDelta(event, options = {}) {
  * ``settle(time)``
  *     For a wheel gone still. Returns ``"next"``, ``"prev"`` or null, a
  *     spring back. The pull is 0 after it.
- * ``hold(time)``
+ * ``hold(time, move)``
  *     Ignores the rest of the gesture, for one spent scrolling something
- *     else.
+ *     else. ``move`` is the move that scrolled it.
  * ``pulling()``
  *     Whether a pull is under way.
  */
 export function createWheelPull(options = {}) {
-  const { commit, release, quiet, lock } = { ...WHEEL, ...options };
+  const { commit, release, quiet, lock, rise } = { ...WHEEL, ...options };
   let pull = 0;
   let last = -Infinity;
   let turned = -Infinity;
   let spent = false;
+  /** Sizes of the moves since the gesture was spent, the latest last. */
+  let sizes = [];
+  let lastSign = 0;
 
-  function hold(time) {
+  function note(move) {
+    const size = Math.abs(Number(move) || 0);
+    if (!size) return;
+    sizes.push(size);
+    if (sizes.length > 30) sizes.shift();
+    lastSign = Math.sign(move);
+  }
+
+  /**
+   * Whether a move starts a new gesture though the wheel never went still:
+   * a trackpad glides on after the fingers lift, and a new swipe started
+   * during that glide grows the moves again, or turns them the other way,
+   * where a glide only fades.
+   */
+  function startsAnew(move) {
+    const size = Math.abs(move);
+    if (size < rise || sizes.length < 3) return false;
+    if (lastSign && Math.sign(move) !== lastSign) return true;
+    const recent = sizes.slice(-3);
+    const mean = (recent[0] + recent[1] + recent[2]) / 3;
+    return size > 2 * mean && mean < Math.max(...sizes) / 2;
+  }
+
+  function reset() {
+    spent = false;
+    pull = 0;
+    sizes = [];
+    lastSign = 0;
+  }
+
+  function hold(time, move = 0) {
     last = time;
     spent = true;
     pull = 0;
+    note(move);
   }
 
   function finish(time) {
     const turn = pull > 0 ? "next" : "prev";
     const reached = pull;
     hold(time);
+    sizes = [];
+    lastSign = 0;
     turned = time;
     return { pull: reached, turn };
   }
 
   function feed(delta, time) {
-    // A gesture ends once the wheel is still and the slide it started is over.
-    if (time - last > quiet && time - turned > lock) {
-      spent = false;
-      pull = 0;
-    }
-    last = time;
     const move = Number(delta) || 0;
+    const free = time - turned > lock;
+    // A gesture ends once the wheel is still and the slide it started is
+    // over, or once a new swipe starts after the slide.
+    if (free && (time - last > quiet || (spent && startsAnew(move)))) reset();
+    last = time;
+    if (spent) note(move);
     if (spent || !move) return { pull, turn: null };
     // A pull taken back past its start ends at rest.
     pull = pull && Math.sign(pull + move) !== Math.sign(pull) ? 0 : pull + move;

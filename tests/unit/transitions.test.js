@@ -146,6 +146,55 @@ describe("wheel that turns pages", () => {
     expect(wheel.settle(200)).toBe(null);
   });
 
+  /** Moves of one trackpad swipe and its glide, 16 ms apart from ``time``. */
+  function swipe(wheel, time, sign = 1) {
+    const moves = [4, 12, 30, 45, 40];
+    for (let size = 36; size >= 1; size *= 0.88) moves.push(Math.round(size * 10) / 10);
+    const turns = [];
+    moves.forEach((move, index) => turns.push(wheel.feed(sign * move, time + index * 16).turn));
+    return { turns: turns.filter(Boolean), end: time + moves.length * 16 };
+  }
+
+  it("turns a page for each trackpad swipe, though each starts during the glide of the last", () => {
+    const wheel = createWheelPull();
+    let time = 0;
+    const turns = [];
+    for (let count = 0; count < 6; count += 1) {
+      const result = swipe(wheel, time);
+      turns.push(...result.turns);
+      // The next swipe starts with no pause, while the glide still fades.
+      time = result.end;
+    }
+    expect(turns).toEqual(["next", "next", "next", "next", "next", "next"]);
+  });
+
+  it("turns back at once for a swipe the other way during the glide", () => {
+    const wheel = createWheelPull();
+    const first = swipe(wheel, 0);
+    expect(first.turns).toEqual(["next"]);
+    expect(swipe(wheel, first.end, -1).turns).toEqual(["prev"]);
+  });
+
+  it("takes no wobble of a glide for a new swipe", () => {
+    const wheel = createWheelPull();
+    expect(wheel.feed(200, 0).turn).toBe("next");
+    const turns = [];
+    // A glide of 1.2 s that fades with a jitter, long past the slide.
+    for (let index = 0; index < 75; index += 1) {
+      const move = 20 * 0.97 ** index + (index % 2 ? 1.5 : -1.5);
+      turns.push(wheel.feed(move, 16 + index * 16).turn);
+    }
+    expect(turns.filter(Boolean)).toEqual([]);
+  });
+
+  it("keeps to the scroll a swipe that reaches the end of what it scrolls", () => {
+    const wheel = createWheelPull();
+    // The swipe grows while it scrolls a list, then the list ends.
+    [3, 8, 16, 28].forEach((move, index) => wheel.hold(index * 16, move));
+    const turns = [40, 44, 40, 30, 22].map((move, index) => wheel.feed(move, 64 + index * 16).turn);
+    expect(turns.filter(Boolean)).toEqual([]);
+  });
+
   it("ignores the rest of a gesture spent scrolling something else", () => {
     const wheel = createWheelPull();
     wheel.hold(0);
