@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T08:05:35Z",
+  "generated_at": "2026-12-17T08:10:46Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -45,6 +45,7 @@
       "refs": [
         "aideadlines:icdar2027",
         "ccfddl:icdar2027",
+        "conferencepartner:432-2027",
         "official:icdar-2027"
       ],
       "suggestions": [
@@ -190,6 +191,19 @@
       ],
       "suggestions": [],
       "summary": "acr-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "adma-2027",
+      "id": "b11be41cd532",
+      "kind": "country_unknown",
+      "location": "to be updated",
+      "new": true,
+      "override_yaml": "- edition: adma-2027\n  country:   # ?\n  city: to be updated",
+      "refs": [
+        "conferencepartner:533-2027"
+      ],
+      "suggestions": [],
+      "summary": "adma-2027: country unknown for \"to be updated\" (no country or known city in the location)"
     },
     {
       "edition_id": "advancingsustainablefutures-2026",
@@ -441,19 +455,6 @@
       "summary": "callforpapers-2026: country unknown for \"\" (no location given)"
     },
     {
-      "edition_id": "case-2027",
-      "id": "8816a98de76f",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: case-2027\n  country:   # ?\n  city: ",
-      "refs": [
-        "official:case-2027"
-      ],
-      "suggestions": [],
-      "summary": "case-2027: country unknown for \"\" (no location given)"
-    },
-    {
       "edition_id": "ccta-2027",
       "id": "ab7e5900a1d9",
       "kind": "country_unknown",
@@ -465,6 +466,19 @@
       ],
       "suggestions": [],
       "summary": "ccta-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "cfeee-2027",
+      "id": "3ce392267349",
+      "kind": "country_unknown",
+      "location": "to be updated",
+      "new": true,
+      "override_yaml": "- edition: cfeee-2027\n  country:   # ?\n  city: to be updated",
+      "refs": [
+        "conferencepartner:3424-2027"
+      ],
+      "suggestions": [],
+      "summary": "cfeee-2027: country unknown for \"to be updated\" (no country or known city in the location)"
     },
     {
       "edition_id": "cfg-2027",
@@ -598,19 +612,6 @@
       "summary": "dtrsj-2026: country unknown for \"\" (no location given)"
     },
     {
-      "edition_id": "ec-2027",
-      "id": "3bf35c48198f",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: ec-2027\n  country:   # ?\n  city: ",
-      "refs": [
-        "official:ec-2027"
-      ],
-      "suggestions": [],
-      "summary": "ec-2027: country unknown for \"\" (no location given)"
-    },
-    {
       "edition_id": "ecc-2027",
       "id": "dd2ea7b40562",
       "kind": "country_unknown",
@@ -715,6 +716,19 @@
         "AI"
       ],
       "summary": "fc-2026: country unknown for \"St. Kitts\" (no country or known city in the location (homepage domain suggests AI, not used alone))"
+    },
+    {
+      "edition_id": "ficc-2027",
+      "id": "720ab4586c47",
+      "kind": "country_unknown",
+      "location": "to be updated",
+      "new": true,
+      "override_yaml": "- edition: ficc-2027\n  country:   # ?\n  city: to be updated",
+      "refs": [
+        "conferencepartner:2264-2027"
+      ],
+      "suggestions": [],
+      "summary": "ficc-2027: country unknown for \"to be updated\" (no country or known city in the location)"
     },
     {
       "edition_id": "fllmptneurips-2026",
@@ -848,6 +862,19 @@
       "summary": "hri-2027: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "i3d-2027",
+      "id": "c531eb755fe2",
+      "kind": "country_unknown",
+      "location": "to be updated",
+      "new": true,
+      "override_yaml": "- edition: i3d-2027\n  country:   # ?\n  city: to be updated",
+      "refs": [
+        "conferencepartner:280-2027"
+      ],
+      "suggestions": [],
+      "summary": "i3d-2027: country unknown for \"to be updated\" (no country or known city in the location)"
+    },
+    {
       "edition_id": "iamcr-2027",
       "id": "2022c87f3d69",
       "kind": "country_unknown",
@@ -885,19 +912,6 @@
       ],
       "suggestions": [],
       "summary": "icaib-2027: country unknown for \"\" (no location given)"
-    },
-    {
-      "edition_id": "iccs-2027",
-      "id": "0c435f381879",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: iccs-2027\n  country:   # ?\n  city: ",
-      "refs": [
-        "official:iccs-2027"
-      ],
-      "suggestions": [],
-      "summary": "iccs-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "iceri-2027",
@@ -2527,27 +2541,6 @@
       "summary": "nicolasmaquiaveloyespana-2025: no plausible event dates for 2025 (wikicfp:187870 2025-04-26..2026-12-31 (too_long))"
     },
     {
-      "edition_id": "spiecsitc-2027",
-      "id": "e83cba6108f0",
-      "kind": "event_dates_dropped",
-      "new": false,
-      "override_yaml": "- edition: spiecsitc-2027\n  start:   # YYYY-MM-DD\n  end: ",
-      "refs": [
-        "wikicfp:127474"
-      ],
-      "rejected": [
-        {
-          "end": "2026-04-30",
-          "lone": false,
-          "origin": "fields",
-          "reason": "end_before_start",
-          "ref": "wikicfp:127474",
-          "start": "2027-04-28"
-        }
-      ],
-      "summary": "spiecsitc-2027: no plausible event dates for 2027 (wikicfp:127474 2027-04-28..2026-04-30 (end_before_start))"
-    },
-    {
       "edition_id": "tau-2026",
       "id": "4b63458a1d1a",
       "kind": "event_dates_dropped",
@@ -2783,6 +2776,38 @@
       "summary": "AAAI (official:aaai-8120-2027) and AAAI (openreview:AAAI.org/2027/Bridge/ClimateSignal) share only the acronym_year signal"
     },
     {
+      "id": "d6bd8c24bca8",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Aerospace, Aerodynamics and Mechatronics Engineering",
+        "2027 the 10th International Conference on Aeronautical, Aerospace and Mechanical Engineering (AAME 2027)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [conferencepartner:4385-2027, official:aame-2027]\n# or, when they are different events:\n- different: [conferencepartner:4385-2027, official:aame-2027]",
+      "refs": [
+        "conferencepartner:4385-2027",
+        "official:aame-2027"
+      ],
+      "signal": "acronym_year",
+      "summary": "AAME (conferencepartner:4385-2027) and AAME (official:aame-2027) share only the acronym_year signal"
+    },
+    {
+      "id": "d17cc97c3cbf",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Aerospace, Aerodynamics and Mechatronics Engineering",
+        "2027 the 10th International Conference on Aeronautical, Aerospace and Mechanical Engineering (AAME 2027)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [conferencepartner:4385-2027, wikicfp:201225]\n# or, when they are different events:\n- different: [conferencepartner:4385-2027, wikicfp:201225]",
+      "refs": [
+        "conferencepartner:4385-2027",
+        "wikicfp:201225"
+      ],
+      "signal": "acronym_year",
+      "summary": "AAME (conferencepartner:4385-2027) and AAME (wikicfp:201225) share only the acronym_year signal"
+    },
+    {
       "id": "f26a33abb085",
       "kind": "possible_duplicate",
       "names": [
@@ -2799,38 +2824,6 @@
       "summary": "AISCA (official:aisca-2027) and SIPO (wikicfp:199836) share only the host signal"
     },
     {
-      "id": "7da09168bbb8",
-      "kind": "possible_duplicate",
-      "names": [
-        "2027 9th International Artificial Intelligence Technology Conference (AITC 2027)",
-        "MAIN TRACK - Second international conference on transparent and human-compatible AI"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:aitc-2027, openreview:AITC/2027/Auto_Track]\n# or, when they are different events:\n- different: [official:aitc-2027, openreview:AITC/2027/Auto_Track]",
-      "refs": [
-        "official:aitc-2027",
-        "openreview:AITC/2027/Auto_Track"
-      ],
-      "signal": "acronym_year",
-      "summary": "AITC (official:aitc-2027) and AITC (openreview:AITC/2027/Auto_Track) share only the acronym_year signal"
-    },
-    {
-      "id": "364740d1bdce",
-      "kind": "possible_duplicate",
-      "names": [
-        "MAIN TRACK - Second international conference on transparent and human-compatible AI",
-        "2027 9th International Artificial Intelligence Technology Conference (AITC 2027)"
-      ],
-      "new": false,
-      "override_yaml": "- same: [openreview:AITC/2027/Auto_Track, wikicfp:202562]\n# or, when they are different events:\n- different: [openreview:AITC/2027/Auto_Track, wikicfp:202562]",
-      "refs": [
-        "openreview:AITC/2027/Auto_Track",
-        "wikicfp:202562"
-      ],
-      "signal": "acronym_year",
-      "summary": "AITC (openreview:AITC/2027/Auto_Track) and AITC (wikicfp:202562) share only the acronym_year signal"
-    },
-    {
       "id": "24902fe6b8a6",
       "kind": "possible_duplicate",
       "names": [
@@ -2845,38 +2838,6 @@
       ],
       "signal": "host",
       "summary": "ARIN (official:arin-2027) and DMAP (wikicfp:195438) share only the host signal"
-    },
-    {
-      "id": "26d5634aa72a",
-      "kind": "possible_duplicate",
-      "names": [
-        "Asia Conference on Computer and Communications Security",
-        "ACM Conference on Computer and Communications Security"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:asiaccs27, official:ccs-2027]\n# or, when they are different events:\n- different: [ccfddl:asiaccs27, official:ccs-2027]",
-      "refs": [
-        "ccfddl:asiaccs27",
-        "official:ccs-2027"
-      ],
-      "signal": "name",
-      "summary": "AsiaCCS (ccfddl:asiaccs27) and CCS (official:ccs-2027) share only the name signal"
-    },
-    {
-      "id": "838da9963284",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Business Process Management",
-        "25th International Conference on Business Management"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:bpm-2027, wikicfp:204535]\n# or, when they are different events:\n- different: [official:bpm-2027, wikicfp:204535]",
-      "refs": [
-        "official:bpm-2027",
-        "wikicfp:204535"
-      ],
-      "signal": "name",
-      "summary": "BPM (official:bpm-2027) and 25th ICBM (wikicfp:204535) share only the name signal"
     },
     {
       "id": "c54c8390b715",
@@ -2927,38 +2888,6 @@
       "summary": "CCGRID (ccfddl:ccgrid27) and CIC² (official:cic2-2027) share only the host signal"
     },
     {
-      "id": "ed3e3cb8eafe",
-      "kind": "possible_duplicate",
-      "names": [
-        "ACM Conference on Computer and Communications Security",
-        "Computational Social Science satellite at the Conference on Complex Systems 2026"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:ccs26, openreview:cssociety.org/CCS/2026/CSS]\n# or, when they are different events:\n- different: [ccfddl:ccs26, openreview:cssociety.org/CCS/2026/CSS]",
-      "refs": [
-        "ccfddl:ccs26",
-        "openreview:cssociety.org/CCS/2026/CSS"
-      ],
-      "signal": "acronym_year",
-      "summary": "CCS (ccfddl:ccs26) and CCS (openreview:cssociety.org/CCS/2026/CSS) share only the acronym_year signal"
-    },
-    {
-      "id": "028a581ad84c",
-      "kind": "possible_duplicate",
-      "names": [
-        "ACM Conference on Computer and Communications Security",
-        "Asia Conference on Computer and Communications Security"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:ccs27, official:asiaccs-2027]\n# or, when they are different events:\n- different: [ccfddl:ccs27, official:asiaccs-2027]",
-      "refs": [
-        "ccfddl:ccs27",
-        "official:asiaccs-2027"
-      ],
-      "signal": "name",
-      "summary": "CCS (ccfddl:ccs27) and AsiaCCS (official:asiaccs-2027) share only the name signal"
-    },
-    {
       "id": "9606ab230066",
       "kind": "possible_duplicate",
       "names": [
@@ -2991,70 +2920,6 @@
       "summary": "CMIT (official:cmit-2027) and FCST (wikicfp:202738) share only the host signal"
     },
     {
-      "id": "3b9a316351b6",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Computer Software and Applications Conference",
-        "International Conference on Computer and Applications 26"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:compsac26, edas:35014]\n# or, when they are different events:\n- different: [ccfddl:compsac26, edas:35014]",
-      "refs": [
-        "ccfddl:compsac26",
-        "edas:35014"
-      ],
-      "signal": "name",
-      "summary": "COMPSAC (ccfddl:compsac26) and ICCA (edas:35014) share only the name signal"
-    },
-    {
-      "id": "42ebf722a19e",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Computer Software and Applications Conference",
-        "36th International Conference on Computer Theory and Applications - Towards Smart Applications and AI-driven Secure Systems"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:compsac26, wikicfp:202646]\n# or, when they are different events:\n- different: [ccfddl:compsac26, wikicfp:202646]",
-      "refs": [
-        "ccfddl:compsac26",
-        "wikicfp:202646"
-      ],
-      "signal": "name",
-      "summary": "COMPSAC (ccfddl:compsac26) and ICCTA (wikicfp:202646) share only the name signal"
-    },
-    {
-      "id": "9676cbcc34fa",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Computer Software and Applications Conference",
-        "2027 16th International Conference on Software and Computer Applications (ICSCA 2027)"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:compsac27, official:icsca-2027]\n# or, when they are different events:\n- different: [ccfddl:compsac27, official:icsca-2027]",
-      "refs": [
-        "ccfddl:compsac27",
-        "official:icsca-2027"
-      ],
-      "signal": "name",
-      "summary": "COMPSAC (ccfddl:compsac27) and ACM ICSCA (official:icsca-2027) share only the name signal"
-    },
-    {
-      "id": "5d6d1d2a9556",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Computer Software and Applications Conference",
-        "2027 16th International Conference on Software and Computer Applications (ICSCA 2027)"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:compsac27, wikicfp:194995]\n# or, when they are different events:\n- different: [ccfddl:compsac27, wikicfp:194995]",
-      "refs": [
-        "ccfddl:compsac27",
-        "wikicfp:194995"
-      ],
-      "signal": "name",
-      "summary": "COMPSAC (ccfddl:compsac27) and ACM ICSCA (wikicfp:194995) share only the name signal"
-    },
-    {
       "id": "c7795f3f4388",
       "kind": "possible_duplicate",
       "names": [
@@ -3085,22 +2950,6 @@
       ],
       "signal": "host",
       "summary": "COMPSAC (ccfddl:compsac27) and STC (official:stc-2027) share only the host signal"
-    },
-    {
-      "id": "2cba08610d6a",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Computer Software and Applications Conference",
-        "2027 16th International Conference on Software and Computer Applications (ICSCA 2027)"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:compsac-2027, wikicfp:194995]\n# or, when they are different events:\n- different: [official:compsac-2027, wikicfp:194995]",
-      "refs": [
-        "official:compsac-2027",
-        "wikicfp:194995"
-      ],
-      "signal": "name",
-      "summary": "COMPSAC (official:compsac-2027) and ACM ICSCA (wikicfp:194995) share only the name signal"
     },
     {
       "id": "72fa6237e48f",
@@ -3503,54 +3352,6 @@
       "summary": "ETAPS (ccfddl:etaps27) and ESOP (official:esop-2027) share only the host signal"
     },
     {
-      "id": "65ae3144d8a9",
-      "kind": "possible_duplicate",
-      "names": [
-        "USENIX Conference on File and Storage Technologies",
-        "Foundations of Agentic Systems Theory"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:fast26, openreview:NeurIPS.cc/2026/Workshop/FAST]\n# or, when they are different events:\n- different: [ccfddl:fast26, openreview:NeurIPS.cc/2026/Workshop/FAST]",
-      "refs": [
-        "ccfddl:fast26",
-        "openreview:NeurIPS.cc/2026/Workshop/FAST"
-      ],
-      "signal": "acronym_year",
-      "summary": "FAST (ccfddl:fast26) and FAST (openreview:NeurIPS.cc/2026/Workshop/FAST) share only the acronym_year signal"
-    },
-    {
-      "id": "0a280f21f2e9",
-      "kind": "possible_duplicate",
-      "names": [
-        "ACM International Conference on the Foundations of Software Engineering",
-        "Fast Software Encryption"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:fse27, official:fse-f39d-2027]\n# or, when they are different events:\n- different: [ccfddl:fse27, official:fse-f39d-2027]",
-      "refs": [
-        "ccfddl:fse27",
-        "official:fse-f39d-2027"
-      ],
-      "signal": "acronym_year",
-      "summary": "FSE (ccfddl:fse27) and FSE (official:fse-f39d-2027) share only the acronym_year signal"
-    },
-    {
-      "id": "8fb1c5aae3db",
-      "kind": "possible_duplicate",
-      "names": [
-        "Fast Software Encryption",
-        "ACM International Conference on the Foundations of Software Engineering"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:iacr-fse27, official:fse-2027]\n# or, when they are different events:\n- different: [ccfddl:iacr-fse27, official:fse-2027]",
-      "refs": [
-        "ccfddl:iacr-fse27",
-        "official:fse-2027"
-      ],
-      "signal": "acronym_year",
-      "summary": "FSE (ccfddl:iacr-fse27) and FSE (official:fse-2027) share only the acronym_year signal"
-    },
-    {
       "id": "d0571694e627",
       "kind": "possible_duplicate",
       "names": [
@@ -3727,22 +3528,6 @@
       "summary": "ICABT (official:icabt-2027) and ICDMT (wikicfp:204879) share only the host signal"
     },
     {
-      "id": "2566217f8da1",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Artificial Intelligence - University of Bisha2027",
-        "International Joint Conference on Artificial Intelligence"
-      ],
-      "new": false,
-      "override_yaml": "- same: [edas:35580, official:ijcai-2027]\n# or, when they are different events:\n- different: [edas:35580, official:ijcai-2027]",
-      "refs": [
-        "edas:35580",
-        "official:ijcai-2027"
-      ],
-      "signal": "name",
-      "summary": "ICAIB (edas:35580) and IJCAI (official:ijcai-2027) share only the name signal"
-    },
-    {
       "id": "525b259f42ff",
       "kind": "possible_duplicate",
       "names": [
@@ -3757,166 +3542,6 @@
       ],
       "signal": "host",
       "summary": "ICC (ccfddl:icc27) and IEEE ICC / WS 4S-Net (official:iccws4snet-2027) share only the host signal"
-    },
-    {
-      "id": "9b0db718c861",
-      "kind": "possible_duplicate",
-      "names": [
-        "IEEE International Conference on Communications",
-        "IEEE International Conference on Computer Communications"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:icc27, official:infocom-2027]\n# or, when they are different events:\n- different: [ccfddl:icc27, official:infocom-2027]",
-      "refs": [
-        "ccfddl:icc27",
-        "official:infocom-2027"
-      ],
-      "signal": "name",
-      "summary": "ICC (ccfddl:icc27) and INFOCOM (official:infocom-2027) share only the name signal"
-    },
-    {
-      "id": "618ba96457d1",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Computer and Applications 26",
-        "36th International Conference on Computer Theory and Applications - Towards Smart Applications and AI-driven Secure Systems"
-      ],
-      "new": false,
-      "override_yaml": "- same: [edas:35014, wikicfp:202646]\n# or, when they are different events:\n- different: [edas:35014, wikicfp:202646]",
-      "refs": [
-        "edas:35014",
-        "wikicfp:202646"
-      ],
-      "signal": "name",
-      "summary": "ICCA (edas:35014) and ICCTA (wikicfp:202646) share only the name signal"
-    },
-    {
-      "id": "e4fb5634e248",
-      "kind": "possible_duplicate",
-      "names": [
-        "19th International Conference on Computational Collective Intelligence",
-        "2027 9th International Conference on Computer Communication and the Internet (ICCCI 2027)"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:iccci-2027, wikicfp:201551]\n# or, when they are different events:\n- different: [official:iccci-2027, wikicfp:201551]",
-      "refs": [
-        "official:iccci-2027",
-        "wikicfp:201551"
-      ],
-      "signal": "acronym_year",
-      "summary": "ICCCI (official:iccci-2027) and ICCCI (wikicfp:201551) share only the acronym_year signal"
-    },
-    {
-      "id": "06f6ffe6a0d5",
-      "kind": "possible_duplicate",
-      "names": [
-        "2027 9th International Conference on Computer Communication and the Internet (ICCCI 2027)",
-        "19th International Conference on Computational Collective Intelligence"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:iccci-f0f6-2027, wikicfp:204350]\n# or, when they are different events:\n- different: [official:iccci-f0f6-2027, wikicfp:204350]",
-      "refs": [
-        "official:iccci-f0f6-2027",
-        "wikicfp:204350"
-      ],
-      "signal": "acronym_year",
-      "summary": "ICCCI (official:iccci-f0f6-2027) and ICCCI (wikicfp:204350) share only the acronym_year signal"
-    },
-    {
-      "id": "0963180f44b5",
-      "kind": "possible_duplicate",
-      "names": [
-        "IEEE International Conference on Computer Communications and Networks",
-        "11th International Conference on Networks and Communications"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:icccn27, official:net-2027]\n# or, when they are different events:\n- different: [ccfddl:icccn27, official:net-2027]",
-      "refs": [
-        "ccfddl:icccn27",
-        "official:net-2027"
-      ],
-      "signal": "name",
-      "summary": "ICCCN (ccfddl:icccn27) and NET (official:net-2027) share only the name signal"
-    },
-    {
-      "id": "103afbb2d64e",
-      "kind": "possible_duplicate",
-      "names": [
-        "IEEE International Conference on Computer Communications and Networks",
-        "11th International Conference on Networks and Communications"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:icccn27, wikicfp:195089]\n# or, when they are different events:\n- different: [ccfddl:icccn27, wikicfp:195089]",
-      "refs": [
-        "ccfddl:icccn27",
-        "wikicfp:195089"
-      ],
-      "signal": "name",
-      "summary": "ICCCN (ccfddl:icccn27) and NET (wikicfp:195089) share only the name signal"
-    },
-    {
-      "id": "f87c011e2933",
-      "kind": "possible_duplicate",
-      "names": [
-        "IEEE International Conference on Computer Communications and Networks",
-        "11th International Conference on Networks and Communications"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:icccn-2027, wikicfp:195089]\n# or, when they are different events:\n- different: [official:icccn-2027, wikicfp:195089]",
-      "refs": [
-        "official:icccn-2027",
-        "wikicfp:195089"
-      ],
-      "signal": "name",
-      "summary": "ICCCN (official:icccn-2027) and NET (wikicfp:195089) share only the name signal"
-    },
-    {
-      "id": "22f7ade75c04",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Computational Science",
-        "13th International Conference on Computational Social Science"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:iccs-2027, openreview:IC2S2.org/2027/Conference]\n# or, when they are different events:\n- different: [official:iccs-2027, openreview:IC2S2.org/2027/Conference]",
-      "refs": [
-        "official:iccs-2027",
-        "openreview:IC2S2.org/2027/Conference"
-      ],
-      "signal": "name",
-      "summary": "ICCS (official:iccs-2027) and IC2S2 (openreview:IC2S2.org/2027/Conference) share only the name signal"
-    },
-    {
-      "id": "760ac6359c5d",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Data Mining",
-        "SIAM International Conference on Data Mining"
-      ],
-      "new": false,
-      "override_yaml": "- same: [aideadlines:icdm25, ccfddl:sdm2025]\n# or, when they are different events:\n- different: [aideadlines:icdm25, ccfddl:sdm2025]",
-      "refs": [
-        "aideadlines:icdm25",
-        "ccfddl:sdm2025"
-      ],
-      "signal": "name",
-      "summary": "ICDM (aideadlines:icdm25) and SDM (ccfddl:sdm2025) share only the name signal"
-    },
-    {
-      "id": "736ce41b8442",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Data Mining",
-        "SIAM International Conference on Data Mining"
-      ],
-      "new": false,
-      "override_yaml": "- same: [aideadlines:icdm26, ccfddl:sdm2026]\n# or, when they are different events:\n- different: [aideadlines:icdm26, ccfddl:sdm2026]",
-      "refs": [
-        "aideadlines:icdm26",
-        "ccfddl:sdm2026"
-      ],
-      "signal": "name",
-      "summary": "ICDM (aideadlines:icdm26) and SDM (ccfddl:sdm2026) share only the name signal"
     },
     {
       "id": "c73bf0806249",
@@ -3999,54 +3624,6 @@
       "summary": "ICIAR (official:iciar-2027) and ECIE (wikicfp:204071) share only the host signal"
     },
     {
-      "id": "7f6fbc5efdb3",
-      "kind": "possible_duplicate",
-      "names": [
-        "The IEEE International Conference on Image Processing",
-        "11th International Conference on Signal, Image Processing"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:icip27, official:sipo-2027]\n# or, when they are different events:\n- different: [ccfddl:icip27, official:sipo-2027]",
-      "refs": [
-        "ccfddl:icip27",
-        "official:sipo-2027"
-      ],
-      "signal": "name",
-      "summary": "ICIP (ccfddl:icip27) and SIPO (official:sipo-2027) share only the name signal"
-    },
-    {
-      "id": "2def219744af",
-      "kind": "possible_duplicate",
-      "names": [
-        "The IEEE International Conference on Image Processing",
-        "11th International Conference on Signal, Image Processing"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:icip27, wikicfp:199836]\n# or, when they are different events:\n- different: [ccfddl:icip27, wikicfp:199836]",
-      "refs": [
-        "ccfddl:icip27",
-        "wikicfp:199836"
-      ],
-      "signal": "name",
-      "summary": "ICIP (ccfddl:icip27) and SIPO (wikicfp:199836) share only the name signal"
-    },
-    {
-      "id": "071c8b798929",
-      "kind": "possible_duplicate",
-      "names": [
-        "The IEEE International Conference on Image Processing",
-        "11th International Conference on Signal, Image Processing"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:icip-2027, wikicfp:199836]\n# or, when they are different events:\n- different: [official:icip-2027, wikicfp:199836]",
-      "refs": [
-        "official:icip-2027",
-        "wikicfp:199836"
-      ],
-      "signal": "name",
-      "summary": "ICIP (official:icip-2027) and SIPO (wikicfp:199836) share only the name signal"
-    },
-    {
       "id": "69a2387a1b84",
       "kind": "possible_duplicate",
       "names": [
@@ -4077,134 +3654,6 @@
       ],
       "signal": "host",
       "summary": "ICLR (ccfddl:iclr27) and GUC (official:guc-2027) share only the host signal"
-    },
-    {
-      "id": "73b8019fa4f0",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Pattern Recognition",
-        "16th International Conference on Pattern Recognition Systems"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:icpr27, official:icprs-2027]\n# or, when they are different events:\n- different: [ccfddl:icpr27, official:icprs-2027]",
-      "refs": [
-        "ccfddl:icpr27",
-        "official:icprs-2027"
-      ],
-      "signal": "name",
-      "summary": "ICPR (ccfddl:icpr27) and ICPRS (official:icprs-2027) share only the name signal"
-    },
-    {
-      "id": "c2d6499992cd",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Pattern Recognition",
-        "16th International Conference on Pattern Recognition Systems"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:icpr27, wikicfp:191886]\n# or, when they are different events:\n- different: [ccfddl:icpr27, wikicfp:191886]",
-      "refs": [
-        "ccfddl:icpr27",
-        "wikicfp:191886"
-      ],
-      "signal": "name",
-      "summary": "ICPR (ccfddl:icpr27) and ICPRS (wikicfp:191886) share only the name signal"
-    },
-    {
-      "id": "bca4199c0fbb",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Pattern Recognition",
-        "16th International Conference on Pattern Recognition Systems"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:icpr-2027, wikicfp:191886]\n# or, when they are different events:\n- different: [official:icpr-2027, wikicfp:191886]",
-      "refs": [
-        "official:icpr-2027",
-        "wikicfp:191886"
-      ],
-      "signal": "name",
-      "summary": "ICPR (official:icpr-2027) and ICPRS (wikicfp:191886) share only the name signal"
-    },
-    {
-      "id": "c4b0018c8f1a",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Software Engineering",
-        "2026 3rd International Conference on Intelligent Communication, Sensing and Electromagnetics"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:icse26, wikicfp:203809]\n# or, when they are different events:\n- different: [ccfddl:icse26, wikicfp:203809]",
-      "refs": [
-        "ccfddl:icse26",
-        "wikicfp:203809"
-      ],
-      "signal": "acronym_year",
-      "summary": "ICSE (ccfddl:icse26) and ICSE (wikicfp:203809) share only the acronym_year signal"
-    },
-    {
-      "id": "07c1a470428e",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Software Engineering",
-        "IEEE/ACM International Conference on Automated Software Engineering"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:icse27, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:icse27, official:ase-2027]",
-      "refs": [
-        "ccfddl:icse27",
-        "official:ase-2027"
-      ],
-      "signal": "name",
-      "summary": "ICSE (ccfddl:icse27) and ASE (official:ase-2027) share only the name signal"
-    },
-    {
-      "id": "8966abd6b05c",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Software Engineering",
-        "2027 IEEE 10th International Conference on Software Engineering & Computer Systems (ICSECS)"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:icse27, edas:35978]\n# or, when they are different events:\n- different: [ccfddl:icse27, edas:35978]",
-      "refs": [
-        "ccfddl:icse27",
-        "edas:35978"
-      ],
-      "signal": "name",
-      "summary": "ICSE (ccfddl:icse27) and ICSECS (edas:35978) share only the name signal"
-    },
-    {
-      "id": "cf5514d634ec",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Software Engineering",
-        "2027 IEEE 10th International Conference on Software Engineering & Computer Systems (ICSECS)"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:icse27, official:icsecs-2027]\n# or, when they are different events:\n- different: [ccfddl:icse27, official:icsecs-2027]",
-      "refs": [
-        "ccfddl:icse27",
-        "official:icsecs-2027"
-      ],
-      "signal": "name",
-      "summary": "ICSE (ccfddl:icse27) and ICSECS (official:icsecs-2027) share only the name signal"
-    },
-    {
-      "id": "354ca76f073e",
-      "kind": "possible_duplicate",
-      "names": [
-        "2027 IEEE 10th International Conference on Software Engineering & Computer Systems (ICSECS)",
-        "IEEE/ACM International Conference on Software Engineering"
-      ],
-      "new": false,
-      "override_yaml": "- same: [edas:35978, official:icse-2027]\n# or, when they are different events:\n- different: [edas:35978, official:icse-2027]",
-      "refs": [
-        "edas:35978",
-        "official:icse-2027"
-      ],
-      "signal": "name",
-      "summary": "ICSECS (edas:35978) and ICSE (official:icse-2027) share only the name signal"
     },
     {
       "id": "c551c19684fa",
@@ -4287,86 +3736,6 @@
       "summary": "IEEE/ACM CGO (ccfddl:cgo2027) and CGO (official:cgo-2027) share only the name signal"
     },
     {
-      "id": "6b1b33286712",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Joint Conference on Artificial Intelligence",
-        "CAAI International Conference on Artificial Intelligence"
-      ],
-      "new": false,
-      "override_yaml": "- same: [aideadlines:ijcai26, ccfddl:cicai26]\n# or, when they are different events:\n- different: [aideadlines:ijcai26, ccfddl:cicai26]",
-      "refs": [
-        "aideadlines:ijcai26",
-        "ccfddl:cicai26"
-      ],
-      "signal": "name",
-      "summary": "IJCAI (aideadlines:ijcai26) and CICAI (ccfddl:cicai26) share only the name signal"
-    },
-    {
-      "id": "8a70b1cc4e9a",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Joint Conference on Artificial Intelligence",
-        "13th International Conference on Artificial Intelligence"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:ijcai27, official:arin-2027]\n# or, when they are different events:\n- different: [ccfddl:ijcai27, official:arin-2027]",
-      "refs": [
-        "ccfddl:ijcai27",
-        "official:arin-2027"
-      ],
-      "signal": "name",
-      "summary": "IJCAI (ccfddl:ijcai27) and ARIN (official:arin-2027) share only the name signal"
-    },
-    {
-      "id": "4c0f2fb54197",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Joint Conference on Artificial Intelligence",
-        "13th International Conference on Artificial Intelligence"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:ijcai27, wikicfp:191883]\n# or, when they are different events:\n- different: [ccfddl:ijcai27, wikicfp:191883]",
-      "refs": [
-        "ccfddl:ijcai27",
-        "wikicfp:191883"
-      ],
-      "signal": "name",
-      "summary": "IJCAI (ccfddl:ijcai27) and ARIN (wikicfp:191883) share only the name signal"
-    },
-    {
-      "id": "dba79567e196",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Joint Conference on Artificial Intelligence",
-        "International Conference on Artificial Intelligence - University of Bisha2027"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:ijcai27, edas:35580]\n# or, when they are different events:\n- different: [ccfddl:ijcai27, edas:35580]",
-      "refs": [
-        "ccfddl:ijcai27",
-        "edas:35580"
-      ],
-      "signal": "name",
-      "summary": "IJCAI (ccfddl:ijcai27) and ICAIB (edas:35580) share only the name signal"
-    },
-    {
-      "id": "00f4eeb402e1",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Joint Conference on Artificial Intelligence",
-        "13th International Conference on Artificial Intelligence"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:ijcai-2027, wikicfp:191883]\n# or, when they are different events:\n- different: [official:ijcai-2027, wikicfp:191883]",
-      "refs": [
-        "official:ijcai-2027",
-        "wikicfp:191883"
-      ],
-      "signal": "name",
-      "summary": "IJCAI (official:ijcai-2027) and ARIN (wikicfp:191883) share only the name signal"
-    },
-    {
       "id": "e92bd24c4509",
       "kind": "possible_duplicate",
       "names": [
@@ -4399,22 +3768,6 @@
       "summary": "IJE (official:ije-2026) and IJCSITCE (wikicfp:191400) share only the host signal"
     },
     {
-      "id": "1bfd1812fbf2",
-      "kind": "possible_duplicate",
-      "names": [
-        "IEEE International Conference on Computer Communications",
-        "IEEE International Conference on Communications"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:infocom27, official:icc-2027]\n# or, when they are different events:\n- different: [ccfddl:infocom27, official:icc-2027]",
-      "refs": [
-        "ccfddl:infocom27",
-        "official:icc-2027"
-      ],
-      "signal": "name",
-      "summary": "INFOCOM (ccfddl:infocom27) and ICC (official:icc-2027) share only the name signal"
-    },
-    {
       "id": "ec42e293e0ff",
       "kind": "possible_duplicate",
       "names": [
@@ -4429,70 +3782,6 @@
       ],
       "signal": "host",
       "summary": "INTED (official:inted-2027) and EDULEARN (wikicfp:204524) share only the host signal"
-    },
-    {
-      "id": "67905ae58fc7",
-      "kind": "possible_duplicate",
-      "names": [
-        "13th International Conference on Image and Signal Processing",
-        "11th International Conference on Signal, Image Processing"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:ispr-2027, wikicfp:199836]\n# or, when they are different events:\n- different: [official:ispr-2027, wikicfp:199836]",
-      "refs": [
-        "official:ispr-2027",
-        "wikicfp:199836"
-      ],
-      "signal": "name",
-      "summary": "ISPR (official:ispr-2027) and SIPO (wikicfp:199836) share only the name signal"
-    },
-    {
-      "id": "2c042b6f7cb0",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Semantic Web Conference",
-        "8th International Conference on Semantic & Natural Language Processing"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:iswc27, official:snlp-2027]\n# or, when they are different events:\n- different: [ccfddl:iswc27, official:snlp-2027]",
-      "refs": [
-        "ccfddl:iswc27",
-        "official:snlp-2027"
-      ],
-      "signal": "name",
-      "summary": "ISWC (ccfddl:iswc27) and SNLP (official:snlp-2027) share only the name signal"
-    },
-    {
-      "id": "bcb2dda75bcb",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Semantic Web Conference",
-        "8th International Conference on Semantic & Natural Language Processing"
-      ],
-      "new": false,
-      "override_yaml": "- same: [ccfddl:iswc27, wikicfp:192674]\n# or, when they are different events:\n- different: [ccfddl:iswc27, wikicfp:192674]",
-      "refs": [
-        "ccfddl:iswc27",
-        "wikicfp:192674"
-      ],
-      "signal": "name",
-      "summary": "ISWC (ccfddl:iswc27) and SNLP (wikicfp:192674) share only the name signal"
-    },
-    {
-      "id": "809d9592ca49",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Semantic Web Conference",
-        "8th International Conference on Semantic & Natural Language Processing"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:iswc-2027, wikicfp:192674]\n# or, when they are different events:\n- different: [official:iswc-2027, wikicfp:192674]",
-      "refs": [
-        "official:iswc-2027",
-        "wikicfp:192674"
-      ],
-      "signal": "name",
-      "summary": "ISWC (official:iswc-2027) and SNLP (wikicfp:192674) share only the name signal"
     },
     {
       "id": "bc43243fc931",
@@ -4671,22 +3960,6 @@
       "summary": "MICCAI (ccfddl:miccai26) and MICCAI (openreview:MICCAI.org/2026/Challenge/SynthOCT) share only the acronym_year signal"
     },
     {
-      "id": "dccf520b90a3",
-      "kind": "possible_duplicate",
-      "names": [
-        "The International Conference dedicated to mathematics in artificial intelligence",
-        "The Sixth Workshop on Mathematical Reasoning and AI"
-      ],
-      "new": false,
-      "override_yaml": "- same: [aideadlines:mathai26, openreview:NeurIPS.cc/2026/Workshop/MATH-AI]\n# or, when they are different events:\n- different: [aideadlines:mathai26, openreview:NeurIPS.cc/2026/Workshop/MATH-AI]",
-      "refs": [
-        "aideadlines:mathai26",
-        "openreview:NeurIPS.cc/2026/Workshop/MATH-AI"
-      ],
-      "signal": "acronym_year",
-      "summary": "MathAI (aideadlines:mathai26) and MATH-AI (openreview:NeurIPS.cc/2026/Workshop/MATH-AI) share only the acronym_year signal"
-    },
-    {
       "id": "e179473413bd",
       "kind": "possible_duplicate",
       "names": [
@@ -4733,22 +4006,6 @@
       ],
       "signal": "host",
       "summary": "PODS (ccfddl:pods27) and SIGMOD (official:sigmod-2027) share only the host signal"
-    },
-    {
-      "id": "31c4f7e7c60d",
-      "kind": "possible_duplicate",
-      "names": [
-        "2027 10th International Conference on Pattern Recognition and Artificial Intelligence (PRAI 2027)",
-        "2027 10th International Conference on Artificial Intelligence and Pattern Recognition (AIPR 2027)"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:prai-2027, wikicfp:204556]\n# or, when they are different events:\n- different: [official:prai-2027, wikicfp:204556]",
-      "refs": [
-        "official:prai-2027",
-        "wikicfp:204556"
-      ],
-      "signal": "name",
-      "summary": "PRAI (official:prai-2027) and AIPR (wikicfp:204556) share only the name signal"
     },
     {
       "id": "26aca8446561",
@@ -4845,22 +4102,6 @@
       ],
       "signal": "host",
       "summary": "SIGMOD (ccfddl:sigmod27) and PODS (official:pods-2027) share only the host signal"
-    },
-    {
-      "id": "2fe3dcd55e27",
-      "kind": "possible_duplicate",
-      "names": [
-        "11th International Conference on Signal, Image Processing",
-        "13th International Conference on Image and Signal Processing"
-      ],
-      "new": false,
-      "override_yaml": "- same: [official:sipo-2027, wikicfp:192361]\n# or, when they are different events:\n- different: [official:sipo-2027, wikicfp:192361]",
-      "refs": [
-        "official:sipo-2027",
-        "wikicfp:192361"
-      ],
-      "signal": "name",
-      "summary": "SIPO (official:sipo-2027) and ISPR (wikicfp:192361) share only the name signal"
     },
     {
       "id": "c0d1e7b06393",
@@ -5106,6 +4347,7 @@
       "new": false,
       "override_yaml": "- edition: ase-2027\n  publisher: IEEE",
       "refs": [
+        "conferencepartner:168-2027",
         "official:ase-2027"
       ],
       "summary": "ase-2027: several publishers named in \"IEEE/ACM International Conference on Automated Software Engineering\""
@@ -5162,6 +4404,7 @@
       "override_yaml": "- edition: chase-2027\n  publisher: IEEE",
       "refs": [
         "ccfddl:chase27",
+        "conferencepartner:2143-2027",
         "official:chase-2027"
       ],
       "summary": "chase-2027: several publishers named in \"IEEE/ACM Conference on Connected Health: Applications, Systems and Engineering Technologies\""
@@ -5241,9 +4484,21 @@
       "override_yaml": "- edition: iwqos-2027\n  publisher: IEEE",
       "refs": [
         "ccfddl:iwqos27",
+        "conferencepartner:302-2027",
         "official:iwqos-2027"
       ],
       "summary": "iwqos-2027: several publishers named in \"IEEE/ACM International Symposium on Quality of Service\""
+    },
+    {
+      "edition_id": "memocode-2027",
+      "id": "60d5a466862f",
+      "kind": "publisher_ambiguous",
+      "new": true,
+      "override_yaml": "- edition: memocode-2027\n  publisher: IEEE",
+      "refs": [
+        "conferencepartner:404-2027"
+      ],
+      "summary": "memocode-2027: several publishers named in \"ACM-IEEE International Symposium on Formal Methods and Models for System Design\""
     },
     {
       "edition_id": "micro-2025",
@@ -5758,6 +5013,38 @@
       "summary": "COLT (colt) in MSAR2014: several rows share the acronym and no title is close enough"
     },
     {
+      "id": "7463891d7bd8",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: coordination\n  ranking:\n    MSAR2014: {acronym: \"COORDINATION\", title: \"Coordination Models and Languages\"}\n    # or {acronym: \"COORDINATION\", title: \"Coordination Models and Languages\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "coordination",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "COORDINATION",
+              "agreement": "same",
+              "rank": "26",
+              "score": 100.0,
+              "title": "Coordination Models and Languages"
+            },
+            {
+              "acronym": "COORDINATION",
+              "agreement": "same",
+              "rank": "26",
+              "score": 100.0,
+              "title": "Coordination Models and Languages"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "COORDINATION (coordination) in MSAR2014: two rows are almost equally close"
+    },
+    {
       "id": "25c6d75370d9",
       "kind": "rank_ambiguous",
       "new": false,
@@ -5820,6 +5107,77 @@
         }
       ],
       "summary": "DASFAA (dasfaa) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "f2221676a090",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: ecrts\n  ranking:\n    MSAR2014: {acronym: \"ECRTS\", title: \"Euromicro Conference on Real-Time Systems\"}\n    # or {acronym: \"ECRTS\", title: \"Euromicro Conference on Real-Time Systems\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "ecrts",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "ECRTS",
+              "agreement": "overlap",
+              "rank": "39",
+              "score": 88.88888888888889,
+              "title": "Euromicro Conference on Real-Time Systems"
+            },
+            {
+              "acronym": "ECRTS",
+              "agreement": "overlap",
+              "rank": "39",
+              "score": 88.88888888888889,
+              "title": "Euromicro Conference on Real-Time Systems"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "ECRTS (ecrts) in MSAR2014: several rows share the acronym and no title is close enough"
+    },
+    {
+      "id": "3d72a1ee32d8",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: eusflat\n  ranking:\n    MSAR2014: {acronym: \"EUSFLAT\", title: \"European Society for Fuzzy Logic and Technology\"}\n    # or {acronym: \"EUSFLAT\", title: \"European Society for Fuzzy Logic and Technology\"}\n    # or {acronym: \"EUSFLAT\", title: \"European Society for Fuzzy Logic and Technology\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "eusflat",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "EUSFLAT",
+              "agreement": "same",
+              "rank": "10",
+              "score": 100.0,
+              "title": "European Society for Fuzzy Logic and Technology"
+            },
+            {
+              "acronym": "EUSFLAT",
+              "agreement": "same",
+              "rank": "2",
+              "score": 100.0,
+              "title": "European Society for Fuzzy Logic and Technology"
+            },
+            {
+              "acronym": "EUSFLAT",
+              "agreement": "same",
+              "rank": "10",
+              "score": 100.0,
+              "title": "European Society for Fuzzy Logic and Technology"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "EUSFLAT (eusflat) in MSAR2014: two rows are almost equally close"
     },
     {
       "id": "3054f6cc02f4",
@@ -6172,6 +5530,38 @@
         }
       ],
       "summary": "IROS (iros) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "dc6a0c7b745d",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: issac\n  ranking:\n    MSAR2014: {acronym: \"ISSAC\", title: \"International Symposium on Symbolic and Algebraic Computation\"}\n    # or {acronym: \"ISSAC\", title: \"International Symposium on Symbolic and Algebraic Computation\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "issac",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "ISSAC",
+              "agreement": "same",
+              "rank": "37",
+              "score": 100.0,
+              "title": "International Symposium on Symbolic and Algebraic Computation"
+            },
+            {
+              "acronym": "ISSAC",
+              "agreement": "same",
+              "rank": "37",
+              "score": 100.0,
+              "title": "International Symposium on Symbolic and Algebraic Computation"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "ISSAC (issac) in MSAR2014: two rows are almost equally close"
     },
     {
       "id": "74626e2ffb25",
@@ -6565,6 +5955,38 @@
       "summary": "WCNC (wcnc) in MSAR2014: two rows are almost equally close"
     },
     {
+      "id": "ce46d51c4950",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: webist\n  ranking:\n    MSAR2014: {acronym: \"WEBIST\", title: \"Web Information Systems and Technologies\"}\n    # or {acronym: \"WEBIST\", title: \"International Conference on Web Information Systems and Technologies\"}\n    # or: none",
+      "ranking_sources": [
+        "MSAR2014"
+      ],
+      "series_id": "webist",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "WEBIST",
+              "agreement": "same",
+              "rank": "9",
+              "score": 100.0,
+              "title": "Web Information Systems and Technologies"
+            },
+            {
+              "acronym": "WEBIST",
+              "agreement": "same",
+              "rank": "0",
+              "score": 100.0,
+              "title": "International Conference on Web Information Systems and Technologies"
+            }
+          ],
+          "ranking_source": "MSAR2014"
+        }
+      ],
+      "summary": "WEBIST (webist) in MSAR2014: two rows are almost equally close"
+    },
+    {
       "id": "ab2548a2da11",
       "kind": "rank_ambiguous",
       "new": false,
@@ -6595,6 +6017,118 @@
         }
       ],
       "summary": "WSDM (wsdm) in MSAR2014: two rows are almost equally close"
+    },
+    {
+      "id": "a06a5eb9ee3b",
+      "kind": "rank_ambiguous",
+      "new": true,
+      "override_yaml": "- series: xp\n  ranking:\n    CORE2018: {acronym: \"XP\", title: \"Conference on Agile Software Development\"}\n    # or {acronym: \"XP\", title: \"International Conference on Agile Software Development (chnaged in 2010, was International Conference on extreme Programming and Flexible Processes in Software Engineering)\"}\n    # or: none\n    CORE2017: {acronym: \"XP\", title: \"Conference on Agile Software Development\"}\n    # or {acronym: \"XP\", title: \"International Conference on Agile Software Development (chnaged in 2010, was International Conference on extreme Programming and Flexible Processes in Software Engineering)\"}\n    # or: none\n    CORE2014: {acronym: \"XP\", title: \"Conference on Agile Software Development\"}\n    # or {acronym: \"XP\", title: \"International Conference on Agile Software Development (chnaged in 2010, was International Conference on extreme Programming and Flexible Processes in Software Engineering)\"}\n    # or: none\n    CORE2013: {acronym: \"XP\", title: \"Conference on Agile Software Development\"}\n    # or {acronym: \"XP\", title: \"International Conference on Agile Software Development (chnaged in 2010, was International Conference on extreme Programming and Flexible Processes in Software Engineering)\"}\n    # or: none\n    ERA2010: {acronym: \"XP\", title: \"Conference on Agile Software Development\"}\n    # or {acronym: \"XP\", title: \"International Conference on Agile Software Development (chnaged in 2010, was International Conference on extreme Programming and Flexible Processes in Software Engineering)\"}\n    # or: none",
+      "ranking_sources": [
+        "CORE2018",
+        "CORE2017",
+        "CORE2014",
+        "CORE2013",
+        "ERA2010"
+      ],
+      "series_id": "xp",
+      "suggestions": [
+        {
+          "candidates": [
+            {
+              "acronym": "XP",
+              "agreement": "same",
+              "rank": "B",
+              "score": 100.0,
+              "title": "Conference on Agile Software Development"
+            },
+            {
+              "acronym": "XP",
+              "agreement": "same",
+              "rank": "B",
+              "score": 100.0,
+              "title": "International Conference on Agile Software Development (chnaged in 2010, was International Conference on extreme Programming and Flexible Processes in Software Engineering)"
+            }
+          ],
+          "ranking_source": "CORE2018"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "XP",
+              "agreement": "same",
+              "rank": "B",
+              "score": 100.0,
+              "title": "Conference on Agile Software Development"
+            },
+            {
+              "acronym": "XP",
+              "agreement": "same",
+              "rank": "B",
+              "score": 100.0,
+              "title": "International Conference on Agile Software Development (chnaged in 2010, was International Conference on extreme Programming and Flexible Processes in Software Engineering)"
+            }
+          ],
+          "ranking_source": "CORE2017"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "XP",
+              "agreement": "same",
+              "rank": "B",
+              "score": 100.0,
+              "title": "Conference on Agile Software Development"
+            },
+            {
+              "acronym": "XP",
+              "agreement": "same",
+              "rank": "B",
+              "score": 100.0,
+              "title": "International Conference on Agile Software Development (chnaged in 2010, was International Conference on extreme Programming and Flexible Processes in Software Engineering)"
+            }
+          ],
+          "ranking_source": "CORE2014"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "XP",
+              "agreement": "same",
+              "rank": "B",
+              "score": 100.0,
+              "title": "Conference on Agile Software Development"
+            },
+            {
+              "acronym": "XP",
+              "agreement": "same",
+              "rank": "B",
+              "score": 100.0,
+              "title": "International Conference on Agile Software Development (chnaged in 2010, was International Conference on extreme Programming and Flexible Processes in Software Engineering)"
+            }
+          ],
+          "ranking_source": "CORE2013"
+        },
+        {
+          "candidates": [
+            {
+              "acronym": "XP",
+              "agreement": "same",
+              "rank": "B",
+              "score": 100.0,
+              "title": "Conference on Agile Software Development"
+            },
+            {
+              "acronym": "XP",
+              "agreement": "same",
+              "rank": "B",
+              "score": 100.0,
+              "title": "International Conference on Agile Software Development (chnaged in 2010, was International Conference on extreme Programming and Flexible Processes in Software Engineering)"
+            }
+          ],
+          "ranking_source": "ERA2010"
+        }
+      ],
+      "summary": "XP (xp) in CORE2018, CORE2017, CORE2014, CORE2013, ERA2010: two rows are almost equally close"
     },
     {
       "editions": [
@@ -6655,6 +6189,8 @@
     {
       "editions": [
         "uai-2027",
+        "mlnlp-2026",
+        "cyberai-2027",
         "adiot-2026",
         "artificialintelligence-2027",
         "cvaihongkong-2027",
@@ -6663,10 +6199,8 @@
         "gaie-2027",
         "iceb-2027",
         "iciar-2027",
-        "mlnlp-2026",
         "netai-2025",
         "aisra-2026",
-        "cyberai-2027",
         "icaips-2026",
         "icact-2027",
         "bandit-2026",
@@ -7452,23 +6986,23 @@
     {
       "editions": [
         "aitc-2027",
+        "springericiea-2027",
+        "prai-2027",
+        "crc-2027",
+        "rcae-2027",
+        "iccre-2027",
+        "icmre-2027",
+        "icric-2027",
+        "icrpa-2027",
         "arci-2027",
         "icccv-2027",
         "iceaai-2027",
-        "springericiea-2027",
-        "icmre-2027",
-        "icric-2027",
         "itca-2027",
         "mere-2027",
-        "prai-2027",
-        "rcae-2027",
         "tsinghuauniversitycacre-2027",
-        "crc-2027",
-        "icrpa-2027",
         "aisra-2026",
         "auen-2027",
         "ceu-2027",
-        "iccre-2027",
         "smarthomes-2027",
         "icdma-2027"
       ],
@@ -7583,10 +7117,10 @@
     },
     {
       "editions": [
+        "icbip-2027",
         "crps-2026",
         "icbea-2027",
         "icbemd-2027",
-        "icbip-2027",
         "ijbb-2026",
         "bioimaging-2027",
         "biosignals-2027"
@@ -7611,9 +7145,9 @@
     },
     {
       "editions": [
+        "icbip-2027",
         "bios-2026",
         "crps-2026",
-        "icbip-2027",
         "ijbb-2026"
       ],
       "id": "1cb3861396c0",
@@ -7651,10 +7185,10 @@
     },
     {
       "editions": [
-        "bios-2026",
-        "icbea-2027",
         "icbip-2027",
         "icbet-2027",
+        "bios-2026",
+        "icbea-2027",
         "ijbb-2026",
         "transecology-2026"
       ],
@@ -7712,7 +7246,7 @@
     },
     {
       "editions": [
-        "ecie-2027"
+        "ecie-99c8-2027"
       ],
       "id": "669899f0d316",
       "kind": "source_topic_unmapped",
@@ -7723,18 +7257,18 @@
     },
     {
       "editions": [
+        "iccmb-2027",
+        "iceme-2027",
+        "icaeb-2027",
+        "icscm-2027",
         "bdedm-2027",
         "ic4e-2027",
-        "icaeb-2027",
         "icber-2027",
-        "iccmb-2027",
         "iceb-2027",
-        "iceme-2027",
         "icfied-2027",
         "icibe-2027",
         "iciis-2027",
         "icmbs-2027",
-        "icscm-2027",
         "ita-2026",
         "icemme-2026",
         "jbem-2027"
@@ -8011,17 +7545,17 @@
     {
       "editions": [
         "esann-2027",
+        "icbcb-2027",
+        "mlci-2027",
         "cir-2026",
         "escim-2027",
-        "icbcb-2027",
         "ieaaie-2027",
         "mlcipr-2026",
         "ssci-2027",
         "ijcsa-2026",
         "sami-2028",
         "cicom-2021",
-        "latis-2026",
-        "mlci-2027"
+        "latis-2026"
       ],
       "id": "6bfd32ad5a78",
       "kind": "source_topic_unmapped",
@@ -8090,24 +7624,24 @@
     },
     {
       "editions": [
+        "icccn-2027",
+        "aipr-2027",
+        "icfcc-2027",
         "fcst-2027",
+        "mlmi-2027",
+        "icccs-2027",
+        "ccai-2027",
+        "springerccce-2027",
+        "mlci-2027",
         "cseitt-2026",
         "fcce-2027",
-        "icccm-2027",
-        "icccs-2027",
         "iccece-2027",
         "iccrd-2027",
-        "icfcc-2027",
         "icicse-2026",
         "icsca-2027",
-        "mlmi-2027",
-        "springerccce-2027",
         "nlaicse-2026",
-        "iccc-2026",
-        "incc-2026",
-        "ccai-2027",
-        "mlci-2027",
-        "aipr-2027"
+        "iccc-f987-2026",
+        "incc-2026"
       ],
       "id": "aba838c862a0",
       "kind": "source_topic_unmapped",
@@ -8119,25 +7653,25 @@
     {
       "editions": [
         "sibgrapi-2026",
+        "wscg-2027",
+        "icivc-2027",
+        "icsip-2027",
+        "spieicmva-2027",
+        "ccgiv-2027",
+        "cvit-2027",
+        "iccgv-2027",
         "aaip-2027",
         "asip-2026",
-        "ccgiv-2027",
         "icccv-2027",
         "spieicdip-2027",
-        "spieicmva-2027",
         "spieivsp-2027",
-        "wscg-2027",
         "ijcga-2026",
         "spt-2026",
         "cgasp-2026",
         "asig-2026",
         "icaip-2026",
-        "spieiccgv-2027",
         "iccaid-2026",
-        "ivcnz-2026",
-        "iccvda-2026",
-        "icsip-2027",
-        "cvit-2027"
+        "ivcnz-2026"
       ],
       "id": "d0b88397c164",
       "kind": "source_topic_unmapped",
@@ -8150,24 +7684,24 @@
       "editions": [
         "chi-2026",
         "cf-2027",
-        "3cvip-2027",
+        "meco-2027",
+        "icsoft-2027",
+        "isdfs-2027",
+        "cviv-2027",
         "fcst-2027",
+        "icmss-2027",
+        "spieeect-2027",
+        "cpsiot-2027",
+        "3cvip-2027",
+        "cvippr-2027",
+        "csitc-2027",
         "bdicn-2027",
         "blockdlt-2027",
         "caice-2027",
         "csea-2026",
         "csty-2026",
         "dmap-2027",
-        "es-2027",
-        "iadisis-2027",
-        "icaiit-2027",
-        "iccrd-2027",
-        "icramcs-2027",
-        "isdfs-2027",
-        "isse-2026",
-        "itca-2027",
-        "itcss-2027",
-        "meco-2027"
+        "es-2027"
       ],
       "id": "18b58a874222",
       "kind": "source_topic_unmapped",
@@ -8178,9 +7712,9 @@
     },
     {
       "editions": [
+        "secrypt-2027",
         "ijnsa-2026",
         "icissp-2027",
-        "secrypt-2027",
         "csisws-2027"
       ],
       "id": "a41aaa051959",
@@ -8257,26 +7791,26 @@
     },
     {
       "editions": [
-        "accc-2027",
-        "adns-2027",
-        "caice-2027",
-        "ccciot-2027",
-        "ccet-2027",
-        "eice-2027",
-        "emc2-2027",
-        "fcce-2027",
-        "icaigc-2027",
-        "icbdt-2027",
-        "icccbda-2027",
-        "iccci-f0f6-2027",
-        "icccm-2027",
-        "icccr-2027",
-        "icccs-2027",
-        "iccde-2027",
-        "iccee-2027",
-        "iccrd-2027",
+        "icccn-2027",
         "icfcc-2027",
-        "icipmc-2027"
+        "iccci-f0f6-2027",
+        "icivc-2027",
+        "iccde-2027",
+        "icbdt-2027",
+        "icits-2027",
+        "ccet-2027",
+        "icccbda-2027",
+        "icccs-2027",
+        "iccbd-2027",
+        "accc-2027",
+        "ccai-2027",
+        "icccr-2027",
+        "springerccce-2027",
+        "bdpc-2027",
+        "csitc-2027",
+        "icipmc-2027",
+        "icaigc-2027",
+        "adns-2027"
       ],
       "id": "8805e6381a82",
       "kind": "source_topic_unmapped",
@@ -8594,17 +8128,17 @@
     },
     {
       "editions": [
-        "acie-2027",
-        "dsde-2027",
+        "icccn-2027",
+        "data-2027",
+        "icbda-2027",
+        "icbdt-2027",
         "eccs-2027",
+        "icscm-2027",
+        "dsde-2027",
+        "acie-2027",
         "icaibd-2027",
         "icaid-2027",
-        "icbdt-2027",
-        "icccm-2027",
-        "icscm-2027",
-        "bdab-2027",
-        "icbda-2027",
-        "data-2027"
+        "bdab-2027"
       ],
       "id": "c386ecd158d1",
       "kind": "source_topic_unmapped",
@@ -8615,9 +8149,9 @@
     },
     {
       "editions": [
-        "csp-2027",
         "icispc-2027",
-        "iciei-2027"
+        "iciei-2027",
+        "csp-2027"
       ],
       "id": "d610e0741bc9",
       "kind": "source_topic_unmapped",
@@ -8641,10 +8175,10 @@
     {
       "editions": [
         "pakdd-2027",
+        "dmnlp-2027",
         "adns-2027",
         "artificialintelligence-2027",
         "cir-2026",
-        "dmnlp-2027",
         "icadis-2027",
         "mavas-2026",
         "scibt-2027",
@@ -8832,8 +8366,8 @@
     },
     {
       "editions": [
-        "aif-2027",
         "isdfs-2027",
+        "aif-2027",
         "winfc-2027"
       ],
       "id": "9555be1b00ea",
@@ -9007,11 +8541,11 @@
     },
     {
       "editions": [
+        "iccmb-2027",
+        "icscm-2027",
         "icaid-d4e5-2026",
         "ic4e-2027",
-        "icber-2027",
-        "iccmb-2027",
-        "icscm-2027"
+        "icber-2027"
       ],
       "id": "99ed02938cbc",
       "kind": "source_topic_unmapped",
@@ -9022,11 +8556,11 @@
     },
     {
       "editions": [
+        "icett-2027",
         "bdee-2027",
         "itet-2027",
         "ic4e-2027",
         "iceds-2027",
-        "icett-2027",
         "edutec-2027"
       ],
       "id": "40a7834c930f",
@@ -9054,13 +8588,13 @@
     },
     {
       "editions": [
-        "bdee-2027",
+        "iciei-2027",
+        "icett-2027",
         "eait-2027",
+        "bdee-2027",
         "eeit-2027",
         "etmis-2026",
         "hiij-2026",
-        "icett-2027",
-        "iciei-2027",
         "ieca-2027",
         "springerielr-2027",
         "icieai-2026"
@@ -9181,14 +8715,14 @@
     },
     {
       "editions": [
+        "eecr-2027",
+        "spieeect-2027",
         "cseitt-2026",
         "cvaihongkong-2027",
-        "eecr-2027",
         "eesp-2027",
         "eleg-2026",
         "iccee-2027",
         "icece-2026",
-        "spieeect-2027",
         "wece-2026",
         "rtee-2026",
         "eeice-2026",
@@ -9228,13 +8762,13 @@
     },
     {
       "editions": [
-        "eccs-2027",
-        "iccee-2027",
-        "icecc-2027",
-        "icece-2026",
         "icect-2027",
-        "mere-2027",
+        "eccs-2027",
         "aeet-2027",
+        "icecc-2027",
+        "iccee-2027",
+        "icece-2026",
+        "mere-2027",
         "wcsa-2022",
         "wcsa-2023",
         "wcsa-2024",
@@ -9283,11 +8817,11 @@
     },
     {
       "editions": [
+        "meco-2027",
+        "icons-2027",
         "cace-2027",
         "emc2-2027",
         "icara-2027",
-        "icons-2027",
-        "meco-2027",
         "sigem-2026",
         "ijesa-2026",
         "spices-2024",
@@ -9372,10 +8906,10 @@
     },
     {
       "editions": [
-        "apdsp-2027",
         "iccss-2027",
-        "icece-2026",
         "icect-2027",
+        "apdsp-2027",
+        "icece-2026",
         "iceeep-2027",
         "icwpt-2027",
         "wirelessanalytics-2027",
@@ -9394,26 +8928,26 @@
     },
     {
       "editions": [
+        "iccar-2027",
+        "icras-2027",
+        "irce-2027",
+        "springericiea-2027",
+        "crc-2027",
+        "iccre-2027",
+        "icmre-2027",
+        "apdsp-2027",
+        "ictle-2027",
+        "icecc-2027",
         "acmme-2027",
         "airc-2027",
-        "apdsp-2027",
         "bdhi-2027",
         "ccciot-2027",
         "crps-2026",
         "csea-2026",
         "eleg-2026",
-        "icecc-2027",
         "icece-2026",
-        "springericiea-2027",
-        "icmre-2027",
-        "icras-2027",
         "icrca-2027",
-        "irce-2027",
-        "ispr-2027",
-        "mere-2027",
-        "natap-2027",
-        "soea-2027",
-        "cimegsic-2027"
+        "ispr-2027"
       ],
       "id": "06812fa4dcca",
       "kind": "source_topic_unmapped",
@@ -9425,7 +8959,7 @@
     {
       "editions": [
         "25thicbm-2027",
-        "ecie-2027",
+        "ecie-99c8-2027",
         "iccem-2027"
       ],
       "id": "58f8d07ff8b0",
@@ -9437,8 +8971,8 @@
     },
     {
       "editions": [
-        "iceeep-2027",
         "icsd-2027",
+        "iceeep-2027",
         "icstm-2027",
         "icwpt-2027",
         "icerss-2027",
@@ -9654,8 +9188,8 @@
     {
       "editions": [
         "arin-2027",
-        "escim-2027",
-        "icaisc-2027"
+        "icaisc-2027",
+        "escim-2027"
       ],
       "id": "c2a3923326a2",
       "kind": "source_topic_unmapped",
@@ -9677,8 +9211,8 @@
     },
     {
       "editions": [
-        "faiml-2027",
         "saim-2027",
+        "faiml-2027",
         "ijcsitce-2026"
       ],
       "id": "98e0e0b008d0",
@@ -10124,9 +9658,9 @@
     },
     {
       "editions": [
-        "cfprobce-2027",
-        "springericiea-2027",
         "ssip-2027",
+        "springericiea-2027",
+        "cfprobce-2027",
         "icibe-2027",
         "msie-2027"
       ],
@@ -10198,18 +9732,18 @@
     },
     {
       "editions": [
+        "icbda-2027",
+        "ickea-2027",
+        "icsim-2027",
         "fcst-2027",
+        "icica-2027",
         "es-2027",
         "iadisis-2027",
         "icim-2027",
-        "ickea-2027",
-        "icsim-2027",
         "itet-2027",
         "hiij-2026",
-        "icica-2027",
         "ijait-2026",
-        "icicm-2026",
-        "icbda-2027"
+        "icicm-2026"
       ],
       "id": "d7e601855cdc",
       "kind": "source_topic_unmapped",
@@ -10243,19 +9777,19 @@
     },
     {
       "editions": [
+        "iciit-2027",
+        "icint-2027",
+        "icits-2027",
+        "ictce-2027",
+        "icicn-2027",
+        "ictc-2027",
+        "eccs-2027",
         "aaip-2027",
+        "icica-2027",
         "apit-2027",
         "asip-2026",
         "bdicn-2027",
-        "eccs-2027",
-        "iciit-2027",
         "icim-2027",
-        "icint-2027",
-        "icits-2027",
-        "ictc-2027",
-        "ictce-2027",
-        "icica-2027",
-        "icicn-2027",
         "ijist-2026",
         "iccfi-2026",
         "iciseie-2026"
@@ -10311,25 +9845,25 @@
     {
       "editions": [
         "cf-2027",
-        "iemtronics-2027",
-        "aaip-2027",
-        "acie-2027",
-        "fcst-2027",
-        "apdsp-2027",
-        "bdee-2027",
-        "cseitt-2026",
-        "csty-2026",
-        "icbcb-2027",
-        "icbip-2027",
-        "icccbda-2027",
-        "iccci-f0f6-2027",
-        "iccns-2026",
-        "iccri-2027",
+        "iccsit-2027",
         "iccsn-2027",
-        "spieicdip-2027",
-        "icicse-2026",
+        "icsoft-2027",
+        "iccci-f0f6-2027",
+        "icowc-2027",
+        "icivc-2027",
+        "icispc-2027",
+        "icsip-2027",
+        "icbda-2027",
+        "springericgda-2027",
         "icint-2027",
-        "icipmc-2027"
+        "icits-2027",
+        "iciei-2027",
+        "ictce-2027",
+        "spml-2027",
+        "icicn-2027",
+        "fcst-2027",
+        "spieicmip-2027",
+        "icccbda-2027"
       ],
       "id": "35b11921da88",
       "kind": "source_topic_unmapped",
@@ -10363,7 +9897,7 @@
     },
     {
       "editions": [
-        "ecie-2027"
+        "ecie-99c8-2027"
       ],
       "id": "9616e645e80a",
       "kind": "source_topic_unmapped",
@@ -10473,26 +10007,26 @@
     },
     {
       "editions": [
-        "aisis-2027",
-        "aitc-2027",
-        "aivrid-2027",
-        "cir-2026",
-        "csml-2027",
-        "ctml-2027",
-        "cvci-2027",
-        "fcce-2027",
-        "icaid-2027",
-        "icccr-2027",
-        "icccv-2027",
+        "aipr-2027",
         "icmlt-2027",
-        "icric-2027",
-        "ieai-2027",
-        "isai-2027",
-        "pemm-2027",
+        "ssip-2027",
+        "spml-2027",
+        "aitc-2027",
         "prai-2027",
+        "ccai-2027",
         "prml-2027",
+        "crc-2027",
+        "icccr-2027",
+        "csml-2027",
         "rcae-2027",
-        "springericmlsc-2027"
+        "iccre-2027",
+        "icoai-2027",
+        "mlci-2027",
+        "ictle-2027",
+        "ctml-2027",
+        "icric-2027",
+        "aisis-2027",
+        "aivrid-2027"
       ],
       "id": "88ded26754c8",
       "kind": "source_topic_unmapped",
@@ -10601,17 +10135,17 @@
     },
     {
       "editions": [
-        "icin-2027",
-        "aimlnet-2026",
         "iccci-f0f6-2027",
+        "icsip-2027",
         "icint-2027",
         "icits-2027",
+        "icin-2027",
+        "aimlnet-2026",
         "icsie-2027",
         "internet-2027",
         "wd-2025",
         "iccfi-2026",
         "icbct-2027",
-        "icsip-2027",
         "ccgrid-2022"
       ],
       "id": "bca5cf96ab19",
@@ -10657,8 +10191,8 @@
     },
     {
       "editions": [
-        "hiij-2026",
         "iccci-2027",
+        "hiij-2026",
         "ijmvsc-2026",
         "bdab-2027"
       ],
@@ -10750,9 +10284,9 @@
     },
     {
       "editions": [
+        "icll-2027",
         "natap-2027",
         "natl-2026",
-        "icll-2027",
         "iclll-2026",
         "iccll-2027"
       ],
@@ -10856,12 +10390,12 @@
     },
     {
       "editions": [
+        "icett-2027",
         "conedu-2027",
         "efai-2027",
         "aieta-2027",
         "aixacademy-2027",
         "iceds-2027",
-        "icett-2027",
         "ije-2026",
         "ai4ei-2026"
       ],
@@ -10930,8 +10464,8 @@
     },
     {
       "editions": [
-        "ehss-2027",
         "icll-2027",
+        "ehss-2027",
         "lcs-2027",
         "springoslc-2027",
         "times-2027",
@@ -11071,9 +10605,9 @@
     {
       "editions": [
         "springericiea-2027",
+        "ictle-2027",
         "icmimt-2027",
         "ieai-2027",
-        "ictle-2027",
         "gim-2027",
         "ifacincomsimca-2027",
         "icdma-2027"
@@ -11169,17 +10703,17 @@
     },
     {
       "editions": [
-        "iiphdw-2027",
         "aame-2027",
+        "rcae-2027",
+        "icmre-2027",
+        "icmerr-2027",
+        "icric-2027",
+        "iiphdw-2027",
         "acmme-2027",
         "icara-2027",
-        "icmerr-2027",
         "icmimt-2027",
-        "icmre-2027",
-        "icric-2027",
         "mere-2027",
         "pemm-2027",
-        "rcae-2027",
         "ame-2026",
         "rtme-2027",
         "springerisdea-2027",
@@ -11206,11 +10740,11 @@
     },
     {
       "editions": [
+        "iccar-2027",
+        "crc-2027",
+        "rcae-2027",
         "airc-2027",
         "mere-2027",
-        "rcae-2027",
-        "crc-2027",
-        "iccar-2027",
         "rtme-2027"
       ],
       "id": "587476e64056",
@@ -11269,10 +10803,10 @@
     },
     {
       "editions": [
+        "spieicmip-2027",
+        "icbip-2027",
         "icbea-2027",
         "icbemd-2027",
-        "icbip-2027",
-        "spieicmip-2027",
         "cvpathvision4neuroatwacv-2027",
         "bioimaging-2027",
         "ipor-2026"
@@ -11308,9 +10842,9 @@
     },
     {
       "editions": [
+        "icbet-2027",
         "icbea-2027",
         "aiih-2027",
-        "icbet-2027",
         "spieimip-2027",
         "transgenderecology-2026"
       ],
@@ -11471,8 +11005,8 @@
         "mswim-2025",
         "wowmom-2026",
         "icmu-2027",
-        "icons-2027",
         "icwmc-2027",
+        "icons-2027",
         "icsnc-2027",
         "ijwmn-2026",
         "wcsa-2022",
@@ -11514,8 +11048,8 @@
     },
     {
       "editions": [
-        "iccss-2027",
         "springericgda-2027",
+        "iccss-2027",
         "srse-2027",
         "tsinghuauniversitycacre-2027",
         "cmsda-2026",
@@ -11829,25 +11363,25 @@
     {
       "editions": [
         "wowmom-2026",
+        "iccsn-2027",
+        "icowc-2027",
+        "icsip-2027",
+        "icicn-2027",
+        "ictc-2027",
+        "icet-2027",
+        "cncit-2027",
+        "anfc-2027",
         "icin-2027",
         "iccns-2026",
-        "iccsn-2027",
-        "icet-2027",
-        "icowc-2027",
-        "ictc-2027",
         "m2ec-2027",
         "nbiot-2027",
         "networks-2026",
         "nmco-2027",
-        "anfc-2027",
-        "icicn-2027",
         "ijcsa-2026",
         "ijngn-2026",
         "ijsptm-2026",
         "mobislice-2022",
-        "grows-2023",
-        "mobislice-2023",
-        "apcc-2025"
+        "grows-2023"
       ],
       "id": "16596d990cec",
       "kind": "source_topic_unmapped",
@@ -11892,11 +11426,11 @@
     {
       "editions": [
         "esann-2027",
+        "mlann-2027",
+        "icaisc-2027",
         "ai-2026",
         "aibd-2027",
         "cvnn-2027",
-        "icaisc-2027",
-        "mlann-2027",
         "ijsc-2026",
         "ijscai-2026",
         "ncta-2026"
@@ -12349,8 +11883,8 @@
     },
     {
       "editions": [
-        "iceeep-2027",
-        "aees-2027"
+        "aees-2027",
+        "iceeep-2027"
       ],
       "id": "f59c46bf7de3",
       "kind": "source_topic_unmapped",
@@ -12361,12 +11895,12 @@
     },
     {
       "editions": [
-        "eesp-2027",
-        "iceaai-2027",
-        "icece-2026",
         "icect-2027",
         "spieeect-2027",
         "aeet-2027",
+        "eesp-2027",
+        "iceaai-2027",
+        "icece-2026",
         "iceeep-2027"
       ],
       "id": "ef5cf02f7238",
@@ -12658,8 +12192,8 @@
     },
     {
       "editions": [
-        "iceeep-2027",
-        "aees-2027"
+        "aees-2027",
+        "iceeep-2027"
       ],
       "id": "e83935a8177a",
       "kind": "source_topic_unmapped",
@@ -13062,9 +12596,9 @@
     },
     {
       "editions": [
-        "digitwin-2027",
-        "iccss-2027",
         "eaivaluetools-2027",
+        "iccss-2027",
+        "digitwin-2027",
         "ijccms-2026",
         "spectscns-2022",
         "amms-2026",
@@ -13082,9 +12616,9 @@
     },
     {
       "editions": [
+        "anfc-2027",
         "icscis-2027",
         "ie-2027",
-        "anfc-2027",
         "sensors-2021"
       ],
       "id": "b2edd473e83b",
@@ -13096,8 +12630,8 @@
     },
     {
       "editions": [
-        "icecc-2027",
         "aeet-2027",
+        "icecc-2027",
         "eaismartgift-2020",
         "eaismartgift-2021",
         "eaismartgift-2022",
@@ -13272,11 +12806,11 @@
     },
     {
       "editions": [
+        "saim-2027",
+        "icaisc-2027",
         "ai-2026",
         "aisca-2027",
-        "icaisc-2027",
         "mlsc-2027",
-        "saim-2027",
         "ijite-2026",
         "ijsc-2026",
         "ijscai-2026",
@@ -13291,9 +12825,9 @@
     },
     {
       "editions": [
+        "icsoft-2027",
         "seapp-2026",
-        "iotsec-2026",
-        "icsoft-2027"
+        "iotsec-2026"
       ],
       "id": "c2148110849a",
       "kind": "source_topic_unmapped",
@@ -13319,10 +12853,10 @@
     },
     {
       "editions": [
+        "icns-2027",
         "aimlnet-2026",
         "cybersec-2027",
         "iariacongress-2027",
-        "icns-2027",
         "itcss-2027",
         "seapp-2026",
         "dtrsj-2026",
@@ -13475,9 +13009,9 @@
     },
     {
       "editions": [
+        "icsd-2027",
         "cimegsic-2027",
         "iceeep-2027",
-        "icsd-2027",
         "icstm-2027",
         "icwpt-2027",
         "pspc-2025",
@@ -13516,13 +13050,13 @@
     },
     {
       "editions": [
-        "ifsp-2027",
-        "prml-2027",
         "icoias-2027",
+        "prml-2027",
+        "icccas-2027",
+        "ifsp-2027",
         "msie-2027",
         "isse-f9a8-2021",
-        "springericcpr-2026",
-        "icccas-2027"
+        "springericcpr-2026"
       ],
       "id": "b25c61c97e38",
       "kind": "source_topic_unmapped",
@@ -13580,11 +13114,11 @@
     },
     {
       "editions": [
+        "icll-2027",
+        "icett-2027",
         "efai-2027",
         "aieta-2027",
         "histocrypt-2027",
-        "icett-2027",
-        "icll-2027",
         "ije-2026",
         "tera-2027"
       ],
@@ -13892,11 +13426,11 @@
     },
     {
       "editions": [
+        "iccgv-2027",
         "aivrid-2027",
         "cvnn-2027",
         "namsp-2026",
         "spiemcvr-2026",
-        "spieiccgv-2027",
         "aivrv-2026",
         "explora-2027",
         "namsp-2027"
@@ -13932,10 +13466,10 @@
     },
     {
       "editions": [
+        "cviv-2027",
         "cdivp-2027",
         "sigi-2026",
         "sipo-2027",
-        "cviv-2027",
         "ijcga-2026",
         "aivrv-2026"
       ],
@@ -14073,6 +13607,45 @@
       "summary": "Source topic \"workshop\" has no mapping (1 editions)"
     },
     {
+      "edition_id": "abz-2027",
+      "id": "160e0689d8e4",
+      "kind": "topics_unknown",
+      "name": "International Conference on Rigorous State-Based Methods",
+      "new": true,
+      "override_yaml": "- edition: abz-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:595-2027"
+      ],
+      "summary": "abz-2027: no topic for \"International Conference on Rigorous State-Based Methods\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "acess-2027",
+      "id": "a4b74c68dfda",
+      "kind": "topics_unknown",
+      "name": "International Conference on Advanced Civil Engineering and Smart Structures",
+      "new": true,
+      "override_yaml": "- edition: acess-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4475-2027"
+      ],
+      "summary": "acess-2027: no topic for \"International Conference on Advanced Civil Engineering and Smart Structures\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "acit-2027",
+      "id": "e60676aaafb4",
+      "kind": "topics_unknown",
+      "name": "International Conference on Advanced Computer Information Technologies",
+      "new": true,
+      "override_yaml": "- edition: acit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2645-2027"
+      ],
+      "summary": "acit-2027: no topic for \"International Conference on Advanced Computer Information Technologies\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "act-2027",
       "id": "957adf33f9a7",
       "kind": "topics_unknown",
@@ -14128,6 +13701,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "amtme-2027",
+      "id": "cf0156d318e6",
+      "kind": "topics_unknown",
+      "name": "International Conference on Advanced Manufacturing Technology and Materials Engineering",
+      "new": true,
+      "override_yaml": "- edition: amtme-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2807-2027"
+      ],
+      "summary": "amtme-2027: no topic for \"International Conference on Advanced Manufacturing Technology and Materials Engineering\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "anela-2027",
       "id": "fea05063adf1",
       "kind": "topics_unknown",
@@ -14164,6 +13750,19 @@
         "openreview:aclweb.org/AACL-IJCNLP/2026/Workshop/ARRSI"
       ],
       "summary": "arrsi-2026: no topic for \"First Workshop on Autonomous Research and Recursive Self-Improvement (ARRSI 2026)\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "atigb-2027",
+      "id": "6b73a81918b3",
+      "kind": "topics_unknown",
+      "name": "International Conference on Applying New Technology in Green Buildings",
+      "new": true,
+      "override_yaml": "- edition: atigb-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5944-2027"
+      ],
+      "summary": "atigb-2027: no topic for \"International Conference on Applying New Technology in Green Buildings\"",
       "unmapped": []
     },
     {
@@ -14207,6 +13806,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "biosensors-2027",
+      "id": "c9c75fac0526",
+      "kind": "topics_unknown",
+      "name": "IEEE BioSensors Conference",
+      "new": true,
+      "override_yaml": "- edition: biosensors-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5323-2027"
+      ],
+      "summary": "biosensors-2027: no topic for \"IEEE BioSensors Conference\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "camsap-2027",
       "id": "0c1d0ad0138b",
       "kind": "topics_unknown",
@@ -14217,6 +13829,32 @@
         "official:camsap-2027"
       ],
       "summary": "camsap-2027: no topic for \"IEEE International Workshop on Computational Advances in Multi-Sensor Adaptive Processing\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "ccseit-2027",
+      "id": "16c724cbe492",
+      "kind": "topics_unknown",
+      "name": "International Conference on Computer Science, Engineering and Information Technology",
+      "new": true,
+      "override_yaml": "- edition: ccseit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:3205-2027"
+      ],
+      "summary": "ccseit-2027: no topic for \"International Conference on Computer Science, Engineering and Information Technology\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "ceac-2027",
+      "id": "902ff0ae1240",
+      "kind": "topics_unknown",
+      "name": "International Civil Engineering and Architecture Conference",
+      "new": true,
+      "override_yaml": "- edition: ceac-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4485-2027"
+      ],
+      "summary": "ceac-2027: no topic for \"International Civil Engineering and Architecture Conference\"",
       "unmapped": []
     },
     {
@@ -14236,6 +13874,19 @@
         "communication",
         "engineering"
       ]
+    },
+    {
+      "edition_id": "cguodishacon-2027",
+      "id": "20968072d092",
+      "kind": "topics_unknown",
+      "name": "C. V. Raman Global University International Conference on Emerging Computing and Engineering Technologies",
+      "new": true,
+      "override_yaml": "- edition: cguodishacon-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5920-2027"
+      ],
+      "summary": "cguodishacon-2027: no topic for \"C. V. Raman Global University International Conference on Emerging Computing and Engineering Technologies\"",
+      "unmapped": []
     },
     {
       "edition_id": "cied-2026",
@@ -14264,6 +13915,45 @@
       "unmapped": []
     },
     {
+      "edition_id": "cobem-2027",
+      "id": "6d57708d9269",
+      "kind": "topics_unknown",
+      "name": "International Congress of Mechanical Engineering",
+      "new": true,
+      "override_yaml": "- edition: cobem-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:3124-2027"
+      ],
+      "summary": "cobem-2027: no topic for \"International Congress of Mechanical Engineering\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "coit-2027",
+      "id": "ea38aab44efe",
+      "kind": "topics_unknown",
+      "name": "International Conference on Computing and Information Technology",
+      "new": true,
+      "override_yaml": "- edition: coit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4140-2027"
+      ],
+      "summary": "coit-2027: no topic for \"International Conference on Computing and Information Technology\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "coolchips-2027",
+      "id": "d64b5782ef51",
+      "kind": "topics_unknown",
+      "name": "IEEE Symposium on Low-Power and High-Speed Chips and Systems",
+      "new": true,
+      "override_yaml": "- edition: coolchips-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:3130-2027"
+      ],
+      "summary": "coolchips-2027: no topic for \"IEEE Symposium on Low-Power and High-Speed Chips and Systems\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "cosite-2027",
       "id": "ba06db26af5c",
       "kind": "topics_unknown",
@@ -14277,6 +13967,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "coudp-2027",
+      "id": "bc601f24aa23",
+      "kind": "topics_unknown",
+      "name": "International Conference on Urban Design and Planning",
+      "new": true,
+      "override_yaml": "- edition: coudp-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5059-2027"
+      ],
+      "summary": "coudp-2027: no topic for \"International Conference on Urban Design and Planning\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "csf-2027",
       "id": "cfccfc6e9392",
       "kind": "topics_unknown",
@@ -14287,6 +13990,32 @@
         "openreview:CSF/2027/Conference"
       ],
       "summary": "csf-2027: no topic for \"Canine Science Forum 2027\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "csita-2027",
+      "id": "3490ea9ede41",
+      "kind": "topics_unknown",
+      "name": "International Conference on Computer Science, Information Technology and Applications",
+      "new": true,
+      "override_yaml": "- edition: csita-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:3621-2027"
+      ],
+      "summary": "csita-2027: no topic for \"International Conference on Computer Science, Information Technology and Applications\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "dapps-2027",
+      "id": "e5f84964d0d2",
+      "kind": "topics_unknown",
+      "name": "IEEE International Conference on Decentralized Applications and Infrastructures",
+      "new": true,
+      "override_yaml": "- edition: dapps-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2932-2027"
+      ],
+      "summary": "dapps-2027: no topic for \"IEEE International Conference on Decentralized Applications and Infrastructures\"",
       "unmapped": []
     },
     {
@@ -14308,6 +14037,32 @@
       ]
     },
     {
+      "edition_id": "debs-2027",
+      "id": "efc4d9e1d0b6",
+      "kind": "topics_unknown",
+      "name": "ACM International Conference on Distributed and Event‐Based Systems",
+      "new": true,
+      "override_yaml": "- edition: debs-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:97-2027"
+      ],
+      "summary": "debs-2027: no topic for \"ACM International Conference on Distributed and Event‐Based Systems\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "deon-2027",
+      "id": "d32eea04e7fc",
+      "kind": "topics_unknown",
+      "name": "International Conference on Deontic Logic and Normative Systems",
+      "new": true,
+      "override_yaml": "- edition: deon-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5869-2027"
+      ],
+      "summary": "deon-2027: no topic for \"International Conference on Deontic Logic and Normative Systems\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "dgfs-2027",
       "id": "af068f924c24",
       "kind": "topics_unknown",
@@ -14318,6 +14073,45 @@
         "openreview:DGfS.de/2027/Conference_Poster_Session"
       ],
       "summary": "dgfs-2027: no topic for \"CL 2027 Poster Session\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "digitas-2027",
+      "id": "d4571b4eb5e3",
+      "kind": "topics_unknown",
+      "name": "International Conference on Digitalization and Smart Solutions",
+      "new": true,
+      "override_yaml": "- edition: digitas-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5085-2027"
+      ],
+      "summary": "digitas-2027: no topic for \"International Conference on Digitalization and Smart Solutions\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "dmii-2027",
+      "id": "7835752b38ed",
+      "kind": "topics_unknown",
+      "name": "International Conference on Digital Manufacturing and Industrial Intelligence",
+      "new": true,
+      "override_yaml": "- edition: dmii-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:6016-2027"
+      ],
+      "summary": "dmii-2027: no topic for \"International Conference on Digital Manufacturing and Industrial Intelligence\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "dsm-2027",
+      "id": "201baf75b3c3",
+      "kind": "topics_unknown",
+      "name": "International Dependency and Structure Modelling Conference",
+      "new": true,
+      "override_yaml": "- edition: dsm-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5644-2027"
+      ],
+      "summary": "dsm-2027: no topic for \"International Dependency and Structure Modelling Conference\"",
       "unmapped": []
     },
     {
@@ -14388,6 +14182,32 @@
       "unmapped": []
     },
     {
+      "edition_id": "ecgbl-2027",
+      "id": "7af9e46b822a",
+      "kind": "topics_unknown",
+      "name": "European Conference on Game Based Learning",
+      "new": true,
+      "override_yaml": "- edition: ecgbl-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:3040-2027"
+      ],
+      "summary": "ecgbl-2027: no topic for \"European Conference on Game Based Learning\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "eit-2027",
+      "id": "8e8a3643a1c2",
+      "kind": "topics_unknown",
+      "name": "International Conference on Electro/Information Technology",
+      "new": true,
+      "override_yaml": "- edition: eit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:1367-2027"
+      ],
+      "summary": "eit-2027: no topic for \"International Conference on Electro/Information Technology\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "emmental-2027",
       "id": "5c6f9455b726",
       "kind": "topics_unknown",
@@ -14420,6 +14240,45 @@
       ]
     },
     {
+      "edition_id": "esref-2027",
+      "id": "0460b1bab412",
+      "kind": "topics_unknown",
+      "name": "European Symposium on Reliability of Electron Devices, Failure Physics and Analysis",
+      "new": true,
+      "override_yaml": "- edition: esref-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5294-2027"
+      ],
+      "summary": "esref-2027: no topic for \"European Symposium on Reliability of Electron Devices, Failure Physics and Analysis\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "ests-2027",
+      "id": "fe4b390ccf54",
+      "kind": "topics_unknown",
+      "name": "IEEE Electric Ship Technologies Symposium",
+      "new": true,
+      "override_yaml": "- edition: ests-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5927-2027"
+      ],
+      "summary": "ests-2027: no topic for \"IEEE Electric Ship Technologies Symposium\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "ethics-2027",
+      "id": "bdf4a505e566",
+      "kind": "topics_unknown",
+      "name": "IEEE International Symposium on Ethics in Engineering, Science, and Technology",
+      "new": true,
+      "override_yaml": "- edition: ethics-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5953-2027"
+      ],
+      "summary": "ethics-2027: no topic for \"IEEE International Symposium on Ethics in Engineering, Science, and Technology\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "eurobioc-2027",
       "id": "01e9d68cb5e3",
       "kind": "topics_unknown",
@@ -14447,6 +14306,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "ficc-2027",
+      "id": "b89f548659a6",
+      "kind": "topics_unknown",
+      "name": "Future of Information and Computing Conference",
+      "new": true,
+      "override_yaml": "- edition: ficc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2264-2027"
+      ],
+      "summary": "ficc-2027: no topic for \"Future of Information and Computing Conference\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "fightingtothefinish-2025",
       "id": "600b3c48771f",
       "kind": "topics_unknown",
@@ -14463,6 +14335,19 @@
         "political science",
         "society"
       ]
+    },
+    {
+      "edition_id": "fmat-2027",
+      "id": "e1dabaf90127",
+      "kind": "topics_unknown",
+      "name": "International Conference on Functional Materials and Applied Technologies",
+      "new": true,
+      "override_yaml": "- edition: fmat-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:3064-2027"
+      ],
+      "summary": "fmat-2027: no topic for \"International Conference on Functional Materials and Applied Technologies\"",
+      "unmapped": []
     },
     {
       "edition_id": "forc-2027",
@@ -14499,6 +14384,7 @@
       "override_yaml": "- edition: ftc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "ccfddl:ftc27",
+        "conferencepartner:1909-2027",
         "official:ftc-2027"
       ],
       "summary": "ftc-2027: no topic for \"Future Technologies Conference\"",
@@ -14528,6 +14414,19 @@
         "wikicfp:177124"
       ],
       "summary": "i4cs-2024: no topic for \"24th International Conference on Innovations for Community Services\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "i4cs-2027",
+      "id": "96982ffe4ab3",
+      "kind": "topics_unknown",
+      "name": "International Conference on Innovations for Community Services",
+      "new": true,
+      "override_yaml": "- edition: i4cs-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5670-2027"
+      ],
+      "summary": "i4cs-2027: no topic for \"International Conference on Innovations for Community Services\"",
       "unmapped": []
     },
     {
@@ -14562,6 +14461,110 @@
       "unmapped": []
     },
     {
+      "edition_id": "icace-2027",
+      "id": "c9b0bed17c99",
+      "kind": "topics_unknown",
+      "name": "International Conference on Architecture and Civil Engineering",
+      "new": true,
+      "override_yaml": "- edition: icace-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4276-2027"
+      ],
+      "summary": "icace-2027: no topic for \"International Conference on Architecture and Civil Engineering\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icacm-2027",
+      "id": "6b2a87ddbbd8",
+      "kind": "topics_unknown",
+      "name": "International Conference on Advanced Composite Materials",
+      "new": true,
+      "override_yaml": "- edition: icacm-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:3289-2027"
+      ],
+      "summary": "icacm-2027: no topic for \"International Conference on Advanced Composite Materials\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icacte-2027",
+      "id": "0a2f8a0e842d",
+      "kind": "topics_unknown",
+      "name": "International Conference on Advanced Computer Theory and Engineering",
+      "new": true,
+      "override_yaml": "- edition: icacte-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:3146-2027"
+      ],
+      "summary": "icacte-2027: no topic for \"International Conference on Advanced Computer Theory and Engineering\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icapm-2027",
+      "id": "3345f1924e12",
+      "kind": "topics_unknown",
+      "name": "International Conference on Applied Physics and Mathematics",
+      "new": true,
+      "override_yaml": "- edition: icapm-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:3400-2027"
+      ],
+      "summary": "icapm-2027: no topic for \"International Conference on Applied Physics and Mathematics\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icaset-2027",
+      "id": "f9a476a248c9",
+      "kind": "topics_unknown",
+      "name": "International Conference on Advanced Systems and Emergent Technologies",
+      "new": true,
+      "override_yaml": "- edition: icaset-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4215-2027"
+      ],
+      "summary": "icaset-2027: no topic for \"International Conference on Advanced Systems and Emergent Technologies\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icast-2027",
+      "id": "2968eeb5ff28",
+      "kind": "topics_unknown",
+      "name": "International Conference on Advanced Science and Technology",
+      "new": true,
+      "override_yaml": "- edition: icast-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5982-2027"
+      ],
+      "summary": "icast-2027: no topic for \"International Conference on Advanced Science and Technology\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icbsbt-2027",
+      "id": "08a10fe53971",
+      "kind": "topics_unknown",
+      "name": "International Conference on Bio-Science and Bio-Technology",
+      "new": true,
+      "override_yaml": "- edition: icbsbt-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4228-2027"
+      ],
+      "summary": "icbsbt-2027: no topic for \"International Conference on Bio-Science and Bio-Technology\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "iccait-2027",
+      "id": "944f122c0e02",
+      "kind": "topics_unknown",
+      "name": "International Conference on Computer Application and Information Technology",
+      "new": true,
+      "override_yaml": "- edition: iccait-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4162-2027"
+      ],
+      "summary": "iccait-2027: no topic for \"International Conference on Computer Application and Information Technology\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "iccaworkshop-2026",
       "id": "941926639c65",
       "kind": "topics_unknown",
@@ -14576,6 +14579,149 @@
       "unmapped": []
     },
     {
+      "edition_id": "iccbe-2027",
+      "id": "ef2a4e017062",
+      "kind": "topics_unknown",
+      "name": "International Conference on Computation, Big-Data and Engineering",
+      "new": true,
+      "override_yaml": "- edition: iccbe-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5432-2027"
+      ],
+      "summary": "iccbe-2027: no topic for \"International Conference on Computation, Big-Data and Engineering\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "iccc-2027",
+      "id": "f03f775eb9ef",
+      "kind": "topics_unknown",
+      "name": "International Conference on Computational Creativity",
+      "new": true,
+      "override_yaml": "- edition: iccc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5672-2027"
+      ],
+      "summary": "iccc-2027: no topic for \"International Conference on Computational Creativity\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icccs-a298-2027",
+      "id": "ba1f30185491",
+      "kind": "topics_unknown",
+      "name": "International Conference on Computer and Computing Science",
+      "new": true,
+      "override_yaml": "- edition: icccs-a298-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4225-2027"
+      ],
+      "summary": "icccs-a298-2027: no topic for \"International Conference on Computer and Computing Science\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "iccea-2027",
+      "id": "eeefccc33b4b",
+      "kind": "topics_unknown",
+      "name": "International Conference on Computer Engineering and Application",
+      "new": true,
+      "override_yaml": "- edition: iccea-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5156-2027"
+      ],
+      "summary": "iccea-2027: no topic for \"International Conference on Computer Engineering and Application\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "iccet-5451-2027",
+      "id": "b9fdb55698ce",
+      "kind": "topics_unknown",
+      "name": "International Conference on Contemporary Engineering and Technology",
+      "new": true,
+      "override_yaml": "- edition: iccet-5451-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4938-2027"
+      ],
+      "summary": "iccet-5451-2027: no topic for \"International Conference on Contemporary Engineering and Technology\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "iccgi-2027",
+      "id": "872827fb0cf2",
+      "kind": "topics_unknown",
+      "name": "International Multi-Conference on Computing in the Global Information Technology",
+      "new": true,
+      "override_yaml": "- edition: iccgi-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:1206-2027"
+      ],
+      "summary": "iccgi-2027: no topic for \"International Multi-Conference on Computing in the Global Information Technology\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "iccoe-2027",
+      "id": "a5cefcb8cb94",
+      "kind": "topics_unknown",
+      "name": "International Conference on Coastal and Ocean Engineering",
+      "new": true,
+      "override_yaml": "- edition: iccoe-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5485-2027"
+      ],
+      "summary": "iccoe-2027: no topic for \"International Conference on Coastal and Ocean Engineering\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "iccta-a518-2027",
+      "id": "0ee56bae7891",
+      "kind": "topics_unknown",
+      "name": "International Conference on Computer Technology Applications",
+      "new": true,
+      "override_yaml": "- edition: iccta-a518-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4108-2027"
+      ],
+      "summary": "iccta-a518-2027: no topic for \"International Conference on Computer Technology Applications\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icctac-2027",
+      "id": "9e86af4da45f",
+      "kind": "topics_unknown",
+      "name": "International Conference on Current Trends in Advanced Computing",
+      "new": true,
+      "override_yaml": "- edition: icctac-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5379-2027"
+      ],
+      "summary": "icctac-2027: no topic for \"International Conference on Current Trends in Advanced Computing\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icctech-2027",
+      "id": "a7dde48fa7ca",
+      "kind": "topics_unknown",
+      "name": "International Conference on Computer Technologies",
+      "new": true,
+      "override_yaml": "- edition: icctech-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4940-2027"
+      ],
+      "summary": "icctech-2027: no topic for \"International Conference on Computer Technologies\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icdca-2027",
+      "id": "14a01efcb960",
+      "kind": "topics_unknown",
+      "name": "International Conference on Digital Contents and Applications",
+      "new": true,
+      "override_yaml": "- edition: icdca-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4232-2027"
+      ],
+      "summary": "icdca-2027: no topic for \"International Conference on Digital Contents and Applications\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "icdl-2027",
       "id": "1c75f59c4223",
       "kind": "topics_unknown",
@@ -14583,10 +14729,37 @@
       "new": false,
       "override_yaml": "- edition: icdl-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "conferencepartner:4030-2027",
         "official:icdl-2027",
         "openreview:IEEE.org/ICDL/2027/Conference"
       ],
       "summary": "icdl-2027: no topic for \"2027 IEEE International Conference on Development and Learning\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icds-2027",
+      "id": "382bb1c0ffe2",
+      "kind": "topics_unknown",
+      "name": "International Conference on Digital Society",
+      "new": true,
+      "override_yaml": "- edition: icds-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4058-2027"
+      ],
+      "summary": "icds-2027: no topic for \"International Conference on Digital Society\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icecer-2027",
+      "id": "3eaafef4d250",
+      "kind": "topics_unknown",
+      "name": "International Conference on Electrical and Computer Engineering Researches",
+      "new": true,
+      "override_yaml": "- edition: icecer-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4856-2027"
+      ],
+      "summary": "icecer-2027: no topic for \"International Conference on Electrical and Computer Engineering Researches\"",
       "unmapped": []
     },
     {
@@ -14600,6 +14773,45 @@
         "edas:36005"
       ],
       "summary": "icefea-2027: no topic for \"10th EFEA joint international conference on Ethical Functioning Ecosystem & Aesthetic\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "iceim-2027",
+      "id": "b04a8a320570",
+      "kind": "topics_unknown",
+      "name": "International Conference on Engineering and Innovative Materials",
+      "new": true,
+      "override_yaml": "- edition: iceim-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2697-2027"
+      ],
+      "summary": "iceim-2027: no topic for \"International Conference on Engineering and Innovative Materials\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icfgit-2027",
+      "id": "c8a28b1d5079",
+      "kind": "topics_unknown",
+      "name": "International Conference on Future Generation Information Technology",
+      "new": true,
+      "override_yaml": "- edition: icfgit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4364-2027"
+      ],
+      "summary": "icfgit-2027: no topic for \"International Conference on Future Generation Information Technology\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icfmce-2027",
+      "id": "6106023b4e26",
+      "kind": "topics_unknown",
+      "name": "International Conference on Functional Materials and Chemical Engineering",
+      "new": true,
+      "override_yaml": "- edition: icfmce-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2116-2027"
+      ],
+      "summary": "icfmce-2027: no topic for \"International Conference on Functional Materials and Chemical Engineering\"",
       "unmapped": []
     },
     {
@@ -14621,6 +14833,45 @@
       ]
     },
     {
+      "edition_id": "icgcet-2027",
+      "id": "2ca57c8e89a8",
+      "kind": "topics_unknown",
+      "name": "International Conference on Green Computing and Engineering Technologies",
+      "new": true,
+      "override_yaml": "- edition: icgcet-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2426-2027"
+      ],
+      "summary": "icgcet-2027: no topic for \"International Conference on Green Computing and Engineering Technologies\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icgst-2027",
+      "id": "57ddfc3bf1b2",
+      "kind": "topics_unknown",
+      "name": "International Conference on Green and Smart Technology",
+      "new": true,
+      "override_yaml": "- edition: icgst-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5977-2027"
+      ],
+      "summary": "icgst-2027: no topic for \"International Conference on Green and Smart Technology\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icicit-2027",
+      "id": "ecb63f3f900d",
+      "kind": "topics_unknown",
+      "name": "International Conference on Inventive Computation and Information Technologies",
+      "new": true,
+      "override_yaml": "- edition: icicit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:116-2027"
+      ],
+      "summary": "icicit-2027: no topic for \"International Conference on Inventive Computation and Information Technologies\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "icict-2027",
       "id": "6ae9e0fcbb86",
       "kind": "topics_unknown",
@@ -14628,9 +14879,62 @@
       "new": false,
       "override_yaml": "- edition: icict-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "conferencepartner:2785-2027",
         "openreview:ICICT.org/2027/Conference"
       ],
       "summary": "icict-2027: no topic for \"The 10th International Conference on Information and Computer Technologies\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icict-2b4d-2027",
+      "id": "90167159c242",
+      "kind": "topics_unknown",
+      "name": "International Conference on Inventive Computation Technologies",
+      "new": true,
+      "override_yaml": "- edition: icict-2b4d-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2265-2027"
+      ],
+      "summary": "icict-2b4d-2027: no topic for \"International Conference on Inventive Computation Technologies\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icimia-2027",
+      "id": "ccc258ea9d44",
+      "kind": "topics_unknown",
+      "name": "International Conference on Innovative Mechanisms for Industry Applications",
+      "new": true,
+      "override_yaml": "- edition: icimia-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5280-2027"
+      ],
+      "summary": "icimia-2027: no topic for \"International Conference on Innovative Mechanisms for Industry Applications\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icirca-2027",
+      "id": "0b0d453a74fa",
+      "kind": "topics_unknown",
+      "name": "International Conference on Inventive Research in Computing Applications",
+      "new": true,
+      "override_yaml": "- edition: icirca-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2767-2027"
+      ],
+      "summary": "icirca-2027: no topic for \"International Conference on Inventive Research in Computing Applications\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icirtt-2027",
+      "id": "d7d917f3e858",
+      "kind": "topics_unknown",
+      "name": "International Conference on Interdisciplinary Research Theory and Technology",
+      "new": true,
+      "override_yaml": "- edition: icirtt-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4177-2027"
+      ],
+      "summary": "icirtt-2027: no topic for \"International Conference on Interdisciplinary Research Theory and Technology\"",
       "unmapped": []
     },
     {
@@ -14644,6 +14948,84 @@
         "openreview:aisnet.org/ICIS/2026/PDW/Autonomous_Scholarship"
       ],
       "summary": "icis-2026: no topic for \"ICIS 2026 Professional Development Workshop (PDW) on Autonomous Scholarship\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icit-2027",
+      "id": "eefc94f93657",
+      "kind": "topics_unknown",
+      "name": "International Conference on Information Technology",
+      "new": true,
+      "override_yaml": "- edition: icit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4521-2027"
+      ],
+      "summary": "icit-2027: no topic for \"International Conference on Information Technology\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icita-2027",
+      "id": "9431bd42d17c",
+      "kind": "topics_unknown",
+      "name": "International Conference on Information Technology and Applications",
+      "new": true,
+      "override_yaml": "- edition: icita-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:1042-2027"
+      ],
+      "summary": "icita-2027: no topic for \"International Conference on Information Technology and Applications\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icitcs-2027",
+      "id": "5bb3275d373d",
+      "kind": "topics_unknown",
+      "name": "International Conference on Information Technology and Computer Science",
+      "new": true,
+      "override_yaml": "- edition: icitcs-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4186-2027"
+      ],
+      "summary": "icitcs-2027: no topic for \"International Conference on Information Technology and Computer Science\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icitl-2027",
+      "id": "6410e4221a57",
+      "kind": "topics_unknown",
+      "name": "International Conference of Innovative Technologies and Learning",
+      "new": true,
+      "override_yaml": "- edition: icitl-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:3329-2027"
+      ],
+      "summary": "icitl-2027: no topic for \"International Conference of Innovative Technologies and Learning\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icmdrse-2027",
+      "id": "cd2903c8e265",
+      "kind": "topics_unknown",
+      "name": "International Conference on Multidisciplinary Research in Science and Engineering",
+      "new": true,
+      "override_yaml": "- edition: icmdrse-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5946-2027"
+      ],
+      "summary": "icmdrse-2027: no topic for \"International Conference on Multidisciplinary Research in Science and Engineering\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icmece-2027",
+      "id": "9dece3472cc8",
+      "kind": "topics_unknown",
+      "name": "International Conference on Mechanical Engineering",
+      "new": true,
+      "override_yaml": "- edition: icmece-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4423-2027"
+      ],
+      "summary": "icmece-2027: no topic for \"International Conference on Mechanical Engineering\"",
       "unmapped": []
     },
     {
@@ -14661,6 +15043,162 @@
       "unmapped": []
     },
     {
+      "edition_id": "icmpme-2027",
+      "id": "a5ea6652dfcf",
+      "kind": "topics_unknown",
+      "name": "International Conference on Materials Processing and Manufacturing Engineering",
+      "new": true,
+      "override_yaml": "- edition: icmpme-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2309-2027"
+      ],
+      "summary": "icmpme-2027: no topic for \"International Conference on Materials Processing and Manufacturing Engineering\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icms-2027",
+      "id": "591d999dcdb7",
+      "kind": "topics_unknown",
+      "name": "International Conference on Materials",
+      "new": true,
+      "override_yaml": "- edition: icms-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4175-2027"
+      ],
+      "summary": "icms-2027: no topic for \"International Conference on Materials\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icmsn-2027",
+      "id": "a305274cef70",
+      "kind": "topics_unknown",
+      "name": "International Conference on Materials Sciences and Nanomaterial",
+      "new": true,
+      "override_yaml": "- edition: icmsn-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:3081-2027"
+      ],
+      "summary": "icmsn-2027: no topic for \"International Conference on Materials Sciences and Nanomaterial\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icmssm-2027",
+      "id": "619eb0b317d9",
+      "kind": "topics_unknown",
+      "name": "International Conference on Mechanical Structures and Smart Materials",
+      "new": true,
+      "override_yaml": "- edition: icmssm-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:1955-2027"
+      ],
+      "summary": "icmssm-2027: no topic for \"International Conference on Mechanical Structures and Smart Materials\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icngcit-2027",
+      "id": "c16a2d608081",
+      "kind": "topics_unknown",
+      "name": "International Conference on Next Generation Computer and Information Technology",
+      "new": true,
+      "override_yaml": "- edition: icngcit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:1244-2027"
+      ],
+      "summary": "icngcit-2027: no topic for \"International Conference on Next Generation Computer and Information Technology\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icnst-2027",
+      "id": "54407a8e2819",
+      "kind": "topics_unknown",
+      "name": "International Conference on Nanoscience and Technology",
+      "new": true,
+      "override_yaml": "- edition: icnst-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2639-2027"
+      ],
+      "summary": "icnst-2027: no topic for \"International Conference on Nanoscience and Technology\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icoce-2027",
+      "id": "bf4b3507f6e2",
+      "kind": "topics_unknown",
+      "name": "International Conference on Civil Engineering",
+      "new": true,
+      "override_yaml": "- edition: icoce-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5229-2027"
+      ],
+      "summary": "icoce-2027: no topic for \"International Conference on Civil Engineering\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icoms-2027",
+      "id": "23823781f3c1",
+      "kind": "topics_unknown",
+      "name": "International Conference on Mathematics and Statistics",
+      "new": true,
+      "override_yaml": "- edition: icoms-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5519-2027"
+      ],
+      "summary": "icoms-2027: no topic for \"International Conference on Mathematics and Statistics\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icpst-2027",
+      "id": "2b245ee016c3",
+      "kind": "topics_unknown",
+      "name": "International Conference on Power Science and Technology",
+      "new": true,
+      "override_yaml": "- edition: icpst-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4961-2027"
+      ],
+      "summary": "icpst-2027: no topic for \"International Conference on Power Science and Technology\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icset-2027",
+      "id": "e23e5d6c1b8e",
+      "kind": "topics_unknown",
+      "name": "International Conference on System Engineering & Technology",
+      "new": true,
+      "override_yaml": "- edition: icset-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5909-2027"
+      ],
+      "summary": "icset-2027: no topic for \"International Conference on System Engineering & Technology\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icsports-2027",
+      "id": "042ddbb16099",
+      "kind": "topics_unknown",
+      "name": "International Conference on Sport Sciences Research and Technology Support",
+      "new": true,
+      "override_yaml": "- edition: icsports-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4817-2027"
+      ],
+      "summary": "icsports-2027: no topic for \"International Conference on Sport Sciences Research and Technology Support\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "icssit-2027",
+      "id": "74655506263b",
+      "kind": "topics_unknown",
+      "name": "International Conference on Smart Systems and Inventive Technology",
+      "new": true,
+      "override_yaml": "- edition: icssit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5327-2027"
+      ],
+      "summary": "icssit-2027: no topic for \"International Conference on Smart Systems and Inventive Technology\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "idea-2027",
       "id": "24d7ee8a5ba5",
       "kind": "topics_unknown",
@@ -14671,6 +15209,19 @@
         "openreview:ACM.org/TheWebConf/2027/Workshop/IDEA"
       ],
       "summary": "idea-2027: no topic for \"The First International Workshop on Item IDentifiers Design, Evaluation, and Adaptation\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "idetccie-2027",
+      "id": "5af47f5ff1fd",
+      "kind": "topics_unknown",
+      "name": "International Design Engineering Technical Conferences & Computers and Information in Engineering Conference",
+      "new": true,
+      "override_yaml": "- edition: idetccie-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:6000-2027"
+      ],
+      "summary": "idetccie-2027: no topic for \"International Design Engineering Technical Conferences & Computers and Information in Engineering Conference\"",
       "unmapped": []
     },
     {
@@ -14694,6 +15245,7 @@
       "new": false,
       "override_yaml": "- edition: ietc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "conferencepartner:5385-2027",
         "edas:35939"
       ],
       "summary": "ietc-2027: no topic for \"2027 Intermountain Engineering, Technology and Computing (IETC)\"",
@@ -14724,6 +15276,19 @@
         "openreview:afihm.org/IHM/2026/TeC"
       ],
       "summary": "ihm-2026: no topic for \"Travaux en cours de la 37ème conférence internationale francophone sur l'Interaction Humain-Machine\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "iirw-2027",
+      "id": "e51b82279fdc",
+      "kind": "topics_unknown",
+      "name": "IEEE International Integrated Reliability Workshop",
+      "new": true,
+      "override_yaml": "- edition: iirw-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:1974-2027"
+      ],
+      "summary": "iirw-2027: no topic for \"IEEE International Integrated Reliability Workshop\"",
       "unmapped": []
     },
     {
@@ -14778,6 +15343,58 @@
         "official:irceas-2027"
       ],
       "summary": "irceas-2027: no topic for \"2nd International Research Conference on Engineering and Applied Sciences 2027\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "isas-2027",
+      "id": "3dad4de850f1",
+      "kind": "topics_unknown",
+      "name": "International Symposium on Innovative Approaches in Smart Technologies",
+      "new": true,
+      "override_yaml": "- edition: isas-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4901-2027"
+      ],
+      "summary": "isas-2027: no topic for \"International Symposium on Innovative Approaches in Smart Technologies\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "iseda-2027",
+      "id": "b9092f2dbe51",
+      "kind": "topics_unknown",
+      "name": "International Symposium of EDA",
+      "new": true,
+      "override_yaml": "- edition: iseda-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5009-2027"
+      ],
+      "summary": "iseda-2027: no topic for \"International Symposium of EDA\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "ismsit-2027",
+      "id": "a1410d5b2b52",
+      "kind": "topics_unknown",
+      "name": "International Symposium on Multidisciplinary Studies and Innovative Technologies",
+      "new": true,
+      "override_yaml": "- edition: ismsit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4395-2027"
+      ],
+      "summary": "ismsit-2027: no topic for \"International Symposium on Multidisciplinary Studies and Innovative Technologies\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "isociety-2027",
+      "id": "ca6dc6c8b165",
+      "kind": "topics_unknown",
+      "name": "International Conference on Information Society",
+      "new": true,
+      "override_yaml": "- edition: isociety-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:628-2027"
+      ],
+      "summary": "isociety-2027: no topic for \"International Conference on Information Society\"",
       "unmapped": []
     },
     {
@@ -14838,6 +15455,32 @@
       "unmapped": []
     },
     {
+      "edition_id": "lmgi-2027",
+      "id": "ff2b588d6f16",
+      "kind": "topics_unknown",
+      "name": "International Conference on Large Models and General Intelligence",
+      "new": true,
+      "override_yaml": "- edition: lmgi-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:6018-2027"
+      ],
+      "summary": "lmgi-2027: no topic for \"International Conference on Large Models and General Intelligence\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "lssc-2027",
+      "id": "2191c48c1dd2",
+      "kind": "topics_unknown",
+      "name": "International Conference on Large-Scale Scientific Computations",
+      "new": true,
+      "override_yaml": "- edition: lssc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2066-2027"
+      ],
+      "summary": "lssc-2027: no topic for \"International Conference on Large-Scale Scientific Computations\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "mat-2026",
       "id": "5fca667ebcdd",
       "kind": "topics_unknown",
@@ -14854,6 +15497,45 @@
         "materials",
         "materials science"
       ]
+    },
+    {
+      "edition_id": "mcsi-2027",
+      "id": "42dd29a71394",
+      "kind": "topics_unknown",
+      "name": "International Conference Mathematics and Computers in Sciences and Industry",
+      "new": true,
+      "override_yaml": "- edition: mcsi-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:1509-2027"
+      ],
+      "summary": "mcsi-2027: no topic for \"International Conference Mathematics and Computers in Sciences and Industry\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "meacm-2027",
+      "id": "28c1f1236f2c",
+      "kind": "topics_unknown",
+      "name": "International Conference on Mechanical Engineering and Applied Composite Materials",
+      "new": true,
+      "override_yaml": "- edition: meacm-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2322-2027"
+      ],
+      "summary": "meacm-2027: no topic for \"International Conference on Mechanical Engineering and Applied Composite Materials\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "mema-2027",
+      "id": "2f26df71c3af",
+      "kind": "topics_unknown",
+      "name": "International Conference on Mechanical, Electrical and Material Application",
+      "new": true,
+      "override_yaml": "- edition: mema-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:3313-2027"
+      ],
+      "summary": "mema-2027: no topic for \"International Conference on Mechanical, Electrical and Material Application\"",
+      "unmapped": []
     },
     {
       "edition_id": "mercon-2027",
@@ -14883,6 +15565,32 @@
       "unmapped": []
     },
     {
+      "edition_id": "mmie-2027",
+      "id": "09e5552ffc3d",
+      "kind": "topics_unknown",
+      "name": "International Conference on Mechanical Manufacturing and Industrial Engineering",
+      "new": true,
+      "override_yaml": "- edition: mmie-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5487-2027"
+      ],
+      "summary": "mmie-2027: no topic for \"International Conference on Mechanical Manufacturing and Industrial Engineering\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "mmse-2027",
+      "id": "062edac90412",
+      "kind": "topics_unknown",
+      "name": "International Conference on Advances in Machinery, Material Science and Engineering Applications",
+      "new": true,
+      "override_yaml": "- edition: mmse-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4579-2027"
+      ],
+      "summary": "mmse-2027: no topic for \"International Conference on Advances in Machinery, Material Science and Engineering Applications\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "mobiuk-2026",
       "id": "46fe096d5744",
       "kind": "topics_unknown",
@@ -14893,6 +15601,19 @@
         "openreview:MobiUK.org/2026/Symposium"
       ],
       "summary": "mobiuk-2026: no topic for \"Eighth UK Mobile, Wearable and Ubiquitous Systems Research Symposium\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "msme-2027",
+      "id": "3455c8d41bb3",
+      "kind": "topics_unknown",
+      "name": "International Conference on Materials Science and Manufacturing Engineering",
+      "new": true,
+      "override_yaml": "- edition: msme-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2614-2027"
+      ],
+      "summary": "msme-2027: no topic for \"International Conference on Materials Science and Manufacturing Engineering\"",
       "unmapped": []
     },
     {
@@ -14924,6 +15645,45 @@
         "international relations",
         "political science"
       ]
+    },
+    {
+      "edition_id": "nano-2027",
+      "id": "5cc76607f04a",
+      "kind": "topics_unknown",
+      "name": "IEEE International Conference on Nanotechnology",
+      "new": true,
+      "override_yaml": "- edition: nano-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4336-2027"
+      ],
+      "summary": "nano-2027: no topic for \"IEEE International Conference on Nanotechnology\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "naome-2027",
+      "id": "cde5a5df322a",
+      "kind": "topics_unknown",
+      "name": "International Conference on Naval Architecture and Ocean & Marine Engineering",
+      "new": true,
+      "override_yaml": "- edition: naome-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2341-2027"
+      ],
+      "summary": "naome-2027: no topic for \"International Conference on Naval Architecture and Ocean & Marine Engineering\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "newcas-2027",
+      "id": "f8d697e67e9a",
+      "kind": "topics_unknown",
+      "name": "IEEE International NEWCAS Conference",
+      "new": true,
+      "override_yaml": "- edition: newcas-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4750-2027"
+      ],
+      "summary": "newcas-2027: no topic for \"IEEE International NEWCAS Conference\"",
+      "unmapped": []
     },
     {
       "edition_id": "niccolomachiavelliandspain-2025",
@@ -14986,6 +15746,45 @@
       "unmapped": []
     },
     {
+      "edition_id": "picet-2027",
+      "id": "d080b8a60383",
+      "kind": "topics_unknown",
+      "name": "Parul University International Conference on Engineering and Technology",
+      "new": true,
+      "override_yaml": "- edition: picet-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:4786-2027"
+      ],
+      "summary": "picet-2027: no topic for \"Parul University International Conference on Engineering and Technology\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "pmi-2027",
+      "id": "178814915aeb",
+      "kind": "topics_unknown",
+      "name": "International Conference on Physics, Mathematics and Information",
+      "new": true,
+      "override_yaml": "- edition: pmi-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2249-2027"
+      ],
+      "summary": "pmi-2027: no topic for \"International Conference on Physics, Mathematics and Information\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "pmsn-2028",
+      "id": "9f9b32b99041",
+      "kind": "topics_unknown",
+      "name": "Material Science and Nanotechnology Conference",
+      "new": true,
+      "override_yaml": "- edition: pmsn-2028\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:3540-2028"
+      ],
+      "summary": "pmsn-2028: no topic for \"Material Science and Nanotechnology Conference\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "poleval-2027",
       "id": "04ae450b0307",
       "kind": "topics_unknown",
@@ -14996,6 +15795,19 @@
         "openreview:POLEVAL.pl/2026/Workshop"
       ],
       "summary": "poleval-2027: no topic for \"PolEval 2026 Workshop\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "powertech-2027",
+      "id": "f15114b2325b",
+      "kind": "topics_unknown",
+      "name": "IEEE PowerTech",
+      "new": true,
+      "override_yaml": "- edition: powertech-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5902-2027"
+      ],
+      "summary": "powertech-2027: no topic for \"IEEE PowerTech\"",
       "unmapped": []
     },
     {
@@ -15030,6 +15842,32 @@
       ]
     },
     {
+      "edition_id": "qr2mse-2027",
+      "id": "26bec6286dd4",
+      "kind": "topics_unknown",
+      "name": "International Conference on Quality, Reliability, Risk, Maintenance, and Safety Engineering",
+      "new": true,
+      "override_yaml": "- edition: qr2mse-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:819-2027"
+      ],
+      "summary": "qr2mse-2027: no topic for \"International Conference on Quality, Reliability, Risk, Maintenance, and Safety Engineering\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "rqd-2027",
+      "id": "c03daf686d80",
+      "kind": "topics_unknown",
+      "name": "ISSAT International Conference on Reliability & Quality in Design",
+      "new": true,
+      "override_yaml": "- edition: rqd-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:2986-2027"
+      ],
+      "summary": "rqd-2027: no topic for \"ISSAT International Conference on Reliability & Quality in Design\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "rsce-2027",
       "id": "b9fb57bf6dd7",
       "kind": "topics_unknown",
@@ -15041,6 +15879,19 @@
         "official:rsce-2027"
       ],
       "summary": "rsce-2027: no topic for \"The 31st Regional Symposium on Chemical Engineering (RSCE) 2027\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "rtsi-2027",
+      "id": "8a60c8241b49",
+      "kind": "topics_unknown",
+      "name": "Forum on Research and Technologies for Society and Industry",
+      "new": true,
+      "override_yaml": "- edition: rtsi-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5922-2027"
+      ],
+      "summary": "rtsi-2027: no topic for \"Forum on Research and Technologies for Society and Industry\"",
       "unmapped": []
     },
     {
@@ -15081,6 +15932,19 @@
         "official:sai-2027"
       ],
       "summary": "sai-2027: no topic for \"Computing Conference (SAI)\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "sampta-2027",
+      "id": "1028674fbbba",
+      "kind": "topics_unknown",
+      "name": "International Conference on Sampling Theory and Applications",
+      "new": true,
+      "override_yaml": "- edition: sampta-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:5932-2027"
+      ],
+      "summary": "sampta-2027: no topic for \"International Conference on Sampling Theory and Applications\"",
       "unmapped": []
     },
     {
@@ -15188,6 +16052,32 @@
         "openreview:ronin-institute.org/SOIS/2026"
       ],
       "summary": "sois-2026: no topic for \"Summer of Independent Scholarship, Ronin Institute\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "sose-2027",
+      "id": "9830bdb95a21",
+      "kind": "topics_unknown",
+      "name": "IEEE Service-Oriented System Engineering",
+      "new": true,
+      "override_yaml": "- edition: sose-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:377-2027"
+      ],
+      "summary": "sose-2027: no topic for \"IEEE Service-Oriented System Engineering\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "spower-2027",
+      "id": "acafb0a88c69",
+      "kind": "topics_unknown",
+      "name": "International Conference on Smart Power",
+      "new": true,
+      "override_yaml": "- edition: spower-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:6021-2027"
+      ],
+      "summary": "spower-2027: no topic for \"International Conference on Smart Power\"",
       "unmapped": []
     },
     {
@@ -15308,6 +16198,7 @@
       "new": false,
       "override_yaml": "- edition: technovagrace-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "conferencepartner:5928-2027",
         "edas:35383"
       ],
       "summary": "technovagrace-2027: no topic for \"2027 Graduate Conference on Technology, Computing, and Advanced Engineering (TECHNOVA-GRACE)\"",
@@ -15460,6 +16351,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "wcse-2027",
+      "id": "b45adaad1aaa",
+      "kind": "topics_unknown",
+      "name": "International Workshop on Computer Science and Engineering",
+      "new": true,
+      "override_yaml": "- edition: wcse-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:3568-2027"
+      ],
+      "summary": "wcse-2027: no topic for \"International Workshop on Computer Science and Engineering\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "womenincircus-2026",
       "id": "87399e37e1f7",
       "kind": "topics_unknown",
@@ -15485,9 +16389,23 @@
       "new": false,
       "override_yaml": "- edition: woot-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "conferencepartner:3716-2027",
         "official:woot-2027"
       ],
       "summary": "woot-2027: no topic for \"USENIX WOOT Conference on Offensive Technologies\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "wses-2027",
+      "id": "1876f9f01e79",
+      "kind": "topics_unknown",
+      "name": "The World Symposium on Electrical Systems",
+      "new": true,
+      "override_yaml": "- edition: wses-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:3849-2027"
+      ],
+      "summary": "wses-2027: no topic for \"The World Symposium on Electrical Systems\"",
       "unmapped": []
     },
     {
