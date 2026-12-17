@@ -135,7 +135,8 @@ def test_override_clears_queue_entry(fixture_root):
 
 def test_quality_report(fixture_run):
     assert "| Editions with a resolved country |" in fixture_run["quality"]
-    assert "### Possible duplicate" in fixture_run["issue"] and "```yaml" in fixture_run["issue"]
+    assert "| Possible duplicate | 1 |" in fixture_run["issue"]
+    assert "```yaml" not in fixture_run["issue"] and "data/overrides/" not in fixture_run["issue"]
 
 
 def test_history_reported_by_source_matches_schema():
