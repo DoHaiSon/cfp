@@ -35,7 +35,9 @@ export default defineConfig({
       { name: "webkit-phone", testMatch: /transitions_perf/, use: { browserName: "webkit", trace: "off" } },
     ]
     : [
-      { name: "chromium", testIgnore: /transitions_perf/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
+      { name: "chromium", testIgnore: /transitions_perf|_iphone/, use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
+      // The layouts that broke on an iPhone, in Safari's engine.
+      { name: "webkit-iphone", testMatch: /_iphone\.spec/, use: { ...devices["iPhone 15"], viewport: { width: 393, height: 852 } } },
     ],
   webServer: {
     command: process.env.CI ? PREVIEW : `${SAMPLE_BUILD} && ${PREVIEW}`,
