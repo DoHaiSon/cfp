@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T08:10:46Z",
+  "generated_at": "2026-12-17T08:12:54Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -167,6 +167,19 @@
       "summary": "aaaaccounting-2027: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "aaaanthropology-2026",
+      "id": "088ef06ffa90",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: aaaanthropology-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:aaaanthropology-2026"
+      ],
+      "suggestions": [],
+      "summary": "aaaanthropology-2026: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "aaal-2027",
       "id": "9dc9b7a5ab52",
       "kind": "country_unknown",
@@ -197,7 +210,7 @@
       "id": "b11be41cd532",
       "kind": "country_unknown",
       "location": "to be updated",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: adma-2027\n  country:   # ?\n  city: to be updated",
       "refs": [
         "conferencepartner:533-2027"
@@ -472,7 +485,7 @@
       "id": "3ce392267349",
       "kind": "country_unknown",
       "location": "to be updated",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cfeee-2027\n  country:   # ?\n  city: to be updated",
       "refs": [
         "conferencepartner:3424-2027"
@@ -722,7 +735,7 @@
       "id": "720ab4586c47",
       "kind": "country_unknown",
       "location": "to be updated",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ficc-2027\n  country:   # ?\n  city: to be updated",
       "refs": [
         "conferencepartner:2264-2027"
@@ -796,6 +809,19 @@
       "summary": "glcspililj-2025: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "grcon-2026",
+      "id": "473004e51336",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: grcon-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:grcon-2026"
+      ],
+      "suggestions": [],
+      "summary": "grcon-2026: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "handbookoftransecology-2027",
       "id": "a0935b6e800b",
       "kind": "country_unknown",
@@ -866,7 +892,7 @@
       "id": "c531eb755fe2",
       "kind": "country_unknown",
       "location": "to be updated",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: i3d-2027\n  country:   # ?\n  city: to be updated",
       "refs": [
         "conferencepartner:280-2027"
@@ -912,6 +938,19 @@
       ],
       "suggestions": [],
       "summary": "icaib-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "iccais-2026",
+      "id": "b66febd36ba9",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: iccais-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:iccais-2026"
+      ],
+      "suggestions": [],
+      "summary": "iccais-2026: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "iceri-2027",
@@ -1677,6 +1716,19 @@
         "BR"
       ],
       "summary": "ivw6g-2024: country unknown for \"Niterói-RJ\" (no country or known city in the location (homepage domain suggests BR, not used alone))"
+    },
+    {
+      "edition_id": "izs-2026",
+      "id": "295c4f91e09a",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: izs-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "official:izs-2026"
+      ],
+      "suggestions": [],
+      "summary": "izs-2026: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "jbem-2027",
@@ -2782,7 +2834,7 @@
         "International Conference on Aerospace, Aerodynamics and Mechatronics Engineering",
         "2027 the 10th International Conference on Aeronautical, Aerospace and Mechanical Engineering (AAME 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [conferencepartner:4385-2027, official:aame-2027]\n# or, when they are different events:\n- different: [conferencepartner:4385-2027, official:aame-2027]",
       "refs": [
         "conferencepartner:4385-2027",
@@ -2798,7 +2850,7 @@
         "International Conference on Aerospace, Aerodynamics and Mechatronics Engineering",
         "2027 the 10th International Conference on Aeronautical, Aerospace and Mechanical Engineering (AAME 2027)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [conferencepartner:4385-2027, wikicfp:201225]\n# or, when they are different events:\n- different: [conferencepartner:4385-2027, wikicfp:201225]",
       "refs": [
         "conferencepartner:4385-2027",
@@ -4493,7 +4545,7 @@
       "edition_id": "memocode-2027",
       "id": "60d5a466862f",
       "kind": "publisher_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: memocode-2027\n  publisher: IEEE",
       "refs": [
         "conferencepartner:404-2027"
@@ -5015,7 +5067,7 @@
     {
       "id": "7463891d7bd8",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: coordination\n  ranking:\n    MSAR2014: {acronym: \"COORDINATION\", title: \"Coordination Models and Languages\"}\n    # or {acronym: \"COORDINATION\", title: \"Coordination Models and Languages\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -5111,7 +5163,7 @@
     {
       "id": "f2221676a090",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: ecrts\n  ranking:\n    MSAR2014: {acronym: \"ECRTS\", title: \"Euromicro Conference on Real-Time Systems\"}\n    # or {acronym: \"ECRTS\", title: \"Euromicro Conference on Real-Time Systems\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -5143,7 +5195,7 @@
     {
       "id": "3d72a1ee32d8",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: eusflat\n  ranking:\n    MSAR2014: {acronym: \"EUSFLAT\", title: \"European Society for Fuzzy Logic and Technology\"}\n    # or {acronym: \"EUSFLAT\", title: \"European Society for Fuzzy Logic and Technology\"}\n    # or {acronym: \"EUSFLAT\", title: \"European Society for Fuzzy Logic and Technology\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -5534,7 +5586,7 @@
     {
       "id": "dc6a0c7b745d",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: issac\n  ranking:\n    MSAR2014: {acronym: \"ISSAC\", title: \"International Symposium on Symbolic and Algebraic Computation\"}\n    # or {acronym: \"ISSAC\", title: \"International Symposium on Symbolic and Algebraic Computation\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -5957,7 +6009,7 @@
     {
       "id": "ce46d51c4950",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: webist\n  ranking:\n    MSAR2014: {acronym: \"WEBIST\", title: \"Web Information Systems and Technologies\"}\n    # or {acronym: \"WEBIST\", title: \"International Conference on Web Information Systems and Technologies\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -6021,7 +6073,7 @@
     {
       "id": "a06a5eb9ee3b",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: xp\n  ranking:\n    CORE2018: {acronym: \"XP\", title: \"Conference on Agile Software Development\"}\n    # or {acronym: \"XP\", title: \"International Conference on Agile Software Development (chnaged in 2010, was International Conference on extreme Programming and Flexible Processes in Software Engineering)\"}\n    # or: none\n    CORE2017: {acronym: \"XP\", title: \"Conference on Agile Software Development\"}\n    # or {acronym: \"XP\", title: \"International Conference on Agile Software Development (chnaged in 2010, was International Conference on extreme Programming and Flexible Processes in Software Engineering)\"}\n    # or: none\n    CORE2014: {acronym: \"XP\", title: \"Conference on Agile Software Development\"}\n    # or {acronym: \"XP\", title: \"International Conference on Agile Software Development (chnaged in 2010, was International Conference on extreme Programming and Flexible Processes in Software Engineering)\"}\n    # or: none\n    CORE2013: {acronym: \"XP\", title: \"Conference on Agile Software Development\"}\n    # or {acronym: \"XP\", title: \"International Conference on Agile Software Development (chnaged in 2010, was International Conference on extreme Programming and Flexible Processes in Software Engineering)\"}\n    # or: none\n    ERA2010: {acronym: \"XP\", title: \"Conference on Agile Software Development\"}\n    # or {acronym: \"XP\", title: \"International Conference on Agile Software Development (chnaged in 2010, was International Conference on extreme Programming and Flexible Processes in Software Engineering)\"}\n    # or: none",
       "ranking_sources": [
         "CORE2018",
@@ -13611,7 +13663,7 @@
       "id": "160e0689d8e4",
       "kind": "topics_unknown",
       "name": "International Conference on Rigorous State-Based Methods",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: abz-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:595-2027"
@@ -13624,7 +13676,7 @@
       "id": "a4b74c68dfda",
       "kind": "topics_unknown",
       "name": "International Conference on Advanced Civil Engineering and Smart Structures",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: acess-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4475-2027"
@@ -13637,7 +13689,7 @@
       "id": "e60676aaafb4",
       "kind": "topics_unknown",
       "name": "International Conference on Advanced Computer Information Technologies",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: acit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2645-2027"
@@ -13705,7 +13757,7 @@
       "id": "cf0156d318e6",
       "kind": "topics_unknown",
       "name": "International Conference on Advanced Manufacturing Technology and Materials Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: amtme-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2807-2027"
@@ -13757,7 +13809,7 @@
       "id": "6b73a81918b3",
       "kind": "topics_unknown",
       "name": "International Conference on Applying New Technology in Green Buildings",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: atigb-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5944-2027"
@@ -13810,7 +13862,7 @@
       "id": "c9c75fac0526",
       "kind": "topics_unknown",
       "name": "IEEE BioSensors Conference",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: biosensors-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5323-2027"
@@ -13836,7 +13888,7 @@
       "id": "16c724cbe492",
       "kind": "topics_unknown",
       "name": "International Conference on Computer Science, Engineering and Information Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ccseit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:3205-2027"
@@ -13849,7 +13901,7 @@
       "id": "902ff0ae1240",
       "kind": "topics_unknown",
       "name": "International Civil Engineering and Architecture Conference",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ceac-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4485-2027"
@@ -13880,7 +13932,7 @@
       "id": "20968072d092",
       "kind": "topics_unknown",
       "name": "C. V. Raman Global University International Conference on Emerging Computing and Engineering Technologies",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cguodishacon-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5920-2027"
@@ -13919,7 +13971,7 @@
       "id": "6d57708d9269",
       "kind": "topics_unknown",
       "name": "International Congress of Mechanical Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cobem-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:3124-2027"
@@ -13932,7 +13984,7 @@
       "id": "ea38aab44efe",
       "kind": "topics_unknown",
       "name": "International Conference on Computing and Information Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: coit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4140-2027"
@@ -13945,7 +13997,7 @@
       "id": "d64b5782ef51",
       "kind": "topics_unknown",
       "name": "IEEE Symposium on Low-Power and High-Speed Chips and Systems",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: coolchips-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:3130-2027"
@@ -13971,7 +14023,7 @@
       "id": "bc601f24aa23",
       "kind": "topics_unknown",
       "name": "International Conference on Urban Design and Planning",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: coudp-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5059-2027"
@@ -13997,7 +14049,7 @@
       "id": "3490ea9ede41",
       "kind": "topics_unknown",
       "name": "International Conference on Computer Science, Information Technology and Applications",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: csita-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:3621-2027"
@@ -14010,7 +14062,7 @@
       "id": "e5f84964d0d2",
       "kind": "topics_unknown",
       "name": "IEEE International Conference on Decentralized Applications and Infrastructures",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: dapps-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2932-2027"
@@ -14041,7 +14093,7 @@
       "id": "efc4d9e1d0b6",
       "kind": "topics_unknown",
       "name": "ACM International Conference on Distributed and Event‐Based Systems",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: debs-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:97-2027"
@@ -14054,7 +14106,7 @@
       "id": "d32eea04e7fc",
       "kind": "topics_unknown",
       "name": "International Conference on Deontic Logic and Normative Systems",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: deon-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5869-2027"
@@ -14080,7 +14132,7 @@
       "id": "d4571b4eb5e3",
       "kind": "topics_unknown",
       "name": "International Conference on Digitalization and Smart Solutions",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: digitas-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5085-2027"
@@ -14093,7 +14145,7 @@
       "id": "7835752b38ed",
       "kind": "topics_unknown",
       "name": "International Conference on Digital Manufacturing and Industrial Intelligence",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: dmii-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:6016-2027"
@@ -14106,7 +14158,7 @@
       "id": "201baf75b3c3",
       "kind": "topics_unknown",
       "name": "International Dependency and Structure Modelling Conference",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: dsm-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5644-2027"
@@ -14186,7 +14238,7 @@
       "id": "7af9e46b822a",
       "kind": "topics_unknown",
       "name": "European Conference on Game Based Learning",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ecgbl-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:3040-2027"
@@ -14199,7 +14251,7 @@
       "id": "8e8a3643a1c2",
       "kind": "topics_unknown",
       "name": "International Conference on Electro/Information Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: eit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:1367-2027"
@@ -14244,7 +14296,7 @@
       "id": "0460b1bab412",
       "kind": "topics_unknown",
       "name": "European Symposium on Reliability of Electron Devices, Failure Physics and Analysis",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: esref-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5294-2027"
@@ -14257,7 +14309,7 @@
       "id": "fe4b390ccf54",
       "kind": "topics_unknown",
       "name": "IEEE Electric Ship Technologies Symposium",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ests-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5927-2027"
@@ -14270,7 +14322,7 @@
       "id": "bdf4a505e566",
       "kind": "topics_unknown",
       "name": "IEEE International Symposium on Ethics in Engineering, Science, and Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ethics-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5953-2027"
@@ -14310,7 +14362,7 @@
       "id": "b89f548659a6",
       "kind": "topics_unknown",
       "name": "Future of Information and Computing Conference",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ficc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2264-2027"
@@ -14341,7 +14393,7 @@
       "id": "e1dabaf90127",
       "kind": "topics_unknown",
       "name": "International Conference on Functional Materials and Applied Technologies",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: fmat-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:3064-2027"
@@ -14421,7 +14473,7 @@
       "id": "96982ffe4ab3",
       "kind": "topics_unknown",
       "name": "International Conference on Innovations for Community Services",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: i4cs-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5670-2027"
@@ -14465,7 +14517,7 @@
       "id": "c9b0bed17c99",
       "kind": "topics_unknown",
       "name": "International Conference on Architecture and Civil Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icace-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4276-2027"
@@ -14478,7 +14530,7 @@
       "id": "6b2a87ddbbd8",
       "kind": "topics_unknown",
       "name": "International Conference on Advanced Composite Materials",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icacm-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:3289-2027"
@@ -14491,7 +14543,7 @@
       "id": "0a2f8a0e842d",
       "kind": "topics_unknown",
       "name": "International Conference on Advanced Computer Theory and Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icacte-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:3146-2027"
@@ -14504,7 +14556,7 @@
       "id": "3345f1924e12",
       "kind": "topics_unknown",
       "name": "International Conference on Applied Physics and Mathematics",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icapm-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:3400-2027"
@@ -14517,7 +14569,7 @@
       "id": "f9a476a248c9",
       "kind": "topics_unknown",
       "name": "International Conference on Advanced Systems and Emergent Technologies",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icaset-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4215-2027"
@@ -14530,7 +14582,7 @@
       "id": "2968eeb5ff28",
       "kind": "topics_unknown",
       "name": "International Conference on Advanced Science and Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icast-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5982-2027"
@@ -14543,7 +14595,7 @@
       "id": "08a10fe53971",
       "kind": "topics_unknown",
       "name": "International Conference on Bio-Science and Bio-Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icbsbt-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4228-2027"
@@ -14556,7 +14608,7 @@
       "id": "944f122c0e02",
       "kind": "topics_unknown",
       "name": "International Conference on Computer Application and Information Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccait-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4162-2027"
@@ -14583,7 +14635,7 @@
       "id": "ef2a4e017062",
       "kind": "topics_unknown",
       "name": "International Conference on Computation, Big-Data and Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccbe-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5432-2027"
@@ -14596,7 +14648,7 @@
       "id": "f03f775eb9ef",
       "kind": "topics_unknown",
       "name": "International Conference on Computational Creativity",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5672-2027"
@@ -14609,7 +14661,7 @@
       "id": "ba1f30185491",
       "kind": "topics_unknown",
       "name": "International Conference on Computer and Computing Science",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icccs-a298-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4225-2027"
@@ -14622,7 +14674,7 @@
       "id": "eeefccc33b4b",
       "kind": "topics_unknown",
       "name": "International Conference on Computer Engineering and Application",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccea-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5156-2027"
@@ -14635,7 +14687,7 @@
       "id": "b9fdb55698ce",
       "kind": "topics_unknown",
       "name": "International Conference on Contemporary Engineering and Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccet-5451-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4938-2027"
@@ -14648,7 +14700,7 @@
       "id": "872827fb0cf2",
       "kind": "topics_unknown",
       "name": "International Multi-Conference on Computing in the Global Information Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccgi-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:1206-2027"
@@ -14661,7 +14713,7 @@
       "id": "a5cefcb8cb94",
       "kind": "topics_unknown",
       "name": "International Conference on Coastal and Ocean Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccoe-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5485-2027"
@@ -14674,7 +14726,7 @@
       "id": "0ee56bae7891",
       "kind": "topics_unknown",
       "name": "International Conference on Computer Technology Applications",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iccta-a518-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4108-2027"
@@ -14687,7 +14739,7 @@
       "id": "9e86af4da45f",
       "kind": "topics_unknown",
       "name": "International Conference on Current Trends in Advanced Computing",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icctac-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5379-2027"
@@ -14700,7 +14752,7 @@
       "id": "a7dde48fa7ca",
       "kind": "topics_unknown",
       "name": "International Conference on Computer Technologies",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icctech-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4940-2027"
@@ -14713,7 +14765,7 @@
       "id": "14a01efcb960",
       "kind": "topics_unknown",
       "name": "International Conference on Digital Contents and Applications",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icdca-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4232-2027"
@@ -14741,7 +14793,7 @@
       "id": "382bb1c0ffe2",
       "kind": "topics_unknown",
       "name": "International Conference on Digital Society",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icds-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4058-2027"
@@ -14754,7 +14806,7 @@
       "id": "3eaafef4d250",
       "kind": "topics_unknown",
       "name": "International Conference on Electrical and Computer Engineering Researches",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icecer-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4856-2027"
@@ -14780,7 +14832,7 @@
       "id": "b04a8a320570",
       "kind": "topics_unknown",
       "name": "International Conference on Engineering and Innovative Materials",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iceim-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2697-2027"
@@ -14793,7 +14845,7 @@
       "id": "c8a28b1d5079",
       "kind": "topics_unknown",
       "name": "International Conference on Future Generation Information Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icfgit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4364-2027"
@@ -14806,7 +14858,7 @@
       "id": "6106023b4e26",
       "kind": "topics_unknown",
       "name": "International Conference on Functional Materials and Chemical Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icfmce-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2116-2027"
@@ -14837,7 +14889,7 @@
       "id": "2ca57c8e89a8",
       "kind": "topics_unknown",
       "name": "International Conference on Green Computing and Engineering Technologies",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icgcet-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2426-2027"
@@ -14850,7 +14902,7 @@
       "id": "57ddfc3bf1b2",
       "kind": "topics_unknown",
       "name": "International Conference on Green and Smart Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icgst-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5977-2027"
@@ -14863,7 +14915,7 @@
       "id": "ecb63f3f900d",
       "kind": "topics_unknown",
       "name": "International Conference on Inventive Computation and Information Technologies",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icicit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:116-2027"
@@ -14890,7 +14942,7 @@
       "id": "90167159c242",
       "kind": "topics_unknown",
       "name": "International Conference on Inventive Computation Technologies",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icict-2b4d-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2265-2027"
@@ -14903,7 +14955,7 @@
       "id": "ccc258ea9d44",
       "kind": "topics_unknown",
       "name": "International Conference on Innovative Mechanisms for Industry Applications",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icimia-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5280-2027"
@@ -14916,7 +14968,7 @@
       "id": "0b0d453a74fa",
       "kind": "topics_unknown",
       "name": "International Conference on Inventive Research in Computing Applications",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icirca-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2767-2027"
@@ -14929,7 +14981,7 @@
       "id": "d7d917f3e858",
       "kind": "topics_unknown",
       "name": "International Conference on Interdisciplinary Research Theory and Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icirtt-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4177-2027"
@@ -14955,7 +15007,7 @@
       "id": "eefc94f93657",
       "kind": "topics_unknown",
       "name": "International Conference on Information Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4521-2027"
@@ -14968,7 +15020,7 @@
       "id": "9431bd42d17c",
       "kind": "topics_unknown",
       "name": "International Conference on Information Technology and Applications",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icita-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:1042-2027"
@@ -14981,7 +15033,7 @@
       "id": "5bb3275d373d",
       "kind": "topics_unknown",
       "name": "International Conference on Information Technology and Computer Science",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icitcs-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4186-2027"
@@ -14994,7 +15046,7 @@
       "id": "6410e4221a57",
       "kind": "topics_unknown",
       "name": "International Conference of Innovative Technologies and Learning",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icitl-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:3329-2027"
@@ -15007,7 +15059,7 @@
       "id": "cd2903c8e265",
       "kind": "topics_unknown",
       "name": "International Conference on Multidisciplinary Research in Science and Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icmdrse-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5946-2027"
@@ -15020,7 +15072,7 @@
       "id": "9dece3472cc8",
       "kind": "topics_unknown",
       "name": "International Conference on Mechanical Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icmece-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4423-2027"
@@ -15047,7 +15099,7 @@
       "id": "a5ea6652dfcf",
       "kind": "topics_unknown",
       "name": "International Conference on Materials Processing and Manufacturing Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icmpme-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2309-2027"
@@ -15060,7 +15112,7 @@
       "id": "591d999dcdb7",
       "kind": "topics_unknown",
       "name": "International Conference on Materials",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icms-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4175-2027"
@@ -15073,7 +15125,7 @@
       "id": "a305274cef70",
       "kind": "topics_unknown",
       "name": "International Conference on Materials Sciences and Nanomaterial",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icmsn-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:3081-2027"
@@ -15086,7 +15138,7 @@
       "id": "619eb0b317d9",
       "kind": "topics_unknown",
       "name": "International Conference on Mechanical Structures and Smart Materials",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icmssm-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:1955-2027"
@@ -15099,7 +15151,7 @@
       "id": "c16a2d608081",
       "kind": "topics_unknown",
       "name": "International Conference on Next Generation Computer and Information Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icngcit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:1244-2027"
@@ -15112,7 +15164,7 @@
       "id": "54407a8e2819",
       "kind": "topics_unknown",
       "name": "International Conference on Nanoscience and Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icnst-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2639-2027"
@@ -15125,7 +15177,7 @@
       "id": "bf4b3507f6e2",
       "kind": "topics_unknown",
       "name": "International Conference on Civil Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icoce-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5229-2027"
@@ -15138,7 +15190,7 @@
       "id": "23823781f3c1",
       "kind": "topics_unknown",
       "name": "International Conference on Mathematics and Statistics",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icoms-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5519-2027"
@@ -15151,7 +15203,7 @@
       "id": "2b245ee016c3",
       "kind": "topics_unknown",
       "name": "International Conference on Power Science and Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icpst-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4961-2027"
@@ -15164,7 +15216,7 @@
       "id": "e23e5d6c1b8e",
       "kind": "topics_unknown",
       "name": "International Conference on System Engineering & Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icset-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5909-2027"
@@ -15177,7 +15229,7 @@
       "id": "042ddbb16099",
       "kind": "topics_unknown",
       "name": "International Conference on Sport Sciences Research and Technology Support",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icsports-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4817-2027"
@@ -15190,7 +15242,7 @@
       "id": "74655506263b",
       "kind": "topics_unknown",
       "name": "International Conference on Smart Systems and Inventive Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icssit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5327-2027"
@@ -15216,7 +15268,7 @@
       "id": "5af47f5ff1fd",
       "kind": "topics_unknown",
       "name": "International Design Engineering Technical Conferences & Computers and Information in Engineering Conference",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: idetccie-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:6000-2027"
@@ -15283,7 +15335,7 @@
       "id": "e51b82279fdc",
       "kind": "topics_unknown",
       "name": "IEEE International Integrated Reliability Workshop",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iirw-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:1974-2027"
@@ -15350,7 +15402,7 @@
       "id": "3dad4de850f1",
       "kind": "topics_unknown",
       "name": "International Symposium on Innovative Approaches in Smart Technologies",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: isas-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4901-2027"
@@ -15363,7 +15415,7 @@
       "id": "b9092f2dbe51",
       "kind": "topics_unknown",
       "name": "International Symposium of EDA",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iseda-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5009-2027"
@@ -15376,7 +15428,7 @@
       "id": "a1410d5b2b52",
       "kind": "topics_unknown",
       "name": "International Symposium on Multidisciplinary Studies and Innovative Technologies",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ismsit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4395-2027"
@@ -15389,7 +15441,7 @@
       "id": "ca6dc6c8b165",
       "kind": "topics_unknown",
       "name": "International Conference on Information Society",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: isociety-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:628-2027"
@@ -15459,7 +15511,7 @@
       "id": "ff2b588d6f16",
       "kind": "topics_unknown",
       "name": "International Conference on Large Models and General Intelligence",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: lmgi-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:6018-2027"
@@ -15472,7 +15524,7 @@
       "id": "2191c48c1dd2",
       "kind": "topics_unknown",
       "name": "International Conference on Large-Scale Scientific Computations",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: lssc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2066-2027"
@@ -15503,7 +15555,7 @@
       "id": "42dd29a71394",
       "kind": "topics_unknown",
       "name": "International Conference Mathematics and Computers in Sciences and Industry",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: mcsi-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:1509-2027"
@@ -15516,7 +15568,7 @@
       "id": "28c1f1236f2c",
       "kind": "topics_unknown",
       "name": "International Conference on Mechanical Engineering and Applied Composite Materials",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: meacm-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2322-2027"
@@ -15529,7 +15581,7 @@
       "id": "2f26df71c3af",
       "kind": "topics_unknown",
       "name": "International Conference on Mechanical, Electrical and Material Application",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: mema-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:3313-2027"
@@ -15569,7 +15621,7 @@
       "id": "09e5552ffc3d",
       "kind": "topics_unknown",
       "name": "International Conference on Mechanical Manufacturing and Industrial Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: mmie-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5487-2027"
@@ -15582,7 +15634,7 @@
       "id": "062edac90412",
       "kind": "topics_unknown",
       "name": "International Conference on Advances in Machinery, Material Science and Engineering Applications",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: mmse-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4579-2027"
@@ -15608,7 +15660,7 @@
       "id": "3455c8d41bb3",
       "kind": "topics_unknown",
       "name": "International Conference on Materials Science and Manufacturing Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: msme-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2614-2027"
@@ -15651,7 +15703,7 @@
       "id": "5cc76607f04a",
       "kind": "topics_unknown",
       "name": "IEEE International Conference on Nanotechnology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: nano-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4336-2027"
@@ -15664,7 +15716,7 @@
       "id": "cde5a5df322a",
       "kind": "topics_unknown",
       "name": "International Conference on Naval Architecture and Ocean & Marine Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: naome-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2341-2027"
@@ -15677,7 +15729,7 @@
       "id": "f8d697e67e9a",
       "kind": "topics_unknown",
       "name": "IEEE International NEWCAS Conference",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: newcas-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4750-2027"
@@ -15750,7 +15802,7 @@
       "id": "d080b8a60383",
       "kind": "topics_unknown",
       "name": "Parul University International Conference on Engineering and Technology",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: picet-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:4786-2027"
@@ -15763,7 +15815,7 @@
       "id": "178814915aeb",
       "kind": "topics_unknown",
       "name": "International Conference on Physics, Mathematics and Information",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: pmi-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2249-2027"
@@ -15776,7 +15828,7 @@
       "id": "9f9b32b99041",
       "kind": "topics_unknown",
       "name": "Material Science and Nanotechnology Conference",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: pmsn-2028\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:3540-2028"
@@ -15802,7 +15854,7 @@
       "id": "f15114b2325b",
       "kind": "topics_unknown",
       "name": "IEEE PowerTech",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: powertech-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5902-2027"
@@ -15846,7 +15898,7 @@
       "id": "26bec6286dd4",
       "kind": "topics_unknown",
       "name": "International Conference on Quality, Reliability, Risk, Maintenance, and Safety Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: qr2mse-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:819-2027"
@@ -15859,7 +15911,7 @@
       "id": "c03daf686d80",
       "kind": "topics_unknown",
       "name": "ISSAT International Conference on Reliability & Quality in Design",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: rqd-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:2986-2027"
@@ -15886,7 +15938,7 @@
       "id": "8a60c8241b49",
       "kind": "topics_unknown",
       "name": "Forum on Research and Technologies for Society and Industry",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: rtsi-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5922-2027"
@@ -15939,7 +15991,7 @@
       "id": "1028674fbbba",
       "kind": "topics_unknown",
       "name": "International Conference on Sampling Theory and Applications",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: sampta-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:5932-2027"
@@ -16059,7 +16111,7 @@
       "id": "9830bdb95a21",
       "kind": "topics_unknown",
       "name": "IEEE Service-Oriented System Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: sose-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:377-2027"
@@ -16072,7 +16124,7 @@
       "id": "acafb0a88c69",
       "kind": "topics_unknown",
       "name": "International Conference on Smart Power",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: spower-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:6021-2027"
@@ -16355,7 +16407,7 @@
       "id": "b45adaad1aaa",
       "kind": "topics_unknown",
       "name": "International Workshop on Computer Science and Engineering",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: wcse-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:3568-2027"
@@ -16400,7 +16452,7 @@
       "id": "1876f9f01e79",
       "kind": "topics_unknown",
       "name": "The World Symposium on Electrical Systems",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: wses-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:3849-2027"

@@ -1,16 +1,16 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-17T08:10:46Z",
+ "data_generated_at": "2026-12-17T08:12:54Z",
  "year": 2026,
- "editions": 3526,
+ "editions": 3532,
  "errors": 0,
  "errors_hidden_or_flagged": 12,
  "warnings": 529,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
-  "series": 721,
-  "joins": 4922,
+  "series": 722,
+  "joins": 4932,
   "withheld": 932,
   "not_joined": 130,
   "items": [
@@ -30493,6 +30493,57 @@
       "match": "exact_acronym",
       "agreement": "subset",
       "score": 0.75
+     }
+    ]
+   },
+   {
+    "series": "wafr",
+    "acronym": "WAFR",
+    "names": [
+     "Workshop on the Algorithmic Foundations of Robotics"
+    ],
+    "joins": [
+     {
+      "title": "International Workshop on the Algorithmic Foundations of Robotics",
+      "joined": true,
+      "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026"
+      ],
+      "ranks": {
+       "CORE2013": "C",
+       "CORE2014": "C",
+       "CORE2017": "C",
+       "CORE2018": "C",
+       "CORE2020": "C",
+       "CORE2021": "C",
+       "CORE2023": "C",
+       "ERA2010": "C",
+       "ICORE2026": "C"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "title": "Workshop on the Algorithmic Foundations of Robotics",
+      "joined": true,
+      "tables": [
+       "Qualis2012"
+      ],
+      "ranks": {
+       "Qualis2012": "B4"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
      }
     ]
    },
