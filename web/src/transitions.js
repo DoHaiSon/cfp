@@ -18,7 +18,7 @@
  */
 import "./styles/transitions.css";
 import { pageStep, zoomTransform } from "./calendar_view.js";
-import { dragAxis, dragOffset, swipeSettle } from "./gestures.js";
+import { createWheelPager, dragAxis, dragOffset, swipeSettle, wheelDelta } from "./gestures.js";
 
 /** Easing of the motion, the curve of iOS sheets and scrolls. */
 export const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
@@ -289,8 +289,38 @@ function ghostOf(element) {
   ghost.style.left = `${element.offsetLeft}px`;
   ghost.style.top = `${element.offsetTop}px`;
   ghost.style.width = `${element.offsetWidth}px`;
+  ghost.style.height = `${element.offsetHeight}px`;
   element.after(ghost);
   return ghost;
+}
+
+/**
+ * Leave the old page in place for the slide that the next page starts.
+ *
+ * Parameters
+ * ----------
+ * element
+ *     The grid shown, about to be drawn with the next page.
+ * direction
+ *     ``"next"`` or ``"prev"``.
+ * offset
+ *     Where the grid was dragged to, 0 when it was not.
+ * width
+ *     Width of the grid.
+ */
+function prime(element, direction, offset, width) {
+  dropPrimed();
+  const sign = direction === "next" ? 1 : -1;
+  const ghost = element.parentElement && !reducedMotion() ? ghostOf(element) : null;
+  element.style.transform = "";
+  primed = {
+    from: offset + sign * width,
+    ghost,
+    ghostFrom: offset,
+    ghostTo: -sign * width,
+    // A turn that changes no page leaves no copy behind.
+    timer: setTimeout(dropPrimed, 600),
+  };
 }
 
 /**
@@ -439,18 +469,7 @@ export function followSwipe(surface, grid, onSwipe, side = null) {
     dropSides(current);
     if (element) {
       element.classList.remove("cfp-dragging");
-      dropPrimed();
-      const sign = direction === "next" ? 1 : -1;
-      const ghost = element.parentElement ? ghostOf(element) : null;
-      element.style.transform = "";
-      primed = {
-        from: current.offset + sign * width,
-        ghost,
-        ghostFrom: current.offset,
-        ghostTo: -sign * width,
-        // A swipe that changes no page leaves no copy behind.
-        timer: setTimeout(dropPrimed, 600),
-      };
+      prime(element, direction, current.offset, width);
     }
     onSwipe(direction);
     // After the microtask that starts the slide.
@@ -458,6 +477,82 @@ export function followSwipe(surface, grid, onSwipe, side = null) {
   }, { passive: true });
 
   surface.addEventListener("touchcancel", abandon, { passive: true });
+}
+
+/** Parts of the page where the wheel never turns the calendar page. */
+const WHEEL_KEEP = "input, select, textarea, [contenteditable], [role=dialog], [role=listbox], .popover, .fc-popover";
+
+/**
+ * Whether an element or one around it can still scroll the way the wheel
+ * goes, so the wheel scrolls it rather than turning the page.
+ *
+ * Parameters
+ * ----------
+ * start
+ *     Element under the pointer.
+ * along
+ *     ``"x"`` or ``"y"``.
+ * delta
+ *     The move, positive right or down.
+ */
+function scrollsFirst(start, along, delta) {
+  const vertical = along === "y";
+  const room = (node) => {
+    const size = vertical ? node.scrollHeight - node.clientHeight : node.scrollWidth - node.clientWidth;
+    const at = vertical ? node.scrollTop : Math.abs(node.scrollLeft);
+    return size > 1 && (delta > 0 ? at < size - 1 : at > 0);
+  };
+  for (let node = start; node && node.nodeType === 1; node = node.parentElement) {
+    if (node === document.documentElement || node === document.body) break;
+    const style = getComputedStyle(node);
+    const overflow = vertical ? style.overflowY : style.overflowX;
+    if ((overflow === "auto" || overflow === "scroll") && room(node)) return true;
+  }
+  const root = document.scrollingElement || document.documentElement;
+  return Boolean(root) && room(root);
+}
+
+/**
+ * Turn the page with the wheel of a mouse or two fingers on a trackpad,
+ * as a swipe does: down or right for the next page, up or left for the
+ * previous one. One gesture turns one page, and the old page slides away
+ * beside the new one. Scrolling wins wherever something can still scroll,
+ * and a wheel turned with Ctrl or Cmd held is left to the browser's zoom.
+ *
+ * Parameters
+ * ----------
+ * surface
+ *     Element that takes the wheel.
+ * onTurn
+ *     Called with ``"next"`` or ``"prev"``. It draws the new page.
+ * options
+ *     Object that overrides the defaults of ``createWheelPager``.
+ */
+export function followWheel(surface, onTurn, options = {}) {
+  const pager = createWheelPager(options);
+  surface.addEventListener("wheel", (event) => {
+    if (event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+    const target = event.target && event.target.nodeType === 1 ? event.target : null;
+    if (target && target.closest(WHEEL_KEEP)) return;
+    const { dx, dy } = wheelDelta(event, options);
+    const along = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+    const delta = along === "x" ? dx : dy;
+    if (!delta) return;
+    const time = event.timeStamp || Date.now();
+    if (scrollsFirst(target, along, delta)) {
+      // The rest of this gesture keeps to the scroll, even at the edge.
+      pager.hold(time);
+      return;
+    }
+    event.preventDefault();
+    const direction = pager.feed({ dx, dy, time });
+    if (!direction) return;
+    const element = slideTarget();
+    if (element) prime(element, direction, 0, element.getBoundingClientRect().width || 320);
+    begin();
+    onTurn(direction);
+    queueMicrotask(end);
+  }, { passive: false });
 }
 
 /* ------------------------------------------------------------------ */

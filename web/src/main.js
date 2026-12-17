@@ -32,7 +32,7 @@ import { isPhone } from "./screen.js";
 import { createSearch } from "./search_ui.js";
 import { applyTheme, nextTheme, storedTheme } from "./theme.js";
 import { formatDay } from "./timefmt.js";
-import { afterMotion, slideOnChange, zoomView } from "./transitions.js";
+import { afterMotion, followWheel, slideOnChange, zoomView } from "./transitions.js";
 import { daysUntil, jumpTarget, upcomingDeadlines } from "./upcoming.js";
 import { decodeState, encodeState } from "./url_state.js";
 import { addYears, yearOf } from "./year_math.js";
@@ -723,6 +723,26 @@ async function start() {
   $("nav-today").addEventListener("click", () => {
     today = localToday(new Date());
     pickDay(today);
+  });
+
+  // The wheel or two fingers on a trackpad turn the page, down for the next.
+  followWheel($("main"), (direction) => move(direction === "next" ? 1 : -1));
+
+  // Page Up and Page Down turn the page, and so do the arrows while no
+  // control has the focus. A grid with the focus moves its own day.
+  document.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const target = event.target;
+    const idle = target === document.body || target === document.documentElement || target === $("main");
+    let step = 0;
+    if (event.key === "PageDown") step = 1;
+    else if (event.key === "PageUp") step = -1;
+    else if (idle && event.key === "ArrowRight") step = 1;
+    else if (idle && event.key === "ArrowLeft") step = -1;
+    if (!step) return;
+    if (target.closest && target.closest("input, select, textarea, [contenteditable], [role=dialog], [role=listbox], .popover")) return;
+    event.preventDefault();
+    move(step);
   });
 
   // "/" focuses the search, as in many web apps.

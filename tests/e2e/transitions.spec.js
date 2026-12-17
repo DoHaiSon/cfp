@@ -264,3 +264,145 @@ test.describe("phone", () => {
     await expect(page.locator("#range-title")).toHaveText("March 2027");
   });
 });
+
+/**
+ * Turn the wheel as one quick flick: a few notches in a row with no pause.
+ *
+ * Parameters
+ * ----------
+ * page
+ *     Playwright page.
+ * dy
+ *     Move of each notch, positive down.
+ * notches
+ *     Number of notches.
+ * dx
+ *     Sideways move of each notch, positive right.
+ */
+async function flick(page, dy, notches = 8, dx = 0) {
+  for (let notch = 0; notch < notches; notch += 1) await page.mouse.wheel(dx, dy);
+}
+
+/** Point the mouse at the middle of an element. */
+async function hover(page, selector) {
+  const box = await page.locator(selector).boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+}
+
+test.describe("wheel on a wide screen", () => {
+  test("one flick of the wheel turns exactly one month, down for the next", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    const title = page.locator("#range-title");
+    await hover(page, "#calendar");
+    await flick(page, 120);
+    await expect(title).toHaveText("April 2027");
+    await page.waitForTimeout(500);
+    await expect(title).toHaveText("April 2027");
+    expect(await page.locator("#calendar .cfp-ghost").count()).toBe(0);
+
+    await flick(page, -120);
+    await expect(title).toHaveText("March 2027");
+    await page.waitForTimeout(500);
+    await flick(page, 0, 6, 120);
+    await expect(title).toHaveText("April 2027");
+    await page.waitForTimeout(500);
+    await expect(title).toHaveText("April 2027");
+  });
+
+  test("the old month slides away beside the new one", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    await slowDown(page);
+    await hover(page, "#calendar");
+    await flick(page, 120, 3);
+    await expect(page.locator("#range-title")).toHaveText("April 2027");
+    expect(await running(page, "#calendar .fc-view-harness")).toBeGreaterThan(0);
+    expect(await running(page, "#calendar .cfp-ghost")).toBeGreaterThan(0);
+    await film(page, "desktop-wheel-month", 4);
+  });
+
+  test("one flick of the wheel turns exactly one year", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}&view=year`);
+    const title = page.locator("#range-title");
+    await hover(page, "#year-view");
+    // The year may be taller than the window: the wheel scrolls it first.
+    await page.locator("#year-view").evaluate((box) => { box.scrollTop = box.scrollHeight; });
+    await flick(page, 120);
+    await expect(title).toHaveText("2028");
+    await page.waitForTimeout(500);
+    await expect(title).toHaveText("2028");
+  });
+
+  test("a year taller than the window scrolls before it turns", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 520 });
+    await openSite(page, `date=${SAMPLE_MONTH}&view=year`);
+    const box = page.locator("#year-view");
+    expect(await box.evaluate((node) => node.scrollHeight > node.clientHeight + 1)).toBe(true);
+    await hover(page, "#year-view");
+    await flick(page, 100, 3);
+    await page.waitForTimeout(300);
+    await expect(page.locator("#range-title")).toHaveText("2027");
+    expect(await box.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+  });
+
+  test("Ctrl with the wheel is left to the browser", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    await hover(page, "#calendar");
+    const kept = page.evaluate(() => new Promise((resolve) => {
+      window.addEventListener("wheel", (event) => resolve(event.defaultPrevented), { once: true });
+    }));
+    await page.keyboard.down("Control");
+    await flick(page, 120, 3);
+    await page.keyboard.up("Control");
+    expect(await kept).toBe(false);
+    await page.waitForTimeout(300);
+    await expect(page.locator("#range-title")).toHaveText("March 2027");
+  });
+
+  test("the detail panel and the search results still scroll", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}&edition=icassp-2027`);
+    const detail = page.locator("#detail");
+    await expect(detail).toBeVisible();
+    const scroller = await detail.evaluate((node) => {
+      for (const element of [node, ...node.querySelectorAll("*")]) {
+        if (element.scrollHeight > element.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(element).overflowY)) {
+          element.id = element.id || "detail-scroller";
+          return `#${element.id}`;
+        }
+      }
+      return null;
+    });
+    if (scroller) {
+      await hover(page, scroller);
+      await flick(page, 100, 3);
+      await expect.poll(() => page.locator(scroller).evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+    }
+    await expect(page.locator("#range-title")).toHaveText("March 2027");
+    await page.keyboard.press("Escape");
+    await expect(detail).toBeHidden();
+
+    await page.getByRole("combobox", { name: "Search conferences" }).fill("ic");
+    const panel = page.locator("#search-panel");
+    await expect(panel).toBeVisible();
+    // A short panel, so its list has to scroll.
+    await panel.evaluate((node) => { node.style.maxHeight = "80px"; node.style.overflowY = "auto"; });
+    await hover(page, "#search-panel");
+    await flick(page, 100, 3);
+    await expect.poll(() => panel.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+    await expect(page.locator("#range-title")).toHaveText("March 2027");
+  });
+
+  test("Page Down, Page Up and the arrows turn the page", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    const title = page.locator("#range-title");
+    await page.locator("body").focus();
+    await page.keyboard.press("PageDown");
+    await expect(title).toHaveText("April 2027");
+    await page.keyboard.press("PageUp");
+    await expect(title).toHaveText("March 2027");
+    await page.evaluate(() => document.activeElement && document.activeElement.blur());
+    await page.keyboard.press("ArrowRight");
+    await expect(title).toHaveText("April 2027");
+    await page.keyboard.press("ArrowLeft");
+    await expect(title).toHaveText("March 2027");
+  });
+});
