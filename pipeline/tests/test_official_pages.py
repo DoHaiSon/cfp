@@ -745,3 +745,42 @@ def test_edition_links_rank_key_dates_first_and_skip_news():
                      "https://www.aeaweb.org/conference/2027-general-information"]
     assert official.edition_links("https://aom.org/events/annual-meeting", links, "AOM", 2027) == [
         "https://aom.org/annual-meeting/key-dates"]
+
+
+ICCAIS_REFERENCE = [{"acronym": "ICCAIS", "field": "control", "homepage": "https://iccais.info/",
+                     "name": "International Conference on Control, Automation and Information Sciences"}]
+# Modelled on what iccais.info showed on 2026-12-17: the series page names the
+# 2026 edition and links it, and the edition site gives the dates.
+ICCAIS_SERIES = ('<html><head><title>International Conference on Control, Automation and Information Sciences'
+                 ' - ICCAIS</title></head><body><ul><li><a href="https://iccais.info/2026">ICCAIS 2026</a>, hosted by'
+                 ' Nippon Institute of Technology in Kita Kyushu, Japan during 23-26 November 2026, is in the'
+                 ' preparation.</li><li>ICCAIS 2025, Jeju, Korea</li></ul></body></html>')
+ICCAIS_EDITION = ('<html><head><title>The 15th International Conference on Control, Automation and Information'
+                  ' Sciences</title></head><body><h1>ICCAIS 2026</h1><p>Nov. 22-25, 2026, Kita-Kyushu, Japan</p>'
+                  '<h2>Important Dates</h2><ul><li>Full Paper Submission Due: Sep. 15, 2026</li>'
+                  '<li>Notification of Review Result: Oct. 16, 2026</li></ul></body></html>')
+
+
+def test_new_reference_series_reads_this_years_edition_late_in_the_year():
+    # In December only the next year is read, but a series that the database
+    # has never held is read for this year too, from the same page.
+    targets = official.reference_targets(ICCAIS_REFERENCE, [], date(2026, 12, 17))
+    assert [(item["url"], item["years"]) for item in targets] == [("https://iccais.info/", [2026, 2027])]
+    held = [{"id": "iccais-2026", "acronym": "ICCAIS", "year": 2026, "start": "2026-11-22", "end": "2026-11-25",
+             "name": ICCAIS_REFERENCE[0]["name"]}]
+    targets = official.reference_targets(ICCAIS_REFERENCE, held, date(2026, 12, 17))
+    assert [item["years"] for item in targets] == [[2027]]
+
+
+def test_iccais_series_page_gives_the_2026_edition():
+    client = FakeClient({"https://iccais.info/": (200, ICCAIS_SERIES),
+                         "https://iccais.info/2026": (200, ICCAIS_EDITION)})
+    records, _ = official.run(client, date(2026, 12, 17), [], [], "2026-12-17T08:00:00Z", max_requests=20,
+                              log=lambda line: None, reference=ICCAIS_REFERENCE)
+    assert len(records) == 1
+    record = records[0]
+    assert (record["acronym"], record["year"]) == ("ICCAIS", 2026)
+    assert record["homepage"] == "https://iccais.info/2026"
+    assert record["location"] == "Kita-Kyushu, Japan"
+    assert record["when"] == "Nov. 22-25, 2026"
+    assert [item["type"] for item in record["milestones"]][:1] == ["submission"]
