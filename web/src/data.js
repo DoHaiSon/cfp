@@ -1,6 +1,7 @@
 /**
  * Loading of the published JSON files in ``data/``.
  */
+import { decodeEdition } from "./data_codec.js";
 
 export const DATA_BASE = "./data/";
 
@@ -137,4 +138,172 @@ export function loadCatalog(fetchImpl = fetch) {
       .catch(() => []);
   }
   return catalogPromise;
+}
+
+/** Folder of the split data that scripts/build_chunks.js writes. */
+export const SPLIT_BASE = `${DATA_BASE}split/`;
+
+/**
+ * Load the manifest of the split data: counts, topics, ranks of ranked
+ * series, filter values and the months that have editions.
+ *
+ * Parameters
+ * ----------
+ * fetchImpl
+ *     ``fetch`` or a stand in for tests.
+ *
+ * Returns
+ * -------
+ * A promise of the manifest. Rejects when it cannot be read.
+ */
+export async function loadManifest(fetchImpl = fetch) {
+  const manifest = await loadJson(`${SPLIT_BASE}manifest.json`, fetchImpl);
+  return {
+    ...manifest,
+    months: manifest.months || {},
+    years: manifest.years || {},
+    topics: Array.isArray(manifest.topics) ? manifest.topics : [],
+    rankings: manifest.rankings || null,
+    facets: manifest.facets || { topics: [], countries: [], ranks: {} },
+  };
+}
+
+/**
+ * Editions of the site, loaded a part at a time.
+ *
+ * The month view needs the months it shows, the year view its year, search
+ * every edition. Each part is fetched once, and an edition found in several
+ * parts is kept once.
+ *
+ * Parameters
+ * ----------
+ * manifest
+ *     Value of :func:`loadManifest`.
+ * fetchImpl
+ *     ``fetch`` or a stand in for tests.
+ *
+ * Returns
+ * -------
+ * An object with ``byId`` (a ``Map`` from id to summary that grows as parts
+ * load), ``editions()`` (the loaded summaries), ``covers(need)``,
+ * ``loadMonths(months)``, ``loadYear(year)``, ``loadSearch()``,
+ * ``searchLoaded()`` and ``findEdition(id)``.
+ */
+export function createStore(manifest, fetchImpl = fetch) {
+  const byId = new Map();
+  const loadedMonths = new Set();
+  const pending = new Map();
+  let list = [];
+  let changed = false;
+  let complete = false;
+  let searchPromise = null;
+  const url = (path) => `${SPLIT_BASE}${path}${manifest.version ? `?v=${encodeURIComponent(manifest.version)}` : ""}`;
+
+  const keep = (rows, replace = false) => {
+    for (const row of Array.isArray(rows) ? rows : []) {
+      const edition = row && typeof row === "object" ? decodeEdition(row) : null;
+      if (!edition || !edition.id || !edition.acronym || !edition.year) continue;
+      // Search rows carry the name, so they win over calendar rows.
+      if (replace || !byId.has(edition.id)) {
+        byId.set(edition.id, edition);
+        changed = true;
+      }
+    }
+  };
+
+  /** Fetch one file once, and run ``done`` when it arrives. */
+  const fetchOnce = (path, done) => {
+    if (!pending.has(path)) {
+      const promise = loadJson(url(path), fetchImpl).then((file) => done(file || {}));
+      // A failed part can be asked for again later.
+      promise.catch(() => pending.delete(path));
+      pending.set(path, promise);
+    }
+    return pending.get(path);
+  };
+
+  const hasMonth = (month) => complete || !(month in manifest.months) || loadedMonths.has(month);
+  const yearMonths = (year) => Object.keys(manifest.months).filter((month) => month.startsWith(`${year}-`));
+
+  function loadMonths(months) {
+    return Promise.all(months.filter((month) => !hasMonth(month)).map((month) => fetchOnce(`m/${month}.json`, (file) => {
+      keep(file.editions);
+      loadedMonths.add(month);
+    })));
+  }
+
+  function loadYear(year) {
+    const months = yearMonths(year);
+    if (months.every(hasMonth)) return Promise.resolve();
+    return fetchOnce(`y/${year}.json`, (file) => {
+      keep(file.editions);
+      for (const month of months) loadedMonths.add(month);
+    });
+  }
+
+  function loadSearch() {
+    if (!searchPromise) {
+      searchPromise = fetchOnce("search.json", (file) => {
+        keep(file.editions, true);
+        complete = true;
+      });
+      searchPromise.catch(() => {
+        searchPromise = null;
+      });
+    }
+    return searchPromise;
+  }
+
+  return {
+    byId,
+    /** Loaded summaries, sorted by id so results do not depend on load order. */
+    editions() {
+      if (changed) {
+        list = [...byId.values()].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+        changed = false;
+      }
+      return list;
+    },
+    /**
+     * Whether what a view needs is loaded.
+     *
+     * Parameters
+     * ----------
+     * need
+     *     ``{ months: [...] }`` or ``{ year: "YYYY" }``.
+     */
+    covers(need) {
+      if (need.year) return yearMonths(need.year).every(hasMonth);
+      return (need.months || []).every(hasMonth);
+    },
+    loadMonths,
+    loadYear,
+    loadSearch,
+    searchLoaded: () => complete,
+    /**
+     * Summary of one edition, loaded from its detail file when no part
+     * holds it yet.
+     *
+     * Parameters
+     * ----------
+     * id
+     *     Edition id.
+     *
+     * Returns
+     * -------
+     * A promise of the summary. Rejects when there is no such edition.
+     */
+    findEdition(id) {
+      if (byId.has(id)) return Promise.resolve(byId.get(id));
+      if (complete) return Promise.reject(new Error(`No edition ${id}`));
+      return loadEdition(id, fetchImpl).then((full) => {
+        if (!full || !full.id || !full.acronym || !full.year) throw new Error(`No edition ${id}`);
+        if (!byId.has(id)) {
+          byId.set(id, full);
+          changed = true;
+        }
+        return byId.get(id);
+      });
+    },
+  };
 }

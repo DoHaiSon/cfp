@@ -257,7 +257,9 @@ function switchRow(label, onChange, hint = "") {
  *     (the row of active filters).
  * data
  *     Object with ``editions``, ``topics`` (list of ``{id, en}``),
- *     ``rankSources`` (list of ``{id, label}``) and ``rankings``.
+ *     ``rankSources`` (list of ``{id, label}``), ``rankings`` and maybe
+ *     ``facets`` (counts of the topics, countries and ranks over all
+ *     editions, from the data manifest).
  * onChange
  *     Called with a new filter state after each change.
  *
@@ -287,6 +289,13 @@ export function createFilters(parts, data, onChange) {
   };
 
   const topicNames = new Map(data.topics.map((topic) => [topic.id, topic.en]));
+  // The site loads editions a part at a time, so the values each filter
+  // offers come from the counts in the data manifest when it has them.
+  const facets = data.facets || null;
+  const facetCounts = (name, keyOf) => (facets && Array.isArray(facets[name]) ? new Map(facets[name]) : countValues(data.editions, keyOf));
+  const rankValuesOf = (source) => (facets && facets.ranks && Array.isArray(facets.ranks[source])
+    ? facets.ranks[source]
+    : rankValues(data.editions, source, data.rankings));
   const sourceLabels = new Map(data.rankSources.map((source) => [source.id, source.label || source.id]));
   const labelOf = (key, value) => {
     if (value === UNKNOWN) return t("filter.unknown");
@@ -333,7 +342,7 @@ export function createFilters(parts, data, onChange) {
     let group = null;
     let groupSource;
     const drawRanks = () => {
-      const values = rankValues(data.editions, state.rankSource, data.rankings);
+      const values = rankValuesOf(state.rankSource);
       const next = chipGroup(values.map(({ value, count }) => ({ value, count, label: labelOf("ranks", value) })),
         section.id, (value) => toggle("ranks", value));
       if (group) group.element.replaceWith(next.element);
@@ -343,7 +352,7 @@ export function createFilters(parts, data, onChange) {
     };
     select.addEventListener("change", () => {
       // Keep only the ranks that the new table has.
-      const known = new Set(rankValues(data.editions, select.value, data.rankings).map((item) => item.value));
+      const known = new Set(rankValuesOf(select.value).map((item) => item.value));
       update({ rankSource: select.value, ranks: state.ranks.filter((rank) => known.has(rank)) });
     });
     if (data.rankSources.length) {
@@ -364,7 +373,7 @@ export function createFilters(parts, data, onChange) {
   // Topic
   {
     const section = part(t("filter.topic"));
-    const list = checkList(t("filter.topic"), optionsFrom(countValues(data.editions, topicsOf), (value) => labelOf("topics", value)),
+    const list = checkList(t("filter.topic"), optionsFrom(facetCounts("topics", topicsOf), (value) => labelOf("topics", value)),
       (values) => update({ topics: values }));
     section.element.append(list.element);
     body.append(section.element);
@@ -375,7 +384,7 @@ export function createFilters(parts, data, onChange) {
   // Country
   {
     const section = part(t("filter.country"));
-    const list = checkList(t("filter.country"), optionsFrom(countValues(data.editions, countryKey), (value) => (value === ONLINE ? t("filter.online") : countryName(value))),
+    const list = checkList(t("filter.country"), optionsFrom(facetCounts("countries", countryKey), (value) => (value === ONLINE ? t("filter.online") : countryName(value))),
       (values) => update({ countries: values }));
     section.element.append(list.element);
     body.append(section.element);

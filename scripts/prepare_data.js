@@ -52,3 +52,7 @@ if (!useReal) {
   writeFileSync(indexFile, JSON.stringify(index));
 }
 console.log(`data: ${useReal ? "data/public" : "web/fixtures (sample)"} -> web/public/data`);
+
+// The small files a first visit loads, made from the data just copied.
+const { run } = await import("./build_chunks.js");
+await run(target);

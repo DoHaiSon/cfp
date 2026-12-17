@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dohaison.github.io/cfp/schemas/split_manifest.schema.json",
+  "title": "Manifest of the split site data",
+  "description": "web/public/data/split/manifest.json, written by scripts/build_chunks.js at site build time. The first file a visit loads.",
+  "type": "object",
+  "required": ["schema_version", "version", "counts", "topics", "rankings", "facets", "months", "years"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "version": { "type": "string", "description": "Short hash of the data, added to the address of every part so a new build is never mixed with an old one." },
+    "generated_at": { "type": ["string", "null"] },
+    "demo": { "type": "boolean" },
+    "counts": {
+      "type": "object",
+      "required": ["editions", "undated"],
+      "properties": {
+        "editions": { "type": "integer", "minimum": 0 },
+        "undated": { "type": "integer", "minimum": 0, "description": "Editions with no date, only in search.json." }
+      }
+    },
+    "topics": { "type": "array", "items": { "type": "object", "required": ["id"] } },
+    "rankings": {
+      "type": "object",
+      "required": ["sources", "series"],
+      "description": "rankings.json without the entries whose match is none, and without the series names.",
+      "properties": {
+        "sources": { "type": "array" },
+        "series": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["ranks"],
+            "properties": {
+              "ranks": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "required": ["match", "rank"],
+                  "properties": { "match": { "type": ["string", "null"] }, "rank": { "type": ["string", "null"] } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "facets": {
+      "type": "object",
+      "required": ["topics", "countries", "ranks"],
+      "properties": {
+        "topics": { "$ref": "#/$defs/counts" },
+        "countries": { "$ref": "#/$defs/counts" },
+        "ranks": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "object", "required": ["value", "count"] }
+          }
+        }
+      }
+    },
+    "months": { "$ref": "#/$defs/index", "propertyNames": { "pattern": "^\\d{4}-\\d{2}$" } },
+    "years": { "$ref": "#/$defs/index", "propertyNames": { "pattern": "^\\d{4}$" } }
+  },
+  "$defs": {
+    "counts": {
+      "type": "array",
+      "description": "Pairs of a value and the number of editions with it.",
+      "items": { "type": "array", "prefixItems": [{ "type": "string" }, { "type": "integer" }], "minItems": 2, "maxItems": 2 }
+    },
+    "index": {
+      "type": "object",
+      "description": "Number of editions in each part file.",
+      "additionalProperties": { "type": "integer", "minimum": 1 }
+    }
+  }
+}
