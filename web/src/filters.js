@@ -12,7 +12,7 @@
  */
 
 import { continentOf } from "./continents.js";
-import { FLAGS_HIDDEN_BY_DEFAULT, isWorkshop, milestonesOf, statusOf, submissionDates, valueOf } from "./model.js";
+import { FLAGS_HIDDEN_BY_DEFAULT, isWorkshop, milestonesOf, statusOf, submissionDates, valueOf, venuesOf } from "./model.js";
 import { makeQueryTest } from "./search.js";
 
 // Kept here so older imports of foldText from filters.js still work.
@@ -328,6 +328,30 @@ export function countryKey(edition) {
 }
 
 /**
+ * Country codes of every place of an edition.
+ *
+ * An edition held in more than one place has the country of each venue, so
+ * that it shows under any of them.
+ *
+ * Parameters
+ * ----------
+ * edition
+ *     Edition summary.
+ *
+ * Returns
+ * -------
+ * A list of distinct values of :func:`countryKey`, the main one first.
+ */
+export function countryKeys(edition) {
+  const keys = [countryKey(edition)];
+  for (const venue of venuesOf(edition)) {
+    if (typeof venue.country === "string" && /^[A-Z]{2}$/.test(venue.country)) keys.push(venue.country);
+  }
+  const known = keys.filter((key) => key !== UNKNOWN);
+  return known.length ? [...new Set(known)] : [UNKNOWN];
+}
+
+/**
  * Topic ids of an edition.
  *
  * Parameters
@@ -411,11 +435,11 @@ export function makeMatcher(state, context = {}) {
       if (own.length === 0 ? !topics.has(UNKNOWN) : !own.some((topic) => topics.has(topic))) return false;
     }
     if (countries.size || continents.size) {
-      const country = countryKey(edition);
-      if (countries.size && !countries.has(country)) return false;
+      const keys = countryKeys(edition);
+      if (countries.size && !keys.some((key) => countries.has(key))) return false;
       if (continents.size) {
-        const continent = country === UNKNOWN ? UNKNOWN : country === ONLINE ? ONLINE : continentOf(country) || UNKNOWN;
-        if (!continents.has(continent)) return false;
+        const continentOfKey = (key) => (key === UNKNOWN ? UNKNOWN : key === ONLINE ? ONLINE : continentOf(key) || UNKNOWN);
+        if (!keys.some((key) => continents.has(continentOfKey(key)))) return false;
       }
     }
     if (publishers.size && !publishers.has(publisherKey(edition))) return false;

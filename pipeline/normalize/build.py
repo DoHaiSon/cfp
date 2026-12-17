@@ -9,6 +9,7 @@ from pathlib import Path
 import yaml
 
 from . import country as country_mod
+from . import venues as venues_mod
 from . import dedupe, event_dates, history, order as order_mod, overrides as overrides_mod, ranking, review
 from .dates import to_utc
 from .extract import extract
@@ -557,6 +558,8 @@ def run(root, generated_at=None, geonames=None, write=True):
             edition["country_reason"] = result["reason"]
             edition["country_candidates"] = result["candidates"]
             edition["corrected_city"] = result["corrected_city"]
+        edition["venues"] = venues_mod.resolve(cluster, edition["year"], edition["homepage"], cities, country_index)
+        venues_mod.settle_place(edition, fix)
         edition["publisher"] = resolve_publisher(cluster, edition["name"], fix.get("publisher"))
         edition["kind"] = resolve_kind(cluster, edition["name"], fix.get("kind"))
         parent_id = fix.get("parent_id")
@@ -838,6 +841,8 @@ def run(root, generated_at=None, geonames=None, write=True):
             "topics": edition["topics"], "rank_latest": edition["rank_latest"],
             "milestones": index_milestones, "homepage": edition["homepage"], "flags": edition["flags"],
         }
+        if edition["venues"]:
+            index_entry["venues"] = edition["venues"]
         index_entries.append(index_entry)
         sources = {}
         for candidate in edition["cluster"]:

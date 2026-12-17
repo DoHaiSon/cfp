@@ -73,6 +73,36 @@
         "null"
       ]
     },
+    "venues": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "Sites of an edition held in several places, in the source's order, each {location, role, when}. Written only when the source lists two or more.",
+      "items": {
+        "type": "object",
+        "required": [
+          "location"
+        ],
+        "properties": {
+          "location": {
+            "type": "string"
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "when": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
     "city": {
       "type": [
         "string",

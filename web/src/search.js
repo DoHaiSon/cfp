@@ -21,7 +21,7 @@
  *   acronym or a name word.
  */
 
-import { isWorkshop, statusOf, submissionDates, valueOf } from "./model.js";
+import { isWorkshop, statusOf, submissionDates, valueOf, venuesOf } from "./model.js";
 
 /** Query words that are dropped because nearly every name contains them. */
 export const STOP_WORDS = new Set(["ieee", "acm", "ifip", "international", "conference", "on", "the"]);
@@ -256,6 +256,11 @@ function editionDoc(edition) {
   for (const alias of aliases) fields.push(makeField("alias", alias));
   fields.push(makeField("city", edition.city));
   if (statusOf(edition.country) === "resolved") fields.push(makeField("country", countryName(valueOf(edition.country))));
+  // Every venue of an edition held in more than one place.
+  for (const venue of venuesOf(edition).slice(1)) {
+    fields.push(makeField("city", venue.city));
+    if (venue.country) fields.push(makeField("country", countryName(venue.country)));
+  }
   const start = localDayStart(edition.start);
   const dates = submissionDates(edition).map((date) => date.getTime());
   if (!Number.isNaN(start)) dates.push(start);
