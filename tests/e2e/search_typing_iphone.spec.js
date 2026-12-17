@@ -12,41 +12,10 @@
  * sometimes sat a gap below it.
  */
 import { expect, test } from "@playwright/test";
-import { SAMPLE_MONTH, openSite } from "./helpers.js";
+import { SAMPLE_MONTH, fakeViewport, moveViewport, openSite } from "./helpers.js";
 
 /** Most a result may sit below the field: the 8 px margin of the list. */
 const GAP = 8;
-
-/** Put a visual viewport that the test can move in the page. */
-async function fakeViewport(page) {
-  await page.addInitScript(() => {
-    const viewport = new EventTarget();
-    const state = { offsetTop: 0, height: null };
-    Object.defineProperties(viewport, {
-      offsetTop: { get: () => state.offsetTop },
-      offsetLeft: { get: () => 0 },
-      height: { get: () => state.height ?? window.innerHeight },
-      width: { get: () => window.innerWidth },
-      scale: { get: () => 1 },
-      pageTop: { get: () => window.scrollY + state.offsetTop },
-      pageLeft: { get: () => window.scrollX },
-    });
-    Object.defineProperty(window, "visualViewport", { configurable: true, get: () => viewport });
-    window.__moveViewport = (next) => {
-      const resized = "height" in next && next.height !== state.height;
-      const moved = "offsetTop" in next && next.offsetTop !== state.offsetTop;
-      Object.assign(state, next);
-      if (resized) viewport.dispatchEvent(new Event("resize"));
-      if (moved) viewport.dispatchEvent(new Event("scroll"));
-    };
-    window.__isFakeViewport = () => window.visualViewport === viewport;
-  });
-}
-
-/** Move the stand-in viewport, as the keyboard or iOS would. */
-function moveViewport(page, next) {
-  return page.evaluate((value) => window.__moveViewport(value), next);
-}
 
 /**
  * Where the field and the first result are seen, once the results for the

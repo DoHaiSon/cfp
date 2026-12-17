@@ -5,7 +5,7 @@
  * are attached to the report.
  */
 import { expect, test } from "@playwright/test";
-import { SAMPLE_MONTH, openSite } from "./helpers.js";
+import { SAMPLE_MONTH, fakeViewport, moveViewport, openSite } from "./helpers.js";
 
 const PHONE = { width: 390, height: 844 };
 const field = (page) => page.getByRole("combobox", { name: "Search conferences" });
@@ -86,13 +86,15 @@ for (const theme of ["light", "dark"]) {
 
 test("phone sheet keeps above the keyboard", async ({ page }) => {
   await page.setViewportSize(PHONE);
+  // The sheet takes its height from the visual viewport each time it draws
+  // results, so the keyboard is played there, not on the sheet's style.
+  await fakeViewport(page);
   await openSite(page, `date=${SAMPLE_MONTH}`);
   await page.locator("#search-toggle").click();
   // A keyboard takes the lower part of the visual viewport.
-  await page.evaluate(() => {
-    document.getElementById("search-box").style.setProperty("--sheet-height", "500px");
-  });
+  await moveViewport(page, { height: 500 });
   await field(page).fill("i");
+  await page.waitForFunction(() => document.getElementById("search-panel").dataset.query === "i");
   const list = await boxOf(page.locator("#search-panel"));
   expect(list.y + list.height).toBeLessThanOrEqual(501);
 });
