@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T07:33:11Z",
+  "generated_at": "2026-12-17T07:39:04Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -300,7 +300,7 @@
       "id": "8f152b070892",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: aps-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:aps-2027"
@@ -445,7 +445,7 @@
       "id": "8816a98de76f",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: case-2027\n  country:   # ?\n  city: ",
       "refs": [
         "official:case-2027"
