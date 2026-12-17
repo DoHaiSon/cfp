@@ -250,21 +250,43 @@ function sumFinishes(finishes) {
 }
 
 // What the page does as a year swipe ends, one cause at a time: years that
-// are all loaded already, so nothing is fetched or decoded, and then the
-// grid kept on a layer of its own, so the browser does not paint it again
-// once its animation ends.
+// are all loaded already, so nothing is fetched or decoded, then the grid
+// held where it ends, so its animation does not end with the slide, then
+// the copy of the old year kept a while after the slide, and both.
 test("what holds up the end of a year swipe", async ({ page, browserName }, testInfo) => {
-  test.setTimeout(120000);
+  test.setTimeout(150000);
   if (browserName === "chromium") {
     const client = await page.context().newCDPSession(page);
     await client.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   }
+  await page.addInitScript(() => {
+    const ways = { hold: false, keep: false };
+    window.__ways = ways;
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function held(keyframes, options) {
+      const grid = this.classList && this.classList.contains("year-grid")
+        && !this.classList.contains("cfp-ghost") && !this.classList.contains("cfp-side");
+      if (!ways.hold || !grid || typeof options !== "object") return animate.call(this, keyframes, options);
+      const animation = animate.call(this, keyframes, { ...options, fill: "forwards" });
+      animation.finished.then(() => setTimeout(() => animation.cancel(), 700), () => {});
+      return animation;
+    };
+    const remove = Element.prototype.remove;
+    Element.prototype.remove = function kept() {
+      if (ways.keep && this.classList && this.classList.contains("cfp-ghost")) {
+        setTimeout(() => remove.call(this), 700);
+        return;
+      }
+      remove.call(this);
+    };
+  });
   await installFinishProbe(page);
   await page.goto("./#date=2026-06-01&view=year");
   await waitReady(page);
   await page.waitForTimeout(1500);
   const results = {};
-  const swipes = async (label, count) => {
+  const swipes = async (label, ways, count) => {
+    await page.evaluate((set) => Object.assign(window.__ways, set), ways);
     const finishes = [];
     for (let turn = 0; turn < count; turn += 1) {
       await swipeNext(page, "year-view", turn % 2 ? "prev" : "next");
@@ -273,11 +295,13 @@ test("what holds up the end of a year swipe", async ({ page, browserName }, test
     }
     results[label] = sumFinishes(finishes);
   };
-  await swipes("loading", 4);
+  await swipes("loading", { hold: false, keep: false }, 4);
   await page.waitForTimeout(2000);
-  await swipes("loaded", 6);
-  await page.addStyleTag({ content: "#year-view > .year-grid { will-change: transform; }" });
-  await page.waitForTimeout(500);
-  await swipes("own layer", 6);
+  for (const round of [1, 2]) {
+    await swipes(`loaded ${round}`, { hold: false, keep: false }, 4);
+    await swipes(`grid held ${round}`, { hold: true, keep: false }, 4);
+    await swipes(`copy kept ${round}`, { hold: false, keep: true }, 4);
+    await swipes(`both ${round}`, { hold: true, keep: true }, 4);
+  }
   console.log(`year-finish-causes ${testInfo.project.name} ${JSON.stringify(results)}`);
 });
