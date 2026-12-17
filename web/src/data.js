@@ -6,6 +6,8 @@ import { decodeEdition } from "./data_codec.js";
 export const DATA_BASE = "./data/";
 
 const editionCache = new Map();
+/** Edition records that have arrived, by id, to draw without waiting. */
+const editionsLoaded = new Map();
 
 /**
  * Read one JSON file.
@@ -94,10 +96,43 @@ export async function loadAll(fetchImpl = fetch) {
 export function loadEdition(id, fetchImpl = fetch) {
   if (!editionCache.has(id)) {
     const promise = loadJson(`${DATA_BASE}editions/${encodeURIComponent(id)}.json`, fetchImpl);
-    promise.catch(() => editionCache.delete(id));
+    promise.then((full) => editionsLoaded.set(id, full), () => editionCache.delete(id));
     editionCache.set(id, promise);
   }
   return editionCache.get(id);
+}
+
+/**
+ * The full record of an edition if it has already arrived.
+ *
+ * Parameters
+ * ----------
+ * id
+ *     Edition id.
+ *
+ * Returns
+ * -------
+ * The record, or ``undefined`` while it is loading or was never asked for.
+ */
+export function loadedEdition(id) {
+  return editionsLoaded.get(id);
+}
+
+/**
+ * Ask for the full records of some editions ahead, so their details open at
+ * once. Each record is asked for once, failures are ignored.
+ *
+ * Parameters
+ * ----------
+ * ids
+ *     Edition ids.
+ * fetchImpl
+ *     ``fetch`` or a stand in for tests.
+ */
+export function prefetchEditions(ids, fetchImpl = fetch) {
+  for (const id of ids) {
+    if (id && !editionCache.has(id)) loadEdition(id, fetchImpl).catch(() => {});
+  }
 }
 
 /**

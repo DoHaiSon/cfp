@@ -45,11 +45,12 @@ export function yearOf(source) {
  * Parameters
  * ----------
  * entries
- *     ``{ rank, year, fuzzy }`` sorted by year, oldest first.
+ *     ``{ rank, year, fuzzy }`` in the order to show, newest first.
  *
  * Returns
  * -------
- * A list of ``{ rank, from, to, fuzzy }``.
+ * A list of ``{ rank, from, to, fuzzy }``, where ``from`` is the first
+ * year of the run in that order.
  */
 export function rankRuns(entries) {
   const runs = [];
@@ -66,7 +67,7 @@ export function rankRuns(entries) {
 }
 
 /**
- * Text of runs, like "A 2008, A* 2013–2023".
+ * Text of runs, newest first, like "A* 2023–2013, A 2008".
  *
  * Parameters
  * ----------
@@ -98,7 +99,7 @@ export function runsText(runs) {
  * -------
  * One group per family, in the order the families first appear:
  * ``{ family, latest: { source, rank, match, year }, runs }`` where
- * ``runs`` covers the other years, oldest first.
+ * ``runs`` covers the other years, newest first.
  */
 export function groupRanks(listed) {
   const groups = new Map();
@@ -109,9 +110,9 @@ export function groupRanks(listed) {
     groups.get(family).push({ ...entry, year: yearOf(entry.source) });
   }
   return [...groups.entries()].map(([family, entries]) => {
-    const sorted = entries.slice().sort((a, b) => (a.year || 0) - (b.year || 0));
-    const latest = sorted[sorted.length - 1];
-    const rest = sorted.slice(0, -1).map((entry) => ({ rank: entry.rank, year: entry.year, fuzzy: entry.match === "fuzzy_title" }));
+    const sorted = entries.slice().sort((a, b) => (b.year || 0) - (a.year || 0));
+    const latest = sorted[0];
+    const rest = sorted.slice(1).map((entry) => ({ rank: entry.rank, year: entry.year, fuzzy: entry.match === "fuzzy_title" }));
     return { family, latest, runs: rankRuns(rest) };
   });
 }

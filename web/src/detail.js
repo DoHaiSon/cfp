@@ -5,7 +5,7 @@
  */
 import { calendarItems } from "./calendar_items.js";
 import { subscribeLinks } from "./calendar_links.js";
-import { loadEdition } from "./data.js";
+import { loadEdition, loadedEdition } from "./data.js";
 import { countryKey, rankIn } from "./filters.js";
 import { buildIcs } from "./ics.js";
 import { isSafeSeriesId } from "./series_ics.js";
@@ -297,11 +297,106 @@ export function createDetail(panel, context) {
       render({ id, missing: true }, null, true);
       return;
     }
+    // A record that already arrived, as after a hover or an earlier open,
+    // draws at once in full.
+    const ready = loadedEdition(id);
+    if (ready) {
+      render({ ...summary, ...ready }, null, true);
+      return;
+    }
+    // Otherwise draw the title and facts from the summary now, with fixed
+    // placeholders for the rest, and put the rest in their place when the
+    // record arrives, so nothing above moves.
     render(summary, "loading", true);
     loadEdition(id).then(
-      (full) => mine === token && render({ ...summary, ...full }, null),
-      () => mine === token && render(summary, "error"),
+      (full) => mine === token && fill({ ...summary, ...full }),
+      () => mine === token && fill(summary, true),
     );
+  }
+
+  /**
+   * Put the sections that need the full record where the placeholders are.
+   *
+   * Parameters
+   * ----------
+   * edition
+   *     The edition, full or only its summary.
+   * failed
+   *     True when the record could not be loaded.
+   */
+  function fill(edition, failed = false) {
+    const skeleton = panel.querySelector(".detail-skeleton");
+    if (!skeleton) {
+      render(edition, failed ? "error" : null);
+      return;
+    }
+    const hadFocus = skeleton.contains(document.activeElement);
+    const parts = [];
+    if (failed) parts.push(make("p", "note", t("detail.load_error")));
+    parts.push(...laterSections(edition));
+    skeleton.replaceWith(...parts);
+    const badge = panel.querySelector(".head-rank");
+    const fresh = rankBadge(edition);
+    if (badge && fresh) badge.replaceWith(fresh);
+    else if (!badge && fresh) panel.querySelector(".detail-head > div").append(fresh);
+    if (hadFocus) panel.querySelector(".detail-head .btn.icon").focus();
+  }
+
+  /**
+   * The best rank of an edition, as the badge under its name.
+   *
+   * Returns
+   * -------
+   * The badge, or null when no table lists it.
+   */
+  function rankBadge(edition) {
+    if (edition.missing || !context.rankSources.length) return null;
+    const best = ranksOf(edition).find((entry) => entry.rank);
+    if (!best) return null;
+    const badge = make("p", "head-rank");
+    badge.append(make("span", "rank-pill", best.rank), document.createTextNode(` ${best.source.label || best.source.id}`));
+    return badge;
+  }
+
+  /**
+   * Fixed placeholders for the sections that wait for the full record.
+   *
+   * Returns
+   * -------
+   * One element that holds them.
+   */
+  function skeletonSections() {
+    const element = make("div", "detail-skeleton");
+    element.setAttribute("aria-busy", "true");
+    const status = make("p", "visually-hidden", t("detail.loading"));
+    status.setAttribute("role", "status");
+    element.append(status);
+    for (const [title, kind] of [[t("detail.deadlines"), "rows"], [t("detail.add"), "choices"], [t("detail.ranks"), "tiles"]]) {
+      const part = section(title);
+      const block = make("div", `skeleton skeleton-${kind}`);
+      block.setAttribute("aria-hidden", "true");
+      const count = kind === "rows" ? 4 : kind === "choices" ? 4 : 2;
+      for (let index = 0; index < count; index += 1) block.append(make("span", "skeleton-bar"));
+      part.append(block);
+      element.append(part);
+    }
+    return element;
+  }
+
+  /**
+   * The sections after the facts, which need the full record.
+   *
+   * Returns
+   * -------
+   * A list of sections.
+   */
+  function laterSections(edition) {
+    const parts = [deadlinesSection(edition), addSection(edition), ranksSection(edition)];
+    const history = historySection(edition);
+    if (history) parts.push(history);
+    const extra = extraSection(edition);
+    if (extra) parts.push(extra);
+    return parts;
   }
 
   function render(edition, state, focus = false) {
@@ -314,14 +409,8 @@ export function createDetail(panel, context) {
     title.id = "detail-title";
     titles.append(title);
     if (edition.name) titles.append(make("p", "sub", edition.name));
-    if (!edition.missing && context.rankSources.length) {
-      const best = ranksOf(edition).find((entry) => entry.rank);
-      if (best) {
-        const badge = make("p", "head-rank");
-        badge.append(make("span", "rank-pill", best.rank), document.createTextNode(` ${best.source.label || best.source.id}`));
-        titles.append(badge);
-      }
-    }
+    const badge = rankBadge(edition);
+    if (badge) titles.append(badge);
     const closeButton = make("button", "btn icon");
     closeButton.type = "button";
     closeButton.setAttribute("aria-label", t("detail.close"));
@@ -336,17 +425,10 @@ export function createDetail(panel, context) {
     if (focus || hadFocus) closeButton.focus();
     if (edition.missing) return;
 
-    if (state === "loading") body.append(make("p", "note", t("detail.loading")));
     if (state === "error") body.append(make("p", "note", t("detail.load_error")));
-
     body.append(factsSection(edition));
-    body.append(deadlinesSection(edition));
-    body.append(addSection(edition));
-    body.append(ranksSection(edition));
-    const history = historySection(edition);
-    if (history) body.append(history);
-    const extra = extraSection(edition);
-    if (extra) body.append(extra);
+    if (state === "loading") body.append(skeletonSections());
+    else body.append(...laterSections(edition));
   }
 
   function factsSection(edition) {

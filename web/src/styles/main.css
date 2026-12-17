@@ -1278,6 +1278,17 @@ input.switch:checked::before { transform: translateX(18px); }
 .rank-history { color: var(--muted); font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
 .rank-grid + .note { margin-top: 8px; }
 
+/* Placeholders while the details load, the size of the real sections */
+.skeleton { display: grid; gap: 8px; }
+.skeleton-bar { display: block; height: 18px; border-radius: 6px; background: var(--surface-2); animation: skeleton-pulse 1.2s ease-in-out infinite alternate; }
+.skeleton-rows .skeleton-bar { height: 38px; }
+.skeleton-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.skeleton-choices .skeleton-bar { height: 44px; border-radius: 12px; }
+.skeleton-tiles { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.skeleton-tiles .skeleton-bar { height: 62px; border-radius: 10px; }
+@keyframes skeleton-pulse { from { opacity: 0.55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .skeleton-bar { animation: none; } }
+
 /* Proceedings and Data from: tiles in the style of the rank tiles */
 .link-grid {
   list-style: none;
@@ -1511,6 +1522,8 @@ a.link-tile:hover .link-tile-arrow { color: var(--accent); }
     top: auto;
     left: 0; right: 0; bottom: 0;
     width: 100%;
+    /* A fixed height, so the sheet does not grow when the details arrive. */
+    height: 90dvh;
     max-height: 90dvh;
     border-width: 1px 0 0;
     border-radius: var(--radius) var(--radius) 0 0;

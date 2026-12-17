@@ -50,6 +50,8 @@ test.describe("phone details", () => {
     await page.locator(`#agenda [data-edition="${id}"]`).click();
     const detail = page.locator("#detail");
     await expect(detail.getByText("Loading details")).toBeAttached();
+    // The title, facts and placeholders show at once.
+    await expect(detail.locator(".detail-skeleton")).toBeVisible();
     // Let the sheet finish sliding up before measuring.
     await page.waitForTimeout(450);
     const before = await anchors(page);
@@ -62,5 +64,38 @@ test.describe("phone details", () => {
     console.log(`CLS while opening the details: ${score.toFixed(4)}, moved px: ${JSON.stringify(moved)}`);
     test.info().annotations.push({ type: "cls", description: `${score.toFixed(4)} ${JSON.stringify(moved)}` });
     expect(score).toBeLessThan(0.01);
+    expect(moved).toEqual({ sheet: 0, facts: 0, deadlines: 0 });
+  });
+  test("a conference on screen is loaded ahead and opens in full at once", async ({ page }) => {
+    const asked = page.waitForRequest(/\/data\/editions\/.+\.json/);
+    await openSite(page, "date=2027-03-05");
+    const row = page.locator("#agenda .agenda-row").first();
+    const id = await row.getAttribute("data-edition");
+    await asked;
+    await page.waitForTimeout(DELAY_MS + 300);
+    const start = await page.evaluate(() => performance.now());
+    await row.click();
+    const detail = page.locator("#detail");
+    await expect(detail.locator(".detail-section h3", { hasText: "Rankings" })).toBeVisible();
+    await expect(detail.locator(".detail-skeleton")).toHaveCount(0);
+    await page.waitForTimeout(400);
+    const score = await shiftSince(page, start);
+    console.log(`CLS opening a conference loaded ahead: ${score.toFixed(4)}`);
+    expect(score).toBeLessThan(0.01);
+  });
+
+  test("hovering an event asks for its record", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const asked = new Set();
+    page.on("request", (request) => {
+      const found = /\/data\/editions\/(.+)\.json/.exec(request.url());
+      if (found) asked.add(decodeURIComponent(found[1]));
+    });
+    await openSite(page, "date=2027-03-01");
+    const event = page.locator("#calendar [data-edition]").last();
+    const id = await event.getAttribute("data-edition");
+    await event.hover();
+    await expect.poll(() => asked.has(id), { timeout: 2000 }).toBe(true);
   });
 });
+
