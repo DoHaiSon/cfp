@@ -161,6 +161,12 @@ HELD_LIST_RE = re.compile(
     r"\b(?:will\s+be\s+held|is\s+held|be\s+held|will\s+take\s+place|takes\s+place|take\s+place)\b[^.;!?]*?"
     r"\b(?:in|at)\s+(?P<list>[^.;!?]+)", re.I)
 SITE_ROLE_RE = re.compile(r"\(\s*(?P<role>main|satellite|hub|primary)(?:\s+(?:site|venue|location|event))?\s*\)", re.I)
+# Words of a building or a campus, not of a city.
+NOT_SITE_RE = re.compile(r"\b(?:university|universit[éàa]|college|institute|campus|hotel|resort|hall|cent(?:er|re)|"
+                         r"convention|building|island|village|palace|museum|room)\b", re.I)
+# Version of the rules that read sites from a page. The normalizer trusts a
+# site list without roles only from this version on (see venues.py).
+SITES_RULE = 2
 SITE_NAME_RE = re.compile(r"^[A-Z][\w.'’-]*(?:\s+[A-Z][\w.'’-]*){0,3}$")
 HELD_RE = re.compile(
     r"\b(?:will\s+be\s+held|is\s+held|be\s+held|will\s+take\s+place|takes\s+place|take\s+place|will\s+be\s+organi[sz]ed"
@@ -1112,12 +1118,17 @@ def site_list(text, countries):
     Atlanta, USA`` gives two places with their countries.
     """
     text = re.split(r"\s+(?:from|on|between|during|this|next|(?:in|at)\s+(?:19|20)\d\d)\b|\s*\(", text, maxsplit=1)[0]
+    # A list of sites joins its last two with "and" or "&". Without one the
+    # commas belong to one address: "Seattle, Washington", "Salt Lake City,
+    # Utah, USA", "Arizona State University, Tempe, AZ".
+    if not re.search(r"\s(?:and|&)\s", text):
+        return []
     items = [item.strip(" .") for item in re.split(r",\s*(?:and\s+|&\s*)?|\s+(?:and|&)\s+", text) if item.strip(" .")]
     places = []
     for item in items:
-        if places and fold(item) in countries and "," not in places[-1]:
+        if places and (fold(item) in countries or re.fullmatch(r"[A-Z]{2}", item)) and places[-1].count(",") < 2:
             places[-1] = f"{places[-1]}, {item}"
-        elif SITE_NAME_RE.match(item) and fold(item) not in countries:
+        elif SITE_NAME_RE.match(item) and fold(item) not in countries and not NOT_SITE_RE.search(item):
             places.append(item)
         else:
             return []
@@ -1739,7 +1750,8 @@ def edition_record(edition, result, fetched_at):
         name=edition.get("name"), location=result["location"], when=result["when"],
         homepage=edition.get("homepage"), milestones=result["milestones"], venues=result.get("venues") or None,
         extra={"edition_id": edition["id"], "venue": result.get("venue"), "pages_read": result["pages"],
-               "found": result["found"], **dropped_extra(result)},
+               "found": result["found"], **({"sites_rule": SITES_RULE} if result.get("venues") else {}),
+               **dropped_extra(result)},
     )
 
 

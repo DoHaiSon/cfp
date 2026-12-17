@@ -104,3 +104,36 @@ def test_settle_place_puts_edition_city_first():
                "venues": [{"city": "Sydney", "country": "AU"}, {"city": "Paris", "country": "FR"}]}
     venues.settle_place(edition)
     assert [venue["city"] for venue in edition["venues"]] == ["Paris", "Sydney"]
+
+
+def test_one_address_on_a_page_is_not_a_site_list():
+    countries = official.country_names()
+    for sentence in ("APS 2027 will be held in Seattle, Washington.",
+                     "The conference will be held in Salt Lake City, Utah, USA.",
+                     "AIRC 2027 will take place at Arizona State University, Tempe, AZ, USA.",
+                     "The conference will be held in Lianyungang, Jiangsu, China.",
+                     "USENIX Security 2027 will take place in Denver, CO, USA."):
+        page = official.extract_page(f"<html><body><p>{sentence}</p></body></html>", "APS", 2027, None, countries)
+        assert not page.get("venues"), sentence
+
+
+def test_list_with_and_keeps_state_codes_with_their_city():
+    countries = official.country_names()
+    assert official.site_list("Seattle, WA and Paris, France", countries) == ["Seattle, WA", "Paris, France"]
+
+
+def test_old_site_list_without_roles_is_not_used(cities, country_index):
+    old = record("official", official_source=True, location="Seattle",
+                 venues=[{"location": "Seattle", "role": None, "when": None},
+                         {"location": "Washington, USA", "role": None, "when": None}])
+    assert resolve([old], cities, country_index) == []
+    new = record("official", official_source=True, location="Seattle",
+                 venues=[{"location": "Seattle, USA", "role": None, "when": None},
+                         {"location": "Paris, France", "role": None, "when": None}],
+                 extra={"sites_rule": official.SITES_RULE})
+    assert [venue["city"] for venue in resolve([new], cities, country_index)] == ["Seattle", "Paris"]
+
+
+def test_state_code_is_not_a_city(cities, country_index):
+    item = record("ccfddl", location="Denver; CO, USA")
+    assert resolve([item], cities, country_index) == []

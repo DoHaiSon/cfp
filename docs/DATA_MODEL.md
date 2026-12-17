@@ -317,7 +317,10 @@ YAML lists in `data/overrides/*.yaml`, applied before every automatic rule:
   (so "Trinidad and Tobago" and "Paris, France and Online" stay one place).
   Every place must read as a city, or the record's list is dropped and the
   next record's is tried, so a street address or a hotel name never becomes
-  a venue. Other records add the role, the days ("December 8-10 (Sydney),
+  a venue. A state code ("CO") is never a city. A site list that an official
+  page record gives without roles counts only when the record carries
+  `extra.sites_rule` 2 or more (pages read since the rule above was fixed).
+  Other records add the role, the days ("December 8-10 (Sydney),
   December 9-11 (Atlanta and Paris)") or the country of the same city. When
   the edition country is not resolved, it takes the main venue's, with
   method `venues`. The site shows the edition under every venue country.
