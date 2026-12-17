@@ -93,21 +93,35 @@ async function measure(page, act) {
   return numbers;
 }
 
-/** Swipe the phone month to the next month with a finger. */
-async function swipeNext(page) {
-  await page.evaluate(() => {
-    const element = document.getElementById("phone-grid");
+/**
+ * Swipe a part of the page to the next page with a finger. The touch
+ * events are plain events with the touch lists set on them, as WebKit has
+ * no ``Touch`` constructor.
+ *
+ * Parameters
+ * ----------
+ * page
+ *     Playwright page.
+ * id
+ *     Id of the element that takes the touches.
+ */
+async function swipeNext(page, id) {
+  await page.evaluate((target) => {
+    const element = document.getElementById(target);
     const box = element.getBoundingClientRect();
-    const y = box.top + box.height / 2;
-    const touch = (x) => new Touch({ identifier: 1, target: element, clientX: x, clientY: y });
-    const send = (type, x, list) => element.dispatchEvent(new TouchEvent(type, {
-      bubbles: true, touches: list ? [touch(x)] : [], changedTouches: [touch(x)],
-    }));
+    const y = box.top + Math.min(box.height / 2, 200);
+    const send = (type, x, down) => {
+      const point = { identifier: 1, target: element, clientX: x, clientY: y };
+      const event = new Event(type, { bubbles: true, cancelable: true });
+      Object.defineProperty(event, "touches", { value: down ? [point] : [] });
+      Object.defineProperty(event, "changedTouches", { value: [point] });
+      element.dispatchEvent(event);
+    };
     const start = box.right - 20;
     send("touchstart", start, true);
     for (let step = 1; step <= 6; step += 1) send("touchmove", start - (box.width * 0.5 * step) / 6, true);
     send("touchend", start - box.width * 0.5, false);
-  });
+  }, id);
 }
 
 test("frame times of the phone transitions", async ({ page, browserName }, testInfo) => {
@@ -120,14 +134,13 @@ test("frame times of the phone transitions", async ({ page, browserName }, testI
   await waitReady(page);
 
   const results = {};
-  for (let turn = 1; turn <= 3; turn += 1) {
-    results[`swipe month ${turn}`] = await measure(page, () => swipeNext(page));
-  }
-  for (let turn = 1; turn <= 2; turn += 1) {
-    results[`next month ${turn}`] = await measure(page, () => page.locator("#nav-next").click());
+  for (let turn = 1; turn <= 4; turn += 1) {
+    results[`swipe month ${turn}`] = await measure(page, () => swipeNext(page, "phone-grid"));
   }
   results["month to year"] = await measure(page, () => page.locator('#view-switch [data-view="year"]').click());
-  results["next year"] = await measure(page, () => page.locator("#nav-next").click());
+  for (let turn = 1; turn <= 2; turn += 1) {
+    results[`swipe year ${turn}`] = await measure(page, () => swipeNext(page, "year-view"));
+  }
   results["year to month"] = await measure(page, () => page.locator("#year-view .ym button[data-month]").nth(5).click());
 
   const total = Object.values(results).reduce((sum, item) => ({
