@@ -3,7 +3,7 @@
 import pytest
 
 from pipeline.normalize.ranking import (is_verdict, latest_rank, load_table, match_series, normalize_rank,
-                                        rank_series)
+                                        rank_series, title_check)
 
 from pipeline.normalize.text import normalize_acronym
 
@@ -237,3 +237,39 @@ def test_renamed_and_respelled_series_keep_their_rank(acronym, name, title, row_
 def test_shared_acronym_with_another_event_gives_no_rank(acronym, name, title):
     result = match_series(normalize_acronym(acronym), name, [row(title, acronym)])
     assert result["match"] == "none" and result["rank"] is None
+
+
+GENERIC_AI = row("International Conference on Artificial Intelligence", "IC-AI")
+ICITA = row("International Conference on Information Technology and Applications", "ICITA")
+
+
+@pytest.mark.parametrize("acronym, name", [
+    # Another acronym and a title with only field words: CAAI's CICAI is not
+    # the generic "International Conference on Artificial Intelligence".
+    ("CICAI", "CAAI International Conference on Artificial Intelligence"),
+    # A congress is not a conference with a longer acronym.
+    ("ITA", "International Congress on Information, Technology and Applications"),
+    # No acronym to back a generic title.
+    ("", "International Conference on Artificial Intelligence"),
+])
+def test_generic_title_or_other_event_type_gives_no_rank(acronym, name):
+    result = match_series(normalize_acronym(acronym), name, [GENERIC_AI, ICITA])
+    assert result["rank"] is None, result
+    assert result["rejected"] and result["rejected"][0]["reason"]
+
+
+@pytest.mark.parametrize("acronym, name, table_row", [
+    # The same acronym still backs a generic title.
+    ("ICAI", "The 2027 International Conference on Artificial Intelligence", GENERIC_AI),
+    ("ICITA", "21st International Conference on Information Technology and Applications", ICITA),
+])
+def test_generic_title_with_the_same_acronym_keeps_its_rank(acronym, name, table_row):
+    assert match_series(normalize_acronym(acronym), name, [table_row])["rank"] == "C"
+
+
+def test_event_type_counts_only_when_acronyms_differ():
+    symposium = row("International Symposium on Code Generation and Optimization", "CGO")
+    congress = "International Congress on Code Generation and Optimization"
+    assert title_check(normalize_acronym("IEEE/ACM CGO"), congress, symposium)["ok"]
+    check = title_check(normalize_acronym("ICGO"), congress, symposium)
+    assert not check["ok"] and "kinds of event" in check["reason"]

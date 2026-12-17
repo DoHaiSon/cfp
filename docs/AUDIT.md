@@ -54,6 +54,12 @@ of distinctive words in common). Under `merges` it lists every edition that
 took in a record with another acronym, with both names and their agreement.
 These lists are for review; only the four warnings above come from them.
 
+A row whose acronym differs from the series' acronym (ITA and ICITA, CICAI
+and IC-AI) is never joined on its title alone when either title holds only
+field words ("International Conference on Artificial Intelligence"), or when
+the two titles name different kinds of event (Congress and Conference). The
+pipeline gives the reason with each such rejected row.
+
 ## When the run fails
 
 Each finding is marked `hidden` when the site hides its edition by default

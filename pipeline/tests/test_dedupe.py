@@ -1,5 +1,7 @@
 """Tests for merging and deduplication (plan section 4.2)."""
 
+import pytest
+
 from pipeline.normalize import dedupe
 
 from .conftest import candidate
@@ -313,3 +315,21 @@ def test_acronym_spelled_by_a_title():
     assert dedupe.spells_acronym("AJCAI", "Australasian Joint Conference on Artificial Intelligence")
     assert dedupe.spells_acronym("ISCAS", "IEEE International Symposium on Circuits and Systems")
     assert not dedupe.spells_acronym("ICSIP", "International Conference on Biomedical Signal and Image Processing")
+
+
+@pytest.mark.parametrize("text, acronym, generic", [
+    ("International Conference on Artificial Intelligence", "ICAI", True),
+    ("International Conference in IT & Application", "ICITA", True),
+    ("International Conference on Information Technology and Applications", "", True),
+    ("CAAI International Conference on Artificial Intelligence", "CICAI", False),
+    ("Eurosys Conference", "EUROSYS", False),
+    ("International Conference on Advanced and Trusted Computing", "ATC", False),
+])
+def test_generic_title(text, acronym, generic):
+    assert dedupe.generic_title(text, acronym) is generic
+
+
+def test_event_types():
+    assert dedupe.event_types("International Congress on Information, Technology and Applications") == {"congress"}
+    assert dedupe.event_types("Workshop on X at the Y Conference (was Symposium on X)") == {"workshop", "conference"}
+    assert dedupe.event_types("Eurosys") == set()
