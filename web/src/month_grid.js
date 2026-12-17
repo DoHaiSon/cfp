@@ -4,8 +4,8 @@
  * is in month_math.js.
  */
 import { lang, t } from "./i18n.js";
-import { dayMarks, monthMatrix, monthStart, moveDay, sameMonth } from "./month_math.js";
-import { followSwipe } from "./transitions.js";
+import { addMonths, dayMarks, monthMatrix, monthStart, moveDay, nextSelection, sameMonth } from "./month_math.js";
+import { followSwipe, whenIdle } from "./transitions.js";
 
 /** Day the week starts on, as in the main calendar. */
 const FIRST_DAY = 1;
@@ -134,7 +134,16 @@ export function createMonthGrid(container, options) {
     }
     const hadFocus = table.contains(document.activeElement);
     table.replaceChildren();
-    const head = table.createTHead().insertRow();
+    fill(table, state, focusDay);
+    sides = null;
+    if (options.onSwipe) whenIdle(prepareSides);
+    // Drawn again under the focus: keep it there without scrolling.
+    if (hadFocus) cell(focusDay)?.focus({ preventScroll: true });
+  }
+
+  /** Draw the days of the month of a state into a table. */
+  function fill(target, state, focusDay) {
+    const head = target.createTHead().insertRow();
     head.setAttribute("role", "row");
     const weeks = monthMatrix(state.month, { firstDay: FIRST_DAY, weeks: options.weeks || 6 });
     for (const { day } of weeks[0]) {
@@ -148,7 +157,7 @@ export function createMonthGrid(container, options) {
       th.append(letter);
       head.append(th);
     }
-    const body = table.createTBody();
+    const body = target.createTBody();
     for (const week of weeks) {
       const row = body.insertRow();
       row.setAttribute("role", "row");
@@ -191,8 +200,32 @@ export function createMonthGrid(container, options) {
         td.append(marks);
       }
     }
-    // Drawn again under the focus: keep it there without scrolling.
-    if (hadFocus) cell(focusDay)?.focus({ preventScroll: true });
+  }
+
+  /** Months beside the one shown, drawn ahead for a drag, by step. */
+  let sides = null;
+
+  /**
+   * The month before or after the one shown, drawn like the grid, for the
+   * finger to drag into view.
+   */
+  function side(step) {
+    if (!state) return null;
+    sides = sides || new Map();
+    if (!sides.has(step)) {
+      const month = addMonths(state.month, step === "next" ? 1 : -1);
+      const page = document.createElement("table");
+      page.className = table.className;
+      fill(page, { ...state, month, selected: nextSelection(state.selected, month, state.today) }, "");
+      sides.set(step, page);
+    }
+    return sides.get(step);
+  }
+
+  function prepareSides() {
+    if (!state || !table.getClientRects().length) return;
+    side("prev");
+    side("next");
   }
 
   function focus(day) {
@@ -232,7 +265,7 @@ export function createMonthGrid(container, options) {
     }
   });
 
-  if (options.onSwipe) followSwipe(container, () => table, options.onSwipe);
+  if (options.onSwipe) followSwipe(container, () => table, options.onSwipe, side);
 
   return { render, focus };
 }

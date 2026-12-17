@@ -185,6 +185,75 @@ test.describe("phone", () => {
     await expect(page.locator("#phone-grid .cfp-ghost")).toHaveCount(0);
   });
 
+  test("a slow drag shows the month beside, which springs back with the grid", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    await drag(page, -0.3, false);
+    const sides = page.locator("#phone-grid .cfp-side");
+    await expect(sides).toHaveCount(2);
+    const next = page.locator('#phone-grid .cfp-side:has([data-day="2027-04-15"])');
+    await expect(next).toHaveCount(1);
+    const box = await next.boundingBox();
+    expect(box.x).toBeLessThan(390);
+    expect(box.x).toBeGreaterThan(0);
+    await page.evaluate(() => document.getElementById("phone-grid").dispatchEvent(new TouchEvent("touchcancel", { bubbles: true })));
+    await expect(sides).toHaveCount(0, { timeout: 10000 });
+    await expect(page.locator("#range-title")).toHaveText("March 2027");
+  });
+
+  test("a slow drag shows the year beside", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}&view=year`);
+    await page.evaluate(() => {
+      const element = document.getElementById("year-view");
+      const y = 300;
+      const touch = (x) => new Touch({ identifier: 1, target: element, clientX: x, clientY: y });
+      const send = (type, x) => element.dispatchEvent(new TouchEvent(type, { bubbles: true, touches: [touch(x)], changedTouches: [touch(x)] }));
+      send("touchstart", 300);
+      for (let step = 1; step <= 6; step += 1) send("touchmove", 300 - step * 20);
+    });
+    const next = page.locator('#year-view .cfp-side:has([data-month^="2028-"])');
+    await expect(next).toHaveCount(1);
+    await expect(next.locator(".ym")).toHaveCount(12);
+    const box = await next.boundingBox();
+    expect(box.x).toBeLessThan(390);
+    await expect(page.locator('#year-view .cfp-side:has([data-month^="2026-"])')).toHaveCount(1);
+    await page.evaluate(() => document.getElementById("year-view").dispatchEvent(new TouchEvent("touchcancel", { bubbles: true })));
+    await expect(page.locator("#year-view .cfp-side")).toHaveCount(0, { timeout: 10000 });
+    await expect(page.locator("#range-title")).toHaveText("2027");
+  });
+
+  test("the bar at the bottom takes no part in the zoom out to the year", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    const bar = page.locator("#cal-tools");
+    const look = () => page.evaluate(() => {
+      const element = document.getElementById("cal-tools");
+      const style = getComputedStyle(element);
+      const box = element.getBoundingClientRect();
+      return {
+        box: [Math.round(box.left), Math.round(box.top), Math.round(box.width), Math.round(box.height)],
+        blur: style.backdropFilter || style.webkitBackdropFilter,
+        opacity: style.opacity,
+        visibility: style.visibility,
+      };
+    });
+    const before = await look();
+    await slowDown(page);
+    await page.locator('#view-switch [data-view="year"]').click();
+    await expect(page.locator("html")).toHaveAttribute("data-zoom", "out");
+    expect(await look()).toEqual(before);
+    await expect(bar).toBeVisible();
+    // No motion runs on the bar or on anything around it, and the page is
+    // not captured as a whole.
+    expect(await page.evaluate(() => {
+      const element = document.getElementById("cal-tools");
+      return document.getAnimations().filter((animation) => {
+        const effect = animation.effect;
+        return effect && (effect.pseudoElement || (effect.target && effect.target.contains(element)));
+      }).length;
+    })).toBe(0);
+    await expect(page.locator("html")).not.toHaveAttribute("data-zoom", { timeout: 10000 });
+    expect(await look()).toEqual(before);
+  });
+
   test("a month tile zooms into the phone month", async ({ page }, testInfo) => {
     await openSite(page, `date=${SAMPLE_MONTH}&view=year`);
     await slowDown(page);

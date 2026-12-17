@@ -3,11 +3,6 @@
  * The logic is in transitions.js. Only transform and opacity animate.
  */
 
-:root {
-  --zoom-ease: cubic-bezier(0.32, 0.72, 0, 1);
-  --zoom-time: 0.44s;
-}
-
 /* The grids that slide clip what moves past their edges, so the page never
    scrolls sideways, and leave vertical pans to the browser. */
 #phone-grid,
@@ -22,79 +17,12 @@
   transition: none;
 }
 
-/* Copy of the old page that leaves the screen while the new one comes in. */
-.cfp-ghost {
+/* Copy of the old page that leaves the screen while the new one comes in,
+   and the pages beside the grid that ride along with a dragging finger. */
+.cfp-ghost,
+.cfp-side {
   position: absolute;
   margin: 0;
   pointer-events: none;
   will-change: transform;
-}
-
-/* Zoom between a month tile of the year and the month view. The month is
-   captured on one side only and moves between its own box and the box of
-   the tile with a transform, so nothing is laid out while it zooms. */
-::view-transition-group(cfp-month) {
-  z-index: 1;
-}
-
-::view-transition-old(cfp-month),
-::view-transition-new(cfp-month) {
-  transform-origin: 0 0;
-  animation-duration: var(--zoom-time);
-  animation-timing-function: var(--zoom-ease);
-  animation-fill-mode: both;
-}
-
-::view-transition-new(cfp-month) {
-  animation-name: cfp-month-in;
-}
-
-::view-transition-old(cfp-month) {
-  animation-name: cfp-month-out;
-}
-
-/* The page with the year grows past the reader as a month opens and comes
-   back around the tile as the month closes. The page is the size of the
-   screen, so it is cheap to capture. */
-html[data-zoom="in"]::view-transition-old(root) {
-  animation: cfp-scene-out var(--zoom-time) var(--zoom-ease) both;
-  transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
-}
-
-html[data-zoom="out"]::view-transition-new(root) {
-  animation: cfp-scene-in var(--zoom-time) var(--zoom-ease) both;
-  transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
-}
-
-html[data-zoom="in"]::view-transition-new(root),
-html[data-zoom="out"]::view-transition-old(root) {
-  animation-duration: 0.28s;
-}
-
-@keyframes cfp-month-in {
-  0% { opacity: 0; transform: var(--zoom-from, scale(0.3)); }
-  35% { opacity: 1; }
-  100% { opacity: 1; transform: none; }
-}
-
-@keyframes cfp-month-out {
-  0% { opacity: 1; transform: none; }
-  55% { opacity: 1; }
-  100% { opacity: 0; transform: var(--zoom-from, scale(0.3)); }
-}
-
-@keyframes cfp-scene-out {
-  to { opacity: 0; transform: scale(1.12); }
-}
-
-@keyframes cfp-scene-in {
-  from { opacity: 0; transform: scale(1.12); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
 }
