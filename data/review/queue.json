@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T05:47:57Z",
+  "generated_at": "2026-12-17T05:52:23Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -2774,7 +2774,7 @@
         "The IEEE International Conference on Image Processing",
         "11th International Conference on Signal, Image Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icip27, official:sipo-2027]\n# or, when they are different events:\n- different: [ccfddl:icip27, official:sipo-2027]",
       "refs": [
         "ccfddl:icip27",
@@ -2790,7 +2790,7 @@
         "The IEEE International Conference on Image Processing",
         "11th International Conference on Signal, Image Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icip27, wikicfp:199836]\n# or, when they are different events:\n- different: [ccfddl:icip27, wikicfp:199836]",
       "refs": [
         "ccfddl:icip27",
@@ -2854,7 +2854,7 @@
         "International Conference on Software Engineering",
         "IEEE/ACM International Conference on Automated Software Engineering"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:icse27, official:ase-2027]\n# or, when they are different events:\n- different: [ccfddl:icse27, official:ase-2027]",
       "refs": [
         "ccfddl:icse27",
@@ -3807,7 +3807,7 @@
     {
       "id": "b036e3383543",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: aied\n  ranking:\n    MSAR2014: {acronym: \"AIED\", title: \"Artificial Intelligence in Education\"}\n    # or {acronym: \"AIED\", title: \"Artificial Intelligence in Education\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -3931,7 +3931,7 @@
     {
       "id": "a3de5c742d2b",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: ase\n  ranking:\n    MSAR2014: {acronym: \"ASE\", title: \"Automated Software Engineering\"}\n    # or {acronym: \"ASE\", title: \"Automated Software Engineering\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -3963,7 +3963,7 @@
     {
       "id": "c19119d1c7e1",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: asplos\n  ranking:\n    MSAR2014: {acronym: \"ASPLOS\", title: \"Architectural Support for Programming Languages and Operating Systems\"}\n    # or {acronym: \"ASPLOS\", title: \"Architectural Support for Programming Languages and Operating Systems\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -3995,7 +3995,7 @@
     {
       "id": "3ed9c5e55779",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: cdc\n  ranking:\n    MSAR2014: {acronym: \"CDC\", title: \"Conference on Decision and Control\"}\n    # or {acronym: \"CDC\", title: \"Conference on Decision and Control\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4027,7 +4027,7 @@
     {
       "id": "f6933bb9499e",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: cgo\n  ranking:\n    MSAR2014: {acronym: \"CGO\", title: \"Symposium on Code Generation and Optimization\"}\n    # or {acronym: \"CGO\", title: \"Symposium on Code Generation and Optimization\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4059,7 +4059,7 @@
     {
       "id": "fb3cbd1a9087",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: ches\n  ranking:\n    MSAR2014: {acronym: \"CHES\", title: \"Cryptographic Hardware and Embedded Systems\"}\n    # or {acronym: \"CHES\", title: \"Cryptographic Hardware and Embedded Systems\"}\n    # or {acronym: \"CHES\", title: \"Cryptographic Hardware and Embedded Systems\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4098,7 +4098,7 @@
     {
       "id": "e39fd90c7d87",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: cikm\n  ranking:\n    MSAR2014: {acronym: \"CIKM\", title: \"International Conference on Information and Knowledge Management\"}\n    # or {acronym: \"CIKM\", title: \"International Conference on Information and Knowledge Management\"}\n    # or {acronym: \"CIKM\", title: \"International Conference on Information and Knowledge Management\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4137,7 +4137,7 @@
     {
       "id": "cdd5bdf1c386",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: cisis\n  ranking:\n    MSAR2014: {acronym: \"CISIS\", title: \"International Conference on Complex, Intelligent and Software Intensive Systems\"}\n    # or {acronym: \"CISIS\", title: \"International Conference on Complex, Intelligent and Software Intensive Systems\"}\n    # or {acronym: \"CISIS\", title: \"International Conference on Complex, Intelligent and Software Intensive Systems\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4176,7 +4176,7 @@
     {
       "id": "134a46926d02",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: colt\n  ranking:\n    MSAR2014: {acronym: \"COLT\", title: \"Computational Learning Theory\"}\n    # or {acronym: \"COLT\", title: \"Computational Learning Theory\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4208,7 +4208,7 @@
     {
       "id": "25c6d75370d9",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: cp\n  ranking:\n    MSAR2014: {acronym: \"CP\", title: \"Principles and Practice of Constraint Programming\"}\n    # or {acronym: \"CP\", title: \"Principles and Practice of Constraint Programming\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4240,7 +4240,7 @@
     {
       "id": "4ee181bb5588",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: dasfaa\n  ranking:\n    MSAR2014: {acronym: \"DASFAA\", title: \"Database Systems for Advanced Applications\"}\n    # or {acronym: \"DASFAA\", title: \"Database Systems for Advanced Applications\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4272,7 +4272,7 @@
     {
       "id": "3054f6cc02f4",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: eurosys\n  ranking:\n    MSAR2014: {acronym: \"EUROSYS\", title: \"EuroSys Conference\"}\n    # or {acronym: \"EUROSYS\", title: \"EuroSys Conference\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4304,7 +4304,7 @@
     {
       "id": "83a2e6e36563",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: forte\n  ranking:\n    MSAR2014: {acronym: \"FORTE\", title: \"Formal Techniques for Networked and Distributed Systems\"}\n    # or {acronym: \"FORTE\", title: \"Formal Techniques for Networked and Distributed Systems\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4336,7 +4336,7 @@
     {
       "id": "290331b9610c",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: ica3pp\n  ranking:\n    MSAR2014: {acronym: \"ICA3PP\", title: \"International Conference on Algorithms and Architectures for Parallel Processing\"}\n    # or {acronym: \"ICA3PP\", title: \"International Conference on Algorithms and Architectures for Parallel Processing\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4368,7 +4368,7 @@
     {
       "id": "3061d9b1f596",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: iccs\n  ranking:\n    MSAR2014: {acronym: \"ICCS\", title: \"International Conference on Computational Science\"}\n    # or {acronym: \"ICCS\", title: \"International Conference on Computational Science\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4400,7 +4400,7 @@
     {
       "id": "9cf03d554176",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: icde\n  ranking:\n    MSAR2014: {acronym: \"ICDE\", title: \"International Conference on Data Engineering\"}\n    # or {acronym: \"ICDE\", title: \"International Conference on Data Engineering\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4432,7 +4432,7 @@
     {
       "id": "7701ae8fb639",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: icml\n  ranking:\n    MSAR2014: {acronym: \"ICML\", title: \"International Conference on Machine Learning\"}\n    # or {acronym: \"ICML\", title: \"International Conference on Machine Learning\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4464,7 +4464,7 @@
     {
       "id": "6d32b7d92577",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: icpc\n  ranking:\n    MSAR2014: {acronym: \"ICPC\", title: \"International Conference on Program Comprehension\"}\n    # or {acronym: \"ICPC\", title: \"International Conference on Program Comprehension\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4496,7 +4496,7 @@
     {
       "id": "ef658f5e2d01",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: idc\n  ranking:\n    MSAR2014: {acronym: \"IDC\", title: \"Interaction Design And Children\"}\n    # or {acronym: \"IDC\", title: \"Interaction Design and Children\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4528,7 +4528,7 @@
     {
       "id": "8aa3e22806aa",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: pimrc\n  ranking:\n    MSAR2014: {acronym: \"PIMRC\", title: \"IEEE International Symposium on Personal, Indoor and Mobile Radio Communications\"}\n    # or {acronym: \"PIMRC\", title: \"IEEE International Symposium on Personal, Indoor and Mobile Radio Communications\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4592,7 +4592,7 @@
     {
       "id": "2f41bbdb989a",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: iros\n  ranking:\n    MSAR2014: {acronym: \"IROS\", title: \"International Conference on Intelligent RObots and Systems\"}\n    # or {acronym: \"IROS\", title: \"International Conference on Intelligent RObots and Systems\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4624,7 +4624,7 @@
     {
       "id": "74626e2ffb25",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: iswc\n  ranking:\n    MSAR2014: {acronym: \"ISWC\", title: \"International Semantic Web Conference\"}\n    # or {acronym: \"ISWC\", title: \"International Semantic Web Conference\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4656,7 +4656,7 @@
     {
       "id": "4512eaf544b8",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: mswim\n  ranking:\n    MSAR2014: {acronym: \"MSWiM\", title: \"International Workshop on Modeling Analysis and Simulation of Wireless and Mobile Systems\"}\n    # or {acronym: \"MSWiM\", title: \"International Workshop on Modeling Analysis and Simulation of Wireless and Mobile Systems\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4688,7 +4688,7 @@
     {
       "id": "56ceb2c46eea",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: models\n  ranking:\n    MSAR2014: {acronym: \"MODELS\", title: \"Model Driven Engineering Languages and Systems\"}\n    # or {acronym: \"MODELS\", title: \"Model Driven Engineering Languages and Systems\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4720,7 +4720,7 @@
     {
       "id": "999a842739a8",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: noms\n  ranking:\n    MSAR2014: {acronym: \"NOMS\", title: \"IEEE/IFIP Network Operations and Management Symposium\"}\n    # or {acronym: \"NOMS\", title: \"IEEE/IFIP Network Operations and Management Symposium\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4752,7 +4752,7 @@
     {
       "id": "faa0884add09",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: nossdav\n  ranking:\n    MSAR2014: {acronym: \"NOSSDAV\", title: \"Network and Operating System Support for Digital Audio and Video\"}\n    # or {acronym: \"NOSSDAV\", title: \"Network and Operating System Support for Digital Audio and Video\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4784,7 +4784,7 @@
     {
       "id": "a86d2e2c0ba5",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: nsdi\n  ranking:\n    MSAR2014: {acronym: \"NSDI\", title: \"Networked Systems Design and Implementation\"}\n    # or {acronym: \"NSDI\", title: \"Networked Systems Design and Implementation\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4816,7 +4816,7 @@
     {
       "id": "415ebe35756f",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: oopsla\n  ranking:\n    MSAR2014: {acronym: \"OOPSLA\", title: \"Conference on Object-Oriented Programming Systems, Languages, and Applications\"}\n    # or {acronym: \"OOPSLA\", title: \"Conference on Object-Oriented Programming Systems, Languages, and Applications\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4848,7 +4848,7 @@
     {
       "id": "34d7bb2b38ce",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: pact\n  ranking:\n    MSAR2014: {acronym: \"PACT\", title: \"International Conference on Parallel Architectures and Compilation Techniques\"}\n    # or {acronym: \"PACT\", title: \"International Conference on Parallel Architectures and Compilation Techniques\"}\n    # or {acronym: \"IFIP PACT\", title: \"Parallel Architectures and Compilation Techniques\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4887,7 +4887,7 @@
     {
       "id": "81959dcfc857",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: sensys\n  ranking:\n    MSAR2014: {acronym: \"SenSys\", title: \"Conference On Embedded Networked Sensor Systems\"}\n    # or {acronym: \"SenSys\", title: \"Conference On Embedded Networked Sensor Systems\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4919,7 +4919,7 @@
     {
       "id": "94d25a716940",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: uai\n  ranking:\n    MSAR2014: {acronym: \"UAI\", title: \"Uncertainty in Artificial Intelligence\"}\n    # or {acronym: \"UAI\", title: \"Uncertainty in Artificial Intelligence\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4951,7 +4951,7 @@
     {
       "id": "475738ce7ab7",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: visapp\n  ranking:\n    MSAR2014: {acronym: \"VISAPP\", title: \"Computer Vision Theory and Applications\"}\n    # or {acronym: \"VISAPP\", title: \"International Conference on Computer Vision Theory and Applications\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -4983,7 +4983,7 @@
     {
       "id": "b4389364916f",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: wcnc\n  ranking:\n    MSAR2014: {acronym: \"WCNC\", title: \"IEEE Wireless Communications & Networking Conference\"}\n    # or {acronym: \"WCNC\", title: \"IEEE Wireless Communications & Networking Conference\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -5015,7 +5015,7 @@
     {
       "id": "ab2548a2da11",
       "kind": "rank_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- series: wsdm\n  ranking:\n    MSAR2014: {acronym: \"WSDM\", title: \"Web Search and Data Mining\"}\n    # or {acronym: \"WSDM\", title: \"Web Search and Data Mining\"}\n    # or: none",
       "ranking_sources": [
         "MSAR2014"
@@ -6944,17 +6944,6 @@
     },
     {
       "editions": [
-        "icaid-d4e5-2026"
-      ],
-      "id": "0b71cc5db2e0",
-      "kind": "source_topic_unmapped",
-      "label": "economics",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"economics\": []",
-      "summary": "Source topic \"economics\" has no mapping (1 editions)"
-    },
-    {
-      "editions": [
         "5get-2021"
       ],
       "id": "cbc07f190818",
@@ -8210,17 +8199,6 @@
     },
     {
       "editions": [
-        "cyberfarestateanddigitalgovernance-2026"
-      ],
-      "id": "70284c149f5f",
-      "kind": "source_topic_unmapped",
-      "label": "law",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"law\": []",
-      "summary": "Source topic \"law\" has no mapping (1 editions)"
-    },
-    {
-      "editions": [
         "iadisis-2027"
       ],
       "id": "f747bf4f8c7f",
@@ -8334,22 +8312,6 @@
     },
     {
       "editions": [
-        "icn-ec1f-2027",
-        "icombs-2027",
-        "eduai-2026",
-        "ijitcs-2026",
-        "icaidm-2026",
-        "jnsmsibeyond5g-2021"
-      ],
-      "id": "41e1454a8269",
-      "kind": "source_topic_unmapped",
-      "label": "management",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"management\": []",
-      "summary": "Source topic \"management\" has no mapping (6 editions)"
-    },
-    {
-      "editions": [
         "springericiea-2027",
         "icmimt-2027",
         "ieai-2027",
@@ -8396,17 +8358,6 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"marketing technology\": []",
       "summary": "Source topic \"marketing technology\" has no mapping (1 editions)"
-    },
-    {
-      "editions": [
-        "icombs-2027"
-      ],
-      "id": "464cf50688e9",
-      "kind": "source_topic_unmapped",
-      "label": "marketing",
-      "new": false,
-      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"marketing\": []",
-      "summary": "Source topic \"marketing\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -10857,20 +10808,6 @@
       "unmapped": []
     },
     {
-      "edition_id": "ccn-2027",
-      "id": "5aa0b1854490",
-      "kind": "topics_unknown",
-      "name": "10th Annual Conference on Cognitive Computational Neuroscience",
-      "new": false,
-      "override_yaml": "- edition: ccn-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "openreview:ccneuro.org/CCN/2027/Extended_Abstracts",
-        "openreview:ccneuro.org/CCN/2027/Proceedings"
-      ],
-      "summary": "ccn-2027: no topic for \"10th Annual Conference on Cognitive Computational Neuroscience\"",
-      "unmapped": []
-    },
-    {
       "edition_id": "ceu-2027",
       "id": "6c82c62c4ee1",
       "kind": "topics_unknown",
@@ -11213,20 +11150,6 @@
       "unmapped": []
     },
     {
-      "edition_id": "iclamp-2027",
-      "id": "50aa7eb186b3",
-      "kind": "topics_unknown",
-      "name": "The 2027 International Conference on the Leadership and Management of Projects in the Digital Age",
-      "new": false,
-      "override_yaml": "- edition: iclamp-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "edas:35747",
-        "official:iclamp-2027"
-      ],
-      "summary": "iclamp-2027: no topic for \"The 2027 International Conference on the Leadership and Management of Projects in the Digital Age\"",
-      "unmapped": []
-    },
-    {
       "edition_id": "icmic-2027",
       "id": "2e682cc34ad5",
       "kind": "topics_unknown",
@@ -11495,19 +11418,6 @@
       "unmapped": []
     },
     {
-      "edition_id": "pac-2027",
-      "id": "9baf2e76db95",
-      "kind": "topics_unknown",
-      "name": "Popular Arts Conference 2027",
-      "new": false,
-      "override_yaml": "- edition: pac-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "openreview:populararts.org/PAC/2027/Conference"
-      ],
-      "summary": "pac-2027: no topic for \"Popular Arts Conference 2027\"",
-      "unmapped": []
-    },
-    {
       "edition_id": "poleval-2027",
       "id": "04ae450b0307",
       "kind": "topics_unknown",
@@ -11693,19 +11603,6 @@
       "unmapped": []
     },
     {
-      "edition_id": "spp-2027",
-      "id": "c368f4181c55",
-      "kind": "topics_unknown",
-      "name": "2027 Society for Philosophy and Psychology",
-      "new": false,
-      "override_yaml": "- edition: spp-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "openreview:SPP/2027/Conference"
-      ],
-      "summary": "spp-2027: no topic for \"2027 Society for Philosophy and Psychology\"",
-      "unmapped": []
-    },
-    {
       "edition_id": "sscet-2027",
       "id": "eac072a30adf",
       "kind": "topics_unknown",
@@ -11759,19 +11656,6 @@
         "openreview:SuB/2027/Conference"
       ],
       "summary": "sub-2027: no topic for \"Sinn und Bedeutung 32\"",
-      "unmapped": []
-    },
-    {
-      "edition_id": "sumac-2026",
-      "id": "f47e338b3cf9",
-      "kind": "topics_unknown",
-      "name": "The 8th workshop on analySis, Understanding and proMotion of heritAge Contents",
-      "new": false,
-      "override_yaml": "- edition: sumac-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
-      "refs": [
-        "openreview:acmmm.org/ACMMM/2026/Workshop/SUMAC"
-      ],
-      "summary": "sumac-2026: no topic for \"The 8th workshop on analySis, Understanding and proMotion of heritAge Contents\"",
       "unmapped": []
     },
     {

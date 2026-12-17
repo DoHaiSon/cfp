@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-17T05:47:57Z",
+ "data_generated_at": "2026-12-17T05:52:23Z",
  "year": 2026,
  "editions": 2529,
  "errors": 0,
  "errors_hidden_or_flagged": 11,
- "warnings": 301,
+ "warnings": 296,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
@@ -25309,8 +25309,8 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 98,
-   "open": 93,
+   "count": 93,
+   "open": 88,
    "items": [
     {
      "id": "act-2027",
@@ -25354,10 +25354,6 @@
     },
     {
      "id": "camsap-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "ccn-2027",
      "status": "unknown"
     },
     {
@@ -25462,10 +25458,6 @@
      "status": "unknown"
     },
     {
-     "id": "iclamp-2027",
-     "status": "unknown"
-    },
-    {
      "id": "icmic-2027",
      "status": "unknown"
     },
@@ -25547,10 +25539,6 @@
      "status": "unknown"
     },
     {
-     "id": "pac-2027",
-     "status": "unknown"
-    },
-    {
      "id": "poleval-2027",
      "status": "unknown"
     },
@@ -25608,10 +25596,6 @@
      "status": "unknown"
     },
     {
-     "id": "spp-2027",
-     "status": "unknown"
-    },
-    {
      "id": "sscet-2027",
      "status": "unknown"
     },
@@ -25625,10 +25609,6 @@
     },
     {
      "id": "sub-2027",
-     "status": "unknown"
-    },
-    {
-     "id": "sumac-2026",
      "status": "unknown"
     },
     {

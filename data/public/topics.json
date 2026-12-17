@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T05:47:57Z",
+  "generated_at": "2026-12-17T05:52:23Z",
   "schema_version": 1,
   "topics": [
     {
@@ -241,6 +241,66 @@
       "en": "Computational science and simulation",
       "id": "computational-science",
       "vi": "Khoa học tính toán và mô phỏng"
+    },
+    {
+      "en": "Economics",
+      "id": "economics",
+      "vi": "Kinh tế học"
+    },
+    {
+      "en": "Finance and accounting",
+      "id": "finance-accounting",
+      "vi": "Tài chính và kế toán"
+    },
+    {
+      "en": "Management and business",
+      "id": "management",
+      "vi": "Quản trị và kinh doanh"
+    },
+    {
+      "en": "Marketing",
+      "id": "marketing",
+      "vi": "Marketing"
+    },
+    {
+      "en": "Psychology and cognitive science",
+      "id": "psychology",
+      "vi": "Tâm lý học và khoa học nhận thức"
+    },
+    {
+      "en": "Sociology and anthropology",
+      "id": "sociology",
+      "vi": "Xã hội học và nhân học"
+    },
+    {
+      "en": "Linguistics and languages",
+      "id": "linguistics",
+      "vi": "Ngôn ngữ học và ngoại ngữ"
+    },
+    {
+      "en": "Humanities",
+      "id": "humanities",
+      "vi": "Nhân văn"
+    },
+    {
+      "en": "Law",
+      "id": "law",
+      "vi": "Luật học"
+    },
+    {
+      "en": "Political science and public policy",
+      "id": "political-science",
+      "vi": "Chính trị học và chính sách công"
+    },
+    {
+      "en": "Media and communication studies",
+      "id": "media-communication",
+      "vi": "Báo chí và truyền thông đại chúng"
+    },
+    {
+      "en": "Information and library science",
+      "id": "information-science",
+      "vi": "Khoa học thông tin và thư viện"
     }
   ]
 }
