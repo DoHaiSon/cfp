@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T07:03:52Z",
+  "generated_at": "2026-12-17T07:28:31Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -2571,7 +2571,7 @@
         "25th International Conference on Business Management",
         "25th International Conference on African Economics and Development"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:25thicbm-2027, wikicfp:204670]\n# or, when they are different events:\n- different: [official:25thicbm-2027, wikicfp:204670]",
       "refs": [
         "official:25thicbm-2027",
@@ -2587,7 +2587,7 @@
         "25th International Conference on Business Management",
         "25th International Conference on African Business and Technology"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:25thicbm-2027, wikicfp:204520]\n# or, when they are different events:\n- different: [official:25thicbm-2027, wikicfp:204520]",
       "refs": [
         "official:25thicbm-2027",
@@ -2603,7 +2603,7 @@
         "25th International Conference on Business Management",
         "25th International Conference on Digital Marketing and Technology"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:25thicbm-2027, wikicfp:204879]\n# or, when they are different events:\n- different: [official:25thicbm-2027, wikicfp:204879]",
       "refs": [
         "official:25thicbm-2027",
@@ -2619,7 +2619,7 @@
         "25th International Conference on African Economics and Development",
         "25th International Conference on Business Management"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:25thigaed-2027, wikicfp:204535]\n# or, when they are different events:\n- different: [official:25thigaed-2027, wikicfp:204535]",
       "refs": [
         "official:25thigaed-2027",
@@ -2635,7 +2635,7 @@
         "25th International Conference on African Economics and Development",
         "25th International Conference on African Business and Technology"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:25thigaed-2027, wikicfp:204520]\n# or, when they are different events:\n- different: [official:25thigaed-2027, wikicfp:204520]",
       "refs": [
         "official:25thigaed-2027",
@@ -2651,7 +2651,7 @@
         "25th International Conference on African Economics and Development",
         "25th International Conference on Digital Marketing and Technology"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:25thigaed-2027, wikicfp:204879]\n# or, when they are different events:\n- different: [official:25thigaed-2027, wikicfp:204879]",
       "refs": [
         "official:25thigaed-2027",
@@ -2955,7 +2955,7 @@
         "15th International Conference of Managing Information Technology",
         "15th International Conference of Advanced Computer Science & Information Technology"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:cmit-2027, wikicfp:202738]\n# or, when they are different events:\n- different: [official:cmit-2027, wikicfp:202738]",
       "refs": [
         "official:cmit-2027",
@@ -3435,7 +3435,7 @@
         "22nd European Conference on Innovation and Entrepreneurship",
         "8th International Conference on Artificial Intelligence Research"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:ecie-2027, wikicfp:204895]\n# or, when they are different events:\n- different: [official:ecie-2027, wikicfp:204895]",
       "refs": [
         "official:ecie-2027",
@@ -3627,7 +3627,7 @@
         "The Function of Humour: A Transdisciplinary Conference",
         "Astrology, Psyche, and Creativity - A Transdisciplinary Conference"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:humour-2027, wikicfp:204312]\n# or, when they are different events:\n- different: [official:humour-2027, wikicfp:204312]",
       "refs": [
         "official:humour-2027",
@@ -3643,7 +3643,7 @@
         "The Function of Humour: A Transdisciplinary Conference",
         "Love, Actually? Eros and Intimacy in Arts-Based Research: A Transdisciplinary Conference"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:humour-2027, wikicfp:204385]\n# or, when they are different events:\n- different: [official:humour-2027, wikicfp:204385]",
       "refs": [
         "official:humour-2027",
@@ -3659,7 +3659,7 @@
         "25th International Conference on African Business and Technology",
         "25th International Conference on Business Management"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icabt-2027, wikicfp:204535]\n# or, when they are different events:\n- different: [official:icabt-2027, wikicfp:204535]",
       "refs": [
         "official:icabt-2027",
@@ -3675,7 +3675,7 @@
         "25th International Conference on African Business and Technology",
         "25th International Conference on African Economics and Development"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icabt-2027, wikicfp:204670]\n# or, when they are different events:\n- different: [official:icabt-2027, wikicfp:204670]",
       "refs": [
         "official:icabt-2027",
@@ -3691,7 +3691,7 @@
         "25th International Conference on African Business and Technology",
         "25th International Conference on Digital Marketing and Technology"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:icabt-2027, wikicfp:204879]\n# or, when they are different events:\n- different: [official:icabt-2027, wikicfp:204879]",
       "refs": [
         "official:icabt-2027",
@@ -4427,7 +4427,7 @@
         "International Semantic Web Conference",
         "8th International Conference on Semantic & Natural Language Processing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [ccfddl:iswc27, official:snlp-2027]\n# or, when they are different events:\n- different: [ccfddl:iswc27, official:snlp-2027]",
       "refs": [
         "ccfddl:iswc27",
@@ -4859,7 +4859,7 @@
         "Spring Oxford Symposium on Literature & Culture",
         "Lex Universalis: The Global Law Symposium"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:springoslc-2027, wikicfp:195252]\n# or, when they are different events:\n- different: [official:springoslc-2027, wikicfp:195252]",
       "refs": [
         "official:springoslc-2027",
@@ -4875,7 +4875,7 @@
         "Spring Oxford Symposium on Literature & Culture",
         "Winter Oxford Symposium on Literature & Culture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:springoslc-2027, wikicfp:195254]\n# or, when they are different events:\n- different: [official:springoslc-2027, wikicfp:195254]",
       "refs": [
         "official:springoslc-2027",
@@ -4891,7 +4891,7 @@
         "Lex Universalis: The Global Law Symposium",
         "Spring Oxford Symposium on Literature & Culture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tgls-2027, wikicfp:195253]\n# or, when they are different events:\n- different: [official:tgls-2027, wikicfp:195253]",
       "refs": [
         "official:tgls-2027",
@@ -4907,7 +4907,7 @@
         "Lex Universalis: The Global Law Symposium",
         "Winter Oxford Symposium on Literature & Culture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:tgls-2027, wikicfp:195254]\n# or, when they are different events:\n- different: [official:tgls-2027, wikicfp:195254]",
       "refs": [
         "official:tgls-2027",
@@ -5003,7 +5003,7 @@
         "Winter Oxford Symposium on Literature & Culture",
         "Spring Oxford Symposium on Literature & Culture"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:winteroslc-2027, wikicfp:195253]\n# or, when they are different events:\n- different: [official:winteroslc-2027, wikicfp:195253]",
       "refs": [
         "official:winteroslc-2027",
@@ -5019,7 +5019,7 @@
         "Winter Oxford Symposium on Literature & Culture",
         "Lex Universalis: The Global Law Symposium"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [official:winteroslc-2027, wikicfp:195252]\n# or, when they are different events:\n- different: [official:winteroslc-2027, wikicfp:195252]",
       "refs": [
         "official:winteroslc-2027",
@@ -14327,7 +14327,7 @@
       "id": "54bf268d1f73",
       "kind": "topics_unknown",
       "name": "EARLI Biennial Conference (European Association for Research on Learning and Instruction)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: earli-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "official:earli-2027"
