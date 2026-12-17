@@ -1,13 +1,13 @@
 {
- "fetched_at": "2026-12-17T08:05:37Z",
+ "fetched_at": "2026-12-17T08:22:44Z",
  "seconds": 342,
  "status_counts": {
   "0": 69,
-  "200": 53,
+  "200": 45,
   "302": 2,
   "307": 1,
   "403": 32,
-  "404": 47,
+  "404": 45,
   "405": 1,
   "500": 17
  },
@@ -88,6 +88,11 @@
   },
   {
    "found": [],
+   "missing": [
+    "submission",
+    "dates",
+    "country"
+   ],
    "status": 200,
    "target": "aaaanthropology-2026",
    "url": "https://americananthro.org/annual-meeting/"
@@ -230,7 +235,7 @@
     "place_title"
    ],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": 200,
    "target": "acisp-2027",
@@ -1219,7 +1224,6 @@
     "place_sentence"
    ],
    "missing": [
-    "dates",
     "confirmed"
    ],
    "status": 200,
@@ -1637,7 +1641,7 @@
     "when_title"
    ],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": 200,
    "target": "blocksys-2027",
@@ -1792,9 +1796,7 @@
   {
    "found": [],
    "missing": [
-    "submission",
-    "dates",
-    "country"
+    "confirmed"
    ],
    "status": 200,
    "target": "case-2027",
@@ -1989,7 +1991,6 @@
     "place_title"
    ],
    "missing": [
-    "dates",
     "confirmed"
    ],
    "status": 200,
@@ -2407,7 +2408,7 @@
   {
    "found": [],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": 200,
    "target": "cog-2027",
@@ -2793,6 +2794,18 @@
     "confirmed"
    ],
    "status": 200,
+   "target": "csitc-2027",
+   "url": "https://www.csitc-conf.net/"
+  },
+  {
+   "found": [
+    "place_title",
+    "when_title"
+   ],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
    "target": "csml-2027",
    "url": "https://dnlp2027.org/csml/index"
   },
@@ -2937,6 +2950,15 @@
    "status": 200,
    "target": "cvip-2026",
    "url": "https://www.aischolar.com/u/AjQbIb"
+  },
+  {
+   "found": [],
+   "missing": [
+    "confirmed"
+   ],
+   "status": 200,
+   "target": "cvippr-2027",
+   "url": "https://www.cvippr.net/"
   },
   {
    "found": [],
@@ -3444,8 +3466,6 @@
     "important_dates"
    ],
    "missing": [
-    "dates",
-    "country",
     "confirmed"
    ],
    "status": 200,
@@ -3564,7 +3584,7 @@
     "confirmed"
    ],
    "status": 200,
-   "target": "ecie-2027",
+   "target": "ecie-99c8-2027",
    "url": "https://www.academic-conferences.org/conferences/ecie/"
   },
   {
@@ -3595,7 +3615,7 @@
     "important_dates"
    ],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": 200,
    "target": "ecoop-2027",
@@ -3921,7 +3941,7 @@
     "submission"
    ],
    "status": 200,
-   "target": "emc-sipi-2027",
+   "target": "emc-sipi-2027-21e4",
    "url": "https://2027.emcsipi.org"
   },
   {
@@ -4729,10 +4749,10 @@
   },
   {
    "found": [
-    "when_title"
+    "year_not_mentioned"
    ],
    "status": 200,
-   "target": "grcon-2026",
+   "target": "grcon",
    "url": "https://www.gnuradio.org/categories/grcon/"
   },
   {
@@ -5323,6 +5343,7 @@
     "when_labelled"
    ],
    "missing": [
+    "submission",
     "confirmed"
    ],
    "status": 200,
@@ -5563,11 +5584,10 @@
   },
   {
    "found": [
-    "important_dates",
-    "when_edition"
+    "year_not_mentioned"
    ],
    "status": 200,
-   "target": "iccais-2026",
+   "target": "iccais",
    "url": "https://iccais.info/"
   },
   {
@@ -5659,19 +5679,6 @@
    "status": 200,
    "target": "iccci-f0f6-2027",
    "url": "https://iccci.org/"
-  },
-  {
-   "found": [
-    "important_dates",
-    "place_title",
-    "when_title"
-   ],
-   "missing": [
-    "confirmed"
-   ],
-   "status": 200,
-   "target": "icccm-2027",
-   "url": "http://www.icccm.org/"
   },
   {
    "found": [
@@ -5942,8 +5949,6 @@
     "important_dates"
    ],
    "missing": [
-    "dates",
-    "country",
     "confirmed"
    ],
    "status": 200,
@@ -5960,7 +5965,7 @@
     "confirmed"
    ],
    "status": 200,
-   "target": "iccsa-2027",
+   "target": "iccsa-a364-2027",
    "url": "https://aiprivacy.hodusec.com/cfp"
   },
   {
@@ -6122,7 +6127,6 @@
     "labelled_dates"
    ],
    "missing": [
-    "submission",
     "confirmed"
    ],
    "status": 200,
@@ -6326,7 +6330,6 @@
     "place_sentence"
    ],
    "missing": [
-    "dates",
     "confirmed"
    ],
    "status": 200,
@@ -7715,8 +7718,7 @@
     "place_title"
    ],
    "missing": [
-    "submission",
-    "dates"
+    "confirmed"
    ],
    "status": 200,
    "target": "icwsm-2027",
@@ -8620,7 +8622,7 @@
     "when_title"
    ],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": 200,
    "target": "imc-2027",
@@ -9143,14 +9145,6 @@
   },
   {
    "found": [
-    "year_not_mentioned"
-   ],
-   "status": 200,
-   "target": "islped",
-   "url": "https://islped.org/2027/"
-  },
-  {
-   "found": [
     "place_title",
     "when_title"
    ],
@@ -9546,10 +9540,10 @@
   },
   {
    "found": [
-    "when_title"
+    "year_not_mentioned"
    ],
    "status": 200,
-   "target": "izs-2026",
+   "target": "izs",
    "url": "https://www.izs.ethz.ch/"
   },
   {
@@ -9590,7 +9584,7 @@
     "when_labelled"
    ],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": 200,
    "target": "jcsse-2027",
@@ -10370,7 +10364,6 @@
     "important_dates"
    ],
    "missing": [
-    "dates",
     "confirmed"
    ],
    "status": 200,
@@ -10858,7 +10851,7 @@
     "important_dates"
    ],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": 200,
    "target": "oopsla-2027",
@@ -10955,7 +10948,7 @@
   {
    "found": [],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": -1,
    "target": "peds-2027",
@@ -11073,7 +11066,7 @@
     "when_title"
    ],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": 200,
    "target": "podc-2027",
@@ -11383,7 +11376,7 @@
   {
    "found": [],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": 200,
    "target": "rfid-2027",
@@ -11496,7 +11489,7 @@
   {
    "found": [],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": 200,
    "target": "sacmat-2027",
@@ -12298,7 +12291,7 @@
   {
    "found": [],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": 200,
    "target": "spaa-2027",
@@ -12376,34 +12369,6 @@
    "url": "http://adip.org/"
   },
   {
-   "found": [],
-   "missing": [
-    "dates",
-    "confirmed"
-   ],
-   "status": 200,
-   "target": "spiecsitc-2027",
-   "url": "https://www.csitc-conf.net/"
-  },
-  {
-   "found": [],
-   "missing": [
-    "confirmed"
-   ],
-   "status": 200,
-   "target": "spiecvippr-2027",
-   "url": "https://www.cvippr.net/"
-  },
-  {
-   "found": [],
-   "missing": [
-    "confirmed"
-   ],
-   "status": 200,
-   "target": "spiecvit-2027",
-   "url": "https://www.cvit.org/"
-  },
-  {
    "found": [
     "important_dates",
     "place_sentence"
@@ -12414,15 +12379,6 @@
    "status": 200,
    "target": "spieeect-2027",
    "url": "https://www.eect-conf.net"
-  },
-  {
-   "found": [],
-   "missing": [
-    "confirmed"
-   ],
-   "status": 200,
-   "target": "spieiccgv-2027",
-   "url": "https://www.iccgv.org/"
   },
   {
    "found": [
@@ -12541,7 +12497,9 @@
   },
   {
    "found": [
-    "important_dates"
+    "important_dates",
+    "place_title",
+    "when_title"
    ],
    "missing": [
     "confirmed"
@@ -13163,7 +13121,7 @@
     "when_title"
    ],
    "missing": [
-    "submission"
+    "confirmed"
    ],
    "status": 200,
    "target": "usenixsecurity-2027",
@@ -13203,6 +13161,10 @@
    "found": [
     "important_dates",
     "place_title"
+   ],
+   "missing": [
+    "dates",
+    "confirmed"
    ],
    "status": 200,
    "target": "veam-2026",
@@ -13363,6 +13325,10 @@
    "found": [
     "important_dates",
     "place_sentence"
+   ],
+   "missing": [
+    "dates",
+    "confirmed"
    ],
    "status": 200,
    "target": "wafr-2026",
@@ -13538,14 +13504,6 @@
    "status": 200,
    "target": "wirelessanalytics-2027",
    "url": "https://www.iaria.org/conferences2027/WIRELESSANALYTICS27.html"
-  },
-  {
-   "found": [
-    "year_not_mentioned"
-   ],
-   "status": 200,
-   "target": "wisec",
-   "url": "https://www.sigsac.org/wisec/"
   },
   {
    "found": [
