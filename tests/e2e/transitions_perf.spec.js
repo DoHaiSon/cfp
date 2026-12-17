@@ -10,6 +10,8 @@
  * - ``dropped``: frames missed, counted from the gaps between frames.
  * - ``worst``: longest gap between two frames in ms.
  * - ``longTasks``, ``longMs``: tasks over 50 ms and their time (Chromium).
+ * - ``top``: functions that took the most time, for some motions
+ *   (Chromium).
  *
  * The numbers are printed and saved in test-results/transition-perf.
  */
@@ -81,16 +83,52 @@ async function stopRecording(page) {
  *     Playwright page.
  * act
  *     Async function that starts the motion.
+ * profiler
+ *     Profiler from ``profilerOf``, to list the heavy functions, or null.
  */
-async function measure(page, act) {
+async function measure(page, act, profiler = null) {
   await page.waitForTimeout(400);
+  if (profiler) await profiler.start();
   await startRecording(page);
   await act();
   await page.waitForTimeout(WINDOW_MS);
   const numbers = await stopRecording(page);
+  if (profiler) numbers.top = await profiler.stop();
   // Let late data land before the next motion.
   await page.waitForTimeout(600);
   return numbers;
+}
+
+/**
+ * CPU profiler of Chromium that sums the time spent in each function,
+ * named by its place in the bundle, so the heavy work of a motion shows.
+ *
+ * Parameters
+ * ----------
+ * client
+ *     CDP session of the page.
+ */
+function profilerOf(client) {
+  return {
+    async start() {
+      await client.send("Profiler.enable");
+      await client.send("Profiler.setSamplingInterval", { interval: 200 });
+      await client.send("Profiler.start");
+    },
+    async stop() {
+      const { profile } = await client.send("Profiler.stop");
+      const step = (profile.endTime - profile.startTime) / Math.max(1, profile.samples.length) / 1000;
+      const sums = new Map();
+      for (const node of profile.nodes) {
+        const frame = node.callFrame;
+        const file = frame.url ? frame.url.split("/").pop().split("?")[0] : "";
+        const label = `${frame.functionName || "(anon)"} ${file}:${frame.lineNumber + 1}:${frame.columnNumber + 1}`;
+        sums.set(label, (sums.get(label) || 0) + (node.hitCount || 0) * step);
+      }
+      return [...sums].filter(([label]) => !label.startsWith("(idle)") && !label.startsWith("(root)"))
+        .sort((a, b) => b[1] - a[1]).slice(0, 12).map(([label, ms]) => `${Math.round(ms)}ms ${label}`);
+    },
+  };
 }
 
 /**
@@ -126,22 +164,24 @@ async function swipeNext(page, id) {
 
 test("frame times of the phone transitions", async ({ page, browserName }, testInfo) => {
   test.setTimeout(120000);
+  let profiler = null;
   if (browserName === "chromium") {
     const client = await page.context().newCDPSession(page);
     await client.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+    profiler = profilerOf(client);
   }
   await page.goto("./");
   await waitReady(page);
 
   const results = {};
   for (let turn = 1; turn <= 4; turn += 1) {
-    results[`swipe month ${turn}`] = await measure(page, () => swipeNext(page, "phone-grid"));
+    results[`swipe month ${turn}`] = await measure(page, () => swipeNext(page, "phone-grid"), turn === 2 ? profiler : null);
   }
-  results["month to year"] = await measure(page, () => page.locator('#view-switch [data-view="year"]').click());
+  results["month to year"] = await measure(page, () => page.locator('#view-switch [data-view="year"]').click(), profiler);
   for (let turn = 1; turn <= 2; turn += 1) {
-    results[`swipe year ${turn}`] = await measure(page, () => swipeNext(page, "year-view"));
+    results[`swipe year ${turn}`] = await measure(page, () => swipeNext(page, "year-view"), turn === 1 ? profiler : null);
   }
-  results["year to month"] = await measure(page, () => page.locator("#year-view .ym button[data-month]").nth(5).click());
+  results["year to month"] = await measure(page, () => page.locator("#year-view .ym button[data-month]").nth(5).click(), profiler);
 
   const total = Object.values(results).reduce((sum, item) => ({
     dropped: sum.dropped + item.dropped,

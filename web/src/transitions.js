@@ -30,8 +30,6 @@ export const FADE_MS = 160;
 
 /** Name the month view carries in a view transition. */
 const MONTH_NAME = "cfp-month";
-/** Name the rest of the year carries in a view transition. */
-const SCENE_NAME = "cfp-year";
 
 /**
  * Whether the reader asked the system for reduced motion.
@@ -403,11 +401,16 @@ function tileOf(key) {
   return button ? button.closest(".ym") : null;
 }
 
+/**
+ * The month grid shown: the wide calendar or, on a phone, only the grid
+ * and not the list of the day under it, so the part that zooms is no
+ * taller than the screen and cheap to capture.
+ */
 function monthPart() {
-  for (const id of ["calendar", "phone-month"]) {
-    const element = document.getElementById(id);
-    if (element && !element.hidden) return element;
-  }
+  const wide = document.getElementById("calendar");
+  if (wide && !wide.hidden) return wide;
+  const phone = document.getElementById("phone-month");
+  if (phone && !phone.hidden) return document.getElementById("phone-grid") || phone;
   return null;
 }
 
@@ -416,17 +419,17 @@ function partOf(view, key) {
 }
 
 /**
- * Put the point the rest of the year grows from or shrinks to on the
- * tile of the month, for the view transition styles.
+ * Put the point the year grows from or shrinks to on the tile of the
+ * month, as a share of the screen, for the view transition styles.
  */
 function setOrigin(tile) {
-  const scene = document.getElementById("year-view");
-  if (!tile || !scene) return;
-  const box = scene.getBoundingClientRect();
+  if (!tile) return;
+  const width = window.innerWidth;
+  const height = window.innerHeight;
   const spot = tile.getBoundingClientRect();
-  if (!box.width || !box.height) return;
-  const x = ((spot.left + spot.width / 2 - box.left) / box.width) * 100;
-  const y = ((spot.top + spot.height / 2 - box.top) / box.height) * 100;
+  if (!width || !height) return;
+  const x = ((spot.left + spot.width / 2) / width) * 100;
+  const y = ((spot.top + spot.height / 2) / height) * 100;
   document.documentElement.style.setProperty("--zoom-x", `${x.toFixed(2)}%`);
   document.documentElement.style.setProperty("--zoom-y", `${y.toFixed(2)}%`);
 }
@@ -491,7 +494,6 @@ export function zoomView(from, to, key, update) {
 
 function viewTransition(before, from, to, key, update) {
   const root = document.documentElement;
-  const scene = document.getElementById("year-view");
   const zoom = ++zooms;
   const named = [];
   const name = (element, value) => {
@@ -503,15 +505,15 @@ function viewTransition(before, from, to, key, update) {
     for (const element of named.splice(0)) element.style.viewTransitionName = "";
   };
   root.dataset.zoom = to === "month" ? "in" : "out";
-  // Only one side of each name is captured, the year before and the month
-  // after or the other way round, so no box changes size: each image only
-  // moves, scales and fades, which the compositor does without the page.
+  // The month is captured on one side only, so no box changes size: it
+  // only moves, scales and fades, which the compositor does without the
+  // page. The year is not captured apart: it is the page, as big as the
+  // screen, which grows past the reader or comes back around the tile.
   let tileBox = null;
   let monthBox = null;
   if (from === "year") {
     tileBox = before.getBoundingClientRect();
     setOrigin(before);
-    name(scene, SCENE_NAME);
   } else {
     monthBox = before.getBoundingClientRect();
     name(before, MONTH_NAME);
@@ -529,7 +531,6 @@ function viewTransition(before, from, to, key, update) {
       } else {
         const tile = tileOf(key);
         setOrigin(tile);
-        name(scene, SCENE_NAME);
         if (tile) tileBox = tile.getBoundingClientRect();
       }
       root.style.setProperty("--zoom-from", zoomTransform(tileBox, monthBox));

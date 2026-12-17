@@ -53,20 +53,21 @@
   animation-name: cfp-month-out;
 }
 
-/* The rest of the year grows past the reader as a month opens and comes
-   back around the tile as the month closes. */
-html[data-zoom="in"]::view-transition-old(cfp-year) {
+/* The page with the year grows past the reader as a month opens and comes
+   back around the tile as the month closes. The page is the size of the
+   screen, so it is cheap to capture. */
+html[data-zoom="in"]::view-transition-old(root) {
   animation: cfp-scene-out var(--zoom-time) var(--zoom-ease) both;
   transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
 }
 
-html[data-zoom="out"]::view-transition-new(cfp-year) {
+html[data-zoom="out"]::view-transition-new(root) {
   animation: cfp-scene-in var(--zoom-time) var(--zoom-ease) both;
   transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
 }
 
-html[data-zoom]::view-transition-old(root),
-html[data-zoom]::view-transition-new(root) {
+html[data-zoom="in"]::view-transition-new(root),
+html[data-zoom="out"]::view-transition-old(root) {
   animation-duration: 0.28s;
 }
 
