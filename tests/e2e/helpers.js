@@ -95,3 +95,57 @@ export function scrollsSideways(page) {
   return page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth
     || document.body.scrollWidth > document.body.clientWidth);
 }
+
+/**
+ * Put a stand-in for ``window.visualViewport`` in the page before it loads,
+ * so a test can play the on-screen keyboard: shrink the viewport and move it
+ * down the page, as iOS does. Call before opening the site.
+ *
+ * Parameters
+ * ----------
+ * page
+ *     Playwright page.
+ */
+export async function fakeViewport(page) {
+  await page.addInitScript(() => {
+    const viewport = new EventTarget();
+    const state = { offsetTop: 0, height: null };
+    Object.defineProperties(viewport, {
+      offsetTop: { get: () => state.offsetTop },
+      offsetLeft: { get: () => 0 },
+      height: { get: () => state.height ?? window.innerHeight },
+      width: { get: () => window.innerWidth },
+      scale: { get: () => 1 },
+      pageTop: { get: () => window.scrollY + state.offsetTop },
+      pageLeft: { get: () => window.scrollX },
+    });
+    Object.defineProperty(window, "visualViewport", { configurable: true, get: () => viewport });
+    window.__moveViewport = (next) => {
+      const resized = "height" in next && next.height !== state.height;
+      const moved = "offsetTop" in next && next.offsetTop !== state.offsetTop;
+      Object.assign(state, next);
+      if (resized) viewport.dispatchEvent(new Event("resize"));
+      if (moved) viewport.dispatchEvent(new Event("scroll"));
+    };
+    window.__isFakeViewport = () => window.visualViewport === viewport;
+  });
+}
+
+/**
+ * Move the stand-in viewport, as the keyboard or iOS would, and send its
+ * resize or scroll event.
+ *
+ * Parameters
+ * ----------
+ * page
+ *     Playwright page.
+ * next
+ *     ``height`` and, or ``offsetTop`` in CSS pixels.
+ *
+ * Returns
+ * -------
+ * A promise that resolves once the event was sent.
+ */
+export function moveViewport(page, next) {
+  return page.evaluate((value) => window.__moveViewport(value), next);
+}
