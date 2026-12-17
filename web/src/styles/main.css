@@ -595,7 +595,6 @@ h1, h2, h3, p { margin: 0; }
   font-size: 12.5px;
   line-height: 1.45;
 }
-.foot-brand { color: var(--text) !important; font-weight: 650; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 2px 14px; }
 .foot-updated { margin-left: auto; }
 .foot a { color: var(--muted); text-decoration: none; }
