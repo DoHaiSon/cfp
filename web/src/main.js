@@ -345,8 +345,35 @@ async function start() {
       phoneGrid.render({ selected, today, byDay, month: shown });
       agenda.render(selected, byDay.get(selected) || []);
     }
-    if (where.year) yearView.render({ shown, today, byDay, types: shownTypes(page.filters) });
+    if (where.year) drawYear();
+    else prepareYear();
     ensureView();
+  }
+
+  /** What the year view was drawn from, to skip drawing it the same again. */
+  let yearDrawn = { key: "", byDay: null };
+  /**
+   * Draw the year view, unless it already shows the same year from the same
+   * data. The month view draws it ahead, so the zoom out to the year only
+   * shows it.
+   */
+  function drawYear() {
+    const types = shownTypes(page.filters);
+    const key = `${yearOf(shown)} ${today} ${types.join(",")}`;
+    if (key === yearDrawn.key && byDay === yearDrawn.byDay) return;
+    yearView.render({ shown, today, byDay, types });
+    yearDrawn = { key, byDay };
+  }
+
+  let preparing = 0;
+  /** Draw the hidden year view once the browser is idle. */
+  function prepareYear() {
+    if (preparing) return;
+    const later = window.requestIdleCallback || ((job) => setTimeout(job, 300));
+    preparing = later(() => {
+      preparing = 0;
+      if (!parts().year) afterMotion(drawYear);
+    }, { timeout: 2000 });
   }
 
   /**
