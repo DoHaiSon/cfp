@@ -63,7 +63,9 @@ export function monthInSight(page, day) {
     const sliding = grid.getAnimations().some((animation) => animation.playState === "running")
       || Boolean(document.querySelector("#year-view .cfp-ghost"));
     return {
-      whole: box.top >= top - 1 && box.bottom <= bottom + 1,
+      // Two pixels for rounding: at the end of the page a phone stops the
+      // last month right at the bar.
+      whole: box.top >= top - 2 && box.bottom <= bottom + 2,
       month: [Math.round(box.top), Math.round(box.bottom)],
       room: [Math.round(top), Math.round(bottom)],
       sliding,
