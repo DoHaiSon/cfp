@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { eventsByDay, moveDay } from "../../web/src/month_math.js";
-import { DOT_ORDER, MAX_DOTS, addYears, dayDigest, stayInYear, yearDigest, yearMonths, yearOf } from "../../web/src/year_math.js";
+import { DOT_ORDER, MAX_DOTS, addYears, dayDigest, monthsToRedraw, stayInYear, yearDigest, yearMonths, yearOf } from "../../web/src/year_math.js";
 
 /**
  * A calendar event as ``toEvents`` makes it.
@@ -94,5 +94,26 @@ describe("what a day of the year shows", () => {
     const digest = yearDigest(byDay, "2027-01-01");
     expect(performance.now() - started).toBeLessThan(200);
     expect(digest.size).toBeGreaterThan(200);
+  });
+});
+
+describe("drawing the year again", () => {
+  const months = (year, marks = {}) => ({
+    year,
+    months: Array.from({ length: 12 }, (_, index) => `<section>${year}-${index}${marks[index] || ""}</section>`),
+  });
+
+  it("keeps every month when nothing in the year changed", () => {
+    expect(monthsToRedraw(months(2027), months(2027))).toEqual([]);
+  });
+
+  it("draws again only the months that changed", () => {
+    expect(monthsToRedraw(months(2027), months(2027, { 2: " dot", 11: " band" }))).toEqual([2, 11]);
+  });
+
+  it("draws all the months of another year or of a grid not drawn yet", () => {
+    expect(monthsToRedraw(months(2027), months(2028))).toBe(null);
+    expect(monthsToRedraw({ year: 0, months: [] }, months(2027))).toBe(null);
+    expect(monthsToRedraw(null, months(2027))).toBe(null);
   });
 });

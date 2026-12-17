@@ -481,14 +481,17 @@ async function start() {
     prefetching = key;
     const load = (part) => (part.year ? store.loadYear(part.year) : store.loadMonths(part.months));
     const later = window.requestIdleCallback || ((job) => setTimeout(job, 300));
-    later(() => {
+    // Only once the motion has ended: a part that arrives is decoded at
+    // once, and Safari, with no idle callback, would start it 300 ms after
+    // a swipe, in the last frames of the slide.
+    later(() => afterMotion(() => {
       // One after the other, as a loaded year may already hold the months.
       need.reduce((done, part) => done.then(() => load(part)), Promise.resolve())
         .then(() => afterMotion(refresh), (error) => console.warn(error))
         .finally(() => {
           if (prefetching === key) prefetching = "";
         });
-    }, { timeout: 2000 });
+    }), { timeout: 2000 });
   }
 
   /**
