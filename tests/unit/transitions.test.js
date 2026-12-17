@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { pageKey, pageStep, zoomTransform } from "../../web/src/calendar_view.js";
 import { dragAxis, dragOffset, SETTLE, swipeSettle } from "../../web/src/gestures.js";
-import { afterMotion, isMoving, slideOnChange, zoomView } from "../../web/src/transitions.js";
+import { afterMotion, isMoving, isWebKit, slideOnChange, zoomView } from "../../web/src/transitions.js";
 
 describe("pages of the calendar", () => {
   it("keys a month page by its month and a year page by its year", () => {
@@ -88,5 +88,18 @@ describe("work that waits for the motion", () => {
     expect(isMoving()).toBe(false);
     afterMotion(job);
     expect(job).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("isWebKit", () => {
+  it("finds Safari on a Mac and every browser on iPhone", () => {
+    expect(isWebKit("Mozilla/5.0 (Macintosh; Intel Mac OS X 15_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Safari/605.1.15")).toBe(true);
+    expect(isWebKit("Mozilla/5.0 (iPhone; CPU iPhone OS 27_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/140.0 Mobile/15E148 Safari/604.1")).toBe(true);
+  });
+
+  it("leaves out Chrome, Edge and Firefox", () => {
+    expect(isWebKit("Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Mobile Safari/537.36")).toBe(false);
+    expect(isWebKit("Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36 Edg/140.0")).toBe(false);
+    expect(isWebKit("Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0")).toBe(false);
   });
 });

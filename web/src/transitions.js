@@ -435,6 +435,21 @@ function setOrigin(tile) {
 }
 
 /**
+ * Whether the page runs in WebKit, which is Safari and every browser on
+ * iPhone. WebKit stalls for about a second while it captures a view
+ * transition of the whole calendar, so the zoom there uses the FLIP
+ * animation, which measured several times smoother.
+ *
+ * Parameters
+ * ----------
+ * agent
+ *     User agent to check, the browser's own by default.
+ */
+export function isWebKit(agent = typeof navigator === "undefined" ? "" : navigator.userAgent) {
+  return /AppleWebKit\//.test(agent) && !/(Chrome|Chromium|Edg)\//.test(agent);
+}
+
+/**
  * Switch between the year and the month view with a zoom: the tile of the
  * month grows into the month view, or the month view shrinks into its
  * tile while the rest of the year fades in around it.
@@ -465,7 +480,7 @@ export function zoomView(from, to, key, update) {
     return;
   }
   const first = before.getBoundingClientRect();
-  if (typeof document.startViewTransition === "function") {
+  if (typeof document.startViewTransition === "function" && !isWebKit()) {
     viewTransition(before, from, to, key, update);
     return;
   }
