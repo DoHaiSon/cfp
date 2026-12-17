@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { pageKey, pageStep, zoomTransform } from "../../web/src/calendar_view.js";
 import { dragAxis, dragOffset, SETTLE, swipeSettle } from "../../web/src/gestures.js";
-import { slideOnChange, zoomView } from "../../web/src/transitions.js";
+import { afterMotion, isMoving, slideOnChange, zoomView } from "../../web/src/transitions.js";
 
 describe("pages of the calendar", () => {
   it("keys a month page by its month and a year page by its year", () => {
@@ -79,5 +79,14 @@ describe("dragging the grid sideways", () => {
     expect(dragAxis(3, 2)).toBe("");
     expect(dragAxis(-20, 4)).toBe("x");
     expect(dragAxis(5, 30)).toBe("y");
+  });
+});
+
+describe("work that waits for the motion", () => {
+  it("runs at once when nothing moves", () => {
+    const job = vi.fn();
+    expect(isMoving()).toBe(false);
+    afterMotion(job);
+    expect(job).toHaveBeenCalledTimes(1);
   });
 });

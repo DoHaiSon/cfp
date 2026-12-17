@@ -10,8 +10,10 @@
  * Only transform and opacity change, so the browser can run the motion on
  * the compositor. The zoom uses the View Transitions API where the browser
  * has it and a FLIP animation elsewhere. With reduced motion every change
- * is a short fade. The decisions are pure functions in gestures.js and
- * calendar_view.js. This module touches the DOM.
+ * is a short fade. Heavy work, such as drawing data that arrives while a
+ * page slides, waits for the motion to end with ``afterMotion``. The
+ * decisions are pure functions in gestures.js and calendar_view.js. This
+ * module touches the DOM.
  */
 import "./styles/transitions.css";
 import { pageStep, zoomTransform } from "./calendar_view.js";
@@ -26,8 +28,8 @@ export const SLIDE_MS = 380;
 /** Length of the fade used with reduced motion. */
 export const FADE_MS = 160;
 
-/** Name the zoomed element carries in a view transition. */
-const ZOOM_NAME = "cfp-zoom";
+/** Name the month view carries in a view transition. */
+const MONTH_NAME = "cfp-month";
 /** Name the rest of the year carries in a view transition. */
 const SCENE_NAME = "cfp-year";
 
@@ -55,7 +57,90 @@ function stop(element) {
 function fadeIn(element) {
   if (!canAnimate(element)) return;
   stop(element);
-  element.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE_MS, easing: "ease-out" });
+  track(element.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE_MS, easing: "ease-out" }));
+}
+
+/* ------------------------------------------------------------------ */
+/* Work that waits for the motion to end                               */
+/* ------------------------------------------------------------------ */
+
+/** Motions running now: slides, drags and zooms. */
+let moving = 0;
+/** Jobs that wait for the motions to end, each once. */
+const waiting = [];
+/** Longest wait for a job, in case a motion never ends. */
+const MAX_WAIT_MS = 1500;
+let waitTimer = null;
+
+function setMoving(on) {
+  if (typeof document !== "undefined") document.documentElement.classList.toggle("cfp-moving", on);
+}
+
+/** Note that a motion starts. */
+function begin() {
+  moving += 1;
+  if (moving === 1) setMoving(true);
+}
+
+/** Note that a motion ended, and run the jobs once none is left. */
+function end() {
+  moving = Math.max(0, moving - 1);
+  if (moving) return;
+  setMoving(false);
+  // Run them after the last frame of the motion is on the screen.
+  if (waiting.length) requestAnimationFrame(() => (moving ? null : flush()));
+}
+
+function flush() {
+  clearTimeout(waitTimer);
+  waitTimer = null;
+  for (const job of waiting.splice(0)) job();
+}
+
+/** Count an animation as a motion until it ends or is cancelled. */
+function track(animation) {
+  if (!animation) return animation;
+  begin();
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    end();
+  };
+  if (animation.finished) animation.finished.then(finish, finish);
+  else finish();
+  return animation;
+}
+
+/**
+ * Run a job once no page slides, no grid is dragged and no view zooms, so
+ * heavy work such as drawing newly loaded data never lands in the middle of
+ * a motion and makes it stutter. A job asked for again while it waits runs
+ * once.
+ *
+ * Parameters
+ * ----------
+ * job
+ *     Function to run, at once when nothing moves.
+ */
+export function afterMotion(job) {
+  if (!moving) {
+    job();
+    return;
+  }
+  if (!waiting.includes(job)) waiting.push(job);
+  if (!waitTimer) waitTimer = setTimeout(flush, MAX_WAIT_MS);
+}
+
+/**
+ * Whether a page slides, a grid is dragged or a view zooms now.
+ *
+ * Returns
+ * -------
+ * ``true`` while a motion runs.
+ */
+export function isMoving() {
+  return moving > 0;
 }
 
 /* ------------------------------------------------------------------ */
@@ -116,10 +201,10 @@ function slideIn(target, step, start) {
   const sign = step === "next" ? 1 : -1;
   const width = target.getBoundingClientRect().width || 320;
   if (start) {
-    target.animate(
+    track(target.animate(
       [{ transform: `translateX(${start.from}px)` }, { transform: "translateX(0)" }],
       { duration: SLIDE_MS, easing: EASE },
-    );
+    ));
     if (ghost && canAnimate(ghost)) {
       const out = ghost.animate(
         [{ transform: `translateX(${start.ghostFrom}px)` }, { transform: `translateX(${start.ghostTo}px)` }],
@@ -132,10 +217,10 @@ function slideIn(target, step, start) {
     return;
   }
   const offset = sign * Math.min(width * 0.3, 140);
-  target.animate(
+  track(target.animate(
     [{ transform: `translateX(${offset}px)`, opacity: 0 }, { transform: "translateX(0)", opacity: 1 }],
     { duration: SLIDE_MS, easing: EASE },
-  );
+  ));
 }
 
 /**
@@ -220,15 +305,22 @@ export function followSwipe(surface, grid, onSwipe) {
     element.classList.remove("cfp-dragging");
     element.style.transform = "";
     if (!offset || !canAnimate(element)) return;
-    element.animate(
+    track(element.animate(
       [{ transform: `translateX(${offset}px)` }, { transform: "translateX(0)" }],
       { duration: SLIDE_MS * 0.8, easing: EASE },
-    );
+    ));
+  }
+
+  /** Let go of a drag that did not end with a lift of the finger. */
+  function abandon() {
+    if (!drag) return;
+    release(drag.element, drag.offset);
+    if (drag.element) end();
+    drag = null;
   }
 
   surface.addEventListener("touchstart", (event) => {
-    if (drag) release(drag.element, drag.offset);
-    drag = null;
+    abandon();
     if (event.touches.length !== 1) return;
     const touch = event.touches[0];
     drag = { x: touch.clientX, y: touch.clientY, time: Date.now(), axis: "", element: null, width: 0, offset: 0 };
@@ -249,6 +341,7 @@ export function followSwipe(surface, grid, onSwipe) {
       drag.element = element;
       drag.width = element.getBoundingClientRect().width || surface.getBoundingClientRect().width;
       element.classList.add("cfp-dragging");
+      begin();
     }
     drag.offset = dragOffset(dx, drag.width);
     drag.element.style.transform = `translateX(${drag.offset}px)`;
@@ -268,8 +361,11 @@ export function followSwipe(surface, grid, onSwipe) {
       width,
     });
     const element = current.element;
+    // The slide or the spring back that follows counts as its own motion,
+    // so the drag ends once that one has started.
     if (!direction) {
       release(element, current.offset);
+      if (element) end();
       return;
     }
     if (element) {
@@ -288,12 +384,11 @@ export function followSwipe(surface, grid, onSwipe) {
       };
     }
     onSwipe(direction);
+    // After the microtask that starts the slide.
+    if (element) queueMicrotask(end);
   }, { passive: true });
 
-  surface.addEventListener("touchcancel", () => {
-    if (drag) release(drag.element, drag.offset);
-    drag = null;
-  }, { passive: true });
+  surface.addEventListener("touchcancel", abandon, { passive: true });
 }
 
 /* ------------------------------------------------------------------ */
@@ -375,21 +470,21 @@ export function zoomView(from, to, key, update) {
   const after = partOf(to, key);
   if (!canAnimate(after)) return;
   stop(after);
-  after.animate(
+  track(after.animate(
     [
       { transformOrigin: "0 0", transform: zoomTransform(first, after.getBoundingClientRect()), opacity: 0.5 },
       { transformOrigin: "0 0", transform: "none", opacity: 1 },
     ],
     { duration: ZOOM_MS, easing: EASE },
-  );
+  ));
   if (to === "year") {
     const grid = document.querySelector("#year-view .year-grid");
     if (canAnimate(grid)) {
       setOrigin(after);
-      grid.animate(
+      track(grid.animate(
         [{ opacity: 0, transform: "scale(1.08)" }, { opacity: 1, transform: "none" }],
         { duration: ZOOM_MS, easing: EASE },
-      );
+      ));
     }
   }
 }
@@ -398,28 +493,55 @@ function viewTransition(before, from, to, key, update) {
   const root = document.documentElement;
   const scene = document.getElementById("year-view");
   const zoom = ++zooms;
-  let after = null;
+  const named = [];
+  const name = (element, value) => {
+    if (!element) return;
+    element.style.viewTransitionName = value;
+    named.push(element);
+  };
+  const clear = () => {
+    for (const element of named.splice(0)) element.style.viewTransitionName = "";
+  };
   root.dataset.zoom = to === "month" ? "in" : "out";
-  before.style.viewTransitionName = ZOOM_NAME;
-  if (from === "year" && scene) {
+  // Only one side of each name is captured, the year before and the month
+  // after or the other way round, so no box changes size: each image only
+  // moves, scales and fades, which the compositor does without the page.
+  let tileBox = null;
+  let monthBox = null;
+  if (from === "year") {
+    tileBox = before.getBoundingClientRect();
     setOrigin(before);
-    scene.style.viewTransitionName = SCENE_NAME;
+    name(scene, SCENE_NAME);
+  } else {
+    monthBox = before.getBoundingClientRect();
+    name(before, MONTH_NAME);
   }
-  const transition = document.startViewTransition(() => {
-    before.style.viewTransitionName = "";
-    if (scene) scene.style.viewTransitionName = "";
-    update();
-    after = partOf(to, key);
-    if (after) after.style.viewTransitionName = ZOOM_NAME;
-    if (to === "year" && scene) {
-      setOrigin(after);
-      scene.style.viewTransitionName = SCENE_NAME;
-    }
-  });
+  begin();
+  let transition;
+  try {
+    transition = document.startViewTransition(() => {
+      clear();
+      update();
+      if (to === "month") {
+        const month = monthPart();
+        name(month, MONTH_NAME);
+        if (month) monthBox = month.getBoundingClientRect();
+      } else {
+        const tile = tileOf(key);
+        setOrigin(tile);
+        name(scene, SCENE_NAME);
+        if (tile) tileBox = tile.getBoundingClientRect();
+      }
+      root.style.setProperty("--zoom-from", zoomTransform(tileBox, monthBox));
+    });
+  } catch (error) {
+    end();
+    throw error;
+  }
   transition.finished.catch(() => {}).finally(() => {
+    end();
     if (zoom !== zooms) return;
-    if (after) after.style.viewTransitionName = "";
-    if (scene) scene.style.viewTransitionName = "";
+    clear();
     delete root.dataset.zoom;
   });
 }

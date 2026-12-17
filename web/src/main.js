@@ -30,7 +30,7 @@ import { isPhone } from "./screen.js";
 import { createSearch } from "./search_ui.js";
 import { applyTheme, nextTheme, storedTheme } from "./theme.js";
 import { formatDay } from "./timefmt.js";
-import { slideOnChange, zoomView } from "./transitions.js";
+import { afterMotion, slideOnChange, zoomView } from "./transitions.js";
 import { daysUntil, jumpTarget, upcomingDeadlines } from "./upcoming.js";
 import { decodeState, encodeState } from "./url_state.js";
 import { addYears, yearOf } from "./year_math.js";
@@ -217,6 +217,10 @@ async function start() {
   let page = readUrl();
   let filtered = [];
   let byDay = new Map();
+  /** Events of the month calendar, and the list it was last given. */
+  let calendarEvents = [];
+  let calendarFed = null;
+  const NO_EVENTS = [];
   let writing = false;
   let today = localToday(new Date());
   // The day picked in the phone grid, and a day of the month or year shown.
@@ -383,6 +387,7 @@ async function start() {
         loadingKey = null;
         setLoading(false);
       }
+      prefetch();
       return;
     }
     if (loadingKey === need.key) return;
@@ -392,14 +397,16 @@ async function start() {
     // The shown month starts first, the months beside it right after.
     const first = load(need.first);
     const rest = load(need.rest).catch((error) => console.warn(error));
+    // Data that comes while a page slides or a view zooms is drawn once the
+    // motion ends, so the motion never waits for it.
     first.then(() => {
-      if (loadingKey === need.key) refresh();
+      if (loadingKey === need.key) afterMotion(refresh);
       return rest;
     }).then(() => {
       if (loadingKey !== need.key) return;
       loadingKey = null;
       setLoading(false);
-      refresh();
+      afterMotion(refresh);
     }, (error) => {
       console.error(error);
       if (loadingKey !== need.key) return;
@@ -407,6 +414,46 @@ async function start() {
       $("main").setAttribute("aria-busy", "false");
       status.textContent = t("app.load_error");
     });
+  }
+
+  /** Pages being loaded ahead, as a key, so they are asked for once. */
+  let prefetching = "";
+  /**
+   * Load the pages next to the shown one while nothing moves, so the next
+   * swipe finds its data and draws it at once: two months away in the
+   * month, as the months beside it are already loaded, or the years beside
+   * it in the year.
+   */
+  function prefetch() {
+    let need;
+    if (view() === "year") {
+      const year = yearOf(shown);
+      need = [String(year - 1), String(year + 1)].map((one) => ({ year: one }));
+    } else {
+      const month = String(shown).slice(0, 7);
+      need = [{ months: [addMonths(month, -2), addMonths(month, 2)] }];
+    }
+    const missing = need.filter((part) => !store.covers(part));
+    const key = JSON.stringify(missing);
+    if (!missing.length || key === prefetching) return;
+    prefetching = key;
+    const load = (part) => (part.year ? store.loadYear(part.year) : store.loadMonths(part.months));
+    Promise.all(missing.map(load)).then(() => afterMotion(refresh), (error) => console.warn(error))
+      .finally(() => {
+        if (prefetching === key) prefetching = "";
+      });
+  }
+
+  /**
+   * Give the month calendar its events only while it shows. Hidden behind
+   * the phone month or the year, it would draw hundreds of events on each
+   * change of page, in the middle of the slide.
+   */
+  function feedCalendar() {
+    const events = parts().calendar ? calendarEvents : NO_EVENTS;
+    if (events === calendarFed) return;
+    calendarFed = events;
+    calendar.setEvents(events);
   }
 
   const calendar = createCalendar($("calendar"), {
@@ -582,6 +629,7 @@ async function start() {
     for (const button of viewButtons) {
       button.setAttribute("aria-pressed", String(button.dataset.view === view()));
     }
+    feedCalendar();
     if (where.calendar) calendar.resize();
     drawTitle();
     drawDays();
@@ -591,7 +639,8 @@ async function start() {
     filtered = applyFilters(store.editions(), page.filters, context());
     const events = toEvents(filtered, { labels, types: shownTypes(page.filters) });
     byDay = eventsByDay(events);
-    calendar.setEvents(events);
+    calendarEvents = events;
+    feedCalendar();
     drawDays();
     searchBox.sync(page.filters.q);
     writeUrl();
