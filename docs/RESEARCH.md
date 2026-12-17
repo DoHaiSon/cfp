@@ -37,7 +37,7 @@ GNU GPL v3, and the data keeps the terms of its sources.
 | [OpenReview](https://openreview.net/) | Venues reviewed on OpenReview | Weekly, through its public API, [openreview.md](sources/openreview.md) |
 | [ccfddl](https://github.com/ccfddl/ccf-deadlines), [AI Deadlines](https://github.com/huggingface/ai-deadlines) | Computer science and AI deadlines kept by volunteers (MIT) | Weekly, [deadline_lists.md](sources/deadline_lists.md) |
 | [IEEE Conference Calendar](https://github.com/klb2/conference-calendar) | Conferences of the IEEE Communications, Signal Processing, Information Theory and Vehicular Technology societies (GPL-3.0) | Weekly, [deadline_lists.md](sources/deadline_lists.md) |
-| [EDAS](https://edas.info/) | Conferences that take papers on EDAS, mostly IEEE | By hand, see below |
+| [EDAS](https://edas.info/) | Conferences that take papers on EDAS, mostly IEEE | When a copy saved by hand is uploaded, see below |
 | [EasyChair](https://easychair.org/) | Calls for papers on EasyChair | By hand: its terms do not allow automated access, so its pages are saved from a browser and converted, [easychair.md](sources/easychair.md) |
 | CORE / ICORE, ERA, Qualis, MSAR | Conference rankings | Monthly, see [ABOUT.md](ABOUT.md) |
 | [GeoNames](https://www.geonames.org/) | Cities and countries (CC BY 4.0) | With the rankings |
@@ -51,9 +51,11 @@ included, while other sites answer the same runners normally (checked with
 the EDAS diagnose workflow on 15 December 2026). Its `robots.txt` also turns
 automated readers away. So the feed is not fetched automatically:
 
-- The feed is saved from a browser by hand and converted by the
-  [Fetch EDAS](../.github/workflows/fetch-edas.yml) workflow, run by hand.
-  A failed run never replaces the last saved feed.
+- A copy of the feed saved from a browser can be uploaded to
+  `data/inbox/edas/`. The [Convert EDAS feed](../.github/workflows/convert-edas.yml)
+  workflow then keeps it, converts it and updates the site on its own. A
+  file that holds no conference changes nothing, and without an upload the
+  other sources carry the data.
 - The conference websites named in the feed are read weekly like any other
   conference website, which brings in the dates of those editions.
 - The IEEE Conference Calendar covers most of the IEEE conferences that use
