@@ -36,7 +36,7 @@ test.describe("wide screen", () => {
 
   test("the bar holds the logo, the search and the theme, and nothing else", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
-    await expect(page.getByRole("link", { name: "CFP Tracker" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Calls For Papers Tracker" })).toBeVisible();
     await expect(page.getByRole("combobox", { name: "Search conferences" })).toBeVisible();
     await expect(page.locator("#menu-toggle")).toHaveCount(0);
     await expect(page.getByRole("button", { name: /Export/ })).toHaveCount(0);
@@ -150,7 +150,7 @@ test.describe("phone", () => {
   test("the logo sits alone on the left and the tools sit in a bottom bar", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}`);
     const width = 390;
-    const brand = await page.getByRole("link", { name: "CFP Tracker" }).boundingBox();
+    const brand = await page.getByRole("link", { name: "Calls For Papers Tracker" }).boundingBox();
     const search = await page.getByRole("button", { name: "Search", exact: true }).boundingBox();
     expect(brand.x).toBeLessThan(width / 3);
     expect(search.x).toBeGreaterThan(width / 2);

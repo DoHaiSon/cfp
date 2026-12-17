@@ -85,7 +85,7 @@ export function buildIcs(items, options = {}) {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//CFP Tracker//EN",
+    "PRODID:-//Calls For Papers Tracker//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
   ];

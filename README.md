@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="web/public/favicon.svg" width="80" height="80" alt="CFP Tracker logo">
+  <img src="web/public/favicon.svg" width="80" height="80" alt="Calls For Papers Tracker logo">
 </p>
 
-<h1 align="center">CFP Tracker</h1>
+<h1 align="center">Calls For Papers Tracker</h1>
 
 <p align="center">
   Calls for papers of conferences and workshops on one calendar.<br>
-  <a href="https://dohaison.github.io/cfp/"><b>Open CFP Tracker</b></a> ·
+  <a href="https://dohaison.github.io/cfp/"><b>Open Calls For Papers Tracker</b></a> ·
   <a href="docs/ABOUT.md">About</a> ·
   <a href="docs/RESEARCH.md">Research purpose</a> ·
   <a href="docs/DATA_MODEL.md">Data model</a> ·
@@ -21,28 +21,27 @@
 </p>
 
 <p align="center">
-  <img src="https://dohaison.github.io/cfp/og/cfp.png" alt="CFP Tracker: calls for papers on one calendar" width="600">
+  <img src="https://dohaison.github.io/cfp/og/cfp.png" alt="Calls For Papers Tracker: calls for papers on one calendar" width="600">
 </p>
 
 ## Features
 
-- 📅 **One calendar:** abstract, submission, notification and camera-ready deadlines and the conference dates, in a month and a year view. Today brings you back to the current month.
+- 📅 **One calendar:** abstract, submission, notification and camera-ready deadlines and the conference dates, in a month and a year view.
 - ⏳ **Deadline history:** every change to a date is kept, so you see when and how often a deadline was extended.
-- 🏆 **Rankings:** CORE / ICORE, ERA, Qualis and MSAR, shown only for the tables that list a conference, with earlier years in one line.
-- 🔎 **Search and filters:** find a conference by acronym or name, filter by rank, and by topic and country in lists you can type into, which show every choice as soon as you open them.
-- ➕ **Add to calendar:** every date of a conference at once, in Apple Calendar, Google Calendar or Outlook, which then follow later extensions, or as an .ics file.
-- 👆 **Swipe or scroll:** swipe on a phone, or scroll with a mouse wheel or trackpad, to move between months and years. On an iPhone the search opens as a full screen sheet.
-- 🌗 **Light and dark mode**, phones and computers, no account.
+- 🏆 **Rankings:** CORE / ICORE, ERA, Qualis and MSAR, shown only for the tables that list a conference.
+- 🔎 **Search and filters:** find a conference by acronym or name, filter by rank, topic and country.
+- ➕ **Add to calendar:** Apple Calendar, Google Calendar, Outlook or an .ics file, and later extensions follow.
+- 🆓 **Free**, no account, no ads.
 
 ## Use it
 
-1. Open [CFP Tracker](https://dohaison.github.io/cfp/) and find a conference with the search, or browse the month.
-2. Tap a conference to see its dates, rankings and sources. Tap a date to show it in the calendar.
-3. Add the conference to your calendar, and later extensions follow.
+1. Open [Calls For Papers Tracker](https://dohaison.github.io/cfp/) and find a conference with the search, or browse the month.
+2. Tap a conference to see its dates, rankings and sources.
+3. Add the conference to your calendar.
 
 ## Data
 
-The data is rebuilt every Monday at 00:10 UTC by GitHub Actions, with no one at the keyboard. [Weekly sync](.github/workflows/weekly-sync.yml) fetches every source at the same time, so one slow or failing source does not hold up the others:
+GitHub Actions rebuilds the data every Monday. [Weekly sync](.github/workflows/weekly-sync.yml) fetches every source at the same time:
 
 | Source | What it gives |
 |---|---|
@@ -50,13 +49,9 @@ The data is rebuilt every Monday at 00:10 UTC by GitHub Actions, with no one at 
 | Conference Partner | Upcoming deadlines from myhuiban.com |
 | OpenReview | OpenReview venues |
 | WikiCFP | WikiCFP calls |
-| Official pages | Dates from the conference websites, and the next edition of every series seen before |
+| Official pages | Dates from the conference websites |
 
-Then [Normalize data](.github/workflows/normalize.yml) merges the records of each event across sources, keeps every date change, joins the rankings, runs the audit and updates `data/state/series.json`, the list of every conference and workshop series ever seen. The next sync looks for the new edition of each series on that list, so a conference found once is not lost in later years. [Build site](.github/workflows/build-site.yml) then tests and publishes the site when the data is sound.
-
-The site is never published from empty or broken data. A fetch that reads far fewer events than last time writes nothing, and a normalization that would leave the site empty or much smaller is not committed. The build stops when the data has no edition, falls back to the sample data, or loses more than 30% of its editions, and GitHub Pages keeps the last good site. The Updated date in the footer moves only when the data itself changes.
-
-- **Rankings** come from [Fetch rankings](.github/workflows/fetch-rankings.yml), which runs monthly: past tables are downloaded once, the current ICORE table again only when the kept copy is more than a year old.
+[Normalize data](.github/workflows/normalize.yml) merges the records of each event, keeps every date change and joins the rankings from [Fetch rankings](.github/workflows/fetch-rankings.yml). [Build site](.github/workflows/build-site.yml) publishes the site only when the data is sound, otherwise the last good site stays online.
 
 Sources, ranking tables and their credits are in [docs/ABOUT.md](docs/ABOUT.md), the notes on each source in [docs/sources/](docs/sources), and the data format in [docs/DATA_MODEL.md](docs/DATA_MODEL.md).
 

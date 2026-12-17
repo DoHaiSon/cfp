@@ -7,7 +7,7 @@ import { calendarItems } from "./calendar_items.js";
 import { buildIcs } from "./ics.js";
 
 export const SERIES_REFRESH_HOURS = 12;
-export const APP_NAME = "CFP Tracker";
+export const APP_NAME = "Calls For Papers Tracker";
 
 const SAFE_SERIES_ID = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
@@ -76,7 +76,7 @@ export function editionMilestones(edition) {
 }
 
 /**
- * Calendar name of a series, such as ``ICASSP · CFP Tracker``.
+ * Calendar name of a series, such as ``ICASSP · Calls For Papers Tracker``.
  *
  * Parameters
  * ----------
