@@ -14,6 +14,12 @@ from .text import (GENERIC_WORDS, ORDINAL_WORDS, YEAR_RE, fold, is_shared_host, 
 NAME_MATCH = 90
 SERIES_NAME_MATCH = 80
 START_WINDOW_DAYS = 3
+# Two records whose start dates are further apart than this describe two
+# events, not one listed with slightly different dates.
+CONFLICT_DAYS = 7
+# Words of a place that name no city.
+PLACE_NOISE = {"online", "virtual", "hybrid", "tba", "tbd", "to", "be", "updated", "announced", "city",
+               "unknown", "n", "a", "na", "none", "various", "multiple", "locations", "remote"}
 AFFIXES_FILE = Path(__file__).resolve().parents[2] / "data" / "taxonomy" / "acronym_affixes.yaml"
 TRACKS_FILE = Path(__file__).resolve().parents[2] / "data" / "taxonomy" / "tracks.yaml"
 ORDINAL_RE = re.compile(r"\b\d+(?:st|nd|rd|th)\b")
@@ -581,7 +587,11 @@ def signals(left, right, titles=None):
         # not "Biomedical Signal and Image Processing" (ICBIP), though the
         # two whole names score 90.
         if same_acronym(left["acronym_norm"], right["acronym_norm"]):
-            match = fuzz.token_set_ratio(fold(left["name"]), fold(right["name"])) >= NAME_MATCH
+            # Years, ordinals and the acronym written into one name ("2027
+            # 11th International Conference on ... (ICISPC 2027)") must not
+            # keep two spellings of one name apart: whole_name drops them.
+            match = (fuzz.token_set_ratio(fold(left["name"]), fold(right["name"])) >= NAME_MATCH
+                     or same_whole_name(left, right))
         else:
             match = ((same_whole_name(left, right)
                       and same_title(whole_name(HELD_AT_RE.sub("", left["name"]), left.get("track_raw")),
@@ -591,6 +601,124 @@ def signals(left, right, titles=None):
         if match:
             found.append("name")
     return found
+
+
+def city_words(item):
+    """Words of the city a record gives, the first part of its location.
+
+    Parameters
+    ----------
+    item
+        Candidate record.
+
+    Returns
+    -------
+    A set of lower-case words, empty when the record gives no place or only
+    "Online", "TBA" and the like.
+    """
+    location = item.get("location") or ""
+    first_part = fold(str(location)).split(",")[0]
+    return {word for word in re.findall(r"[a-z]+", first_part) if word not in PLACE_NOISE}
+
+
+def place_agreement(left, right):
+    """Whether two records give the same city.
+
+    Parameters
+    ----------
+    left, right
+        Candidate records.
+
+    Returns
+    -------
+    ``True`` when both give a city and the two share a word ("Seoul, South
+    Korea" and "Seoul, Republic of Korea"), ``False`` when both give a city
+    and share none, ``None`` when either gives none.
+    """
+    mine, theirs = city_words(left), city_words(right)
+    if not mine or not theirs:
+        return None
+    return bool(mine & theirs)
+
+
+def date_conflict(left, right):
+    """Whether two records give start dates too far apart for one event.
+
+    Parameters
+    ----------
+    left, right
+        Candidate records.
+
+    Returns
+    -------
+    ``True`` when both give a start date and the two are more than
+    ``CONFLICT_DAYS`` apart.
+    """
+    apart = _days_apart(left["start"], right["start"])
+    return apart is not None and apart > CONFLICT_DAYS
+
+
+def different_events(left, right, signal):
+    """Whether place and date show that two records are two events.
+
+    Parameters
+    ----------
+    left, right
+        Candidate records.
+    signal
+        The one signal the two share.
+
+    Returns
+    -------
+    ``True`` when, for the ``name`` signal between acronyms that do not
+    name the same event, the records give different cities or start dates
+    more than ``CONFLICT_DAYS`` apart; or, for the ``acronym_year`` signal
+    (the names already disagree), they give both.
+    """
+    place = place_agreement(left, right)
+    if signal == "name" and not same_acronym(left["acronym_norm"], right["acronym_norm"]):
+        return place is False or date_conflict(left, right)
+    if signal == "acronym_year":
+        return place is False and date_conflict(left, right)
+    return False
+
+
+def one_signal_verdict(left, right, shared):
+    """What to do with two records that share only one signal.
+
+    Records from an aggregator such as Conference Partner give no homepage,
+    so they never share the ``host`` signal, and those that give no date
+    near the other record's never share ``start``. When the two records
+    share only the ``name`` signal under acronyms that do not name the same
+    event (their whole names match, which is what ``name`` asks then), give
+    the same city and no conflicting date, and one of them gives no event
+    site, they are one edition: "IEEE Computer Security Foundations
+    Symposium" (CSF, Tokyo) and the same name under CSFW (Tokyo). When place
+    and date show two events (:func:`different_events`), as for "... on
+    Robotics and Automation" in Seoul and "... on Robotics and Automation
+    Sciences" in Nagoya, or the European Conference on Artificial
+    Intelligence in Athens in October and the ECAI on electronics in
+    Ploiesti in July, the pair is not reported.
+
+    Parameters
+    ----------
+    left, right
+        Representative candidates of the two groups.
+    shared
+        Output of :func:`signals` for the pair.
+
+    Returns
+    -------
+    ``"merge"``, ``"different"`` or ``None`` (the usual rule applies).
+    """
+    if len(shared) != 1:
+        return None
+    if different_events(left, right, shared[0]):
+        return "different"
+    if (shared == ["name"] and not same_acronym(left["acronym_norm"], right["acronym_norm"])
+            and place_agreement(left, right) and (not site(left) or not site(right))):
+        return "merge"
+    return None
 
 
 def ranking_titles(tables):
@@ -618,8 +746,11 @@ def merge_across_sources(groups, same_pairs=(), different_pairs=(), titles=None)
 
     Two groups are merged when they share at least two of the four signals of
     section 4.2 and, when their acronyms differ, an explicit signal says they
-    are one event (:func:`one_event`). A pair that shares exactly one signal
-    other than the start date is reported as a possible duplicate. A shared
+    are one event (:func:`one_event`). A pair that shares exactly one
+    signal is settled by place and date when they say enough
+    (:func:`one_signal_verdict`), also when another record merged into
+    either side says it; otherwise, unless that signal is the start date,
+    it is reported as a possible duplicate. A shared
     start date alone is not reported, because many unrelated events start on
     the same day.
 
@@ -679,7 +810,10 @@ def merge_across_sources(groups, same_pairs=(), different_pairs=(), titles=None)
         if frozenset((left, right)) in blocked:
             continue
         shared = signals(heads[left], heads[right], titles)
-        if len(shared) >= 2 and one_event(heads[left], heads[right], shared):
+        verdict = one_signal_verdict(heads[left], heads[right], shared)
+        if verdict == "different":
+            continue
+        if verdict == "merge" or (len(shared) >= 2 and one_event(heads[left], heads[right], shared)):
             finder.union(left, right)
         elif len(shared) == 1 and shared[0] != "start":
             possible.append({"refs": [refs_of[left], refs_of[right]], "signal": shared[0],
@@ -692,10 +826,18 @@ def merge_across_sources(groups, same_pairs=(), different_pairs=(), titles=None)
     merged_refs = []
     for members in finder.groups():
         merged_refs.append({ref for index in members for ref in refs_of[index]})
+    cluster_of_ref = {ref: number for number, refs in enumerate(merged_refs) for ref in refs}
     still_possible = []
     for entry in possible:
         left_ref, right_ref = entry["refs"][0][0], entry["refs"][1][0]
-        if any(left_ref in refs and right_ref in refs for refs in merged_refs):
+        if cluster_of_ref.get(left_ref) == cluster_of_ref.get(right_ref):
+            continue
+        # A record merged into either side may give the place or date that
+        # the two heads lack: ICSE's official page gives no city, but the
+        # deadline list merged with it does.
+        if any(different_events(mine, theirs, entry["signal"])
+               for mine in clusters[cluster_of_ref[left_ref]]
+               for theirs in clusters[cluster_of_ref[right_ref]]):
             continue
         still_possible.append(entry)
     return clusters, still_possible
