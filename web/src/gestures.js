@@ -159,3 +159,97 @@ export function dragAxis(dx, dy) {
   if (Math.max(x, y) < 8) return "";
   return x > y ? "x" : "y";
 }
+
+/** Defaults of the wheel that turns pages. */
+export const WHEEL = {
+  /** Distance in CSS pixels that turns the page. */
+  threshold: 50,
+  /** Pause in milliseconds that ends a gesture. */
+  quiet: 150,
+  /** CSS pixels in a line and in a page, for wheels that count those. */
+  line: 20,
+  page: 600,
+};
+
+/**
+ * Distance moved by one wheel event, in CSS pixels.
+ *
+ * Parameters
+ * ----------
+ * event
+ *     Object with ``deltaX``, ``deltaY``, ``deltaMode`` (0 pixels, 1 lines,
+ *     2 pages) and ``shiftKey``.
+ * options
+ *     Object that overrides ``line`` and ``page`` of ``WHEEL``.
+ *
+ * Returns
+ * -------
+ * ``{dx, dy}``. A wheel turned with Shift held moves sideways, as browsers
+ * do, when it reports no sideways move itself.
+ */
+export function wheelDelta(event, options = {}) {
+  const { line, page } = { ...WHEEL, ...options };
+  const scale = event && event.deltaMode === 1 ? line : event && event.deltaMode === 2 ? page : 1;
+  let dx = (Number(event && event.deltaX) || 0) * scale;
+  let dy = (Number(event && event.deltaY) || 0) * scale;
+  if (event && event.shiftKey && !dx) {
+    dx = dy;
+    dy = 0;
+  }
+  return { dx, dy };
+}
+
+/**
+ * Turns the wheel events of one gesture into at most one page turn.
+ *
+ * The moves add up until they pass the threshold, which turns the page.
+ * The rest of the gesture, as the glide of a trackpad after the fingers
+ * lift, is ignored until the wheel has been still for a moment, so one
+ * flick never skips several pages.
+ *
+ * Parameters
+ * ----------
+ * options
+ *     Object that overrides ``threshold`` and ``quiet`` of ``WHEEL``.
+ *
+ * Returns
+ * -------
+ * Object with ``feed({dx, dy, time})``, which returns ``"next"``,
+ * ``"prev"`` or null, and ``hold(time)``, which ignores the rest of the
+ * gesture, for one spent scrolling something else.
+ */
+export function createWheelPager(options = {}) {
+  const { threshold, quiet } = { ...WHEEL, ...options };
+  let sum = 0;
+  let axis = "";
+  let last = -Infinity;
+  let spent = false;
+
+  function hold(time) {
+    last = time;
+    spent = true;
+    sum = 0;
+  }
+
+  function feed({ dx = 0, dy = 0, time = 0 } = {}) {
+    if (time - last > quiet) {
+      sum = 0;
+      axis = "";
+      spent = false;
+    }
+    last = time;
+    if (spent) return null;
+    const along = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+    const delta = along === "x" ? dx : dy;
+    if (!delta) return null;
+    if (along !== axis || Math.sign(sum) !== Math.sign(delta)) sum = 0;
+    axis = along;
+    sum += delta;
+    if (Math.abs(sum) < threshold) return null;
+    const step = sum > 0 ? "next" : "prev";
+    hold(time);
+    return step;
+  }
+
+  return { feed, hold };
+}

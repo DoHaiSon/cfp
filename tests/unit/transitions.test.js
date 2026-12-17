@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { pageKey, pageStep, zoomTransform } from "../../web/src/calendar_view.js";
-import { dragAxis, dragOffset, SETTLE, swipeSettle } from "../../web/src/gestures.js";
+import { createWheelPager, dragAxis, dragOffset, SETTLE, swipeSettle, WHEEL, wheelDelta } from "../../web/src/gestures.js";
 import { afterMotion, isMoving, slideOnChange, zoomView } from "../../web/src/transitions.js";
 
 describe("pages of the calendar", () => {
@@ -91,3 +91,53 @@ describe("work that waits for the motion", () => {
   });
 });
 
+
+describe("wheel that turns pages", () => {
+  it("counts lines and pages in pixels and turns Shift into a sideways move", () => {
+    expect(wheelDelta({ deltaX: 0, deltaY: 100, deltaMode: 0 })).toEqual({ dx: 0, dy: 100 });
+    expect(wheelDelta({ deltaX: 0, deltaY: 3, deltaMode: 1 })).toEqual({ dx: 0, dy: 3 * WHEEL.line });
+    expect(wheelDelta({ deltaX: 0, deltaY: -1, deltaMode: 2 })).toEqual({ dx: 0, dy: -WHEEL.page });
+    expect(wheelDelta({ deltaX: 0, deltaY: 40, deltaMode: 0, shiftKey: true })).toEqual({ dx: 40, dy: 0 });
+    expect(wheelDelta({ deltaX: 30, deltaY: 0, deltaMode: 0, shiftKey: true })).toEqual({ dx: 30, dy: 0 });
+  });
+
+  it("turns one page for a notch of a mouse wheel, down or right for the next", () => {
+    const pager = createWheelPager();
+    expect(pager.feed({ dy: 100, time: 0 })).toBe("next");
+    expect(pager.feed({ dy: -100, time: 1000 })).toBe("prev");
+    expect(pager.feed({ dx: 120, time: 2000 })).toBe("next");
+    expect(pager.feed({ dx: -120, time: 3000 })).toBe("prev");
+  });
+
+  it("adds up small moves of a trackpad until they pass the threshold", () => {
+    const pager = createWheelPager();
+    expect(pager.feed({ dy: 20, time: 0 })).toBe(null);
+    expect(pager.feed({ dy: 20, time: 16 })).toBe(null);
+    expect(pager.feed({ dy: 20, time: 32 })).toBe("next");
+  });
+
+  it("turns a single page for a whole flick and its glide", () => {
+    const pager = createWheelPager();
+    const turns = [];
+    for (let time = 0; time < 1200; time += 16) turns.push(pager.feed({ dy: 120 - time / 12, time }));
+    expect(turns.filter(Boolean)).toEqual(["next"]);
+    // A new gesture after a pause turns the next page.
+    expect(pager.feed({ dy: 100, time: 1200 + WHEEL.quiet + 1 })).toBe("next");
+  });
+
+  it("starts over when the move changes direction or axis", () => {
+    const pager = createWheelPager();
+    expect(pager.feed({ dy: 40, time: 0 })).toBe(null);
+    expect(pager.feed({ dy: -40, time: 10 })).toBe(null);
+    expect(pager.feed({ dx: 40, time: 20 })).toBe(null);
+    expect(pager.feed({ dx: 40, time: 30 })).toBe("next");
+  });
+
+  it("ignores the rest of a gesture spent scrolling something else", () => {
+    const pager = createWheelPager();
+    pager.hold(0);
+    expect(pager.feed({ dy: 200, time: 50 })).toBe(null);
+    expect(pager.feed({ dy: 200, time: 100 })).toBe(null);
+    expect(pager.feed({ dy: 200, time: 100 + WHEEL.quiet + 1 })).toBe("next");
+  });
+});
