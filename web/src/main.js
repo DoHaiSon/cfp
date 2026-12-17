@@ -424,6 +424,8 @@ async function start() {
   };
 
   let loadingKey = null;
+  /** Day whose month the year view scrolls into sight once it is drawn. */
+  let revealDay = "";
   /**
    * Load what the shown view needs, then draw again. Filters run on the
    * loaded editions, which hold every edition with a date in the view.
@@ -439,6 +441,7 @@ async function start() {
       }
       prefetch();
       prefetchShown([$("agenda"), $("calendar")]);
+      if (revealDay) requestAnimationFrame(() => afterMotion(revealToday));
       return;
     }
     if (loadingKey === need.key) return;
@@ -559,6 +562,25 @@ async function start() {
     if (!draw) return;
     drawTitle();
     drawDays();
+  }
+
+  /**
+   * Scroll the month of ``revealDay`` into sight in the year view. While
+   * the year's data still loads it is done again once the data is drawn,
+   * so a month drawn anew never leaves it half done.
+   */
+  function revealToday() {
+    if (!revealDay) return;
+    if (view() !== "year" || yearOf(shown) !== yearOf(revealDay)) {
+      revealDay = "";
+      return;
+    }
+    const tools = $("cal-tools");
+    const covered = getComputedStyle(tools).position === "fixed"
+      ? Math.max(0, window.innerHeight - tools.getBoundingClientRect().top)
+      : 0;
+    yearView.reveal(revealDay, covered);
+    if (loadingKey === null) revealDay = "";
   }
 
   // Jump to a day from the search or the details: load its month first, so
@@ -737,12 +759,11 @@ async function start() {
   $("nav-today").addEventListener("click", () => {
     today = localToday(new Date());
     pickDay(today);
-    // In the year, once the year has slid in and settled, show this month:
-    // the frame lets the slide start, so the scroll waits for its end.
+    // In the year, once the year has slid in and settled, show this month.
+    // The frame lets the slide start, so the scroll waits for its end.
     if (view() === "year") {
-      requestAnimationFrame(() => afterMotion(() => {
-        if (view() === "year" && yearOf(shown) === yearOf(today)) yearView.reveal(today);
-      }));
+      revealDay = today;
+      requestAnimationFrame(() => afterMotion(revealToday));
     }
   });
 
