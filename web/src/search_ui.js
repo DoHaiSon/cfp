@@ -96,6 +96,7 @@ export function createSearch(parts, options) {
   let active = -1;
   let timer = null;
   let open = false;
+  let shownQuery = null;
 
   input.setAttribute("role", "combobox");
   input.setAttribute("aria-autocomplete", "list");
@@ -247,6 +248,12 @@ export function createSearch(parts, options) {
     input.setAttribute("aria-controls", list.childNodes.length ? list.id : panel.id);
     setOpen(true);
     setActive(-1);
+    // New results start at the top of the list, not where the last list
+    // was scrolled to.
+    if (query !== shownQuery) panel.scrollTop = 0;
+    shownQuery = query;
+    panel.dataset.query = query;
+    fitSheet();
   }
 
   function choose(row) {
@@ -264,18 +271,31 @@ export function createSearch(parts, options) {
     options.onChoose(row.edition, row.kind === "upcoming" ? row.day : "");
   }
 
-  // On a phone the sheet keeps to the part of the screen above the
-  // keyboard, so its list scrolls there and no row hides under the keys.
+  // On a phone the sheet covers the part of the screen that can be seen,
+  // which is the visual viewport. With the keyboard up, iOS shrinks it and
+  // may also move it down the page, for instance to show the caret, while a
+  // fixed box stays where the page put it. So the sheet takes the top and
+  // the height of the visual viewport each time either changes: the field
+  // stays at the top of what can be seen and the results right under it.
   const viewport = window.visualViewport;
   function fitSheet() {
-    if (!viewport || !body.classList.contains("searching")) return;
-    box.style.setProperty("--sheet-height", `${Math.round(viewport.height)}px`);
+    if (!body.classList.contains("searching")) return;
+    const top = viewport ? viewport.offsetTop : 0;
+    const height = viewport ? viewport.height : window.innerHeight;
+    box.style.setProperty("--sheet-top", `${Math.round(top)}px`);
+    box.style.setProperty("--sheet-height", `${Math.round(height)}px`);
   }
-  if (viewport) viewport.addEventListener("resize", fitSheet);
+  if (viewport) {
+    viewport.addEventListener("resize", fitSheet);
+    viewport.addEventListener("scroll", fitSheet);
+  }
+  window.addEventListener("scroll", fitSheet, { passive: true });
 
   function close() {
     clearTimeout(timer);
     setOpen(false);
+    shownQuery = null;
+    box.style.removeProperty("--sheet-top");
     box.style.removeProperty("--sheet-height");
     if (body.classList.contains("searching")) {
       body.classList.remove("searching");
