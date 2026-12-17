@@ -42,7 +42,7 @@ for (const theme of ["light", "dark"]) {
       expect(await rows.count()).toBeGreaterThan(2);
       await expect(rows.nth(1).locator(".count")).toHaveText(/^\d+$/);
       // The list starts right under the field and is on screen.
-      const box = await dialog.locator(".combo-box").filter({ has: field }).boundingBox();
+      const box = await field.locator("xpath=ancestor::div[contains(@class, \"combo-box\")][1]").boundingBox();
       const shown = await list.boundingBox();
       expect(shown.y).toBeGreaterThanOrEqual(box.y + box.height);
       expect(shown.y - (box.y + box.height)).toBeLessThan(16);

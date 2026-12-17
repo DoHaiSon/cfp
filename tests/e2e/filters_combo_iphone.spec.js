@@ -23,7 +23,7 @@ for (const theme of ["light", "dark"]) {
       await expect(rows.first()).toHaveText("All");
       expect(await rows.count()).toBeGreaterThan(2);
       // The field and the list both show inside the sheet, on screen.
-      const box = await dialog.locator(".combo-box").filter({ has: field }).boundingBox();
+      const box = await field.locator("xpath=ancestor::div[contains(@class, \"combo-box\")][1]").boundingBox();
       const shown = await list.boundingBox();
       const sheet = await dialog.boundingBox();
       const foot = await dialog.locator(".pop-foot").boundingBox();
