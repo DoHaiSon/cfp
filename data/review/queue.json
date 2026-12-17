@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T13:50:49Z",
+  "generated_at": "2026-12-17T04:51:31Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -201,7 +201,7 @@
       "id": "8bf328c7c684",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ai5gbeyond-2027\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:204925"
@@ -1185,7 +1185,7 @@
       "id": "04ee84133fd6",
       "kind": "country_unknown",
       "location": "Mercure Amsterdam City Hotel",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: intellisys-2027\n  country:   # ?\n  city: Mercure Amsterdam City Hotel",
       "refs": [
         "ccfddl:intellisys27",
@@ -1297,7 +1297,7 @@
       "id": "b6ae3771afdc",
       "kind": "country_unknown",
       "location": null,
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: jnsmsibeyond5g-2021\n  country:   # ?\n  city: ",
       "refs": [
         "wikicfp:145259"
@@ -4218,7 +4218,7 @@
       "edition_id": "ccgrid-2022",
       "id": "7316b242c050",
       "kind": "publisher_ambiguous",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ccgrid-2022\n  publisher: IEEE",
       "refs": [
         "wikicfp:147833"
@@ -9480,7 +9480,7 @@
       "id": "cae2940e3d03",
       "kind": "source_topic_unmapped",
       "label": "LLM",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"LLM\": []",
       "summary": "Source topic \"LLM\" has no mapping (1 editions)"
     },
@@ -10007,7 +10007,7 @@
       "id": "6fae1a407f8d",
       "kind": "source_topic_unmapped",
       "label": "autonomous vehicles",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"autonomous vehicles\": []",
       "summary": "Source topic \"autonomous vehicles\" has no mapping (1 editions)"
     },
@@ -10123,7 +10123,7 @@
       "id": "9e96e340c270",
       "kind": "source_topic_unmapped",
       "label": "business",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"business\": []",
       "summary": "Source topic \"business\" has no mapping (1 editions)"
     },
@@ -11230,7 +11230,7 @@
       "id": "cbc07f190818",
       "kind": "source_topic_unmapped",
       "label": "edge and cloud",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"edge and cloud\": []",
       "summary": "Source topic \"edge and cloud\" has no mapping (1 editions)"
     },
@@ -11591,7 +11591,7 @@
       "id": "00082694feac",
       "kind": "source_topic_unmapped",
       "label": "functional programming",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"functional programming\": []",
       "summary": "Source topic \"functional programming\" has no mapping (1 editions)"
     },
@@ -11602,7 +11602,7 @@
       "id": "9192946a6f02",
       "kind": "source_topic_unmapped",
       "label": "functional-logic programming",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"functional-logic programming\": []",
       "summary": "Source topic \"functional-logic programming\" has no mapping (1 editions)"
     },
@@ -11708,7 +11708,7 @@
       "id": "c9c2251c4e35",
       "kind": "source_topic_unmapped",
       "label": "green communications and netwo",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"green communications and netwo\": []",
       "summary": "Source topic \"green communications and netwo\" has no mapping (1 editions)"
     },
@@ -12542,7 +12542,7 @@
       "id": "4c825a433330",
       "kind": "source_topic_unmapped",
       "label": "logic programming",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"logic programming\": []",
       "summary": "Source topic \"logic programming\" has no mapping (1 editions)"
     },
@@ -12899,7 +12899,7 @@
       "id": "aa584aed861e",
       "kind": "source_topic_unmapped",
       "label": "mobile communications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"mobile communications\": []",
       "summary": "Source topic \"mobile communications\" has no mapping (1 editions)"
     },
@@ -12925,7 +12925,7 @@
       "id": "bc10722736a8",
       "kind": "source_topic_unmapped",
       "label": "mobile edge computing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"mobile edge computing\": []",
       "summary": "Source topic \"mobile edge computing\" has no mapping (1 editions)"
     },
@@ -13070,7 +13070,7 @@
       "id": "4991bb6a7929",
       "kind": "source_topic_unmapped",
       "label": "multi-cloud",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"multi-cloud\": []",
       "summary": "Source topic \"multi-cloud\" has no mapping (1 editions)"
     },
@@ -13296,7 +13296,7 @@
       "id": "f313f4c7a094",
       "kind": "source_topic_unmapped",
       "label": "networking concepts",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"networking concepts\": []",
       "summary": "Source topic \"networking concepts\" has no mapping (1 editions)"
     },
@@ -13573,7 +13573,7 @@
       "id": "ac8f33eb6ca8",
       "kind": "source_topic_unmapped",
       "label": "performance evaluation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"performance evaluation\": []",
       "summary": "Source topic \"performance evaluation\" has no mapping (1 editions)"
     },
@@ -13797,7 +13797,7 @@
       "id": "c70d07644447",
       "kind": "source_topic_unmapped",
       "label": "queueing theory",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"queueing theory\": []",
       "summary": "Source topic \"queueing theory\" has no mapping (1 editions)"
     },
@@ -14462,7 +14462,7 @@
       "id": "034aeb525ced",
       "kind": "source_topic_unmapped",
       "label": "standards",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"standards\": []",
       "summary": "Source topic \"standards\" has no mapping (1 editions)"
     },
@@ -14817,7 +14817,7 @@
       "id": "9c68fe16215d",
       "kind": "source_topic_unmapped",
       "label": "virtual machine concepts",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"virtual machine concepts\": []",
       "summary": "Source topic \"virtual machine concepts\" has no mapping (1 editions)"
     },
