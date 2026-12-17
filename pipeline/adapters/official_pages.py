@@ -170,6 +170,11 @@ NOT_SITE_RE = re.compile(r"\b(?:university|universit[éàa]|college|institute|ca
 # Version of the rules that read sites from a page. The normalizer trusts a
 # site list without roles only from this version on (see venues.py).
 SITES_RULE = 2
+# Version of the rules that read a page (dates, places, deadlines). Raise it
+# whenever those rules change: every held edition of this year or later whose
+# record was read under an older version is read once more, so the new rules
+# reach records that would otherwise never be read again.
+PAGE_RULES = 1
 SITE_NAME_RE = re.compile(r"^[A-Z][\w.'’-]*(?:\s+[A-Z][\w.'’-]*){0,3}$")
 HELD_RE = re.compile(
     r"\b(?:will\s+be\s+held|is\s+held|be\s+held|will\s+take\s+place|takes\s+place|take\s+place|will\s+be\s+organi[sz]ed"
@@ -1739,6 +1744,95 @@ def reference_targets(reference, editions, today):
     return targets
 
 
+def stale_records(folder, today):
+    """Held editions whose newest official record was read under older rules.
+
+    Parameters
+    ----------
+    folder
+        ``data/raw/official``.
+    today
+        Date of the run.
+
+    Returns
+    -------
+    A dict with ``series`` (set of ``(slug, year)`` of series records) and
+    ``editions`` (set of edition ids of gap filling records), for editions
+    of this year or later whose newest record carries no ``page_rules`` or
+    an older one. Past years are left alone.
+    """
+    newest = {}
+    for path in sorted(Path(folder).glob("*.jsonl")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                record = json.loads(line)
+            except ValueError:
+                continue
+            key = record.get("source_id")
+            if key and (key not in newest or str(record.get("fetched_at") or "") >= str(newest[key].get("fetched_at") or "")):
+                newest[key] = record
+    stale = {"series": set(), "editions": set()}
+    for record in newest.values():
+        extra = record.get("extra") or {}
+        year = record.get("year")
+        if not isinstance(year, int) or year < today.year or (extra.get("page_rules") or 0) >= PAGE_RULES:
+            continue
+        if extra.get("series"):
+            stale["series"].add((extra["series"], year))
+        elif extra.get("edition_id"):
+            stale["editions"].add(extra["edition_id"])
+    return stale
+
+
+def reread_targets(series, reference, stale_series, done=()):
+    """Targets that read held series editions once more under new rules.
+
+    Parameters
+    ----------
+    series
+        Vietnam series entries.
+    reference
+        Entries of ``reference_series.yaml``.
+    stale_series
+        ``(slug, year)`` pairs from :func:`stale_records`.
+    done
+        Targets the run reads anyway. A pair one of them reads for that
+        year alone gets no second target.
+
+    Returns
+    -------
+    Targets as :func:`series_targets` gives them, one per pair and year, so
+    a page that also names the next edition still gives the held one.
+    """
+    from pipeline import coverage
+
+    entries = {}
+    for entry in series:
+        if entry.get("slug"):
+            entries[entry["slug"]] = (dict(entry), entry.get("url_template"), entry.get("homepage"))
+    for item in reference:
+        if item.get("ended"):
+            continue
+        slug = coverage.norm(item["acronym"])
+        entry = {"slug": slug, "acronym": item["acronym"], "name": item.get("name"),
+                 "kind": item.get("kind", "conference"), "country": None, "reference": True,
+                 "topics": list(item.get("topics") or []), "organiser": None,
+                 "edition_names": list(item.get("edition_names") or [])}
+        entries.setdefault(slug, (entry, item.get("url_template"), item.get("homepage") or item.get("edition_url")))
+    seen = {(target["series"].get("slug"), tuple(target["years"])) for target in done}
+    targets = []
+    for slug, year in sorted(stale_series):
+        if slug not in entries or (slug, (year,)) in seen:
+            continue
+        entry, template, homepage = entries[slug]
+        url = fill_year(template, year) if template else homepage
+        if url:
+            targets.append({"series": entry, "url": url, "years": [year]})
+    return targets
+
+
 def dropped_extra(result):
     """Dates the page had that the record leaves out, for its ``extra``.
 
@@ -1781,7 +1875,7 @@ def series_record(target, result, fetched_at):
         topics=list(entry.get("topics") or []),
         extra={"series": entry["slug"], "series_kind": entry.get("kind"), "organiser": entry.get("organiser"),
                "venue": result.get("venue"), "pages_read": result["pages"], "found": result["found"],
-               **dropped_extra(result)},
+               "page_rules": PAGE_RULES, **dropped_extra(result)},
     )
 
 
@@ -1808,7 +1902,7 @@ def edition_record(edition, result, fetched_at):
         homepage=edition.get("homepage"), milestones=result["milestones"], venues=result.get("venues") or None,
         extra={"edition_id": edition["id"], "venue": result.get("venue"), "pages_read": result["pages"],
                "found": result["found"], **({"sites_rule": SITES_RULE} if result.get("venues") else {}),
-               **dropped_extra(result)},
+               "page_rules": PAGE_RULES, **dropped_extra(result)},
     )
 
 
@@ -1838,7 +1932,8 @@ class _Metered:
 
 
 def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_REQUESTS, limit=None, log=print,
-        reference=(), published=None, reference_share=REFERENCE_SHARE, workers=DEFAULT_WORKERS, deadline=None):
+        reference=(), published=None, reference_share=REFERENCE_SHARE, workers=DEFAULT_WORKERS, deadline=None,
+        stale=None):
     """Fetch every target and build the raw records.
 
     Sites are read by ``workers`` threads at once. The client keeps one
@@ -1884,6 +1979,10 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
         ``time.monotonic()`` value after which no new request starts. Sites
         already being read finish, and their records are kept, so a run that
         runs out of time stops cleanly instead of being killed.
+    stale
+        Output of :func:`stale_records`: held editions read under older
+        page rules. They are read again after the other series and gaps,
+        so they use what the run has left.
 
     Returns
     -------
@@ -1913,6 +2012,20 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
             return True
 
     gaps = list(select_editions(editions, today))
+    stale = stale or {"series": set(), "editions": set()}
+    chosen = {edition.get("id") for edition, _ in gaps}
+    again_gaps = [(edition, ["page_rules"]) for edition in editions
+                  if edition.get("id") in stale["editions"] and edition.get("id") not in chosen
+                  and str(edition.get("homepage") or "").startswith(("http://", "https://"))
+                  and not is_submission_host(edition["homepage"])]
+    again_gaps.sort(key=lambda pair: (pair[0].get("start") or "9999", pair[0].get("id") or ""))
+    if again_gaps:
+        # Moves every day, so a capped run still reaches every one within a
+        # few runs. One read stamps a record with the new rules, which takes
+        # it out of this list.
+        shift = today.toordinal() % len(again_gaps)
+        again_gaps = again_gaps[shift:] + again_gaps[:shift]
+    gaps += again_gaps
     # Requests kept back for the gap filling, when there is any to do.
     reserve = int(max_requests * (1 - reference_share)) if gaps else 0
 
@@ -1931,6 +2044,7 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
         shift = today.toordinal() % len(wanted)
         wanted = wanted[shift:] + wanted[:shift]
     targets = series_targets(series, today) + wanted
+    targets += reread_targets(series, reference, stale["series"], targets)
     if limit is not None:
         targets = targets[:limit]
         gaps = gaps[:max(0, limit - len(targets))]
@@ -2121,8 +2235,11 @@ def main(argv=None):
     # The well-known series are compared with every published edition, also
     # when the gap filling is switched off.
     started = time.monotonic()
+    stale = stale_records(OUT_DIR, today)
+    print(f"read under older page rules: {len(stale['series'])} series editions, {len(stale['editions'])} editions")
     records, visits = run(client, today, editions, series, fetched_at, args.max_requests, args.limit,
-                          reference=reference, published=published, workers=args.workers, deadline=deadline)
+                          reference=reference, published=published, workers=args.workers, deadline=deadline,
+                          stale=stale)
     target = OUT_DIR / f"{today.isoformat()}.jsonl"
     written = keep_earlier_records(records, target)
     write_jsonl(written, target)

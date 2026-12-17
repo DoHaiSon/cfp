@@ -42,6 +42,19 @@ within 6 days.
    is assumed. The list and the per-field report are described in
    `docs/COVERAGE.md`.
 
+4. **Editions read under older page rules.** Every record carries
+   `extra.page_rules`, the version of the rules that read its page
+   (`PAGE_RULES` in `official_pages.py`). Raise that number whenever the
+   rules that read dates, places or deadlines change. A held edition of this
+   year or later whose newest record has an older version, or none, is then
+   read once more on the next run: a series edition from its series page for
+   that year alone (so a page that also names next year's edition still
+   gives the held one), a gap filling edition from its homepage. These come
+   after the other targets and use what the run has left. One read stamps
+   the record with the new version, so later runs skip it. ICCAIS 2026 was
+   held before the rules read "Nov.22-25, 2026 @ KitaKyushu, Japan", and
+   nothing else would have read it again.
+
 For each site the homepage is read; when it shows no important dates, at most
 two links of the same host whose text or address says "important dates",
 "dates", "deadlines", "call for papers", "CFP" or "submission" are read too.
@@ -176,7 +189,7 @@ site.
 | `venues` | sites of an edition held in several places, `{location, role, when}`, only when the page lists two or more |
 | `country` | `Vietnam` for series records only |
 | `topics` | series topic labels (Vietnam records) |
-| `extra` | `edition_id` or `series`, `series_kind`, `organiser`, `venue`, `pages_read`, `found` |
+| `extra` | `edition_id` or `series`, `series_kind`, `organiser`, `venue`, `pages_read`, `found`, `page_rules` |
 
 ## Vietnam series
 
