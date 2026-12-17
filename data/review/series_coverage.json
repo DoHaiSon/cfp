@@ -31,8 +31,8 @@
    "total": 8
   },
   {
-   "between": 5,
-   "covered": 6,
+   "between": 4,
+   "covered": 7,
    "field": "nlp-speech",
    "label": "NLP and speech",
    "missing": 2,
@@ -2256,7 +2256,8 @@
    "address": "https://www.conll.org/{year}",
    "editions": [
     "conll-2025",
-    "conll-2026"
+    "conll-2026",
+    "conll-2027"
    ],
    "field": "nlp-speech",
    "kind": "conference",
@@ -2264,8 +2265,10 @@
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "conll-2027"
+   ]
   },
   {
    "acronym": "INTERSPEECH",
