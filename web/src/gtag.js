@@ -4,11 +4,11 @@
  * async script, so it never slows the first view. When the script is blocked
  * or fails, nothing else on the page changes.
  *
- * The tag stays off while ``GTAG_ID`` is empty.
+ * The site shares File Drop's Google tag. An empty ``GTAG_ID`` turns it off.
  */
 
-/** Google Analytics measurement ID, such as ``G-XXXXXXXXXX``. Empty: no tag. */
-export const GTAG_ID = "";
+/** Google Analytics measurement ID, shared with File Drop. Empty: no tag. */
+export const GTAG_ID = "G-F4TYWWTYBS";
 
 /** Host of the live site. Previews, local runs and tests send nothing. */
 export const LIVE_HOST = "dohaison.github.io";

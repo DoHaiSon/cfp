@@ -22,7 +22,7 @@ test("the share picture, robots.txt and sitemap.xml are served", async ({ reques
   expect((await (await request.get("sitemap.xml")).text())).toContain("<loc>https://dohaison.github.io/cfp/</loc>");
 });
 
-test("no Google tag loads while its ID is empty, and a blocked tag changes nothing", async ({ page }) => {
+test("no Google tag loads outside the live site, and a blocked tag changes nothing", async ({ page }) => {
   const tagRequests = [];
   await page.route("**/googletagmanager.com/**", (route) => {
     tagRequests.push(route.request().url());
