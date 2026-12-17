@@ -12,6 +12,7 @@ import { isSafeSeriesId } from "./series_ics.js";
 import { countryName, t, typeLabels } from "./i18n.js";
 import { familyOf, groupRanks, runsText } from "./rank_groups.js";
 import { extraLabel, isWorkshop, milestoneType, milestonesOf, shortName, sourceName, statusOf, valueOf } from "./model.js";
+import { localDay } from "./events.js";
 import { countdown, formatLocal, formatOriginal, formatRange, formatDay } from "./timefmt.js";
 
 /**
@@ -445,7 +446,8 @@ export function createDetail(panel, context) {
       facts.append(cell);
     };
     fact(t("detail.kind"), isWorkshop(edition) ? t("kind.workshop") : t("kind.conference"));
-    fact(t("detail.dates"), formatRange(edition.start, edition.end) || t("detail.no_info"));
+    const range = formatRange(edition.start, edition.end);
+    fact(t("detail.dates"), range && edition.start ? goButton(edition.start, range, "fact-go") : range || t("detail.no_info"));
     const country = countryKey(edition);
     const place = [edition.city, country === "unknown" ? null : countryName(country)].filter(Boolean).join(", ");
     const status = statusOf(edition.country);
@@ -480,6 +482,33 @@ export function createDetail(panel, context) {
     return element;
   }
 
+  /**
+   * A button that shows a day in the calendar.
+   *
+   * Parameters
+   * ----------
+   * day
+   *     Day as ``YYYY-MM-DD``, or a time stamp whose date is used.
+   * text
+   *     Text of the button, or empty to fill it later.
+   * className
+   *     Class of the button.
+   *
+   * Returns
+   * -------
+   * The button.
+   */
+  function goButton(day, text, className) {
+    const target = String(day).slice(0, 10);
+    const button = make("button", className, text);
+    button.type = "button";
+    button.title = t("detail.show_in_calendar", { day: formatDay(target) });
+    button.addEventListener("click", () => {
+      if (context.onGoToDate) context.onGoToDate(target);
+    });
+    return button;
+  }
+
   function milestoneRow(milestone, labels) {
     const type = milestoneType(milestone.type);
     const row = make("li", "ms");
@@ -490,7 +519,11 @@ export function createDetail(panel, context) {
     head.append(make("span", "", extraLabel(milestone.label, labels[type]) ? `${labels[type]}: ${milestone.label}` : labels[type]));
     if (status !== "confirmed") head.append(make("span", "tag", t(`status.${status}`)));
     if (milestone.extended_count > 0) head.append(make("span", "tag", t("detail.extended", { count: milestone.extended_count })));
-    row.append(head);
+    // The date part opens that day in the calendar, the links stay apart.
+    const day = milestone.at && status !== "tbd" ? localDay(milestone.at) : "";
+    const main = day ? goButton(day, "", "ms-go") : make("div", "ms-go");
+    main.append(head);
+    row.append(main);
     if (milestone.at && status !== "tbd") {
       const original = formatOriginal(milestone.at);
       const local = formatLocal(milestone.at);
@@ -499,15 +532,22 @@ export function createDetail(panel, context) {
         time.append(document.createTextNode(" "));
         time.append(make("span", "ms-local", t("detail.local_time", { time: local })));
       }
-      row.append(time);
+      main.append(time);
       const left = countdown(milestone.at, new Date());
       if (left) {
         const text = left.days > 0 ? t("detail.countdown", left) : t("detail.countdown_hours", left);
-        row.append(make("div", "countdown", text));
+        main.append(make("div", "countdown", text));
       }
     }
     const meta = make("div", "ms-meta");
-    if (milestone.time_assumed) meta.append(make("span", "", t("detail.time_assumed")));
+    if (milestone.time_assumed) {
+      // Only a mark on the time, its meaning in its label.
+      const mark = make("span", "ms-assumed", "≈");
+      mark.title = t("detail.time_assumed");
+      mark.setAttribute("aria-label", t("detail.time_assumed"));
+      mark.setAttribute("role", "img");
+      head.append(mark);
+    }
     for (const source of milestone.sources || []) {
       const name = sourceLabel(source);
       if (name) meta.append(link(source.url, t("detail.source", { name })));
@@ -587,7 +627,6 @@ export function createDetail(panel, context) {
     }
     choice("ics", null, download);
     element.append(list);
-    element.append(make("p", "note", t(feed ? "detail.add_hint" : "detail.add_hint_file", { count: items.length })));
     return element;
   }
 
@@ -618,7 +657,6 @@ export function createDetail(panel, context) {
       return element;
     }
     const grid = make("ul", "rank-grid");
-    let fuzzy = false;
     // One block per family: the newest rank large, the other years below.
     for (const { family, latest, runs } of groupRanks(listed)) {
       const { source, rank, match } = latest;
@@ -634,24 +672,19 @@ export function createDetail(panel, context) {
       let note = "";
       if (match && match !== "none" && match !== "ambiguous" && match !== "exact_acronym") {
         note = t(`detail.rank_match.${match}`);
-        if (match === "fuzzy_title") {
-          fuzzy = true;
-          value.append(make("span", "rank-approx", "≈"));
-        }
+        if (match === "fuzzy_title") value.append(make("span", "rank-approx", "≈"));
       }
       if (note) tile.title = note;
       let spoken = t("detail.rank_aria", { family, rank: shown, table: label }) + (note ? `, ${note}` : "");
       if (runs.length) {
         const text = runsText(runs);
         tile.append(make("span", "rank-history", text));
-        if (runs.some((run) => run.fuzzy)) fuzzy = true;
         spoken += `. ${t("detail.rank_earlier", { history: text })}`;
       }
       tile.setAttribute("aria-label", spoken);
       grid.append(tile);
     }
     element.append(grid);
-    if (fuzzy) element.append(make("p", "note", `≈ ${t("detail.rank_match.fuzzy_title")}`));
     return element;
   }
 
