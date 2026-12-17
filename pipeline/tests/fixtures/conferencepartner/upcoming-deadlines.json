@@ -1,0 +1,339 @@
+{
+ "title": "Upcoming submission deadlines",
+ "note": "Every conference whose submission deadline has not passed, soonest first.",
+ "source": "https://www.myhuiban.com/api/conferences",
+ "generated_at": "2026-12-16T16:17:01+00:00",
+ "attribution": "Conference Partner (myhuiban.com). CCF / CORE / QUALIS values are reproduced as published; cite those bodies for them. cp_index is computed by Conference Partner - cite https://www.myhuiban.com/ranking and the algorithm version on the row, and keep the score with its rank or confidence.",
+ "count": 18,
+ "conferences": [
+  {
+   "id": 4152,
+   "short_name": "ICISN",
+   "full_name": "International Conference on Intelligent Systems and Networks",
+   "submission_date": "2026-12-25",
+   "notification_date": "2027-02-07",
+   "conference_date": "2027-03-20",
+   "location": "Hai Phong, Vietnam",
+   "ccf_rank": "",
+   "core_rank": "",
+   "qualis_rank": "",
+   "fields": [
+    "ai"
+   ],
+   "is_extended": false,
+   "updated_at": "2026-09-29",
+   "detail_page": "https://www.myhuiban.com/conference/4152"
+  },
+  {
+   "id": 4180,
+   "short_name": "ICAIE'",
+   "full_name": "International Conference on Artificial Intelligence and Education",
+   "submission_date": "2026-12-25",
+   "notification_date": "2027-01-25",
+   "conference_date": "2027-05-28",
+   "location": "Bangkok, Thailand",
+   "ccf_rank": "",
+   "core_rank": "",
+   "qualis_rank": "",
+   "fields": [
+    "ai",
+    "education"
+   ],
+   "is_extended": false,
+   "updated_at": "2026-09-21",
+   "detail_page": "https://www.myhuiban.com/conference/4180"
+  },
+  {
+   "id": 4486,
+   "short_name": "CSML",
+   "full_name": "International Conference on Computer Science and Machine Learning",
+   "submission_date": "2026-12-19",
+   "notification_date": "2027-01-12",
+   "conference_date": "2027-01-23",
+   "location": "Zurich, Switzerland",
+   "ccf_rank": "",
+   "core_rank": "",
+   "qualis_rank": "",
+   "fields": [
+    "ai"
+   ],
+   "is_extended": true,
+   "updated_at": "2026-12-15",
+   "detail_page": "https://www.myhuiban.com/conference/4486"
+  },
+  {
+   "id": 3879,
+   "short_name": "DNLP",
+   "full_name": "International Conference on Data Mining and NLP",
+   "submission_date": "2026-12-19",
+   "notification_date": "2027-01-12",
+   "conference_date": "2027-01-23",
+   "location": "Zurich, Switzerland",
+   "ccf_rank": "",
+   "core_rank": "",
+   "qualis_rank": "",
+   "fields": [
+    "nlp",
+    "data"
+   ],
+   "is_extended": true,
+   "updated_at": "2026-12-14",
+   "detail_page": "https://www.myhuiban.com/conference/3879"
+  },
+  {
+   "id": 278,
+   "short_name": "ICME",
+   "full_name": "IEEE International Conference on Multimedia & Expo",
+   "submission_date": "2026-12-30",
+   "notification_date": "2027-03-24",
+   "conference_date": "2027-07-13",
+   "location": "Xiamen, China",
+   "ccf_rank": "B",
+   "core_rank": "A",
+   "qualis_rank": "A1",
+   "fields": [
+    "graphics"
+   ],
+   "is_extended": false,
+   "updated_at": "2026-11-05",
+   "detail_page": "https://www.myhuiban.com/conference/278"
+  },
+  {
+   "id": 411,
+   "short_name": "ACL",
+   "full_name": "Annual Meeting of the Association for Computational Linguistics",
+   "submission_date": "2027-01-04",
+   "notification_date": null,
+   "conference_date": "2027-08-17",
+   "location": "Japan",
+   "ccf_rank": "A",
+   "core_rank": "A*",
+   "qualis_rank": "A1",
+   "fields": [
+    "nlp"
+   ],
+   "is_extended": false,
+   "updated_at": "2026-10-09",
+   "detail_page": "https://www.myhuiban.com/conference/411"
+  },
+  {
+   "id": 405,
+   "short_name": "IJCAI",
+   "full_name": "International Joint Conference on Artificial Intelligence",
+   "submission_date": "2027-01-04",
+   "notification_date": "2027-04-21",
+   "conference_date": "2027-08-07",
+   "location": "Kyoto, Japan",
+   "ccf_rank": "B",
+   "core_rank": "A*",
+   "qualis_rank": "A1",
+   "fields": [
+    "ai"
+   ],
+   "is_extended": false,
+   "updated_at": "2026-10-12",
+   "detail_page": "https://www.myhuiban.com/conference/405"
+  },
+  {
+   "id": 918,
+   "short_name": "EAI Mobiquitous",
+   "full_name": "EAI International Conference on Mobile and Ubiquitous Systems: Computing, Networking and Services",
+   "submission_date": "2027-01-05",
+   "notification_date": "2027-02-20",
+   "conference_date": "2027-06-25",
+   "location": "New York City, New York, USA",
+   "ccf_rank": "C",
+   "core_rank": "C",
+   "qualis_rank": "B1",
+   "fields": [
+    "network",
+    "hci"
+   ],
+   "is_extended": false,
+   "updated_at": "2026-11-22",
+   "detail_page": "https://www.myhuiban.com/conference/918"
+  },
+  {
+   "id": 5390,
+   "short_name": "BNNIO",
+   "full_name": "International Symposium on Biological Neural Networks and Intelligent Optimization",
+   "submission_date": "2026-12-18",
+   "notification_date": null,
+   "conference_date": "2027-02-26",
+   "location": "Sanya, China",
+   "ccf_rank": "",
+   "core_rank": "",
+   "qualis_rank": "",
+   "fields": [
+    "ai"
+   ],
+   "is_extended": false,
+   "updated_at": "2026-08-04",
+   "detail_page": "https://www.myhuiban.com/conference/5390"
+  },
+  {
+   "id": 3887,
+   "short_name": "MLIOB",
+   "full_name": "International Conference on Machine Learning, IOT and Blockchain",
+   "submission_date": "2026-12-19",
+   "notification_date": "2027-01-12",
+   "conference_date": "2027-01-23",
+   "location": "Zurich, Switzerland",
+   "ccf_rank": "",
+   "core_rank": "",
+   "qualis_rank": "",
+   "fields": [
+    "ai",
+    "network",
+    "security"
+   ],
+   "is_extended": true,
+   "updated_at": "2026-12-14",
+   "detail_page": "https://www.myhuiban.com/conference/3887"
+  },
+  {
+   "id": 6011,
+   "short_name": "QSys",
+   "full_name": "IEEE International Conference on Quantum Computing and Communication Systems",
+   "submission_date": "2026-12-20",
+   "notification_date": "2027-02-08",
+   "conference_date": "2027-05-24",
+   "location": "Dallas–Fort Worth, Texas, USA",
+   "ccf_rank": "",
+   "core_rank": "",
+   "qualis_rank": "",
+   "fields": [
+    "network",
+    "systems"
+   ],
+   "is_extended": false,
+   "updated_at": "2026-11-30",
+   "detail_page": "https://www.myhuiban.com/conference/6011"
+  },
+  {
+   "id": 2614,
+   "short_name": "MSME",
+   "full_name": "International Conference on Materials Science and Manufacturing Engineering",
+   "submission_date": "2026-12-20",
+   "notification_date": "2027-01-20",
+   "conference_date": "2027-04-22",
+   "location": "Tianjin, China",
+   "ccf_rank": "",
+   "core_rank": "",
+   "qualis_rank": "",
+   "fields": [
+    "materials"
+   ],
+   "is_extended": false,
+   "updated_at": "2026-07-29",
+   "detail_page": "https://www.myhuiban.com/conference/2614"
+  },
+  {
+   "id": 5066,
+   "short_name": "ICoSR",
+   "full_name": "International Conference on Service Robotics",
+   "submission_date": "2026-12-16",
+   "notification_date": "2027-02-27",
+   "conference_date": "2027-06-25",
+   "location": "China",
+   "ccf_rank": "",
+   "core_rank": "",
+   "qualis_rank": "",
+   "fields": [
+    "robotics"
+   ],
+   "is_extended": false,
+   "updated_at": "2026-11-27",
+   "detail_page": "https://www.myhuiban.com/conference/5066"
+  },
+  {
+   "id": 4733,
+   "short_name": "ISPSD",
+   "full_name": "IEEE International Symposium on Power Semiconductor Devices and ICs",
+   "submission_date": "2026-12-16",
+   "notification_date": "2027-01-29",
+   "conference_date": "2027-06-13",
+   "location": "Taipei, Taiwan",
+   "ccf_rank": "",
+   "core_rank": "",
+   "qualis_rank": "",
+   "fields": [
+    "ee"
+   ],
+   "is_extended": false,
+   "updated_at": "2026-10-21",
+   "detail_page": "https://www.myhuiban.com/conference/4733"
+  },
+  {
+   "id": 5440,
+   "short_name": "AETCSE",
+   "full_name": "International Conference on Advanced Electronic Technology, Computers and Software Engineering",
+   "submission_date": "2026-12-18",
+   "notification_date": "2027-01-20",
+   "conference_date": "2027-03-19",
+   "location": "Nanjing, China",
+   "ccf_rank": "",
+   "core_rank": "",
+   "qualis_rank": "",
+   "fields": [
+    "se"
+   ],
+   "is_extended": false,
+   "updated_at": "2026-08-04",
+   "detail_page": "https://www.myhuiban.com/conference/5440"
+  },
+  {
+   "id": 5163,
+   "short_name": "ISEAIC",
+   "full_name": "International Symposium on Evolutionary Algorithm and Intelligent Control",
+   "submission_date": "2026-12-18",
+   "notification_date": "2027-01-22",
+   "conference_date": "2027-02-26",
+   "location": "Sanya, China",
+   "ccf_rank": "",
+   "core_rank": "",
+   "qualis_rank": "",
+   "fields": [
+    "theory",
+    "robotics"
+   ],
+   "is_extended": false,
+   "updated_at": "2026-07-30",
+   "detail_page": "https://www.myhuiban.com/conference/5163"
+  },
+  {
+   "id": 5883,
+   "short_name": "OLA",
+   "full_name": "International Conference on Optimization and Learning",
+   "submission_date": "2026-12-18",
+   "notification_date": "2027-01-23",
+   "conference_date": "2027-05-05",
+   "location": "Krakow, Poland",
+   "ccf_rank": "",
+   "core_rank": "",
+   "qualis_rank": "",
+   "fields": [],
+   "is_extended": false,
+   "updated_at": "2026-09-08",
+   "detail_page": "https://www.myhuiban.com/conference/5883"
+  },
+  {
+   "id": 5980,
+   "short_name": "AFMAML",
+   "full_name": "International Conference on Advances in Foundation Models and Applied Machine Learning",
+   "submission_date": "2026-12-20",
+   "notification_date": "2027-01-20",
+   "conference_date": "2027-03-26",
+   "location": "Guangzhou, China",
+   "ccf_rank": "",
+   "core_rank": "",
+   "qualis_rank": "",
+   "fields": [
+    "ai"
+   ],
+   "is_extended": false,
+   "updated_at": "2026-11-12",
+   "detail_page": "https://www.myhuiban.com/conference/5980"
+  }
+ ]
+}

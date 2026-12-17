@@ -28,6 +28,9 @@ aideadlines:
 secdeadlines:
   label: Security and Privacy Deadlines
   official: false
+conferencepartner:
+  label: Conference Partner (myhuiban.com)
+  official: false
 ieeecalendar:
   label: IEEE Conference Calendar (klb2)
   official: false

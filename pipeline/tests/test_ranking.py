@@ -273,3 +273,11 @@ def test_event_type_counts_only_when_acronyms_differ():
     assert title_check(normalize_acronym("IEEE/ACM CGO"), congress, symposium)["ok"]
     check = title_check(normalize_acronym("ICGO"), congress, symposium)
     assert not check["ok"] and "kinds of event" in check["reason"]
+
+
+def test_table_index_follows_a_changed_table():
+    table = [row("International Conference on Software Engineering", "ICSE", "A*")]
+    assert match_series("ICSE", "International Conference on Software Engineering", table)["rank"] == "A*"
+    table.append(row("International Symposium on Software Testing and Analysis", "ISSTA", "A"))
+    assert match_series("ISSTA", "International Symposium on Software Testing and Analysis", table)["rank"] == "A"
+    assert match_series("", "International Symposium on Software Testing and Analysis", table)["rank"] == "A"

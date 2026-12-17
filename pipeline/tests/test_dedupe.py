@@ -333,3 +333,72 @@ def test_event_types():
     assert dedupe.event_types("International Congress on Information, Technology and Applications") == {"congress"}
     assert dedupe.event_types("Workshop on X at the Y Conference (was Symposium on X)") == {"workshop", "conference"}
     assert dedupe.event_types("Eurosys") == set()
+
+
+def _cp(source_id, acronym, name, start, location):
+    return candidate(source="conferencepartner", official=False, source_id=source_id, acronym=acronym, year=2027,
+                     name=name, start=start, location=location,
+                     source_url=f"https://www.myhuiban.com/conference/{source_id}")
+
+
+def test_same_name_and_city_without_a_site_is_one_edition():
+    listed = candidate(source="ccfddl", official=False, source_id="csfw27", acronym="CSFW", year=2027,
+                       name="IEEE Computer Security Foundations Symposium", location="Tokyo, Japan")
+    aggregated = _cp("297-2027", "CSF", "IEEE Computer Security Foundations Symposium", "2027-07-26",
+                     "Tokyo, Japan")
+    clusters, possible = dedupe.merge_across_sources(dedupe.merge_within_source([listed, aggregated]))
+    assert len(clusters) == 1 and possible == []
+
+
+def test_lookalike_names_in_other_cities_are_not_reported():
+    icra = candidate(source="ccfddl", official=False, source_id="icra27", acronym="ICRA", year=2027,
+                     name="IEEE International Conference on Robotics and Automation", start="2027-05-24",
+                     location="Seoul, South Korea")
+    icras = _cp("2277-2027", "ICRAS", "International Conference on Robotics and Automation Sciences",
+                "2027-06-04", "Nagoya, Japan")
+    clusters, possible = dedupe.merge_across_sources(dedupe.merge_within_source([icra, icras]))
+    assert len(clusters) == 2 and possible == []
+
+
+def test_same_acronym_other_name_city_and_date_is_not_reported():
+    european = candidate(source="ccfddl", official=False, source_id="ecai27", acronym="ECAI", year=2027,
+                         name="European Conference on Artificial Intelligence", start="2027-10-04",
+                         location="Athens, Greece")
+    electronics = _cp("1185-2027", "ECAI",
+                      "International Conference on Electronics, Computers and Artificial Intelligence",
+                      "2027-07-08", "Ploiesti, Romania")
+    clusters, possible = dedupe.merge_across_sources(dedupe.merge_within_source([european, electronics]))
+    assert len(clusters) == 2 and possible == []
+
+
+def test_same_acronym_close_dates_is_still_reported():
+    first = _cp("4385-2027", "AAME", "International Conference on Aerospace, Aerodynamics and Mechatronics Engineering",
+                "2027-04-02", "Nanchang, China")
+    second = candidate(source="official", source_id="aame-2027", acronym="AAME", year=2027,
+                       name="2027 the 10th International Conference on Aeronautical, Aerospace and Mechanical "
+                            "Engineering (AAME 2027)", start="2027-03-26", location="Ningbo, Zhejiang, China")
+    clusters, possible = dedupe.merge_across_sources(dedupe.merge_within_source([first, second]))
+    assert len(clusters) == 2 and len(possible) == 1
+
+
+def test_year_and_ordinal_in_a_name_do_not_split_one_edition():
+    official = candidate(source="official", source_id="icispc-2027", acronym="ICISPC", year=2027,
+                         name="2027 11th International Conference on Imaging, Signal Processing and "
+                              "Communications (ICISPC 2027)")
+    aggregated = _cp("2174-2027", "ICISPC", "International Conference on Imaging, Signal Processing and Communication",
+                     "2027-07-10", "Kobe, Japan")
+    clusters, _ = dedupe.merge_across_sources(dedupe.merge_within_source([official, aggregated]))
+    assert len(clusters) == 1
+
+
+def test_a_merged_record_gives_the_place_that_settles_a_pair():
+    official = candidate(source="official", source_id="icse-2027", acronym="ICSE", year=2027,
+                         name="IEEE/ACM International Conference on Software Engineering",
+                         homepage="https://conf.researchr.org/home/icse-2027")
+    listed = candidate(source="ccfddl", official=False, source_id="icse27", acronym="ICSE", year=2027,
+                       name="International Conference on Software Engineering", start="2027-04-25",
+                       location="Dublin, Ireland", homepage="https://conf.researchr.org/home/icse-2027")
+    ase = _cp("168-2027", "ASE", "IEEE/ACM International Conference on Automated Software Engineering",
+              "2027-10-24", "El Paso, Texas, USA")
+    clusters, possible = dedupe.merge_across_sources(dedupe.merge_within_source([official, listed, ase]))
+    assert len(clusters) == 2 and possible == []

@@ -550,7 +550,7 @@ def extract(raw, source_info):
     # repository on github.com: those name no event's site, and taken as one
     # they would give every edition of the list the same site.
     if not homepage and source_url and not host_of(source_url).endswith(
-            ("edas.info", "easychair.org", "wikicfp.com", "openreview.net", "github.com")):
+            ("edas.info", "easychair.org", "wikicfp.com", "openreview.net", "myhuiban.com", "github.com")):
         homepage = source_url
     official = bool(source_info.get("official", False))
     extra = raw.get("extra") if isinstance(raw.get("extra"), dict) else {}
