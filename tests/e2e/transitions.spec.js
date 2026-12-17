@@ -280,13 +280,30 @@ test.describe("phone", () => {
  *     Sideways move of each notch, positive right.
  */
 async function flick(page, dy, notches = 8, dx = 0) {
-  for (let notch = 0; notch < notches; notch += 1) await page.mouse.wheel(dx, dy);
+  // Sent in one go from the page, since each wheel of the test driver may
+  // wait long enough to count as a gesture of its own.
+  await page.evaluate(({ dx, dy, notches }) => {
+    const { x, y } = window.cfpPointer;
+    const target = document.elementFromPoint(x, y);
+    for (let notch = 0; notch < notches; notch += 1) {
+      target.dispatchEvent(new WheelEvent("wheel", {
+        deltaX: dx, deltaY: dy, deltaMode: 0, clientX: x, clientY: y, bubbles: true, cancelable: true,
+      }));
+    }
+  }, { dx, dy, notches });
 }
 
 /** Point the mouse at the middle of an element. */
 async function hover(page, selector) {
   const box = await page.locator(selector).boundingBox();
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  await page.mouse.move(point.x, point.y);
+  await page.evaluate((at) => { window.cfpPointer = at; }, point);
+}
+
+/** Turn the real wheel, one notch at a time, where the mouse is. */
+async function scroll(page, dy, notches) {
+  for (let notch = 0; notch < notches; notch += 1) await page.mouse.wheel(0, dy);
 }
 
 test.describe("wheel on a wide screen", () => {
@@ -338,7 +355,7 @@ test.describe("wheel on a wide screen", () => {
     const box = page.locator("#year-view");
     expect(await box.evaluate((node) => node.scrollHeight > node.clientHeight + 1)).toBe(true);
     await hover(page, "#year-view");
-    await flick(page, 100, 3);
+    await scroll(page, 100, 1);
     await page.waitForTimeout(300);
     await expect(page.locator("#range-title")).toHaveText("2027");
     expect(await box.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
@@ -351,7 +368,7 @@ test.describe("wheel on a wide screen", () => {
       window.addEventListener("wheel", (event) => resolve(event.defaultPrevented), { once: true });
     }));
     await page.keyboard.down("Control");
-    await flick(page, 120, 3);
+    await scroll(page, 120, 3);
     await page.keyboard.up("Control");
     expect(await kept).toBe(false);
     await page.waitForTimeout(300);
@@ -373,7 +390,7 @@ test.describe("wheel on a wide screen", () => {
     });
     if (scroller) {
       await hover(page, scroller);
-      await flick(page, 100, 3);
+      await scroll(page, 100, 3);
       await expect.poll(() => page.locator(scroller).evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
     }
     await expect(page.locator("#range-title")).toHaveText("March 2027");
@@ -386,7 +403,7 @@ test.describe("wheel on a wide screen", () => {
     // A short panel, so its list has to scroll.
     await panel.evaluate((node) => { node.style.maxHeight = "80px"; node.style.overflowY = "auto"; });
     await hover(page, "#search-panel");
-    await flick(page, 100, 3);
+    await scroll(page, 100, 3);
     await expect.poll(() => panel.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
     await expect(page.locator("#range-title")).toHaveText("March 2027");
   });

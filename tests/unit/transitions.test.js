@@ -125,6 +125,16 @@ describe("wheel that turns pages", () => {
     expect(pager.feed({ dy: 100, time: 1200 + WHEEL.quiet + 1 })).toBe("next");
   });
 
+  it("turns nothing while the slide runs, even after a pause", () => {
+    const pager = createWheelPager();
+    expect(pager.feed({ dy: 100, time: 0 })).toBe("next");
+    expect(pager.feed({ dy: 100, time: WHEEL.quiet + 10 })).toBe(null);
+    expect(pager.feed({ dy: 100, time: 2 * WHEEL.quiet + 20 })).toBe(null);
+    // Notches far apart are separate gestures, one page each.
+    expect(pager.feed({ dy: 100, time: 2000 })).toBe("next");
+    expect(pager.feed({ dy: 100, time: 3000 })).toBe("next");
+  });
+
   it("starts over when the move changes direction or axis", () => {
     const pager = createWheelPager();
     expect(pager.feed({ dy: 40, time: 0 })).toBe(null);

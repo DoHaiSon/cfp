@@ -166,6 +166,9 @@ export const WHEEL = {
   threshold: 50,
   /** Pause in milliseconds that ends a gesture. */
   quiet: 150,
+  /** Time in milliseconds after a turn when the wheel turns nothing, the
+      length of the slide and a little more. */
+  lock: 450,
   /** CSS pixels in a line and in a page, for wheels that count those. */
   line: 20,
   page: 600,
@@ -210,7 +213,8 @@ export function wheelDelta(event, options = {}) {
  * Parameters
  * ----------
  * options
- *     Object that overrides ``threshold`` and ``quiet`` of ``WHEEL``.
+ *     Object that overrides ``threshold``, ``quiet`` and ``lock`` of
+ *     ``WHEEL``.
  *
  * Returns
  * -------
@@ -219,10 +223,11 @@ export function wheelDelta(event, options = {}) {
  * gesture, for one spent scrolling something else.
  */
 export function createWheelPager(options = {}) {
-  const { threshold, quiet } = { ...WHEEL, ...options };
+  const { threshold, quiet, lock } = { ...WHEEL, ...options };
   let sum = 0;
   let axis = "";
   let last = -Infinity;
+  let turned = -Infinity;
   let spent = false;
 
   function hold(time) {
@@ -232,7 +237,8 @@ export function createWheelPager(options = {}) {
   }
 
   function feed({ dx = 0, dy = 0, time = 0 } = {}) {
-    if (time - last > quiet) {
+    // A gesture ends once the wheel is still and the slide it started is over.
+    if (time - last > quiet && time - turned > lock) {
       sum = 0;
       axis = "";
       spent = false;
@@ -248,6 +254,7 @@ export function createWheelPager(options = {}) {
     if (Math.abs(sum) < threshold) return null;
     const step = sum > 0 ? "next" : "prev";
     hold(time);
+    turned = time;
     return step;
   }
 
