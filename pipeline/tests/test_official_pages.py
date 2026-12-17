@@ -784,3 +784,45 @@ def test_iccais_series_page_gives_the_2026_edition():
     assert record["location"] == "Kita-Kyushu, Japan"
     assert record["when"] == "Nov. 22-25, 2026"
     assert [item["type"] for item in record["milestones"]][:1] == ["submission"]
+
+
+# Modelled on ds2eldia.jp/iccais2026/ as read on 2026-12-17: the dates and the
+# place follow the title on one line joined by "@", and a "What's NEW" list
+# heads each news line with a date.
+ICCAIS_SITE = '''<html><head><title>The 15th International Conference on Control, Automation and Information
+Sciences</title></head><body>
+<h1>The 15th International Conference on Control, Automation and Information Sciences (ICCAIS 2026)</h1>
+<p>Nov.22-25, 2026 @ KitaKyushu, Japan</p>
+<h2>What's NEW</h2>
+<p>Sep. 29, 2026 : Dates of notification, final manuscript due, etc. have been updated.</p>
+<h2>Important Dates</h2>
+<ul><li>Aug. 19, 2026 : Call for Papers, Submission, and Plenary/Invited talk details have been updated.</li>
+<li>July 22, 2026 : Call for Papers, Submission, Registration, and Sponsors have been updated.</li>
+<li>Nov.22-25, 2026 : ICCAIS 2026, Kita-Kyushu, Japan.</li></ul>
+</body></html>'''
+
+
+def test_dates_and_place_after_the_title_joined_by_at(countries):
+    result = official.extract_page(ICCAIS_SITE, "ICCAIS", 2026, ICCAIS_REFERENCE[0]["name"], countries)
+    assert result["when"] == "Nov.22-25, 2026"
+    assert result["location"] == "KitaKyushu, Japan"
+    # The news lines say when the page changed: none is a deadline.
+    assert result["milestones"] == []
+
+
+@pytest.mark.parametrize("label, expected", [
+    ("Call for Papers, Submission, and Plenary/Invited talk details have been updated", None),
+    ("Call for Papers, Submission, Registration, and Sponsors have been updated", None),
+    ("Important Dates has been updated.", None),
+    ("Committee and some other typos have been upldated", None),
+    ("Submission deadline has been extended", "submission"),
+    ("Paper submission deadline", "submission"),
+])
+def test_news_lines_are_no_deadlines(label, expected):
+    assert official.milestone_type(label) == expected
+
+
+def test_month_abbreviation_without_a_space():
+    assert official._when_candidate("Nov.22-25, 2026 @ KitaKyushu, Japan", 2026) == "Nov.22-25, 2026"
+    assert official.DATE_RE.search("Oct.31st, 2026: final manuscript due")
+    assert official._when_candidate("No.22-25, 2026", 2026) is None

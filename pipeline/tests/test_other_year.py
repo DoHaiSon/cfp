@@ -157,3 +157,15 @@ def test_build_attaches_no_page_of_another_year(tmp_path):
     assert edition["homepage"] is None
     assert [source["source"] for source in edition["sources"]] == ["edas"]
     assert [item["at"][:10] for item in edition["milestones"]] == ["2027-04-15"]
+
+
+def test_stored_news_lines_never_become_deadlines():
+    # Records stored before the adapter knew news lines keep them: the
+    # normalizer leaves them out too.
+    found = candidate(source="official", source_id="iccais-2026", acronym="ICCAIS", year=2026,
+                      source_url="https://iccais.info/2026",
+                      milestones=[{"type": "submission", "track": "main", "at": "Aug. 19, 2026",
+                                   "label": "Call for Papers, Submission, and Plenary/Invited talk details have been updated"},
+                                  {"type": "submission", "track": "main", "at": "Sep. 15, 2026",
+                                   "label": "Full Paper Submission Due"}])
+    assert [item["at"][:10] for item in found["milestones"]] == ["2026-09-15"]

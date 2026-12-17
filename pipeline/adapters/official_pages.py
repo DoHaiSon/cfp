@@ -67,7 +67,7 @@ from pipeline.adapters import milestone_order
 from pipeline.adapters.http import PoliteClient, milestone, now_iso, raw_record, write_atomic, write_jsonl
 from pipeline.normalize import dates as date_parser
 from pipeline.normalize.country import build_country_index
-from pipeline.normalize.text import fold, host_of, names_other_year, url_years
+from pipeline.normalize.text import fold, host_of, is_news_line, names_other_year, url_years
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = "official"
@@ -103,10 +103,13 @@ MONTH = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|a
 ORD = r"(?:st|nd|rd|th)?"
 YEAR = r"(?:19|20)\d\d"
 DAY = r"\d{1,2}" + ORD
+# Between a month and its day: a space, or nothing after an abbreviation's
+# dot ("Nov.22-25, 2026", "Oct.31st, 2026").
+MSP = r"(?:\s+|(?<=\.))"
 # One calendar date as pages write it, always with a year. A date without a
 # year is ignored on purpose: it cannot be placed safely.
 DATE_TEXT = (
-    rf"(?:{MONTH}\s+{DAY},?\s+{YEAR}"
+    rf"(?:{MONTH}{MSP}{DAY},?\s+{YEAR}"
     rf"|{DAY}\s+(?:of\s+)?{MONTH},?\s+{YEAR}"
     rf"|{YEAR}-\d{{1,2}}-\d{{1,2}}"
     rf"|\d{{1,2}}([/.-])\d{{1,2}}\1{YEAR}"
@@ -118,9 +121,9 @@ DASH = r"\s*[-–—~]\s*|\s+to\s+|\s+đến\s+"
 # "June 30 - July 2, 2027", "2027, April 13-15", "13-15/04/2027",
 # "ngày 7 - 8 tháng 11 năm 2026".
 WHEN_TEXT = (
-    rf"(?:{MONTH}\s+{DAY}(?:{DASH})(?:{MONTH}\s+)?{DAY},?\s+{YEAR}"
+    rf"(?:{MONTH}{MSP}{DAY}(?:{DASH})(?:{MONTH}{MSP})?{DAY},?\s+{YEAR}"
     rf"|{DAY}(?:\s+{MONTH})?(?:{DASH}){DAY}\s+{MONTH},?\s+{YEAR}"
-    rf"|{YEAR},?\s+{MONTH}\s+{DAY}(?:{DASH})(?:{MONTH}\s+)?{DAY}"
+    rf"|{YEAR},?\s+{MONTH}{MSP}{DAY}(?:{DASH})(?:{MONTH}{MSP})?{DAY}"
     rf"|\d{{1,2}}(?:{DASH})\d{{1,2}}[/.]\d{{1,2}}[/.]{YEAR}"
     rf"|\d{{1,2}}[/.]\d{{1,2}}(?:{DASH})\d{{1,2}}[/.]\d{{1,2}}[/.]{YEAR}"
     rf"|(?:ngày\s+)?\d{{1,2}}(?:{DASH})\d{{1,2}}\s+tháng\s+\d{{1,2}}\s*(?:,|năm)\s*{YEAR})"
@@ -455,7 +458,7 @@ def milestone_type(label):
     text = " " + re.sub(r"\s+", " ", (label or "").lower().replace("_", " ")) + " "
     if not re.search(r"[^\W\d_]", text):
         return None
-    if any(word in text for word in EXCLUDE_WORDS):
+    if any(word in text for word in EXCLUDE_WORDS) or is_news_line(text):
         return None
     for name, words in TYPE_WORDS:
         if any(word in text for word in words):
@@ -1042,9 +1045,10 @@ def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
         for following in lines[index + 1:index + 4]:
             text = following["text"]
             when = _when_candidate(text, year)
-            rest = text.replace(when, " ") if when else text
+            rest = text.replace(when, " ").strip(" @|:;,–—-·•") if when else text
             # Inline elements can put the dates and the place on one line:
-            # "July 16–17, 2027 Da Nang, Vietnam".
+            # "July 16–17, 2027 Da Nang, Vietnam", "Nov.22-25, 2026 @
+            # KitaKyushu, Japan".
             if when and (len(when) >= 0.6 * len(text.strip(BULLETS + " .")) or is_place(rest, countries)):
                 when_near.append(when)
             if place_near is None:

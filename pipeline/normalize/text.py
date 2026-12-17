@@ -575,3 +575,15 @@ def names_other_year(url, year, acronym=None):
         return False
     years = url_years(url, acronym, near=year)
     return bool(years) and int(year) not in years
+
+
+# A news line that a date heads ("Aug. 19, 2026 : Call for Papers and
+# Submission have been updated") tells when a page changed, never a deadline.
+# "has been extended" is no news line: it is the deadline moving.
+NEWS_RE = re.compile(r"\b(?:has|have)\s+been\s+(?:up\w*dated|posted|announced|added|uploaded|released|published"
+                     r"|revised|joined|launched)\b|\bhas\s+joined\b", re.I)
+
+
+def is_news_line(label):
+    """Whether a dated label is a news line, not a deadline."""
+    return bool(NEWS_RE.search(label or ""))

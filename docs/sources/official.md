@@ -87,6 +87,13 @@ site.
   as one line, so a date and its label in two cells stay together.
 - Outside such a block, only `Label: date` lines are read, and only when no
   block was found.
+- A news line headed by a date ("Aug. 19, 2026 : Call for Papers and
+  Submission have been updated") says when the page changed and is never a
+  deadline. "has been extended" still is. The normalizer leaves such lines
+  out of stored records too.
+- A month abbreviation may touch its day (`Nov.22-25, 2026`), and the place
+  may follow the dates after `@`, `|` or `:` on the line after the title
+  (`Nov.22-25, 2026 @ KitaKyushu, Japan`).
 - A date is kept only with a recognised label on the same row, or on a
   neighbouring line when its own row has no words. When the block opens with
   a label line ("Full Paper Submission", then "15 December, 2026"), labels
