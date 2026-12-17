@@ -125,6 +125,10 @@ describe("split files and the store", () => {
     expect(new Map(manifest.facets.topics)).toEqual(filters.countValues(editions, filters.topicsOf));
     expect(new Map(manifest.facets.countries)).toEqual(filters.countValues(editions, filters.countryKey));
     for (const rank of rankSources(rankings)) {
+      if (filters.isRatingFamily(rank.family)) {
+        expect(manifest.facets.ranks[rank.id]).toBeUndefined();
+        continue;
+      }
       expect(manifest.facets.ranks[rank.id]).toEqual(filters.rankValues(editions, rank.id, rankings));
     }
   });

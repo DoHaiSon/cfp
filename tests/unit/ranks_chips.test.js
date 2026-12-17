@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { FILTER_CHIPS, activeChips, chipSummary, clearAll, clearChip } from "../../web/src/filter_chips.js";
 import {
-  UNKNOWN, UNRANKED, applyFilters, compareRanks, defaultFilters, rankBucket, rankFamily, rankValues, usesLetterScale,
+  UNKNOWN, UNRANKED, applyFilters, compareRanks, defaultFilters, isRatingFamily, rankBucket, rankFamily, rankValues, tierSources,
+  usesLetterScale,
 } from "../../web/src/filters.js";
 import { dateSummary, daysUntil, jumpTarget, upcomingDeadlines } from "../../web/src/upcoming.js";
 import { localDay } from "../../web/src/events.js";
@@ -33,6 +34,13 @@ describe("rank families", () => {
     expect(usesLetterScale("era")).toBe(true);
     expect(usesLetterScale(null)).toBe(true);
     expect(usesLetterScale("Qualis")).toBe(false);
+  });
+
+  it("keeps field rating tables out of the rank filter", () => {
+    expect(isRatingFamily("MSAR")).toBe(true);
+    expect(isRatingFamily("Qualis")).toBe(false);
+    expect(isRatingFamily(null)).toBe(false);
+    expect(tierSources(rankings.sources).map((source) => source.id)).toEqual(["ICORE2026", "ERA2010", "Qualis2012"]);
   });
 
   it("keeps the ranks of other scales as they are", () => {
