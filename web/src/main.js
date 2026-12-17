@@ -419,25 +419,30 @@ async function start() {
   /** Pages being loaded ahead, as a key, so they are asked for once. */
   let prefetching = "";
   /**
-   * Load ahead, once the browser is idle, what the next motion of the month
-   * view will need: the whole shown year, for the zoom out to the year,
-   * then the months two away, for the next swipe, where they fall in
-   * another year. The year view loads the year beside it only when asked,
-   * as a year is large.
+   * Load ahead, once the browser is idle, what the next motion will need,
+   * so it finds its data and nothing is drawn while it runs. In the month:
+   * the whole shown year, for the zoom out to the year, then the months two
+   * away, for the next swipe, where they fall in another year. In the year:
+   * the years beside it.
    */
   function prefetch() {
-    if (view() === "year") return;
-    const month = String(shown).slice(0, 7);
-    const year = String(yearOf(shown));
-    const months = { months: [addMonths(month, -2), addMonths(month, 2)] };
-    if (store.covers({ year }) && store.covers(months)) return;
-    const key = `${year} ${months.months.join(" ")}`;
+    let need;
+    if (view() === "year") {
+      const year = yearOf(shown);
+      need = [{ year: String(year + 1) }, { year: String(year - 1) }];
+    } else {
+      const month = String(shown).slice(0, 7);
+      need = [{ year: String(yearOf(shown)) }, { months: [addMonths(month, -2), addMonths(month, 2)] }];
+    }
+    if (need.every((part) => store.covers(part))) return;
+    const key = JSON.stringify(need);
     if (key === prefetching) return;
     prefetching = key;
+    const load = (part) => (part.year ? store.loadYear(part.year) : store.loadMonths(part.months));
     const later = window.requestIdleCallback || ((job) => setTimeout(job, 300));
     later(() => {
-      store.loadYear(year)
-        .then(() => store.loadMonths(months.months))
+      // One after the other, as a loaded year may already hold the months.
+      need.reduce((done, part) => done.then(() => load(part)), Promise.resolve())
         .then(() => afterMotion(refresh), (error) => console.warn(error))
         .finally(() => {
           if (prefetching === key) prefetching = "";
