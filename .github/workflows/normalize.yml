@@ -51,7 +51,7 @@ jobs:
   normalize:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 20
     steps:
       # SHA-256 repository: actions/checkout cannot fetch it, so plain git.
       - name: Check out

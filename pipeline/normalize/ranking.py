@@ -4,7 +4,7 @@ import csv
 import re
 from pathlib import Path
 
-from rapidfuzz import fuzz
+from rapidfuzz import fuzz, process
 
 from .dedupe import event_types, generic_title, same_acronym, same_title, spells_acronym, title_agreement
 from .text import fold, normalize_acronym, slugify
@@ -301,6 +301,41 @@ def _candidate(row, score, check=None):
     return found
 
 
+_TABLE_INDEX = {}
+
+
+def table_index(rows):
+    """Rows of one table by acronym, and their folded titles, built once.
+
+    :func:`rank_series` asks each table for every series, often several
+    times; scanning and folding the whole table each time made the ranking
+    join most of the normalize run.
+
+    Parameters
+    ----------
+    rows
+        Rows of one ranking table.
+
+    Returns
+    -------
+    A tuple ``(by_acronym, folded_titles)``: a dict from normalized acronym
+    to the rows that carry it, in table order, and the folded title of each
+    row, in table order.
+    """
+    cached = _TABLE_INDEX.get(id(rows))
+    if cached is not None and cached[0] is rows and cached[1] == len(rows):
+        return cached[2]
+    by_acronym = {}
+    for row in rows:
+        if row["acronym_norm"]:
+            by_acronym.setdefault(row["acronym_norm"], []).append(row)
+    index = (by_acronym, [fold(row["title"]) for row in rows])
+    # The rows are kept with the index, so their id is not reused while it
+    # is cached.
+    _TABLE_INDEX[id(rows)] = (rows, len(rows), index)
+    return index
+
+
 def match_series(acronym_norm, name, rows, override=None, strict=False):
     """Find the ranking row of one series in one table.
 
@@ -352,7 +387,8 @@ def match_series(acronym_norm, name, rows, override=None, strict=False):
                     continue
                 return {"rank": row["rank"], "match": "override", "title": row["title"], "score": None, "candidates": []}
     folded_name = fold(name)
-    same_acronym_rows = [row for row in rows if acronym_norm and row["acronym_norm"] == acronym_norm]
+    by_acronym, folded_titles = table_index(rows)
+    same_acronym_rows = list(by_acronym.get(acronym_norm, ())) if acronym_norm else []
     if same_acronym_rows:
         checks = [(row, title_check(acronym_norm, name, row, strict)) for row in same_acronym_rows]
         rejected = [_candidate(row, round(check["score"] * 100) if check["score"] is not None else None, check)
@@ -393,9 +429,12 @@ def match_series(acronym_norm, name, rows, override=None, strict=False):
     # Without the acronym, extra words must count against a row, or a short
     # generic title such as "International Conference on Artificial
     # Intelligence" would match every longer name that contains it.
-    scored = sorted(((fuzz.token_sort_ratio(folded_name, fold(row["title"])), index)
-                     for index, row in enumerate(rows)), reverse=True)
-    scored = [(score, rows[index]) for score, index in scored[:5] if score >= TITLE_MATCH]
+    # Only rows that reach TITLE_MATCH can be kept, so the others are not
+    # sorted; ties go to the later row, as they always have.
+    found = process.extract(folded_name, folded_titles, scorer=fuzz.token_sort_ratio,
+                            score_cutoff=TITLE_MATCH, limit=None)
+    scored = sorted(((score, index) for _, score, index in found), reverse=True)
+    scored = [(score, rows[index]) for score, index in scored[:5]]
     checked = [(score, row, title_check(acronym_norm, name, row, strict)) for score, row in scored]
     passing = [(score, row, check) for score, row, check in checked if check["ok"]]
     rejected = [_candidate(row, score, check) for score, row, check in checked if not check["ok"]]
