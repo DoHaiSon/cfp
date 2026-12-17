@@ -34,7 +34,7 @@ from pathlib import Path
 
 import yaml
 
-from pipeline.adapters.http import PoliteClient, milestone, now_iso, raw_record, write_jsonl
+from pipeline.adapters.http import PoliteClient, milestone, now_iso, raw_record, snapshot_check, write_jsonl
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = Path(__file__).resolve().parent / "config" / "deadline_lists.yaml"
@@ -1161,6 +1161,13 @@ def fetch_source(source, settings, client, out_root=OUT_ROOT, limit=None):
     if limit:
         records = records[:limit]
     path = Path(out_root) / source / f"{fetched_at[:10]}.jsonl"
+    problem = snapshot_check(records, path) if not limit else None
+    if problem:
+        # Far fewer editions than the last file: the list was probably cut
+        # or reshaped. The earlier files stay as they are.
+        result["error"] = f"not written, {problem}"
+        result["status"] = f"{response.status}, short"
+        return result
     write_jsonl(records, path)
     result.update(records=len(records), skipped=skipped, path=str(path), commit=commit, repeated_ids=repeated)
     return result

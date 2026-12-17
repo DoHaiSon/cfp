@@ -640,3 +640,36 @@ def test_review_round_replaces_a_main_date_out_of_order(countries):
     assert ("main", "notification", "Jan 22, 2027") in tracked(result["milestones"])
     assert [item["at"] for item in result["dropped"]] == ["Nov 15, 2026"]
     assert result["review_rounds"] == []
+
+
+def test_parallel_run_keeps_the_request_cap():
+    import time as clock
+
+    class SlowClient(FakeClient):
+        def get(self, url):
+            clock.sleep(0.02)
+            return super().get(url)
+
+    series = [{"slug": "s%d" % index, "acronym": "S%d" % index, "name": "S", "kind": "national",
+               "homepage": "https://s%d.example.vn/" % index} for index in range(30)]
+    client = SlowClient({})
+    official.run(client, date(2026, 12, 15), [], series, "2026-12-15T04:07:00Z", max_requests=7,
+                 log=lambda line: None, workers=16)
+    assert len(client.log) == 7
+
+
+def test_time_budget_stops_cleanly_and_keeps_finished_sites():
+    import time as clock
+
+    html = "<html><body><h1>S0 2027</h1>Important dates<br>Paper submission: 1 March 2027</body></html>"
+    series = [{"slug": "s%d" % index, "acronym": "S%d" % index, "name": "S", "kind": "national",
+               "homepage": "https://s%d.example.vn/" % index} for index in range(5)]
+    client = FakeClient({"https://s0.example.vn/": (200, html)})
+    lines = []
+    records, visits = official.run(client, date(2026, 12, 15), [], series, "2026-12-15T04:07:00Z",
+                                   log=lines.append, workers=4, deadline=clock.monotonic() - 1)
+    assert records == [] and visits == [] and client.log == []
+    assert any(line.startswith("stop: time budget") for line in lines)
+    records, _ = official.run(client, date(2026, 12, 15), [], series[:1], "2026-12-15T04:07:00Z",
+                              log=lambda line: None, workers=4, deadline=clock.monotonic() + 60)
+    assert [record["source_id"] for record in records] == ["s0-2027"]

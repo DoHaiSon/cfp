@@ -2,6 +2,8 @@
 #
 # WikiCFP asks for 5 seconds between requests (robots.txt Crawl-delay), so a
 # run makes about 12 requests a minute. Pages read from the cache cost nothing.
+# One host means one request at a time, so this fetcher cannot go faster by
+# reading in parallel. It runs once a week (.github/workflows/fetch-wikicfp.yml).
 #
 # categories: WikiCFP category names, as in http://www.wikicfp.com/cfp/allcat.
 #   pages: how many pages (20 rows each, ordered by deadline) of
@@ -15,8 +17,8 @@ listing_max_age_hours: 20 # cache age for RSS, search and fresh listing pages
 deep_page_max_age_hours: 72  # cache age for listing pages after fresh_pages
 event_max_age_hours: 144  # cache age for event pages (6 days)
 max_listing_requests: 140 # network requests for RSS, search and listing pages
-max_event_requests: 250   # network requests for event pages
-max_minutes: 35           # no new request after this many minutes
+max_event_requests: 330   # network requests for event pages
+max_minutes: 42           # no new request after this many minutes (step stops at 50)
 search_year: f            # t = this year, n = next year, f = this year and later, a = all
 all_feed: true            # also read the site-wide rss (50 newest CFPs of every field)
 # Items of the site-wide feed are kept only when their place or title names

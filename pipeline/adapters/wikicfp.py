@@ -42,7 +42,7 @@ from pathlib import Path
 import yaml
 
 from . import milestone_order
-from .http import PoliteClient, milestone, now_iso, raw_record, write_jsonl
+from .http import PoliteClient, milestone, now_iso, raw_record, snapshot_check, write_jsonl
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / "data" / "raw" / "wikicfp"
@@ -1052,8 +1052,15 @@ def fetch(config, client, max_events=None, out_dir=OUT_DIR, today=None):
     log["postings_reconciled"] = reconcile_postings(records)
     log["event_requests"] = limit - budget.left
     log["event_skipped"] = budget.skipped
+    log["not_written"] = None
     if out_dir is not None and records:
-        write_jsonl(records, Path(out_dir) / f"{fetched_at[:10]}.jsonl")
+        path = Path(out_dir) / f"{fetched_at[:10]}.jsonl"
+        problem = snapshot_check(records, path) if max_events is None else None
+        if problem:
+            # A run that lost most pages keeps the earlier files as they are.
+            log["not_written"] = problem
+        else:
+            write_jsonl(records, path)
     return records, log
 
 
@@ -1087,6 +1094,9 @@ def main(argv=None):
     print(f"  HTTP status counts: {summary}")
     for error in log["errors"][:20]:
         print(f"  {error}")
+    if log.get("not_written"):
+        print(f"wikicfp: not written, {log['not_written']}", file=sys.stderr)
+        return 1
     if records:
         print(f"  wrote {OUT_DIR / (records[0]['fetched_at'][:10] + '.jsonl')}")
     answered = log["rss"] + log["searches"] + log["listing_pages"] + log["event_pages"]
