@@ -234,7 +234,9 @@ export function createSearch(parts, options) {
       element.dataset.row = String(view.rows.indexOf(allRow));
       list.append(element);
     }
-    if (view.empty) {
+    // While the editions to search are on their way, the loading line below
+    // says so instead of "Nothing matches".
+    if (view.empty && catalogState !== "loading") {
       const empty = make("div", "sr-empty");
       empty.append(make("p", "sr-empty-title", t("search.empty", { query })));
       empty.append(make("p", "sr-empty-hint", t("search.empty_hint")));

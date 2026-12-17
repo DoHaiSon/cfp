@@ -12,7 +12,8 @@ import { createAgenda } from "./agenda.js";
 import { createCalendar } from "./calendar.js";
 import { placeText } from "./calendar_items.js";
 import { mainParts, shownView } from "./calendar_view.js";
-import { loadAll, loadCatalog, rankSources } from "./data.js";
+import { createStore, loadCatalog, loadManifest, rankSources } from "./data.js";
+import { addMonths } from "./data_codec.js";
 import { createDayList } from "./day_list.js";
 import { createDetail } from "./detail.js";
 import { toEvents } from "./events.js";
@@ -149,15 +150,25 @@ async function start() {
   const status = $("status");
   status.textContent = t("app.loading");
 
-  let data;
+  // Only a small manifest comes first. The editions come a month or a year
+  // at a time as the calendar needs them, and all of them for search.
+  let manifest;
   try {
-    data = await loadAll();
+    manifest = await loadManifest();
   } catch (error) {
     console.error(error);
     status.textContent = t("app.load_error");
     return;
   }
   status.textContent = "";
+  const store = createStore(manifest);
+  const data = {
+    demo: Boolean(manifest.demo),
+    generatedAt: manifest.generated_at || null,
+    rankings: manifest.rankings,
+    topics: manifest.topics,
+    facets: manifest.facets,
+  };
 
   if (data.demo) {
     const banner = $("demo-banner");
@@ -173,12 +184,26 @@ async function start() {
   const sources = rankSources(data.rankings);
   const defaultRank = sources[0] ? sources[0].id : null;
   const labels = typeLabels();
-  const editionsById = new Map(data.editions.map((edition) => [edition.id, edition]));
+  const editionsById = store.byId;
   const topicNames = new Map(data.topics.map((topic) => [topic.id, topic.en]));
   // Search leaves out journals, test listings and the like, as the calendar
   // does by default, but finds unranked conferences too. Choosing one opens
-  // its details even when "ranked only" hides it on the calendar.
-  const searchable = applyFilters(data.editions, { ...defaultFilters(defaultRank), rankedOnly: false }, { rankings: data.rankings });
+  // its details even when "ranked only" hides it on the calendar. It reads
+  // every edition, loaded when search is first used.
+  const searchFilters = () => ({ ...defaultFilters(defaultRank), rankedOnly: false });
+  let searchable = [];
+  const loadSearch = () => store.loadSearch().then(
+    () => {
+      searchable = applyFilters(store.editions(), searchFilters(), { rankings: data.rankings });
+      // Every edition is known now, so the next deadlines are complete.
+      refresh();
+    },
+    (error) => {
+      // Search still works on the editions loaded so far.
+      console.error(error);
+      searchable = applyFilters(store.editions(), searchFilters(), { rankings: data.rankings });
+    },
+  );
 
   const sourceIds = sources.map((source) => source.id);
   // A link may name a ranking that is not loaded. The panel cannot show it,
@@ -253,7 +278,24 @@ async function start() {
   detailScrim.addEventListener("click", () => detail.close());
   setupSheetDrag($("detail"), () => detail.close());
 
-  const openEdition = (id, from) => detail.open(id, from);
+  /**
+   * Open the details of an edition, loading its summary first when no
+   * loaded part holds it, as for a link to an edition of another month.
+   *
+   * Parameters
+   * ----------
+   * id
+   *     Edition id.
+   * from
+   *     Element to give focus back to on close, or ``null``.
+   */
+  const openEdition = (id, from = null) => {
+    if (editionsById.has(id)) {
+      detail.open(id, from);
+      return;
+    }
+    store.findEdition(id).then(() => detail.open(id, from), () => detail.open(id, from));
+  };
   const dayList = createDayList($("day-popover"), openEdition);
 
   /** Name of the month or the year shown, in the calendar head. */
@@ -298,6 +340,72 @@ async function start() {
       agenda.render(selected, byDay.get(selected) || []);
     }
     if (where.year) yearView.render({ shown, today, byDay, types: shownTypes(page.filters) });
+    ensureView();
+  }
+
+  /**
+   * Parts of the data the shown view needs: the shown month first and the
+   * months beside it, whose first and last days the grid also shows, or the
+   * shown year.
+   *
+   * Returns
+   * -------
+   * ``{ key, first, rest }``, where ``first`` and ``rest`` are needs for
+   * ``store.covers``.
+   */
+  function viewNeed() {
+    if (view() === "year") {
+      const year = String(yearOf(shown));
+      return { key: `y${year}`, first: { year }, rest: { months: [] } };
+    }
+    const month = String(shown).slice(0, 7);
+    return { key: `m${month}`, first: { months: [month] }, rest: { months: [addMonths(month, -1), addMonths(month, 1)] } };
+  }
+
+  /** Show the loading note while the shown view waits for its data. */
+  const setLoading = (on) => {
+    status.textContent = on ? t("app.loading") : "";
+    $("main").setAttribute("aria-busy", String(on));
+  };
+
+  let loadingKey = null;
+  /**
+   * Load what the shown view needs, then draw again. Filters run on the
+   * loaded editions, which hold every edition with a date in the view.
+   */
+  function ensureView() {
+    const need = viewNeed();
+    const covered = store.covers(need.first) && store.covers(need.rest);
+    if (covered) {
+      // Also clears a loading error once the view has what it needs.
+      if (loadingKey !== null || status.textContent) {
+        loadingKey = null;
+        setLoading(false);
+      }
+      return;
+    }
+    if (loadingKey === need.key) return;
+    loadingKey = need.key;
+    setLoading(true);
+    const load = (part) => (part.year ? store.loadYear(part.year) : store.loadMonths(part.months));
+    // The shown month starts first, the months beside it right after.
+    const first = load(need.first);
+    const rest = load(need.rest).catch((error) => console.warn(error));
+    first.then(() => {
+      if (loadingKey === need.key) refresh();
+      return rest;
+    }).then(() => {
+      if (loadingKey !== need.key) return;
+      loadingKey = null;
+      setLoading(false);
+      refresh();
+    }, (error) => {
+      console.error(error);
+      if (loadingKey !== need.key) return;
+      loadingKey = null;
+      $("main").setAttribute("aria-busy", "false");
+      status.textContent = t("app.load_error");
+    });
   }
 
   const calendar = createCalendar($("calendar"), {
@@ -353,6 +461,7 @@ async function start() {
    */
   function showEdition(edition, day = "") {
     const target = day || (jumpTarget(edition, new Date(), shownTypes(page.filters)) || {}).day;
+    if (!editionsById.has(edition.id)) editionsById.set(edition.id, edition);
     if (target) pickDay(target);
     detail.open(edition.id, null);
   }
@@ -386,10 +495,13 @@ async function start() {
     panel: $("filter-panel"),
     chips: $("active-filters"),
   }, {
-    editions: data.editions,
+    get editions() {
+      return store.editions();
+    },
     topics: data.topics,
     rankSources: sources,
     rankings: data.rankings,
+    facets: data.facets,
   }, (next) => {
     page = { ...page, filters: next };
     refresh();
@@ -418,11 +530,11 @@ async function start() {
     toggle: $("search-toggle"),
   }, {
     editions: () => searchable,
-    loadCatalog: () => loadCatalog(),
+    loadCatalog: () => Promise.all([loadCatalog(), loadSearch()]).then(([catalog]) => catalog),
     rankOf: rankText,
     placeOf,
     sourceLabel: (id) => filters.sourceLabel(id),
-    countFor: (query) => applyFilters(data.editions, { ...page.filters, q: query }, context()).length,
+    countFor: (query) => applyFilters(store.editions(), { ...page.filters, q: query }, context()).length,
     currentQuery: () => page.filters.q,
     suggestions: () => upcomingRows(upcomingDeadlines(filtered, new Date(), 6), placeOf),
     onApply(query) {
@@ -473,7 +585,7 @@ async function start() {
   }
 
   function refresh() {
-    filtered = applyFilters(data.editions, page.filters, context());
+    filtered = applyFilters(store.editions(), page.filters, context());
     const events = toEvents(filtered, { labels, types: shownTypes(page.filters) });
     byDay = eventsByDay(events);
     calendar.setEvents(events);
@@ -530,14 +642,14 @@ async function start() {
     if (viewChanged) showView();
     else drawTitle();
     refresh();
-    if (next.edition && next.edition !== detail.currentId()) detail.open(next.edition);
+    if (next.edition && next.edition !== detail.currentId()) openEdition(next.edition);
     if (!next.edition && detail.isOpen()) detail.close();
   });
 
   filters.sync(page.filters);
   showView();
   refresh();
-  if (page.edition) detail.open(page.edition);
+  if (page.edition) openEdition(page.edition);
 }
 
 start();
