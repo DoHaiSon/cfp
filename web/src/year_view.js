@@ -10,7 +10,7 @@
 import { t } from "./i18n.js";
 import { dayLabel, formatDayWith } from "./month_grid.js";
 import { monthMatrix, moveDay, sameMonth } from "./month_math.js";
-import { followSwipe, whenIdle } from "./transitions.js";
+import { followSwipe, reducedMotion, whenIdle } from "./transitions.js";
 import { DOT_ORDER, addYears, monthsToRedraw, stayInYear, yearDigest, yearMonths, yearOf } from "./year_math.js";
 
 /** Day the week starts on, as in the month views. */
@@ -70,7 +70,8 @@ function legendHtml(shown = []) {
  * -------
  * An object with ``render(state)``, where state has ``shown`` (a day of
  * the year to draw), ``today``, ``byDay`` and ``types`` (milestone types
- * drawn, for the legend), ``focus(day)`` and ``cell(day)``.
+ * drawn, for the legend), ``focus(day)``, ``cell(day)`` and
+ * ``reveal(day)``.
  */
 export function createYearView(container, options) {
   let focusDay = "";
@@ -257,5 +258,23 @@ export function createYearView(container, options) {
 
   if (options.onSwipe) followSwipe(container, () => container.querySelector(".year-grid"), options.onSwipe, side);
 
-  return { render, focus, cell, side };
+  /**
+   * Scroll the month of a day into sight, the least that shows it whole,
+   * and not at all when it is already in sight. In December the year
+   * scrolls to its end.
+   *
+   * Parameters
+   * ----------
+   * day
+   *     Day as ``YYYY-MM-DD``, of the year shown.
+   */
+  function reveal(day) {
+    const month = `${String(day).slice(0, 7)}-01`;
+    const title = container.querySelector(`:scope > .year-grid:not(.cfp-ghost):not(.cfp-side) .ym-title[data-month="${month}"]`);
+    const section = title && title.closest(".ym");
+    if (!section) return;
+    section.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
+  }
+
+  return { render, focus, cell, side, reveal };
 }
