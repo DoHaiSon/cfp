@@ -35,7 +35,9 @@ test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile
 /** Record the frames and the long tasks from now on. */
 async function startRecording(page) {
   await page.evaluate(() => {
-    const record = { stamps: [], moving: [], long: [], on: true };
+    // The start and the end of the window count as frames, so a page that
+    // draws nothing for a while shows the gap.
+    const record = { stamps: [performance.now()], moving: [false], long: [], on: true };
     window.__perf = record;
     const tick = (time) => {
       if (!record.on) return;
@@ -58,6 +60,8 @@ async function stopRecording(page) {
   const { stamps, moving, long, hasLong } = await page.evaluate(() => {
     const record = window.__perf;
     record.on = false;
+    record.stamps.push(performance.now());
+    record.moving.push(document.documentElement.classList.contains("cfp-moving"));
     if (record.observer) record.observer.disconnect();
     return { stamps: record.stamps, moving: record.moving, long: record.long, hasLong: Boolean(record.observer) };
   });
@@ -72,7 +76,7 @@ async function stopRecording(page) {
     if (moving[index] || moving[index - 1]) duringMotion += missed;
   }
   return {
-    frames: stamps.length,
+    frames: stamps.length - 2,
     dropped,
     moving: duringMotion,
     worst: Math.round(worst),
@@ -169,6 +173,52 @@ async function swipeNext(page, id) {
   }, id);
 }
 
+/**
+ * Run the motions and save their numbers.
+ *
+ * Parameters
+ * ----------
+ * page
+ *     Playwright page, not opened yet.
+ * name
+ *     Name of the run, for the file and the log.
+ * profiler
+ *     Profiler from ``profilerOf``, or null.
+ * zoomsOnly
+ *     Whether to measure only the zooms between the month and the year.
+ */
+async function run(page, name, profiler, zoomsOnly = false) {
+  await page.goto("./");
+  await waitReady(page);
+
+  const results = {};
+  const swipes = zoomsOnly ? 0 : 4;
+  for (let turn = 1; turn <= swipes; turn += 1) {
+    results[`swipe month ${turn}`] = await measure(page, () => swipeNext(page, "phone-grid"), turn === 2 ? profiler : null);
+  }
+  const zooms = zoomsOnly ? 2 : 1;
+  for (let turn = 1; turn <= zooms; turn += 1) {
+    const suffix = zoomsOnly ? ` ${turn}` : "";
+    results[`month to year${suffix}`] = await measure(page, () => page.locator('#view-switch [data-view="year"]').click(), profiler);
+    if (!zoomsOnly) {
+      for (let swipe = 1; swipe <= 2; swipe += 1) {
+        results[`swipe year ${swipe}`] = await measure(page, () => swipeNext(page, "year-view"), swipe === 1 ? profiler : null);
+      }
+    }
+    results[`year to month${suffix}`] = await measure(page, () => page.locator("#year-view .ym button[data-month]").nth(5).click(), profiler);
+  }
+
+  results.total = Object.values(results).reduce((sum, item) => ({
+    dropped: sum.dropped + item.dropped,
+    moving: sum.moving + item.moving,
+    longMs: item.longMs === null ? null : (sum.longMs || 0) + item.longMs,
+  }), { dropped: 0, moving: 0, longMs: 0 });
+
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(path.join(OUT, `${name}.json`), JSON.stringify(results, null, 2));
+  console.log(`transition-perf ${name} ${JSON.stringify(results)}`);
+}
+
 test("frame times of the phone transitions", async ({ page, browserName }, testInfo) => {
   test.setTimeout(120000);
   let profiler = null;
@@ -177,28 +227,15 @@ test("frame times of the phone transitions", async ({ page, browserName }, testI
     await client.send("Emulation.setCPUThrottlingRate", { rate: 4 });
     profiler = profilerOf(client);
   }
-  await page.goto("./");
-  await waitReady(page);
+  await run(page, testInfo.project.name, profiler);
+});
 
-  const results = {};
-  for (let turn = 1; turn <= 4; turn += 1) {
-    results[`swipe month ${turn}`] = await measure(page, () => swipeNext(page, "phone-grid"), turn === 2 ? profiler : null);
-  }
-  results["month to year"] = await measure(page, () => page.locator('#view-switch [data-view="year"]').click(), profiler);
-  for (let turn = 1; turn <= 2; turn += 1) {
-    results[`swipe year ${turn}`] = await measure(page, () => swipeNext(page, "year-view"), turn === 1 ? profiler : null);
-  }
-  results["year to month"] = await measure(page, () => page.locator("#year-view .ym button[data-month]").nth(5).click(), profiler);
-
-  const total = Object.values(results).reduce((sum, item) => ({
-    dropped: sum.dropped + item.dropped,
-    moving: sum.moving + item.moving,
-    longMs: item.longMs === null ? null : (sum.longMs || 0) + item.longMs,
-  }), { dropped: 0, moving: 0, longMs: 0 });
-  results.total = total;
-
-  const name = `${testInfo.project.name}.json`;
-  fs.mkdirSync(OUT, { recursive: true });
-  fs.writeFileSync(path.join(OUT, name), JSON.stringify(results, null, 2));
-  console.log(`transition-perf ${testInfo.project.name} ${JSON.stringify(results)}`);
+test("frame times of the zooms without view transitions", async ({ page, browserName }, testInfo) => {
+  test.skip(browserName !== "webkit", "Compares the two kinds of zoom in WebKit only.");
+  test.setTimeout(120000);
+  // Without the API the zoom falls back to its own animation.
+  await page.addInitScript(() => {
+    delete Document.prototype.startViewTransition;
+  });
+  await run(page, `${testInfo.project.name}-no-view-transitions`, null, true);
 });
