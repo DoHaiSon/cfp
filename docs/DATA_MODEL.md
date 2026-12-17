@@ -274,10 +274,13 @@ Vietnamese labels from `data/taxonomy/topics.yaml`. Country names come from
   `possible_duplicate` value, editions whose event dates were all dropped
   (`event_dates_dropped`), editions with placeholder milestone dates left out
   (`milestone_dropped`), plus records that could not be parsed. Each
-  entry has a stable `id`, `kind`, `summary`, `override_yaml` (a block to
-  paste into `data/overrides/`), suggestions and `new` (not in the last run).
+  entry has a stable `id`, `kind`, `summary`, `override_yaml` (what the rule
+  could not decide, as a record only: fixes go into the pipeline code),
+  suggestions and `new` (not in the last run).
 - `data/review/quality.md`: the metrics of plan section 4.8.
-- `data/review/issue.md`: body of the "Data review queue" issue.
+- `data/review/issue.md`: body of the "Data review queue" issue, a short
+  summary: crossed quality limits, a table of cases per kind with the
+  pipeline file whose rule decides that kind, and a few examples of each.
 - `data/review/coverage.json`: every raw listing must end up published or in
   the queue. The run fails when one is missing.
 - `data/review/audit.json`: checks of the published data written by
