@@ -1113,6 +1113,12 @@ input.switch:checked::before { transform: translateX(18px); }
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px 32px;
 }
+/* A month of the year that is off the screen is not laid out or painted,
+   so the year shows at once when a month zooms out to it. */
+.ym {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
 .ym-head { margin: 0 0 2px; }
 .ym-title {
   appearance: none;
