@@ -78,4 +78,51 @@ test.describe("wheel paging on a wide screen", () => {
       expect(await scrolled(page)).toEqual({ window: 0, box: 0 });
     }
   });
+
+  test("a trackpad turns a month for each swipe, each started during the glide of the last", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    await pointAt(page, "#calendar");
+    const heading = page.locator("#range-title");
+    // A swipe grows, then glides on and fades after the fingers lift. The
+    // next swipe starts before the glide has stopped, with no pause.
+    const moves = [4, 12, 30, 45, 40];
+    for (let size = 36; size >= 1; size *= 0.88) moves.push(Math.round(size));
+    for (const title of ["April 2027", "May 2027", "June 2027", "July 2027", "August 2027", "September 2027"]) {
+      for (const move of moves) {
+        await page.mouse.wheel(0, move);
+        await page.waitForTimeout(16);
+      }
+      await expect(heading).toHaveText(title);
+      expect(await scrolled(page)).toEqual({ window: 0, box: 0 });
+    }
+  });
+
+  test("the next month comes in drawn like the month and slides in, as on a phone", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    await pointAt(page, "#calendar");
+    // One notch pulls the month up and April in after it, with its days.
+    await page.mouse.wheel(0, 100);
+    await expect(page.locator('.pages > .cfp-side [data-date="2027-04-15"]')).toHaveCount(1);
+    expect(await page.locator(".pages > .cfp-side").getAttribute("aria-hidden")).toBe("true");
+    // The wheel rests past the turn point: April slides in from where the
+    // pull left it while a copy of March slides away.
+    await expect(page.locator("#range-title")).toHaveText("April 2027");
+    const slide = await page.evaluate(() => {
+      const box = document.getElementById("calendar");
+      const ghost = document.querySelector(".pages > .cfp-ghost");
+      const animation = box.getAnimations()[0];
+      return {
+        running: box.getAnimations().length,
+        ghost: Boolean(ghost && ghost.getAnimations().length),
+        duration: animation ? animation.effect.getTiming().duration : 0,
+      };
+    });
+    expect(slide.running).toBeGreaterThan(0);
+    expect(slide.ghost).toBe(true);
+    expect(slide.duration).toBeGreaterThanOrEqual(380);
+    expect(slide.duration).toBeLessThanOrEqual(570);
+    await expect(page.locator(".pages > .cfp-ghost")).toHaveCount(0);
+    await expect(page.locator(".pages > .cfp-side")).toHaveCount(0);
+    await expect.poll(() => page.locator("#calendar").evaluate((node) => node.getAnimations().length)).toBe(0);
+  });
 });

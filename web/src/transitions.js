@@ -21,6 +21,8 @@ import { pageStep, zoomTransform } from "./calendar_view.js";
 import { createWheelPull, dragAxis, dragOffset, swipeSettle, WHEEL, wheelDelta } from "./gestures.js";
 
 const WHEEL_QUIET = WHEEL.quiet;
+/** Share of the way to the pull that the pages move in each frame. */
+const GLIDE = 0.35;
 
 /** Easing of the motion, the curve of iOS sheets and scrolls. */
 export const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
@@ -253,14 +255,15 @@ function slideIn(target, step, start) {
   const width = target.getBoundingClientRect().width || 320;
   drawRowsSeen(target, ghost);
   if (start) {
+    const duration = start.duration || SLIDE_MS;
     track(target.animate(
       [{ transform: shift(axis, start.from) }, { transform: shift(axis, 0) }],
-      { duration: SLIDE_MS, easing: EASE },
+      { duration, easing: EASE },
     ));
     if (ghost && canAnimate(ghost)) {
       const out = ghost.animate(
         [{ transform: shift(axis, start.ghostFrom) }, { transform: shift(axis, start.ghostTo) }],
-        { duration: SLIDE_MS, easing: EASE, fill: "forwards" },
+        { duration, easing: EASE, fill: "forwards" },
       );
       out.finished.catch(() => {}).finally(() => ghost.remove());
     } else if (ghost) {
@@ -298,12 +301,24 @@ export function slideOnChange(view, key) {
     if (!step) dropPrimed();
     return step;
   }
+  toTop();
   const start = primed;
   if (start) clearTimeout(start.timer);
   primed = null;
   // The page is drawn in the same task, after the head, so wait for it.
   queueMicrotask(() => slideIn((start && start.target) || slideTarget(), step, start));
   return step;
+}
+
+/**
+ * On a wide screen, show a new month or year from its top: scroll the
+ * window and the box of the page back to their start.
+ */
+function toTop() {
+  if (typeof window.matchMedia !== "function" || !window.matchMedia("(min-width: 769px)").matches) return;
+  const box = pageBox();
+  if (box && box.scrollTop) box.scrollTop = 0;
+  if (window.scrollY || window.scrollX) window.scrollTo(0, 0);
 }
 
 /**
@@ -524,8 +539,8 @@ export function followSwipe(surface, grid, onSwipe, side = null) {
 const WHEEL_KEEP = "input, select, textarea, [contenteditable], [role=dialog], [role=listbox], .popover, .fc-popover";
 
 /**
- * Whether an element or one around it can still scroll the way the wheel
- * goes, so the wheel scrolls it rather than turning the page.
+ * The element that can still scroll the way the wheel goes, the one itself
+ * or one around it, so the wheel scrolls it rather than turning the page.
  *
  * Parameters
  * ----------
@@ -535,8 +550,12 @@ const WHEEL_KEEP = "input, select, textarea, [contenteditable], [role=dialog], [
  *     ``"x"`` or ``"y"``.
  * delta
  *     The move, positive right or down.
+ *
+ * Returns
+ * -------
+ * That element, the scrolling root of the document, or null.
  */
-function scrollsFirst(start, along, delta) {
+function scrollerFor(start, along, delta) {
   const vertical = along === "y";
   const room = (node) => {
     const size = vertical ? node.scrollHeight - node.clientHeight : node.scrollWidth - node.clientWidth;
@@ -547,10 +566,10 @@ function scrollsFirst(start, along, delta) {
     if (node === document.documentElement || node === document.body) break;
     const style = getComputedStyle(node);
     const overflow = vertical ? style.overflowY : style.overflowX;
-    if ((overflow === "auto" || overflow === "scroll") && room(node)) return true;
+    if ((overflow === "auto" || overflow === "scroll") && room(node)) return node;
   }
   const root = document.scrollingElement || document.documentElement;
-  return Boolean(root) && room(root);
+  return root && room(root) ? root : null;
 }
 
 /** The page shown: the year, the month on a wide screen or a phone month. */
@@ -562,9 +581,14 @@ function pageBox() {
   return null;
 }
 
-/** Scroll a page that is taller than its box to its start or its end. */
-function scrollToEdge(box, sign) {
-  if (box.scrollHeight > box.clientHeight + 1) box.scrollTop = sign > 0 ? 0 : box.scrollHeight;
+/**
+ * Length of the slide that a wheel turn starts, for the distance the new
+ * page still has to go. A month on a wide screen travels about twice as far
+ * as one on a phone, so it slides a little longer to move at about the
+ * same speed, and never more than half as long again.
+ */
+function slideLength(distance) {
+  return Math.round(SLIDE_MS * Math.min(1.5, Math.max(1, Math.sqrt(distance / 360))));
 }
 
 /**
@@ -611,22 +635,47 @@ export function followWheel(surface, onTurn, options = {}) {
       page.style.width = `${box.offsetWidth}px`;
       page.style.height = `${box.offsetHeight}px`;
       box.after(page);
-      scrollToEdge(page, sign);
     }
     drawRowsSeen(box);
     if (page) drawRowsSeen(page);
     box.classList.add("cfp-dragging");
-    return { box, axis, size, sign, page, value: 0 };
+    return { box, axis, size, sign, page, value: 0, shown: 0, frame: 0 };
   }
 
-  function draw(current, value) {
-    current.value = value;
+  function place(current) {
+    const value = current.shown;
     current.box.style.transform = shift(current.axis, -value);
     if (current.page) current.page.style.transform = shift(current.axis, current.sign * current.size - value);
   }
 
+  /**
+   * Move the pages toward the pull. A notch of a mouse wheel jumps a long
+   * way at once, so the pages glide there over a few frames, as a page
+   * dragged by a finger, rather than jump with each notch.
+   */
+  function draw(current, value) {
+    current.value = value;
+    if (current.frame) return;
+    const step = () => {
+      const gap = current.value - current.shown;
+      current.shown = Math.abs(gap) < 0.5 ? current.value : current.shown + gap * GLIDE;
+      place(current);
+      current.frame = current.shown === current.value ? 0 : requestAnimationFrame(step);
+    };
+    current.frame = requestAnimationFrame(step);
+  }
+
+  /** Stop the glide where the pages are now. */
+  function halt(current) {
+    if (!current.frame) return;
+    cancelAnimationFrame(current.frame);
+    current.frame = 0;
+  }
+
   function back(current) {
-    const { box, axis, size, sign, page, value } = current;
+    halt(current);
+    const { box, axis, size, sign, page } = current;
+    const value = current.shown;
     box.classList.remove("cfp-dragging");
     box.style.transform = "";
     const options = { duration: SLIDE_MS * 0.8, easing: EASE };
@@ -647,9 +696,12 @@ export function followWheel(surface, onTurn, options = {}) {
     end();
   }
 
-  function turn(current, reached, direction) {
+  function turn(current, direction) {
     const sign = direction === "next" ? 1 : -1;
     if (current) {
+      halt(current);
+      // The slide goes on from where the pages are on the screen.
+      const reached = current.shown;
       const { box, axis, size, page } = current;
       box.classList.remove("cfp-dragging");
       // The new page is drawn in the box, where the page coming in was.
@@ -668,12 +720,12 @@ export function followWheel(surface, onTurn, options = {}) {
         ghost,
         ghostFrom: -reached,
         ghostTo: -sign * size,
+        duration: slideLength(size - Math.abs(reached)),
         timer: setTimeout(dropPrimed, 600),
       };
     }
+    // The new page starts at its top, as slideOnChange leaves it.
     onTurn(direction);
-    const box = current ? current.box : pageBox();
-    if (box) scrollToEdge(box, sign);
     if (current) queueMicrotask(end);
   }
 
@@ -682,13 +734,24 @@ export function followWheel(surface, onTurn, options = {}) {
     const direction = wheel.settle(performance.now());
     const current = pull;
     pull = null;
-    if (direction) turn(current, current ? current.value : 0, direction);
+    if (direction) turn(current, direction);
     else if (current) back(current);
   }
 
-  surface.addEventListener("wheel", (event) => {
+  /**
+   * Take one wheel event. ``stray`` marks one sent to an element that left
+   * the page: Chrome sends the rest of a run of wheel events to the element
+   * the run began on, even once a turn of the page has replaced it, until
+   * the wheel rests or the mouse moves. Such events never reach the
+   * surface, so the element is followed and they are taken from there, for
+   * the element now under the pointer.
+   */
+  function take(event, stray) {
     if (event.ctrlKey || event.metaKey || event.defaultPrevented) return;
-    const target = event.target && event.target.nodeType === 1 ? event.target : null;
+    const hit = stray ? document.elementFromPoint(event.clientX, event.clientY) : event.target;
+    const target = hit && hit.nodeType === 1 ? hit : null;
+    if (stray && (!target || !surface.contains(target))) return;
+    if (!stray) latchOn(target);
     if (target && target.closest(WHEEL_KEEP)) return;
     const { dx, dy } = wheelDelta(event, options);
     const along = pull ? pull.axis : Math.abs(dx) > Math.abs(dy) ? "x" : "y";
@@ -698,9 +761,15 @@ export function followWheel(surface, onTurn, options = {}) {
       return;
     }
     const time = event.timeStamp || performance.now();
-    if (!wheel.pulling() && scrollsFirst(target, along, delta)) {
+    const scroller = wheel.pulling() ? null : scrollerFor(target, along, delta);
+    if (scroller) {
       // The rest of this gesture keeps to the scroll, even at the edge.
-      wheel.hold(time);
+      wheel.hold(time, delta);
+      if (stray) {
+        // The browser would scroll what the run began on, so scroll here.
+        event.preventDefault();
+        scroller.scrollBy(along === "x" ? { left: delta } : { top: delta });
+      }
       return;
     }
     event.preventDefault();
@@ -710,7 +779,7 @@ export function followWheel(surface, onTurn, options = {}) {
     if (result.turn) {
       const current = pull || start(along, Math.sign(result.pull));
       pull = null;
-      turn(current, result.pull, result.turn);
+      turn(current, result.turn);
       return;
     }
     const sign = Math.sign(result.pull);
@@ -721,7 +790,24 @@ export function followWheel(surface, onTurn, options = {}) {
     if (sign && !pull) pull = start(along, sign);
     if (pull) draw(pull, result.pull);
     if (wheel.pulling()) timer = setTimeout(settle, (options.quiet || WHEEL_QUIET) + 20);
-  }, { passive: false });
+  }
+
+  /** Element the last run of wheel events began on, followed off the page. */
+  let latched = null;
+
+  function onStray(event) {
+    // While the element is on the page its events reach the surface.
+    if (!event.currentTarget.isConnected) take(event, true);
+  }
+
+  function latchOn(target) {
+    if (target === latched) return;
+    if (latched) latched.removeEventListener("wheel", onStray);
+    latched = target;
+    if (latched) latched.addEventListener("wheel", onStray, { passive: false });
+  }
+
+  surface.addEventListener("wheel", (event) => take(event, false), { passive: false });
 }
 
 /* ------------------------------------------------------------------ */
