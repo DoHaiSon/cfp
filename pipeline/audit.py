@@ -19,6 +19,7 @@ unchanged data writes the same file and makes no data commit.
 import argparse
 import json
 import os
+import re
 import sys
 from collections import defaultdict
 from datetime import date, datetime, timezone
@@ -27,7 +28,9 @@ from pathlib import Path
 import yaml
 
 from pipeline.normalize import country as country_mod
-from pipeline.normalize.dedupe import START_WINDOW_DAYS, same_series_name
+from pipeline.normalize import ranking as ranking_mod
+from pipeline.normalize.dedupe import (START_WINDOW_DAYS, missing_words, same_series_name, spells_acronym,
+                                       title_agreement)
 from pipeline.normalize.text import normalize_acronym, site_of, site_stem
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,7 +70,20 @@ CHECKS = {
     "possible_duplicate": ("warning", "Same acronym and year in two editions with different dates "
                                       "that nothing tells apart"),
     "astar_missing_recent": ("warning", "A* series without an edition this year or next"),
+    "rank_title_mismatch": ("warning", "Ranking row with the series acronym left unjoined because its "
+                                       "title names another event"),
+    "rank_override_blocks": ("warning", "Override that leaves a series unranked although a ranking row "
+                                        "with its acronym has a title that agrees"),
+    "rank_join_weak": ("warning", "Rank joined although the series name and the ranking title disagree"),
+    "merge_title_mismatch": ("warning", "Record with another acronym whose name lacks a word of the "
+                                        "edition name merged into the edition"),
 }
+
+# Lower case letter followed by a capital: a word break in "TheWebConf".
+CAMEL_RE = re.compile(r"(?<=[a-z])(?=[A-Z])")
+
+# Order of title_agreement statuses, best first.
+AGREEMENT_ORDER = ("same", "subset", "overlap", "acronym_only", "different")
 
 
 def load_config(path, sources_path=None):
@@ -159,6 +175,7 @@ class Audit:
         self.config = config
         self.findings = defaultdict(list)
         self.flags = {}
+        self.hidden_of = {}
 
     def add(self, check, edition_id, hidden=False, **detail):
         """Record one finding.
@@ -429,7 +446,212 @@ def check_astar(audit, editions, current_year):
             audit.add("astar_missing_recent", series, table=astar[series], latest_year=latest)
 
 
-def run(public_dir, config, current_year):
+def letters(acronym):
+    """Letters and digits of an acronym, upper case."""
+    return re.sub(r"[^A-Z0-9]", "", (acronym or "").upper())
+
+
+def best_agreement(names, title, acronym_norm):
+    """Best :func:`~pipeline.normalize.dedupe.title_agreement` over several names.
+
+    Parameters
+    ----------
+    names
+        Names of one series (each edition can carry another one).
+    title
+        Ranking-table title or name of a merged record.
+    acronym_norm
+        Normalized acronym of the series.
+
+    Returns
+    -------
+    ``{"status", "score"}``.
+    """
+    best = {"status": "different", "score": 0.0}
+    for name in names:
+        found = title_agreement(name, title, acronym_norm)
+        found = {"status": found["status"], "score": found["score"] or 0.0}
+        if (AGREEMENT_ORDER.index(found["status"]), -found["score"]) < (
+                AGREEMENT_ORDER.index(best["status"]), -best["score"]):
+            best = found
+    return {"status": best["status"], "score": round(best["score"], 2)}
+
+
+def check_rank_joins(audit, editions, tables):
+    """List every rank join and every row withheld for a title that disagrees.
+
+    A join is one series and one ranking-table row. Joins are grouped by row
+    title, so the report holds each pair of names once with the tables that
+    joined them. A row of a table that has the series acronym but was not
+    joined (the matcher found that its title names another event, like the
+    International Conference on Advanced and Trusted Computing for the
+    communications conference ATC) gives a ``rank_title_mismatch`` warning; a
+    join whose names disagree all the same, other than an override that
+    someone checked, gives ``rank_join_weak`` unless the acronym spells the
+    title. An override that leaves the series unranked although such a row's
+    title agrees gives ``rank_override_blocks``: series ids can move to
+    another event (``sas`` went from the Sensors Applications Symposium to
+    the Static Analysis Symposium), and the override then hides a true rank.
+    Rows left out because the matcher could not choose between several
+    (``ambiguous``) are listed and give no warning.
+
+    Parameters
+    ----------
+    audit
+        The :class:`Audit`.
+    editions
+        Edition dicts.
+    tables
+        Ranking table id to rows, as :func:`pipeline.normalize.ranking.load_tables`
+        gives them. Empty when the tables were not read: then rows that were
+        not joined cannot be listed.
+
+    Returns
+    -------
+    A list of ``{series, acronym, names, joins: [{title, joined, tables,
+    ranks, match, agreement, score}]}``, by series id. ``match`` is the matcher's for a
+    join, and ``withheld``, ``ambiguous`` or ``override`` for a row with the
+    series acronym that was not joined.
+    """
+    series = {}
+    for edition in editions:
+        series_id = edition.get("series_id")
+        if not series_id or edition.get("parent_id"):
+            continue
+        entry = series.setdefault(series_id, {"acronym": edition.get("acronym"), "names": set(), "rankings": {},
+                                              "hidden": True})
+        if edition.get("name"):
+            entry["names"].add(edition["name"])
+        entry["hidden"] = entry["hidden"] and audit.hidden_of.get(edition["id"], False)
+        for table, result in (edition.get("rankings") or {}).items():
+            if isinstance(result, dict) and (result.get("title") or table not in entry["rankings"]):
+                entry["rankings"][table] = result
+    report = []
+    for series_id in sorted(series):
+        entry = series[series_id]
+        acronym = normalize_acronym(entry["acronym"])
+        names = sorted(entry["names"]) or [entry["acronym"] or ""]
+        joins, withheld = {}, {}
+        for table in sorted(entry["rankings"]):
+            result = entry["rankings"][table]
+            if result.get("title"):
+                key = (result["title"], result.get("match"))
+                joins.setdefault(key, {"tables": [], "ranks": {}})
+                joins[key]["tables"].append(table)
+                joins[key]["ranks"][table] = result.get("rank")
+                continue
+            for row in tables.get(table, []):
+                if acronym and row["acronym_norm"] == acronym:
+                    key = (row["title"], result.get("match") if result.get("match") in ("override", "ambiguous")
+                           else "withheld")
+                    withheld.setdefault(key, []).append(table)
+        listed = []
+        for (title, match), item in sorted(joins.items()):
+            agreement = best_agreement(names, title, acronym)
+            listed.append({"title": title, "joined": True, "tables": item["tables"], "ranks": item["ranks"],
+                           "match": match,
+                           "agreement": agreement["status"], "score": agreement["score"]})
+            if agreement["status"] == "different" and match != "override" and not spells_acronym(acronym, title):
+                audit.add("rank_join_weak", series_id, entry["hidden"], name=names[0], title=title,
+                          match=match, tables=item["tables"])
+        for (title, match), row_tables in sorted(withheld.items()):
+            agreement = best_agreement(names, title, acronym)
+            listed.append({"title": title, "joined": False, "tables": row_tables, "match": match,
+                           "agreement": agreement["status"], "score": agreement["score"]})
+            if match == "override" and agreement["status"] in ("same", "subset", "overlap"):
+                audit.add("rank_override_blocks", series_id, entry["hidden"], name=names[0], title=title,
+                          tables=row_tables)
+            elif match == "withheld" and agreement["status"] == "different":
+                audit.add("rank_title_mismatch", series_id, entry["hidden"], name=names[0], title=title,
+                          tables=row_tables, score=agreement["score"])
+        if listed:
+            report.append({"series": series_id, "acronym": entry["acronym"], "names": names, "joins": listed})
+    return report
+
+
+def raw_names(raw_dir):
+    """Acronym and name of every raw record, by ref (``source:source_id``).
+
+    Parameters
+    ----------
+    raw_dir
+        ``data/raw``.
+
+    Returns
+    -------
+    A dict from ref to ``(acronym, name)``; the newest snapshot wins.
+    """
+    from pipeline.normalize.build import load_raw
+
+    records, _ = load_raw(raw_dir)
+    names = {}
+    for record in sorted(records, key=lambda item: item.get("fetched_at") or ""):
+        if record.get("source") and record.get("source_id") is not None:
+            names[f"{record['source']}:{record['source_id']}"] = (record.get("acronym"), record.get("name"))
+    return names
+
+
+def check_merges(audit, editions, names):
+    """List every edition that merged records of another acronym.
+
+    The records of one edition normally share its acronym. A record with
+    another acronym was joined to it because a track, a host conference or
+    a ranking table links them (the WWW track of The Web Conference, a
+    workshop held at WACV), or because both acronyms spell the same name.
+    Each one is listed with both names and their agreement. One whose
+    acronym is not a variant of the edition's (``IEEE/ACM CGO`` and ``CGO``,
+    ``ICSE-CHASE`` and ``CHASE``, see
+    :func:`pipeline.normalize.ranking.related_acronyms`), whose name lacks
+    a distinctive word of the edition name and whose acronym does not spell
+    that name gives a ``merge_title_mismatch`` warning: ICSIP 2027, "Signal
+    and Image Processing", merged into ICBIP 2027, "Biomedical Signal and
+    Image Processing". A track that only adds words ("The Web Conference -
+    PhD Symposium" in The Web Conference) gives none.
+
+    Parameters
+    ----------
+    audit
+        The :class:`Audit`.
+    editions
+        Edition dicts.
+    names
+        Ref to ``(acronym, name)``, see :func:`raw_names`.
+
+    Returns
+    -------
+    A list of ``{edition, acronym, name, records: [{ref, acronym, name,
+    agreement, score, lacks}]}``, by edition id; ``lacks`` only on a
+    record that gave a warning.
+    """
+    report = []
+    for edition in sorted(editions, key=lambda item: item["id"]):
+        acronym = normalize_acronym(edition.get("acronym"))
+        records = []
+        for source in edition.get("sources") or []:
+            record_acronym, record_name = names.get(source.get("ref"), (None, None))
+            record_norm = normalize_acronym(record_acronym)
+            if not record_norm or not acronym or letters(record_norm) == letters(acronym):
+                continue
+            # "TheWebConf" names The Web Conference.
+            spelled = CAMEL_RE.sub(" ", record_name or "")
+            agreement = best_agreement([edition.get("name") or ""], spelled, acronym)
+            records.append({"ref": source["ref"], "acronym": record_acronym, "name": record_name,
+                            "agreement": agreement["status"], "score": agreement["score"]})
+            if ranking_mod.related_acronyms(acronym, record_norm):
+                continue
+            lacking = missing_words(edition.get("name") or "", spelled, acronym)
+            if lacking and not spells_acronym(record_norm, edition.get("name") or ""):
+                records[-1]["lacks"] = lacking
+                audit.add("merge_title_mismatch", edition["id"], audit.hidden_of.get(edition["id"], False),
+                          name=edition.get("name"), ref=source["ref"], record_acronym=record_acronym,
+                          record_name=record_name, lacks=lacking)
+        if records:
+            report.append({"edition": edition["id"], "acronym": edition.get("acronym"), "name": edition.get("name"),
+                           "records": records})
+    return report
+
+
+def run(public_dir, config, current_year, raw_dir=None, ranking_sources=None):
     """Audit one ``data/public`` folder.
 
     Parameters
@@ -440,6 +662,12 @@ def run(public_dir, config, current_year):
         Settings from :func:`load_config`.
     current_year
         Year used by the A* check.
+    raw_dir
+        ``data/raw``, for the names of merged records and the ranking
+        tables (``rankings/``). ``None`` leaves the merge list out and lists
+        only the rank joins the editions carry.
+    ranking_sources
+        Entries of ``ranking_sources.yaml``, naming the tables to read.
 
     Returns
     -------
@@ -469,11 +697,17 @@ def run(public_dir, config, current_year):
         audit.flags[edition["id"]] = set(edition.get("flags") or [])
         hidden = bool(hidden_flags & audit.flags[edition["id"]])
         hidden_of[edition["id"]] = hidden
+        audit.hidden_of[edition["id"]] = hidden
         start, end = check_dates(audit, edition, hidden)
         check_milestones(audit, edition, hidden, start, end)
         check_values(audit, edition, hidden)
     check_duplicates(audit, editions, hidden_of)
     check_astar(audit, editions, current_year)
+    tables = {}
+    if raw_dir is not None and ranking_sources:
+        tables = ranking_mod.load_tables(Path(raw_dir) / "rankings", ranking_sources)
+    rank_joins = check_rank_joins(audit, editions, tables)
+    merges = check_merges(audit, editions, raw_names(raw_dir)) if raw_dir is not None else []
 
     checks = {}
     for check, (severity, description) in CHECKS.items():
@@ -498,6 +732,18 @@ def run(public_dir, config, current_year):
         "warnings": warnings,
         "max_errors": config["max_errors"],
         "failed": errors > config["max_errors"],
+        "rank_joins": {
+            "series": len(rank_joins),
+            "joins": sum(len(item["tables"]) for entry in rank_joins for item in entry["joins"]
+                         if item["joined"]),
+            "withheld": sum(len(item["tables"]) for entry in rank_joins for item in entry["joins"]
+                            if not item["joined"] and item["match"] == "withheld"),
+            "not_joined": sum(len(item["tables"]) for entry in rank_joins for item in entry["joins"]
+                              if not item["joined"] and item["match"] != "withheld"),
+            "items": rank_joins,
+        },
+        "merges": {"editions": len(merges), "records": sum(len(entry["records"]) for entry in merges),
+                   "items": merges},
         "checks": checks,
     }
 
@@ -512,7 +758,10 @@ def summary_text(report, examples):
     """Plain text summary for the console."""
     lines = [f"Audit of {report['editions']} editions: {report['errors']} open errors "
              f"(limit {report['max_errors']}), {report['errors_hidden_or_flagged']} errors on hidden "
-             f"or already flagged editions, {report['warnings']} warnings"]
+             f"or already flagged editions, {report['warnings']} warnings",
+             f"Rank joins: {report['rank_joins']['joins']} in {report['rank_joins']['series']} series, "
+             f"{report['rank_joins']['withheld']} rows withheld; merges of other acronyms: "
+             f"{report['merges']['records']} records in {report['merges']['editions']} editions"]
     for check, item in report["checks"].items():
         if not item["count"]:
             continue
@@ -532,6 +781,10 @@ def summary_markdown(report, examples):
         f"{report['editions']} editions. {report['errors']} open errors "
         f"(limit {report['max_errors']}, audit {state}), {report['errors_hidden_or_flagged']} errors on "
         f"hidden or already flagged editions, {report['warnings']} warnings. "
+        f"Rank joins: {report['rank_joins']['joins']} in {report['rank_joins']['series']} series, "
+        f"{report['rank_joins']['withheld']} rows withheld for a title that disagrees; "
+        f"{report['merges']['records']} records of another acronym merged into "
+        f"{report['merges']['editions']} editions. "
         "Full list: `data/review/audit.json`.",
         "",
         "| Check | Severity | Count | Open | Examples |",
@@ -555,6 +808,7 @@ def main(argv=None):
     parser.add_argument("--root", default=str(ROOT), help="repository root")
     parser.add_argument("--public", default=None, help="data/public folder (default: <root>/data/public)")
     parser.add_argument("--config", default=None, help="audit settings (default: <root>/data/taxonomy/audit.yaml)")
+    parser.add_argument("--raw", default=None, help="raw data with rankings/ (default: <root>/data/raw)")
     parser.add_argument("--out", default=None, help="report file (default: <root>/data/review/audit.json)")
     parser.add_argument("--year", type=int, default=None, help="current year (default: this year, UTC)")
     args = parser.parse_args(argv)
@@ -565,7 +819,11 @@ def main(argv=None):
     if not (public / "index.json").exists():
         print(f"No {public / 'index.json'}, nothing to audit")
         return 0
-    report = run(public, config, args.year or datetime.now(timezone.utc).year)
+    raw = Path(args.raw) if args.raw else root / "data" / "raw"
+    sources_path = root / "data" / "taxonomy" / "ranking_sources.yaml"
+    sources = yaml.safe_load(sources_path.read_text(encoding="utf-8")) if sources_path.exists() else []
+    report = run(public, config, args.year or datetime.now(timezone.utc).year,
+                 raw if raw.exists() else None, sources or [])
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=1, ensure_ascii=False, sort_keys=False) + "\n", encoding="utf-8")
     print(summary_text(report, config["examples"]))

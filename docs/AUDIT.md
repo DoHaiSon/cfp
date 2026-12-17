@@ -38,6 +38,21 @@ run makes no new commit.
 | `city_missing` | warning | A location with several parts and a resolved country, but no city, when some part is not a country, a state or region, or an online or hybrid word (`Arizona, USA` is not counted) |
 | `possible_duplicate` | warning | Two editions with the same acronym and year but different start dates, unless they are told apart: different rows of one ranking table, names with no distinctive words in common on different sites, or different countries more than 3 days apart |
 | `astar_missing_recent` | warning | A series ranked A* in one of the `astar_table_count` (2) newest tables marked `latest` in `ranking_sources.yaml` (or an `astar_tables` list in `audit.yaml`) that has editions in the data, but none this year or next |
+| `rank_title_mismatch` | warning | A ranking row has the series acronym but was not joined because its title names another event (the communications conference ATC and "Advanced and Trusted Computing") |
+| `rank_override_blocks` | warning | An override leaves a series unranked although a row with its acronym has a title that agrees (a series id that moved to another event) |
+| `rank_join_weak` | warning | A rank joined by the matcher although the series name and the row title disagree and the acronym does not spell the title |
+| `merge_title_mismatch` | warning | A record with another acronym merged into an edition, whose name lacks a distinctive word of the edition name (ICSIP "Signal and Image Processing" in ICBIP "Biomedical Signal and Image Processing") |
+
+## Rank joins and merges
+
+With `data/raw` at hand (`--raw`, default `<root>/data/raw`) the report also
+lists, under `rank_joins`, every series joined to a ranking-table row and
+every row with the series acronym that was not joined, grouped by row title,
+with the series names, the tables, the match, and how well the names agree
+(`same`, `subset`, `overlap`, `acronym_only` or `different`, with the share
+of distinctive words in common). Under `merges` it lists every edition that
+took in a record with another acronym, with both names and their agreement.
+These lists are for review; only the four warnings above come from them.
 
 ## When the run fails
 

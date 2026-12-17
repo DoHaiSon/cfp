@@ -1,0 +1,75 @@
+# Rank joins that the title check of 2026-12-17 (pipeline/normalize/ranking.py,
+# title_check) no longer makes on its own because the series was renamed and
+# the ranking table keeps only the old name. Each row is named by its CORE
+# portal id (first column of data/raw/rankings/*.csv).
+#
+# The "sas: none" entry of review-ranks-2026-12-15.yaml is gone: it was written
+# for the IEEE Sensors Applications Symposium when that event had the series
+# id "sas"; the id now belongs to the Static Analysis Symposium (CORE record
+# 1763), which the entry kept from its rank. The title check tells the two
+# apart by itself (the sensors symposium, now "sas-ce8c", stays unranked).
+
+
+# forte: the series is IFIP FORTE, "International Conference on Formal Techniques for (Networked and) Distributed Systems", held each year at DisCoTec (https://www.discotec.org/). CORE record 805 (https://portal.core.edu.au/conf-ranks/805/), acronym FORTE in every table, keeps the name of the joint FORTE/PSTV conference that FORTE grew out of ("Formal Description Techniques and Protocol Specification, Testing, And Verification"); its FoR codes 0803 and 4612 (software engineering, formal methods) are FORTE's field. No other FORTE row is in any table.
+
+- series: forte
+  ranking:
+    ICORE2026: {acronym: "FORTE", title: "IFIP Joint International Conference on Formal Description Techniques and Protocol Specification, Testing, And Verification"}
+    CORE2023: {acronym: "FORTE", title: "IFIP Joint International Conference on Formal Description Techniques and Protocol Specification, Testing, And Verification"}
+    CORE2018: {acronym: "FORTE", title: "IFIP Joint International Conference on Formal Description Techniques and Protocol Specification, Testing, And Verification"}
+    CORE2017: {acronym: "FORTE", title: "IFIP Joint International Conference on Formal Description Techniques and Protocol Specification, Testing, And Verification"}
+    CORE2014: {acronym: "FORTE", title: "IFIP Joint International Conference on Formal Description Techniques and Protocol Specification, Testing, And Verification"}
+    CORE2013: {acronym: "FORTE", title: "IFIP Joint International Conference on Formal Description Techniques and Protocol Specification, Testing, And Verification"}
+    ERA2010: {acronym: "FORTE", title: "IFIP Joint International Conference on Formal Description Techniques and Protocol Specification, Testing, And Verification"}
+    CORE2008: {acronym: "FORTE", title: "IFIP Joint International Conference on Formal Description Techniques and Protocol Specification, Testing, And Verification"}
+
+# dyspan: completes the dyspan entry of review-ranks-2026-12-15.yaml (same evidence: the 2027 edition is the IEEE International Symposium on Dynamic Spectrum Access Networks, EDAS lists it under the new name "Spectrum Innovation"). The ERA2010 row "IEEE International Dynamic Spectrum Access Networks Symposium" (DySPAN) was joined by acronym alone before; the title check now asks for it to be named.
+
+- series: dyspan
+  ranking:
+    ERA2010: {acronym: "IEEE DYSPAN", title: "IEEE International Dynamic Spectrum Access Networks Symposium"}
+
+# eurocrypt: the IACR's European conference (https://iacr.org/meetings/eurocrypt/) is formally the "Annual International Conference on the Theory and Applications of Cryptographic Techniques"; CORE record 1242 (https://portal.core.edu.au/conf-ranks/1242/), acronym EuroCrypt, FoR 0804/4604 (data and cryptography). Sources list the 2027 edition only as "European Cryptology Conference", so the title check cannot see it. Never ranked before this check either.
+
+- series: eurocrypt
+  ranking:
+    ICORE2026: {acronym: "EuroCrypt", title: "International Conference on the Theory and Application of Cryptographic Techniques"}
+    CORE2023: {acronym: "EuroCrypt", title: "International Conference on the Theory and Application of Cryptographic Techniques"}
+    CORE2021: {acronym: "EuroCrypt", title: "International Conference on the Theory and Application of Cryptographic Techniques"}
+    CORE2020: {acronym: "EuroCrypt", title: "International Conference on the Theory and Application of Cryptographic Techniques"}
+    CORE2018: {acronym: "EuroCrypt", title: "International Conference on the Theory and Application of Cryptographic Techniques"}
+    CORE2017: {acronym: "EuroCrypt", title: "International Conference on the Theory and Application of Cryptographic Techniques"}
+    CORE2014: {acronym: "EuroCrypt", title: "International Conference on the Theory and Application of Cryptographic Techniques"}
+    CORE2013: {acronym: "EuroCrypt", title: "International Conference on the Theory and Application of Cryptographic Techniques"}
+    ERA2010: {acronym: "EuroCrypt", title: "International Conference on the Theory and Application of Cryptographic Techniques"}
+    CORE2008: {acronym: "EuroCrypt", title: "International Conference on the Theory and Application of Cryptographic Techniques"}
+
+# sigmetrics: ACM SIGMETRICS, the "ACM SIGMETRICS International Conference on Measurement and Modeling of Computer Systems" (https://www.sigmetrics.org/). CORE record 39 (https://portal.core.edu.au/conf-ranks/39/) keeps only the conference part of the name; the source names the series by its SIG ("ACM Special Interest Group on Measurement and Evaluation"). Never ranked before this check either.
+
+- series: sigmetrics
+  ranking:
+    ICORE2026: {acronym: "SIGMETRICS", title: "Measurement and Modeling of Computer Systems"}
+    CORE2023: {acronym: "SIGMETRICS", title: "Measurement and Modeling of Computer Systems"}
+    CORE2021: {acronym: "SIGMETRICS", title: "Measurement and Modeling of Computer Systems"}
+    CORE2020: {acronym: "SIGMETRICS", title: "Measurement and Modeling of Computer Systems"}
+    CORE2018: {acronym: "SIGMETRICS", title: "Measurement and Modeling of Computer Systems"}
+    CORE2017: {acronym: "SIGMETRICS", title: "Measurement and Modeling of Computer Systems"}
+    CORE2014: {acronym: "SIGMETRICS", title: "Measurement and Modeling of Computer Systems"}
+    CORE2013: {acronym: "SIGMETRICS", title: "Measurement and Modeling of Computer Systems"}
+    ERA2010: {acronym: "SIGMETRICS", title: "Measurement and Modeling of Computer Systems"}
+    CORE2008: {acronym: "SIGMETRICS", title: "Measurement and Modeling of Computer Systems"}
+
+# nldb: NLDB is the "International Conference on Applications of Natural Language to Information Systems", renamed from "... to Data Bases" (the acronym kept its old letters). CORE record 144 (https://portal.core.edu.au/conf-ranks/144/), FoR 0806/4602/4605 (information systems, NLP). Never ranked before this check either.
+
+- series: nldb
+  ranking:
+    ICORE2026: {acronym: "NLDB", title: "Applications of Natural Language to Data Bases"}
+    CORE2023: {acronym: "NLDB", title: "Applications of Natural Language to Data Bases"}
+    CORE2021: {acronym: "NLDB", title: "Applications of Natural Language to Data Bases"}
+    CORE2020: {acronym: "NLDB", title: "Applications of Natural Language to Data Bases"}
+    CORE2018: {acronym: "NLDB", title: "Applications of Natural Language to Data Bases"}
+    CORE2017: {acronym: "NLDB", title: "Applications of Natural Language to Data Bases"}
+    CORE2014: {acronym: "NLDB", title: "Applications of Natural Language to Data Bases"}
+    CORE2013: {acronym: "NLDB", title: "Applications of Natural Language to Data Bases"}
+    ERA2010: {acronym: "NLDB", title: "Applications of Natural Language to Data Bases"}
+    CORE2008: {acronym: "NLDB", title: "Applications of Natural Language to Data Bases"}

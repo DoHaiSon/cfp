@@ -295,3 +295,52 @@ def test_astar_tables_follow_ranking_sources(tmp_path):
 
     (taxonomy / "audit.yaml").write_text("astar_tables: [CORE2008]\n")
     assert audit.load_config(taxonomy / "audit.yaml")["astar_tables"] == ["CORE2008"]
+
+
+def test_rank_joins_and_merges_are_listed(tmp_path, config):
+    raw = tmp_path / "raw"
+    (raw / "rankings").mkdir(parents=True)
+    (raw / "rankings" / "ICORE2026.csv").write_text(
+        '921,"International Conference on Advanced and Trusted Computing",ATC,ICORE2026,C,No,4604,,\n'
+        '39,"Measurement and Modeling of Computer Systems",SIGMETRICS,ICORE2026,A*,Yes,4612,,\n'
+        '1763,"Static Analysis Symposium",SAS,ICORE2026,A,Yes,4612,,\n')
+    (raw / "wikicfp").mkdir()
+    records = [
+        {"source": "wikicfp", "source_id": "1", "acronym": "ICBIP",
+         "name": "International Conference on Biomedical Signal and Image Processing"},
+        {"source": "wikicfp", "source_id": "2", "acronym": "ICSIP",
+         "name": "International Conference on Signal and Image Processing"},
+        {"source": "wikicfp", "source_id": "3", "acronym": "TheWebConf",
+         "name": "ACM TheWebConf 2027 Conference Short Papers"},
+    ]
+    (raw / "wikicfp" / "2026-12-01.jsonl").write_text("".join(json.dumps(record) + "\n" for record in records))
+    sources = [{"id": "ICORE2026", "latest": True}]
+
+    def ranked(table_result):
+        return {"ICORE2026": table_result}
+
+    editions = [
+        edition("atc-2027", name="International Conference on Advanced Technologies for Communications",
+                rankings=ranked({"rank": None, "match": "none", "title": None})),
+        edition("sigmetrics-2027", name="ACM Special Interest Group on Measurement and Evaluation",
+                rankings=ranked({"rank": "A*", "match": "override",
+                                 "title": "Measurement and Modeling of Computer Systems"})),
+        edition("sas-2027", name="International Static Analysis Symposium",
+                rankings=ranked({"rank": None, "match": "override", "title": None})),
+        edition("icbip-2027", name="International Conference on Biomedical Signal and Image Processing",
+                sources=[{"ref": "wikicfp:1"}, {"ref": "wikicfp:2"}]),
+        edition("www-2027", name="The Web Conference 2027", sources=[{"ref": "wikicfp:3"}]),
+    ]
+    report = audit.run(write_public(tmp_path / "public", editions), config, 2026, raw, sources)
+    assert ids(report, "rank_title_mismatch") == ["atc"]
+    assert ids(report, "rank_override_blocks") == ["sas"]
+    assert ids(report, "rank_join_weak") == []  # an override someone checked
+    assert ids(report, "merge_title_mismatch") == ["icbip-2027"]
+    joins = {entry["series"]: entry["joins"] for entry in report["rank_joins"]["items"]}
+    assert joins["atc"][0]["match"] == "withheld" and joins["atc"][0]["agreement"] == "different"
+    assert joins["sigmetrics"][0]["joined"] and joins["sigmetrics"][0]["ranks"] == {"ICORE2026": "A*"}
+    assert report["rank_joins"]["joins"] == 1 and report["rank_joins"]["withheld"] == 1
+    merged = {entry["edition"]: entry["records"] for entry in report["merges"]["items"]}
+    assert merged["www-2027"][0]["agreement"] == "same"  # TheWebConf read as "The Web Conf"
+    assert [record["acronym"] for record in merged["icbip-2027"]] == ["ICSIP"]
+    assert report["errors"] == 0
