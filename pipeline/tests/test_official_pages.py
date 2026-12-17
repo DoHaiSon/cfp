@@ -815,6 +815,8 @@ def test_dates_and_place_after_the_title_joined_by_at(countries):
     ("Call for Papers, Submission, Registration, and Sponsors have been updated", None),
     ("Important Dates has been updated.", None),
     ("Committee and some other typos have been upldated", None),
+    ("Details are modified : Call for Contributions, Submission, Registration and Venue", None),
+    ("Program is now updated", None),
     ("Submission deadline has been extended", "submission"),
     ("Paper submission deadline", "submission"),
 ])
