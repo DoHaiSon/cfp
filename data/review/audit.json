@@ -1,6 +1,6 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-17T09:09:50Z",
+ "data_generated_at": "2026-12-17T09:18:11Z",
  "year": 2026,
  "editions": 3678,
  "errors": 0,
@@ -10,9 +10,9 @@
  "failed": false,
  "rank_joins": {
   "series": 729,
-  "joins": 4976,
+  "joins": 5025,
   "withheld": 947,
-  "not_joined": 130,
+  "not_joined": 31,
   "items": [
    {
     "series": "aaac",
@@ -1119,6 +1119,19 @@
     ],
     "joins": [
      {
+      "title": "Artificial Intelligence in Education",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "44"
+      },
+      "match": "fuzzy_title",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
       "title": "International Conference on Artificial Intelligence in Education",
       "joined": true,
       "tables": [
@@ -1146,17 +1159,6 @@
        "Qualis2012": "B1"
       },
       "match": "exact_acronym",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
-      "title": "Artificial Intelligence in Education",
-      "joined": false,
-      "tables": [
-       "MSAR2014",
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
       "agreement": "same",
       "score": 1.0
      }
@@ -1503,6 +1505,10 @@
       "title": "Australasian Joint Conference on Artificial Intelligence",
       "joined": true,
       "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
        "CORE2020",
        "CORE2021",
        "CORE2023",
@@ -1510,6 +1516,10 @@
        "ICORE2026"
       ],
       "ranks": {
+       "CORE2013": "Australasian",
+       "CORE2014": "Australasian",
+       "CORE2017": "Australasian",
+       "CORE2018": "Australasian",
        "CORE2020": "Australasian",
        "CORE2021": "Australasian",
        "CORE2023": "Australasian",
@@ -2126,6 +2136,19 @@
     ],
     "joins": [
      {
+      "title": "Automated Software Engineering",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "44"
+      },
+      "match": "fuzzy_title",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
       "title": "Automated Software Engineering Conference",
       "joined": true,
       "tables": [
@@ -2166,17 +2189,6 @@
        "Qualis2012": "A1"
       },
       "match": "exact_acronym",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
-      "title": "Automated Software Engineering",
-      "joined": false,
-      "tables": [
-       "MSAR2014",
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
       "agreement": "same",
       "score": 1.0
      }
@@ -2395,6 +2407,19 @@
       "score": 1.0
      },
      {
+      "title": "Architectural Support for Programming Languages and Operating Systems",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "44"
+      },
+      "match": "fuzzy_title",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
       "title": "International Conference on Architectural Support for Programming Languages and Operating Systems",
       "joined": true,
       "tables": [
@@ -2404,17 +2429,6 @@
        "Qualis2012": "A1"
       },
       "match": "exact_acronym",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
-      "title": "Architectural Support for Programming Languages and Operating Systems",
-      "joined": false,
-      "tables": [
-       "MSAR2014",
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
       "agreement": "same",
       "score": 1.0
      }
@@ -3610,6 +3624,19 @@
     ],
     "joins": [
      {
+      "title": "Conference on Decision and Control",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "84"
+      },
+      "match": "fuzzy_title",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
       "title": "IEEE Conference on Decision and Control",
       "joined": true,
       "tables": [
@@ -3631,17 +3658,6 @@
        "Qualis2012": "B1"
       },
       "match": "exact_acronym",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
-      "title": "Conference on Decision and Control",
-      "joined": false,
-      "tables": [
-       "MSAR2014",
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
       "agreement": "same",
       "score": 1.0
      }
@@ -3842,12 +3858,14 @@
      },
      {
       "title": "Symposium on Code Generation and Optimization",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "29"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -3880,6 +3898,19 @@
     ],
     "joins": [
      {
+      "title": "Cryptographic Hardware and Embedded Systems",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "53"
+      },
+      "match": "fuzzy_title",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
       "title": "Workshop on Cryptographic Hardware and Embedded Systems",
       "joined": true,
       "tables": [
@@ -3909,18 +3940,6 @@
        "Qualis2012": "A1"
       },
       "match": "exact_acronym",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
-      "title": "Cryptographic Hardware and Embedded Systems",
-      "joined": false,
-      "tables": [
-       "MSAR2014",
-       "MSAR2014",
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
       "agreement": "same",
       "score": 1.0
      }
@@ -4369,13 +4388,14 @@
      },
      {
       "title": "International Conference on Information and Knowledge Management",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "67"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -4431,6 +4451,19 @@
       "title": "International Conference on Complex, Intelligent and Software Intensive Systems",
       "joined": true,
       "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "8"
+      },
+      "match": "fuzzy_title",
+      "agreement": "subset",
+      "score": 0.83
+     },
+     {
+      "title": "International Conference on Complex, Intelligent and Software Intensive Systems",
+      "joined": true,
+      "tables": [
        "CORE2013",
        "CORE2014",
        "CORE2017",
@@ -4453,18 +4486,6 @@
        "ICORE2026": "C"
       },
       "match": "override",
-      "agreement": "subset",
-      "score": 0.83
-     },
-     {
-      "title": "International Conference on Complex, Intelligent and Software Intensive Systems",
-      "joined": false,
-      "tables": [
-       "MSAR2014",
-       "MSAR2014",
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
       "agreement": "subset",
       "score": 0.83
      }
@@ -5096,6 +5117,19 @@
       "score": 0.67
      },
      {
+      "title": "Computational Learning Theory",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "58"
+      },
+      "match": "fuzzy_title",
+      "agreement": "subset",
+      "score": 0.67
+     },
+     {
       "title": "Conference on Learning Theory",
       "joined": true,
       "tables": [
@@ -5125,17 +5159,6 @@
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
-     },
-     {
-      "title": "Computational Learning Theory",
-      "joined": false,
-      "tables": [
-       "MSAR2014",
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
-      "agreement": "subset",
-      "score": 0.67
      }
     ]
    },
@@ -5481,6 +5504,19 @@
     ],
     "joins": [
      {
+      "title": "Coordination Models and Languages",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "26"
+      },
+      "match": "fuzzy_title",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
       "title": "International Conference on Coordination Models and Languages",
       "joined": true,
       "tables": [
@@ -5508,17 +5544,6 @@
        "ICORE2026": "C"
       },
       "match": "exact_acronym",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
-      "title": "Coordination Models and Languages",
-      "joined": false,
-      "tables": [
-       "MSAR2014",
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
       "agreement": "same",
       "score": 1.0
      }
@@ -5626,12 +5651,14 @@
      },
      {
       "title": "Principles and Practice of Constraint Programming",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "54"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -6461,6 +6488,19 @@
     ],
     "joins": [
      {
+      "title": "Database Systems for Advanced Applications",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "26"
+      },
+      "match": "fuzzy_title",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
       "title": "International Conference on Database Systems for Advanced Applications",
       "joined": true,
       "tables": [
@@ -6490,17 +6530,6 @@
        "Qualis2012": "B1"
       },
       "match": "exact_acronym",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
-      "title": "Database Systems for Advanced Applications",
-      "joined": false,
-      "tables": [
-       "MSAR2014",
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
       "agreement": "same",
       "score": 1.0
      }
@@ -8047,12 +8076,14 @@
      },
      {
       "title": "Euromicro Conference on Real-Time Systems",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "39"
+      },
+      "match": "fuzzy_title",
       "agreement": "overlap",
       "score": 0.75
      }
@@ -9428,6 +9459,19 @@
     ],
     "joins": [
      {
+      "title": "EuroSys Conference",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "30"
+      },
+      "match": "fuzzy_title",
+      "agreement": "acronym_only",
+      "score": 0.0
+     },
+     {
       "title": "European Conference on Computer Systems",
       "joined": true,
       "tables": [
@@ -9468,17 +9512,6 @@
        "ICORE2026": "A"
       },
       "match": "exact_acronym",
-      "agreement": "acronym_only",
-      "score": 0.0
-     },
-     {
-      "title": "EuroSys Conference",
-      "joined": false,
-      "tables": [
-       "MSAR2014",
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
       "agreement": "acronym_only",
       "score": 0.0
      }
@@ -9561,13 +9594,14 @@
      },
      {
       "title": "European Society for Fuzzy Logic and Technology",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "10"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -10380,6 +10414,19 @@
     ],
     "joins": [
      {
+      "title": "Formal Techniques for Networked and Distributed Systems",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "28"
+      },
+      "match": "fuzzy_title",
+      "agreement": "subset",
+      "score": 0.8
+     },
+     {
       "title": "IFIP Joint International Conference on Formal Description Techniques and Protocol Specification, Testing, And Verification",
       "joined": true,
       "tables": [
@@ -10405,17 +10452,6 @@
       "match": "override",
       "agreement": "different",
       "score": 0.29
-     },
-     {
-      "title": "Formal Techniques for Networked and Distributed Systems",
-      "joined": false,
-      "tables": [
-       "MSAR2014",
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
-      "agreement": "subset",
-      "score": 0.8
      },
      {
       "title": "IFIP WG 6.1 International Conference on Formal Methods for Networked and Distributed Systems",
@@ -12206,12 +12242,14 @@
      },
      {
       "title": "International Conference on Algorithms and Architectures for Parallel Processing",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "11"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -13485,7 +13523,8 @@
        "CORE2018",
        "CORE2020",
        "CORE2021",
-       "ERA2010"
+       "ERA2010",
+       "MSAR2014"
       ],
       "ranks": {
        "CORE2008": "A",
@@ -13495,33 +13534,12 @@
        "CORE2018": "A",
        "CORE2020": "A",
        "CORE2021": "A",
-       "ERA2010": "A"
+       "ERA2010": "A",
+       "MSAR2014": "27"
       },
       "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
-     },
-     {
-      "title": "International Conference on Computational Science",
-      "joined": false,
-      "tables": [
-       "MSAR2014",
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
-      "title": "International Conference on Conceptual Structures",
-      "joined": false,
-      "tables": [
-       "MSAR2014",
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
-      "agreement": "different",
-      "score": 0.0
      }
     ]
    },
@@ -14011,12 +14029,14 @@
      },
      {
       "title": "International Conference on Data Engineering",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "104"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -15595,12 +15615,14 @@
      },
      {
       "title": "International Conference on Machine Learning",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "127"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -16155,12 +16177,14 @@
      },
      {
       "title": "International Conference on Program Comprehension",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "37"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -17391,6 +17415,19 @@
     ],
     "joins": [
      {
+      "title": "Interaction Design And Children",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "19"
+      },
+      "match": "fuzzy_title",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
       "title": "Interaction Design and Children (ACM)",
       "joined": true,
       "tables": [
@@ -17445,26 +17482,6 @@
       "match": "withheld",
       "agreement": "different",
       "score": 0.0
-     },
-     {
-      "title": "Interaction Design And Children",
-      "joined": false,
-      "tables": [
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
-      "title": "Interaction Design and Children",
-      "joined": false,
-      "tables": [
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
-      "agreement": "same",
-      "score": 1.0
      },
      {
       "title": "International Conference on Digital Content, Multimedia Technology and its Applications",
@@ -18131,22 +18148,15 @@
       "score": 1.0
      },
      {
-      "title": "ACM SIGCOMM Internet Measurement Conference",
-      "joined": false,
-      "tables": [
-       "ERA2010"
-      ],
-      "match": "ambiguous",
-      "agreement": "subset",
-      "score": 0.67
-     },
-     {
       "title": "Internet Measurement Conference",
-      "joined": false,
+      "joined": true,
       "tables": [
        "ERA2010"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "ERA2010": "A"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -19002,12 +19012,14 @@
      },
      {
       "title": "International Conference on Intelligent RObots and Systems",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "70"
+      },
+      "match": "fuzzy_title",
       "agreement": "subset",
       "score": 0.75
      }
@@ -20062,12 +20074,14 @@
      },
      {
       "title": "International Symposium on Symbolic and Algebraic Computation",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "37"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -20249,7 +20263,8 @@
        "CORE2021",
        "CORE2023",
        "ERA2010",
-       "ICORE2026"
+       "ICORE2026",
+       "MSAR2014"
       ],
       "ranks": {
        "CORE2008": "A",
@@ -20261,32 +20276,12 @@
        "CORE2021": "A",
        "CORE2023": "A",
        "ERA2010": "B",
-       "ICORE2026": "A"
+       "ICORE2026": "A",
+       "MSAR2014": "69"
       },
       "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
-     },
-     {
-      "title": "International Semantic Web Conference",
-      "joined": false,
-      "tables": [
-       "MSAR2014",
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
-      "title": "International Symposium on Wearable Computers",
-      "joined": false,
-      "tables": [
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
-      "agreement": "different",
-      "score": 0.0
      }
     ]
    },
@@ -22966,12 +22961,14 @@
      },
      {
       "title": "Model Driven Engineering Languages and Systems",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "22"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -23169,12 +23166,14 @@
      },
      {
       "title": "International Workshop on Modeling Analysis and Simulation of Wireless and Mobile Systems",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "35"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -23895,12 +23894,14 @@
      },
      {
       "title": "IEEE/IFIP Network Operations and Management Symposium",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "3"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -23959,12 +23960,14 @@
      },
      {
       "title": "Network and Operating System Support for Digital Audio and Video",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "59"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -23977,6 +23980,19 @@
      "USENIX Symposium on Networked Systems Design and Implementation"
     ],
     "joins": [
+     {
+      "title": "Networked Systems Design and Implementation",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "58"
+      },
+      "match": "fuzzy_title",
+      "agreement": "subset",
+      "score": 0.8
+     },
      {
       "title": "Symposium on Networked Systems, Design and Implementation",
       "joined": true,
@@ -24018,17 +24034,6 @@
        "Qualis2012": "A1"
       },
       "match": "exact_acronym",
-      "agreement": "subset",
-      "score": 0.8
-     },
-     {
-      "title": "Networked Systems Design and Implementation",
-      "joined": false,
-      "tables": [
-       "MSAR2014",
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
       "agreement": "subset",
       "score": 0.8
      }
@@ -24183,12 +24188,14 @@
      },
      {
       "title": "Conference on Object-Oriented Programming Systems, Languages, and Applications",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "59"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -24353,34 +24360,16 @@
      },
      {
       "title": "International Conference on Parallel Architectures and Compilation Techniques",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "48"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
-     },
-     {
-      "title": "Parallel Architectures and Compilation Techniques",
-      "joined": false,
-      "tables": [
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
-      "title": "Parallel Computing Technologies",
-      "joined": false,
-      "tables": [
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
-      "agreement": "different",
-      "score": 0.25
      }
     ]
    },
@@ -24955,12 +24944,14 @@
      },
      {
       "title": "IEEE International Symposium on Personal, Indoor and Mobile Radio Communications",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "43"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -27820,12 +27811,14 @@
      },
      {
       "title": "Conference On Embedded Networked Sensor Systems",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "69"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -29954,12 +29947,14 @@
      },
      {
       "title": "Uncertainty in Artificial Intelligence",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "82"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -30334,6 +30329,19 @@
     ],
     "joins": [
      {
+      "title": "Computer Vision Theory and Applications",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "10"
+      },
+      "match": "fuzzy_title",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
       "title": "International Conference on Computer Vision Theory and Applications",
       "joined": true,
       "tables": [
@@ -30362,26 +30370,6 @@
       "match": "exact_acronym",
       "agreement": "subset",
       "score": 0.75
-     },
-     {
-      "title": "Computer Vision Theory and Applications",
-      "joined": false,
-      "tables": [
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
-      "title": "International Conference on Computer Vision Theory and Applications",
-      "joined": false,
-      "tables": [
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
-      "agreement": "same",
-      "score": 1.0
      }
     ]
    },
@@ -30955,6 +30943,19 @@
     ],
     "joins": [
      {
+      "title": "IEEE Wireless Communications & Networking Conference",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "18"
+      },
+      "match": "fuzzy_title",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
       "title": "IEEE Wireless Communications and Networking Conference",
       "joined": true,
       "tables": [
@@ -30995,17 +30996,6 @@
        "Qualis2012": "A2"
       },
       "match": "exact_acronym",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
-      "title": "IEEE Wireless Communications & Networking Conference",
-      "joined": false,
-      "tables": [
-       "MSAR2014",
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
       "agreement": "same",
       "score": 1.0
      }
@@ -31087,22 +31077,15 @@
       "score": 1.0
      },
      {
-      "title": "International Conference on Web Information Systems and Technologies",
-      "joined": false,
-      "tables": [
-       "MSAR2014"
-      ],
-      "match": "ambiguous",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
       "title": "Web Information Systems and Technologies",
-      "joined": false,
+      "joined": true,
       "tables": [
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "9"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -31852,12 +31835,14 @@
      },
      {
       "title": "Web Search and Data Mining",
-      "joined": false,
+      "joined": true,
       "tables": [
-       "MSAR2014",
        "MSAR2014"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "MSAR2014": "19"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -31948,7 +31933,7 @@
      },
      {
       "title": "Conference on Agile Software Development",
-      "joined": false,
+      "joined": true,
       "tables": [
        "CORE2013",
        "CORE2014",
@@ -31956,7 +31941,14 @@
        "CORE2018",
        "ERA2010"
       ],
-      "match": "ambiguous",
+      "ranks": {
+       "CORE2013": "B",
+       "CORE2014": "B",
+       "CORE2017": "B",
+       "CORE2018": "B",
+       "ERA2010": "B"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      },
@@ -31969,20 +31961,6 @@
       "match": "withheld",
       "agreement": "different",
       "score": 0.33
-     },
-     {
-      "title": "International Conference on Agile Software Development (chnaged in 2010, was International Conference on extreme Programming and Flexible Processes in Software Engineering)",
-      "joined": false,
-      "tables": [
-       "CORE2013",
-       "CORE2014",
-       "CORE2017",
-       "CORE2018",
-       "ERA2010"
-      ],
-      "match": "ambiguous",
-      "agreement": "same",
-      "score": 1.0
      },
      {
       "title": "Workshops on Database Theory",
