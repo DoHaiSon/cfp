@@ -9,6 +9,7 @@
     "schema_version": { "const": 1 },
     "version": { "type": "string", "description": "Short hash of the data, added to the address of every part so a new build is never mixed with an old one." },
     "generated_at": { "type": ["string", "null"] },
+    "data_updated_at": { "type": ["string", "null"], "description": "From index.json: time the published data last changed, which the footer shows." },
     "demo": { "type": "boolean" },
     "counts": {
       "type": "object",

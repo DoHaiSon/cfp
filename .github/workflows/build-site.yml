@@ -78,6 +78,7 @@ jobs:
             `| Of which workshops | ${workshops} |`,
             `| Edition detail files | ${details} |`,
             `| Generated at | ${index.generated_at || "unknown"} |`,
+            `| Data updated at | ${index.data_updated_at || index.generated_at || "unknown"} |`,
             "",
           ];
           if (!editions.length) lines.push("No real data yet, the site shows the sample data.", "");

@@ -12,7 +12,7 @@ import { createAgenda } from "./agenda.js";
 import { createCalendar } from "./calendar.js";
 import { placeText } from "./calendar_items.js";
 import { mainParts, pageKey, shownView } from "./calendar_view.js";
-import { createStore, loadCatalog, loadManifest, prefetchEditions, rankSources } from "./data.js";
+import { createStore, dataUpdatedAt, loadCatalog, loadManifest, prefetchEditions, rankSources } from "./data.js";
 import { addMonths } from "./data_codec.js";
 import { createDayList } from "./day_list.js";
 import { createDetail } from "./detail.js";
@@ -168,6 +168,7 @@ async function start() {
   const data = {
     demo: Boolean(manifest.demo),
     generatedAt: manifest.generated_at || null,
+    dataUpdatedAt: dataUpdatedAt(manifest),
     rankings: manifest.rankings,
     topics: manifest.topics,
     facets: manifest.facets,
@@ -178,7 +179,7 @@ async function start() {
     banner.textContent = t("app.demo");
     banner.hidden = false;
   }
-  const updated = data.generatedAt ? formatDay(String(data.generatedAt).slice(0, 10)) : null;
+  const updated = data.dataUpdatedAt ? formatDay(String(data.dataUpdatedAt).slice(0, 10)) : null;
   if (updated) {
     $("updated").textContent = t("app.updated", { date: updated });
     $("updated").hidden = false;

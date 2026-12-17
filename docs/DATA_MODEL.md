@@ -88,6 +88,13 @@ plan section 3.1: `series_id`, `name`, `kind`, `parent_id`, `country`,
 `city`, `start`, `end`, `publisher`, `topics`, `rank_latest`, `milestones`,
 `homepage`, `flags`. `demo: true` marks sample data.
 
+`generated_at` is the time of the run that wrote the file. `data_updated_at`
+is the time the published content (the editions, `rankings.json` and
+`topics.json`, run times left out) last changed: a run with no new data keeps
+the last value, and the site's "Updated" date shows it. The Normalize
+workflow commits nothing when only the run times changed
+(`pipeline/normalize/stamps.py`).
+
 - `milestones` holds one track only, which is what the calendar draws, each
   milestone with its `track`. Track names fall into classes set by rules in
   `data/taxonomy/tracks.yaml`: `main` (`main`, `research track`, ...),

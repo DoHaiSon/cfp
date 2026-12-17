@@ -14,6 +14,14 @@
       "const": 1
     },
     "generated_at": {
+      "description": "Time of the normalization run that wrote the file.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "data_updated_at": {
+      "description": "Time the published editions, rankings or topics last changed. The site's Updated date reads it. A run with no new data keeps the last value.",
       "type": [
         "string",
         "null"

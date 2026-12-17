@@ -13,7 +13,10 @@ name: Normalize data
 # data/state/series.json, the list of every series seen so far, which the
 # next fetch of official pages looks for new editions from.
 #
-# The outputs are not committed when the normalization fails or when the
+# The outputs are not committed when only the run time in them changed
+# (pipeline/normalize/stamps.py), so the site's "Updated" date, which reads
+# data_updated_at, moves only with new data. They are not committed either
+# when the normalization fails or when the
 # number of published editions falls to zero or by more than 30% against the
 # last commit, so a broken fetch never empties the site. A run started by
 # hand with allow_shrink lets an intended large drop through.
@@ -121,6 +124,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/public data/review data/state
           if git diff --cached --quiet; then echo "No change"; echo "CHANGED=0" >> "$GITHUB_ENV"; exit 0; fi
+          # A run with no new data still writes its own run time into the
+          # outputs. Commit nothing then, so the site and its "Updated" date
+          # stay as they are.
+          verdict=$(python -m pipeline.normalize.stamps)
+          if [ "$verdict" = "unchanged" ]; then
+            echo "Only run times changed, nothing to commit"
+            git reset -q
+            echo "CHANGED=0" >> "$GITHUB_ENV"
+            exit 0
+          fi
           git commit -m "data: normalize $(date -u +%FT%TZ)"
           # Other data workflows push to master too, so retry on a race.
           for attempt in 1 2 3 4 5; do

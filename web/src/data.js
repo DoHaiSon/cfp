@@ -10,6 +10,25 @@ const editionCache = new Map();
 const editionsLoaded = new Map();
 
 /**
+ * Time the published data last changed, for the "Updated" date.
+ *
+ * Parameters
+ * ----------
+ * source
+ *     ``index.json`` or the split manifest.
+ *
+ * Returns
+ * -------
+ * ``data_updated_at``, which a run with no new data leaves as it was, or
+ * ``generated_at`` (the time of the last run) for data written before that
+ * field existed, or ``null``.
+ */
+export function dataUpdatedAt(source) {
+  if (!source) return null;
+  return source.data_updated_at || source.generated_at || null;
+}
+
+/**
  * Read one JSON file.
  *
  * Parameters
@@ -61,6 +80,7 @@ export function usableEditions(editions) {
  * Returns
  * -------
  * A promise of an object with ``editions``, ``demo``, ``generatedAt``,
+ * ``dataUpdatedAt`` (see :func:`dataUpdatedAt`),
  * ``rankings`` (or ``null``) and ``topics`` (a list, maybe empty). Only a
  * missing index rejects. The other files are optional.
  */
@@ -74,6 +94,7 @@ export async function loadAll(fetchImpl = fetch) {
     editions: usableEditions(index.editions),
     demo: Boolean(index.demo),
     generatedAt: index.generated_at || null,
+    dataUpdatedAt: dataUpdatedAt(index),
     rankings,
     topics: (topics && Array.isArray(topics.topics) && topics.topics) || [],
   };
