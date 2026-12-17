@@ -353,6 +353,43 @@ test("the end of year swipes back and forth", async ({ page, browserName }, test
   await swipes("loading", 4);
   await page.waitForTimeout(2000);
   await swipes("loaded", 8);
+  // A check of the browser itself: a bare box that slides as a year does,
+  // with nothing else on the page changing. A gap at its end is the
+  // browser's, not the calendar's.
+  results.bare = await page.evaluate(async () => {
+    const gaps = [];
+    for (let turn = 0; turn < 8; turn += 1) {
+      const box = document.createElement("div");
+      box.style.cssText = "position:fixed;left:0;top:0;width:300px;height:300px;background:#888;z-index:99";
+      document.body.append(box);
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      const stamps = [];
+      let start = 0;
+      const animation = box.animate(
+        [{ transform: "translateX(300px)" }, { transform: "translateX(0)" }],
+        { duration: 380, easing: "cubic-bezier(0.32,0.72,0,1)" },
+      );
+      await animation.ready;
+      start = animation.startTime;
+      await new Promise((resolve) => {
+        const tick = (now) => {
+          stamps.push(now);
+          if (now < start + 700) requestAnimationFrame(tick);
+          else resolve();
+        };
+        requestAnimationFrame(tick);
+      });
+      box.remove();
+      const found = [];
+      for (let index = 1; index < stamps.length; index += 1) {
+        const ms = stamps[index] - stamps[index - 1];
+        if (stamps[index] > start + 266 && ms > 42) found.push(`${Math.round(stamps[index - 1] - start)}ms+${Math.round(ms)}`);
+      }
+      gaps.push(found.join(" ") || "-");
+      await new Promise((resolve) => setTimeout(resolve, 600));
+    }
+    return { settleDropped: 0, worst: 0, gaps };
+  });
   for (const round of [1, 2]) {
     await swipes(`base ${round}`, 8);
     await swipes(`copy kept ${round}`, 8, { keep: true });
