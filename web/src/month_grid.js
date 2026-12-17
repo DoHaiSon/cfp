@@ -4,7 +4,7 @@
  * is in month_math.js.
  */
 import { lang, t } from "./i18n.js";
-import { addMonths, dayMarks, monthMatrix, monthStart, moveDay, nextSelection, sameMonth } from "./month_math.js";
+import { addMonths, dayMarks, monthMatrix, monthShows, monthStart, moveDay, nextSelection, sameMonth } from "./month_math.js";
 import { followSwipe, whenIdle } from "./transitions.js";
 
 /** Day the week starts on, as in the main calendar. */
@@ -121,6 +121,12 @@ export function createMonthGrid(container, options) {
 
   let state = null;
   let focusDay = "";
+  /** What the grid shows, from ``monthShows``. */
+  let drawn = "";
+
+  function showsOf(shown, day) {
+    return monthShows(shown, day, { firstDay: FIRST_DAY, weeks: options.weeks || 6, lang: lang() });
+  }
 
   function cell(day) {
     return table.querySelector(`[data-day="${day}"]`);
@@ -132,10 +138,18 @@ export function createMonthGrid(container, options) {
       focusDay = sameMonth(state.selected, state.month) ? state.selected
         : sameMonth(state.today, state.month) ? state.today : state.month;
     }
+    // Data that lands just after a slide often leaves the month as it was:
+    // the grid then stays, as drawing it anew would show as a hitch while
+    // it settles.
+    const shows = showsOf(state, focusDay);
+    if (shows === drawn) {
+      if (options.onSwipe) whenIdle(prepareSides);
+      return;
+    }
+    drawn = shows;
     const hadFocus = table.contains(document.activeElement);
     table.replaceChildren();
     fill(table, state, focusDay);
-    sides = null;
     if (options.onSwipe) whenIdle(prepareSides);
     // Drawn again under the focus: keep it there without scrolling.
     if (hadFocus) cell(focusDay)?.focus({ preventScroll: true });
@@ -202,8 +216,11 @@ export function createMonthGrid(container, options) {
     }
   }
 
-  /** Months beside the one shown, drawn ahead for a drag, by step. */
-  let sides = null;
+  /**
+   * Months beside the one shown, drawn ahead for a drag, by step, each with
+   * what it shows, so it is drawn again only when that changes.
+   */
+  const sides = new Map();
 
   /**
    * The month before or after the one shown, drawn like the grid, for the
@@ -211,15 +228,16 @@ export function createMonthGrid(container, options) {
    */
   function side(step) {
     if (!state) return null;
-    sides = sides || new Map();
-    if (!sides.has(step)) {
-      const month = addMonths(state.month, step === "next" ? 1 : -1);
-      const page = document.createElement("table");
-      page.className = table.className;
-      fill(page, { ...state, month, selected: nextSelection(state.selected, month, state.today) }, "");
-      sides.set(step, page);
-    }
-    return sides.get(step);
+    const month = addMonths(state.month, step === "next" ? 1 : -1);
+    const beside = { ...state, month, selected: nextSelection(state.selected, month, state.today) };
+    const shows = showsOf(beside, "");
+    const known = sides.get(step);
+    if (known && known.shows === shows) return known.page;
+    const page = document.createElement("table");
+    page.className = table.className;
+    fill(page, beside, "");
+    sides.set(step, { shows, page });
+    return page;
   }
 
   function prepareSides() {

@@ -383,3 +383,34 @@ export function dayMarks(list, max = 3) {
   const types = events.slice(0, max).map((event) => (event.extendedProps && event.extendedProps.type) || "other");
   return { types, more: Math.max(0, events.length - max) };
 }
+
+/**
+ * What a month grid shows, as a string: two states with the same string
+ * draw the same grid, so a grid drawn from the first need not be drawn
+ * again for the second.
+ *
+ * Parameters
+ * ----------
+ * state
+ *     Object with ``month`` (a day of the month), ``selected``, ``today``
+ *     and ``byDay`` (a ``Map`` from day to its events, in calendar order).
+ * focusDay
+ *     Day that takes the focus, or ``""``.
+ * options
+ *     Object with ``firstDay``, ``weeks`` and ``lang``, the language of
+ *     the day names.
+ *
+ * Returns
+ * -------
+ * The string. It holds the marks of each day, not the events, so data
+ * that arrives with the same marks on the same days leaves it the same.
+ */
+export function monthShows(state, focusDay, options = {}) {
+  const weeks = monthMatrix(state.month, { firstDay: options.firstDay ?? 1, weeks: options.weeks || 6 });
+  const days = weeks.flat().map(({ day, inMonth }) => {
+    const list = (state.byDay && state.byDay.get(day)) || [];
+    const { types, more } = dayMarks(list, 3);
+    return `${day}${inMonth ? "" : "o"}:${list.length}:${types.join(",")}:${more}`;
+  });
+  return [options.lang || "", options.firstDay ?? 1, options.weeks || 6, state.selected, state.today, focusDay, ...days].join("|");
+}
