@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T09:06:32Z",
+  "generated_at": "2026-12-17T09:09:50Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -53,6 +53,23 @@
         "MY"
       ],
       "summary": "icdar-2027: country ambiguous for \"Shivakumara Palaiahnakote, UK\" (the location names more than one country)"
+    },
+    {
+      "edition_id": "icomp-2026",
+      "id": "832012d4b745",
+      "kind": "country_ambiguous",
+      "location": "Casablanca, Morocco",
+      "new": true,
+      "override_yaml": "- edition: icomp-2026\n  country:   # AM, MA\n  city: Casablanca",
+      "refs": [
+        "aideadlines:icomp26",
+        "openreview:ICOMP.cc/2026/Conference"
+      ],
+      "suggestions": [
+        "AM",
+        "MA"
+      ],
+      "summary": "icomp-2026: country ambiguous for \"Casablanca, Morocco\" (the location names more than one country)"
     },
     {
       "edition_id": "kse-2026",
@@ -258,6 +275,21 @@
       "summary": "aera-2027: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "afrilangai-2026",
+      "id": "b0d1a49a1ffb",
+      "kind": "country_unknown",
+      "location": "Makerere University",
+      "new": true,
+      "override_yaml": "- edition: afrilangai-2026\n  country:   # IO\n  city: Makerere University",
+      "refs": [
+        "openreview:AfriLang_AI/2026/Conference"
+      ],
+      "suggestions": [
+        "IO"
+      ],
+      "summary": "afrilangai-2026: country unknown for \"Makerere University\" (no country or known city in the location (homepage domain suggests IO, not used alone))"
+    },
+    {
       "edition_id": "ai5gbeyond-2027",
       "id": "8bf328c7c684",
       "kind": "country_unknown",
@@ -284,6 +316,19 @@
       "summary": "aib-2027: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "ajcai-2026",
+      "id": "3ad9aa183d44",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: ajcai-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "openreview:AJCAI/2026/Conference"
+      ],
+      "suggestions": [],
+      "summary": "ajcai-2026: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "alea-2027",
       "id": "069652d75ff2",
       "kind": "country_unknown",
@@ -295,6 +340,32 @@
       ],
       "suggestions": [],
       "summary": "alea-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "allerton-2025",
+      "id": "fd5fdd5ee79a",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: allerton-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:allerton-2025"
+      ],
+      "suggestions": [],
+      "summary": "allerton-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "allerton-2026",
+      "id": "8ccf2bed3233",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: allerton-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:allerton-2026"
+      ],
+      "suggestions": [],
+      "summary": "allerton-2026: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "apaconvention-2027",
@@ -373,6 +444,32 @@
       ],
       "suggestions": [],
       "summary": "asaannualmeeting-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "asilomar-2025",
+      "id": "297ed5cd8127",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: asilomar-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:asilomar-2025"
+      ],
+      "suggestions": [],
+      "summary": "asilomar-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "asilomar-2026",
+      "id": "5c30978a10d5",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: asilomar-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:asilomar-2026"
+      ],
+      "suggestions": [],
+      "summary": "asilomar-2026: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "asis-t-2027",
@@ -468,6 +565,45 @@
       "summary": "callforpapers-2026: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "camsap-2025",
+      "id": "4032d5c27f0b",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: camsap-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:camsap-2025"
+      ],
+      "suggestions": [],
+      "summary": "camsap-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "ccnc-2025",
+      "id": "3206bb062f0b",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: ccnc-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:ccnc-2025"
+      ],
+      "suggestions": [],
+      "summary": "ccnc-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "ccnc-2026",
+      "id": "7d14c127d492",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: ccnc-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:ccnc-2026"
+      ],
+      "suggestions": [],
+      "summary": "ccnc-2026: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "ccta-2027",
       "id": "ab7e5900a1d9",
       "kind": "country_unknown",
@@ -520,6 +656,32 @@
       "summary": "cgo-2027: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "ciss-2025",
+      "id": "4d7558461a7c",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: ciss-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:ciss-2025"
+      ],
+      "suggestions": [],
+      "summary": "ciss-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "ciss-2027",
+      "id": "0b01015a22f3",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: ciss-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:ciss-2027"
+      ],
+      "suggestions": [],
+      "summary": "ciss-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "cissecybersecurityeducationcon-2026",
       "id": "0046e3b8354f",
       "kind": "country_unknown",
@@ -570,6 +732,45 @@
       ],
       "suggestions": [],
       "summary": "cpdp-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "ctw-2025",
+      "id": "4f960890f001",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: ctw-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:ctw-2025"
+      ],
+      "suggestions": [],
+      "summary": "ctw-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "ctw-2026",
+      "id": "4eff6c308927",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: ctw-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:ctw-2026"
+      ],
+      "suggestions": [],
+      "summary": "ctw-2026: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "ctw-2027",
+      "id": "964d09684662",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: ctw-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:ctw-2027"
+      ],
+      "suggestions": [],
+      "summary": "ctw-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "darkness-2027",
@@ -690,6 +891,32 @@
       "summary": "esop-2027: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "eucnc-2025",
+      "id": "efcd10ea41a7",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: eucnc-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:eucnc-2025"
+      ],
+      "suggestions": [],
+      "summary": "eucnc-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "eucnc-2027",
+      "id": "b7e87302d2fa",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: eucnc-2027\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:eucnc-2027"
+      ],
+      "suggestions": [],
+      "summary": "eucnc-2027: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "eurad-2027",
       "id": "40506b1e5717",
       "kind": "country_unknown",
@@ -714,6 +941,20 @@
       ],
       "suggestions": [],
       "summary": "euram-2027: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "fasal-2027",
+      "id": "549abab33e22",
+      "kind": "country_unknown",
+      "location": "UMass Amherst",
+      "new": true,
+      "override_yaml": "- edition: fasal-2027\n  country:   # ?\n  city: UMass Amherst",
+      "refs": [
+        "official:fasal-2027",
+        "openreview:umass.edu/University_of_Massachusetts/2027/FASAL"
+      ],
+      "suggestions": [],
+      "summary": "fasal-2027: country unknown for \"UMass Amherst\" (no country or known city in the location)"
     },
     {
       "edition_id": "fc-2026",
@@ -770,6 +1011,22 @@
       "summary": "fma-2027: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "fods-2027",
+      "id": "6ff6c4b1ee06",
+      "kind": "country_unknown",
+      "location": "University of Konstanz",
+      "new": true,
+      "override_yaml": "- edition: fods-2027\n  country:   # IO\n  city: University of Konstanz",
+      "refs": [
+        "official:fods-2027",
+        "openreview:uni-konstanz.de/Universität_Konstanz/2027/FoDS"
+      ],
+      "suggestions": [
+        "IO"
+      ],
+      "summary": "fods-2027: country unknown for \"University of Konstanz\" (no country or known city in the location (homepage domain suggests IO, not used alone))"
+    },
+    {
       "edition_id": "fusion-2027",
       "id": "f229a4ca7816",
       "kind": "country_unknown",
@@ -820,6 +1077,19 @@
       ],
       "suggestions": [],
       "summary": "grcon-2026: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "groundlm-2026",
+      "id": "3480551ef784",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: groundlm-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "openreview:EMNLP/2026/Workshop/GroundLM"
+      ],
+      "suggestions": [],
+      "summary": "groundlm-2026: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "handbookoftransecology-2027",
@@ -966,6 +1236,32 @@
         "HK"
       ],
       "summary": "icicip-2027: country unknown for \"Vientiane and Luang Prabang\" (no country or known city in the location (homepage domain suggests HK, not used alone))"
+    },
+    {
+      "edition_id": "icmlcn-2025",
+      "id": "70223c0daa1f",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: icmlcn-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:icmlcn-2025"
+      ],
+      "suggestions": [],
+      "summary": "icmlcn-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "icmlcn-2026",
+      "id": "ec1f5743542b",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: icmlcn-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:icmlcn-2026"
+      ],
+      "suggestions": [],
+      "summary": "icmlcn-2026: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "iconference-2027",
@@ -1664,6 +1960,32 @@
       "summary": "isa-2027: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "isac-2026",
+      "id": "d7dc681b23f5",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: isac-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:isac-2026"
+      ],
+      "suggestions": [],
+      "summary": "isac-2026: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "iswcs-2026",
+      "id": "0a1ca9279f8e",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: iswcs-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:iswcs-2026"
+      ],
+      "suggestions": [],
+      "summary": "iswcs-2026: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "itcs-2027",
       "id": "d692ef751caa",
       "kind": "country_unknown",
@@ -1677,6 +1999,58 @@
       "summary": "itcs-2027: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "itsc-2025",
+      "id": "2d282201f6c9",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: itsc-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:itsc-2025"
+      ],
+      "suggestions": [],
+      "summary": "itsc-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "itsc-2026",
+      "id": "51ae120b898e",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: itsc-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:itsc-2026"
+      ],
+      "suggestions": [],
+      "summary": "itsc-2026: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "itw-2025",
+      "id": "a61379cfbe45",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: itw-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:itw-2025"
+      ],
+      "suggestions": [],
+      "summary": "itw-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "itw-2026",
+      "id": "e59dc15ba560",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: itw-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:itw-2026"
+      ],
+      "suggestions": [],
+      "summary": "itw-2026: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "itw-2027",
       "id": "f5d4b4e90e0a",
       "kind": "country_unknown",
@@ -1684,6 +2058,7 @@
       "new": false,
       "override_yaml": "- edition: itw-2027\n  country:   # ?\n  city: ",
       "refs": [
+        "ieeecalendar:itw-2027",
         "official:itw-2027"
       ],
       "suggestions": [],
@@ -1933,6 +2308,32 @@
       "summary": "mlaij-2026: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "mlsp-2025",
+      "id": "edd281132312",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: mlsp-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:mlsp-2025"
+      ],
+      "suggestions": [],
+      "summary": "mlsp-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "mlsp-2026",
+      "id": "449c8bad4405",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: mlsp-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:mlsp-2026"
+      ],
+      "suggestions": [],
+      "summary": "mlsp-2026: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "mobicom-2027",
       "id": "cb596b3b79e7",
       "kind": "country_unknown",
@@ -2064,6 +2465,32 @@
       "summary": "phystat-2027: country unknown for \"Stanford University\" (no country or known city in the location)"
     },
     {
+      "edition_id": "pimrc-2025",
+      "id": "77ee164a0313",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: pimrc-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:pimrc-2025"
+      ],
+      "suggestions": [],
+      "summary": "pimrc-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "pimrc-2026",
+      "id": "d6b96adfd33f",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: pimrc-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:pimrc-2026"
+      ],
+      "suggestions": [],
+      "summary": "pimrc-2026: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "pnu-2026",
       "id": "6c25a64ff24d",
       "kind": "country_unknown",
@@ -2170,6 +2597,19 @@
       "summary": "res-2027: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "scc-2025",
+      "id": "ad3c85c735f2",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: scc-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:scc-2025"
+      ],
+      "suggestions": [],
+      "summary": "scc-2025: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "seams-2027",
       "id": "177b23a67be1",
       "kind": "country_unknown",
@@ -2249,6 +2689,32 @@
         "IO"
       ],
       "summary": "socalnlp-2026: country unknown for \"USC\" (no country or known city in the location (homepage domain suggests IO, not used alone))"
+    },
+    {
+      "edition_id": "spawc-2025",
+      "id": "140e8e39eb02",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: spawc-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:spawc-2025"
+      ],
+      "suggestions": [],
+      "summary": "spawc-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "spawc-2026",
+      "id": "3445ca092556",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: spawc-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:spawc-2026"
+      ],
+      "suggestions": [],
+      "summary": "spawc-2026: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "spawc-2027",
@@ -2384,6 +2850,84 @@
       "summary": "vlsics-2026: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "vnc-2025",
+      "id": "1b5c38e0f59d",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: vnc-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:vnc-2025"
+      ],
+      "suggestions": [],
+      "summary": "vnc-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "vnc-2026",
+      "id": "6b4140310693",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: vnc-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:vnc-2026"
+      ],
+      "suggestions": [],
+      "summary": "vnc-2026: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "vtcfall-2025",
+      "id": "9a365037ee35",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: vtcfall-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:vtc-fall-2025"
+      ],
+      "suggestions": [],
+      "summary": "vtcfall-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "vtcfall-2026",
+      "id": "cc6288e318de",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: vtcfall-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:vtc-fall-2026"
+      ],
+      "suggestions": [],
+      "summary": "vtcfall-2026: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "vtcspring-2025",
+      "id": "ef0485ecf6c3",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: vtcspring-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:vtc-spring-2025"
+      ],
+      "suggestions": [],
+      "summary": "vtcspring-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "vtcspring-2026",
+      "id": "a35621ae34c0",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: vtcspring-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:vtc-spring-2026"
+      ],
+      "suggestions": [],
+      "summary": "vtcspring-2026: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "vuir-2026",
       "id": "71a15b849b6d",
       "kind": "country_unknown",
@@ -2424,6 +2968,58 @@
       "summary": "wfa-2027: country unknown for \"\" (no location given)"
     },
     {
+      "edition_id": "wifs-2025",
+      "id": "2a9bf27f6f2d",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: wifs-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:wifs-2025"
+      ],
+      "suggestions": [],
+      "summary": "wifs-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "wifs-2026",
+      "id": "9dc4caf79517",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: wifs-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:wifs-2026"
+      ],
+      "suggestions": [],
+      "summary": "wifs-2026: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "wiopt-2025",
+      "id": "94949f19e859",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: wiopt-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:wiopt-2025"
+      ],
+      "suggestions": [],
+      "summary": "wiopt-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "wiopt-2026",
+      "id": "51bfe7100f65",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: wiopt-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:wiopt-2026"
+      ],
+      "suggestions": [],
+      "summary": "wiopt-2026: country unknown for \"\" (no location given)"
+    },
+    {
       "edition_id": "womenincircus-2026",
       "id": "ce5079c66de6",
       "kind": "country_unknown",
@@ -2437,6 +3033,32 @@
         "GB"
       ],
       "summary": "womenincircus-2026: country unknown for \"University of Sheffield\" (no country or known city in the location (homepage domain suggests GB, not used alone))"
+    },
+    {
+      "edition_id": "wsa-2025",
+      "id": "ada0ed9623b9",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: wsa-2025\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:wsa-2025"
+      ],
+      "suggestions": [],
+      "summary": "wsa-2025: country unknown for \"\" (no location given)"
+    },
+    {
+      "edition_id": "wsa-2026",
+      "id": "072a805b311f",
+      "kind": "country_unknown",
+      "location": null,
+      "new": true,
+      "override_yaml": "- edition: wsa-2026\n  country:   # ?\n  city: ",
+      "refs": [
+        "ieeecalendar:wsa-2026"
+      ],
+      "suggestions": [],
+      "summary": "wsa-2026: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "xgimpactonitandsystems-2022",
@@ -3741,6 +4363,22 @@
       ],
       "signal": "host",
       "summary": "ICST (official:icst-2027) and SAFE-ML (wikicfp:204638) share only the host signal"
+    },
+    {
+      "id": "f0898f157adf",
+      "kind": "possible_duplicate",
+      "names": [
+        "Workshop for Humanoids at the Edge: From Hazardous Operations to Space Exploration",
+        "Workshop on Humanoid Soccer Robots (HSR) 2026"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:humanoids-2026, openreview:IEEE.org/Humanoids/2026/HSR]\n# or, when they are different events:\n- different: [official:humanoids-2026, openreview:IEEE.org/Humanoids/2026/HSR]",
+      "refs": [
+        "official:humanoids-2026",
+        "openreview:IEEE.org/Humanoids/2026/HSR"
+      ],
+      "signal": "acronym_year",
+      "summary": "IEEE Humanoids (official:humanoids-2026) and Humanoids (openreview:IEEE.org/Humanoids/2026/HSR) share only the acronym_year signal"
     },
     {
       "id": "90bff8522e91",
@@ -7480,6 +8118,7 @@
     {
       "editions": [
         "mswim-2025",
+        "vtcspring-2027",
         "iccct-2027",
         "iccws4snet-2027",
         "icn-ec1f-2027",
@@ -7493,8 +8132,7 @@
         "hefeiccisp-2026",
         "ficn-2026",
         "ceu-2027",
-        "icn-2026",
-        "vtcspring-2027"
+        "icn-2026"
       ],
       "id": "f6724a1fc796",
       "kind": "source_topic_unmapped",
@@ -12280,8 +12918,8 @@
     },
     {
       "editions": [
-        "iccws4snet-2027",
-        "vtcspring-2027"
+        "vtcspring-2027",
+        "iccws4snet-2027"
       ],
       "id": "153942753d0c",
       "kind": "source_topic_unmapped",
@@ -13033,8 +13671,8 @@
     },
     {
       "editions": [
-        "iccws4snet-2027",
         "vtcspring-2027",
+        "iccws4snet-2027",
         "transecology-2026",
         "icopec-2027",
         "transgenderecology-2026"
@@ -13726,6 +14364,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "aial-2026",
+      "id": "7719f66f9af3",
+      "kind": "topics_unknown",
+      "name": "Annual Scientific Symposium 2026",
+      "new": true,
+      "override_yaml": "- edition: aial-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:AIAL/Symposium/2026"
+      ],
+      "summary": "aial-2026: no topic for \"Annual Scientific Symposium 2026\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "ajcc-2027",
       "id": "820b29633664",
       "kind": "topics_unknown",
@@ -13763,6 +14414,19 @@
         "openreview:Anéla/2027/Conference"
       ],
       "summary": "anela-2027: no topic for \"Anéla conference 2027\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "animex-2026",
+      "id": "9074d28375df",
+      "kind": "topics_unknown",
+      "name": "Animex Research and Innovation Conference",
+      "new": true,
+      "override_yaml": "- edition: animex-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:Animex/2026/Conference"
+      ],
+      "summary": "animex-2026: no topic for \"Animex Research and Innovation Conference\"",
       "unmapped": []
     },
     {
@@ -13819,6 +14483,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "bcgl-2026",
+      "id": "94aaaa9c6e65",
+      "kind": "topics_unknown",
+      "name": "BCGL 18: Morphosyntactic Variation and Expressivity",
+      "new": true,
+      "override_yaml": "- edition: bcgl-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:BCGL/2026/Conference"
+      ],
+      "summary": "bcgl-2026: no topic for \"BCGL 18: Morphosyntactic Variation and Expressivity\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "beadmdcp-2027",
       "id": "afe9c3c3e0b1",
       "kind": "topics_unknown",
@@ -13858,16 +14535,29 @@
       "unmapped": []
     },
     {
-      "edition_id": "camsap-2027",
-      "id": "0c1d0ad0138b",
+      "edition_id": "causalityanduncertainty-2026",
+      "id": "4736d2187df9",
       "kind": "topics_unknown",
-      "name": "IEEE International Workshop on Computational Advances in Multi-Sensor Adaptive Processing",
-      "new": false,
-      "override_yaml": "- edition: camsap-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "name": "Why Causality and Uncertainty Must Converge in Practice",
+      "new": true,
+      "override_yaml": "- edition: causalityanduncertainty-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "official:camsap-2027"
+        "openreview:ELLIS/2026/Workshop/Causality_and_Uncertainty"
       ],
-      "summary": "camsap-2027: no topic for \"IEEE International Workshop on Computational Advances in Multi-Sensor Adaptive Processing\"",
+      "summary": "causalityanduncertainty-2026: no topic for \"Why Causality and Uncertainty Must Converge in Practice\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "ccbr-2026",
+      "id": "5b76a62d63d1",
+      "kind": "topics_unknown",
+      "name": "The 20th Chinese Conference on Biometric Recognition",
+      "new": true,
+      "override_yaml": "- edition: ccbr-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:CCBR/2026/Conference"
+      ],
+      "summary": "ccbr-2026: no topic for \"The 20th Chinese Conference on Biometric Recognition\"",
       "unmapped": []
     },
     {
@@ -13977,6 +14667,19 @@
         "conferencepartner:4140-2027"
       ],
       "summary": "coit-2027: no topic for \"International Conference on Computing and Information Technology\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "conga-2026",
+      "id": "bd5a5218b819",
+      "kind": "topics_unknown",
+      "name": "Seventh Conference on Next Generation Arithmetic",
+      "new": true,
+      "override_yaml": "- edition: conga-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:CoNGA/2026/Conference"
+      ],
+      "summary": "conga-2026: no topic for \"Seventh Conference on Next Generation Arithmetic\"",
       "unmapped": []
     },
     {
@@ -14102,6 +14805,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "dgfs-2026",
+      "id": "a79b6bcc7517",
+      "kind": "topics_unknown",
+      "name": "CL 2026 Poster Session",
+      "new": true,
+      "override_yaml": "- edition: dgfs-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:DGfS.de/2026/Conference_Poster_Session"
+      ],
+      "summary": "dgfs-2026: no topic for \"CL 2026 Poster Session\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "dgfs-2027",
       "id": "af068f924c24",
       "kind": "topics_unknown",
@@ -14112,6 +14828,32 @@
         "openreview:DGfS.de/2027/Conference_Poster_Session"
       ],
       "summary": "dgfs-2027: no topic for \"CL 2027 Poster Session\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "dharti-2026",
+      "id": "3a4438727e0d",
+      "kind": "topics_unknown",
+      "name": "DHARTI 2026 Conference",
+      "new": true,
+      "override_yaml": "- edition: dharti-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:DHARTI/2026/Conference"
+      ],
+      "summary": "dharti-2026: no topic for \"DHARTI 2026 Conference\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "dhbenelux-2026",
+      "id": "644856dec772",
+      "kind": "topics_unknown",
+      "name": "13th edition of DH Benelux",
+      "new": true,
+      "override_yaml": "- edition: dhbenelux-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:DH_Benelux/2026/Conference"
+      ],
+      "summary": "dhbenelux-2026: no topic for \"13th edition of DH Benelux\"",
       "unmapped": []
     },
     {
@@ -14257,6 +14999,19 @@
         "openreview:ATALA.org/EMMenTAL/2027/Conference"
       ],
       "summary": "emmental-2027: no topic for \"Expressions Multi-mots en TAL\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "encode-2026",
+      "id": "de0686ead213",
+      "kind": "topics_unknown",
+      "name": "Deliberation, Social Choice, and Democratic Innovation: Closing Conference of the ENCODE Project",
+      "new": true,
+      "override_yaml": "- edition: encode-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:ENCODE/2026/Conference"
+      ],
+      "summary": "encode-2026: no topic for \"Deliberation, Social Choice, and Democratic Innovation: Closing Conference of the ENCODE Project\"",
       "unmapped": []
     },
     {
@@ -14427,6 +15182,19 @@
         "official:ftc-2027"
       ],
       "summary": "ftc-2027: no topic for \"Future Technologies Conference\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "goingromance-2026",
+      "id": "7b1970ab20ab",
+      "kind": "topics_unknown",
+      "name": "Going Romance 40",
+      "new": true,
+      "override_yaml": "- edition: goingromance-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:Going_Romance/2026/Conference"
+      ],
+      "summary": "goingromance-2026: no topic for \"Going Romance 40\"",
       "unmapped": []
     },
     {
@@ -15725,6 +16493,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "ngdl-2026",
+      "id": "102667ca545e",
+      "kind": "topics_unknown",
+      "name": "ELLIS Unconference workshop on Next Generation of Discovery Loops",
+      "new": true,
+      "override_yaml": "- edition: ngdl-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:ELLIS/2026/Workshop/NGDL"
+      ],
+      "summary": "ngdl-2026: no topic for \"ELLIS Unconference workshop on Next Generation of Discovery Loops\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "niccolomachiavelliandspain-2025",
       "id": "6acf1422cd14",
       "kind": "topics_unknown",
@@ -15931,6 +16712,19 @@
         "conferencepartner:5922-2027"
       ],
       "summary": "rtsi-2027: no topic for \"Forum on Research and Technologies for Society and Industry\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "saas-2026",
+      "id": "6c4042c3ba38",
+      "kind": "topics_unknown",
+      "name": "Workshop on Safety Analysis for Autonomous System: Practical Perspectives and Recent Advances",
+      "new": true,
+      "override_yaml": "- edition: saas-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:IEEE.org/CDC/2026/Workshop/SAAS"
+      ],
+      "summary": "saas-2026: no topic for \"Workshop on Safety Analysis for Autonomous System: Practical Perspectives and Recent Advances\"",
       "unmapped": []
     },
     {
@@ -16177,6 +16971,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "sustainableaiotafrasia-2026",
+      "id": "d4345b014518",
+      "kind": "topics_unknown",
+      "name": "Sustainable AIoT for AfroAsian Communities",
+      "new": true,
+      "override_yaml": "- edition: sustainableaiotafrasia-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:IEEE.org/AIoT/2026/Workshop/SustainableAIoT-Afrasia"
+      ],
+      "summary": "sustainableaiotafrasia-2026: no topic for \"Sustainable AIoT for AfroAsian Communities\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "sustech-2027",
       "id": "39ee4ce8c437",
       "kind": "topics_unknown",
@@ -16307,6 +17114,19 @@
         "openreview:ACM.org/TheWebConf/2027/Workshop/TIME"
       ],
       "summary": "time-2027: no topic for \"TIME 2027: 3rd International Workshop on Transformative Insights in Multi-faceted Evaluation\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "trustworthyhumanoidsystems-2026",
+      "id": "df6d17551e2c",
+      "kind": "topics_unknown",
+      "name": "From Capability to Assurance: Trustworthy Humanoid Systems in Human Environments (Workshop at IEEE-RAS Humanoids 2026)",
+      "new": true,
+      "override_yaml": "- edition: trustworthyhumanoidsystems-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:IEEE.org/RAS/Humanoids/2026/Workshop/Trustworthy_Humanoid_Systems"
+      ],
+      "summary": "trustworthyhumanoidsystems-2026: no topic for \"From Capability to Assurance: Trustworthy Humanoid Systems in Human Environments (Workshop at IEEE-RAS Humanoids 2026)\"",
       "unmapped": []
     },
     {

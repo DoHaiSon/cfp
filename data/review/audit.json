@@ -1,17 +1,17 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-17T09:06:32Z",
+ "data_generated_at": "2026-12-17T09:09:50Z",
  "year": 2026,
- "editions": 3532,
+ "editions": 3678,
  "errors": 0,
- "errors_hidden_or_flagged": 12,
- "warnings": 529,
+ "errors_hidden_or_flagged": 18,
+ "warnings": 552,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
-  "series": 722,
-  "joins": 4932,
-  "withheld": 932,
+  "series": 729,
+  "joins": 4976,
+  "withheld": 947,
   "not_joined": 130,
   "items": [
    {
@@ -1495,6 +1495,7 @@
     "series": "ajcai",
     "acronym": "AJCAI",
     "names": [
+     "Australasian Joint Conference on Artificial Intelligence 2026",
      "Australasian Joint Conference on Artificial Intelligence 2027"
     ],
     "joins": [
@@ -1642,6 +1643,57 @@
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "alta",
+    "acronym": "ALTA",
+    "names": [
+     "The 24th Australasian Language Technology Association Workshop"
+    ],
+    "joins": [
+     {
+      "title": "Australasian Language Technology Association Workshop",
+      "joined": true,
+      "tables": [
+       "Qualis2012"
+      ],
+      "ranks": {
+       "Qualis2012": "B4"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "title": "Australasian Language Technology Workshop",
+      "joined": true,
+      "tables": [
+       "CORE2008",
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ICORE2026"
+      ],
+      "ranks": {
+       "CORE2008": "B",
+       "CORE2013": "Australasian",
+       "CORE2014": "Australasian",
+       "CORE2017": "Australasian",
+       "CORE2018": "Australasian",
+       "CORE2020": "Australasian",
+       "CORE2021": "Australasian",
+       "CORE2023": "Australasian",
+       "ICORE2026": "Australasian"
+      },
+      "match": "exact_acronym",
+      "agreement": "subset",
+      "score": 0.75
      }
     ]
    },
@@ -2967,6 +3019,36 @@
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "camp",
+    "acronym": "CAMP",
+    "names": [
+     "Ninth Annual California Meeting on Psycholinguistics"
+    ],
+    "joins": [
+     {
+      "title": "Computer Architectures for Machine Perception",
+      "joined": false,
+      "tables": [
+       "MSAR2014",
+       "MSAR2014"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     },
+     {
+      "title": "International Workshop on Computer Architectures for Machine Perception",
+      "joined": false,
+      "tables": [
+       "Qualis2012"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
      }
     ]
    },
@@ -4385,6 +4467,46 @@
       "match": "ambiguous",
       "agreement": "subset",
       "score": 0.83
+     }
+    ]
+   },
+   {
+    "series": "ciss",
+    "acronym": "CISS",
+    "names": [
+     "Conference on Information Sciences and Systems"
+    ],
+    "joins": [
+     {
+      "title": "Conference on Information Sciences and Systems",
+      "joined": true,
+      "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026",
+       "MSAR2014"
+      ],
+      "ranks": {
+       "CORE2013": "C",
+       "CORE2014": "C",
+       "CORE2017": "C",
+       "CORE2018": "C",
+       "CORE2020": "National",
+       "CORE2021": "National",
+       "CORE2023": "National",
+       "ERA2010": "C",
+       "ICORE2026": "National",
+       "MSAR2014": "36"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
      }
     ]
    },
@@ -6012,6 +6134,53 @@
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "ctw",
+    "acronym": "CTW",
+    "names": [
+     "IEEE Communications Theory Workshop"
+    ],
+    "joins": [
+     {
+      "title": "Cologne Twente Workshop on Graphs and Combinatorical Optimization",
+      "joined": false,
+      "tables": [
+       "MSAR2014"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     },
+     {
+      "title": "Cologne-Twente Workshop on Graphs and Combinatorial Optimization",
+      "joined": false,
+      "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     },
+     {
+      "title": "Cologne-Twente Workshop on graphs and combinatorial optimization",
+      "joined": false,
+      "tables": [
+       "Qualis2012"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
      }
     ]
    },
@@ -11702,10 +11871,10 @@
     ]
    },
    {
-    "series": "humanoids",
-    "acronym": "IEEE Humanoids",
+    "series": "humanoids-975a",
+    "acronym": "Humanoids",
     "names": [
-     "Workshop for Humanoids at the Edge: From Hazardous Operations to Space Exploration"
+     "Workshop on Humanoid Soccer Robots (HSR) 2026"
     ],
     "joins": [
      {
@@ -11716,7 +11885,7 @@
       ],
       "match": "withheld",
       "agreement": "different",
-      "score": 0.14
+      "score": 0.67
      },
      {
       "title": "IEEE-RAS International Conference on Humanoid Robots",
@@ -11726,7 +11895,7 @@
       ],
       "match": "withheld",
       "agreement": "different",
-      "score": 0.14
+      "score": 0.67
      }
     ]
    },
@@ -17011,6 +17180,28 @@
     ]
    },
    {
+    "series": "icvgip",
+    "acronym": "ICVGIP",
+    "names": [
+     "Indian Conference on Computer Vision, Graphics & Image Processing"
+    ],
+    "joins": [
+     {
+      "title": "Indian Conference on Computer Vision, Graphics & Image Processing",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "14"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
     "series": "icwe",
     "acronym": "ICWE",
     "names": [
@@ -20562,6 +20753,7 @@
     "series": "itsc",
     "acronym": "ITSC",
     "names": [
+     "IEEE Intelligent Transportation Systems Conference",
      "International Conference on Intelligent Transportation Systems"
     ],
     "joins": [
@@ -22262,7 +22454,8 @@
     "series": "mlsp",
     "acronym": "MLSP",
     "names": [
-     "IEEE International Workshop on Machine Learning for Signal Processing"
+     "IEEE International Workshop on Machine Learning for Signal Processing",
+     "IEEE Workshop on Machine Learning for Signal Processing"
     ],
     "joins": [
      {
@@ -24721,9 +24914,10 @@
    },
    {
     "series": "pimrc",
-    "acronym": "IEEE PIMRC",
+    "acronym": "PIMRC",
     "names": [
-     "2027 IEEE 38th International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC)"
+     "2027 IEEE 38th International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC)",
+     "IEEE International Symposium on Personal, Indoor and Mobile Radio Communications"
     ],
     "joins": [
      {
@@ -26945,7 +27139,8 @@
     "series": "scc",
     "acronym": "SCC",
     "names": [
-     "2027 15th International ITG Conference on Systems, Communications, and Coding (SCC)"
+     "2027 15th International ITG Conference on Systems, Communications, and Coding (SCC)",
+     "Conference on Systems, Communications and Coding"
     ],
     "joins": [
      {
@@ -27762,29 +27957,28 @@
     "series": "sibgrapi",
     "acronym": "SIBGRAPI",
     "names": [
-     "Brazilian Symposium on Computer Graphics and Image Processing"
+     "Conference on Graphics, Patterns and Images"
     ],
     "joins": [
      {
-      "title": "Brazilian Symposium on Computer Graphics and Image Processing",
+      "title": "Conference on Graphics Patterns and Images",
       "joined": true,
       "tables": [
-       "ERA2010",
-       "MSAR2014"
+       "Qualis2012"
       ],
       "ranks": {
-       "ERA2010": "C",
-       "MSAR2014": "17"
+       "Qualis2012": "B1"
       },
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
      },
      {
-      "title": "Conference on Graphics Patterns and Images",
+      "title": "Brazilian Symposium on Computer Graphics and Image Processing",
       "joined": false,
       "tables": [
-       "Qualis2012"
+       "ERA2010",
+       "MSAR2014"
       ],
       "match": "withheld",
       "agreement": "different",
@@ -30301,9 +30495,10 @@
    },
    {
     "series": "vnc",
-    "acronym": "IEEE VNC",
+    "acronym": "VNC",
     "names": [
-     "2027 IEEE Vehicular Networking Conference (VNC)"
+     "2027 IEEE Vehicular Networking Conference (VNC)",
+     "IEEE Vehicular Networking Conference"
     ],
     "joins": [
      {
@@ -30435,6 +30630,117 @@
        "MSAR2014": "101"
       },
       "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "vtcfall",
+    "acronym": "VTC-Fall",
+    "names": [
+     "IEEE Vehicular Technology Conference"
+    ],
+    "joins": [
+     {
+      "title": "IEEE Vehicular Technology Conference",
+      "joined": true,
+      "tables": [
+       "CORE2008",
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026",
+       "Qualis2012"
+      ],
+      "ranks": {
+       "CORE2008": "B",
+       "CORE2013": "B",
+       "CORE2014": "B",
+       "CORE2017": "B",
+       "CORE2018": "B",
+       "CORE2020": "B",
+       "CORE2021": "B",
+       "CORE2023": "B",
+       "ERA2010": "B",
+       "ICORE2026": "B",
+       "Qualis2012": "A1"
+      },
+      "match": "fuzzy_title",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "title": "Vehicular Technology Conference",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "101"
+      },
+      "match": "fuzzy_title",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "vtcspring",
+    "acronym": "VTC-Spring",
+    "names": [
+     "IEEE 105th Vehicular Technology Conference | International Workshop on Sustainability, Security, and Resilience for Connected and Automated Mobility (S2R-CAM)",
+     "IEEE Vehicular Technology Conference"
+    ],
+    "joins": [
+     {
+      "title": "IEEE Vehicular Technology Conference",
+      "joined": true,
+      "tables": [
+       "CORE2008",
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026",
+       "Qualis2012"
+      ],
+      "ranks": {
+       "CORE2008": "B",
+       "CORE2013": "B",
+       "CORE2014": "B",
+       "CORE2017": "B",
+       "CORE2018": "B",
+       "CORE2020": "B",
+       "CORE2021": "B",
+       "CORE2023": "B",
+       "ERA2010": "B",
+       "ICORE2026": "B",
+       "Qualis2012": "A1"
+      },
+      "match": "fuzzy_title",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "title": "Vehicular Technology Conference",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "101"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -31008,6 +31314,7 @@
     "acronym": "WiOpt",
     "names": [
      "2027 25th International Symposium on Modeling and Optimization in Mobile, Ad Hoc, and Wireless Networks (WiOpt)",
+     "International Symposium on Modeling and Optimization in Mobile, Ad hoc, and Wireless Networks",
      "The 20th International Symposium on Modeling and Optimization in Mobile, Ad Hoc, and Wireless Networks"
     ],
     "joins": [
@@ -31692,8 +31999,8 @@
   ]
  },
  "merges": {
-  "editions": 33,
-  "records": 50,
+  "editions": 35,
+  "records": 52,
   "items": [
    {
     "edition": "aaclijcnlp-2026",
@@ -31830,6 +32137,20 @@
       "ref": "conferencepartner:1813-2027",
       "acronym": "VALUETOOLS",
       "name": "EAI International Conference on Performance Evaluation Methodologies and Tools",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "edition": "eucnc-6gsummit-2026",
+    "acronym": "EuCNC & 6G Summit",
+    "name": "European Conference on Networks and Communications | 6G Summit",
+    "records": [
+     {
+      "ref": "ieeecalendar:eucnc-2026",
+      "acronym": "EuCNC",
+      "name": "European Conference on Networks and Communications",
       "agreement": "same",
       "score": 1.0
      }
@@ -32260,6 +32581,20 @@
     ]
    },
    {
+    "edition": "vtc-2027",
+    "acronym": "VTC",
+    "name": "Vehicular Technology Conference",
+    "records": [
+     {
+      "ref": "ieeecalendar:vtc-fall-2027",
+      "acronym": "VTC-Fall",
+      "name": "IEEE Vehicular Technology Conference",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
     "edition": "www-2027",
     "acronym": "WWW",
     "name": "The Web Conference 2027 - long papers",
@@ -32321,7 +32656,7 @@
   "deadline_after_end": {
    "severity": "error",
    "description": "Abstract or submission deadline after the event ended",
-   "count": 12,
+   "count": 18,
    "open": 0,
    "items": [
     {
@@ -32341,12 +32676,44 @@
      "at": "2026-12-31T23:59:00+00:00"
     },
     {
+     "id": "aiagents4qual-2026",
+     "flagged": "deadline_after_event",
+     "end": "2026-03-13",
+     "track": "main",
+     "type": "submission",
+     "at": "2026-08-05T12:00:00+00:00"
+    },
+    {
+     "id": "dgfs-2026",
+     "flagged": "deadline_after_event",
+     "end": "2026-02-24",
+     "track": "conference poster session",
+     "type": "submission",
+     "at": "2026-09-15T00:00:00+00:00"
+    },
+    {
+     "id": "fear-2026",
+     "flagged": "deadline_after_event",
+     "end": "2026-11-02",
+     "track": "main",
+     "type": "submission",
+     "at": "2026-12-01T23:59:00+00:00"
+    },
+    {
      "id": "fmv-2026",
      "flagged": "deadline_after_event",
      "end": "2026-07-20",
      "track": "main",
      "type": "submission",
      "at": "2026-09-08T00:01:00+00:00"
+    },
+    {
+     "id": "galm-2026",
+     "flagged": "deadline_after_event",
+     "end": "2026-08-09",
+     "track": "main",
+     "type": "submission",
+     "at": "2026-08-31T23:59:00+00:00"
     },
     {
      "id": "icassp-2025",
@@ -32363,6 +32730,14 @@
      "track": "main",
      "type": "submission",
      "at": "2027-04-01T23:59:00-12:00"
+    },
+    {
+     "id": "icvgip-2026",
+     "flagged": "deadline_after_event",
+     "end": "2026-05-01",
+     "track": "main",
+     "type": "submission",
+     "at": "2026-08-21T23:59:00+00:00"
     },
     {
      "id": "infinitys-2027",
@@ -32420,6 +32795,14 @@
      "track": "foundation models",
      "type": "submission",
      "at": "2026-11-16T14:59:00+00:00"
+    },
+    {
+     "id": "winlp-2026",
+     "flagged": "deadline_after_event",
+     "end": "2026-07-01",
+     "track": "main",
+     "type": "submission",
+     "at": "2026-07-28T12:59:00+00:00"
     }
    ]
   },
@@ -32511,8 +32894,8 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 210,
-   "open": 204,
+   "count": 224,
+   "open": 218,
    "items": [
     {
      "id": "abz-2027",
@@ -32539,6 +32922,10 @@
      "status": "unknown"
     },
     {
+     "id": "aial-2026",
+     "status": "unknown"
+    },
+    {
      "id": "ajcc-2027",
      "status": "unknown"
     },
@@ -32548,6 +32935,10 @@
     },
     {
      "id": "anela-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "animex-2026",
      "status": "unknown"
     },
     {
@@ -32567,6 +32958,10 @@
      "status": "unknown"
     },
     {
+     "id": "bcgl-2026",
+     "status": "unknown"
+    },
+    {
      "id": "beadmdcp-2027",
      "status": "unknown"
     },
@@ -32579,7 +32974,11 @@
      "status": "unknown"
     },
     {
-     "id": "camsap-2027",
+     "id": "causalityanduncertainty-2026",
+     "status": "unknown"
+    },
+    {
+     "id": "ccbr-2026",
      "status": "unknown"
     },
     {
@@ -32612,6 +33011,10 @@
     },
     {
      "id": "coit-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "conga-2026",
      "status": "unknown"
     },
     {
@@ -32651,7 +33054,19 @@
      "status": "unknown"
     },
     {
+     "id": "dgfs-2026",
+     "status": "unknown"
+    },
+    {
      "id": "dgfs-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "dharti-2026",
+     "status": "unknown"
+    },
+    {
+     "id": "dhbenelux-2026",
      "status": "unknown"
     },
     {
@@ -32696,6 +33111,10 @@
     },
     {
      "id": "emmental-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "encode-2026",
      "status": "unknown"
     },
     {
@@ -32744,6 +33163,10 @@
     },
     {
      "id": "ftc-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "goingromance-2026",
      "status": "unknown"
     },
     {
@@ -33138,6 +33561,10 @@
      "status": "unknown"
     },
     {
+     "id": "ngdl-2026",
+     "status": "unknown"
+    },
+    {
      "id": "niccolomachiavelliandspain-2025",
      "status": "unknown"
     },
@@ -33195,6 +33622,10 @@
     },
     {
      "id": "rtsi-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "saas-2026",
      "status": "unknown"
     },
     {
@@ -33271,6 +33702,10 @@
      "status": "unknown"
     },
     {
+     "id": "sustainableaiotafrasia-2026",
+     "status": "unknown"
+    },
+    {
      "id": "sustech-2027",
      "status": "unknown"
     },
@@ -33310,6 +33745,10 @@
     },
     {
      "id": "time-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "trustworthyhumanoidsystems-2026",
      "status": "unknown"
     },
     {
@@ -33365,12 +33804,17 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 34,
-   "open": 34,
+   "count": 38,
+   "open": 38,
    "items": [
     {
      "id": "adma-2027",
      "location": "to be updated",
+     "status": "unknown"
+    },
+    {
+     "id": "afrilangai-2026",
+     "location": "Makerere University",
      "status": "unknown"
     },
     {
@@ -33399,6 +33843,11 @@
      "status": "ambiguous"
     },
     {
+     "id": "fasal-2027",
+     "location": "UMass Amherst",
+     "status": "unknown"
+    },
+    {
      "id": "fc-2026",
      "location": "St. Kitts",
      "status": "unknown"
@@ -33411,6 +33860,11 @@
     {
      "id": "fllmptneurips-2026",
      "location": "NeurIPS Paris 2026",
+     "status": "unknown"
+    },
+    {
+     "id": "fods-2027",
+     "location": "University of Konstanz",
      "status": "unknown"
     },
     {
@@ -33437,6 +33891,11 @@
      "id": "icicip-2027",
      "location": "Vientiane and Luang Prabang",
      "status": "unknown"
+    },
+    {
+     "id": "icomp-2026",
+     "location": "Casablanca, Morocco",
+     "status": "ambiguous"
     },
     {
      "id": "igg-2027",
@@ -33582,8 +34041,8 @@
   "rank_title_mismatch": {
    "severity": "warning",
    "description": "Ranking row with the series acronym left unjoined because its title names another event",
-   "count": 272,
-   "open": 271,
+   "count": 277,
+   "open": 276,
    "items": [
     {
      "id": "aaac",
@@ -33938,6 +34397,25 @@
      "score": 0.25
     },
     {
+     "id": "camp",
+     "name": "Ninth Annual California Meeting on Psycholinguistics",
+     "title": "Computer Architectures for Machine Perception",
+     "tables": [
+      "MSAR2014",
+      "MSAR2014"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "camp",
+     "name": "Ninth Annual California Meeting on Psycholinguistics",
+     "title": "International Workshop on Computer Architectures for Machine Perception",
+     "tables": [
+      "Qualis2012"
+     ],
+     "score": 0.0
+    },
+    {
      "id": "cca",
      "name": "Conference on Cybersecurity and Applications",
      "title": "Computability and Complexity in Analysis",
@@ -34224,6 +34702,41 @@
       "CORE2023",
       "ERA2010",
       "ICORE2026"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "ctw",
+     "name": "IEEE Communications Theory Workshop",
+     "title": "Cologne Twente Workshop on Graphs and Combinatorical Optimization",
+     "tables": [
+      "MSAR2014"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "ctw",
+     "name": "IEEE Communications Theory Workshop",
+     "title": "Cologne-Twente Workshop on Graphs and Combinatorial Optimization",
+     "tables": [
+      "CORE2013",
+      "CORE2014",
+      "CORE2017",
+      "CORE2018",
+      "CORE2020",
+      "CORE2021",
+      "CORE2023",
+      "ERA2010",
+      "ICORE2026"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "ctw",
+     "name": "IEEE Communications Theory Workshop",
+     "title": "Cologne-Twente Workshop on graphs and combinatorial optimization",
+     "tables": [
+      "Qualis2012"
      ],
      "score": 0.0
     },
@@ -34596,22 +35109,22 @@
      "score": 0.33
     },
     {
-     "id": "humanoids",
-     "name": "Workshop for Humanoids at the Edge: From Hazardous Operations to Space Exploration",
+     "id": "humanoids-975a",
+     "name": "Workshop on Humanoid Soccer Robots (HSR) 2026",
      "title": "IEEE RAS International Conference on Humanoids Robots",
      "tables": [
       "Qualis2012"
      ],
-     "score": 0.14
+     "score": 0.67
     },
     {
-     "id": "humanoids",
-     "name": "Workshop for Humanoids at the Edge: From Hazardous Operations to Space Exploration",
+     "id": "humanoids-975a",
+     "name": "Workshop on Humanoid Soccer Robots (HSR) 2026",
      "title": "IEEE-RAS International Conference on Humanoid Robots",
      "tables": [
       "ERA2010"
      ],
-     "score": 0.14
+     "score": 0.67
     },
     {
      "id": "ic",
@@ -36397,10 +36910,11 @@
     },
     {
      "id": "sibgrapi",
-     "name": "Brazilian Symposium on Computer Graphics and Image Processing",
-     "title": "Conference on Graphics Patterns and Images",
+     "name": "Conference on Graphics, Patterns and Images",
+     "title": "Brazilian Symposium on Computer Graphics and Image Processing",
      "tables": [
-      "Qualis2012"
+      "ERA2010",
+      "MSAR2014"
      ],
      "score": 0.4
     },

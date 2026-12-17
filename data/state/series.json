@@ -1,5 +1,5 @@
 {
- "count": 2835,
+ "count": 2942,
  "schema": "cfp.series/1",
  "series": {
   "12aiclf": {
@@ -1988,6 +1988,28 @@
     2027
    ]
   },
+  "afrilangai": {
+   "acronym": "AfriLang AI",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://afrilangai.github.io/"
+   },
+   "kind": "conference",
+   "latest_edition": "afrilangai-2026",
+   "latest_year": 2026,
+   "name": "AI for African languages conference 2026",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://afrilangai.github.io/",
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "aft": {
    "acronym": "AFT",
    "first_seen": "2026-12-17",
@@ -2386,6 +2408,28 @@
     2027
    ]
   },
+  "ai4bci": {
+   "acronym": "AI4BCI",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://www.ai4bci.com/"
+   },
+   "kind": "conference",
+   "latest_edition": "ai4bci-2026",
+   "latest_year": 2026,
+   "name": "Artificial Intelligence for Brain–Computer Interface",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://www.ai4bci.com/",
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "ai4chipdesign": {
    "acronym": "AI4ChipDesign",
    "first_seen": "2026-12-17",
@@ -2449,6 +2493,28 @@
     "security"
    ],
    "url_template": null,
+   "years": [
+    2026
+   ]
+  },
+  "ai4dt": {
+   "acronym": "AI4DT",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://ai4dt-workshop.github.io/2026/"
+   },
+   "kind": "workshop",
+   "latest_edition": "ai4dt-2026",
+   "latest_year": 2026,
+   "name": "Workshop on Artificial Intelligence for Digital Twins: Challenges and Best Practices",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": "https://ai4dt-workshop.github.io/{year}/",
    "years": [
     2026
    ]
@@ -2680,9 +2746,34 @@
   "ai4science": {
    "acronym": "AI4Science",
    "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://rb.gy/lek81o"
+   },
+   "kind": "workshop",
+   "latest_edition": "ai4science-2027",
+   "latest_year": 2027,
+   "name": "AJCAI 2026 Workshop on AI for Science: Advanced AI and Data Analytics for Scientific Research",
+   "sources": [
+    "conferencepartner",
+    "openreview"
+   ],
+   "stable_homepage": "https://rb.gy/lek81o",
+   "topics": [
+    "artificial-intelligence",
+    "data-mining"
+   ],
+   "url_template": null,
+   "years": [
+    2026,
+    2027
+   ]
+  },
+  "ai4science-2c03": {
+   "acronym": "AI4Science",
+   "first_seen": "2026-12-17",
    "homepages": {},
    "kind": "conference",
-   "latest_edition": "ai4science-2027",
+   "latest_edition": "ai4science-2c03-2027",
    "latest_year": 2027,
    "name": "International Conference on Artificial Intelligence for Science",
    "sources": [
@@ -2874,6 +2965,28 @@
     2027
    ]
   },
+  "aiagents4qual": {
+   "acronym": "AI Agents4Qual",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://www.aiagents4qual.org/"
+   },
+   "kind": "conference",
+   "latest_edition": "aiagents4qual-2026",
+   "latest_year": 2026,
+   "name": "AI Agents4Qual 2026",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://www.aiagents4qual.org/",
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "aiahpc": {
    "acronym": "AIAHPC",
    "first_seen": "2026-12-17",
@@ -2894,6 +3007,26 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "aial": {
+   "acronym": "AIAL",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://aial.com.ly"
+   },
+   "kind": "conference",
+   "latest_edition": "aial-2026",
+   "latest_year": 2026,
+   "name": "Annual Scientific Symposium 2026",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://aial.com.ly",
+   "topics": [],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "aiandtheself": {
@@ -3754,6 +3887,30 @@
     2027
    ]
   },
+  "aimctrl": {
+   "acronym": "AIM-Ctrl",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://sites.google.com/view/aim-ctrl/home-page?authuser=0"
+   },
+   "kind": "workshop",
+   "latest_edition": "aimctrl-2026",
+   "latest_year": 2026,
+   "name": "AI Meets Control for Resilient and Reliable Robot Planning",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://sites.google.com/view/aim-ctrl/home-page?authuser=0",
+   "topics": [
+    "artificial-intelligence",
+    "robotics",
+    "control"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "aimds": {
    "acronym": "AIMDS",
    "first_seen": "2026-12-17",
@@ -3799,6 +3956,28 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "aimeetsautonomy": {
+   "acronym": "AI Meets Autonomy",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://www.ai-meets-autonomy.com/"
+   },
+   "kind": "workshop",
+   "latest_edition": "aimeetsautonomy-2026",
+   "latest_year": 2026,
+   "name": "3rd AI Meets Autonomy: Vision, Language, and Autonomous Systems Workshop at IROS 2026",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://www.ai-meets-autonomy.com/",
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "aimlnet": {
@@ -4160,6 +4339,29 @@
    "url_template": "https://conferences.sparcly.ai/IWCMC{year}",
    "years": [
     2027
+   ]
+  },
+  "aipc": {
+   "acronym": "AIPC",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://www.zacharygoodsell.com/ai-philosophy-competition"
+   },
+   "kind": "conference",
+   "latest_edition": "aipc-2026",
+   "latest_year": 2026,
+   "name": "AI Philosophy Competition",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://www.zacharygoodsell.com/ai-philosophy-competition",
+   "topics": [
+    "artificial-intelligence",
+    "humanities"
+   ],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "aipe": {
@@ -4793,6 +4995,7 @@
    "acronym": "AJCAI",
    "first_seen": "2026-12-17",
    "homepages": {
+    "2026": "https://ajcai26.org/index.html",
     "2027": "https://ajcai27.org"
    },
    "kind": "conference",
@@ -4809,6 +5012,7 @@
    ],
    "url_template": "https://ajcai{yy}.org",
    "years": [
+    2026,
     2027
    ]
   },
@@ -4837,6 +5041,7 @@
    "acronym": "AKBC",
    "first_seen": "2026-12-17",
    "homepages": {
+    "2026": "https://www.akbc.ws/2026/",
     "2027": "https://www.akbc.ws/2027/"
    },
    "kind": "workshop",
@@ -4852,6 +5057,7 @@
    ],
    "url_template": "https://www.akbc.ws/{year}/",
    "years": [
+    2026,
     2027
    ]
   },
@@ -4970,6 +5176,27 @@
     2024
    ]
   },
+  "allerton": {
+   "acronym": "Allerton",
+   "first_seen": "2026-12-17",
+   "homepages": {},
+   "kind": "conference",
+   "latest_edition": "allerton-2026",
+   "latest_year": 2026,
+   "name": "Allerton Conference on Communication, Control, and Computing",
+   "sources": [
+    "ieeecalendar"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "information-theory"
+   ],
+   "url_template": null,
+   "years": [
+    2025,
+    2026
+   ]
+  },
   "alp": {
    "acronym": "ALP",
    "first_seen": "2026-12-17",
@@ -5041,6 +5268,28 @@
     2025,
     2026,
     2027
+   ]
+  },
+  "alta": {
+   "acronym": "ALTA",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://alta2026.alta.asn.au/"
+   },
+   "kind": "workshop",
+   "latest_edition": "alta-2026",
+   "latest_year": 2026,
+   "name": "The 24th Australasian Language Technology Association Workshop",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": "https://alta{year}.alta.asn.au/",
+   "years": [
+    2026
    ]
   },
   "altars": {
@@ -5132,6 +5381,28 @@
     "robotics"
    ],
    "url_template": "https://ame{year}.org/",
+   "years": [
+    2026
+   ]
+  },
+  "amiw": {
+   "acronym": "AMIW",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://amiw.kthrlab.jp/amiw2026"
+   },
+   "kind": "workshop",
+   "latest_edition": "amiw-2026",
+   "latest_year": 2026,
+   "name": "ACML 2026: Asia-Pacific Music Intelligence Workshop",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "humanities"
+   ],
+   "url_template": "https://amiw.kthrlab.jp/amiw{year}",
    "years": [
     2026
    ]
@@ -5316,6 +5587,26 @@
    "url_template": "https://www.dtrsociety.org/anfc{year}/",
    "years": [
     2027
+   ]
+  },
+  "animex": {
+   "acronym": "Animex",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://www.tees.ac.uk/animexconference/index.cfm"
+   },
+   "kind": "conference",
+   "latest_edition": "animex-2026",
+   "latest_year": 2026,
+   "name": "Animex Research and Innovation Conference",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://www.tees.ac.uk/animexconference/index.cfm",
+   "topics": [],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "anms": {
@@ -6529,6 +6820,27 @@
     2026
    ]
   },
+  "asilomar": {
+   "acronym": "Asilomar",
+   "first_seen": "2026-12-17",
+   "homepages": {},
+   "kind": "conference",
+   "latest_edition": "asilomar-2026",
+   "latest_year": 2026,
+   "name": "Asilomar Conference on Signals, Systems, and Computers",
+   "sources": [
+    "ieeecalendar"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "signal-processing"
+   ],
+   "url_template": null,
+   "years": [
+    2025,
+    2026
+   ]
+  },
   "asip": {
    "acronym": "ASIP",
    "first_seen": "2026-12-17",
@@ -6832,6 +7144,28 @@
     "wireless"
    ],
    "url_template": null,
+   "years": [
+    2026
+   ]
+  },
+  "athletichumanoid": {
+   "acronym": "AthleticHumanoid",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://iros-2026-athletic-humanoid.github.io/workshop/"
+   },
+   "kind": "workshop",
+   "latest_edition": "athletichumanoid-2026",
+   "latest_year": 2026,
+   "name": "IEEE IROS 2026 Workshop on Perception and Decision Making for Athletic Humanoid Robotics",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "robotics"
+   ],
+   "url_template": "https://iros-{year}-athletic-humanoid.github.io/workshop/",
    "years": [
     2026
    ]
@@ -7153,6 +7487,26 @@
     2026
    ]
   },
+  "aveo": {
+   "acronym": "AVEO",
+   "first_seen": "2026-12-17",
+   "homepages": {},
+   "kind": "workshop",
+   "latest_edition": "aveo-2027",
+   "latest_year": 2027,
+   "name": "1st Workshop on Adapting Vision Foundation and Embedding Models for Earth Observation at Scale (ICVGIP 2026)",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "remote-sensing"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
   "axiom": {
    "acronym": "AXIOM",
    "first_seen": "2026-12-17",
@@ -7171,6 +7525,28 @@
     "machine-learning"
    ],
    "url_template": "https://axiom-neurips{year}.github.io/",
+   "years": [
+    2026
+   ]
+  },
+  "babylm": {
+   "acronym": "BabyLM",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://babylm.github.io"
+   },
+   "kind": "workshop",
+   "latest_edition": "babylm-2026",
+   "latest_year": 2026,
+   "name": "EMNLP 2026 Workshop: BabyLM",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://babylm.github.io",
+   "topics": [
+    "nlp"
+   ],
+   "url_template": null,
    "years": [
     2026
    ]
@@ -7351,6 +7727,26 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "bcgl": {
+   "acronym": "BCGL",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://www.crissp.be/bcgl-18-morphosyntactic-variation-and-expressivity/"
+   },
+   "kind": "conference",
+   "latest_edition": "bcgl-2026",
+   "latest_year": 2026,
+   "name": "BCGL 18: Morphosyntactic Variation and Expressivity",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://www.crissp.be/bcgl-18-morphosyntactic-variation-and-expressivity/",
+   "topics": [],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "bdab": {
@@ -7743,6 +8139,28 @@
     2020
    ]
   },
+  "bemhatatiros": {
+   "acronym": "BEMHAT at IROS",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://sites.google.com/asu.edu/bemhat-iros26/"
+   },
+   "kind": "workshop",
+   "latest_edition": "bemhatatiros-2026",
+   "latest_year": 2026,
+   "name": "Leveraging Behavioral Models in Human-Autonomy Teams (BEMHAT)",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://sites.google.com/asu.edu/bemhat-iros26/",
+   "topics": [
+    "psychology"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "bentoworkshopneurips": {
    "acronym": "BeNTo Workshop NeurIPS",
    "first_seen": "2026-12-17",
@@ -7787,6 +8205,28 @@
     2026
    ]
   },
+  "beyondexteroception": {
+   "acronym": "Beyond Exteroception",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://superodometry.com/interoception"
+   },
+   "kind": "workshop",
+   "latest_edition": "beyondexteroception-2026",
+   "latest_year": 2026,
+   "name": "IROS 2026 Workshop on Beyond Exteroception: Interoceptive Perception for Resilient Robotics",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://superodometry.com/interoception",
+   "topics": [
+    "robotics"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "beyondfacts": {
    "acronym": "BeyondFacts",
    "first_seen": "2026-12-17",
@@ -7805,6 +8245,28 @@
    "url_template": "https://www{year}.thewebconf.org/",
    "years": [
     2027
+   ]
+  },
+  "bhi": {
+   "acronym": "BHI",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://bhi.embs.org/2026/"
+   },
+   "kind": "conference",
+   "latest_edition": "bhi-2026",
+   "latest_year": 2026,
+   "name": "IEEE-EMBS International Conference on Biomedical and Health Informatics 2026",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "health"
+   ],
+   "url_template": "https://bhi.embs.org/{year}/",
+   "years": [
+    2026
    ]
   },
   "bialignworkshop": {
@@ -8026,6 +8488,28 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "bimanualmanipulation": {
+   "acronym": "Bimanual Manipulation",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://bimanual-robot-learning.github.io/"
+   },
+   "kind": "workshop",
+   "latest_edition": "bimanualmanipulation-2026",
+   "latest_year": 2026,
+   "name": "Scaling vs Structure: Rethinking Bimanual Manipulation Beyond Single-Arm Policies",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://bimanual-robot-learning.github.io/",
+   "topics": [
+    "robotics"
+   ],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "binlp": {
@@ -8286,6 +8770,28 @@
     2027
    ]
   },
+  "blackboxnlp": {
+   "acronym": "BlackboxNLP",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://blackboxnlp.github.io/2026/"
+   },
+   "kind": "workshop",
+   "latest_edition": "blackboxnlp-2026",
+   "latest_year": 2026,
+   "name": "The 9th BlackboxNLP Workshop",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "nlp"
+   ],
+   "url_template": "https://blackboxnlp.github.io/{year}/",
+   "years": [
+    2026
+   ]
+  },
   "blackseacom": {
    "acronym": "BlackSeaCom",
    "first_seen": "2026-12-17",
@@ -8381,6 +8887,28 @@
     2027
    ]
   },
+  "blpc": {
+   "acronym": "BLPC",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://sites.google.com/bu.edu/hybridarchforautonomy"
+   },
+   "kind": "workshop",
+   "latest_edition": "blpc-2026",
+   "latest_year": 2026,
+   "name": "Hybrid Architectures for Embodied Autonomy: Bridging Learning, Planning, and Control",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://sites.google.com/bu.edu/hybridarchforautonomy",
+   "topics": [
+    "control"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "bmsb": {
    "acronym": "BMSB",
    "first_seen": "2026-12-17",
@@ -8426,6 +8954,29 @@
     2026
    ]
   },
+  "bnaicbenelearn": {
+   "acronym": "BNAIC/BeNeLearn",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://www.maastrichtuniversity.nl/bnaic2026"
+   },
+   "kind": "conference",
+   "latest_edition": "bnaicbenelearn-2026",
+   "latest_year": 2026,
+   "name": "The 38th Benelux Conference on Artificial Intelligence and the 35th Belgian Dutch Conference on Machine Learning",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence",
+    "machine-learning"
+   ],
+   "url_template": "https://www.maastrichtuniversity.nl/bnaic{year}",
+   "years": [
+    2026
+   ]
+  },
   "bnnio": {
    "acronym": "BNNIO",
    "first_seen": "2026-12-17",
@@ -8445,6 +8996,28 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "bow": {
+   "acronym": "BOW",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://sasan-amini.github.io/BOW26/"
+   },
+   "kind": "workshop",
+   "latest_edition": "bow-2026",
+   "latest_year": 2026,
+   "name": "Bayesian Optimization Workshop @ BNAIC/BeNeLearn 2026",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://sasan-amini.github.io/BOW26/",
+   "topics": [
+    "optimization"
+   ],
+   "url_template": "https://sasan-amini.github.io/BOW{yy}/",
+   "years": [
+    2026
    ]
   },
   "bpm": {
@@ -8506,6 +9079,28 @@
    "topics": [
     "machine-learning",
     "health"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
+  "bridge4navigation": {
+   "acronym": "Bridge4Navigation",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://bridging-navigation.github.io/website"
+   },
+   "kind": "workshop",
+   "latest_edition": "bridge4navigation-2026",
+   "latest_year": 2026,
+   "name": "IROS 2026 Workshop Bridging Perspectives in Navigation",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://bridging-navigation.github.io/website",
+   "topics": [
+    "robotics"
    ],
    "url_template": null,
    "years": [
@@ -8804,6 +9399,28 @@
     2026
    ]
   },
+  "caisc": {
+   "acronym": "CAISc",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://caisc2026.github.io/index.html"
+   },
+   "kind": "conference",
+   "latest_edition": "caisc-2026",
+   "latest_year": 2026,
+   "name": "Conference For AI Scientists",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": "https://caisc{year}.github.io/index.html",
+   "years": [
+    2026
+   ]
+  },
   "caise": {
    "acronym": "CAiSE",
    "first_seen": "2026-12-17",
@@ -8896,10 +9513,56 @@
     2026
    ]
   },
+  "camal": {
+   "acronym": "CAMAL",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2027": "https://dgfs.de/jahrestagung/"
+   },
+   "kind": "workshop",
+   "latest_edition": "camal-2027",
+   "latest_year": 2027,
+   "name": "Clitics and agreement markers across languages: from Balkan to Bantu and Beyond (DGfS 2027 Workshop)",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://dgfs.de/jahrestagung/",
+   "topics": [
+    "nlp",
+    "linguistics"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
+  "camp": {
+   "acronym": "CAMP",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://camp9ucsb.github.io/conference/"
+   },
+   "kind": "workshop",
+   "latest_edition": "camp-2026",
+   "latest_year": 2026,
+   "name": "Ninth Annual California Meeting on Psycholinguistics",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://camp9ucsb.github.io/conference/",
+   "topics": [
+    "nlp"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "camsap": {
    "acronym": "CAMSAP",
    "first_seen": "2026-12-17",
    "homepages": {
+    "2025": "https://camsap25.ig.umons.ac.be",
     "2027": "https://signalprocessingsociety.org/event-names/camsap"
    },
    "kind": "workshop",
@@ -8907,12 +9570,16 @@
    "latest_year": 2027,
    "name": "IEEE International Workshop on Computational Advances in Multi-Sensor Adaptive Processing",
    "sources": [
+    "ieeecalendar",
     "official"
    ],
    "stable_homepage": "https://signalprocessingsociety.org/event-names/camsap",
-   "topics": [],
-   "url_template": null,
+   "topics": [
+    "signal-processing"
+   ],
+   "url_template": "https://camsap{yy}.ig.umons.ac.be",
    "years": [
+    2025,
     2027
    ]
   },
@@ -8955,6 +9622,28 @@
     "health"
    ],
    "url_template": null,
+   "years": [
+    2026
+   ]
+  },
+  "capmw": {
+   "acronym": "CAPMW",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://lct-unv.github.io/capmw2026.github.io/"
+   },
+   "kind": "conference",
+   "latest_edition": "capmw-2026",
+   "latest_year": 2026,
+   "name": "The First Conference on AI for Physics at MeaWorm Corp 2026",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": "https://lct-unv.github.io/capmw{year}.github.io/",
    "years": [
     2026
    ]
@@ -9030,6 +9719,26 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "causalityanduncertainty": {
+   "acronym": "Causality and Uncertainty",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://uncertainty-26.causal.dev"
+   },
+   "kind": "workshop",
+   "latest_edition": "causalityanduncertainty-2026",
+   "latest_year": 2026,
+   "name": "Why Causality and Uncertainty Must Converge in Practice",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://uncertainty-26.causal.dev",
+   "topics": [],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "cav": {
@@ -9261,6 +9970,26 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "ccbr": {
+   "acronym": "CCBR",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "http://ccbr.mustedu.cn/"
+   },
+   "kind": "conference",
+   "latest_edition": "ccbr-2026",
+   "latest_year": 2026,
+   "name": "The 20th Chinese Conference on Biometric Recognition",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "http://ccbr.mustedu.cn/",
+   "topics": [],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "ccc": {
@@ -9614,6 +10343,7 @@
    "latest_year": 2027,
    "name": "IEEE Consumer Communications and Networking Conference",
    "sources": [
+    "ieeecalendar",
     "official",
     "wikicfp"
    ],
@@ -9625,6 +10355,8 @@
    "url_template": "https://www.comsoc.org/conferences-events/ieee-consumer-communications-and-networking-conference-{year}",
    "years": [
     2021,
+    2025,
+    2026,
     2027
    ]
   },
@@ -11167,6 +11899,29 @@
     2027
    ]
   },
+  "ciss": {
+   "acronym": "CISS",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2027": "https://ciss.jhu.edu/"
+   },
+   "kind": "conference",
+   "latest_edition": "ciss-2027",
+   "latest_year": 2027,
+   "name": "Conference on Information Sciences and Systems",
+   "sources": [
+    "ieeecalendar"
+   ],
+   "stable_homepage": "https://ciss.jhu.edu/",
+   "topics": [
+    "distributed-systems"
+   ],
+   "url_template": null,
+   "years": [
+    2025,
+    2027
+   ]
+  },
   "cisse": {
    "acronym": "CISSE",
    "first_seen": "2026-12-17",
@@ -11782,10 +12537,12 @@
    "latest_year": 2026,
    "name": "IEEE Conference on Communications and Network Security",
    "sources": [
-    "ccfddl"
+    "ccfddl",
+    "ieeecalendar"
    ],
    "stable_homepage": null,
    "topics": [
+    "communications",
     "networking",
     "security"
    ],
@@ -12401,6 +13158,28 @@
     2026
    ]
   },
+  "comprobotics": {
+   "acronym": "CompRobotics",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://compositional-robotics.github.io/"
+   },
+   "kind": "workshop",
+   "latest_edition": "comprobotics-2026",
+   "latest_year": 2026,
+   "name": "Compositional and Modular Learning in the Era of Scaling in Robotics",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://compositional-robotics.github.io/",
+   "topics": [
+    "robotics"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "compsac": {
    "acronym": "COMPSAC",
    "first_seen": "2026-12-17",
@@ -12597,6 +13376,26 @@
     2027
    ]
   },
+  "conga": {
+   "acronym": "CoNGA",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://posithub.org/conga/2026/"
+   },
+   "kind": "conference",
+   "latest_edition": "conga-2026",
+   "latest_year": 2026,
+   "name": "Seventh Conference on Next Generation Arithmetic",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [],
+   "url_template": "https://posithub.org/conga/{year}/",
+   "years": [
+    2026
+   ]
+  },
   "conll": {
    "acronym": "CoNLL",
    "first_seen": "2026-12-17",
@@ -12623,6 +13422,28 @@
     2025,
     2026,
     2027
+   ]
+  },
+  "contactlearning": {
+   "acronym": "Contact Learning",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://sites.google.com/view/contact-and-learning/home"
+   },
+   "kind": "workshop",
+   "latest_edition": "contactlearning-2026",
+   "latest_year": 2026,
+   "name": "IEEE IROS 2026 Workshop on Contact & Learning",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://sites.google.com/view/contact-and-learning/home",
+   "topics": [
+    "robotics"
+   ],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "contactrichlocomanipulation": {
@@ -13118,6 +13939,50 @@
     "health"
    ],
    "url_template": "https://sites.google.com/view/create-{year}",
+   "years": [
+    2026
+   ]
+  },
+  "creativityinassembly": {
+   "acronym": "Creativity in Assembly",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://sites.google.com/view/creative-assembly-workshop"
+   },
+   "kind": "workshop",
+   "latest_edition": "creativityinassembly-2026",
+   "latest_year": 2026,
+   "name": "IEEE IROS 2026 Workshop - Creativity in Assembly",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://sites.google.com/view/creative-assembly-workshop",
+   "topics": [
+    "robotics"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
+  "cress": {
+   "acronym": "IEEE CRESS",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://www.ieeecress.com/"
+   },
+   "kind": "conference",
+   "latest_edition": "cress-2026",
+   "latest_year": 2026,
+   "name": "2026 IEEE International Conference on Cyber Resilience and Endogenous Safety & Security",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://www.ieeecress.com/",
+   "topics": [
+    "security"
+   ],
+   "url_template": null,
    "years": [
     2026
    ]
@@ -13994,6 +14859,30 @@
     2027
    ]
   },
+  "ctw": {
+   "acronym": "CTW",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2027": "http://www.ieee-ctw.org/"
+   },
+   "kind": "workshop",
+   "latest_edition": "ctw-2027",
+   "latest_year": 2027,
+   "name": "IEEE Communications Theory Workshop",
+   "sources": [
+    "ieeecalendar"
+   ],
+   "stable_homepage": "http://www.ieee-ctw.org/",
+   "topics": [
+    "communications"
+   ],
+   "url_template": null,
+   "years": [
+    2025,
+    2026,
+    2027
+   ]
+  },
   "cudes": {
    "acronym": "CUDES",
    "first_seen": "2026-12-17",
@@ -14293,6 +15182,28 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "cvis": {
+   "acronym": "CVIS",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://cvis-conference.com/"
+   },
+   "kind": "conference",
+   "latest_edition": "cvis-2026",
+   "latest_year": 2026,
+   "name": "12th Annual Conference on Vision and Intelligent Systems",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://cvis-conference.com/",
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "cvit": {
@@ -15374,6 +16285,28 @@
     2026
    ]
   },
+  "dfr": {
+   "acronym": "DFR",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://jonasfrey96.github.io/data_in_field_robotics/"
+   },
+   "kind": "workshop",
+   "latest_edition": "dfr-2026",
+   "latest_year": 2026,
+   "name": "IROS 2026 Workshop on Data in Field Robotics: From State Estimation to Navigation",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://jonasfrey96.github.io/data_in_field_robotics/",
+   "topics": [
+    "robotics"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "dfrws": {
    "acronym": "DFRWS",
    "first_seen": "2026-12-17",
@@ -15429,6 +16362,7 @@
    "acronym": "DGfS",
    "first_seen": "2026-12-17",
    "homepages": {
+    "2026": "https://www.uni-trier.de/universitaet/fachbereiche-faecher/fachbereich-ii/forschung-und-zentren/dgfs2026",
     "2027": "https://www.gw.uni-jena.de/en/101200/dgfs-2027"
    },
    "kind": "conference",
@@ -15442,6 +16376,7 @@
    "topics": [],
    "url_template": "https://www.gw.uni-jena.de/en/101200/dgfs-{year}",
    "years": [
+    2026,
     2027
    ]
   },
@@ -15465,6 +16400,46 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "dharti": {
+   "acronym": "DHARTI",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://dhdharti.in/2026/06/26/dharti2026/"
+   },
+   "kind": "conference",
+   "latest_edition": "dharti-2026",
+   "latest_year": 2026,
+   "name": "DHARTI 2026 Conference",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
+  "dhbenelux": {
+   "acronym": "DH_Benelux",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://2026.dhbenelux.org/"
+   },
+   "kind": "conference",
+   "latest_edition": "dhbenelux-2026",
+   "latest_year": 2026,
+   "name": "13th edition of DH Benelux",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [],
+   "url_template": "https://{year}.dhbenelux.org/",
+   "years": [
+    2026
    ]
   },
   "dicct": {
@@ -15940,6 +16915,50 @@
    "url_template": "https://dnlp{year}.org/index",
    "years": [
     2027
+   ]
+  },
+  "docinsights": {
+   "acronym": "DocInsights",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://docinsights-workshop.github.io/docinsights-2026/"
+   },
+   "kind": "workshop",
+   "latest_edition": "docinsights-2026",
+   "latest_year": 2026,
+   "name": "First Workshop on Document Intelligence and Understanding (Direct Submission)",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "nlp"
+   ],
+   "url_template": "https://docinsights-workshop.github.io/docinsights-{year}/",
+   "years": [
+    2026
+   ]
+  },
+  "domr3": {
+   "acronym": "DOM-R3",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://deformable-workshop.github.io/iros2026/"
+   },
+   "kind": "workshop",
+   "latest_edition": "domr3-2026",
+   "latest_year": 2026,
+   "name": "Deformable Objects Manipulation: Research Foundations, Reproducibility and Real-World Challenges",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "robotics"
+   ],
+   "url_template": "https://deformable-workshop.github.io/iros{year}/",
+   "years": [
+    2026
    ]
   },
   "dorobotsneedworldmodels": {
@@ -16871,6 +17890,7 @@
    "acronym": "EARL",
    "first_seen": "2026-12-17",
    "homepages": {
+    "2026": "https://earl-workshop.github.io",
     "2027": "https://earl-workshop.github.io/"
    },
    "kind": "workshop",
@@ -16887,6 +17907,7 @@
    ],
    "url_template": null,
    "years": [
+    2026,
     2027
    ]
   },
@@ -18799,6 +19820,28 @@
     2027
    ]
   },
+  "elcpde": {
+   "acronym": "ELCPDE",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://elcpde2026.uz/"
+   },
+   "kind": "conference",
+   "latest_edition": "elcpde-2026",
+   "latest_year": 2026,
+   "name": "International Conference on Elevating Lives and Combating Poverty in the Digital Economy",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "economics"
+   ],
+   "url_template": "https://elcpde{year}.uz/",
+   "years": [
+    2026
+   ]
+  },
   "eleg": {
    "acronym": "ELEG",
    "first_seen": "2026-12-17",
@@ -18841,6 +19884,28 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "ellismultiagentai": {
+   "acronym": "ELLIS Multi-Agent AI",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://yalidu.github.io/ellis-multi-agent-workshop-2026/"
+   },
+   "kind": "workshop",
+   "latest_edition": "ellismultiagentai-2026",
+   "latest_year": 2026,
+   "name": "Multi-Agent AI for Scientific Discovery — ELLIS UnConference 2026",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": "https://yalidu.github.io/ellis-multi-agent-workshop-{year}/",
+   "years": [
+    2026
    ]
   },
   "emac": {
@@ -19113,6 +20178,26 @@
     2026
    ]
   },
+  "encode": {
+   "acronym": "ENCODE",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://www.eur.nl/en/esphil/events/encode-closing-conference-2026-11-11"
+   },
+   "kind": "conference",
+   "latest_edition": "encode-2026",
+   "latest_year": 2026,
+   "name": "Deliberation, Social Choice, and Democratic Innovation: Closing Conference of the ENCODE Project",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [],
+   "url_template": "https://www.eur.nl/en/esphil/events/encode-closing-conference-{year}-11-11",
+   "years": [
+    2026
+   ]
+  },
   "energysp": {
    "acronym": "ACM EnergySP",
    "first_seen": "2026-12-17",
@@ -19201,6 +20286,30 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "equitableaiforhealth": {
+   "acronym": "Equitable AI for Health",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://sites.google.com/view/eaih-bhi2026/home?pli=1&authuser=0"
+   },
+   "kind": "workshop",
+   "latest_edition": "equitableaiforhealth-2026",
+   "latest_year": 2026,
+   "name": "Workshop: IEEE-EMBS BHI 2026 Equitable AI for Health: From Algorithms to Real-World Impact",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence",
+    "algorithms",
+    "health"
+   ],
+   "url_template": "https://sites.google.com/view/eaih-bhi{year}/home?pli=1&authuser=0",
+   "years": [
+    2026
    ]
   },
   "er": {
@@ -19322,6 +20431,28 @@
    "url_template": "https://escim{year}.uca.es/",
    "years": [
     2027
+   ]
+  },
+  "eseia": {
+   "acronym": "ESEIA",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://7eseiaconference.lneg.pt/"
+   },
+   "kind": "conference",
+   "latest_edition": "eseia-2026",
+   "latest_year": 2026,
+   "name": "7th ESEIA Conference – Green Energy Solutions: Current and Future Trends",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://7eseiaconference.lneg.pt/",
+   "topics": [
+    "power-energy"
+   ],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "esem": {
@@ -19755,6 +20886,29 @@
     2027
    ]
   },
+  "eucnc": {
+   "acronym": "EuCNC",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2027": "https://www.eucnc.eu/"
+   },
+   "kind": "conference",
+   "latest_edition": "eucnc-2027",
+   "latest_year": 2027,
+   "name": "European Conference on Networks and Communications",
+   "sources": [
+    "ieeecalendar"
+   ],
+   "stable_homepage": "https://www.eucnc.eu/",
+   "topics": [
+    "communications"
+   ],
+   "url_template": null,
+   "years": [
+    2025,
+    2027
+   ]
+  },
   "eucnc-6gsummit": {
    "acronym": "EuCNC & 6G Summit",
    "first_seen": "2026-12-17",
@@ -19766,10 +20920,12 @@
    "latest_year": 2026,
    "name": "European Conference on Networks and Communications | 6G Summit",
    "sources": [
+    "ieeecalendar",
     "wikicfp"
    ],
    "stable_homepage": "https://www.eucnc.eu/",
    "topics": [
+    "communications",
     "wireless",
     "networking",
     "iot"
@@ -20148,6 +21304,7 @@
    "sources": [
     "ccfddl",
     "conferencepartner",
+    "ieeecalendar",
     "official"
    ],
    "stable_homepage": null,
@@ -20934,6 +22091,51 @@
     2027
    ]
   },
+  "fddm": {
+   "acronym": "FDDM",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://cs.rkmvu.ac.in/~soumitra/fddm/index.html"
+   },
+   "kind": "workshop",
+   "latest_edition": "fddm-2026",
+   "latest_year": 2026,
+   "name": "1st Workshop on Forensic Detection of Deepfake Media (ICVGIP 2026 Workshops)",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://cs.rkmvu.ac.in/~soumitra/fddm/index.html",
+   "topics": [
+    "security",
+    "media-communication"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
+  "fear": {
+   "acronym": "FEAR",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://fearworkshop.github.io/"
+   },
+   "kind": "workshop",
+   "latest_edition": "fear-2026",
+   "latest_year": 2026,
+   "name": "Third International Workshop on Formal Ethical Agents and Robots",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://fearworkshop.github.io/",
+   "topics": [
+    "robotics"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "fedcsis": {
    "acronym": "FedCSIS",
    "first_seen": "2026-12-17",
@@ -21161,6 +22363,7 @@
    "acronym": "FinNLP",
    "first_seen": "2026-12-17",
    "homepages": {
+    "2026": "https://sigfintech.github.io/finnlp.html",
     "2027": "https://sigfintech.github.io/finnlp2027/"
    },
    "kind": "workshop",
@@ -21170,12 +22373,13 @@
    "sources": [
     "openreview"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://sigfintech.github.io/finnlp.html",
    "topics": [
     "nlp"
    ],
    "url_template": "https://sigfintech.github.io/finnlp{year}/",
    "years": [
+    2026,
     2027
    ]
   },
@@ -21531,6 +22735,50 @@
     2027
    ]
   },
+  "fmlts": {
+   "acronym": "FMLTS",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://fmlts.github.io/"
+   },
+   "kind": "workshop",
+   "latest_edition": "fmlts-2026",
+   "latest_year": 2026,
+   "name": "Future of Machine Learning for Time Series",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://fmlts.github.io/",
+   "topics": [
+    "machine-learning"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
+  "fmmrs": {
+   "acronym": "FM-MRS",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://zhourobotics.github.io/fm-mrs/"
+   },
+   "kind": "workshop",
+   "latest_edition": "fmmrs-2026",
+   "latest_year": 2026,
+   "name": "IROS 2026 Workshop: Foundation Models in Multi-Robot Systems",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://zhourobotics.github.io/fm-mrs/",
+   "topics": [
+    "robotics"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "fmts": {
    "acronym": "FMTS",
    "first_seen": "2026-12-17",
@@ -21598,6 +22846,28 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "foc": {
+   "acronym": "FoC",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://construction-robots.github.io/"
+   },
+   "kind": "workshop",
+   "latest_edition": "foc-2026",
+   "latest_year": 2026,
+   "name": "IROS 2026 5th Workshop on Future of Construction: Collaborative Robots for Fabrication, Manufacturing, and Inspection",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://construction-robots.github.io/",
+   "topics": [
+    "robotics"
+   ],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "focs": {
@@ -21981,6 +23251,28 @@
     2027
    ]
   },
+  "fullshiftrobotcoworkers": {
+   "acronym": "Full-Shift Robot Co-Workers",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://chuchuchen.net/robotworker-26/"
+   },
+   "kind": "workshop",
+   "latest_edition": "fullshiftrobotcoworkers-2026",
+   "latest_year": 2026,
+   "name": "IROS 2026 Workshop on Full-Shift Robot Co-Workers",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://chuchuchen.net/robotworker-26/",
+   "topics": [
+    "robotics"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "fusion": {
    "acronym": "FUSION",
    "first_seen": "2026-12-17",
@@ -22156,6 +23448,28 @@
     "artificial-intelligence"
    ],
    "url_template": "https://gtep-workshops.github.io/gaiw{year}/",
+   "years": [
+    2026
+   ]
+  },
+  "galm": {
+   "acronym": "GaLM",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://galm-workshop.github.io"
+   },
+   "kind": "workshop",
+   "latest_edition": "galm-2026",
+   "latest_year": 2026,
+   "name": "The 2nd International Workshop on Graph-Augmented LLMs (GaLM): Bridging Language and Structured Knowledge",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://galm-workshop.github.io",
+   "topics": [
+    "nlp"
+   ],
+   "url_template": null,
    "years": [
     2026
    ]
@@ -22659,6 +23973,7 @@
    "name": "IEEE Global Communications Conference",
    "sources": [
     "ccfddl",
+    "ieeecalendar",
     "official"
    ],
    "stable_homepage": null,
@@ -22791,6 +24106,26 @@
     2027
    ]
   },
+  "goingromance": {
+   "acronym": "Going_Romance",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://going-romance.wp.hum.uu.nl/2026-going-romance-40-in-utrecht/"
+   },
+   "kind": "conference",
+   "latest_edition": "goingromance-2026",
+   "latest_year": 2026,
+   "name": "Going Romance 40",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [],
+   "url_template": "https://going-romance.wp.hum.uu.nl/{year}-going-romance-40-in-utrecht/",
+   "years": [
+    2026
+   ]
+  },
   "gox": {
    "acronym": "GOX",
    "first_seen": "2026-12-17",
@@ -22812,6 +24147,28 @@
    "url_template": "https://goxworkshop.com/{year}",
    "years": [
     2027
+   ]
+  },
+  "graphml": {
+   "acronym": "GraphML",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://acml2026-graphml-workshop.github.io/webpage/"
+   },
+   "kind": "workshop",
+   "latest_edition": "graphml-2026",
+   "latest_year": 2026,
+   "name": "ACML 2026 Workshop on Graph Machine Learning: Foundations, Frontiers, and Applications",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "machine-learning"
+   ],
+   "url_template": "https://acml{year}-graphml-workshop.github.io/webpage/",
+   "years": [
+    2026
    ]
   },
   "grcon": {
@@ -22925,6 +24282,28 @@
     "transportation"
    ],
    "url_template": null,
+   "years": [
+    2026
+   ]
+  },
+  "groundlm": {
+   "acronym": "GroundLM",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://groundlm.github.io/grouplm_emnlp2026/"
+   },
+   "kind": "workshop",
+   "latest_edition": "groundlm-2026",
+   "latest_year": 2026,
+   "name": "Grounding Language Models: Learning Faithfully and Efficiently @ EMNLP 2026",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "nlp"
+   ],
+   "url_template": "https://groundlm.github.io/grouplm_emnlp{year}/",
    "years": [
     2026
    ]
@@ -23303,6 +24682,28 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "heai": {
+   "acronym": "HEAI",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://heai-iros26-workshop.github.io/"
+   },
+   "kind": "workshop",
+   "latest_edition": "heai-2026",
+   "latest_year": 2026,
+   "name": "Second Workshop on Human-aware Embodied AI (HEAI) - IROS 2026",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://heai-iros26-workshop.github.io/",
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "healthcom": {
@@ -23870,6 +25271,28 @@
     2027
    ]
   },
+  "hpscai": {
+   "acronym": "HPSCAI",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://hi-paris.github.io/HiPARIS-Student-Conference-on-AI/"
+   },
+   "kind": "conference",
+   "latest_edition": "hpscai-2026",
+   "latest_year": 2026,
+   "name": "HiPARIS-Student-Conference-on-AI",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://hi-paris.github.io/HiPARIS-Student-Conference-on-AI/",
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "hpsr": {
    "acronym": "IEEE HPSR",
    "first_seen": "2026-12-17",
@@ -23979,6 +25402,28 @@
     2027
    ]
   },
+  "hrs": {
+   "acronym": "HRS",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://sites.google.com/view/humanoid-safety-workshop?usp=sharing"
+   },
+   "kind": "workshop",
+   "latest_edition": "hrs-2026",
+   "latest_year": 2026,
+   "name": "Workshop for Humanoid Robot Safety: Bridging Research, Industry Deployment, and Standards",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://sites.google.com/view/humanoid-safety-workshop?usp=sharing",
+   "topics": [
+    "robotics"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "hscc": {
    "acronym": "HSCC",
    "first_seen": "2026-12-17",
@@ -24070,6 +25515,28 @@
     2026
    ]
   },
+  "humanagentcollaboration": {
+   "acronym": "Human-Agent Collaboration",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://chi26workshop-human-agent-collaboration.hailab.io/"
+   },
+   "kind": "workshop",
+   "latest_edition": "humanagentcollaboration-2026",
+   "latest_year": 2026,
+   "name": "CHI 2026 Workshop Human-Agent Collaboration",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://chi26workshop-human-agent-collaboration.hailab.io/",
+   "topics": [
+    "hci"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "humancentricagms": {
    "acronym": "Human-Centric AgMS",
    "first_seen": "2026-12-17",
@@ -24112,6 +25579,28 @@
     "aerospace"
    ],
    "url_template": "https://space-robots.org/events/humanoids{year}/",
+   "years": [
+    2026
+   ]
+  },
+  "humanoids-975a": {
+   "acronym": "Humanoids",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://lab-rococo-sapienza.github.io/hsr2026/"
+   },
+   "kind": "workshop",
+   "latest_edition": "humanoids-975a-2026",
+   "latest_year": 2026,
+   "name": "Workshop on Humanoid Soccer Robots (HSR) 2026",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "robotics"
+   ],
+   "url_template": "https://lab-rococo-sapienza.github.io/hsr{year}/",
    "years": [
     2026
    ]
@@ -24623,6 +26112,28 @@
    "url_template": null,
    "years": [
     2025
+   ]
+  },
+  "iatl": {
+   "acronym": "IATL",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://www.iatl.org.il/"
+   },
+   "kind": "conference",
+   "latest_edition": "iatl-2026",
+   "latest_year": 2026,
+   "name": "The 38th annual conference of the Israel Association for Theoretical Linguistics (IATL)",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://www.iatl.org.il/",
+   "topics": [
+    "linguistics"
+   ],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "iavvc": {
@@ -25455,20 +26966,21 @@
    ]
   },
   "icaif": {
-   "acronym": "ICAIF",
+   "acronym": "ACM ICAIF",
    "first_seen": "2026-12-17",
    "homepages": {
     "2025": "https://icaif25.org/",
-    "2026": "https://icaif2026.org/index.html"
+    "2026": "https://ai4f.org"
    },
-   "kind": "conference",
+   "kind": "workshop",
    "latest_edition": "icaif-2026",
    "latest_year": 2026,
-   "name": "International Conference on AI in Finance",
+   "name": "ICAIF 2026 | The 3rd Workshop on LLMs and Generative AI for Finance",
    "sources": [
-    "ccfddl"
+    "ccfddl",
+    "openreview"
    ],
-   "stable_homepage": "https://icaif25.org/",
+   "stable_homepage": "https://ai4f.org",
    "topics": [
     "artificial-intelligence",
     "finance-accounting"
@@ -25905,6 +27417,28 @@
     2027
    ]
   },
+  "icamma": {
+   "acronym": "IC-AMMA",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://sites.google.com/view/icamma2026/home?authuser=0"
+   },
+   "kind": "conference",
+   "latest_edition": "icamma-2026",
+   "latest_year": 2026,
+   "name": "International Conference on Intelligent Methods and Modern Applications 2026 (IC-AMMA 2026)",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": "https://sites.google.com/view/icamma{year}/home?authuser=0",
+   "years": [
+    2026
+   ]
+  },
   "ican": {
    "acronym": "ICAN",
    "first_seen": "2026-12-17",
@@ -26114,6 +27648,28 @@
     2027
    ]
   },
+  "icasdai": {
+   "acronym": "ICASDAI",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://icasdai.org/"
+   },
+   "kind": "conference",
+   "latest_edition": "icasdai-2026",
+   "latest_year": 2026,
+   "name": "International Conference on Applied Science, Digitalization and Artificial Intelligence 2026",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://icasdai.org/",
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "icasea": {
    "acronym": "ICASEA",
    "first_seen": "2026-12-17",
@@ -26188,6 +27744,7 @@
    "sources": [
     "aideadlines",
     "ccfddl",
+    "ieeecalendar",
     "official"
    ],
    "stable_homepage": null,
@@ -26736,6 +28293,7 @@
    "name": "IEEE International Conference on Communications",
    "sources": [
     "ccfddl",
+    "ieeecalendar",
     "official"
    ],
    "stable_homepage": null,
@@ -33438,16 +34996,17 @@
    "name": "2027 IEEE International Conference on Machine Learning for Communication and Networking (ICMLCN)",
    "sources": [
     "edas",
+    "ieeecalendar",
     "official"
    ],
    "stable_homepage": null,
    "topics": [
-    "machine-learning",
-    "communications",
-    "networking"
+    "communications"
    ],
    "url_template": "https://icmlcn{year}.ieee-icmlcn.org/",
    "years": [
+    2025,
+    2026,
     2027
    ]
   },
@@ -34384,7 +35943,8 @@
    "latest_year": 2026,
    "name": "International Conference on Computational Optimization",
    "sources": [
-    "aideadlines"
+    "aideadlines",
+    "openreview"
    ],
    "stable_homepage": "https://icomp.cc/",
    "topics": [
@@ -36689,6 +38249,30 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "icvgip": {
+   "acronym": "ICVGIP",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://icvgip.in/2026/"
+   },
+   "kind": "conference",
+   "latest_edition": "icvgip-2026",
+   "latest_year": 2026,
+   "name": "Indian Conference on Computer Vision, Graphics & Image Processing",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "computer-vision",
+    "image-processing",
+    "graphics"
+   ],
+   "url_template": "https://icvgip.in/{year}/",
+   "years": [
+    2026
    ]
   },
   "icvip": {
@@ -39210,6 +40794,28 @@
     2026
    ]
   },
+  "ikddcods": {
+   "acronym": "ACM IKDD CODS",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://ikdd.acm.org/cods-2026/"
+   },
+   "kind": "conference",
+   "latest_edition": "ikddcods-2026",
+   "latest_year": 2026,
+   "name": "14th International Conference on Data Science",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "data-mining"
+   ],
+   "url_template": "https://ikdd.acm.org/cods-{year}/",
+   "years": [
+    2026
+   ]
+  },
   "imacs": {
    "acronym": "IMACS",
    "first_seen": "2026-12-17",
@@ -39526,6 +41132,28 @@
     2027
    ]
   },
+  "impactspeech": {
+   "acronym": "IMPACT-SPEECH",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://impactspeech.github.io/"
+   },
+   "kind": "workshop",
+   "latest_edition": "impactspeech-2026",
+   "latest_year": 2026,
+   "name": "Identifying, Measuring, Preventing, and Assessing Consequences of Bias in Speech LLMs",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://impactspeech.github.io/",
+   "topics": [
+    "speech"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "improve": {
    "acronym": "IMPROVE",
    "first_seen": "2026-12-17",
@@ -39829,6 +41457,7 @@
    "name": "IEEE International Conference on Computer Communications",
    "sources": [
     "ccfddl",
+    "ieeecalendar",
     "official"
    ],
    "stable_homepage": null,
@@ -40837,6 +42466,28 @@
     2027
    ]
   },
+  "iroselsr": {
+   "acronym": "IROS ELSR",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://sites.google.com/view/iros-elsr-2026/home"
+   },
+   "kind": "workshop",
+   "latest_edition": "iroselsr-2026",
+   "latest_year": 2026,
+   "name": "The Evolving Landscape of Surgical Robotics: Surgical Autonomy for Today and Tomorrow",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "robotics"
+   ],
+   "url_template": "https://sites.google.com/view/iros-elsr-{year}/home",
+   "years": [
+    2026
+   ]
+  },
   "irsiac": {
    "acronym": "IRSIAC",
    "first_seen": "2026-12-17",
@@ -40912,6 +42563,28 @@
    "homepages": {},
    "kind": "conference",
    "latest_edition": "isac-2027",
+   "latest_year": 2027,
+   "name": "IEEE Conference on Integrated Sensing and Communications",
+   "sources": [
+    "conferencepartner",
+    "ieeecalendar"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "communications"
+   ],
+   "url_template": null,
+   "years": [
+    2026,
+    2027
+   ]
+  },
+  "isac-6ace": {
+   "acronym": "ISAC",
+   "first_seen": "2026-12-17",
+   "homepages": {},
+   "kind": "conference",
+   "latest_edition": "isac-6ace-2027",
    "latest_year": 2027,
    "name": "International Conference on Intelligent Systems, Automation and Control",
    "sources": [
@@ -41793,6 +43466,7 @@
    "sources": [
     "ccfddl",
     "edas",
+    "ieeecalendar",
     "official"
    ],
    "stable_homepage": null,
@@ -42643,6 +44317,28 @@
     2027
    ]
   },
+  "iswcs": {
+   "acronym": "ISWCS",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "http://iswcs.org/iswcs2026/"
+   },
+   "kind": "conference",
+   "latest_edition": "iswcs-2026",
+   "latest_year": 2026,
+   "name": "International Symposium on Wireless Communication Systems",
+   "sources": [
+    "ieeecalendar"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "communications"
+   ],
+   "url_template": "http://iswcs.org/iswcs{year}/",
+   "years": [
+    2026
+   ]
+  },
   "iswta": {
    "acronym": "ISWTA",
    "first_seen": "2026-12-17",
@@ -43088,20 +44784,26 @@
   "itsc": {
    "acronym": "ITSC",
    "first_seen": "2026-12-17",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.ieee-itsc.org/2027"
+   },
    "kind": "conference",
    "latest_edition": "itsc-2027",
    "latest_year": 2027,
    "name": "International Conference on Intelligent Transportation Systems",
    "sources": [
-    "conferencepartner"
+    "conferencepartner",
+    "ieeecalendar"
    ],
    "stable_homepage": null,
    "topics": [
+    "wireless",
     "transportation"
    ],
-   "url_template": null,
+   "url_template": "https://www.ieee-itsc.org/{year}",
    "years": [
+    2025,
+    2026,
     2027
    ]
   },
@@ -43152,6 +44854,7 @@
    "acronym": "ITW",
    "first_seen": "2026-12-17",
    "homepages": {
+    "2026": "https://2026.ieee-itw.org/",
     "2027": "https://2027.ieee-itw.org/"
    },
    "kind": "workshop",
@@ -43159,6 +44862,7 @@
    "latest_year": 2027,
    "name": "IEEE Information Theory Workshop",
    "sources": [
+    "ieeecalendar",
     "official"
    ],
    "stable_homepage": null,
@@ -43167,6 +44871,8 @@
    ],
    "url_template": "https://{year}.ieee-itw.org/",
    "years": [
+    2025,
+    2026,
     2027
    ]
   },
@@ -44338,6 +46044,28 @@
     2027
    ]
   },
+  "lass": {
+   "acronym": "LASS",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://lassworkshop26.github.io/"
+   },
+   "kind": "workshop",
+   "latest_edition": "lass-2026",
+   "latest_year": 2026,
+   "name": "The 2nd Workshop on LLM Agents for Social Simulation @CIKM2026",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://lassworkshop26.github.io/",
+   "topics": [
+    "computational-science"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "latincom": {
    "acronym": "LATINCOM",
    "first_seen": "2026-12-17",
@@ -45336,6 +47064,28 @@
     2026
    ]
   },
+  "luhme": {
+   "acronym": "LUHME",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://luhme.up.pt/"
+   },
+   "kind": "workshop",
+   "latest_edition": "luhme-2026",
+   "latest_year": 2026,
+   "name": "3rd Workshop on Language Understanding in the Human-Machine Era",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://luhme.up.pt/",
+   "topics": [
+    "nlp"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "lvr": {
    "acronym": "LVR",
    "first_seen": "2026-12-17",
@@ -45762,6 +47512,28 @@
     "artificial-intelligence"
    ],
    "url_template": "https://mathai-{year}.github.io/",
+   "years": [
+    2026
+   ]
+  },
+  "mathnlp": {
+   "acronym": "MathNLP",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://sites.google.com/view/mathnlp2026"
+   },
+   "kind": "workshop",
+   "latest_edition": "mathnlp-2026",
+   "latest_year": 2026,
+   "name": "MathNLP 2026: The 4th Workshop on Mathematical Natural Language Processing",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "nlp"
+   ],
+   "url_template": "https://sites.google.com/view/mathnlp{year}",
    "years": [
     2026
    ]
@@ -46797,6 +48569,28 @@
     2027
    ]
   },
+  "mintemnlp": {
+   "acronym": "MINT @ EMNLP",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://mintworkshop.github.io/2026/"
+   },
+   "kind": "workshop",
+   "latest_edition": "mintemnlp-2026",
+   "latest_year": 2026,
+   "name": "EMNLP 2026 Workshop on Multimodal Interaction in Face-to-Face Dialogue (MINT)",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "multimedia"
+   ],
+   "url_template": "https://mintworkshop.github.io/{year}/",
+   "years": [
+    2026
+   ]
+  },
   "mipr": {
    "acronym": "MIPR",
    "first_seen": "2026-12-17",
@@ -47250,6 +49044,28 @@
     2027
    ]
   },
+  "mlforsys": {
+   "acronym": "MLForSys",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://mlforsystems.org"
+   },
+   "kind": "workshop",
+   "latest_edition": "mlforsys-2026",
+   "latest_year": 2026,
+   "name": "Machine Learning for Systems 2026",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://mlforsystems.org",
+   "topics": [
+    "machine-learning"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "mlhc": {
    "acronym": "MLHC",
    "first_seen": "2026-12-17",
@@ -47465,6 +49281,7 @@
    "acronym": "MLSP",
    "first_seen": "2026-12-17",
    "homepages": {
+    "2026": "https://mlsp26.ieeesps.org/",
     "2027": "https://signalprocessingsociety.org/event-names/mlsp"
    },
    "kind": "workshop",
@@ -47472,6 +49289,7 @@
    "latest_year": 2027,
    "name": "IEEE International Workshop on Machine Learning for Signal Processing",
    "sources": [
+    "ieeecalendar",
     "official"
    ],
    "stable_homepage": "https://signalprocessingsociety.org/event-names/mlsp",
@@ -47479,8 +49297,10 @@
     "machine-learning",
     "signal-processing"
    ],
-   "url_template": null,
+   "url_template": "https://mlsp{yy}.ieeesps.org/",
    "years": [
+    2025,
+    2026,
     2027
    ]
   },
@@ -47530,6 +49350,28 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "mlxor": {
+   "acronym": "MLxOR",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://mlxor-2026.github.io/"
+   },
+   "kind": "workshop",
+   "latest_edition": "mlxor-2026",
+   "latest_year": 2026,
+   "name": "NeurIPS 2026 Second Workshop on MLxOR",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "machine-learning"
+   ],
+   "url_template": "https://mlxor-{year}.github.io/",
+   "years": [
+    2026
    ]
   },
   "mm": {
@@ -47752,6 +49594,28 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "mmsym": {
+   "acronym": "MMSYM",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "http://mmsym.org/"
+   },
+   "kind": "conference",
+   "latest_edition": "mmsym-2026",
+   "latest_year": 2026,
+   "name": "3rd International Multimodal communication Symposium",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "http://mmsym.org/",
+   "topics": [
+    "communications"
+   ],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "mmsys": {
@@ -48164,6 +50028,28 @@
     2027
    ]
   },
+  "mrl": {
+   "acronym": "MRL",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://sigtyp.github.io/ws2026-mrl.html"
+   },
+   "kind": "workshop",
+   "latest_edition": "mrl-2026",
+   "latest_year": 2026,
+   "name": "6th Multilingual Representation Learning Workshop",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "machine-learning"
+   ],
+   "url_template": "https://sigtyp.github.io/ws{year}-mrl.html",
+   "years": [
+    2026
+   ]
+  },
   "mrs": {
    "acronym": "MRS",
    "first_seen": "2026-12-17",
@@ -48528,6 +50414,28 @@
    "url_template": "https://robust-ai-{year}.github.io/aaai27_workshop/",
    "years": [
     2027
+   ]
+  },
+  "mulva": {
+   "acronym": "MULVA",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://mulva-2026.github.io/mulva-2026/index.html"
+   },
+   "kind": "workshop",
+   "latest_edition": "mulva-2026",
+   "latest_year": 2026,
+   "name": "1st Workshop on Machine Unlearning for Language, Vision and AI (ICVGIP 2026 Workshops)",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "mum": {
@@ -49741,6 +51649,26 @@
     2027
    ]
   },
+  "ngdl": {
+   "acronym": "NGDL",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://newgendiscloop.github.io"
+   },
+   "kind": "workshop",
+   "latest_edition": "ngdl-2026",
+   "latest_year": 2026,
+   "name": "ELLIS Unconference workshop on Next Generation of Discovery Loops",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://newgendiscloop.github.io",
+   "topics": [],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "ngdn": {
    "acronym": "NGDN",
    "first_seen": "2026-12-17",
@@ -49968,13 +51896,15 @@
    "acronym": "NLLP",
    "first_seen": "2026-12-17",
    "homepages": {
-    "2025": "http://ttp://nllpw.org/workshop"
+    "2025": "http://ttp://nllpw.org/workshop",
+    "2026": "https://openreview.net/group?id=EMNLP/2026/Workshop/NLLP"
    },
    "kind": "workshop",
-   "latest_edition": "nllp-2025",
-   "latest_year": 2025,
-   "name": "7th Workshop on Natural Legal Language Processing",
+   "latest_edition": "nllp-2026",
+   "latest_year": 2026,
+   "name": "Natural Legal Language Processing 2026 Workshop",
    "sources": [
+    "openreview",
     "wikicfp"
    ],
    "stable_homepage": "http://ttp://nllpw.org/workshop",
@@ -49982,9 +51912,10 @@
     "nlp",
     "law"
    ],
-   "url_template": null,
+   "url_template": "https://openreview.net/group?id=EMNLP/{year}/Workshop/NLLP",
    "years": [
-    2025
+    2025,
+    2026
    ]
   },
   "nlp4call": {
@@ -50053,6 +51984,28 @@
    "url_template": "https://nlp4ecology{year}.di.unito.it/",
    "years": [
     2027
+   ]
+  },
+  "nlp4pi": {
+   "acronym": "NLP4PI",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://sites.google.com/view/nlp4positiveimpact"
+   },
+   "kind": "workshop",
+   "latest_edition": "nlp4pi-2026",
+   "latest_year": 2026,
+   "name": "5th Workshop on NLP for Positive Impact",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://sites.google.com/view/nlp4positiveimpact",
+   "topics": [
+    "nlp"
+   ],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "nlpcc": {
@@ -50516,6 +52469,28 @@
     2026
    ]
   },
+  "oeagent": {
+   "acronym": "OE-Agent",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://acml2026-oeagent.github.io"
+   },
+   "kind": "workshop",
+   "latest_edition": "oeagent-2026",
+   "latest_year": 2026,
+   "name": "ACML2026: Open and Efficient Agentic AI for Resource-Constrained Environments",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": "https://acml{year}-oeagent.github.io",
+   "years": [
+    2026
+   ]
+  },
   "oecc": {
    "acronym": "OECC",
    "first_seen": "2026-12-17",
@@ -50726,6 +52701,7 @@
    "acronym": "ORACLE",
    "first_seen": "2026-12-17",
    "homepages": {
+    "2026": "https://sites.google.com/view/workshoporacle/",
     "2027": "https://omniailab.github.io/ORACLE/"
    },
    "kind": "workshop",
@@ -50741,6 +52717,7 @@
    ],
    "url_template": null,
    "years": [
+    2026,
     2027
    ]
   },
@@ -51071,6 +53048,29 @@
     "artificial-intelligence"
    ],
    "url_template": "https://uchicago.hk/event/panda-{year}-pan-asia-data-and-ai-collaboration-biomedicine",
+   "years": [
+    2026
+   ]
+  },
+  "pandora": {
+   "acronym": "PANDORA",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://pandora-workshop.github.io"
+   },
+   "kind": "workshop",
+   "latest_edition": "pandora-2026",
+   "latest_year": 2026,
+   "name": "First workshop on Pluralistic AI & NLP: Diversity-aware, Sociotechnical, Responsible Alignment (Direct Submission)",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://pandora-workshop.github.io",
+   "topics": [
+    "artificial-intelligence",
+    "nlp"
+   ],
+   "url_template": null,
    "years": [
     2026
    ]
@@ -51678,21 +53678,26 @@
   "pimrc": {
    "acronym": "IEEE PIMRC",
    "first_seen": "2026-12-17",
-   "homepages": {},
+   "homepages": {
+    "2027": "http://www.ieee-pimrc.org/"
+   },
    "kind": "conference",
    "latest_edition": "pimrc-2027",
    "latest_year": 2027,
    "name": "2027 IEEE 38th International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC)",
    "sources": [
-    "edas"
+    "edas",
+    "ieeecalendar"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "http://www.ieee-pimrc.org/",
    "topics": [
     "communications",
     "wireless"
    ],
    "url_template": null,
    "years": [
+    2025,
+    2026,
     2027
    ]
   },
@@ -53092,6 +55097,28 @@
     2026
    ]
   },
+  "rails": {
+   "acronym": "RAILS",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2025": "https://sfb1102.uni-saarland.de/"
+   },
+   "kind": "conference",
+   "latest_edition": "rails-2025",
+   "latest_year": 2025,
+   "name": "Rational Approaches in Language Science 2025",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://sfb1102.uni-saarland.de/",
+   "topics": [
+    "nlp"
+   ],
+   "url_template": null,
+   "years": [
+    2025
+   ]
+  },
   "ramics": {
    "acronym": "RAMiCS",
    "first_seen": "2026-12-17",
@@ -53360,6 +55387,28 @@
     2025,
     2026,
     2027
+   ]
+  },
+  "realm": {
+   "acronym": "REALM",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://realm-workshop.github.io/"
+   },
+   "kind": "workshop",
+   "latest_edition": "realm-2026",
+   "latest_year": 2026,
+   "name": "Second Workshop for Research on Agent Language Models",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://realm-workshop.github.io/",
+   "topics": [
+    "nlp"
+   ],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "recomb": {
@@ -54742,6 +56791,26 @@
     2026
    ]
   },
+  "saas": {
+   "acronym": "SAAS",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://haowwang.github.io/cdc26_safety_workshop/"
+   },
+   "kind": "workshop",
+   "latest_edition": "saas-2026",
+   "latest_year": 2026,
+   "name": "Workshop on Safety Analysis for Autonomous System: Practical Perspectives and Recent Advances",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://haowwang.github.io/cdc26_safety_workshop/",
+   "topics": [],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "sac": {
    "acronym": "SAC",
    "first_seen": "2026-12-17",
@@ -55022,6 +57091,28 @@
    "url_template": "https://aiverification.org/{year}/",
    "years": [
     2027
+   ]
+  },
+  "salma": {
+   "acronym": "SALMA",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://salma-workshop.github.io/salma-2026/"
+   },
+   "kind": "workshop",
+   "latest_edition": "salma-2026",
+   "latest_year": 2026,
+   "name": "SALMA 2026: Speech and Audio Language Models Workshop (2nd Edition) (Direct Submission)",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "speech"
+   ],
+   "url_template": "https://salma-workshop.github.io/salma-{year}/",
+   "years": [
+    2026
    ]
   },
   "salt": {
@@ -55550,6 +57641,7 @@
    "name": "2027 15th International ITG Conference on Systems, Communications, and Coding (SCC)",
    "sources": [
     "edas",
+    "ieeecalendar",
     "official"
    ],
    "stable_homepage": null,
@@ -55558,6 +57650,7 @@
    ],
    "url_template": "https://scc{year}.uni-bremen.de/",
    "years": [
+    2025,
     2027
    ]
   },
@@ -56139,6 +58232,7 @@
    "sources": [
     "ccfddl",
     "edas",
+    "ieeecalendar",
     "official",
     "wikicfp"
    ],
@@ -56660,6 +58754,28 @@
     2027
    ]
   },
+  "shroomvisions": {
+   "acronym": "SHROOM-Visions",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://helsinki-nlp.github.io/shroom/2026"
+   },
+   "kind": "workshop",
+   "latest_edition": "shroomvisions-2026",
+   "latest_year": 2026,
+   "name": "SHROOM-Visions 2026 Shared Task",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "nlp"
+   ],
+   "url_template": "https://helsinki-nlp.github.io/shroom/{year}",
+   "years": [
+    2026
+   ]
+  },
   "sibgrapi": {
    "acronym": "SIBGRAPI",
    "first_seen": "2026-12-17",
@@ -56669,7 +58785,7 @@
    "kind": "conference",
    "latest_edition": "sibgrapi-2026",
    "latest_year": 2026,
-   "name": "Brazilian Symposium on Computer Graphics and Image Processing",
+   "name": "Conference on Graphics, Patterns and Images",
    "sources": [
     "aideadlines",
     "wikicfp"
@@ -56949,9 +59065,10 @@
    "kind": "conference",
    "latest_edition": "sigirap-2026",
    "latest_year": 2026,
-   "name": "International ACM SIGIR Conference on Information Retrieval in the Asia Pacific",
+   "name": "4th International ACM SIGIR Conference on Information Retrieval in the Asia Pacific",
    "sources": [
-    "ccfddl"
+    "ccfddl",
+    "openreview"
    ],
    "stable_homepage": null,
    "topics": [
@@ -57299,6 +59416,29 @@
    "url_template": "https://siml.ums.ac.id/{year}/",
    "years": [
     2027
+   ]
+  },
+  "simstand": {
+   "acronym": "simstand",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://sites.google.com/andrew.cmu.edu/chi-llm-simulacra/home"
+   },
+   "kind": "workshop",
+   "latest_edition": "simstand-2026",
+   "latest_year": 2026,
+   "name": "CHI'26 Workshop on Developing Standards and Documentation For LLM Use as Simulated Research Participants",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://sites.google.com/andrew.cmu.edu/chi-llm-simulacra/home",
+   "topics": [
+    "nlp",
+    "information-science"
+   ],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "simultech": {
@@ -58451,6 +60591,7 @@
    "acronym": "SPAWC",
    "first_seen": "2026-12-17",
    "homepages": {
+    "2026": "https://2026.ieeespawc.org/",
     "2027": "https://signalprocessingsociety.org/event-names/spawc"
    },
    "kind": "workshop",
@@ -58458,6 +60599,7 @@
    "latest_year": 2027,
    "name": "IEEE International Workshop on Signal Processing Advances in Wireless Communications",
    "sources": [
+    "ieeecalendar",
     "official"
    ],
    "stable_homepage": "https://signalprocessingsociety.org/event-names/spawc",
@@ -58466,8 +60608,10 @@
     "communications",
     "wireless"
    ],
-   "url_template": null,
+   "url_template": "https://{year}.ieeespawc.org/",
    "years": [
+    2025,
+    2026,
     2027
    ]
   },
@@ -60130,6 +62274,48 @@
     2026
    ]
   },
+  "sustainableaiotafrasia": {
+   "acronym": "SustainableAIoT-Afrasia",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://easychair.org/account/signin?l=1367000274794219504.1790581769.ddbed505"
+   },
+   "kind": "workshop",
+   "latest_edition": "sustainableaiotafrasia-2026",
+   "latest_year": 2026,
+   "name": "Sustainable AIoT for AfroAsian Communities",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://easychair.org/account/signin?l=1367000274794219504.1790581769.ddbed505",
+   "topics": [],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
+  "sustainablemlafrasia": {
+   "acronym": "SustainableML-Afrasia",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://anon-oss-rgb.github.io/ACML-SustainableML/"
+   },
+   "kind": "workshop",
+   "latest_edition": "sustainablemlafrasia-2026",
+   "latest_year": 2026,
+   "name": "Efficient and Trustworthy Machine Learning for Resource-Constrained, Climate-Vulnerable Communities across Asia and Africa",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://anon-oss-rgb.github.io/ACML-SustainableML/",
+   "topics": [
+    "machine-learning"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "sustech": {
    "acronym": "SusTech",
    "first_seen": "2026-12-17",
@@ -61365,6 +63551,29 @@
     2026
    ]
   },
+  "trustmore": {
+   "acronym": "TRUSTMORE",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://trustmoreai.github.io/workshop2026/"
+   },
+   "kind": "workshop",
+   "latest_edition": "trustmore-2026",
+   "latest_year": 2026,
+   "name": "TRUSTMORE 2026: 1st International Workshop on Trustworthy Multimodal Agents",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence",
+    "multimedia"
+   ],
+   "url_template": "https://trustmoreai.github.io/workshop{year}/",
+   "years": [
+    2026
+   ]
+  },
   "trustnlp": {
    "acronym": "TrustNLP",
    "first_seen": "2026-12-17",
@@ -61898,6 +64107,28 @@
    "topics": [
     "machine-learning",
     "robotics"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
+  "uncertainlp": {
+   "acronym": "UncertaiNLP",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://uncertainlp.github.io/"
+   },
+   "kind": "workshop",
+   "latest_edition": "uncertainlp-2026",
+   "latest_year": 2026,
+   "name": "Third Workshop on Uncertainty-Aware NLP @ EMNLP 2026",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://uncertainlp.github.io/",
+   "topics": [
+    "nlp"
    ],
    "url_template": null,
    "years": [
@@ -62459,6 +64690,29 @@
     2026
    ]
   },
+  "vilama": {
+   "acronym": "ViLaMA",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://vilama-workshop.github.io/"
+   },
+   "kind": "workshop",
+   "latest_edition": "vilama-2026",
+   "latest_year": 2026,
+   "name": "First Workshop on Vision Language Models and Applications",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://vilama-workshop.github.io/",
+   "topics": [
+    "computer-vision",
+    "nlp"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "vinci": {
    "acronym": "VINCI",
    "first_seen": "2026-12-17",
@@ -62695,17 +64949,21 @@
    "sources": [
     "conferencepartner",
     "edas",
+    "ieeecalendar",
     "official",
     "wikicfp"
    ],
    "stable_homepage": "https://ieee-vnc.org/",
    "topics": [
     "artificial-intelligence",
+    "wireless",
     "networking",
     "transportation"
    ],
    "url_template": null,
    "years": [
+    2025,
+    2026,
     2027
    ]
   },
@@ -62769,7 +65027,8 @@
    "latest_year": 2027,
    "name": "Vehicular Technology Conference",
    "sources": [
-    "conferencepartner"
+    "conferencepartner",
+    "ieeecalendar"
    ],
    "stable_homepage": null,
    "topics": [
@@ -62780,6 +65039,30 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "vtcfall": {
+   "acronym": "VTC-Fall",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://events.vtsociety.org/vtc2026-fall/"
+   },
+   "kind": "conference",
+   "latest_edition": "vtcfall-2026",
+   "latest_year": 2026,
+   "name": "IEEE Vehicular Technology Conference",
+   "sources": [
+    "ieeecalendar"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "wireless",
+    "transportation"
+   ],
+   "url_template": "https://events.vtsociety.org/vtc{year}-fall/",
+   "years": [
+    2025,
+    2026
    ]
   },
   "vtcspring": {
@@ -62793,14 +65076,18 @@
    "latest_year": 2027,
    "name": "IEEE 105th Vehicular Technology Conference | International Workshop on Sustainability, Security, and Resilience for Connected and Automated Mobility (S2R-CAM)",
    "sources": [
+    "ieeecalendar",
     "wikicfp"
    ],
    "stable_homepage": null,
    "topics": [
-    "security"
+    "wireless",
+    "transportation"
    ],
    "url_template": "https://events.vtsociety.org/vtc{year}-spring/current-workshops/w9/",
    "years": [
+    2025,
+    2026,
     2027
    ]
   },
@@ -62820,6 +65107,28 @@
    "stable_homepage": "https://www.mdpi.com/journal/jimaging/special_issues/2HXV9D6CX1",
    "topics": [
     "computer-vision"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
+  "wac13": {
+   "acronym": "WaC-13",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://wackyworkshop.org"
+   },
+   "kind": "workshop",
+   "latest_edition": "wac13-2026",
+   "latest_year": 2026,
+   "name": "13th Web-as-Corpus Workshop",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://wackyworkshop.org",
+   "topics": [
+    "information-retrieval"
    ],
    "url_template": null,
    "years": [
@@ -63302,6 +65611,7 @@
    "sources": [
     "ccfddl",
     "edas",
+    "ieeecalendar",
     "official"
    ],
    "stable_homepage": null,
@@ -63524,6 +65834,28 @@
     "robotics"
    ],
    "url_template": null,
+   "years": [
+    2026
+   ]
+  },
+  "webscix": {
+   "acronym": "WebSciX",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://wsl-iiitb.github.io/WebSciX-2026/"
+   },
+   "kind": "conference",
+   "latest_edition": "webscix-2026",
+   "latest_year": 2026,
+   "name": "The Asia-Pacific Satellite Event of ACM WebSci - WebSciX 2026",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "aerospace"
+   ],
+   "url_template": "https://wsl-iiitb.github.io/WebSciX-{year}/",
    "years": [
     2026
    ]
@@ -63802,6 +66134,29 @@
     2026
    ]
   },
+  "wifs": {
+   "acronym": "WIFS",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://wifs2026.utt.fr/"
+   },
+   "kind": "workshop",
+   "latest_edition": "wifs-2026",
+   "latest_year": 2026,
+   "name": "IEEE International Workshop on Information Forensics and Security",
+   "sources": [
+    "ieeecalendar"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "signal-processing"
+   ],
+   "url_template": "https://wifs{year}.utt.fr/",
+   "years": [
+    2025,
+    2026
+   ]
+  },
   "wikiworkshop": {
    "acronym": "Wiki_Workshop",
    "first_seen": "2026-12-17",
@@ -63964,6 +66319,28 @@
     2027
    ]
   },
+  "winlp": {
+   "acronym": "WiNLP",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://winlp-workshop.github.io"
+   },
+   "kind": "workshop",
+   "latest_edition": "winlp-2026",
+   "latest_year": 2026,
+   "name": "Tenth Widening NLP Workshop (Direct Submission)",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://winlp-workshop.github.io",
+   "topics": [
+    "nlp"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "winteroslc": {
    "acronym": "Winter OSLC",
    "first_seen": "2026-12-17",
@@ -64001,6 +66378,7 @@
    "sources": [
     "conferencepartner",
     "edas",
+    "ieeecalendar",
     "official",
     "wikicfp"
    ],
@@ -64012,6 +66390,8 @@
    "url_template": "https://wiopt{year}.github.io/",
    "years": [
     2022,
+    2025,
+    2026,
     2027
    ]
   },
@@ -64308,6 +66688,7 @@
    "acronym": "W-NUT",
    "first_seen": "2026-12-17",
    "homepages": {
+    "2026": "https://noisy-text.github.io/2026/",
     "2027": "https://noisy-text.github.io/2027/"
    },
    "kind": "workshop",
@@ -64323,6 +66704,7 @@
    ],
    "url_template": "https://noisy-text.github.io/{year}/",
    "years": [
+    2026,
     2027
    ]
   },
@@ -64536,6 +66918,29 @@
     2026
    ]
   },
+  "wsa": {
+   "acronym": "WSA",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://wsa2026.cttc.es/index.php"
+   },
+   "kind": "workshop",
+   "latest_edition": "wsa-2026",
+   "latest_year": 2026,
+   "name": "Workshop on Smart Antennas",
+   "sources": [
+    "ieeecalendar"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "signal-processing"
+   ],
+   "url_template": "https://wsa{year}.cttc.es/index.php",
+   "years": [
+    2025,
+    2026
+   ]
+  },
   "wsai": {
    "acronym": "WSAI",
    "first_seen": "2026-12-17",
@@ -64648,6 +67053,28 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "wslp": {
+   "acronym": "WSLP",
+   "first_seen": "2026-12-17",
+   "homepages": {
+    "2026": "https://exploration-lab.github.io/WSLP-2026/"
+   },
+   "kind": "workshop",
+   "latest_edition": "wslp-2026",
+   "latest_year": 2026,
+   "name": "2nd Workshop on Sign Language Processing",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "nlp"
+   ],
+   "url_template": "https://exploration-lab.github.io/WSLP-{year}/",
+   "years": [
+    2026
    ]
   },
   "wvaq": {

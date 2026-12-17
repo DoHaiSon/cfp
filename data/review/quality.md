@@ -1,23 +1,23 @@
-# Data quality (2026-12-17T09:06:32Z)
+# Data quality (2026-12-17T09:09:50Z)
 
 > [!WARNING]
 > Editions joined to a ranking (series listed in ICORE only) crossed the limit.
 
 | Metric | Value | Warning when |
 |---|---|---|
-| Editions with a resolved country | 94.9% | under 90% |
-| Editions with at least one topic | 94.1% | under 80% |
-| Editions joined to a ranking (series listed in ICORE only) | 94.6% ⚠️ | under 95% |
-| New possible duplicates | 0 | over 20 |
+| Editions with a resolved country | 93.9% | under 90% |
+| Editions with at least one topic | 93.9% | under 80% |
+| Editions joined to a ranking (series listed in ICORE only) | 94.4% ⚠️ | under 95% |
+| New possible duplicates | 1 | over 20 |
 
 | Count | Value |
 |---|---|
-| Raw records read | 8772 |
-| Distinct source records | 5092 |
-| Editions published | 3532 |
-| Editions with flags | 97 |
+| Raw records read | 10804 |
+| Distinct source records | 5279 |
+| Editions published | 3678 |
+| Editions with flags | 103 |
 | Records not parsed (in queue) | 1 |
-| Review queue entries | 1165 |
-| New review entries | 0 |
+| Review queue entries | 1227 |
+| New review entries | 63 |
 | City table | geonames |
 | Ranking tables loaded | CORE2008, CORE2013, CORE2014, CORE2017, CORE2018, CORE2020, CORE2021, CORE2023, ERA2010, ICORE2026, MSAR2014, Qualis2012 |
