@@ -1,10 +1,10 @@
 name: Fetch EDAS
 
-# Downloads the EDAS list of conferences accepting submissions once a day,
-# keeps the RSS file as it came, converts it to raw records and commits both.
+# Downloads the EDAS list of conferences accepting submissions, keeps the RSS
+# file as it came, converts it to raw records and commits both. EDAS answers
+# GitHub's runners with HTTP 403, so this runs only by hand; a feed saved from
+# a browser into data/raw/edas/rss/ is converted the same way.
 on:
-  schedule:
-    - cron: "17 1 * * *"
   workflow_dispatch:
 
 permissions:

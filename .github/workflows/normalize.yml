@@ -5,7 +5,20 @@ name: Normalize data
 # hand. The review queue is mirrored into a single issue named
 # "Data review queue". The data audit (docs/AUDIT.md) runs after the
 # normalization, and its report data/review/audit.json is part of the data commit.
+#
+# Weekly sync, every Monday (UTC), one step after the other:
+#   00:10 Fetch deadline lists   00:20 Fetch OpenReview   00:30 Fetch WikiCFP
+#   01:40 Fetch official pages   02:40 Normalize data (this workflow)
+#   then Build site and Check series coverage, which this run starts when the
+#   data changed. A fetcher started by hand starts normalization itself.
+#
+# The outputs are not committed when the normalization fails or when the
+# number of published editions falls to zero or by more than 30% against the
+# last commit, so a broken fetch never empties the site. A run started by
+# hand with allow_shrink lets an intended large drop through.
 on:
+  schedule:
+    - cron: "40 2 * * 1"
   workflow_run:
     workflows: ["Fetch EDAS", "Fetch rankings"]
     types: [completed]
@@ -18,6 +31,12 @@ on:
       - "pipeline/**"
       - ".github/workflows/normalize.yml"
   workflow_dispatch:
+    inputs:
+      allow_shrink:
+        description: "Commit even when the number of editions drops by more than 30%"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -66,6 +85,36 @@ jobs:
         id: audit
         continue-on-error: true
         run: python -m pipeline.audit
+      - name: Check the edition count
+        env:
+          ALLOW_SHRINK: ${{ github.event.inputs.allow_shrink || 'false' }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess, sys
+          def count(text):
+              try:
+                  editions = json.loads(text).get("editions")
+              except ValueError:
+                  return 0
+              return len(editions) if isinstance(editions, list) else 0
+          with open("data/public/index.json", encoding="utf-8") as handle:
+              new = count(handle.read())
+          old_text = subprocess.run(["git", "show", "HEAD:data/public/index.json"], capture_output=True, text=True)
+          old = count(old_text.stdout) if old_text.returncode == 0 else 0
+          print(f"editions: {new} now, {old} in the last commit")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write(f"Editions: {new} now, {old} in the last commit\n\n")
+          if new == 0:
+              print("::error::The normalization produced no edition; nothing is committed")
+              sys.exit(1)
+          if old and new < 0.7 * old:
+              if os.environ.get("ALLOW_SHRINK") == "true":
+                  print(f"::warning::Editions fell from {old} to {new}, committed because allow_shrink is set")
+              else:
+                  print(f"::error::Editions fell from {old} to {new} (more than 30%); nothing is committed. "
+                        "If the drop is intended, run this workflow by hand with allow_shrink.")
+                  sys.exit(1)
+          PY
       - name: Commit outputs
         run: |
           set -euo pipefail
@@ -121,8 +170,7 @@ jobs:
             gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/build-site.yml/dispatches" -f ref="${{ github.event.repository.default_branch }}"
           fi
       # A push made with GITHUB_TOKEN does not fire workflow_run, so the
-      # coverage check would not follow this run by itself and its report
-      # would go stale until its daily schedule.
+      # coverage check would not follow this run by itself.
       - name: Start the coverage check
         if: env.CHANGED == '1'
         env:
