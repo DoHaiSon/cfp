@@ -1,0 +1,100 @@
+/*
+ * Motion between pages and views, as in the Calendar app of iOS.
+ * The logic is in transitions.js. Only transform and opacity animate.
+ */
+
+:root {
+  --zoom-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --zoom-time: 0.44s;
+}
+
+/* The grids that slide clip what moves past their edges, so the page never
+   scrolls sideways, and leave vertical pans to the browser. */
+#phone-grid,
+#year-view {
+  position: relative;
+  overflow-x: clip;
+  touch-action: pan-y pinch-zoom;
+}
+
+.cfp-dragging {
+  will-change: transform;
+  transition: none;
+}
+
+/* Copy of the old page that leaves the screen while the new one comes in. */
+.cfp-ghost {
+  position: absolute;
+  margin: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Zoom between a month tile of the year and the month view. */
+::view-transition-group(cfp-zoom) {
+  animation-duration: var(--zoom-time);
+  animation-timing-function: var(--zoom-ease);
+}
+
+::view-transition-image-pair(cfp-zoom) {
+  isolation: isolate;
+}
+
+::view-transition-old(cfp-zoom),
+::view-transition-new(cfp-zoom) {
+  height: 100%;
+  object-fit: fill;
+  animation-duration: var(--zoom-time);
+  animation-timing-function: var(--zoom-ease);
+}
+
+::view-transition-old(cfp-zoom) {
+  animation-name: cfp-out;
+}
+
+::view-transition-new(cfp-zoom) {
+  animation-name: cfp-in;
+}
+
+/* The rest of the year grows past the reader as a month opens and comes
+   back around the tile as the month closes. */
+html[data-zoom="in"]::view-transition-old(cfp-year) {
+  animation: cfp-scene-out var(--zoom-time) var(--zoom-ease) both;
+  transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+}
+
+html[data-zoom="out"]::view-transition-new(cfp-year) {
+  animation: cfp-scene-in var(--zoom-time) var(--zoom-ease) both;
+  transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+}
+
+html[data-zoom]::view-transition-old(root),
+html[data-zoom]::view-transition-new(root) {
+  animation-duration: 0.28s;
+}
+
+@keyframes cfp-out {
+  0% { opacity: 1; }
+  55%, 100% { opacity: 0; }
+}
+
+@keyframes cfp-in {
+  0% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+
+@keyframes cfp-scene-out {
+  to { opacity: 0; transform: scale(1.12); }
+}
+
+@keyframes cfp-scene-in {
+  from { opacity: 0; transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

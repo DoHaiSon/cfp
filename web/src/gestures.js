@@ -73,3 +73,89 @@ export function sheetRelease(drag, options = {}) {
   if (dy >= Math.min(height * closeShare, 160)) return true;
   return dy >= minDistance && dy / dt >= flickSpeed;
 }
+
+/** Defaults of ``swipeSettle``. */
+export const SETTLE = {
+  share: 0.25,
+  flickSpeed: 0.35,
+  minFlick: 24,
+};
+
+/**
+ * What a horizontal drag of the month or year grid does when the finger
+ * lifts, as in the Calendar app: the grid either goes on to the next or the
+ * previous page or springs back.
+ *
+ * Parameters
+ * ----------
+ * move
+ *     Object with ``dx`` and ``dy``, the distance moved in CSS pixels,
+ *     ``dt``, the time taken in milliseconds, and ``width``, the width of
+ *     the grid.
+ * options
+ *     Object that overrides ``share``, ``flickSpeed`` and ``minFlick`` of
+ *     ``SETTLE``.
+ *
+ * Returns
+ * -------
+ * ``"next"``, ``"prev"`` or ``null``. A drag past a share of the width
+ * always turns the page, a quick flick turns it from a short distance, and
+ * a move that is clearly vertical never does. A quick swipe that
+ * ``swipeDecision`` accepts turns it too.
+ */
+export function swipeSettle(move, options = {}) {
+  const { share, flickSpeed, minFlick } = { ...SETTLE, ...options };
+  const dx = Number(move && move.dx) || 0;
+  const dy = Number(move && move.dy) || 0;
+  const dt = Math.max(1, Number(move && move.dt) || 0);
+  const width = Math.max(1, Number(move && move.width) || 0);
+  if (Math.abs(dx) < 1.2 * Math.abs(dy)) return null;
+  const direction = dx < 0 ? "next" : "prev";
+  if (Math.abs(dx) >= width * share) return direction;
+  if (Math.abs(dx) >= minFlick && Math.abs(dx) / dt >= flickSpeed) return direction;
+  return swipeDecision(move);
+}
+
+/**
+ * Where the grid sits while a finger drags it sideways.
+ *
+ * Parameters
+ * ----------
+ * dx
+ *     Distance the finger moved in CSS pixels, right positive.
+ * width
+ *     Width of the grid.
+ *
+ * Returns
+ * -------
+ * The offset to draw. It follows the finger one to one and slows down
+ * softly past the width, like a rubber band.
+ */
+export function dragOffset(dx, width) {
+  const value = Number(dx) || 0;
+  const limit = Math.max(1, Number(width) || 0);
+  if (Math.abs(value) <= limit) return value;
+  const extra = Math.abs(value) - limit;
+  return Math.sign(value) * (limit + extra / (1 + extra / limit) / 3);
+}
+
+/**
+ * Whether a touch that just started moving is a sideways drag of the grid
+ * or a vertical scroll of the page.
+ *
+ * Parameters
+ * ----------
+ * dx, dy
+ *     Distance moved so far in CSS pixels.
+ *
+ * Returns
+ * -------
+ * ``"x"`` for a sideways drag, ``"y"`` for a scroll, or ``""`` while the
+ * move is still too short to tell.
+ */
+export function dragAxis(dx, dy) {
+  const x = Math.abs(Number(dx) || 0);
+  const y = Math.abs(Number(dy) || 0);
+  if (Math.max(x, y) < 8) return "";
+  return x > y ? "x" : "y";
+}
