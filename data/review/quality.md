@@ -1,4 +1,4 @@
-# Data quality (2026-12-17T08:28:58Z)
+# Data quality (2026-12-17T08:40:28Z)
 
 > [!WARNING]
 > Editions joined to a ranking (series listed in ICORE only) crossed the limit.
