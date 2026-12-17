@@ -52,7 +52,11 @@ export async function installFinishProbe(page) {
       const animation = animate.call(this, keyframes, options);
       const moves = Array.isArray(keyframes) && keyframes.some((frame) => /translate[XY]/.test(String(frame.transform || "")));
       if (moves && !inCopy(this) && this.closest && this.closest("#year-view, #phone-grid")) {
-        probe.slides.push({ animation, grid: this });
+        // Kept apart, as an animation cancelled once it has ended forgets
+        // when it started.
+        const slide = { animation, grid: this, start: null, duration: animation.effect.getComputedTiming().duration };
+        animation.ready.then(() => { slide.start = animation.startTime; }, () => {});
+        probe.slides.push(slide);
       }
       return animation;
     };
@@ -162,16 +166,15 @@ export async function readFinish(page) {
   const raw = await page.evaluate(() => {
     const probe = window.__finish;
     const last = probe.slides[probe.slides.length - 1];
-    if (!last || last.animation.startTime === null) return null;
-    const timing = last.animation.effect.getComputedTiming();
+    if (!last || last.start === null) return null;
     const offScreen = [...document.querySelectorAll("#year-view > .year-grid:not(.cfp-ghost):not(.cfp-side) > .ym")]
       .filter((month) => {
         const box = month.getBoundingClientRect();
         return box.bottom > 0 && box.top < window.innerHeight && !month.classList.contains("cfp-on");
       }).length;
     return {
-      start: last.animation.startTime,
-      duration: timing.duration,
+      start: last.start,
+      duration: last.duration,
       stamps: probe.stamps.slice(),
       changes: probe.changes.slice(),
       offScreen,

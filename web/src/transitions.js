@@ -277,6 +277,7 @@ function slideIn(target, step, start) {
     } else if (ghost) {
       ghost.remove();
     }
+    holdAtRest(target);
     return;
   }
   const offset = sign * Math.min(width * 0.3, 140);
@@ -284,6 +285,33 @@ function slideIn(target, step, start) {
     [{ transform: `translateX(${offset}px)`, opacity: 0 }, { transform: "translateX(0)", opacity: 1 }],
     { duration: SLIDE_MS, easing: EASE },
   ));
+  holdAtRest(target);
+}
+
+/**
+ * Keep the slides of a page where they end until the browser is idle and
+ * nothing moves. A page whose animation ends leaves the layer it slid on,
+ * and the browser paints it again in the page: on a phone that takes 40 to
+ * 60 ms, right in the frames where the page comes to rest. Held, the page
+ * stays on its layer, and it is painted again once nothing moves, where
+ * the same picture drawn again shows no change. A drag, a slide or a zoom
+ * of the page stops the hold first.
+ *
+ * Parameters
+ * ----------
+ * element
+ *     The page that slides.
+ */
+function holdAtRest(element) {
+  if (typeof element.getAnimations !== "function") return;
+  for (const animation of element.getAnimations()) {
+    const effect = animation.effect;
+    if (!effect || typeof effect.updateTiming !== "function") continue;
+    effect.updateTiming({ fill: "forwards" });
+    animation.finished.then(() => whenIdle(() => {
+      if (animation.playState === "finished") animation.cancel();
+    }), () => {});
+  }
 }
 
 /**
