@@ -271,8 +271,9 @@ export function createCalendar(element, options) {
       const month = besideMonth(step);
       const key = keyOf(month);
       if (!copies.has(key)) {
-        // Drawn at once when not drawn ahead, unless a copy is on its way.
-        if (drawing || !showCopier(month)) return null;
+        // Drawn at once when not drawn ahead. A copy on its way for another
+        // month then finds the copier moved on and is dropped.
+        if (!showCopier(month)) return null;
         keep(key, takeCopy(month));
       }
       return copies.get(key).cloneNode(true);
