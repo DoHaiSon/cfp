@@ -10,6 +10,15 @@ import { SAMPLE_MONTH, openSite } from "./helpers.js";
 const PHONE = { width: 390, height: 844 };
 const field = (page) => page.getByRole("combobox", { name: "Search conferences" });
 
+/**
+ * Wait until the motions of the page end. The results panel pops in with a
+ * small scale, and boxes read in the middle of it are each read at another
+ * scale, so a row can look wider than its panel.
+ */
+async function settled(page) {
+  await page.evaluate(() => Promise.all(document.getAnimations().map((motion) => motion.finished.catch(() => null))));
+}
+
 /** Box of an element, or fail. */
 async function boxOf(locator) {
   const box = await locator.boundingBox();
@@ -26,6 +35,7 @@ for (const theme of ["light", "dark"]) {
       await field(page).fill("ic");
       const panel = page.locator("#search-panel");
       await expect(panel.getByRole("option").first()).toBeVisible();
+      await settled(page);
       const input = await boxOf(field(page));
       const list = await boxOf(panel);
       const viewport = page.viewportSize();
@@ -47,6 +57,7 @@ for (const theme of ["light", "dark"]) {
       await field(page).fill("i");
       const panel = page.locator("#search-panel");
       await expect(panel.getByRole("option").first()).toBeVisible();
+      await settled(page);
       const input = await boxOf(field(page));
       const list = await boxOf(panel);
       const first = await boxOf(panel.locator(".sr-group-title, .sr-row").first());
