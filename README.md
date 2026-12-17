@@ -8,6 +8,7 @@
   Calls for papers of conferences and workshops on one calendar.<br>
   <a href="https://dohaison.github.io/cfp/"><b>Open CFP Tracker</b></a> ·
   <a href="docs/ABOUT.md">About</a> ·
+  <a href="docs/RESEARCH.md">Research purpose</a> ·
   <a href="docs/DATA_MODEL.md">Data model</a> ·
   <a href="DISCLAIMER.md">Disclaimer</a>
 </p>
@@ -44,7 +45,7 @@ The data is rebuilt every Monday (UTC) by GitHub Actions, with no one at the key
 
 | Time (UTC) | Workflow | What it does |
 |---|---|---|
-| 00:10 | [Fetch deadline lists](.github/workflows/fetch-deadline-lists.yml) | Public deadline lists |
+| 00:10 | [Fetch deadline lists](.github/workflows/fetch-deadline-lists.yml) | Public deadline lists, including the IEEE Conference Calendar |
 | 00:20 | [Fetch OpenReview](.github/workflows/fetch-openreview.yml) | OpenReview venues |
 | 00:30 | [Fetch WikiCFP](.github/workflows/fetch-wikicfp.yml) | WikiCFP calls |
 | 01:40 | [Fetch official pages](.github/workflows/fetch-official.yml) | Dates from the conference websites |
@@ -53,7 +54,7 @@ The data is rebuilt every Monday (UTC) by GitHub Actions, with no one at the key
 
 The site is never published from empty or broken data. The build stops when the data has no edition, falls back to the sample data, or loses more than 30% of its editions, and GitHub Pages keeps the last good site.
 
-- **EDAS** answers GitHub's runners with HTTP 403, so its feed is saved from a browser and converted by [Fetch EDAS](.github/workflows/fetch-edas.yml), run by hand.
+- **EDAS** answers GitHub's runners with HTTP 403, so its feed is saved from a browser and converted by [Fetch EDAS](.github/workflows/fetch-edas.yml), run by hand. The IEEE conferences on EDAS also come weekly from the IEEE Conference Calendar. See [docs/RESEARCH.md](docs/RESEARCH.md).
 - **EasyChair** does not allow automated access, so its pages are saved by hand and converted by [Convert EasyChair pages](.github/workflows/convert-easychair.yml).
 - **Rankings** come from [Fetch rankings](.github/workflows/fetch-rankings.yml), which runs monthly: past tables are downloaded once, the current ICORE table again only when the kept copy is more than a year old.
 

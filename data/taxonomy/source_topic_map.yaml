@@ -45,6 +45,8 @@
 "5G": [wireless]
 "Telecommunications": [communications]
 "Communications": [communications]
+"Information Theory": [information-theory]
+"Vehicular Technology": [wireless, transportation]
 "Image Processing": [image-processing]
 "Pattern Recognition": [computer-vision]
 "Information Security": [security]

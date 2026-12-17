@@ -59,8 +59,18 @@ def secdeadlines_records(min_year=2025):
     return {record["source_id"]: record for record in records}
 
 
+def ieeecalendar_records(min_year=2025, today=date(2026, 12, 17)):
+    payload = tarball(FIXTURES / "ieeecalendar", "conference-calendar-main")
+    files, commit = deadline_lists.tar_files(payload, "data")
+    assert commit == "0123abcd"
+    records, skipped = deadline_lists.ieeecalendar_records(files, FETCHED, CONFIG["ieeecalendar"], min_year,
+                                                           commit, today=today)
+    assert skipped == 0
+    return {record["source_id"]: record for record in records}
+
+
 def test_every_record_matches_the_raw_schema_and_is_json():
-    for records in (ccfddl_records(), aideadlines_records(), secdeadlines_records()):
+    for records in (ccfddl_records(), aideadlines_records(), secdeadlines_records(), ieeecalendar_records()):
         assert records
         for record in records.values():
             jsonschema.validate(record, SCHEMA)
@@ -390,3 +400,72 @@ def test_aideadlines_single_fields_do_not_repeat_the_list():
     items = deadline_lists.ai_milestones(entry)
     assert [(item["type"], item["at"]) for item in items] == [
         ("abstract", "2025-11-07 23:59:59"), ("submission", "2025-11-13 23:59:59")]
+
+
+def test_ieeecalendar_editions_get_their_own_deadline():
+    records = ieeecalendar_records()
+    icc = records["icc-2027"]
+    assert (icc["acronym"], icc["year"], icc["start"], icc["end"]) == ("ICC", 2027, "2027-05-30", "2027-06-03")
+    assert icc["name"] == "IEEE International Conference on Communications"
+    assert icc["topics"] == ["Communications"] and icc["extra"]["size"] == "flagship"
+    assert icc["source_url"] == "https://github.com/klb2/conference-calendar/blob/HEAD/data/comsoc.yml"
+    # The workshop programme on the same site is a track of ICC, not an event.
+    assert [(m["type"], m["track"], m["at"]) for m in icc["milestones"]] == [
+        ("submission", "main", "2026-10-30"), ("submission", "workshops", "2027-01-17")]
+    assert not any(record["acronym"] in ("ICC Workshops", "GC Wkshps") for record in records.values())
+    assert [(m["track"], m["at"]) for m in records["globecom-2026"]["milestones"]] == [
+        ("main", "2026-05-03"), ("workshops", "2026-08-19")]
+    # ITW 2026 (November) and ITW 2027 (April): the October deadline is the
+    # call of the April edition, one month is too short for November.
+    assert records["itw-2026"]["milestones"][0]["at"] == "2026-05-10"
+    assert records["itw-2027"]["milestones"][0]["at"] == "2026-10-11"
+    # A typing slip with the end before the start keeps the start only.
+    assert (records["spawc-2026"]["start"], records["spawc-2026"]["end"]) == ("2026-09-06", None)
+    assert "icc-2024" not in records
+
+
+def test_ieeecalendar_homepage_only_for_the_edition_it_shows():
+    records = ieeecalendar_records()
+    # A stable address goes to the next edition only.
+    assert records["icc-2027"]["homepage"] == "https://www.ieee-icc.org/"
+    assert records["icc-2026"]["homepage"] is None
+    # An address with a year goes to that year only.
+    assert records["icassp-2027"]["homepage"] == "https://2027.ieeeicassp.org/"
+    assert records["icassp-2026"]["homepage"] is None
+    assert records["spawc-2026"]["homepage"] == "https://2026.ieeespawc.org/"
+    assert records["itw-2027"]["homepage"] is None
+    assert deadline_lists.url_year("https://mlsp26.ieeesps.org/") == 2026
+    assert deadline_lists.url_year("https://www.ieee-itsc.org/2027") == 2027
+    assert deadline_lists.url_year("https://ieee-isit.org") is None
+    assert deadline_lists.site_host("http://www.ieee-wcnc.org/") == "ieee-wcnc.org"
+
+
+def test_ieeecalendar_drops_far_dates_without_a_call():
+    records = ieeecalendar_records()
+    # ICASSP 2028 and 2029 have dates but no call yet, more than 400 days out.
+    assert "icassp-2028" not in records and "icassp-2029" not in records
+    later = ieeecalendar_records(today=date(2027, 6, 1))
+    assert "icassp-2028" in later and later["icassp-2028"]["milestones"] == []
+
+
+def test_ieeecalendar_through_the_real_extract_step():
+    icc = as_candidate(ieeecalendar_records()["icc-2027"])
+    assert (icc["acronym"], icc["year"]) == ("ICC", 2027)
+    main = [m for m in icc["milestones"] if m["track"] == "main"]
+    assert main[0]["type"] == "submission" and main[0]["status"] == "tentative"
+    assert main[0]["at"].startswith("2026-10-30")
+
+
+def test_ieeecalendar_is_on_and_converts_through_convert():
+    raw = yaml.safe_load(deadline_lists.CONFIG_PATH.read_text(encoding="utf-8"))
+    assert raw["ieeecalendar"]["enabled"] is True and raw["ieeecalendar"]["license"] == "GPL-3.0"
+    payload = tarball(FIXTURES / "ieeecalendar", "conference-calendar-main")
+    records, skipped, commit = deadline_lists.convert("ieeecalendar", payload, FETCHED, CONFIG["ieeecalendar"], 2025)
+    assert records and skipped == 0 and commit == "0123abcd"
+
+
+def test_list_file_on_github_is_never_a_homepage():
+    # Editions the list gives no homepage for keep none: the list's own file
+    # on github.com would give them all one site and pair them as duplicates.
+    icc = as_candidate(ieeecalendar_records()["icc-2026"])
+    assert icc["homepage"] is None and icc["site"] == ""

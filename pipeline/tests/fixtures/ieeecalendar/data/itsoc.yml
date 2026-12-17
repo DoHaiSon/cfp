@@ -1,0 +1,25 @@
+# Copied from https://github.com/klb2/conference-calendar (GPL-3.0), data/itsoc.yml, 2026-12-17.
+- name: "IEEE Information Theory Workshop"
+  abbreviation: "ITW"
+  url: "https://2026.ieee-itw.org/"
+  organization: "itsoc"
+  topic: "Information Theory"
+  type: "workshop"
+  description: >
+    An IEEE Information Theory Workshop (ITW) is typically a small gathering
+    that focuses on topics related to information theory. Every edition of the
+    workshop possesses a different theme or emphasis. The venue of the workshop
+    changes from year to year, and there may be several editions of the
+    workshop within a calendar year.
+  dates: !!seq
+    - [2023-04-23, 2023-04-28]
+    - [2024-11-24, 2024-11-28]
+    - [2025-09-29, 2025-10-03]
+    - [2026-11-10, 2026-11-13]
+    - [2027-04-05, 2027-04-08]
+  deadline:
+    - 2022-12-18
+    - 2024-05-07
+    - 2025-04-21
+    - 2026-05-10
+    - 2026-10-11
