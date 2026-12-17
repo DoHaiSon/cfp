@@ -320,7 +320,7 @@ test("search finds an unranked conference and opens it though the calendar hides
   await expect(eventsOf(page, "unknown-place-2027")).toHaveCount(0);
 });
 
-test("topic and country are typeahead boxes that read All and list matches only while typing", async ({ page }) => {
+test("topic and country read All, list every choice on a click and narrow as the user types", async ({ page }) => {
   await openSite(page, `date=${SAMPLE_MONTH}`);
   await filterButton(page).click();
   const dialog = page.getByRole("dialog", { name: "Filters" });
@@ -328,19 +328,25 @@ test("topic and country are typeahead boxes that read All and list matches only 
   const country = dialog.getByRole("combobox", { name: "Type to search country" });
   await expect(topic).toHaveAttribute("placeholder", "All");
   await expect(country).toHaveAttribute("placeholder", "All");
-  // No suggestion list is on screen until the user types. The ranking
-  // table is a native select, whose own options are not suggestions.
-  const suggestions = dialog.locator(".combo-list").getByRole("option");
+  // No list is on screen before a field is used. The ranking table is a
+  // native select, whose own options are not part of this.
   await expect(dialog.locator(".combo-list").filter({ visible: true })).toHaveCount(0);
-  await expect(suggestions).toHaveCount(0);
   await topic.click();
-  await expect(suggestions).toHaveCount(0);
+  const list = dialog.getByRole("listbox", { name: "Topic" });
+  await expect(list).toBeVisible();
+  await expect(topic).toHaveAttribute("aria-expanded", "true");
+  await expect(list.getByRole("option").first()).toHaveText("All");
+  await expect(list.getByRole("option", { name: "All", exact: true })).toHaveAttribute("aria-selected", "true");
+  const every = await list.getByRole("option").count();
+  expect(every).toBeGreaterThan(2);
   await topic.fill("signal");
-  const option = dialog.getByRole("listbox", { name: "Topic" }).getByRole("option", { name: new RegExp(SAMPLE_TOPIC.name) });
+  const option = list.getByRole("option", { name: new RegExp(SAMPLE_TOPIC.name) });
   await expect(option).toBeVisible();
+  await expect(list.getByRole("option", { name: "All", exact: true })).toHaveCount(0);
+  expect(await list.getByRole("option").count()).toBeLessThan(every);
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(new RegExp(`topic=${SAMPLE_TOPIC.id}`));
-  await expect(suggestions).toHaveCount(0);
+  await expect(list).toBeHidden();
   await expect(topic).toHaveAttribute("placeholder", "");
   const remove = dialog.getByRole("button", { name: `Remove ${SAMPLE_TOPIC.name}` });
   await expect(remove).toBeVisible();
