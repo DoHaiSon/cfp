@@ -136,3 +136,31 @@ export function stayInYear(from, to) {
   if (!isDay(from) || !isDay(to)) return null;
   return yearOf(from) === yearOf(to) ? to : null;
 }
+
+/**
+ * Months of the year view to draw again when it is drawn once more.
+ *
+ * Parameters
+ * ----------
+ * before
+ *     ``{ year, months }``: the year drawn and the HTML of each month.
+ * after
+ *     The same for the drawing to make.
+ *
+ * Returns
+ * -------
+ * ``null`` when every month is to be drawn anew, as for another year or a
+ * grid with another number of months, else the indexes of the months whose
+ * HTML changed, empty when none did. The view keeps the others as they
+ * are, so a month on the screen is not laid out or painted again for
+ * nothing, as when data that changes nothing in the year comes after a
+ * slide.
+ */
+export function monthsToRedraw(before, after) {
+  if (!before || before.year !== after.year || before.months.length !== after.months.length) return null;
+  const changed = [];
+  after.months.forEach((html, index) => {
+    if (html !== before.months[index]) changed.push(index);
+  });
+  return changed;
+}
