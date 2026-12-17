@@ -25,6 +25,95 @@ const CALENDAR_ICONS = {
   ics: '<svg class="cal-icon line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>',
 };
 
+/** Readable names of the data sources, by their id in the data. */
+const SOURCE_LABELS = {
+  aideadlines: "AI Deadlines",
+  ccfddl: "CCF Deadlines",
+  easychair: "EasyChair",
+  edas: "EDAS",
+  official: "Official website",
+  openreview: "OpenReview",
+  sample: "Sample data",
+  secdeadlines: "Security Deadlines",
+  wikicfp: "WikiCFP",
+};
+
+/**
+ * Readable name of the source of a record.
+ *
+ * Parameters
+ * ----------
+ * source
+ *     Source entry with ``source`` and ``url``.
+ *
+ * Returns
+ * -------
+ * The name, or null when the source has neither id nor address.
+ */
+function sourceLabel(source) {
+  const name = sourceName(source);
+  return name ? SOURCE_LABELS[name] || name : null;
+}
+
+/**
+ * Host of an address without "www.", or empty.
+ *
+ * Parameters
+ * ----------
+ * url
+ *     Address.
+ *
+ * Returns
+ * -------
+ * The host.
+ */
+function hostOf(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * A tile that links to a page, in the style of the rank tiles: a small
+ * caption over a bold name and an arrow.
+ *
+ * Parameters
+ * ----------
+ * href
+ *     Address. Only http and https make a link.
+ * name
+ *     Main text.
+ * caption
+ *     Small text above the name, or empty.
+ *
+ * Returns
+ * -------
+ * A list item.
+ */
+function linkTile(href, name, caption = "") {
+  const item = make("li");
+  const tile = /^https?:\/\//i.test(String(href || "")) ? make("a", "link-tile") : make("span", "link-tile");
+  if (tile.tagName === "A") {
+    tile.href = href;
+    tile.target = "_blank";
+    tile.rel = "noopener noreferrer";
+  }
+  const text = make("span", "link-tile-text");
+  if (caption) text.append(make("span", "link-tile-caption", caption));
+  text.append(make("span", "link-tile-name", name));
+  tile.append(text);
+  if (tile.tagName === "A") {
+    const arrow = make("span", "link-tile-arrow");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 16l8-8M10 8h6v6" /></svg>';
+    tile.append(arrow);
+  }
+  item.append(tile);
+  return item;
+}
+
 /**
  * Make an element with a class and text.
  *
@@ -112,21 +201,6 @@ export function downloadText(text, name, type = "text/calendar") {
   anchor.click();
   anchor.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
-
-/**
- * A short message at the bottom of the screen.
- *
- * Parameters
- * ----------
- * text
- *     Message.
- */
-export function toast(text) {
-  const element = make("div", "toast", text);
-  element.setAttribute("role", "status");
-  document.body.append(element);
-  setTimeout(() => element.remove(), 2200);
 }
 
 /**
@@ -350,7 +424,7 @@ export function createDetail(panel, context) {
     const meta = make("div", "ms-meta");
     if (milestone.time_assumed) meta.append(make("span", "", t("detail.time_assumed")));
     for (const source of milestone.sources || []) {
-      const name = sourceName(source);
+      const name = sourceLabel(source);
       if (name) meta.append(link(source.url, t("detail.source", { name })));
     }
     if (meta.childNodes.length) row.append(meta);
@@ -429,21 +503,6 @@ export function createDetail(panel, context) {
     choice("ics", null, download);
     element.append(list);
     element.append(make("p", "note", t(feed ? "detail.add_hint" : "detail.add_hint_file", { count: items.length })));
-    const actions = make("div", "button-row");
-    const copy = make("button", "btn", t("detail.copy_link"));
-    copy.type = "button";
-    copy.addEventListener("click", async () => {
-      const url = `${window.location.href.replace(/#.*$/, "")}#edition=${encodeURIComponent(edition.id)}`;
-      try {
-        await navigator.clipboard.writeText(url);
-        toast(t("detail.copied"));
-      } catch {
-        window.prompt(t("detail.copy_link"), url);
-      }
-    });
-    actions.append(copy);
-    if (edition.homepage) actions.append(link(edition.homepage, t("detail.open_homepage"), "btn"));
-    element.append(actions);
     return element;
   }
 
@@ -533,16 +592,22 @@ export function createDetail(panel, context) {
 
   function extraSection(edition) {
     const proceedings = Array.isArray(edition.proceedings) ? edition.proceedings.filter((entry) => entry && entry.url) : [];
-    const sources = Array.isArray(edition.sources) ? edition.sources.filter((source) => sourceName(source)) : [];
+    // One tile per source, the same source listed twice only once.
+    const seen = new Set();
+    const sources = (Array.isArray(edition.sources) ? edition.sources : []).filter((source) => {
+      const name = sourceLabel(source);
+      const key = `${name}|${source && source.url}`;
+      if (!name || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
     if (!proceedings.length && !sources.length) return null;
     const element = make("section", "detail-section");
     if (proceedings.length) {
       element.append(make("h3", "", t("detail.proceedings")));
-      const list = make("ul", "tag-list");
+      const list = make("ul", "link-grid");
       for (const entry of proceedings.slice().sort((a, b) => (b.year || 0) - (a.year || 0))) {
-        const item = make("li");
-        item.append(link(entry.url, String(entry.year || entry.url), "tag"));
-        list.append(item);
+        list.append(linkTile(entry.url, String(entry.year || hostOf(entry.url) || entry.url), hostOf(entry.url)));
       }
       element.append(list);
     }
@@ -550,12 +615,8 @@ export function createDetail(panel, context) {
       const title = make("h3", "", t("detail.sources"));
       if (proceedings.length) title.style.marginTop = "14px";
       element.append(title);
-      const list = make("ul", "tag-list");
-      for (const source of sources) {
-        const item = make("li");
-        item.append(link(source.url, sourceName(source), "tag"));
-        list.append(item);
-      }
+      const list = make("ul", "link-grid");
+      for (const source of sources) list.append(linkTile(source.url, sourceLabel(source), hostOf(source.url)));
       element.append(list);
     }
     return element;
