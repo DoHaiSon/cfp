@@ -16,6 +16,7 @@ Usage::
     python -m pipeline.fetch_rankings            # download what is due
     python -m pipeline.fetch_rankings --check    # only say what is due
     python -m pipeline.fetch_rankings --force ICORE2026
+    python -m pipeline.fetch_rankings --probe URL ...   # report what an official source sends, keep nothing
 """
 
 import argparse
@@ -29,6 +30,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import urllib.robotparser
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -329,6 +331,78 @@ def fetch_source(source, manifest, table_dir=TABLE_DIR, get=http_get):
     return record
 
 
+def probe(urls, user_agent=USER_AGENT):
+    """Report what candidate official sources send, without keeping anything.
+
+    Each address is checked against its host's robots.txt first and is not
+    downloaded when robots.txt disallows it. The report gives the HTTP status,
+    content type, size and SHA-256, and for a PDF or text body the number of
+    lines that hold a rank label and the first such lines.
+
+    Parameters
+    ----------
+    urls
+        Addresses to try, each once.
+    user_agent
+        User agent sent with every request, the tracker's own.
+
+    Returns
+    -------
+    A list of one report dict per address.
+    """
+    import subprocess
+    import tempfile
+
+    rank_line = re.compile(r"(?<![\w-])(A1|A2|B1|B2|B3|B4|B5|A\*|A|B|C)(?![\w-])")
+    reports = []
+    for url in urls:
+        report = {"url": url}
+        parts = urllib.parse.urlsplit(url)
+        robots = urllib.robotparser.RobotFileParser()
+        robots.set_url(f"{parts.scheme}://{parts.netloc}/robots.txt")
+        try:
+            robots.read()
+            report["robots_allowed"] = robots.can_fetch(user_agent, url)
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            report["robots_allowed"] = None
+            report["robots_error"] = str(error)
+        if report["robots_allowed"] is False:
+            reports.append(report)
+            continue
+        request = urllib.request.Request(url, headers={"User-Agent": user_agent})
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                body = response.read()
+                report.update(status=response.status, final_url=response.geturl(),
+                              content_type=response.headers.get("Content-Type", ""))
+        except urllib.error.HTTPError as error:
+            report.update(status=error.code, error=str(error.reason))
+            reports.append(report)
+            continue
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            report.update(status=None, error=str(error))
+            reports.append(report)
+            continue
+        report.update(bytes=len(body), sha256=hashlib.sha256(body).hexdigest())
+        text = ""
+        if body[:5] == b"%PDF-":
+            with tempfile.NamedTemporaryFile(suffix=".pdf") as handle:
+                handle.write(body)
+                handle.flush()
+                try:
+                    text = subprocess.run(["pdftotext", "-layout", handle.name, "-"], capture_output=True,
+                                          text=True, timeout=120, check=False).stdout
+                except (OSError, subprocess.SubprocessError) as error:
+                    report["pdftotext_error"] = str(error)
+        else:
+            text = body.decode("utf-8", errors="replace")
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        ranked = [line for line in lines if rank_line.search(line)]
+        report.update(lines=len(lines), rank_lines=len(ranked), sample=ranked[:25], head=lines[:15])
+        reports.append(report)
+    return reports
+
+
 def write_manifest(manifest, path=MANIFEST):
     """Write the download record.
 
@@ -360,7 +434,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--check", action="store_true", help="only list what is due")
     parser.add_argument("--force", nargs="*", default=[], help="download these sources even when not due")
+    parser.add_argument("--probe", nargs="+", help="only report what these official addresses send")
     args = parser.parse_args(argv)
+    if args.probe:
+        reports = probe(args.probe)
+        print(json.dumps(reports, indent=2, ensure_ascii=False))
+        return 0
     manifest = load_manifest()
     failures = []
     for source in load_sources():
