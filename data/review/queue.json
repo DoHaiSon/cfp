@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T06:57:44Z",
+  "generated_at": "2026-12-17T07:03:52Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -34,38 +34,6 @@
         "IT"
       ],
       "summary": "ecir-2025: country ambiguous for \"Lucca, Tuscany\" (the location names cities in more than one country)"
-    },
-    {
-      "edition_id": "ecss-2027",
-      "id": "73661ddeceda",
-      "kind": "country_ambiguous",
-      "location": "London",
-      "new": false,
-      "override_yaml": "- edition: ecss-2027\n  country:   # CA, GB\n  city: London",
-      "refs": [
-        "wikicfp:203086"
-      ],
-      "suggestions": [
-        "CA",
-        "GB"
-      ],
-      "summary": "ecss-2027: country ambiguous for \"London\" (London exists in several countries)"
-    },
-    {
-      "edition_id": "egen-2027",
-      "id": "6098afb18ae6",
-      "kind": "country_ambiguous",
-      "location": "London",
-      "new": false,
-      "override_yaml": "- edition: egen-2027\n  country:   # CA, GB\n  city: London",
-      "refs": [
-        "wikicfp:203087"
-      ],
-      "suggestions": [
-        "CA",
-        "GB"
-      ],
-      "summary": "egen-2027: country ambiguous for \"London\" (London exists in several countries)"
     },
     {
       "edition_id": "icdar-2027",
@@ -328,19 +296,6 @@
       "summary": "appam-2027: country unknown for \"\" (no location given)"
     },
     {
-      "edition_id": "aps-2027",
-      "id": "8f152b070892",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: aps-2027\n  country:   # ?\n  city: ",
-      "refs": [
-        "official:aps-2027"
-      ],
-      "suggestions": [],
-      "summary": "aps-2027: country unknown for \"\" (no location given)"
-    },
-    {
       "edition_id": "apsa-2027",
       "id": "392f8ae6819c",
       "kind": "country_unknown",
@@ -466,23 +421,11 @@
       "new": false,
       "override_yaml": "- edition: callforpapers-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:callforpapers-2026",
         "wikicfp:203291"
       ],
       "suggestions": [],
       "summary": "callforpapers-2026: country unknown for \"\" (no location given)"
-    },
-    {
-      "edition_id": "case-2027",
-      "id": "8816a98de76f",
-      "kind": "country_unknown",
-      "location": null,
-      "new": false,
-      "override_yaml": "- edition: case-2027\n  country:   # ?\n  city: ",
-      "refs": [
-        "official:case-2027"
-      ],
-      "suggestions": [],
-      "summary": "case-2027: country unknown for \"\" (no location given)"
     },
     {
       "edition_id": "ccta-2027",
@@ -1411,6 +1354,7 @@
       "new": false,
       "override_yaml": "- edition: ijmit-2026\n  country:   # ?\n  city: ",
       "refs": [
+        "official:ijmit-2026",
         "wikicfp:199893"
       ],
       "suggestions": [],
@@ -2621,6 +2565,102 @@
       "summary": "xgimpactonitandsystems-2022: no plausible event dates for 2022 (wikicfp:165116 2022-06-11..2022-11-25 (too_long))"
     },
     {
+      "id": "9ebeed61a780",
+      "kind": "possible_duplicate",
+      "names": [
+        "25th International Conference on Business Management",
+        "25th International Conference on African Economics and Development"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:25thicbm-2027, wikicfp:204670]\n# or, when they are different events:\n- different: [official:25thicbm-2027, wikicfp:204670]",
+      "refs": [
+        "official:25thicbm-2027",
+        "wikicfp:204670"
+      ],
+      "signal": "host",
+      "summary": "25th ICBM (official:25thicbm-2027) and 25th IGAED (wikicfp:204670) share only the host signal"
+    },
+    {
+      "id": "16a3c9127bb4",
+      "kind": "possible_duplicate",
+      "names": [
+        "25th International Conference on Business Management",
+        "25th International Conference on African Business and Technology"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:25thicbm-2027, wikicfp:204520]\n# or, when they are different events:\n- different: [official:25thicbm-2027, wikicfp:204520]",
+      "refs": [
+        "official:25thicbm-2027",
+        "wikicfp:204520"
+      ],
+      "signal": "host",
+      "summary": "25th ICBM (official:25thicbm-2027) and ICABT (wikicfp:204520) share only the host signal"
+    },
+    {
+      "id": "38a268ed35f9",
+      "kind": "possible_duplicate",
+      "names": [
+        "25th International Conference on Business Management",
+        "25th International Conference on Digital Marketing and Technology"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:25thicbm-2027, wikicfp:204879]\n# or, when they are different events:\n- different: [official:25thicbm-2027, wikicfp:204879]",
+      "refs": [
+        "official:25thicbm-2027",
+        "wikicfp:204879"
+      ],
+      "signal": "host",
+      "summary": "25th ICBM (official:25thicbm-2027) and ICDMT (wikicfp:204879) share only the host signal"
+    },
+    {
+      "id": "03ec8aefdc13",
+      "kind": "possible_duplicate",
+      "names": [
+        "25th International Conference on African Economics and Development",
+        "25th International Conference on Business Management"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:25thigaed-2027, wikicfp:204535]\n# or, when they are different events:\n- different: [official:25thigaed-2027, wikicfp:204535]",
+      "refs": [
+        "official:25thigaed-2027",
+        "wikicfp:204535"
+      ],
+      "signal": "host",
+      "summary": "25th IGAED (official:25thigaed-2027) and 25th ICBM (wikicfp:204535) share only the host signal"
+    },
+    {
+      "id": "0fea4f14f3ae",
+      "kind": "possible_duplicate",
+      "names": [
+        "25th International Conference on African Economics and Development",
+        "25th International Conference on African Business and Technology"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:25thigaed-2027, wikicfp:204520]\n# or, when they are different events:\n- different: [official:25thigaed-2027, wikicfp:204520]",
+      "refs": [
+        "official:25thigaed-2027",
+        "wikicfp:204520"
+      ],
+      "signal": "host",
+      "summary": "25th IGAED (official:25thigaed-2027) and ICABT (wikicfp:204520) share only the host signal"
+    },
+    {
+      "id": "b0376a35c6f1",
+      "kind": "possible_duplicate",
+      "names": [
+        "25th International Conference on African Economics and Development",
+        "25th International Conference on Digital Marketing and Technology"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:25thigaed-2027, wikicfp:204879]\n# or, when they are different events:\n- different: [official:25thigaed-2027, wikicfp:204879]",
+      "refs": [
+        "official:25thigaed-2027",
+        "wikicfp:204879"
+      ],
+      "signal": "host",
+      "summary": "25th IGAED (official:25thigaed-2027) and ICDMT (wikicfp:204879) share only the host signal"
+    },
+    {
       "id": "e65ab7f10475",
       "kind": "possible_duplicate",
       "names": [
@@ -2907,6 +2947,22 @@
       ],
       "signal": "host",
       "summary": "CGI (ccfddl:cgi27) and CASA (official:casa-2027) share only the host signal"
+    },
+    {
+      "id": "9d2cc6804d9d",
+      "kind": "possible_duplicate",
+      "names": [
+        "15th International Conference of Managing Information Technology",
+        "15th International Conference of Advanced Computer Science & Information Technology"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:cmit-2027, wikicfp:202738]\n# or, when they are different events:\n- different: [official:cmit-2027, wikicfp:202738]",
+      "refs": [
+        "official:cmit-2027",
+        "wikicfp:202738"
+      ],
+      "signal": "host",
+      "summary": "CMIT (official:cmit-2027) and FCST (wikicfp:202738) share only the host signal"
     },
     {
       "id": "3b9a316351b6",
@@ -3373,6 +3429,22 @@
       "summary": "ECCV (ccfddl:eccv26) and ECCV (openreview:thecvf.com/ECCV/2026/Challenge/SHOW3D) share only the acronym_year signal"
     },
     {
+      "id": "e82d7cf4357c",
+      "kind": "possible_duplicate",
+      "names": [
+        "22nd European Conference on Innovation and Entrepreneurship",
+        "8th International Conference on Artificial Intelligence Research"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:ecie-2027, wikicfp:204895]\n# or, when they are different events:\n- different: [official:ecie-2027, wikicfp:204895]",
+      "refs": [
+        "official:ecie-2027",
+        "wikicfp:204895"
+      ],
+      "signal": "host",
+      "summary": "ECIE (official:ecie-2027) and ICIAR (wikicfp:204895) share only the host signal"
+    },
+    {
       "id": "dde2dd552b7d",
       "kind": "possible_duplicate",
       "names": [
@@ -3547,6 +3619,86 @@
       ],
       "signal": "host",
       "summary": "GUC (official:guc-2027) and ICLR (openreview:ICLR.cc/2027/BlogPosts) share only the host signal"
+    },
+    {
+      "id": "6b95e4708626",
+      "kind": "possible_duplicate",
+      "names": [
+        "The Function of Humour: A Transdisciplinary Conference",
+        "Astrology, Psyche, and Creativity - A Transdisciplinary Conference"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:humour-2027, wikicfp:204312]\n# or, when they are different events:\n- different: [official:humour-2027, wikicfp:204312]",
+      "refs": [
+        "official:humour-2027",
+        "wikicfp:204312"
+      ],
+      "signal": "host",
+      "summary": "HUMOUR (official:humour-2027) and ASTRO (wikicfp:204312) share only the host signal"
+    },
+    {
+      "id": "81f209b89d22",
+      "kind": "possible_duplicate",
+      "names": [
+        "The Function of Humour: A Transdisciplinary Conference",
+        "Love, Actually? Eros and Intimacy in Arts-Based Research: A Transdisciplinary Conference"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:humour-2027, wikicfp:204385]\n# or, when they are different events:\n- different: [official:humour-2027, wikicfp:204385]",
+      "refs": [
+        "official:humour-2027",
+        "wikicfp:204385"
+      ],
+      "signal": "host",
+      "summary": "HUMOUR (official:humour-2027) and LOVE (wikicfp:204385) share only the host signal"
+    },
+    {
+      "id": "3a46262c383e",
+      "kind": "possible_duplicate",
+      "names": [
+        "25th International Conference on African Business and Technology",
+        "25th International Conference on Business Management"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:icabt-2027, wikicfp:204535]\n# or, when they are different events:\n- different: [official:icabt-2027, wikicfp:204535]",
+      "refs": [
+        "official:icabt-2027",
+        "wikicfp:204535"
+      ],
+      "signal": "host",
+      "summary": "ICABT (official:icabt-2027) and 25th ICBM (wikicfp:204535) share only the host signal"
+    },
+    {
+      "id": "6a30a5c2ee7a",
+      "kind": "possible_duplicate",
+      "names": [
+        "25th International Conference on African Business and Technology",
+        "25th International Conference on African Economics and Development"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:icabt-2027, wikicfp:204670]\n# or, when they are different events:\n- different: [official:icabt-2027, wikicfp:204670]",
+      "refs": [
+        "official:icabt-2027",
+        "wikicfp:204670"
+      ],
+      "signal": "host",
+      "summary": "ICABT (official:icabt-2027) and 25th IGAED (wikicfp:204670) share only the host signal"
+    },
+    {
+      "id": "6e52a9c4730d",
+      "kind": "possible_duplicate",
+      "names": [
+        "25th International Conference on African Business and Technology",
+        "25th International Conference on Digital Marketing and Technology"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:icabt-2027, wikicfp:204879]\n# or, when they are different events:\n- different: [official:icabt-2027, wikicfp:204879]",
+      "refs": [
+        "official:icabt-2027",
+        "wikicfp:204879"
+      ],
+      "signal": "host",
+      "summary": "ICABT (official:icabt-2027) and ICDMT (wikicfp:204879) share only the host signal"
     },
     {
       "id": "2566217f8da1",
@@ -4269,6 +4421,22 @@
       "summary": "ISPR (official:ispr-2027) and SIPO (wikicfp:199836) share only the name signal"
     },
     {
+      "id": "2c042b6f7cb0",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Semantic Web Conference",
+        "8th International Conference on Semantic & Natural Language Processing"
+      ],
+      "new": true,
+      "override_yaml": "- same: [ccfddl:iswc27, official:snlp-2027]\n# or, when they are different events:\n- different: [ccfddl:iswc27, official:snlp-2027]",
+      "refs": [
+        "ccfddl:iswc27",
+        "official:snlp-2027"
+      ],
+      "signal": "name",
+      "summary": "ISWC (ccfddl:iswc27) and SNLP (official:snlp-2027) share only the name signal"
+    },
+    {
       "id": "bcb2dda75bcb",
       "kind": "possible_duplicate",
       "names": [
@@ -4685,6 +4853,70 @@
       "summary": "STC (official:stc-2027) and BlockDLT (wikicfp:204658) share only the host signal"
     },
     {
+      "id": "693a9704fd60",
+      "kind": "possible_duplicate",
+      "names": [
+        "Spring Oxford Symposium on Literature & Culture",
+        "Lex Universalis: The Global Law Symposium"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:springoslc-2027, wikicfp:195252]\n# or, when they are different events:\n- different: [official:springoslc-2027, wikicfp:195252]",
+      "refs": [
+        "official:springoslc-2027",
+        "wikicfp:195252"
+      ],
+      "signal": "host",
+      "summary": "Spring OSLC (official:springoslc-2027) and TGLS (wikicfp:195252) share only the host signal"
+    },
+    {
+      "id": "a88d4cb69fcd",
+      "kind": "possible_duplicate",
+      "names": [
+        "Spring Oxford Symposium on Literature & Culture",
+        "Winter Oxford Symposium on Literature & Culture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:springoslc-2027, wikicfp:195254]\n# or, when they are different events:\n- different: [official:springoslc-2027, wikicfp:195254]",
+      "refs": [
+        "official:springoslc-2027",
+        "wikicfp:195254"
+      ],
+      "signal": "host",
+      "summary": "Spring OSLC (official:springoslc-2027) and Winter OSLC (wikicfp:195254) share only the host signal"
+    },
+    {
+      "id": "c7fb17b94e5d",
+      "kind": "possible_duplicate",
+      "names": [
+        "Lex Universalis: The Global Law Symposium",
+        "Spring Oxford Symposium on Literature & Culture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:tgls-2027, wikicfp:195253]\n# or, when they are different events:\n- different: [official:tgls-2027, wikicfp:195253]",
+      "refs": [
+        "official:tgls-2027",
+        "wikicfp:195253"
+      ],
+      "signal": "host",
+      "summary": "TGLS (official:tgls-2027) and Spring OSLC (wikicfp:195253) share only the host signal"
+    },
+    {
+      "id": "f5f34cf2e4d1",
+      "kind": "possible_duplicate",
+      "names": [
+        "Lex Universalis: The Global Law Symposium",
+        "Winter Oxford Symposium on Literature & Culture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:tgls-2027, wikicfp:195254]\n# or, when they are different events:\n- different: [official:tgls-2027, wikicfp:195254]",
+      "refs": [
+        "official:tgls-2027",
+        "wikicfp:195254"
+      ],
+      "signal": "host",
+      "summary": "TGLS (official:tgls-2027) and Winter OSLC (wikicfp:195254) share only the host signal"
+    },
+    {
       "id": "14707d88f689",
       "kind": "possible_duplicate",
       "names": [
@@ -4765,6 +4997,38 @@
       "summary": "WWW (ccfddl:www27) and CodeMates (openreview:ACM.org/TheWebConf/2027/Workshop/CodeMates) share only the host signal"
     },
     {
+      "id": "922369c95776",
+      "kind": "possible_duplicate",
+      "names": [
+        "Winter Oxford Symposium on Literature & Culture",
+        "Spring Oxford Symposium on Literature & Culture"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:winteroslc-2027, wikicfp:195253]\n# or, when they are different events:\n- different: [official:winteroslc-2027, wikicfp:195253]",
+      "refs": [
+        "official:winteroslc-2027",
+        "wikicfp:195253"
+      ],
+      "signal": "host",
+      "summary": "Winter OSLC (official:winteroslc-2027) and Spring OSLC (wikicfp:195253) share only the host signal"
+    },
+    {
+      "id": "aae44099077b",
+      "kind": "possible_duplicate",
+      "names": [
+        "Winter Oxford Symposium on Literature & Culture",
+        "Lex Universalis: The Global Law Symposium"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:winteroslc-2027, wikicfp:195252]\n# or, when they are different events:\n- different: [official:winteroslc-2027, wikicfp:195252]",
+      "refs": [
+        "official:winteroslc-2027",
+        "wikicfp:195252"
+      ],
+      "signal": "host",
+      "summary": "Winter OSLC (official:winteroslc-2027) and TGLS (wikicfp:195252) share only the host signal"
+    },
+    {
       "edition_id": "acmcgo-2025",
       "id": "9272bee726ac",
       "kind": "publisher_ambiguous",
@@ -4793,7 +5057,8 @@
       "new": false,
       "override_yaml": "- edition: acmcgo-2027\n  publisher: IEEE",
       "refs": [
-        "ccfddl:cgo2027"
+        "ccfddl:cgo2027",
+        "official:acmcgo-2027"
       ],
       "summary": "acmcgo-2027: several publishers named in \"The International Symposium on Code Generation and Optimization\""
     },
@@ -6367,7 +6632,10 @@
         "adiot-2026",
         "artificialintelligence-2027",
         "cvaihongkong-2027",
+        "aieta-2027",
         "dtrsj-2026",
+        "gaie-2027",
+        "iceb-2027",
         "iciar-2027",
         "mlnlp-2026",
         "netai-2025",
@@ -6379,10 +6647,7 @@
         "aiown-2027",
         "mesm-2019",
         "new2an-2021",
-        "aiog-2026",
-        "iceb-2027",
-        "gaie-2027",
-        "aieta-2027"
+        "aiog-2026"
       ],
       "id": "3240b9bf0dc1",
       "kind": "source_topic_unmapped",
@@ -6659,8 +6924,8 @@
     },
     {
       "editions": [
-        "gai-2027",
-        "agenai-2027"
+        "agenai-2027",
+        "gai-2027"
       ],
       "id": "24d1ab10de95",
       "kind": "source_topic_unmapped",
@@ -6715,9 +6980,9 @@
     },
     {
       "editions": [
-        "loyalagents-2027",
+        "aidmm-2027",
         "iasrd-2027",
-        "aidmm-2027"
+        "loyalagents-2027"
       ],
       "id": "3c63414fa782",
       "kind": "source_topic_unmapped",
@@ -6817,12 +7082,12 @@
     },
     {
       "editions": [
+        "ecss-2027",
+        "glocal-2027",
         "iathec-2025",
         "13thinternationalscientificconference-2026",
         "ancientearth-2027",
-        "ecss-2027",
         "darkness-2027",
-        "glocal-2027",
         "bridgingmindsandsocieties-2027",
         "tite-2027"
       ],
@@ -6896,9 +7161,9 @@
     },
     {
       "editions": [
+        "ecss-2027",
         "aifss-2026",
-        "vibjha-2026",
-        "ecss-2027"
+        "vibjha-2026"
       ],
       "id": "964d32cbd5ed",
       "kind": "source_topic_unmapped",
@@ -6943,12 +7208,12 @@
     },
     {
       "editions": [
+        "aixheart-2027",
         "cacc-2026",
         "iccvda-2026",
         "natoms-2026",
         "transgenderecology-2026",
         "love-2027",
-        "aixheart-2027",
         "tite-2027"
       ],
       "id": "5cb7fcca1aa4",
@@ -7048,20 +7313,20 @@
     },
     {
       "editions": [
+        "acah-2027",
+        "ecah-2027",
+        "iscah-2027",
+        "mcchass-2027",
+        "pcah-2027",
+        "rcah-2027",
+        "seacah-2026",
+        "ssha-2027",
         "hcics-2026",
         "fromstagetostate-2026",
         "swsviennaart-2026",
-        "seacah-2026",
         "seaa-2026",
-        "acah-2027",
-        "pcah-2027",
-        "ecah-2027",
         "transgenderecology-2026",
-        "iscah-2027",
-        "mcchass-2027",
-        "ssha-2027",
-        "gifcon-2027",
-        "rcah-2027"
+        "gifcon-2027"
       ],
       "id": "e2c5a1cf4205",
       "kind": "source_topic_unmapped",
@@ -7246,8 +7511,8 @@
     },
     {
       "editions": [
-        "internationalconference-2027",
-        "iceme-2027"
+        "iceme-2027",
+        "internationalconference-2027"
       ],
       "id": "b09d4fd18c7f",
       "kind": "source_topic_unmapped",
@@ -7387,8 +7652,8 @@
     },
     {
       "editions": [
-        "icabt-2027",
-        "25thicbm-2027"
+        "25thicbm-2027",
+        "icabt-2027"
       ],
       "id": "01d40454deff",
       "kind": "source_topic_unmapped",
@@ -7432,21 +7697,21 @@
     },
     {
       "editions": [
-        "ita-2026",
-        "iccmb-2027",
-        "icscm-2027",
-        "ic4e-2027",
-        "icibe-2027",
-        "icmbs-2027",
-        "icemme-2026",
-        "iceb-2027",
-        "icaeb-2027",
-        "jbem-2027",
-        "icfied-2027",
         "bdedm-2027",
+        "ic4e-2027",
+        "icaeb-2027",
         "icber-2027",
+        "iccmb-2027",
+        "iceb-2027",
         "iceme-2027",
-        "iciis-2027"
+        "icfied-2027",
+        "icibe-2027",
+        "iciis-2027",
+        "icmbs-2027",
+        "icscm-2027",
+        "ita-2026",
+        "icemme-2026",
+        "jbem-2027"
       ],
       "id": "9e96e340c270",
       "kind": "source_topic_unmapped",
@@ -7621,6 +7886,8 @@
         "icn-ec1f-2027",
         "iscait-2027",
         "wcncai4securenets-2027",
+        "glecc-2027",
+        "lcs-2027",
         "5gv2x-2021",
         "wons-2026",
         "rtee-2026",
@@ -7628,9 +7895,7 @@
         "ficn-2026",
         "ceu-2027",
         "icn-2026",
-        "vtcspring-2027",
-        "lcs-2027",
-        "glecc-2027"
+        "vtcspring-2027"
       ],
       "id": "f6724a1fc796",
       "kind": "source_topic_unmapped",
@@ -7742,6 +8007,8 @@
     {
       "editions": [
         "ijcsity-2026",
+        "mdtt-2027",
+        "qdlca-2027",
         "nlp4ecology-2027",
         "argmining-2027",
         "chomps-2027",
@@ -7750,8 +8017,6 @@
         "nllp-2025",
         "politicalnlp-2026",
         "nlp4call-2026",
-        "qdlca-2027",
-        "mdtt-2027",
         "llmssh-2026"
       ],
       "id": "2c437b7f882e",
@@ -8086,11 +8351,11 @@
     },
     {
       "editions": [
+        "aixacademy-2027",
+        "humour-2027",
         "iccem-2027",
         "astro-2027",
-        "humour-2027",
-        "love-2027",
-        "aixacademy-2027"
+        "love-2027"
       ],
       "id": "8d51a1a335a7",
       "kind": "source_topic_unmapped",
@@ -8147,12 +8412,12 @@
     },
     {
       "editions": [
-        "ijmvsc-2026",
-        "swsviennaart-2026",
-        "imagesintheyearsofthedictatorship-2027",
         "ecss-2027",
-        "transgenderecology-2026",
+        "ijmvsc-2026",
+        "imagesintheyearsofthedictatorship-2027",
         "times-2027",
+        "swsviennaart-2026",
+        "transgenderecology-2026",
         "darkness-2027",
         "hap-2027"
       ],
@@ -8165,18 +8430,18 @@
     },
     {
       "editions": [
+        "glecc-2027",
+        "icstm-2027",
+        "mcchass-2027",
+        "springoslc-2027",
+        "winteroslc-2027",
         "cacc-2026",
         "womenincircus-2026",
         "vibjha-2026",
         "oxfordreligionandhistory-2026",
         "oxfordliteraturesymposium-2026",
-        "springoslc-2027",
-        "winteroslc-2027",
         "iccll-2027",
-        "essc-2026",
-        "glecc-2027",
-        "mcchass-2027",
-        "icstm-2027"
+        "essc-2026"
       ],
       "id": "7aa769de5a83",
       "kind": "source_topic_unmapped",
@@ -8310,10 +8575,10 @@
         "icaid-2027",
         "icbdt-2027",
         "icccm-2027",
+        "icscm-2027",
         "bdab-2027",
         "icbda-2027",
-        "data-2027",
-        "icscm-2027"
+        "data-2027"
       ],
       "id": "c386ecd158d1",
       "kind": "source_topic_unmapped",
@@ -8508,7 +8773,6 @@
     },
     {
       "editions": [
-        "tlll-2027",
         "tlll13-2027"
       ],
       "id": "da085db580fb",
@@ -8516,7 +8780,7 @@
       "label": "dialect",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"dialect\": []",
-      "summary": "Source topic \"dialect\" has no mapping (2 editions)"
+      "summary": "Source topic \"dialect\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -8718,10 +8982,10 @@
     {
       "editions": [
         "icaid-d4e5-2026",
-        "iccmb-2027",
-        "icscm-2027",
         "ic4e-2027",
-        "icber-2027"
+        "icber-2027",
+        "iccmb-2027",
+        "icscm-2027"
       ],
       "id": "99ed02938cbc",
       "kind": "source_topic_unmapped",
@@ -8734,10 +8998,10 @@
       "editions": [
         "bdee-2027",
         "itet-2027",
-        "edutec-2027",
         "ic4e-2027",
         "iceds-2027",
-        "icett-2027"
+        "icett-2027",
+        "edutec-2027"
       ],
       "id": "40a7834c930f",
       "kind": "source_topic_unmapped",
@@ -8765,15 +9029,15 @@
     {
       "editions": [
         "bdee-2027",
-        "hiij-2026",
-        "springerielr-2027",
-        "icett-2027",
-        "eeit-2027",
-        "icieai-2026",
-        "etmis-2026",
         "eait-2027",
+        "eeit-2027",
+        "etmis-2026",
+        "hiij-2026",
+        "icett-2027",
         "iciei-2027",
-        "ieca-2027"
+        "ieca-2027",
+        "springerielr-2027",
+        "icieai-2026"
       ],
       "id": "a3a438d97c0a",
       "kind": "source_topic_unmapped",
@@ -8857,8 +9121,8 @@
     },
     {
       "editions": [
-        "hepconf-2026",
-        "decus-2027"
+        "decus-2027",
+        "hepconf-2026"
       ],
       "id": "fd61ef89c063",
       "kind": "source_topic_unmapped",
@@ -9086,14 +9350,14 @@
         "iccss-2027",
         "icece-2026",
         "icect-2027",
+        "iceeep-2027",
+        "icwpt-2027",
         "wirelessanalytics-2027",
         "fsrannualconference-2021",
         "eaismartgift-2021",
         "wece-2026",
         "mat-2026",
-        "wirelessanalytics-2026",
-        "iceeep-2027",
-        "icwpt-2027"
+        "wirelessanalytics-2026"
       ],
       "id": "87a8aa767517",
       "kind": "source_topic_unmapped",
@@ -9123,7 +9387,7 @@
         "mere-2027",
         "natap-2027",
         "soea-2027",
-        "crc-2027"
+        "cimegsic-2027"
       ],
       "id": "06812fa4dcca",
       "kind": "source_topic_unmapped",
@@ -9134,9 +9398,9 @@
     },
     {
       "editions": [
-        "iccem-2027",
+        "25thicbm-2027",
         "ecie-2027",
-        "25thicbm-2027"
+        "iccem-2027"
       ],
       "id": "58f8d07ff8b0",
       "kind": "source_topic_unmapped",
@@ -9148,11 +9412,11 @@
     {
       "editions": [
         "iceeep-2027",
-        "icerss-2027",
         "icsd-2027",
-        "transgenderecology-2026",
+        "icstm-2027",
         "icwpt-2027",
-        "icstm-2027"
+        "icerss-2027",
+        "transgenderecology-2026"
       ],
       "id": "a3898ff9dde5",
       "kind": "source_topic_unmapped",
@@ -9163,8 +9427,8 @@
     },
     {
       "editions": [
-        "iathec-2025",
-        "internationalconference-2027"
+        "internationalconference-2027",
+        "iathec-2025"
       ],
       "id": "9b2784083caa",
       "kind": "source_topic_unmapped",
@@ -9280,9 +9544,9 @@
     },
     {
       "editions": [
+        "ecah-2027",
         "imagesintheyearsofthedictatorship-2027",
-        "pcah-2027",
-        "ecah-2027"
+        "pcah-2027"
       ],
       "id": "13e295b30bbb",
       "kind": "source_topic_unmapped",
@@ -9293,11 +9557,11 @@
     },
     {
       "editions": [
-        "internationalconference-2027",
-        "iceb-2027",
         "icaeb-2027",
+        "icber-2027",
+        "iceb-2027",
         "icfied-2027",
-        "icber-2027"
+        "internationalconference-2027"
       ],
       "id": "3c2292d44cc5",
       "kind": "source_topic_unmapped",
@@ -9446,9 +9710,9 @@
     },
     {
       "editions": [
+        "agenai-2027",
         "gai-2027",
         "genxnet-2026",
-        "agenai-2027",
         "alen-2026"
       ],
       "id": "6b42e9ffc389",
@@ -9664,9 +9928,9 @@
     {
       "editions": [
         "itet-2027",
-        "iclll-2026",
-        "springerielr-2027",
         "iceds-2027",
+        "springerielr-2027",
+        "iclll-2026",
         "csedu-2027"
       ],
       "id": "1e9f0127617a",
@@ -9678,26 +9942,26 @@
     },
     {
       "editions": [
+        "acah-2027",
+        "ehss-2027",
+        "histocrypt-2027",
+        "imagesintheyearsofthedictatorship-2027",
+        "seacah-2026",
+        "springoslc-2027",
+        "winteroslc-2027",
         "nicolasmaquiaveloyespana-2025",
         "niccolomachiavelliandspain-2025",
         "fightingtothefinish-2025",
         "womenincircus-2026",
         "aifss-2026",
         "vibjha-2026",
-        "seacah-2026",
         "oxfordreligionandhistory-2026",
         "oxfordliteraturesymposium-2026",
-        "springoslc-2027",
-        "winteroslc-2027",
         "fmaic-2026",
         "hgwellsconference-2026",
-        "acah-2027",
-        "ehss-2027",
-        "imagesintheyearsofthedictatorship-2027",
         "handbookoftransecology-2027",
         "transgenderecology-2026",
-        "darkness-2027",
-        "histocrypt-2027"
+        "darkness-2027"
       ],
       "id": "1f45817d0955",
       "kind": "source_topic_unmapped",
@@ -9995,10 +10259,10 @@
         "iadisis-2027",
         "icscis-2027",
         "iscait-2027",
-        "aiiip-2026",
-        "ispct-2026",
         "dtm-2026",
-        "iciis-2027"
+        "iciis-2027",
+        "aiiip-2026",
+        "ispct-2026"
       ],
       "id": "6685e635bf0a",
       "kind": "source_topic_unmapped",
@@ -10225,15 +10489,15 @@
     {
       "editions": [
         "ecaf-2027",
-        "icgcc-2025",
-        "seacah-2026",
         "acah-2027",
         "acss-2027",
         "egen-2027",
+        "humour-2027",
+        "seacah-2026",
+        "icgcc-2025",
         "handbookoftransecology-2027",
         "transgenderecology-2026",
         "astro-2027",
-        "humour-2027",
         "love-2027",
         "memory-2027",
         "loneliness-2026"
@@ -10462,9 +10726,9 @@
       "editions": [
         "natap-2027",
         "natl-2026",
+        "icll-2027",
         "iclll-2026",
-        "iccll-2027",
-        "icll-2027"
+        "iccll-2027"
       ],
       "id": "ad57ce34b604",
       "kind": "source_topic_unmapped",
@@ -10475,8 +10739,8 @@
     },
     {
       "editions": [
-        "lcs-2027",
-        "glecc-2027"
+        "glecc-2027",
+        "lcs-2027"
       ],
       "id": "e6c9a6a49c22",
       "kind": "source_topic_unmapped",
@@ -10568,12 +10832,12 @@
       "editions": [
         "conedu-2027",
         "efai-2027",
-        "ije-2026",
-        "ai4ei-2026",
+        "aieta-2027",
+        "aixacademy-2027",
         "iceds-2027",
         "icett-2027",
-        "aixacademy-2027",
-        "aieta-2027"
+        "ije-2026",
+        "ai4ei-2026"
       ],
       "id": "963a3d63ef15",
       "kind": "source_topic_unmapped",
@@ -10640,23 +10904,22 @@
     },
     {
       "editions": [
+        "ehss-2027",
+        "icll-2027",
+        "lcs-2027",
+        "springoslc-2027",
+        "times-2027",
+        "tlll13-2027",
+        "winteroslc-2027",
         "nicolasmaquiaveloyespana-2025",
         "niccolomachiavelliandspain-2025",
         "iclll-2026",
         "oxfordliteraturesymposium-2026",
-        "springoslc-2027",
-        "winteroslc-2027",
         "sra-2026",
         "iccll-2027",
-        "ehss-2027",
-        "lcs-2027",
-        "tlll-2027",
-        "icll-2027",
         "transecology-2026",
         "transgenderecology-2026",
-        "times-2027",
         "ellak-2027",
-        "tlll13-2027",
         "gifcon-2027",
         "memory-2027",
         "loneliness-2026"
@@ -10666,7 +10929,7 @@
       "label": "literature",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"literature\": []",
-      "summary": "Source topic \"literature\" has no mapping (20 editions)"
+      "summary": "Source topic \"literature\" has no mapping (19 editions)"
     },
     {
       "editions": [
@@ -10784,10 +11047,10 @@
         "springericiea-2027",
         "icmimt-2027",
         "ieai-2027",
+        "ictle-2027",
         "gim-2027",
         "ifacincomsimca-2027",
-        "icdma-2027",
-        "ictle-2027"
+        "icdma-2027"
       ],
       "id": "7ebeceec3e63",
       "kind": "source_topic_unmapped",
@@ -10945,8 +11208,8 @@
     },
     {
       "editions": [
-        "pcah-2027",
-        "ecah-2027"
+        "ecah-2027",
+        "pcah-2027"
       ],
       "id": "dd65e171aa28",
       "kind": "source_topic_unmapped",
@@ -11885,9 +12148,9 @@
     },
     {
       "editions": [
+        "callforpapers-2026",
         "shift-2026",
         "hgwellsconference-2026",
-        "callforpapers-2026",
         "transgenderecology-2026",
         "postcovid-2027",
         "ecophilosophy-2027",
@@ -11968,9 +12231,9 @@
     },
     {
       "editions": [
-        "icopec-2027",
         "cudes-2026",
-        "cudes-2027"
+        "cudes-2027",
+        "icopec-2027"
       ],
       "id": "47cf6100ed7b",
       "kind": "source_topic_unmapped",
@@ -12011,10 +12274,10 @@
     },
     {
       "editions": [
+        "callforpapers-2026",
         "edc-2026",
         "coin-2026",
-        "oxfordreligionandhistory-2026",
-        "callforpapers-2026"
+        "oxfordreligionandhistory-2026"
       ],
       "id": "2fad36075f4b",
       "kind": "source_topic_unmapped",
@@ -12060,8 +12323,8 @@
     },
     {
       "editions": [
-        "aees-2027",
-        "iceeep-2027"
+        "iceeep-2027",
+        "aees-2027"
       ],
       "id": "f59c46bf7de3",
       "kind": "source_topic_unmapped",
@@ -12369,8 +12632,8 @@
     },
     {
       "editions": [
-        "aees-2027",
-        "iceeep-2027"
+        "iceeep-2027",
+        "aees-2027"
       ],
       "id": "e83935a8177a",
       "kind": "source_topic_unmapped",
@@ -12617,8 +12880,8 @@
       "editions": [
         "ijdms-2026",
         "ijwest-2026",
-        "cyberhunt-2026",
-        "snlp-2027"
+        "snlp-2027",
+        "cyberhunt-2026"
       ],
       "id": "7297021084ea",
       "kind": "source_topic_unmapped",
@@ -12846,8 +13109,8 @@
     },
     {
       "editions": [
-        "ai4ei-2026",
-        "ichss-2027"
+        "ichss-2027",
+        "ai4ei-2026"
       ],
       "id": "7d9ad1997e0c",
       "kind": "source_topic_unmapped",
@@ -12871,11 +13134,11 @@
     {
       "editions": [
         "ichss-2027",
+        "sshra-2027",
+        "tera-2027",
         "fmaic-2026",
         "handbookoftransecology-2027",
-        "transgenderecology-2026",
-        "tera-2027-07a1",
-        "sshra-2027"
+        "transgenderecology-2026"
       ],
       "id": "905479c1899b",
       "kind": "source_topic_unmapped",
@@ -12886,26 +13149,26 @@
     },
     {
       "editions": [
+        "acss-2027",
+        "cimegsic-2027",
+        "cudes-2026",
+        "cudes-2027",
+        "decus-2027",
+        "edss-2027",
+        "iasrd-2027",
+        "iscss-2027",
+        "mcchass-2027",
+        "ssha-2027",
         "multidems-2027",
         "pspc-2025",
         "darl-2025",
         "jci-2026",
         "swsviennaart-2026",
-        "acss-2027",
         "ancientearth-2027",
         "icerss-2027",
         "jss-2027",
         "jlsacfpmarch-2027",
-        "transecology-2026",
-        "icopec-2027",
-        "essc-2026",
-        "transgenderecology-2026",
-        "phiaianthologyii-2027",
-        "iscss-2027",
-        "llmssh-2026",
-        "decus-2027",
-        "mcchass-2027",
-        "cudes-2026"
+        "transecology-2026"
       ],
       "id": "939440b57eee",
       "kind": "source_topic_unmapped",
@@ -13186,14 +13449,14 @@
     },
     {
       "editions": [
-        "pspc-2025",
+        "cimegsic-2027",
         "iceeep-2027",
-        "icerss-2027",
         "icsd-2027",
-        "msieid-2026",
-        "icwpt-2027",
         "icstm-2027",
-        "cimegsic-2027"
+        "icwpt-2027",
+        "pspc-2025",
+        "icerss-2027",
+        "msieid-2026"
       ],
       "id": "565221318cec",
       "kind": "source_topic_unmapped",
@@ -13230,10 +13493,10 @@
         "ifsp-2027",
         "prml-2027",
         "icoias-2027",
+        "msie-2027",
         "isse-f9a8-2021",
         "springericcpr-2026",
-        "icccas-2027",
-        "msie-2027"
+        "icccas-2027"
       ],
       "id": "b25c61c97e38",
       "kind": "source_topic_unmapped",
@@ -13292,20 +13555,19 @@
     {
       "editions": [
         "efai-2027",
-        "ije-2026",
+        "aieta-2027",
+        "histocrypt-2027",
         "icett-2027",
         "icll-2027",
-        "histocrypt-2027",
-        "tera-2027",
-        "tera-2027-07a1",
-        "aieta-2027"
+        "ije-2026",
+        "tera-2027"
       ],
       "id": "328b6a5fdebe",
       "kind": "source_topic_unmapped",
       "label": "teaching",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"teaching\": []",
-      "summary": "Source topic \"teaching\" has no mapping (8 editions)"
+      "summary": "Source topic \"teaching\" has no mapping (7 editions)"
     },
     {
       "editions": [
@@ -13321,6 +13583,7 @@
     {
       "editions": [
         "aics-8a3f-2026",
+        "cmit-2027",
         "edulearn-2027",
         "ijfcst-2026",
         "ijgtt-2026",
@@ -13330,8 +13593,7 @@
         "auen-2027",
         "edutec-2027",
         "iail-2026",
-        "dl2internationalworkshop-2026",
-        "cmit-2027"
+        "dl2internationalworkshop-2026"
       ],
       "id": "15527878c5bb",
       "kind": "source_topic_unmapped",
@@ -13454,16 +13716,15 @@
     },
     {
       "editions": [
-        "tlll-2027",
-        "cilidi-2027",
-        "tlll13-2027"
+        "tlll13-2027",
+        "cilidi-2027"
       ],
       "id": "02f68dc486cd",
       "kind": "source_topic_unmapped",
       "label": "translation",
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"translation\": []",
-      "summary": "Source topic \"translation\" has no mapping (3 editions)"
+      "summary": "Source topic \"translation\" has no mapping (2 editions)"
     },
     {
       "editions": [
@@ -13719,8 +13980,8 @@
     },
     {
       "editions": [
-        "ijwest-2026",
-        "ijmit-2026"
+        "ijmit-2026",
+        "ijwest-2026"
       ],
       "id": "b1c71b9f2e32",
       "kind": "source_topic_unmapped",
@@ -14059,6 +14320,19 @@
         "openreview:eacl.org/EACL/2027/INFW"
       ],
       "summary": "eacl-37e4-2027: no topic for \"International FrameNet Workshop 2027\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "earli-2027",
+      "id": "54bf268d1f73",
+      "kind": "topics_unknown",
+      "name": "EARLI Biennial Conference (European Association for Research on Learning and Instruction)",
+      "new": true,
+      "override_yaml": "- edition: earli-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "official:earli-2027"
+      ],
+      "summary": "earli-2027: no topic for \"EARLI Biennial Conference (European Association for Research on Learning and Instruction)\"",
       "unmapped": []
     },
     {

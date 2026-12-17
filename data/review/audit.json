@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-17T06:57:44Z",
+ "data_generated_at": "2026-12-17T07:03:52Z",
  "year": 2026,
- "editions": 2740,
+ "editions": 2738,
  "errors": 0,
- "errors_hidden_or_flagged": 12,
- "warnings": 323,
+ "errors_hidden_or_flagged": 11,
+ "warnings": 322,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
@@ -25204,8 +25204,8 @@
   ]
  },
  "merges": {
-  "editions": 19,
-  "records": 27,
+  "editions": 20,
+  "records": 29,
   "items": [
    {
     "edition": "aaclijcnlp-2026",
@@ -25495,6 +25495,27 @@
     ]
    },
    {
+    "edition": "tlll13-2027",
+    "acronym": "TLLL13",
+    "name": "The 13th International Conference on Languages, Linguistics, Translation and Literature",
+    "records": [
+     {
+      "ref": "official:tlll-2027",
+      "acronym": "TLLL",
+      "name": "The 12th International Conference on Languages, Linguistics, Translation and Literature",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "ref": "wikicfp:202994",
+      "acronym": "TLLL",
+      "name": "The 12th International Conference on Languages, Linguistics, Translation and Literature",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
     "edition": "www-2027",
     "acronym": "WWW",
     "name": "The Web Conference 2027 - long papers",
@@ -25556,7 +25577,7 @@
   "deadline_after_end": {
    "severity": "error",
    "description": "Abstract or submission deadline after the event ended",
-   "count": 12,
+   "count": 11,
    "open": 0,
    "items": [
     {
@@ -25566,14 +25587,6 @@
      "track": "main",
      "type": "submission",
      "at": "2026-09-01T12:00:00+00:00"
-    },
-    {
-     "id": "acr-2027",
-     "flagged": "deadline_after_event",
-     "end": "2027-01-10",
-     "track": "main",
-     "type": "submission",
-     "at": "2027-03-15T23:59:00-12:00"
     },
     {
      "id": "advancingsustainablefutures-2026",
@@ -25602,7 +25615,7 @@
     {
      "id": "infinitys-2027",
      "flagged": "deadline_after_event",
-     "end": "2027-07-10",
+     "end": "2027-06-25",
      "track": "latest track",
      "type": "submission",
      "at": "2027-08-08T23:59:00-12:00"
@@ -25710,8 +25723,8 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 103,
-   "open": 97,
+   "count": 104,
+   "open": 98,
    "items": [
     {
      "id": "act-2027",
@@ -25791,6 +25804,10 @@
     },
     {
      "id": "eacl-37e4-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "earli-2027",
      "status": "unknown"
     },
     {
@@ -26136,8 +26153,8 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 32,
-   "open": 32,
+   "count": 30,
+   "open": 30,
    "items": [
     {
      "id": "aiih-2027",
@@ -26157,16 +26174,6 @@
     {
      "id": "ecir-2025",
      "location": "Lucca, Tuscany",
-     "status": "ambiguous"
-    },
-    {
-     "id": "ecss-2027",
-     "location": "London",
-     "status": "ambiguous"
-    },
-    {
-     "id": "egen-2027",
-     "location": "London",
      "status": "ambiguous"
     },
     {
