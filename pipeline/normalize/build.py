@@ -445,7 +445,8 @@ def run(root, generated_at=None, geonames=None, write=True):
     topic_list = load_yaml(taxonomy_dir / "topics.yaml", [])
     taxonomy = Taxonomy(topic_list, load_yaml(taxonomy_dir / "source_topic_map.yaml", {}),
                         load_yaml(taxonomy_dir / "for_topic_map.yaml", {}),
-                        load_yaml(taxonomy_dir / "topic_fallback.yaml", {}))
+                        load_yaml(taxonomy_dir / "topic_fallback.yaml", {}),
+                        load_yaml(taxonomy_dir / "source_label_rules.yaml", {}))
     aliases = load_yaml(taxonomy_dir / "country_aliases.yaml", {})
     blocked = load_yaml(taxonomy_dir / "blocked_domains.yaml", []) or []
     flag_rules = load_yaml(taxonomy_dir / "flag_rules.yaml", {})

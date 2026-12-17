@@ -2,13 +2,17 @@
 
 import re
 
+from .label_topics import LabelRules
 from .text import fold
+
+#: Unicode hyphens and dashes read as ``-`` (``Event‐Based`` is ``event-based``).
+_DASHES = re.compile("[\u2010\u2011\u2012\u2013]")
 
 
 class Taxonomy:
     """Topic ids, labels and keyword rules loaded from ``topics.yaml``."""
 
-    def __init__(self, topics, source_map=None, for_map=None, fallback=None):
+    def __init__(self, topics, source_map=None, for_map=None, fallback=None, label_rules=None):
         """Build the keyword patterns.
 
         Parameters
@@ -32,9 +36,15 @@ class Taxonomy:
             taxonomy covers, so that weak source tags may be trusted (see
             :func:`assign_topics`).
 
+        label_rules
+            Dict read from ``source_label_rules.yaml``, for source labels that
+            ``source_map`` does not list (see :mod:`label_topics`).
+
         Each topic may also have ``fallback_keywords``: broader words that
         are matched, together with ``keywords``, only for an edition that no
-        stronger signal gives a topic.
+        stronger signal gives a topic, and ``general_keywords``: words of a
+        general topic (``computer science``, ``engineering``), given only to
+        an edition that nothing else gives a topic.
         """
         self.topics = topics
         self.ids = [topic["id"] for topic in topics]
@@ -55,6 +65,7 @@ class Taxonomy:
         self.for_codes = {str(code).strip().upper(): self._entry(value)
                           for code, value in (for_map.get("codes") or {}).items()}
         self.cross_cutting = set(self._ids(for_map.get("cross_cutting")))
+        self.labels = LabelRules(self, label_rules)
 
     @staticmethod
     def _pattern(words):
@@ -110,19 +121,32 @@ class Taxonomy:
         named = set(named)
         found, firm = set(), set()
         unmapped = []
+
+        def add(entry):
+            nonlocal found, firm
+            hits = named & entry["allowed"]
+            firm |= entry["topics"] | hits
+            found |= entry["topics"] | hits | (set() if hits else entry["fallback"])
+
         for label in labels or []:
             key = fold(label)
             if key in self.source_map:
-                entry = self.source_map[key]
-                hits = named & entry["allowed"]
-                firm |= entry["topics"] | hits
-                found |= entry["topics"] | hits | (set() if hits else entry["fallback"])
+                add(self.source_map[key])
             elif key in self.ids:
                 found.add(key)
                 firm.add(key)
             else:
-                unmapped.append(label)
+                kind, value = self.labels.resolve(label)
+                if kind == "mapped":
+                    add(value)
+                elif kind == "unmapped":
+                    unmapped.append(label)
         return found, firm, unmapped
+
+    def unlisted_labels(self, labels):
+        """Labels that the source map does not list as written, nor as a topic id."""
+        return [label for label in labels or [] if fold(label) not in self.source_map and fold(label) not in self.ids
+                and self.labels.resolve(label)[0] != "mapped"]
 
     def from_codes(self, codes, named, by_name=()):
         """Topic ids for the Field of Research codes of a ranking row.
@@ -204,7 +228,7 @@ class Taxonomy:
     @staticmethod
     def _match(text, patterns):
         """Topic ids of the patterns found in a folded text."""
-        text = fold(text)
+        text = _DASHES.sub("-", fold(text))
         if not text:
             return []
         found = []
@@ -232,8 +256,11 @@ def assign_topics(name, source_labels, taxonomy, previous=None, override=None, f
     the nearest other edition of the series (``related``); keyword rules,
     with the broader ``fallback_keywords``, over the name, the text the
     sources give about the event and the source labels that have no mapping;
-    the conference a workshop is held at (``parent``); and the category tags
-    of the source listings the edition was found in. Source labels without a
+    the conference a workshop is held at (``parent``); the category tags
+    of the source listings the edition was found in; the topics that source
+    labels outside the map give by keyword (:mod:`label_topics`); and, last,
+    a general topic named by ``general_keywords`` in the name or a label.
+    Source labels without a
     mapping and listing tags are often added by organizers to every call they
     post (WikiCFP files civil engineering calls under telecommunications), so
     they count only when the name has one of the ``tag_anchors`` words of
@@ -296,7 +323,8 @@ def assign_topics(name, source_labels, taxonomy, previous=None, override=None, f
     if related:
         return result(related, "inherited", True)
     anchored = taxonomy.anchored(name)
-    text = " ; ".join([name or "", about or ""] + (list(unmapped) if anchored else []))
+    unlisted = taxonomy.unlisted_labels(source_labels)
+    text = " ; ".join([name or "", about or ""] + (unlisted if anchored else []))
     by_text = taxonomy.from_text(text)
     if by_text:
         return result(by_text, "keyword_rule", True)
@@ -306,6 +334,12 @@ def assign_topics(name, source_labels, taxonomy, previous=None, override=None, f
         by_tag = taxonomy.from_source(listed, by_text)[0]
         if by_tag:
             return result(by_tag, "source_topic", True)
+    _, by_label, general_labels, _ = taxonomy.labels.label_topics(source_labels)
+    if by_label:
+        return result(taxonomy.ordered(by_label), "source_topic", True)
+    general = taxonomy.labels.general(name) or taxonomy.ordered(general_labels)
+    if general:
+        return result(general, "keyword_rule", True)
     reason = "no topic keyword in the name"
     if unmapped:
         reason += ". Source topics without a mapping: " + ", ".join(unmapped[:5])

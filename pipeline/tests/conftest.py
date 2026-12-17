@@ -54,7 +54,8 @@ def taxonomy():
     return Taxonomy(build.load_yaml(TAXONOMY / "topics.yaml", []),
                     build.load_yaml(TAXONOMY / "source_topic_map.yaml", {}),
                     build.load_yaml(TAXONOMY / "for_topic_map.yaml", {}),
-                    build.load_yaml(TAXONOMY / "topic_fallback.yaml", {}))
+                    build.load_yaml(TAXONOMY / "topic_fallback.yaml", {}),
+                    build.load_yaml(TAXONOMY / "source_label_rules.yaml", {}))
 
 
 @pytest.fixture()
