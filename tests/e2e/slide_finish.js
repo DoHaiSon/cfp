@@ -1,6 +1,7 @@
 /**
  * Watch the end of a page slide: the frames drawn over its last 30 % and
- * just after it, and any change to the grid shown in that time.
+ * just after it, and any change to the grid shown, or to the day list
+ * under the month, in that time.
  *
  * The slide of a year or a month eases out, so in its last 30 % the grid
  * moves only a few pixels. A frame missed there, or the grid drawn anew
@@ -59,8 +60,10 @@ export async function installFinishProbe(page) {
           const nodes = [...record.addedNodes, ...record.removedNodes].filter((node) => !copy(node));
           if (record.type === "childList" && !nodes.length) continue;
           const where = record.target.nodeType === 1 ? record.target : record.target.parentElement;
-          if (!where || !where.closest("#year-view, #phone-grid")) continue;
-          probe.changes.push({ time, what: `${record.type} ${where.className || where.id || where.tagName}`.slice(0, 80) });
+          if (!where || !where.closest("#year-view, #phone-grid, #agenda")) continue;
+          // A view kept hidden, as the year behind the month, is not seen.
+          const hidden = Boolean(where.closest("[hidden]"));
+          probe.changes.push({ time, hidden, what: `${record.type} ${where.className || where.id || where.tagName}`.slice(0, 80) });
         }
       });
       observer.observe(document.body, { childList: true, subtree: true, characterData: true });
@@ -115,9 +118,10 @@ export function framesIn(stamps, from, to) {
  * Returns
  * -------
  * ``null`` with no slide, else ``{ duration, tail, settle, changes,
- * offScreen }``: the length of the slide in ms, the frames of its last
- * 30 % and of the 300 ms after it as from ``framesIn``, the changes to the
- * grid shown from the start of the tail to the end of the settle, and the
+ * hiddenChanges, offScreen }``: the length of the slide in ms, the frames
+ * of its last 30 % and of the 300 ms after it as from ``framesIn``, the
+ * changes to the grid shown and to the day list under it from the start
+ * of the tail to the end of the settle, those to a hidden view, and the
  * months of a year on the screen at the end that the browser may skip
  * drawing (with no ``cfp-on``).
  */
@@ -143,12 +147,14 @@ export async function readFinish(page) {
   if (!raw) return null;
   const tailFrom = raw.start + raw.duration * (1 - TAIL);
   const end = raw.start + raw.duration;
-  const changes = raw.changes.filter((change) => change.time >= tailFrom && change.time <= end + SETTLE_MS);
+  const during = raw.changes.filter((change) => change.time >= tailFrom && change.time <= end + SETTLE_MS);
+  const changes = during.filter((change) => !change.hidden);
   return {
     duration: raw.duration,
     tail: framesIn(raw.stamps, tailFrom, end),
     settle: framesIn(raw.stamps, end, end + SETTLE_MS),
     changes: changes.length,
+    hiddenChanges: during.length - changes.length,
     changed: [...new Set(changes.map((change) => `${Math.round(change.time - raw.start)}ms ${change.what}`))].slice(0, 6),
     offScreen: raw.offScreen,
   };
