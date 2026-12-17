@@ -9,7 +9,9 @@ Every fetcher downloads through :class:`PoliteClient`, which
 - keeps a cache on disk with ``ETag`` and ``Last-Modified`` so an unchanged
   page costs one small conditional request, and a page fetched less than
   ``max_age`` ago costs none,
-- retries only on network errors and 5xx answers, with a growing pause.
+- retries only on network errors and 5xx answers, with a growing pause,
+- can be shared by many threads: requests to different hosts run at the
+  same time, while one host gets one request at a time with its pause.
 
 A refused or failed request is returned as a :class:`Response` with its real
 status code. Fetchers report it and go on. They never retry a 403 or a 429
@@ -19,6 +21,9 @@ with other headers or another route.
 import hashlib
 import http.client
 import json
+import os
+import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -131,10 +136,28 @@ class PoliteClient:
         self.robots = {}
         self.last_request = {}
         self.log = []
+        self._host_locks = {}
+        self._locks_guard = threading.Lock()
 
     def _host(self, url):
         parts = urllib.parse.urlsplit(url)
         return f"{parts.scheme}://{parts.netloc}"
+
+    def _host_lock(self, url):
+        """Lock that keeps one request at a time on the URL's host.
+
+        Re-entrant, because reading robots.txt is a request to the same host
+        made while the host's lock is held.
+        """
+        try:
+            host = self._host(url).lower()
+        except ValueError:
+            host = url
+        with self._locks_guard:
+            lock = self._host_locks.get(host)
+            if lock is None:
+                lock = self._host_locks[host] = threading.RLock()
+        return lock
 
     def _robots(self, url):
         """Parsed robots.txt of the URL's host, downloaded once per run."""
@@ -163,7 +186,8 @@ class PoliteClient:
         -------
         True when the address may be fetched.
         """
-        return self._robots(url).can_fetch(USER_AGENT, url)
+        with self._host_lock(url):
+            return self._robots(url).can_fetch(USER_AGENT, url)
 
     def _delay_for(self, url):
         host = self._host(url)
@@ -240,16 +264,24 @@ class PoliteClient:
         -------
         A :class:`Response`. A 304 answer carries the cached body.
         """
+        with self._host_lock(url):
+            return self._get(url, headers, max_age)
+
+    def _get(self, url, headers, max_age):
         headers = dict(headers or {})
         max_age = self.max_age if max_age is None else max_age
         cached_body, meta = None, {}
         if self.cache_dir:
             body_path, meta_path = self._cache_paths(url)
             if body_path.exists() and meta_path.exists():
-                meta = json.loads(meta_path.read_text(encoding="utf-8"))
-                cached_body = body_path.read_text(encoding="utf-8")
-                saved = datetime.fromisoformat(meta["saved_at"])
-                if datetime.now(timezone.utc) - saved < max_age:
+                try:
+                    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+                    cached_body = body_path.read_text(encoding="utf-8")
+                    saved = datetime.fromisoformat(meta["saved_at"])
+                except (ValueError, KeyError, OSError):
+                    # A broken cache entry is downloaded again.
+                    meta, cached_body, saved = {}, None, datetime.min.replace(tzinfo=timezone.utc)
+                if cached_body is not None and datetime.now(timezone.utc) - saved < max_age:
                     return Response(url, 200, cached_body, from_cache=True)
                 if meta.get("etag"):
                     headers["If-None-Match"] = meta["etag"]
@@ -263,7 +295,7 @@ class PoliteClient:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
             body_path, meta_path = self._cache_paths(url)
             if response.status == 200:
-                body_path.write_text(response.text, encoding="utf-8")
+                write_atomic(body_path, response.text)
             answer_headers = {key.lower(): value for key, value in getattr(response, "headers", {}).items()}
             meta = {
                 "url": url,
@@ -271,7 +303,7 @@ class PoliteClient:
                 "etag": answer_headers.get("etag") or meta.get("etag"),
                 "last_modified": answer_headers.get("last-modified") or meta.get("last_modified"),
             }
-            meta_path.write_text(json.dumps(meta), encoding="utf-8")
+            write_atomic(meta_path, json.dumps(meta))
         return response
 
     def summary(self):
@@ -297,8 +329,42 @@ def now_iso():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+def write_atomic(path, text):
+    """Replace a file in one step, so a stopped run never leaves half a file.
+
+    The text goes to a temporary file in the same folder, which then takes
+    the target's name.
+
+    Parameters
+    ----------
+    path
+        Target file.
+    text
+        Whole new content.
+
+    Returns
+    -------
+    The path written.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle, temporary = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as stream:
+            stream.write(text)
+        os.replace(temporary, path)
+    except BaseException:
+        Path(temporary).unlink(missing_ok=True)
+        raise
+    return path
+
+
 def write_jsonl(records, path):
     """Write raw records one per line, sorted by ``source_id``.
+
+    The file is replaced in one step (:func:`write_atomic`). An empty list
+    writes nothing, so a run that read nothing never blanks a file that
+    already holds records.
 
     Parameters
     ----------
@@ -309,15 +375,59 @@ def write_jsonl(records, path):
 
     Returns
     -------
-    The path written.
+    The path, written or kept as it was.
     """
     path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
     ordered = sorted(records, key=lambda record: str(record.get("source_id")))
-    with open(path, "w", encoding="utf-8") as handle:
-        for record in ordered:
-            handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
-    return path
+    if not ordered:
+        return path
+    text = "".join(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n" for record in ordered)
+    return write_atomic(path, text)
+
+
+def count_lines(path):
+    """Number of non-empty lines of a file, 0 when it is missing."""
+    path = Path(path)
+    if not path.exists():
+        return 0
+    with open(path, encoding="utf-8") as handle:
+        return sum(1 for line in handle if line.strip())
+
+
+def snapshot_check(records, path, min_share=0.5):
+    """Whether a full snapshot of a source looks complete enough to keep.
+
+    Sources such as WikiCFP, OpenReview and the deadline lists are read whole
+    on every run. A run that lost most of its pages to errors or timeouts
+    would otherwise write a short file and push its editions out of the
+    data. The new count is compared with the newest earlier file of the
+    same source (``<source>/<date>.jsonl``), or with the file being replaced.
+
+    Parameters
+    ----------
+    records
+        Records of this run.
+    path
+        Target ``data/raw/<source>/<YYYY-MM-DD>.jsonl``.
+    min_share
+        Smallest accepted share of the earlier count.
+
+    Returns
+    -------
+    ``None`` when the records may be written, otherwise a short reason.
+    """
+    path = Path(path)
+    count = len(list(records))
+    if count == 0:
+        return "no records"
+    earlier = sorted(item for item in path.parent.glob("*.jsonl") if item.name <= path.name)
+    if not earlier:
+        return None
+    reference = path if path in earlier else earlier[-1]
+    previous = count_lines(reference)
+    if previous and count < min_share * previous:
+        return f"{count} records against {previous} in {reference.name}, below {min_share:.0%}"
+    return None
 
 
 def raw_record(source, source_id, fetched_at, **fields):

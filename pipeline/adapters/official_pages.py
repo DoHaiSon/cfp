@@ -37,20 +37,26 @@ held at <place>" ending with a country name. Dates stay as the page writes
 them; the normalizer parses them.
 
 Every download goes through :class:`pipeline.adapters.http.PoliteClient`
-(robots.txt, at least 3 s between two requests to one host, cache of 6
-days). A page that fails is logged with its status code and not retried
-another way.
+(robots.txt, at least 3 s between two requests to one host, one request at
+a time per host, cache of 6 days). Up to 48 sites are read at the same time,
+and a run stops starting requests after its time budget (8 minutes by
+default) and keeps what it finished. A page that fails is logged with its
+status code and not retried another way.
 
 Usage::
 
     python -m pipeline.adapters.official_pages fetch [--limit N] [--max-requests 200]
+        [--workers 48] [--time-budget 8]
 """
 
 import argparse
 import json
 import re
 import sys
+import threading
+import time
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -58,7 +64,7 @@ from pathlib import Path
 import yaml
 
 from pipeline.adapters import milestone_order
-from pipeline.adapters.http import PoliteClient, milestone, now_iso, raw_record, write_jsonl
+from pipeline.adapters.http import PoliteClient, milestone, now_iso, raw_record, write_atomic, write_jsonl
 from pipeline.normalize import dates as date_parser
 from pipeline.normalize.country import build_country_index
 from pipeline.normalize.text import fold, host_of
@@ -71,6 +77,8 @@ SERIES_FILE = Path(__file__).resolve().parent / "config" / "vietnam_series.yaml"
 REFERENCE_FILE = Path(__file__).resolve().parent / "config" / "reference_series.yaml"
 COUNTRY_ALIASES = ROOT / "data" / "taxonomy" / "country_aliases.yaml"
 DEFAULT_MAX_REQUESTS = 200
+DEFAULT_WORKERS = 48  # sites read at the same time, one request at a time per host
+DEFAULT_MINUTES = 8.0  # time budget of a run; sites read by then are kept
 REFERENCE_SHARE = 0.6  # part of the request cap for the Vietnam and reference series
 MAX_FOLLOW = 2
 # Only the start of a very large page is parsed (the GSETS page is 16 MB).
@@ -1482,9 +1490,41 @@ def edition_record(edition, result, fetched_at):
     )
 
 
+class _Metered:
+    """Client wrapper that hands a request slot back once a download ends.
+
+    ``read_site`` asks its budget function for a slot right before each
+    ``get``. With many threads, the request log alone would let several
+    threads pass the cap at once, so a slot stays taken while its download
+    runs and is released afterwards. A page served from the cache adds
+    nothing to the log and so costs nothing, as before.
+    """
+
+    def __init__(self, client, release):
+        self.client = client
+        self.release = release
+
+    @property
+    def log(self):
+        return self.client.log
+
+    def get(self, url):
+        try:
+            return self.client.get(url)
+        finally:
+            self.release()
+
+
 def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_REQUESTS, limit=None, log=print,
-        reference=(), published=None, reference_share=REFERENCE_SHARE):
+        reference=(), published=None, reference_share=REFERENCE_SHARE, workers=DEFAULT_WORKERS, deadline=None):
     """Fetch every target and build the raw records.
+
+    Sites are read by ``workers`` threads at once. The client keeps one
+    request at a time per host with the host's pause, so many hosts are read
+    in parallel while each host is asked as politely as before. The Vietnam
+    and reference series are read first, then the gap filling of published
+    editions, so a series record still takes precedence over the gap filling
+    of the same edition.
 
     Parameters
     ----------
@@ -1503,7 +1543,8 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
     limit
         Most sites to visit, for test runs.
     log
-        Function that prints one run log line.
+        Function that prints one run log line. Only the calling thread uses
+        it.
     reference
         Entries of ``reference_series.yaml``. Those missing from ``editions``
         are read after the Vietnam series.
@@ -1515,27 +1556,51 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
         use when published editions need gap filling, so that the gap
         filling always gets the rest. The reference targets start at a place that moves every day,
         so a capped run still reaches every series within a few days.
+    workers
+        Sites read at the same time.
+    deadline
+        ``time.monotonic()`` value after which no new request starts. Sites
+        already being read finish, and their records are kept, so a run that
+        runs out of time stops cleanly instead of being killed.
 
     Returns
     -------
     A tuple ``(records, visits)``. ``visits`` lists ``{target, url, status,
-    found}`` for the run log.
+    found}`` for the run log, ordered by target.
     """
     records, visits = [], []
-    count = [0]
+    guard = threading.Lock()
+    inflight = [0]
+    stops = {"cap": 0, "time": 0}
 
-    def budget():
-        return len(client.log) < max_requests and (limit is None or count[0] <= limit)
+    def release():
+        with guard:
+            inflight[0] -= 1
+
+    metered = _Metered(client, release)
+
+    def take(cap):
+        with guard:
+            if deadline is not None and time.monotonic() >= deadline:
+                stops["time"] += 1
+                return False
+            if len(client.log) + inflight[0] >= cap:
+                stops["cap"] += 1
+                return False
+            inflight[0] += 1
+            return True
 
     gaps = list(select_editions(editions, today))
     # Requests kept back for the gap filling, when there is any to do.
     reserve = int(max_requests * (1 - reference_share)) if gaps else 0
 
+    def budget():
+        return take(max_requests)
+
     def series_budget():
-        return len(client.log) < max_requests - reserve and budget()
+        return take(max_requests - reserve)
 
     countries = country_names()
-    done_ids = set()
     # B. Vietnam series first: few requests, and their records take
     # precedence over the gap filling of the same edition.
     known = editions if published is None else published
@@ -1543,20 +1608,21 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
     if wanted:
         shift = today.toordinal() % len(wanted)
         wanted = wanted[shift:] + wanted[:shift]
-    for target in series_targets(series, today) + wanted:
+    targets = series_targets(series, today) + wanted
+    if limit is not None:
+        targets = targets[:limit]
+        gaps = gaps[:max(0, limit - len(targets))]
+
+    def read_series(target):
         entry = target["series"]
-        count[0] += 1
-        if limit is not None and count[0] > limit:
-            break
-        result = read_site(client, target["url"], entry["acronym"], max(target["years"]), entry.get("name"),
+        lines = []
+        result = read_site(metered, target["url"], entry["acronym"], max(target["years"]), entry.get("name"),
                            countries, series_budget)
         if result is None:
-            log(f"stop: series share of the request cap reached before {target['url']}")
-            break
+            return None, None, [f"skipped: {target['url']} (stopped before it)"]
         if result["status"] not in (200, 304):
-            visits.append({"target": entry["slug"], "url": target["url"], "status": result["status"], "found": []})
-            log(f"{entry['slug']}: {target['url']} -> HTTP {result['status']}")
-            continue
+            lines.append(f"{entry['slug']}: {target['url']} -> HTTP {result['status']}")
+            return None, {"target": entry["slug"], "url": target["url"], "status": result["status"], "found": []}, lines
         if len(target["years"]) == 1:
             year = target["years"][0]
             mentioned = [year] if str(year) in result["text"] else []
@@ -1564,45 +1630,73 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
             mentioned = [year for year in target["years"] if mentions_edition(result["text"], entry["acronym"], year)]
             mentioned = mentioned[-1:]
         if not mentioned:
-            visits.append({"target": entry["slug"], "url": target["url"], "status": result["status"],
-                           "found": ["year_not_mentioned"]})
-            log(f"{entry['slug']}: {target['url']} -> HTTP {result['status']}, no edition of {target['years']} named")
-            continue
+            lines.append(f"{entry['slug']}: {target['url']} -> HTTP {result['status']}, no edition of {target['years']} named")
+            return None, {"target": entry["slug"], "url": target["url"], "status": result["status"],
+                          "found": ["year_not_mentioned"]}, lines
         year = mentioned[0]
         if year != max(target["years"]):
-            result = read_site(client, target["url"], entry["acronym"], year, entry.get("name"), countries, series_budget) or result
+            result = read_site(metered, target["url"], entry["acronym"], year, entry.get("name"), countries,
+                               series_budget) or result
         if entry.get("reference") and not result["milestones"]:
             # A series page that names the edition: its own site has the dates.
             linked = edition_link(target["url"], result.get("links") or [], entry["acronym"], year)
             if linked:
-                site = read_site(client, linked, entry["acronym"], year, entry.get("name"), countries, series_budget)
+                site = read_site(metered, linked, entry["acronym"], year, entry.get("name"), countries, series_budget)
                 if site and site["status"] in (200, 304) and (site["milestones"] or site["when"]):
                     result = dict(site, edition_site=linked)
         source_id = f"{entry['slug']}-{year}"
         record = series_record(dict(target, year=year), result, fetched_at)
-        records.append(record)
-        done_ids.add(f"{record['acronym']}-{year}".lower())
-        visits.append({"target": source_id, "url": target["url"], "status": result["status"], "found": result["found"]})
-        log(f"{source_id}: {target['url']} -> HTTP {result['status']}, found {', '.join(result['found']) or 'nothing'}")
-    # A. Gap filling of published editions.
-    for edition, missing in gaps:
-        if f"{edition.get('acronym')}-{edition.get('year')}".lower() in done_ids:
-            continue
-        count[0] += 1
-        if limit is not None and count[0] > limit:
-            break
-        result = read_site(client, edition["homepage"], edition.get("acronym"), edition.get("year"),
+        lines.append(f"{source_id}: {target['url']} -> HTTP {result['status']}, "
+                     f"found {', '.join(result['found']) or 'nothing'}")
+        return record, {"target": source_id, "url": target["url"], "status": result["status"],
+                        "found": result["found"]}, lines
+
+    def read_gap(item):
+        edition, missing = item
+        result = read_site(metered, edition["homepage"], edition.get("acronym"), edition.get("year"),
                            edition.get("name"), countries, budget)
         if result is None:
-            log(f"stop: request cap reached before {edition['id']}")
-            break
-        visits.append({"target": edition["id"], "url": edition["homepage"], "status": result["status"],
-                       "found": result["found"], "missing": missing})
+            return None, None, [f"skipped: {edition['id']} (stopped before it)"]
+        visit = {"target": edition["id"], "url": edition["homepage"], "status": result["status"],
+                 "found": result["found"], "missing": missing}
         statuses = ", ".join(f"{page['status']}" for page in result["pages"])
-        log(f"{edition['id']}: {edition['homepage']} -> HTTP {statuses}; missing {', '.join(missing)}; "
-            f"found {', '.join(result['found']) or 'nothing'}")
+        lines = [f"{edition['id']}: {edition['homepage']} -> HTTP {statuses}; missing {', '.join(missing)}; "
+                 f"found {', '.join(result['found']) or 'nothing'}"]
+        record = None
         if result["milestones"] or result["when"] or result["location"]:
-            records.append(edition_record(edition, result, fetched_at))
+            record = edition_record(edition, result, fetched_at)
+        return record, visit, lines
+
+    def stage(function, items):
+        """Read items on the thread pool, collecting results in this thread."""
+        found = []
+        skipped = 0
+        if not items:
+            return found
+        with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+            futures = [pool.submit(function, item) for item in items]
+            for future in as_completed(futures):
+                record, visit, lines = future.result()
+                if visit is None:
+                    skipped += 1
+                    continue
+                for line in lines:
+                    log(line)
+                visits.append(visit)
+                if record is not None:
+                    found.append(record)
+        if skipped:
+            reason = "time budget" if stops["time"] else "request cap"
+            log(f"stop: {reason} reached, {skipped} of {len(items)} sites not read")
+        return found
+
+    series_records = stage(read_series, targets)
+    records.extend(series_records)
+    done_ids = {f"{record['acronym']}-{record['year']}".lower() for record in series_records}
+    # A. Gap filling of published editions.
+    gaps = [item for item in gaps if f"{item[0].get('acronym')}-{item[0].get('year')}".lower() not in done_ids]
+    records.extend(stage(read_gap, gaps))
+    visits.sort(key=lambda visit: str(visit["target"]))
     return records, visits
 
 
@@ -1669,8 +1763,12 @@ def main(argv=None):
     fetch.add_argument("--no-editions", action="store_true", help="skip the gap filling of editions")
     fetch.add_argument("--reference", default=str(REFERENCE_FILE), help="well-known series file")
     fetch.add_argument("--no-reference", action="store_true", help="skip the well-known series")
+    fetch.add_argument("--workers", type=int, default=DEFAULT_WORKERS, help="sites read at the same time")
+    fetch.add_argument("--time-budget", type=float, default=DEFAULT_MINUTES,
+                       help="minutes after which no new request starts; finished sites are kept")
     args = parser.parse_args(argv)
-    client = PoliteClient(min_delay=3.0, max_age=timedelta(days=6), timeout=40, retries=1)
+    client = PoliteClient(min_delay=3.0, max_age=timedelta(days=6), timeout=25, retries=1)
+    deadline = time.monotonic() + 60 * args.time_budget if args.time_budget and args.time_budget > 0 else None
     today = datetime.now(timezone.utc).date()
     fetched_at = now_iso()
     published = load_editions(args.editions)
@@ -1679,18 +1777,20 @@ def main(argv=None):
     reference = [] if args.no_reference else load_reference(args.reference)
     # The well-known series are compared with every published edition, also
     # when the gap filling is switched off.
+    started = time.monotonic()
     records, visits = run(client, today, editions, series, fetched_at, args.max_requests, args.limit,
-                          reference=reference, published=published)
+                          reference=reference, published=published, workers=args.workers, deadline=deadline)
     target = OUT_DIR / f"{today.isoformat()}.jsonl"
     written = keep_earlier_records(records, target)
     write_jsonl(written, target)
     run_log = OUT_DIR / "runs" / f"{today.isoformat()}.json"
-    run_log.parent.mkdir(parents=True, exist_ok=True)
-    run_log.write_text(json.dumps({"fetched_at": fetched_at, "status_counts": client.summary(), "visits": visits},
-                                  ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    seconds = round(time.monotonic() - started)
+    write_atomic(run_log, json.dumps({"fetched_at": fetched_at, "status_counts": client.summary(), "visits": visits,
+                                      "seconds": seconds, "workers": args.workers},
+                                     ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     summary = client.summary()
     print(f"sites visited: {len(visits)}, records: {len(records)}, kept from earlier today: "
-          f"{len(written) - len(records)}, requests: {len(client.log)}, "
+          f"{len(written) - len(records)}, requests: {len(client.log)}, seconds: {seconds}, "
           f"status counts: {json.dumps(summary, sort_keys=True)}")
     print(f"wrote {target.relative_to(ROOT)}")
     answered = any(visit["status"] in (200, 304) for visit in visits)

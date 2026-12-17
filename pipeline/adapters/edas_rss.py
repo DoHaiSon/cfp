@@ -26,6 +26,8 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
+from pipeline.adapters.http import write_atomic
+
 ROOT = Path(__file__).resolve().parents[2]
 RSS_DIR = ROOT / "data" / "raw" / "edas" / "rss"
 OUT_DIR = ROOT / "data" / "raw" / "edas"
@@ -441,11 +443,10 @@ def convert_file(path, out_dir=OUT_DIR):
     path = Path(path)
     records = convert(path.read_text(encoding="utf-8"), fetched_at_for(path))
     out_dir = Path(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / f"{path.stem[:10]}.jsonl"
-    with open(target, "w", encoding="utf-8") as handle:
-        for record in records:
-            handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+    # Replaced in one step, so a stopped run never leaves half a file.
+    write_atomic(target, "".join(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n"
+                                 for record in records))
     return target
 
 

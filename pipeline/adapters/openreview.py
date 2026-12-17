@@ -40,11 +40,12 @@ import csv
 import json
 import re
 import sys
+import time
 import urllib.parse
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from pipeline.adapters.http import PoliteClient, milestone, now_iso, raw_record, write_jsonl
+from pipeline.adapters.http import PoliteClient, milestone, now_iso, raw_record, snapshot_check, write_jsonl
 from pipeline.normalize.extract import classify_milestone
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -56,6 +57,7 @@ ACTIVE_URL = f"{API}/groups?id=active_venues"
 OPEN_URL = f"{API}/invitations?invitee=~&pastdue=false&type=notes"
 MIN_DELAY = 3.2
 REQUEST_CAP = 400
+TIME_BUDGET_MINUTES = 30  # the workflow step stops at 35
 GROUP_MAX_AGE = timedelta(days=6)
 CLOSED_MAX_AGE = timedelta(days=6)
 CLOSED_AFTER = timedelta(days=14)
@@ -755,11 +757,15 @@ class Budget:
         :class:`PoliteClient` whose log counts the requests.
     cap
         Most requests allowed.
+    deadline
+        ``time.monotonic()`` value after which no new request starts, or
+        ``None`` for no time limit.
     """
 
-    def __init__(self, client, cap):
+    def __init__(self, client, cap, deadline=None):
         self.client = client
         self.cap = cap
+        self.deadline = deadline
         self.stopped = None
 
     def left(self):
@@ -783,6 +789,9 @@ class Budget:
         """
         if self.stopped or self.left() <= 0:
             self.stopped = self.stopped or "request cap"
+            return None
+        if self.deadline is not None and time.monotonic() >= self.deadline:
+            self.stopped = "time budget"
             return None
         response = self.client.get(url, max_age=max_age)
         if response.status == 429:
@@ -1011,7 +1020,8 @@ def fold_tracks(records, venues):
     return result
 
 
-def fetch(client, today=None, cap=REQUEST_CAP, limit=None, use_open=True, fetched_at=None, ranked=None):
+def fetch(client, today=None, cap=REQUEST_CAP, limit=None, use_open=True, fetched_at=None, ranked=None,
+          minutes=None):
     """Download venues and build raw records.
 
     Parameters
@@ -1031,6 +1041,9 @@ def fetch(client, today=None, cap=REQUEST_CAP, limit=None, use_open=True, fetche
     ranked
         Dict from :func:`load_ranked`; read from ``data/raw/rankings`` when
         ``None``.
+    minutes
+        Time budget: no new request starts after this many minutes, and the
+        venues read so far are kept. ``None`` for no limit.
 
     Returns
     -------
@@ -1040,7 +1053,8 @@ def fetch(client, today=None, cap=REQUEST_CAP, limit=None, use_open=True, fetche
     today = today or datetime.now(timezone.utc).date()
     now = datetime(today.year, today.month, today.day, 12, tzinfo=timezone.utc)
     fetched_at = fetched_at or now_iso()
-    budget = Budget(client, cap)
+    deadline = time.monotonic() + 60 * minutes if minutes else None
+    budget = Budget(client, cap, deadline)
     listed, open_invitations, info = discover(budget, use_open)
     log = dict(info)
     log["skipped"] = {}
@@ -1062,6 +1076,9 @@ def fetch(client, today=None, cap=REQUEST_CAP, limit=None, use_open=True, fetche
     for venue in ordered:
         if budget.stopped or budget.left() <= 0:
             budget.stopped = budget.stopped or "request cap"
+            break
+        if budget.deadline is not None and time.monotonic() >= budget.deadline:
+            budget.stopped = "time budget"
             break
         response = budget.get(f"{API}/groups?id={urllib.parse.quote(venue, safe='/~')}", max_age=GROUP_MAX_AGE)
         group = load_json(response, "groups")
@@ -1114,16 +1131,25 @@ def main(argv=None):
     fetch_parser.add_argument("--cap", type=int, default=REQUEST_CAP, help="most requests in this run")
     fetch_parser.add_argument("--min-delay", type=float, default=MIN_DELAY, help="seconds between requests")
     fetch_parser.add_argument("--no-open", action="store_true", help="skip the open-invitations listing")
+    fetch_parser.add_argument("--time-budget", type=float, default=TIME_BUDGET_MINUTES,
+                              help="minutes after which no new request starts; venues read are kept")
     args = parser.parse_args(argv)
     client = PoliteClient(min_delay=args.min_delay)
     today = datetime.now(timezone.utc).date()
-    records, log = fetch(client, today=today, cap=args.cap, limit=args.limit, use_open=not args.no_open)
+    records, log = fetch(client, today=today, cap=args.cap, limit=args.limit, use_open=not args.no_open,
+                         minutes=args.time_budget)
     print(json.dumps(log, sort_keys=True, default=str))
     if not log["reachable"]:
         print(f"OpenReview gave no venue list (active_venues HTTP {log['active_status']}, "
               f"open invitations HTTP {log['open_status']})", file=sys.stderr)
         return 1
-    target = write_jsonl(records, OUT_DIR / f"{today.isoformat()}.jsonl")
+    path = OUT_DIR / f"{today.isoformat()}.jsonl"
+    problem = snapshot_check(records, path) if args.limit is None else None
+    if problem:
+        # A run cut short by errors keeps the earlier files as they are.
+        print(f"OpenReview: not written, {problem}", file=sys.stderr)
+        return 1
+    target = write_jsonl(records, path)
     print(f"{len(records)} records -> {target.relative_to(ROOT)}")
     return 0
 
