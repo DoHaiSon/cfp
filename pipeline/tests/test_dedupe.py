@@ -45,7 +45,7 @@ def test_one_signal_is_a_possible_duplicate():
     edas = candidate(source_id="102", acronym="WCNC", year=2027, when="March 21-24, 2027",
                      name="IEEE Wireless Communications and Networking Conference")
     wiki = candidate(source="wikicfp", official=False, source_id="9002", when="Jan 3, 2027 - Jan 4, 2027",
-                     title="WCNC 2027 : Workshop on Clouds and Networked Computing")
+                     title="WCNC 2027 : Conference on Clouds and Networked Computing")
     clusters, possible = dedupe.merge_across_sources(dedupe.merge_within_source([edas, wiki]))
     assert len(clusters) == 2
     assert len(possible) == 1

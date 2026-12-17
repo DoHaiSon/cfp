@@ -384,6 +384,25 @@ export function publisherKey(edition) {
   return valueOf(edition.publisher) || UNKNOWN;
 }
 
+/**
+ * Each publisher of an edition. An event held by two societies keeps both
+ * in one value, "IEEE/ACM", so it passes a filter on either.
+ *
+ * Parameters
+ * ----------
+ * edition
+ *     Edition summary.
+ *
+ * Returns
+ * -------
+ * A list of publisher names, or ``[unknown]``.
+ */
+export function publisherKeys(edition) {
+  const value = valueOf(edition.publisher);
+  if (!value) return [UNKNOWN];
+  return String(value).split("/").map((part) => part.trim()).filter(Boolean);
+}
+
 function localDayStart(day) {
   const date = new Date(`${day}T00:00:00`);
   return Number.isNaN(date.getTime()) ? null : date;
@@ -442,7 +461,7 @@ export function makeMatcher(state, context = {}) {
         if (!keys.some((key) => continents.has(continentOfKey(key)))) return false;
       }
     }
-    if (publishers.size && !publishers.has(publisherKey(edition))) return false;
+    if (publishers.size && !publisherKeys(edition).some((key) => publishers.has(key))) return false;
     if (from || to || state.open) {
       const deadlines = submissionDates(edition);
       if (state.open && !deadlines.some((date) => date >= now)) return false;

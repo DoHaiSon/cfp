@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_MILESTONE_TYPES, UNKNOWN, UNRANKED, activeFilterCount, applyFilters, countValues, countryKey, defaultFilters, foldText,
-  isRanked, rankBucket, rankIn, shownTypes,
+  isRanked, publisherKeys, rankBucket, rankIn, shownTypes,
 } from "../../web/src/filters.js";
 import { edition } from "./helpers.js";
 
@@ -116,6 +116,13 @@ describe("topic, place, kind and publisher", () => {
     expect(ids(run(list, { kinds: ["workshop"] }))).toEqual(["b"]);
     expect(ids(run(list, { publishers: [UNKNOWN] }))).toEqual(["b"]);
     expect(countValues(list, (item) => item.publisher || UNKNOWN).get("IEEE")).toBe(2);
+  });
+
+  it("passes an event of two publishers on a filter for either", () => {
+    const both = [edition({ id: "d", publisher: "IEEE/ACM" }), edition({ id: "e", publisher: "ACM" })];
+    expect(publisherKeys(both[0])).toEqual(["IEEE", "ACM"]);
+    expect(ids(run(both, { publishers: ["IEEE"] }))).toEqual(["d"]);
+    expect(ids(run(both, { publishers: ["ACM"] }))).toEqual(["d", "e"]);
   });
 });
 
