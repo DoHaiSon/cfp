@@ -67,7 +67,7 @@ from pipeline.adapters import milestone_order
 from pipeline.adapters.http import PoliteClient, milestone, now_iso, raw_record, write_atomic, write_jsonl
 from pipeline.normalize import dates as date_parser
 from pipeline.normalize.country import build_country_index
-from pipeline.normalize.text import fold, host_of
+from pipeline.normalize.text import fold, host_of, names_other_year, url_years
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = "official"
@@ -1404,6 +1404,41 @@ def is_submission_host(url):
     return any(host == item or host.endswith("." + item) for item in SUBMISSION_HOSTS)
 
 
+def page_of_other_year(url, title, year, acronym=None):
+    """Year of another edition that a page belongs to, or ``None``.
+
+    A series often keeps last year's site up, and a listing can link it for
+    the next edition. Such a page is never read for the edition: its address
+    names another year (``pimrc2026.ieee-pimrc.org`` for PIMRC 2027), or its
+    title names years and none of them is the edition year.
+
+    Parameters
+    ----------
+    url
+        Address of the page.
+    title
+        Text of the page's ``<title>``.
+    year
+        Edition year, or ``None`` (then no page is of another year).
+    acronym
+        Edition acronym, for two-digit years in the address.
+
+    Returns
+    -------
+    The other year as an int, or ``None`` when the page may be the edition's.
+    """
+    if not year:
+        return None
+    year = int(year)
+    if names_other_year(url, year, acronym):
+        return min(url_years(url, acronym, near=year), key=lambda found: abs(found - year))
+    found = {int(item) for item in re.findall(r"(?<!\d)(?:19[89]\d|20\d\d)(?!\d)", title or "")
+             if abs(int(item) - year) <= 3}
+    if found and year not in found:
+        return min(found, key=lambda item: abs(item - year))
+    return None
+
+
 def read_site(client, url, acronym, year, name, countries, budget):
     """Download a homepage, and up to two date pages, and extract from them.
 
@@ -1437,6 +1472,12 @@ def read_site(client, url, acronym, year, name, countries, budget):
     if not response.ok:
         return result
     first = extract_page(response.text, acronym, year, name, countries)
+    other = page_of_other_year(url, first.get("title"), year, acronym)
+    if other is not None:
+        # The site of another edition: nothing on it is this edition's. Its
+        # text and links stay, so a series page can still be told apart.
+        result.update({"other_year": other, "text": first["text"], "links": first["links"]})
+        return result
     result.update({key: first[key] for key in ("milestones", "when", "location", "venue", "text", "dropped",
                                                "review_rounds", "venues")})
     result["links"] = first["links"]
@@ -1450,6 +1491,8 @@ def read_site(client, url, acronym, year, name, countries, budget):
             if not answer.ok:
                 continue
             more = extract_page(answer.text, acronym, year, name, countries)
+            if page_of_other_year(link, more.get("title"), year, acronym) is not None:
+                continue
             if more["milestones"] and not result["milestones"]:
                 result["milestones"] = more["milestones"]
                 result["dropped"] = more["dropped"]
@@ -1932,6 +1975,9 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
         statuses = ", ".join(f"{page['status']}" for page in result["pages"])
         lines = [f"{edition['id']}: {edition['homepage']} -> HTTP {statuses}; missing {', '.join(missing)}; "
                  f"found {', '.join(result['found']) or 'nothing'}"]
+        if result.get("other_year"):
+            visit["other_year"] = result["other_year"]
+            lines[0] += f"; page of {result['other_year']}, not read"
         record = None
         if result["milestones"] or result["when"] or result["location"] or result.get("venues"):
             record = edition_record(edition, result, fetched_at)

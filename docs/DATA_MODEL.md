@@ -37,7 +37,7 @@ normalizer reads only these fields, so a new source needs only a new adapter.
 | `venues` | | Sites of an edition held in several places, each `{location, role, when}`, in the order the source lists them (only the official pages give it for now) |
 | `start`, `end` | | Event dates when the source gives them as dates |
 | `when` | | Event dates as text (`June 10-13, 2026`) when the source gives only text |
-| `homepage` | | Event homepage, not the submission system |
+| `homepage` | | Event homepage, not the submission system. An address that names another year (`pimrc2026.ieee-pimrc.org` for 2027) is left out |
 | `milestones` | | List of `{type, label, track, at, timezone, status, previous}`. `label` is the source's wording, `type` is set only when the source states it, `at` is the date text as given, `previous` holds an earlier date the source itself shows (struck-through or "extended from") |
 | `topics` | | Topic labels of the source, unmapped |
 | `publisher`, `sponsors` | | As the source says |
