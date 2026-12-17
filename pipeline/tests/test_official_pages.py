@@ -707,3 +707,15 @@ def test_load_reference_reads_both_files():
     acronyms = {entry["acronym"] for entry in entries}
     assert {"NDSS", "AERA", "ASSA"} <= acronyms
     assert official.load_reference(official.SOCIAL_FILE)[0]["acronym"] == "ASSA"
+
+
+def test_probe_picks_undated_series_from_a_dry_run_log():
+    from pipeline.probe_sources import undated_slugs
+    log = "\n".join([
+        "aom-2027: https://aom.org/events/annual-meeting -> HTTP 200, found nothing",
+        "veam: https://veam.org/ -> HTTP 200, no edition of [2027] named",
+        "aps-2027: https://www.psychologicalscience.org/conventions -> HTTP 200, found important_dates",
+        "sms: https://www.strategicmanagement.net/conferences/ -> HTTP 403",
+        "earli-2027: https://earli.org/ -> HTTP 200, found place_title",
+    ])
+    assert undated_slugs(log) == {"aom", "veam", "earli"}

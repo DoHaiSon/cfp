@@ -19,8 +19,15 @@
 #                  well as, its acronym ("2027 Annual Meeting"). A page names
 #                  the edition when it shows the acronym or one of these
 #                  together with the year.
-#   topics         topic labels, matched through
+#   topics         topic labels ("SSH ..."), mapped to topic ids in
 #                  data/taxonomy/source_topic_map.yaml
+#
+# Checked from GitHub Actions on 2026-12-17 and left out, because the
+# fetcher may not or cannot read them: MLA Convention (mla.org) and EGOS
+# Colloquium (egos.org) disallow it in robots.txt; AHA Annual Meeting
+# (historians.org), SMS Annual Conference (strategicmanagement.net), OAH
+# (oah.org) and ECPR General Conference (ecpr.eu) answer 403 to it. They are
+# not read any other way; WikiCFP may still list their calls.
 #
 # Fields here (see FIELDS in pipeline/coverage.py): economics, finance,
 # management, marketing, education-research, psychology, sociology, linguistics,
@@ -35,7 +42,7 @@
   aliases: [AEA Annual Meeting, AEA]
   edition_names: [ASSA Annual Meeting, AEA/ASSA Annual Meeting, Annual Meeting]
   homepage: https://www.aeaweb.org/conference/
-  topics: [Economics]
+  topics: [SSH Economics]
   why: the yearly meeting of the American Economic Association and some 60 allied societies
 
 - acronym: EEA-ESEM
@@ -45,7 +52,7 @@
   aliases: [EEA, ESEM, EEA ESEM]
   edition_names: [EEA-ESEM Congress, EEA Congress]
   homepage: https://eea-esem-congresses.org/
-  topics: [Economics]
+  topics: [SSH Economics]
   why: joint yearly congress of the European Economic Association and the Econometric Society
 
 - acronym: RES
@@ -53,8 +60,8 @@
   field: economics
   kind: conference
   edition_names: [RES Annual Conference, Annual Conference]
-  homepage: https://res.org.uk/conferences-events/
-  topics: [Economics]
+  homepage: https://res.org.uk/
+  topics: [SSH Economics]
   why: yearly conference of the Royal Economic Society, the main UK economics meeting
 
 - acronym: VEAM
@@ -63,7 +70,7 @@
   kind: conference
   edition_names: [Vietnam Economist Annual Meeting]
   homepage: https://veam.org/
-  topics: [Economics]
+  topics: [SSH Economics]
   why: the main yearly economics meeting in Vietnam, held since 2008
 
 # --- Finance and accounting ------------------------------------------------
@@ -74,7 +81,7 @@
   kind: conference
   edition_names: [EFA Annual Meeting, Annual Meeting]
   homepage: https://www.europeanfinanceassociation.org/
-  topics: [Finance]
+  topics: [SSH Finance]
   why: the main European finance meeting
 
 - acronym: WFA
@@ -83,7 +90,7 @@
   kind: conference
   edition_names: [WFA Annual Meeting, Annual Meeting]
   homepage: https://www.westernfinance.org/
-  topics: [Finance]
+  topics: [SSH Finance]
   why: one of the three top finance meetings with AFA and EFA
 
 - acronym: FMA
@@ -92,7 +99,7 @@
   kind: conference
   edition_names: [FMA Annual Meeting, Annual Meeting]
   homepage: https://www.fma.org/
-  topics: [Finance]
+  topics: [SSH Finance]
   why: the largest yearly finance meeting for academics
 
 - acronym: AAA Accounting
@@ -100,8 +107,8 @@
   field: finance
   kind: conference
   edition_names: [AAA Annual Meeting, Annual Meeting]
-  homepage: https://aaahq.org/Meetings-Events
-  topics: [Accounting]
+  homepage: https://aaahq.org/
+  topics: [SSH Accounting]
   why: the main yearly accounting research meeting
 
 # --- Management and business -----------------------------------------------
@@ -112,17 +119,8 @@
   kind: conference
   edition_names: [AOM Annual Meeting, Annual Meeting]
   homepage: https://aom.org/events/annual-meeting
-  topics: [Management]
+  topics: [SSH Management]
   why: the largest management research meeting
-
-- acronym: SMS
-  name: Strategic Management Society Annual Conference
-  field: management
-  kind: conference
-  edition_names: [SMS Annual Conference, Annual Conference]
-  homepage: https://www.strategicmanagement.net/conferences/
-  topics: [Management]
-  why: the main strategy research meeting
 
 - acronym: EURAM
   name: European Academy of Management Conference
@@ -130,17 +128,8 @@
   kind: conference
   edition_names: [EURAM Conference, EURAM Annual Conference]
   homepage: https://euram.academy/
-  topics: [Management]
+  topics: [SSH Management]
   why: the main European management meeting
-
-- acronym: EGOS
-  name: EGOS Colloquium (European Group for Organizational Studies)
-  field: management
-  kind: conference
-  edition_names: [EGOS Colloquium]
-  homepage: https://www.egos.org/
-  topics: [Management, Sociology]
-  why: the main European organization studies meeting
 
 - acronym: AIB
   name: Academy of International Business Annual Meeting
@@ -148,7 +137,7 @@
   kind: conference
   edition_names: [AIB Annual Meeting, Annual Meeting]
   homepage: https://www.aib.world/events/
-  topics: [Management]
+  topics: [SSH Management]
   why: the main international business meeting
 
 # --- Marketing --------------------------------------------------------------
@@ -159,7 +148,7 @@
   kind: conference
   edition_names: [EMAC Annual Conference, Annual Conference]
   homepage: https://www.emac-online.org/
-  topics: [Marketing]
+  topics: [SSH Marketing]
   why: the main European marketing meeting
 
 - acronym: ACR
@@ -168,7 +157,7 @@
   kind: conference
   edition_names: [ACR Conference, North American Conference]
   homepage: https://www.acrwebsite.org/
-  topics: [Marketing]
+  topics: [SSH Marketing]
   why: the main consumer research meeting
 
 # --- Education --------------------------------------------------------------
@@ -179,7 +168,7 @@
   kind: conference
   edition_names: [AERA Annual Meeting, Annual Meeting]
   homepage: https://www.aera.net/Events-Meetings/Annual-Meeting
-  topics: [Education]
+  topics: [SSH Education]
   why: the largest education research meeting
 
 - acronym: ECER
@@ -188,7 +177,7 @@
   kind: conference
   edition_names: [ECER]
   homepage: https://eera-ecer.de/
-  topics: [Education]
+  topics: [SSH Education]
   why: the yearly conference of the European Educational Research Association
 
 - acronym: EARLI
@@ -197,7 +186,7 @@
   kind: conference
   edition_names: [EARLI Conference, EARLI Biennial Conference]
   homepage: https://earli.org/
-  topics: [Education, Psychology]
+  topics: [SSH Education, SSH Psychology]
   why: the main European learning and instruction meeting, every two years
 
 - acronym: EDULEARN
@@ -205,7 +194,7 @@
   field: education-research
   kind: conference
   homepage: https://iated.org/edulearn/
-  topics: [Education]
+  topics: [SSH Education]
   why: large yearly education conference run by IATED
 
 - acronym: INTED
@@ -213,7 +202,7 @@
   field: education-research
   kind: conference
   homepage: https://iated.org/inted/
-  topics: [Education]
+  topics: [SSH Education]
   why: large yearly education conference run by IATED
 
 - acronym: ICERI
@@ -221,7 +210,7 @@
   field: education-research
   kind: conference
   homepage: https://iated.org/iceri/
-  topics: [Education]
+  topics: [SSH Education]
   why: large yearly education conference run by IATED
 
 # --- Psychology and cognitive science --------------------------------------
@@ -232,7 +221,7 @@
   kind: conference
   edition_names: [APA Convention]
   homepage: https://convention.apa.org/
-  topics: [Psychology]
+  topics: [SSH Psychology]
   why: the largest psychology meeting
 
 - acronym: APS
@@ -241,7 +230,7 @@
   kind: conference
   edition_names: [APS Annual Convention, Annual Convention]
   homepage: https://www.psychologicalscience.org/conventions
-  topics: [Psychology]
+  topics: [SSH Psychology]
   why: the main meeting for scientific psychology
 
 - acronym: SPSP
@@ -250,7 +239,7 @@
   kind: conference
   edition_names: [SPSP Annual Convention, Annual Convention]
   homepage: https://spsp.org/events/annual-convention
-  topics: [Psychology]
+  topics: [SSH Psychology]
   why: the main social and personality psychology meeting
 
 - acronym: SRCD
@@ -259,7 +248,7 @@
   kind: conference
   edition_names: [SRCD Biennial Meeting, Biennial Meeting]
   homepage: https://www.srcd.org/events
-  topics: [Psychology]
+  topics: [SSH Psychology]
   why: the main child development meeting, every two years
 
 - acronym: CogSci
@@ -268,7 +257,7 @@
   kind: conference
   edition_names: [CogSci]
   homepage: https://cognitivesciencesociety.org/
-  topics: [Psychology, Cognitive Science]
+  topics: [SSH Psychology]
   why: the main cognitive science meeting
 
 # --- Sociology and anthropology ---------------------------------------------
@@ -279,7 +268,7 @@
   kind: conference
   edition_names: [ASA Annual Meeting, Annual Meeting]
   homepage: https://www.asanet.org/annual-meeting/
-  topics: [Sociology]
+  topics: [SSH Sociology]
   why: the largest sociology meeting
 
 - acronym: ESA Conference
@@ -288,7 +277,7 @@
   kind: conference
   edition_names: [ESA Conference]
   homepage: https://www.europeansociology.org/conferences
-  topics: [Sociology]
+  topics: [SSH Sociology]
   why: the main European sociology meeting, every two years
 
 - acronym: AAA Anthropology
@@ -297,7 +286,7 @@
   kind: conference
   edition_names: [AAA Annual Meeting, Annual Meeting]
   homepage: https://americananthro.org/annual-meeting/
-  topics: [Anthropology]
+  topics: [SSH Anthropology]
   why: the largest anthropology meeting
 
 # --- Linguistics and language teaching -------------------------------------
@@ -308,7 +297,7 @@
   kind: conference
   edition_names: [LSA Annual Meeting, Annual Meeting]
   homepage: https://www.linguisticsociety.org/annual-meeting
-  topics: [Linguistics]
+  topics: [SSH Linguistics]
   why: the main North American linguistics meeting
 
 - acronym: AAAL
@@ -317,7 +306,7 @@
   kind: conference
   edition_names: [AAAL Conference, AAAL Annual Conference]
   homepage: https://www.aaal.org/conference
-  topics: [Linguistics, Education]
+  topics: [SSH Linguistics, SSH Education]
   why: the main applied linguistics meeting
 
 - acronym: TESOL
@@ -326,7 +315,7 @@
   kind: conference
   edition_names: [TESOL Convention, TESOL International Convention]
   homepage: https://www.tesol.org/convention
-  topics: [Linguistics, Education]
+  topics: [SSH Linguistics, SSH Education]
   why: the largest meeting on teaching English to speakers of other languages
 
 # --- Humanities -------------------------------------------------------------
@@ -337,35 +326,8 @@
   kind: conference
   edition_names: [DH]
   homepage: https://adho.org/conference/
-  topics: [Humanities]
+  topics: [SSH Humanities]
   why: the yearly conference of the Alliance of Digital Humanities Organizations
-
-- acronym: MLA Convention
-  name: Modern Language Association Annual Convention
-  field: humanities
-  kind: conference
-  edition_names: [MLA Convention, MLA Annual Convention]
-  homepage: https://www.mla.org/Convention
-  topics: [Humanities, Linguistics]
-  why: the largest literature and languages meeting
-
-- acronym: AHA Annual Meeting
-  name: American Historical Association Annual Meeting
-  field: humanities
-  kind: conference
-  edition_names: [AHA Annual Meeting, Annual Meeting]
-  homepage: https://www.historians.org/annual-meeting/
-  topics: [History]
-  why: the largest history meeting
-
-- acronym: OAH
-  name: Organization of American Historians Conference on American History
-  field: humanities
-  kind: conference
-  edition_names: [OAH Conference, OAH Annual Meeting]
-  homepage: https://www.oah.org/meetings-events/
-  topics: [History]
-  why: the main meeting on American history
 
 - acronym: AAG
   name: American Association of Geographers Annual Meeting
@@ -373,7 +335,7 @@
   kind: conference
   edition_names: [AAG Annual Meeting, Annual Meeting]
   homepage: https://www.aag.org/events/
-  topics: [Geography]
+  topics: [SSH Geography]
   why: the largest geography meeting
 
 # --- Law -------------------------------------------------------------------
@@ -384,7 +346,7 @@
   kind: conference
   edition_names: [CPDP]
   homepage: https://www.cpdpconferences.org/
-  topics: [Law, Privacy]
+  topics: [SSH Law, SSH Privacy]
   why: the main meeting on data protection law and policy
 
 - acronym: ALEA
@@ -393,7 +355,7 @@
   kind: conference
   edition_names: [ALEA Annual Meeting, Annual Meeting]
   homepage: https://www.amlecon.org/
-  topics: [Law, Economics]
+  topics: [SSH Law, SSH Economics]
   why: the main law and economics meeting
 
 # --- Political science and public policy ------------------------------------
@@ -404,7 +366,7 @@
   kind: conference
   edition_names: [APSA Annual Meeting, Annual Meeting]
   homepage: https://apsanet.org/annual-meeting/
-  topics: [Political Science]
+  topics: [SSH Political Science]
   why: the largest political science meeting
 
 - acronym: MPSA
@@ -413,17 +375,8 @@
   kind: conference
   edition_names: [MPSA Conference, MPSA Annual Conference, Annual Conference]
   homepage: https://www.mpsanet.org/conference/
-  topics: [Political Science]
+  topics: [SSH Political Science]
   why: one of the largest political science meetings
-
-- acronym: ECPR
-  name: ECPR General Conference (European Consortium for Political Research)
-  field: political-science
-  kind: conference
-  edition_names: [ECPR General Conference, General Conference]
-  homepage: https://ecpr.eu/Events/
-  topics: [Political Science]
-  why: the main European political science meeting
 
 - acronym: ISA
   name: International Studies Association Annual Convention
@@ -431,7 +384,7 @@
   kind: conference
   edition_names: [ISA Annual Convention, Annual Convention]
   homepage: https://www.isanet.org/Conferences
-  topics: [Political Science]
+  topics: [SSH Political Science]
   why: the main international relations meeting
 
 - acronym: APPAM
@@ -440,7 +393,7 @@
   kind: conference
   edition_names: [APPAM Fall Research Conference, Fall Research Conference]
   homepage: https://www.appam.org/conference-events/
-  topics: [Political Science, Economics]
+  topics: [SSH Political Science, SSH Economics]
   why: the main public policy research meeting
 
 # --- Communication and media -------------------------------------------------
@@ -451,7 +404,7 @@
   kind: conference
   edition_names: [ICA Annual Conference, Annual Conference]
   homepage: https://www.icahdq.org/
-  topics: [Media and Communication]
+  topics: [SSH Media and Communication]
   why: the main communication research meeting
 
 - acronym: NCA
@@ -459,8 +412,8 @@
   field: communication
   kind: conference
   edition_names: [NCA Annual Convention, Annual Convention]
-  homepage: https://www.natcom.org/convention-events/
-  topics: [Media and Communication]
+  homepage: https://www.natcom.org/
+  topics: [SSH Media and Communication]
   why: the largest communication studies meeting
 
 - acronym: AEJMC
@@ -469,7 +422,7 @@
   kind: conference
   edition_names: [AEJMC Conference, AEJMC Annual Conference]
   homepage: https://www.aejmc.org/events/
-  topics: [Media and Communication]
+  topics: [SSH Media and Communication]
   why: the main journalism and mass communication meeting
 
 - acronym: IAMCR
@@ -477,8 +430,8 @@
   field: communication
   kind: conference
   edition_names: [IAMCR Conference, IAMCR Annual Conference]
-  homepage: https://iamcr.org/conferences
-  topics: [Media and Communication]
+  homepage: https://iamcr.org/
+  topics: [SSH Media and Communication]
   why: the main international media research meeting
 
 # --- Information science ----------------------------------------------------
@@ -489,7 +442,7 @@
   kind: conference
   edition_names: [iConference]
   homepage: https://www.ischools.org/iconference
-  topics: [Information Science]
+  topics: [SSH Information Science]
   why: yearly conference of the iSchools organization
 
 - acronym: ASIS&T
@@ -499,5 +452,5 @@
   aliases: [ASIST]
   edition_names: [ASIS&T Annual Meeting, Annual Meeting]
   homepage: https://www.asist.org/meetings-events/
-  topics: [Information Science]
+  topics: [SSH Information Science]
   why: the main information science meeting

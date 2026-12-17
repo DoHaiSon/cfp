@@ -4,6 +4,11 @@ Two checks, both through :class:`pipeline.adapters.http.PoliteClient` (honest
 User-Agent, ``robots.txt`` respected, a pause between two requests to one
 host), so they see exactly what the weekly fetchers would see:
 
+``pages``
+    For series of a reference file whose page gave no dates: the lines of
+    the page that name the year and the links that look like edition or
+    date pages, to see where a series keeps its dates.
+
 ``wikicfp``
     For each WikiCFP category name: whether ``cfp/allcat`` lists it, how many
     calls its RSS feed and first listing page hold, and how many of those are
@@ -23,7 +28,9 @@ import sys
 import urllib.parse
 from datetime import date, timedelta
 
-from pipeline.adapters import wikicfp
+import yaml
+
+from pipeline.adapters import official_pages, wikicfp
 from pipeline.adapters.http import PoliteClient
 
 ALLCAT_URL = f"{wikicfp.BASE}allcat"
@@ -91,12 +98,67 @@ def markdown(rows):
     return "\n".join(lines) + "\n"
 
 
+LINK_HINT = re.compile(r"dates?|deadline|call|submi|program|annual|meeting|convention|congress|conference|register",
+                       re.I)
+
+
+DATED = ("important_dates", "labelled_dates", "when_labelled")
+
+
+def undated_slugs(log_text):
+    """Slugs of series whose page answered in a dry run log but gave no dates."""
+    slugs = set()
+    for line in log_text.splitlines():
+        found = re.match(r"^(?P<id>[a-z0-9]+?)(?:-(?P<year>\d{4}))?: \S+ -> HTTP 200(?P<rest>.*)$", line.strip())
+        if found and not any(word in found.group("rest") for word in DATED):
+            slugs.add(found.group("id"))
+    return slugs
+
+
+def explain_page(client, entry, year, lines=12, links=15):
+    """Text lines naming ``year`` and promising links of one series page."""
+    address = entry.get("homepage") or official_pages.fill_year(entry.get("url_template") or "", year)
+    response = client.get(address)
+    out = [f"### {entry['acronym']}: {address} -> HTTP {response.status}"]
+    if not response.ok:
+        return out
+    page = official_pages.extract_page(response.text, entry["acronym"], year, entry.get("name"))
+    named = [line.strip() for line in page["text"].splitlines() if str(year) in line and line.strip()]
+    out += [f"  text: {line[:170]}" for line in named[:lines]]
+    kept = 0
+    for href, text in page["links"]:
+        target = urllib.parse.urljoin(address, href or "")
+        if not target.startswith("http") or not (str(year) in f"{href} {text}" or LINK_HINT.search(f"{href} {text}")):
+            continue
+        out.append(f"  link: {' '.join(str(text or '').split())[:60]} -> {target[:150]}")
+        kept += 1
+        if kept >= links:
+            break
+    return out
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
     check = sub.add_parser("wikicfp", help="check WikiCFP categories")
     check.add_argument("categories", nargs="+", help="category names, as on cfp/allcat")
+    pages = sub.add_parser("pages", help="show where series pages keep their dates")
+    pages.add_argument("reference", help="series file")
+    pages.add_argument("acronyms", nargs="*", help="acronyms to look at")
+    pages.add_argument("--from-log", help="log of an official pages dry run: look at every series of the file "
+                                          "whose page answered but gave no dates")
+    pages.add_argument("--year", type=int, default=date.today().year + 1)
     args = parser.parse_args(argv)
+    if args.command == "pages":
+        wanted = {official_pages.coverage_key(acronym) for acronym in args.acronyms}
+        if args.from_log:
+            wanted |= undated_slugs(open(args.from_log, encoding="utf-8").read())
+        entries = [entry for entry in yaml.safe_load(open(args.reference, encoding="utf-8")) or []
+                   if official_pages.coverage_key(entry["acronym"]) in wanted]
+        client = PoliteClient(min_delay=3.0)
+        for entry in entries:
+            print("\n".join(explain_page(client, entry, args.year)))
+        return 0
     # WikiCFP's robots.txt asks for 5 s between requests.
     client = PoliteClient(min_delay=5.0)
     rows = probe_wikicfp(client, args.categories)

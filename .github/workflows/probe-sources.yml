@@ -64,6 +64,12 @@ jobs:
                     f"{row.get('location') or '-'} | {row.get('homepage') or row.get('source_url')} |")
           PY
           { echo; echo '```'; cat series.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Where undated series pages keep their dates
+        timeout-minutes: 8
+        run: |
+          { echo "## Series pages without dates"; echo; echo '```'
+            python -m pipeline.probe_sources pages "$REFERENCE" --from-log series.log
+            echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: WikiCFP categories
         timeout-minutes: 8
         run: |

@@ -146,8 +146,37 @@ def test_ranking_for_does_not_leak_between_editions(taxonomy):
 # Fallbacks for editions that no stronger signal gives a topic.
 
 def test_fallback_keyword_when_nothing_else(taxonomy):
-    result = assign_topics("Formal Approaches to Slavic Linguistics 36", [], taxonomy)
+    result = assign_topics("Workshop on Corpora and Grammar 36", [], taxonomy)
     assert result["method"] == "keyword_rule" and result["value"] == ["nlp"] and result["fallback"]
+
+
+def test_linguistics_is_its_own_topic_but_computational_linguistics_is_nlp(taxonomy):
+    result = assign_topics("Formal Approaches to Slavic Linguistics 36", [], taxonomy)
+    assert result["method"] == "keyword_rule" and result["value"] == ["linguistics"] and not result["fallback"]
+    result = assign_topics("Annual Meeting of the Association for Computational Linguistics", [], taxonomy)
+    assert "linguistics" not in result["value"] and "nlp" in result["value"]
+
+
+def test_social_science_topics(taxonomy):
+    cases = {
+        "ASSA Annual Meeting (Allied Social Science Associations, American Economic Association)": "economics",
+        "Academy of Management Annual Meeting": "management",
+        "International Communication Association Annual Conference": "media-communication",
+        "American Political Science Association Annual Meeting": "political-science",
+        "American Historical Association Annual Meeting": "humanities",
+    }
+    for name, topic in cases.items():
+        assert topic in assign_topics(name, [], taxonomy)["value"], name
+    # Telecommunications stays apart from communication studies.
+    result = assign_topics("International Communication Association Annual Conference", [], taxonomy)
+    assert "communications" not in result["value"]
+    result = assign_topics("IEEE International Conference on Communications", [], taxonomy)
+    assert "communications" in result["value"] and "media-communication" not in result["value"]
+    # Society names and network management are not sociology or management.
+    for name in ("IEEE Computer Society Annual Symposium on VLSI", "Network Operations and Management Symposium",
+                 "Financial Cryptography and Data Security", "Cognitive Radio Oriented Wireless Networks"):
+        value = assign_topics(name, [], taxonomy)["value"]
+        assert not {"sociology", "management", "finance-accounting", "psychology"} & set(value), (name, value)
 
 
 def test_fallback_keyword_does_not_change_a_strong_result(taxonomy):

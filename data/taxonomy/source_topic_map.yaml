@@ -83,3 +83,28 @@
 "Multimedia": [multimedia]
 "Electronics": [vlsi-circuits]
 "Automotive": [transportation]
+
+
+# Labels of the social science and humanities series (social_series.yaml).
+# They start with "SSH" because WikiCFP organizers tick plain field names
+# such as "Management" or "Information Science" on unrelated calls, and a
+# mapped label is always assigned: plain names are left to the keyword rules
+# of topics.yaml, which read the event's own name.
+"SSH Economics": [economics]
+"SSH Finance": [finance-accounting]
+"SSH Accounting": [finance-accounting]
+"SSH Management": [management]
+"SSH Marketing": [marketing]
+"SSH Education": [education]
+"SSH Psychology": [psychology]
+"SSH Sociology": [sociology]
+"SSH Anthropology": [sociology]
+"SSH Linguistics": [linguistics]
+"SSH Humanities": [humanities]
+"SSH History": [humanities]
+"SSH Geography": [humanities]
+"SSH Law": [law]
+"SSH Privacy": [privacy]
+"SSH Political Science": [political-science]
+"SSH Media and Communication": [media-communication]
+"SSH Information Science": [information-science]

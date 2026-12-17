@@ -151,3 +151,13 @@ def test_social_series_file():
         assert not _re.search(r"20\d\d", address), entry["acronym"]
         assert entry.get("topics"), entry["acronym"]
     assert len(coverage.load_hand_list()) == len(social) + len(computing)
+
+
+def test_social_series_topic_labels_are_mapped():
+    social = yaml.safe_load(SOCIAL.read_text(encoding="utf-8"))
+    mapping = yaml.safe_load((REPO / "data" / "taxonomy" / "source_topic_map.yaml").read_text(encoding="utf-8"))
+    topics = {item["id"] for item in yaml.safe_load((REPO / "data" / "taxonomy" / "topics.yaml").read_text(encoding="utf-8"))}
+    for entry in social:
+        for label in entry["topics"]:
+            assert label in mapping, label
+            assert set(mapping[label]) <= topics, label
