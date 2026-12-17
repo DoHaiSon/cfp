@@ -15,6 +15,10 @@ on:
         description: "Sources to download even when not due, separated by spaces (for example ICORE2026)"
         required: false
         default: ""
+      probe:
+        description: "Official addresses to try once and report on, separated by spaces. Nothing is kept or committed."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -39,7 +43,17 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: pip install -r pipeline/requirements.txt
+      - name: Probe official sources
+        if: ${{ inputs.probe != '' }}
+        env:
+          PROBE: ${{ inputs.probe }}
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          python -m pipeline.fetch_rankings --probe $PROBE | tee probe.json
+          { echo "### Probe"; echo; echo '```json'; cat probe.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Download tables that are due
+        if: ${{ inputs.probe == '' }}
         env:
           FORCE: ${{ inputs.force }}
         run: |
@@ -51,6 +65,7 @@ jobs:
           fi
           { echo "### Ranking tables"; echo; echo '```'; cat fetch.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Commit
+        if: ${{ inputs.probe == '' }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
