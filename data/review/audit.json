@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-17T09:25:55Z",
+ "data_generated_at": "2026-12-17T09:36:25Z",
  "year": 2026,
  "editions": 3678,
  "errors": 0,
  "errors_hidden_or_flagged": 18,
- "warnings": 375,
+ "warnings": 345,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
@@ -33072,14 +33072,9 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 38,
-   "open": 38,
+   "count": 8,
+   "open": 8,
    "items": [
-    {
-     "id": "adma-2027",
-     "location": "to be updated",
-     "status": "unknown"
-    },
     {
      "id": "afrilangai-2026",
      "location": "Makerere University",
@@ -33091,69 +33086,9 @@
      "status": "ambiguous"
     },
     {
-     "id": "aspdac-2026",
-     "location": "Hong Kong Disneyland",
-     "status": "unknown"
-    },
-    {
-     "id": "cfeee-2027",
-     "location": "to be updated",
-     "status": "unknown"
-    },
-    {
-     "id": "cissecybersecurityeducationcon-2026",
-     "location": "Sheraton Indianapolis City Centre Hotel",
-     "status": "unknown"
-    },
-    {
-     "id": "ecir-2025",
-     "location": "Lucca, Tuscany",
-     "status": "ambiguous"
-    },
-    {
-     "id": "fasal-2027",
-     "location": "UMass Amherst",
-     "status": "unknown"
-    },
-    {
-     "id": "fc-2026",
-     "location": "St. Kitts",
-     "status": "unknown"
-    },
-    {
-     "id": "ficc-2027",
-     "location": "to be updated",
-     "status": "unknown"
-    },
-    {
-     "id": "fllmptneurips-2026",
-     "location": "NeurIPS Paris 2026",
-     "status": "unknown"
-    },
-    {
-     "id": "fods-2027",
-     "location": "University of Konstanz",
-     "status": "unknown"
-    },
-    {
-     "id": "hepconf-2026",
-     "location": "Melbourne-Australia Online Conference",
-     "status": "unknown"
-    },
-    {
-     "id": "i3d-2027",
-     "location": "to be updated",
-     "status": "unknown"
-    },
-    {
      "id": "icact-2024",
      "location": "Phoenix PyeongChang",
      "status": "unknown"
-    },
-    {
-     "id": "icdar-2027",
-     "location": "Shivakumara Palaiahnakote, UK",
-     "status": "ambiguous"
     },
     {
      "id": "icicip-2027",
@@ -33161,74 +33096,9 @@
      "status": "unknown"
     },
     {
-     "id": "icomp-2026",
-     "location": "Casablanca, Morocco",
-     "status": "ambiguous"
-    },
-    {
-     "id": "igg-2027",
-     "location": "University of Enna \"Kore\" (Siracusa venue)",
-     "status": "unknown"
-    },
-    {
-     "id": "intellisys-2027",
-     "location": "Mercure Amsterdam City Hotel",
-     "status": "unknown"
-    },
-    {
-     "id": "ivw6g-2024",
-     "location": "Niterói-RJ",
-     "status": "unknown"
-    },
-    {
-     "id": "jdse-2026",
-     "location": "Bâtiment Henri Moissan, Université Paris-Saclay",
-     "status": "unknown"
-    },
-    {
-     "id": "jita-2026",
-     "location": "Université Paris-Saclay",
-     "status": "unknown"
-    },
-    {
-     "id": "jwoc-2026",
-     "location": "Télécom Paris",
-     "status": "unknown"
-    },
-    {
-     "id": "kse-2026",
-     "location": "Kanazawa, Japan",
-     "status": "ambiguous"
-    },
-    {
-     "id": "latincom-2019",
-     "location": "Salvador, Bahia",
-     "status": "ambiguous"
-    },
-    {
      "id": "oracle-2027",
      "location": "Athens",
      "status": "ambiguous"
-    },
-    {
-     "id": "phystat-2027",
-     "location": "Stanford University",
-     "status": "unknown"
-    },
-    {
-     "id": "queerinaiabilityinai-2026",
-     "location": "Sydney, Paris, Atlanta",
-     "status": "ambiguous"
-    },
-    {
-     "id": "radioelektronika-2026",
-     "location": "Hradec nad Moravicí",
-     "status": "unknown"
-    },
-    {
-     "id": "sepln-2027",
-     "location": "distributed",
-     "status": "unknown"
     },
     {
      "id": "socalnlp-2026",
@@ -33236,29 +33106,9 @@
      "status": "unknown"
     },
     {
-     "id": "sss-2026",
-     "location": "The 28th International Symposium on Stab",
-     "status": "unknown"
-    },
-    {
-     "id": "wcmnm-2027",
-     "location": "Arizona State University",
-     "status": "unknown"
-    },
-    {
      "id": "wcncai4securenets-2027",
      "location": "Panama City",
      "status": "ambiguous"
-    },
-    {
-     "id": "wimlneurips-2026",
-     "location": "Sydney, Paris, Atlanta",
-     "status": "ambiguous"
-    },
-    {
-     "id": "womenincircus-2026",
-     "location": "University of Sheffield",
-     "status": "unknown"
     },
     {
      "id": "xgimpactonitandsystems-2022",
