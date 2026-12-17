@@ -1205,6 +1205,80 @@ def edition_link(page_url, links, acronym, year, names=()):
     return None
 
 
+# Words of a link from a series page to one edition, best first. Pages about
+# housing, travel, news or registration rarely carry the dates.
+EDITION_LINK_RANKS = (
+    re.compile(r"important[\s_-]*dates?|key[\s_-]*dates|deadlines?|\bdates\b", re.I),
+    re.compile(r"call[\s_-]*for|\bcfp\b|submi|proposals?|abstracts?", re.I),
+    re.compile(r"general[\s_-]*info|participant|about|overview|program|annual[\s_-]*meeting|convention|conference"
+               r"|congress", re.I),
+)
+EDITION_LINK_SKIP = re.compile(r"/news/|/blog/|press|reception|hotel|housing|accommodation|travel|exhibit|sponsor"
+                               r"|mobile-app|event-app|registration|register|login|donate|store|shop", re.I)
+
+
+def edition_links(page_url, links, acronym, year, names=(), limit=3):
+    """Links from a series page to pages of one edition, best first.
+
+    Like :func:`edition_link`, but every link that names the edition counts,
+    ranked by what it promises (key dates before calls before general pages),
+    and links to news, housing or registration pages are left out. A series
+    page such as ``aeaweb.org/conference`` links to a dozen ``ASSA 2027``
+    pages, and only some of them hold the dates.
+
+    Returns
+    -------
+    Up to ``limit`` absolute URLs.
+    """
+    ranked = []
+    seen = {page_url.split("#")[0].rstrip("/")}
+    for position, (href, text) in enumerate(links):
+        url = edition_link(page_url, [(href, text)], acronym, year, names)
+        if not url or url.rstrip("/") in seen:
+            continue
+        seen.add(url.rstrip("/"))
+        haystack = f"{text} {urllib.parse.unquote(urllib.parse.urlsplit(url).path)}"
+        if EDITION_LINK_SKIP.search(haystack):
+            continue
+        rank = next((index for index, pattern in enumerate(EDITION_LINK_RANKS) if pattern.search(haystack)),
+                    len(EDITION_LINK_RANKS))
+        ranked.append((rank, position, url))
+    return [url for _, _, url in sorted(ranked)[:limit]]
+
+
+def edition_when(text, acronym, year, names=()):
+    """Event dates that a series page gives in prose, or ``None``.
+
+    Series pages of learned societies write the dates of their next meeting
+    in a sentence or under a heading, with no label: "Join us August 6-10,
+    2027 in Chicago for the 122nd ASA Annual Meeting", or "SPSP 2027" with
+    "February 11 - 13, 2027 - Philadelphia, PA" on the line before. A date
+    range of the edition year counts when its line names the series (its
+    acronym or one of ``names``), or when the line is mostly the range and
+    one of the two lines before or after names the edition with its year.
+    """
+    lines = [line.strip() for line in (text or "").splitlines() if line.strip()]
+    keys = [acronym] + [name for name in names or () if name]
+
+    def names_series(line):
+        return any(re.search(rf"(?<![\w-]){re.escape(key)}(?![\w-])", line, re.I) for key in keys if key)
+
+    for index, line in enumerate(lines):
+        if len(line) > 300:
+            continue
+        when = _when_candidate(line, year)
+        if not when or not _full_range(when):
+            continue
+        if names_series(line):
+            return when
+        rest = line.replace(when, " ").strip(BULLETS + " .,|—–-:")
+        if len(rest) <= max(40, len(when)):
+            nearby = lines[max(0, index - 2):index] + lines[index + 1:index + 3]
+            if any(mentions_edition(other, acronym, year, names) for other in nearby):
+                return when
+    return None
+
+
 def is_submission_host(url):
     """Whether a URL is on a submission system or an aggregator."""
     host = host_of(url)
@@ -1690,13 +1764,28 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
             result = read_site(metered, target["url"], entry["acronym"], year, entry.get("name"), countries,
                                series_budget) or result
         if entry.get("reference") and not result["milestones"]:
-            # A series page that names the edition: its own site has the dates.
-            linked = edition_link(target["url"], result.get("links") or [], entry["acronym"], year,
-                                  entry.get("edition_names"))
-            if linked:
+            # A series page that names the edition: the edition's own site,
+            # or its key dates or call page, has the dates.
+            names = entry.get("edition_names")
+            series_page = result
+            fallback = None
+            for linked in edition_links(target["url"], result.get("links") or [], entry["acronym"], year, names):
                 site = read_site(metered, linked, entry["acronym"], year, entry.get("name"), countries, series_budget)
-                if site and site["status"] in (200, 304) and (site["milestones"] or site["when"]):
+                if not site or site["status"] not in (200, 304):
+                    continue
+                if site["milestones"]:
                     result = dict(site, edition_site=linked)
+                    break
+                if site["when"] and fallback is None:
+                    fallback = dict(site, edition_site=linked)
+            else:
+                if fallback is not None:
+                    result = fallback
+            if not result["when"]:
+                when = (edition_when(series_page["text"], entry["acronym"], year, names)
+                        or edition_when(result["text"], entry["acronym"], year, names))
+                if when:
+                    result = dict(result, when=when, found=list(result["found"]) + ["when_edition"])
         source_id = f"{entry['slug']}-{year}"
         record = series_record(dict(target, year=year), result, fetched_at)
         lines.append(f"{source_id}: {target['url']} -> HTTP {result['status']}, "
