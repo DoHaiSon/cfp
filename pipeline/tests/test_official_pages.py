@@ -828,3 +828,36 @@ def test_month_abbreviation_without_a_space():
     assert official._when_candidate("Nov.22-25, 2026 @ KitaKyushu, Japan", 2026) == "Nov.22-25, 2026"
     assert official.DATE_RE.search("Oct.31st, 2026: final manuscript due")
     assert official._when_candidate("No.22-25, 2026", 2026) is None
+
+
+def _html(body):
+    return f"<html><head><title>x</title></head><body>{body}</body></html>"
+
+
+@pytest.mark.parametrize("body, acronym, year, expected, how", [
+    # ATC: clock times and the days in the page header, no label.
+    ("<div>08h00 - 17h00 (15 -17, October, 2026)</div><h2>Important dates</h2>"
+     "<p>Manuscript submission: July 15, 2026</p>", "ATC", 2026, "15 -17, October, 2026", "when_page"),
+    # A sentence about the event.
+    ("<p>The 19th FAIR Conference (FAIR'2026) will be held on the campus on Thursday and Friday, "
+     "October 8–9, 2026.</p>", "FAIR", 2026, "October 8–9, 2026", "when_page"),
+    ("<p>Hội thảo VNICT 2026 sẽ được tổ chức tại Hà Nội vào các ngày 7 - 8 tháng 11 năm 2026.</p>",
+     "VNICT", 2026, "ngày 7 - 8 tháng 11 năm 2026", "when_page"),
+    # A label alone on its line, the days on the next.
+    ("<div>CONFERENCE DATE</div><div>July 13-14, 2026</div><div>LOCATION</div>", "VEAM", 2026,
+     "July 13-14, 2026", "when_labelled"),
+    # Place and days in a banner above the title.
+    ("<p>Hiroshima, Japan | August 23 - 25, 2027</p><h1>CCTA 2027</h1>", "CCTA", 2027,
+     "August 23 - 25, 2027", "when_title"),
+    ("<p>Tutorial proposals due February 14, 2027</p><h5>June 28 - July 2, 2027</h5>", "FUSION", 2027,
+     "June 28 - July 2, 2027", "when_page"),
+])
+def test_event_dates_without_a_label_next_to_the_title(body, acronym, year, expected, how, countries):
+    result = official.extract_page(_html(body), acronym, year, countries=countries)
+    assert result["when"] == expected
+    assert how in result["found"]
+
+
+def test_page_with_several_bare_ranges_gives_no_event_dates(countries):
+    body = "<p>June 1-2, 2027</p><p>June 28 - July 2, 2027</p>"
+    assert official.extract_page(_html(body), "X", 2027, countries=countries)["when"] is None

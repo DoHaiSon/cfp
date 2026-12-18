@@ -35,6 +35,23 @@ OFFSET_RE = re.compile(r"(?:UTC|GMT)\s*([+-])\s*(\d{1,2})(?::?(\d{2}))?", re.I)
 TIME_RE = re.compile(r"(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(am|pm)?", re.I)
 
 
+# Vietnamese dates: "ngày 7 tháng 11 năm 2026", "7 - 8 tháng 11 năm 2026".
+VIETNAMESE_RE = re.compile(r"(?:ngày\s+)?(\d{1,2}(?:\s*[-–—]\s*\d{1,2})?)\s+tháng\s+(\d{1,2})\s*(?:,|năm)\s*(\d{4})",
+                           re.I)
+MONTH_NAMES = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+               "November", "December")
+
+
+def _english(text):
+    """``text`` with Vietnamese dates written in English ("7 - 8 November 2026")."""
+    def swap(match):
+        month = int(match.group(2))
+        if not 1 <= month <= 12:
+            return match.group(0)
+        return f"{match.group(1)} {MONTH_NAMES[month - 1]} {match.group(3)}"
+    return VIETNAMESE_RE.sub(swap, text)
+
+
 def parse_date(value):
     """Parse a calendar date written in a common CFP format.
 
@@ -57,7 +74,7 @@ def parse_date(value):
         return value.date()
     if isinstance(value, date):
         return value
-    text = str(value).strip()
+    text = _english(str(value).strip())
     if not text or text.lower() in {"tbd", "tba", "n/a", "none", "unknown"}:
         return None
     match = ISO_DATE_RE.match(text)
@@ -245,7 +262,7 @@ def parse_range(text):
     """
     if not text:
         return None, None
-    text = str(text).strip()
+    text = _english(str(text).strip())
     whole = parse_date(text) if ISO_DATE_RE.match(text) else None
     if whole:
         return whole, whole
