@@ -46,3 +46,9 @@ def test_official_reads_a_found_website_and_checks_it_names_the_edition():
     assert official.select_editions([ISFF], TODAY) == []
     assert official.names_edition("Welcome to ISFF, Kyoto, March 2027", ISFF)
     assert not official.names_edition("Welcome to ISFF 2025", ISFF)
+
+
+def test_only_editions_listed_by_easychair_alone_are_searched():
+    wikicfp = dict(ISFF, id="w-2027", sources=[{"source": "wikicfp"}])
+    both = dict(ISFF, id="b-2027", sources=[{"source": "easychair"}, {"source": "wikicfp"}])
+    assert [e["id"] for e in search.targets([ISFF, wikicfp, both], {}, TODAY)] == ["10thisff-2027"]
