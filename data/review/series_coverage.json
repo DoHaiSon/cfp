@@ -317,6 +317,7 @@
    "editions": [
     "sec-1fbe-2025",
     "sec-1fbe-2026",
+    "sec-1fbe-2027",
     "sec-2025",
     "sec-2026",
     "sec-2027",
@@ -871,8 +872,7 @@
     "vtcfall-2025",
     "vtcfall-2026",
     "vtcspring-2025",
-    "vtcspring-2026",
-    "vtcspring-2027"
+    "vtcspring-2026"
    ],
    "field": "communications",
    "kind": "conference",
@@ -882,8 +882,7 @@
    "source": "reference_series",
    "status": "covered",
    "upcoming": [
-    "vtc-2027",
-    "vtcspring-2027"
+    "vtc-2027"
    ]
   },
   {
@@ -4312,8 +4311,7 @@
    "editions": [
     "icst-2025",
     "icst-2026",
-    "icst-2027",
-    "icst-cecf-2027"
+    "icst-2027"
    ],
    "field": "software-engineering",
    "kind": "conference",
@@ -4323,8 +4321,7 @@
    "source": "ICORE2026",
    "status": "covered",
    "upcoming": [
-    "icst-2027",
-    "icst-cecf-2027"
+    "icst-2027"
    ]
   },
   {
