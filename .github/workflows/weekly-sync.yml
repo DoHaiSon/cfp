@@ -85,6 +85,7 @@ jobs:
           # stops starting requests after its time budget.
           - source: official
             command: >-
+              python -m pipeline.adapters.homepage_search &&
               python -m pipeline.adapters.official_pages fetch --max-requests 3000
               --time-budget "${OFFICIAL_MINUTES}"
             timeout: 45
@@ -109,6 +110,8 @@ jobs:
         id: fetch
         env:
           OFFICIAL_MINUTES: ${{ github.event.inputs.official_minutes || '25' }}
+          # Search for websites no source links (pipeline/adapters/homepage_search.py).
+          EXA_API_KEY: ${{ matrix.source == 'official' && secrets.EXA_API_KEY || '' }}
         run: |
           set -o pipefail
           ${{ matrix.command }} 2>&1 | tee fetch.log

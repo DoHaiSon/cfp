@@ -23,6 +23,10 @@ on:
         description: "Minutes after which no new request starts"
         required: false
         default: "8"
+      search_max:
+        description: "Cap on searches for missing websites (Exa free plan: about 2,500 a month)"
+        required: false
+        default: "300"
       dry_run:
         description: "Fetch and report only, commit nothing"
         type: boolean
@@ -58,6 +62,10 @@ jobs:
           path: data/cache/http
           key: http-official-${{ github.run_id }}
           restore-keys: http-official-
+      - name: Search websites no source links
+        env:
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+        run: python -m pipeline.adapters.homepage_search --max-queries "${{ github.event.inputs.search_max || '300' }}"
       - name: Fetch official pages
         # The fetcher stops by itself after its time budget; this limit is
         # only a safety net.
