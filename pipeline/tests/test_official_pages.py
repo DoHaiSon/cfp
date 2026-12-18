@@ -843,6 +843,8 @@ def _html(body):
      "October 8–9, 2026.</p>", "FAIR", 2026, "October 8–9, 2026", "when_page"),
     ("<p>Hội thảo VNICT 2026 sẽ được tổ chức tại Hà Nội vào các ngày 7 - 8 tháng 11 năm 2026.</p>",
      "VNICT", 2026, "ngày 7 - 8 tháng 11 năm 2026", "when_page"),
+    ("<p>Hội thảo VNICT 2026 sẽ được tổ chức</p><p>tại Hà Nội vào các ngày 7 - 8 tháng 11 năm 2026.</p>",
+     "VNICT", 2026, "ngày 7 - 8 tháng 11 năm 2026", "when_page"),
     # A label alone on its line, the days on the next.
     ("<div>CONFERENCE DATE</div><div>July 13-14, 2026</div><div>LOCATION</div>", "VEAM", 2026,
      "July 13-14, 2026", "when_labelled"),

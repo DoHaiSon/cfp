@@ -946,7 +946,7 @@ def page_when(lines, year, countries):
     A list with the range text, or an empty list.
     """
     found = []
-    for line in lines:
+    for index, line in enumerate(lines):
         text = line["text"]
         if len(text) > 600:
             continue
@@ -954,7 +954,10 @@ def page_when(lines, year, countries):
         if not when or not _full_range(when):
             continue
         bare = len(text) <= 200 and _bare_when(text, when, countries)
-        if bare or (HELD_WHEN_RE.search(text) and EVENT_WORD_RE.search(text)):
+        # A sentence can break before its dates ("Hội thảo ... sẽ được tổ
+        # chức" / "tại Hà Nội vào các ngày 7 - 8 tháng 11 năm 2026").
+        sentence = text if index == 0 else f"{lines[index - 1]['text'][-300:]} {text}"
+        if bare or (HELD_WHEN_RE.search(sentence) and EVENT_WORD_RE.search(sentence)):
             found.append(when)
     days = {date_parser.parse_range(value) for value in found}
     return found[:1] if len(days) == 1 else []
