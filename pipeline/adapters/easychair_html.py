@@ -193,15 +193,15 @@ def cfp_slug(href):
 
     Returns
     -------
-    The name in lower case, or ``None`` for links that are not one CFP.
+    The case-preserved name, or ``None`` for links that are not one CFP.
     """
     match = CFP_PATH_RE.search((href or "").strip())
     if not match:
         return None
     slug = match.group(1)
-    if slug.lower() in NOT_A_CFP or slug.endswith(".cgi"):
+    if slug.lower() in NOT_A_CFP or slug.lower().endswith(".cgi"):
         return None
-    return slug.lower()
+    return slug
 
 
 def split_acronym(text):
@@ -274,7 +274,16 @@ def header_names(table):
     -------
     A list of names.
     """
-    return [re.sub(r"\s+", " ", th.text()).strip().lower() for th in table.iter("th")]
+    return [re.sub(r"\s+", " ", th.text()).strip().lower()
+            for th in table.iter("th") if containing_table(th) is table]
+
+
+def containing_table(node):
+    """Return the nearest table containing a node."""
+    parent = node.parent
+    while parent is not None and parent.tag != "table":
+        parent = parent.parent
+    return parent
 
 
 def list_rows(root):
@@ -301,6 +310,8 @@ def list_rows(root):
         for index, name in enumerate(n for n in names if not n.startswith("◀")):
             column.setdefault(name, index)
         for tr in table.iter("tr"):
+            if containing_table(tr) is not table:
+                continue
             cells = [child for child in tr.children if isinstance(child, Node) and child.tag == "td"]
             if len(cells) < 5:
                 continue

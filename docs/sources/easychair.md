@@ -33,11 +33,27 @@ adapter only reads the saved files.
   submission link (`extra.submission_link`), every deadline in the date table
   (abstract, submission, notification, camera ready) and topics.
 
-The id of a record is the CFP's name in its address, in lower case
-(`/cfp/ICSPS2027` gives `icsps2027`). A list row and the page of the same CFP
+The id of a record is the CFP's name in its address, preserving case
+(`/cfp/ICSPS2027` gives `ICSPS2027`). A list row and the page of the same CFP
 are merged, the page's values first. Uploads on the same day add to that
 day's file. `official: true` in `data/taxonomy/sources.yaml`: organizers post
 these calls themselves.
 
 Venues held in Vietnam need nothing special: their location reads like
 `Hanoi, Viet Nam` and the normalizer resolves the country to `VN`.
+
+## Monthly source reminder
+
+On the first of each month at 02:15 UTC, `check-manual-sources.yml` checks
+whether both EasyChair and EDAS have been updated within the previous
+calendar month. It opens one issue listing any stale sources, and updates or
+closes that issue after a source file is pushed. EasyChair updates are
+`.html` or `.htm` files in `data/inbox/easychair/`; EDAS updates are files
+in `data/inbox/edas/` or `.xml` files in `data/raw/edas/rss/`. Deletions and
+README changes and files that contain no readable conference do not count.
+
+The workflow records push times in `data/state/manual_source_updates.json`.
+When first enabled, it uses existing non-bot commit times as a best-effort
+history; a later push records its time directly. It checks that each file can
+be converted, but does not check whether the converter workflow or site
+publication succeeded.

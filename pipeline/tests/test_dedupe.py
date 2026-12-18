@@ -24,6 +24,14 @@ def test_easychair_slug_variants_are_one_group():
     assert len(dedupe.merge_within_source([first, second])) == 1
 
 
+def test_easychair_case_distinct_slugs_can_be_different_events():
+    first = candidate(source="easychair", source_id="ABC2027", acronym="ABC", year=2027,
+                      name="Conference on Marine Biology", start="2027-05-01")
+    second = candidate(source="easychair", source_id="abc2027", acronym="ABC", year=2027,
+                       name="Congress on Computer Vision", start="2027-10-01")
+    assert len(dedupe.merge_within_source([first, second])) == 2
+
+
 def test_same_acronym_different_year_stays_apart():
     first = candidate(source_id="1", acronym="ICCA", year=2026, name="Conference on Control and Automation")
     second = candidate(source_id="2", acronym="ICCA", year=2027, name="Conference on Control and Automation")

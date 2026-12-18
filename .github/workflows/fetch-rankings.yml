@@ -8,7 +8,7 @@ name: Fetch rankings
 # committed.
 on:
   schedule:
-    - cron: "41 2 3 * *"
+    - cron: "41 2 1 * *"
   workflow_dispatch:
     inputs:
       force:

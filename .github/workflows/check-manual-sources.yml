@@ -1,0 +1,53 @@
+name: Check manual sources
+
+on:
+  schedule:
+    # First of every month at 10:15 UTC+8.
+    - cron: "15 2 1 * *"
+  push:
+    branches: [master]
+    paths:
+      - "data/inbox/easychair/**"
+      - "data/inbox/edas/**"
+      - "data/raw/edas/rss/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: check-manual-sources
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out with history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git clone --branch "${{ github.event.repository.default_branch }}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Record source uploads
+        run: python -m pipeline.manual_source_reminder record
+      - name: Commit upload state
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state/manual_source_updates.json
+          if git diff --cached --quiet; then echo "No state change"; exit 0; fi
+          git commit -m "data: record manual source updates"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash && git push && break
+            if [ "$attempt" = 5 ]; then exit 1; fi
+            sleep $((attempt * 5))
+          done
+      - name: Update reminder issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m pipeline.manual_source_reminder sync

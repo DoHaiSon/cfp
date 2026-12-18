@@ -87,9 +87,10 @@ class UnionFind:
 
 
 def source_key(candidate):
-    """Identity of a record inside its source, tolerant to slug variants.
+    """Identity of a record inside its source.
 
-    ``tritonnext2027`` and ``tritonnext-2027`` on EasyChair give the same key.
+    EasyChair identifiers preserve case; distinct URLs can identify different
+    conferences. Other sources remain tolerant to slug variants.
 
     Parameters
     ----------
@@ -100,6 +101,8 @@ def source_key(candidate):
     -------
     A string key.
     """
+    if candidate["source"] == "easychair":
+        return "easychair:" + candidate["source_id"]
     return candidate["source"] + ":" + re.sub(r"[^a-z0-9]", "", candidate["source_id"].lower())
 
 
