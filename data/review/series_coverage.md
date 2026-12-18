@@ -7,7 +7,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Artificial intelligence | 13 | 10 | 2 | 0 | 1 | 92% |
 | Machine learning | 9 | 5 | 4 | 0 | 0 | 100% |
 | Computer vision | 8 | 5 | 3 | 0 | 0 | 100% |
-| NLP and speech | 13 | 7 | 4 | 0 | 2 | 85% |
+| NLP and speech | 13 | 7 | 5 | 0 | 1 | 92% |
 | Data, databases and IR | 18 | 15 | 3 | 0 | 0 | 100% |
 | Multimedia | 3 | 3 | 0 | 0 | 0 | 100% |
 | Security, privacy and cryptography | 18 | 15 | 3 | 0 | 0 | 100% |
@@ -29,9 +29,9 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Computing education | 6 | 5 | 0 | 0 | 1 | 83% |
 | Applied computing | 6 | 4 | 1 | 0 | 1 | 83% |
 | Information systems | 1 | 1 | 0 | 0 | 0 | 100% |
-| **All** | 250 | 192 | 42 | 1 | 15 | 94% |
+| **All** | 250 | 192 | 43 | 1 | 14 | 94% |
 
-## Missing (15)
+## Missing (14)
 
 - FOGA (Artificial intelligence, A): ACM/SIGEVO Conference on Foundations of Genetic Algorithms; official page known
 - AMIA (Applied computing): AMIA Annual Symposium; official page known
@@ -43,7 +43,6 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 - ISITA (Information theory): International Symposium on Information Theory and Its Applications; official page known
 - HotMobile (Mobile and IoT): ACM International Workshop on Mobile Computing Systems and Applications; no official page in the list
 - ASRU (NLP and speech): IEEE Automatic Speech Recognition and Understanding Workshop; official page known
-- WMT (NLP and speech): Conference on Machine Translation; official page known
 - ISER (Robotics): International Symposium on Experimental Robotics; no official page in the list
 - ISRR (Robotics): International Symposium of Robotics Research; no official page in the list
 - RADAR (Signal processing): IEEE International Radar Conference; no official page in the list
@@ -53,13 +52,15 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 
 - ALENEX (Theory and algorithms, A): SIAM Symposium on Algorithm Engineering and Experiments; no official page in the list
 
-## Acronym found but the name differs (8)
+## Acronym found but the name differs (10)
 
 - EUROCRYPT: International Conference on the Theory and Applications of Cryptographic Techniques; editions eurocrypt-2025, eurocrypt-2026, eurocrypt-2027
 - SIGCOMM: ACM SIGCOMM Conference; editions sigcomm-2025, sigcomm-2026, sigcomm-2027
 - MobiHoc: ACM International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing; editions mobihoc-2025, mobihoc-2026
 - SAM: IEEE Sensor Array and Multichannel Signal Processing Workshop; editions sam-2027
 - SemEval: International Workshop on Semantic Evaluation; editions semeval-2027
+- WMT: Conference on Machine Translation; editions wmt-2026
 - ATC: ACM SIGOPS Annual Technical Conference; editions atc-2026
 - EG: Eurographics Annual Conference; editions eurographics-2025, eurographics-2026, eurographics-2027
+- GD: International Symposium on Graph Drawing and Network Visualization; editions gd-2027
 - SIGMETRICS: Measurement and Modeling of Computer Systems; editions sigmetrics-2025, sigmetrics-2026, sigmetrics-2027

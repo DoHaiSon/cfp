@@ -31,12 +31,12 @@
    "total": 8
   },
   {
-   "between": 4,
+   "between": 5,
    "covered": 7,
    "field": "nlp-speech",
    "label": "NLP and speech",
-   "missing": 2,
-   "share": 0.846,
+   "missing": 1,
+   "share": 0.923,
    "stale": 0,
    "total": 13
   },
@@ -2392,14 +2392,16 @@
   {
    "acronym": "WMT",
    "address": "https://www2.statmt.org/wmt{yy}/",
-   "editions": [],
+   "editions": [
+    "wmt-2026"
+   ],
    "field": "nlp-speech",
    "kind": "workshop",
    "name": "Conference on Machine Translation",
-   "name_mismatch": false,
+   "name_mismatch": true,
    "rank": null,
    "source": "reference_series",
-   "status": "missing",
+   "status": "between",
    "upcoming": []
   },
   {
@@ -3160,7 +3162,7 @@
    "editions": [
     "iccad-2025",
     "iccad-2026",
-    "iccad-378e-2027"
+    "iccad-52a4-2027"
    ],
    "field": "architecture-eda",
    "kind": "conference",
@@ -3715,7 +3717,7 @@
    "field": "theory",
    "kind": "conference",
    "name": "International Symposium on Graph Drawing and Network Visualization",
-   "name_mismatch": false,
+   "name_mismatch": true,
    "rank": "A",
    "source": "reference_series",
    "status": "covered",
@@ -3922,7 +3924,9 @@
    "acronym": "ICCS",
    "address": "https://iccs-meeting.org/",
    "editions": [
-    "iccs-2027"
+    "iccs-1864-2027",
+    "iccs-2027",
+    "iccs-76bf-2027"
    ],
    "field": "applied-computing",
    "kind": "conference",
@@ -3932,6 +3936,7 @@
    "source": "reference_series",
    "status": "covered",
    "upcoming": [
+    "iccs-1864-2027",
     "iccs-2027"
    ]
   },
@@ -4247,7 +4252,8 @@
    "editions": [
     "ics-2025",
     "ics-2026",
-    "ics-2027"
+    "ics-2027",
+    "ics-9f18-2027"
    ],
    "field": "architecture-eda",
    "kind": "conference",
@@ -4741,5 +4747,5 @@
    ]
   }
  ],
- "share": 0.936
+ "share": 0.94
 }
