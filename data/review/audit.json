@@ -1,17 +1,17 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-18T12:42:52Z",
+ "data_generated_at": "2026-12-18T13:09:28Z",
  "year": 2026,
- "editions": 4544,
+ "editions": 4539,
  "errors": 0,
  "errors_hidden_or_flagged": 19,
- "warnings": 498,
+ "warnings": 487,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
-  "series": 838,
-  "joins": 5431,
-  "withheld": 1272,
+  "series": 834,
+  "joins": 5424,
+  "withheld": 1227,
   "not_joined": 31,
   "items": [
    {
@@ -1233,51 +1233,6 @@
       "match": "withheld",
       "agreement": "different",
       "score": 0.33
-     }
-    ]
-   },
-   {
-    "series": "aia",
-    "acronym": "AIA",
-    "names": [
-     "International Conference on Artificial Intelligence and Application"
-    ],
-    "joins": [
-     {
-      "title": "Artificial Intelligence and Applications",
-      "joined": true,
-      "tables": [
-       "MSAR2014"
-      ],
-      "ranks": {
-       "MSAR2014": "12"
-      },
-      "match": "exact_acronym",
-      "agreement": "same",
-      "score": 1.0
-     },
-     {
-      "title": "Artificial Intelligence and Applications Conference",
-      "joined": true,
-      "tables": [
-       "CORE2008",
-       "CORE2013",
-       "CORE2014",
-       "CORE2017",
-       "CORE2018",
-       "Qualis2012"
-      ],
-      "ranks": {
-       "CORE2008": "C",
-       "CORE2013": "C",
-       "CORE2014": "C",
-       "CORE2017": "C",
-       "CORE2018": "C",
-       "Qualis2012": "B4"
-      },
-      "match": "exact_acronym",
-      "agreement": "same",
-      "score": 1.0
      }
     ]
    },
@@ -15504,7 +15459,8 @@
     "series": "iccsa",
     "acronym": "ICCSA",
     "names": [
-     "International Conference on Computational Science and Its Applications"
+     "International Conference on Computational Science and Its Applications",
+     "International Conference on Cyber Security and Applications"
     ],
     "joins": [
      {
@@ -15570,73 +15526,7 @@
       ],
       "match": "withheld",
       "agreement": "different",
-      "score": 0.25
-     }
-    ]
-   },
-   {
-    "series": "iccsa-a364",
-    "acronym": "ICCSA",
-    "names": [
-     "International Conference on Cyber Security and Applications"
-    ],
-    "joins": [
-     {
-      "title": "Computational Science and Its Applications",
-      "joined": false,
-      "tables": [
-       "MSAR2014"
-      ],
-      "match": "withheld",
-      "agreement": "different",
-      "score": 0.25
-     },
-     {
-      "title": "International Conference on Communication Systems and Applications",
-      "joined": false,
-      "tables": [
-       "CORE2008",
-       "CORE2013",
-       "CORE2014",
-       "CORE2017",
-       "CORE2018",
-       "CORE2020",
-       "CORE2021",
-       "CORE2023",
-       "ICORE2026"
-      ],
-      "match": "withheld",
-      "agreement": "different",
       "score": 0.33
-     },
-     {
-      "title": "International Conference on Computational Science and its Applications",
-      "joined": false,
-      "tables": [
-       "CORE2013",
-       "CORE2014",
-       "CORE2017",
-       "CORE2018",
-       "CORE2020",
-       "CORE2021",
-       "CORE2023",
-       "ERA2010",
-       "ICORE2026",
-       "Qualis2012"
-      ],
-      "match": "withheld",
-      "agreement": "different",
-      "score": 0.25
-     },
-     {
-      "title": "International Conference on Conceptual Structures",
-      "joined": false,
-      "tables": [
-       "Qualis2012"
-      ],
-      "match": "withheld",
-      "agreement": "different",
-      "score": 0.0
      }
     ]
    },
@@ -19191,53 +19081,6 @@
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
-     }
-    ]
-   },
-   {
-    "series": "icst-cecf",
-    "acronym": "ICST",
-    "names": [
-     "International Conference on Software Technology"
-    ],
-    "joins": [
-     {
-      "title": "International Conference on Software Testing Verification and Validation",
-      "joined": false,
-      "tables": [
-       "Qualis2012"
-      ],
-      "match": "withheld",
-      "agreement": "different",
-      "score": 0.25
-     },
-     {
-      "title": "International Conference on Software Testing, Verification and Validation",
-      "joined": false,
-      "tables": [
-       "CORE2013",
-       "CORE2014",
-       "CORE2017",
-       "CORE2018",
-       "CORE2020",
-       "CORE2021",
-       "CORE2023",
-       "ERA2010",
-       "ICORE2026"
-      ],
-      "match": "withheld",
-      "agreement": "different",
-      "score": 0.25
-     },
-     {
-      "title": "International Conference on Software Testing, Verification, and Validation",
-      "joined": false,
-      "tables": [
-       "MSAR2014"
-      ],
-      "match": "withheld",
-      "agreement": "different",
-      "score": 0.25
      }
     ]
    },
@@ -30530,6 +30373,7 @@
     "series": "sea",
     "acronym": "SEA",
     "names": [
+     "2027 IEEE International Conference on Smart Engineering and Advanced Technologies",
      "25th Symposium on Experimental Algorithms"
     ],
     "joins": [
@@ -30556,7 +30400,7 @@
       ],
       "match": "override",
       "agreement": "different",
-      "score": 0.0
+      "score": 0.25
      },
      {
       "title": "International Symposium on Experimental Algorithms",
@@ -30575,55 +30419,6 @@
       "match": "override",
       "agreement": "same",
       "score": 1.0
-     }
-    ]
-   },
-   {
-    "series": "sea-8a9e",
-    "acronym": "IEEE SEA",
-    "names": [
-     "2027 IEEE International Conference on Smart Engineering and Advanced Technologies"
-    ],
-    "joins": [
-     {
-      "title": "IASTED International Conference on Software Engineering and Applications",
-      "joined": false,
-      "tables": [
-       "CORE2008",
-       "CORE2013",
-       "CORE2014"
-      ],
-      "match": "withheld",
-      "agreement": "different",
-      "score": 0.25
-     },
-     {
-      "title": "International Symposium on Experimental Algorithms",
-      "joined": false,
-      "tables": [
-       "CORE2013",
-       "CORE2014",
-       "CORE2017",
-       "CORE2018",
-       "CORE2020",
-       "CORE2021",
-       "CORE2023",
-       "ERA2010",
-       "ICORE2026"
-      ],
-      "match": "withheld",
-      "agreement": "different",
-      "score": 0.0
-     },
-     {
-      "title": "Symposium on Experimental Algorithms",
-      "joined": false,
-      "tables": [
-       "Qualis2012"
-      ],
-      "match": "withheld",
-      "agreement": "different",
-      "score": 0.0
      }
     ]
    },
@@ -34454,7 +34249,6 @@
     "series": "vtcspring",
     "acronym": "VTC-Spring",
     "names": [
-     "IEEE 105th Vehicular Technology Conference | International Workshop on Sustainability, Security, and Resilience for Connected and Automated Mobility (S2R-CAM)",
      "IEEE Vehicular Technology Conference"
     ],
     "joins": [
@@ -35897,8 +35691,8 @@
   ]
  },
  "merges": {
-  "editions": 43,
-  "records": 67,
+  "editions": 45,
+  "records": 71,
   "items": [
    {
     "edition": "1stdl2internationalworkshop-2026",
@@ -36153,6 +35947,20 @@
     ]
    },
    {
+    "edition": "icaia-2027",
+    "acronym": "ICAIA",
+    "name": "International Conference on Artificial Intelligence and Application",
+    "records": [
+     {
+      "ref": "conferencepartner:1242-2027",
+      "acronym": "AIA",
+      "name": "International Conference on Artificial Intelligence and Application",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
     "edition": "icaisc-2027",
     "acronym": "ICAISC",
     "name": "26th International Conference on Artificial Intelligence and Soft Computing",
@@ -36282,6 +36090,20 @@
       "name": "SPIE--2027 The 19th International Conference on Digital Image Processing (ICDIP 2027)",
       "agreement": "subset",
       "score": 0.75
+     }
+    ]
+   },
+   {
+    "edition": "ichora-2027",
+    "acronym": "ICHORA",
+    "name": "International Congress on Human-Computer Interaction, Optimization and Robotic Applications",
+    "records": [
+     {
+      "ref": "conferencepartner:4394-2027",
+      "acronym": "HORA",
+      "name": "International Congress on Human-Computer Interaction, Optimization and Robotic Applications",
+      "agreement": "same",
+      "score": 1.0
      }
     ]
    },
@@ -36653,6 +36475,20 @@
       "name": "IEEE Vehicular Technology Conference",
       "agreement": "same",
       "score": 1.0
+     },
+     {
+      "ref": "ieeecalendar:vtc-spring-2027",
+      "acronym": "VTC-Spring",
+      "name": "IEEE Vehicular Technology Conference",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "ref": "wikicfp:204749",
+      "acronym": "IEEE VTC-Spring",
+      "name": "IEEE 105th Vehicular Technology Conference | International Workshop on Sustainability, Security, and Resilience for Connected and Automated Mobility (S2R-CAM)",
+      "agreement": "subset",
+      "score": 0.25
      }
     ]
    },
@@ -36754,6 +36590,14 @@
      "at": "2026-09-15T00:00:00+00:00"
     },
     {
+     "id": "ecie-2027",
+     "flagged": "deadline_after_event",
+     "end": "2027-05-21",
+     "track": "main",
+     "type": "submission",
+     "at": "2027-06-07T23:59:00-12:00"
+    },
+    {
      "id": "fear-2026",
      "flagged": "deadline_after_event",
      "end": "2026-11-02",
@@ -36784,14 +36628,6 @@
      "track": "main",
      "type": "submission",
      "at": "2025-09-18T08:59:59+02:00"
-    },
-    {
-     "id": "icmlc-2027",
-     "flagged": "deadline_after_event",
-     "end": "2027-02-26",
-     "track": "main",
-     "type": "submission",
-     "at": "2027-04-01T23:59:00-12:00"
     },
     {
      "id": "icset-2027",
@@ -36911,6 +36747,13 @@
      "at": "2027-04-17T23:59:00-12:00"
     },
     {
+     "id": "ecie-2027",
+     "start": "2027-05-21",
+     "track": "main",
+     "type": "notification",
+     "at": "2027-07-01T23:59:00-12:00"
+    },
+    {
      "id": "hscc-2027",
      "start": "2027-01-11",
      "track": "main",
@@ -36930,13 +36773,6 @@
      "track": "main",
      "type": "notification",
      "at": "2027-01-31T23:59:00-12:00"
-    },
-    {
-     "id": "icmlc-2027",
-     "start": "2027-02-26",
-     "track": "main",
-     "type": "notification",
-     "at": "2027-04-30T23:59:00-12:00"
     },
     {
      "id": "icset-2027",
@@ -37486,21 +37322,9 @@
   "possible_duplicate": {
    "severity": "warning",
    "description": "Same acronym and year in two editions with different dates that nothing tells apart",
-   "count": 1,
-   "open": 1,
-   "items": [
-    {
-     "id": "aame-2027",
-     "editions": [
-      "aame-2027",
-      "aame-2027-0058"
-     ],
-     "starts": [
-      "2027-03-26",
-      "2027-04-02"
-     ]
-    }
-   ]
+   "count": 0,
+   "open": 0,
+   "items": []
   },
   "astar_missing_recent": {
    "severity": "warning",
@@ -37512,8 +37336,8 @@
   "rank_title_mismatch": {
    "severity": "warning",
    "description": "Ranking row with the series acronym left unjoined because its title names another event",
-   "count": 366,
-   "open": 364,
+   "count": 356,
+   "open": 354,
    "items": [
     {
      "id": "aaac",
@@ -39512,60 +39336,7 @@
      "tables": [
       "CORE2008"
      ],
-     "score": 0.25
-    },
-    {
-     "id": "iccsa-a364",
-     "name": "International Conference on Cyber Security and Applications",
-     "title": "Computational Science and Its Applications",
-     "tables": [
-      "MSAR2014"
-     ],
-     "score": 0.25
-    },
-    {
-     "id": "iccsa-a364",
-     "name": "International Conference on Cyber Security and Applications",
-     "title": "International Conference on Communication Systems and Applications",
-     "tables": [
-      "CORE2008",
-      "CORE2013",
-      "CORE2014",
-      "CORE2017",
-      "CORE2018",
-      "CORE2020",
-      "CORE2021",
-      "CORE2023",
-      "ICORE2026"
-     ],
      "score": 0.33
-    },
-    {
-     "id": "iccsa-a364",
-     "name": "International Conference on Cyber Security and Applications",
-     "title": "International Conference on Computational Science and its Applications",
-     "tables": [
-      "CORE2013",
-      "CORE2014",
-      "CORE2017",
-      "CORE2018",
-      "CORE2020",
-      "CORE2021",
-      "CORE2023",
-      "ERA2010",
-      "ICORE2026",
-      "Qualis2012"
-     ],
-     "score": 0.25
-    },
-    {
-     "id": "iccsa-a364",
-     "name": "International Conference on Cyber Security and Applications",
-     "title": "International Conference on Conceptual Structures",
-     "tables": [
-      "Qualis2012"
-     ],
-     "score": 0.0
     },
     {
      "id": "iccta-a518",
@@ -40121,41 +39892,6 @@
       "ERA2010"
      ],
      "score": 0.0
-    },
-    {
-     "id": "icst-cecf",
-     "name": "International Conference on Software Technology",
-     "title": "International Conference on Software Testing Verification and Validation",
-     "tables": [
-      "Qualis2012"
-     ],
-     "score": 0.25
-    },
-    {
-     "id": "icst-cecf",
-     "name": "International Conference on Software Technology",
-     "title": "International Conference on Software Testing, Verification and Validation",
-     "tables": [
-      "CORE2013",
-      "CORE2014",
-      "CORE2017",
-      "CORE2018",
-      "CORE2020",
-      "CORE2021",
-      "CORE2023",
-      "ERA2010",
-      "ICORE2026"
-     ],
-     "score": 0.25
-    },
-    {
-     "id": "icst-cecf",
-     "name": "International Conference on Software Technology",
-     "title": "International Conference on Software Testing, Verification, and Validation",
-     "tables": [
-      "MSAR2014"
-     ],
-     "score": 0.25
     },
     {
      "id": "icstm",
@@ -41134,43 +40870,6 @@
      "score": 0.0
     },
     {
-     "id": "sea-8a9e",
-     "name": "2027 IEEE International Conference on Smart Engineering and Advanced Technologies",
-     "title": "IASTED International Conference on Software Engineering and Applications",
-     "tables": [
-      "CORE2008",
-      "CORE2013",
-      "CORE2014"
-     ],
-     "score": 0.25
-    },
-    {
-     "id": "sea-8a9e",
-     "name": "2027 IEEE International Conference on Smart Engineering and Advanced Technologies",
-     "title": "International Symposium on Experimental Algorithms",
-     "tables": [
-      "CORE2013",
-      "CORE2014",
-      "CORE2017",
-      "CORE2018",
-      "CORE2020",
-      "CORE2021",
-      "CORE2023",
-      "ERA2010",
-      "ICORE2026"
-     ],
-     "score": 0.0
-    },
-    {
-     "id": "sea-8a9e",
-     "name": "2027 IEEE International Conference on Smart Engineering and Advanced Technologies",
-     "title": "Symposium on Experimental Algorithms",
-     "tables": [
-      "Qualis2012"
-     ],
-     "score": 0.0
-    },
-    {
      "id": "seaa",
      "name": "2026 5th International Conference on Science Education and Art Appreciation",
      "title": "Euromicro Conference on Software Engineering and Advanced Applications",
@@ -41727,7 +41426,7 @@
    "items": [
     {
      "id": "sea",
-     "name": "25th Symposium on Experimental Algorithms",
+     "name": "2027 IEEE International Conference on Smart Engineering and Advanced Technologies",
      "title": "International Symposium on Experimental Algorithms",
      "tables": [
       "CORE2013",

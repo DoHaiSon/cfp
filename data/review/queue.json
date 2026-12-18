@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T12:42:52Z",
+  "generated_at": "2026-12-18T13:09:28Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -39,7 +39,7 @@
       "id": "3ab49af1e18a",
       "kind": "country_ambiguous",
       "location": "Japan & University College London, United Kingdom",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: seacah-2027\n  country:   # GB, JP\n  city: University College London",
       "refs": [
         "official:seacah-2027"
@@ -138,38 +138,6 @@
       ],
       "suggestions": [],
       "summary": "xgimpactonitandsystems-2022: country unknown for \"IT Professional Magazine\" (no country or known city in the location)"
-    },
-    {
-      "id": "d6bd8c24bca8",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Aerospace, Aerodynamics and Mechatronics Engineering",
-        "2027 the 10th International Conference on Aeronautical, Aerospace and Mechanical Engineering (AAME 2027)"
-      ],
-      "new": false,
-      "override_yaml": "- same: [conferencepartner:4385-2027, official:aame-2027]\n# or, when they are different events:\n- different: [conferencepartner:4385-2027, official:aame-2027]",
-      "refs": [
-        "conferencepartner:4385-2027",
-        "official:aame-2027"
-      ],
-      "signal": "acronym_year",
-      "summary": "AAME (conferencepartner:4385-2027) and AAME (official:aame-2027) share only the acronym_year signal"
-    },
-    {
-      "id": "d17cc97c3cbf",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Aerospace, Aerodynamics and Mechatronics Engineering",
-        "2027 the 10th International Conference on Aeronautical, Aerospace and Mechanical Engineering (AAME 2027)"
-      ],
-      "new": false,
-      "override_yaml": "- same: [conferencepartner:4385-2027, wikicfp:201225]\n# or, when they are different events:\n- different: [conferencepartner:4385-2027, wikicfp:201225]",
-      "refs": [
-        "conferencepartner:4385-2027",
-        "wikicfp:201225"
-      ],
-      "signal": "acronym_year",
-      "summary": "AAME (conferencepartner:4385-2027) and AAME (wikicfp:201225) share only the acronym_year signal"
     },
     {
       "id": "792a15c303ea",
@@ -911,7 +879,7 @@
     },
     {
       "editions": [
-        "icmlc-2027-3d17"
+        "icmlc-2027"
       ],
       "id": "a04041862add",
       "kind": "source_topic_unmapped",
@@ -3043,7 +3011,7 @@
     },
     {
       "editions": [
-        "icmlc-2027-3d17"
+        "icmlc-2027"
       ],
       "id": "c420804292fb",
       "kind": "source_topic_unmapped",
@@ -5728,7 +5696,8 @@
       "new": false,
       "override_yaml": "- edition: apacchrieyouth-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:APacCHRIE2027Youth"
+        "easychair:APacCHRIE2027Youth",
+        "official:apacchrieyouth-2027"
       ],
       "summary": "apacchrieyouth-2027: no topic for \"18th APacCHRIE Youth Conference\"",
       "unmapped": []
@@ -5851,7 +5820,8 @@
       "new": false,
       "override_yaml": "- edition: cietia-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:cietia27"
+        "easychair:cietia27",
+        "official:cietia-2027"
       ],
       "summary": "cietia-2027: no topic for \"1.ª Conferência Internacional sobre Educação, Tecnologias e Inteligência Artificial\"",
       "unmapped": []
@@ -5877,7 +5847,8 @@
       "new": false,
       "override_yaml": "- edition: ciredii-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:ciredii2027"
+        "easychair:ciredii2027",
+        "official:ciredii-2027"
       ],
       "summary": "ciredii-2027: no topic for \"Congreso Internacional de la Red de Investigación Interinstitucional\"",
       "unmapped": [
@@ -5908,7 +5879,8 @@
       "new": false,
       "override_yaml": "- edition: coinges-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:coinges2027-callforpapers"
+        "easychair:coinges2027-callforpapers",
+        "official:coinges-2027"
       ],
       "summary": "coinges-2027: no topic for \"VI Congreso Internacional de Ciencias de la Gestión, PUCP\"",
       "unmapped": []
@@ -6030,7 +6002,8 @@
       "new": false,
       "override_yaml": "- edition: dsm-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "conferencepartner:5644-2027"
+        "conferencepartner:5644-2027",
+        "official:dsm-2027"
       ],
       "summary": "dsm-2027: no topic for \"International Dependency and Structure Modelling Conference\"",
       "unmapped": []
@@ -6070,7 +6043,8 @@
       "new": false,
       "override_yaml": "- edition: eenspalermo-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:EENSPalermo-27"
+        "easychair:EENSPalermo-27",
+        "official:eenspalermo-2027"
       ],
       "summary": "eenspalermo-2027: no topic for \"8th European Congress of Modern Greek Studies\"",
       "unmapped": []
@@ -6083,7 +6057,8 @@
       "new": false,
       "override_yaml": "- edition: egc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:egc2027"
+        "easychair:egc2027",
+        "official:egc-2027"
       ],
       "summary": "egc-2027: no topic for \"Extraction et Gestion des Connaissances 2027\"",
       "unmapped": []
@@ -6096,7 +6071,8 @@
       "new": false,
       "override_yaml": "- edition: eurosoiulis-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:eurosoi2027"
+        "easychair:eurosoi2027",
+        "official:eurosoiulis-2027"
       ],
       "summary": "eurosoiulis-2027: no topic for \"13th Joint EuroSOI Workshop and International Conference on Ultimate Integration on Silicon\"",
       "unmapped": []
@@ -6109,7 +6085,8 @@
       "new": false,
       "override_yaml": "- edition: evaberlin-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:evaberlin2027"
+        "easychair:evaberlin2027",
+        "official:evaberlin-2027"
       ],
       "summary": "evaberlin-2027: no topic for \"EVA Berlin 2027\"",
       "unmapped": []
@@ -6122,7 +6099,8 @@
       "new": false,
       "override_yaml": "- edition: fheorg-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:fheorg2027"
+        "easychair:fheorg2027",
+        "official:fheorg-2027"
       ],
       "summary": "fheorg-2027: no topic for \"The 6th Annual FHE.org Conference on Fully Homomorphic Encryption\"",
       "unmapped": [
@@ -6151,7 +6129,8 @@
       "new": false,
       "override_yaml": "- edition: glowinasia-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:glowinasia15"
+        "easychair:glowinasia15",
+        "official:glowinasia-2027"
       ],
       "summary": "glowinasia-2027: no topic for \"GLOW in Asia XV\"",
       "unmapped": []
@@ -6190,7 +6169,8 @@
       "new": false,
       "override_yaml": "- edition: heureka-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:HEUREKA2027"
+        "easychair:HEUREKA2027",
+        "official:heureka-2027"
       ],
       "summary": "heureka-2027: no topic for \"HEUREKA 2027\"",
       "unmapped": []
@@ -6229,7 +6209,8 @@
       "new": false,
       "override_yaml": "- edition: ibe-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:IBE2027"
+        "easychair:IBE2027",
+        "official:ibe-2027"
       ],
       "summary": "ibe-2027: no topic for \"IBE 2027 Annual Conference\"",
       "unmapped": []
@@ -6352,7 +6333,8 @@
       "new": false,
       "override_yaml": "- edition: ietic-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:ietic2027"
+        "easychair:ietic2027",
+        "official:ietic-2027"
       ],
       "summary": "ietic-2027: no topic for \"XIII Conferência Ibérica de Inovação na Educação com TIC - Tecnologías para mejorar el aprendizaje en el ecosistema de Ciencia Abierta. Recursos Educativos\"",
       "unmapped": []
@@ -6392,7 +6374,8 @@
       "new": false,
       "override_yaml": "- edition: issw36-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:issw36"
+        "easychair:issw36",
+        "official:issw36-2027"
       ],
       "summary": "issw36-2027: no topic for \"36th International Symposium on Shock Waves\"",
       "unmapped": [
@@ -6518,7 +6501,8 @@
       "new": false,
       "override_yaml": "- edition: newcas-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "conferencepartner:4750-2027"
+        "conferencepartner:4750-2027",
+        "official:newcas-2027"
       ],
       "summary": "newcas-2027: no topic for \"IEEE International NEWCAS Conference\"",
       "unmapped": []
@@ -6544,7 +6528,8 @@
       "new": false,
       "override_yaml": "- edition: nmtc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:nmtc2027"
+        "easychair:nmtc2027",
+        "official:nmtc-2027"
       ],
       "summary": "nmtc-2027: no topic for \"«Gangur» – The flow of Time, From Methods and Models to Implementation in Services\"",
       "unmapped": []
@@ -6557,7 +6542,8 @@
       "new": false,
       "override_yaml": "- edition: noa-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:noa2027"
+        "easychair:noa2027",
+        "official:noa-2027"
       ],
       "summary": "noa-2027: no topic for \"Den 12. nasjonale forskningskonferansen om norsk som andrespråk\"",
       "unmapped": []
@@ -6570,7 +6556,8 @@
       "new": false,
       "override_yaml": "- edition: nordicdigra-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:NordicDiGRA2027"
+        "easychair:NordicDiGRA2027",
+        "official:nordicdigra-2027"
       ],
       "summary": "nordicdigra-2027: no topic for \"Nordic DiGRA 2027\"",
       "unmapped": []
@@ -6670,7 +6657,8 @@
       "new": false,
       "override_yaml": "- edition: repit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:rePiT2027"
+        "easychair:rePiT2027",
+        "official:repit-2027"
       ],
       "summary": "repit-2027: no topic for \"第13回 実践的IT教育シンポジウム rePiT 2027 in つくば\"",
       "unmapped": []
@@ -6696,7 +6684,8 @@
       "new": false,
       "override_yaml": "- edition: sa4aw-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:sa4aw2027"
+        "easychair:sa4aw2027",
+        "official:sa4aw-2027"
       ],
       "summary": "sa4aw-2027: no topic for \"Semantic Annotation for the Ancient World 2027\"",
       "unmapped": []
@@ -7033,7 +7022,8 @@
       "new": false,
       "override_yaml": "- edition: yrs-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:yrs2027"
+        "easychair:yrs2027",
+        "official:yrs-2027"
       ],
       "summary": "yrs-2027: no topic for \"The 13th Young Researchers Seminar\"",
       "unmapped": []

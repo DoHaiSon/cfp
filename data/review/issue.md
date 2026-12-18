@@ -1,6 +1,6 @@
-Updated 2026-12-18T12:42:52Z.
+Updated 2026-12-18T13:09:28Z.
 
-**617** cases the pipeline could not decide on its own, **1** new since the last run.
+**615** cases the pipeline could not decide on its own, **0** new since the last run.
 
 They are not fixed one by one. Each kind below comes from one rule in the pipeline, and improving that rule clears every case it covers on the next weekly run. The full list is in `data/review/queue.json`.
 
@@ -9,9 +9,9 @@ They are not fixed one by one. Each kind below comes from one rule in the pipeli
 | Source topic unmapped | 484 | 0 | A topic label from a source matches no topic of ours | `data/taxonomy/source_topic_map.yaml`, `pipeline/normalize/topics.py` |
 | Topics unknown | 104 | 0 | No topic could be read for the event | `pipeline/normalize/topics.py` |
 | Unparsed record | 12 | 0 | A source record has no acronym or year | `pipeline/normalize/extract.py`, the source adapter |
-| Possible duplicate | 8 | 0 | Two records may be the same event, but the signals are weak | `pipeline/normalize/dedupe.py` |
+| Possible duplicate | 6 | 0 | Two records may be the same event, but the signals are weak | `pipeline/normalize/dedupe.py` |
 | Country unknown | 5 | 0 | No country could be read from the location | `pipeline/normalize/country.py` |
-| Country ambiguous | 4 | 1 | The location fits more than one country | `pipeline/normalize/country.py` |
+| Country ambiguous | 4 | 0 | The location fits more than one country | `pipeline/normalize/country.py` |
 
 <details><summary>A few examples of each kind</summary>
 
@@ -38,10 +38,10 @@ They are not fixed one by one. Each kind below comes from one rule in the pipeli
 
 **Possible duplicate**
 
-- AAME (conferencepartner:4385-2027) and AAME (official:aame-2027) share only the acronym_year signal
-- AAME (conferencepartner:4385-2027) and AAME (wikicfp:201225) share only the acronym_year signal
 - ACR (easychair:ACR27) and ACR (official:acr-1422-2027) share only the acronym_year signal
-- …and 5 more
+- CLOUD (conferencepartner:234-2027) and CLUSTER (official:cluster-2027) share only the name signal
+- ICCE (easychair:ICCE2026) and ICCE (official:icce-vietnam-2026) share only the acronym_year signal
+- …and 3 more
 
 **Country unknown**
 
@@ -52,9 +52,9 @@ They are not fixed one by one. Each kind below comes from one rule in the pipeli
 
 **Country ambiguous**
 
-- seacah-2027: country ambiguous for "Japan & University College London, United Kingdom" (the location names more than one country) (new)
 - aiih-2027: country ambiguous for "Oxford" (Oxford exists in several countries)
 - oracle-2027: country ambiguous for "Athens" (Athens exists in several countries)
+- seacah-2027: country ambiguous for "Japan & University College London, United Kingdom" (the location names more than one country)
 - …and 1 more
 
 </details>
