@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-18T11:56:24Z",
+ "data_generated_at": "2026-12-18T12:42:52Z",
  "year": 2026,
- "editions": 4532,
+ "editions": 4544,
  "errors": 0,
  "errors_hidden_or_flagged": 19,
- "warnings": 496,
+ "warnings": 498,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
@@ -17827,7 +17827,6 @@
     "series": "icmlc",
     "acronym": "ICMLC",
     "names": [
-     "2027 19th International Conference on Machine Learning and Computing",
      "International Conference on Machine Learning and Computing"
     ],
     "joins": [
@@ -35899,7 +35898,7 @@
  },
  "merges": {
   "editions": 43,
-  "records": 64,
+  "records": 67,
   "items": [
    {
     "edition": "1stdl2internationalworkshop-2026",
@@ -36064,20 +36063,6 @@
       "ref": "wikicfp:203051",
       "acronym": "CVPath+Vision4Neuro@WACV",
       "name": "Vision for Biomedical Discovery (CVPath + Vision4Neuro) @ WACV2027",
-      "agreement": "same",
-      "score": 1.0
-     }
-    ]
-   },
-   {
-    "edition": "eaisecurecomm-2027",
-    "acronym": "EAI SecureComm",
-    "name": "23rd EAI International Conference on Security and Privacy in Communication Networks​",
-    "records": [
-     {
-      "ref": "ccfddl:securecomm27",
-      "acronym": "SecureComm",
-      "name": "International Conference on Security and Privacy in Communication Networks",
       "agreement": "same",
       "score": 1.0
      }
@@ -36437,6 +36422,41 @@
       "name": "15th International Workshop on Semantic Computing and AI for Social Networks and Organizational Knowledge - From User Information to Collective Intelligence in the Age of AI Agents",
       "agreement": "same",
       "score": 1.0
+     }
+    ]
+   },
+   {
+    "edition": "securecomm-2027",
+    "acronym": "SecureComm",
+    "name": "International Conference on Security and Privacy in Communication Networks",
+    "records": [
+     {
+      "ref": "conferencepartner:368-2027",
+      "acronym": "EAI SecureComm",
+      "name": "EAI International Conference on Security and Privacy in Communication Networks",
+      "agreement": "subset",
+      "score": 0.8
+     },
+     {
+      "ref": "easychair:securecomm2027",
+      "acronym": "EAI SecureComm",
+      "name": "23rd EAI International Conference on Security and Privacy in Communication Networks​",
+      "agreement": "subset",
+      "score": 0.8
+     },
+     {
+      "ref": "official:eaisecurecomm-2027",
+      "acronym": "EAI SecureComm",
+      "name": "23rd EAI International Conference on Security and Privacy in Communication Networks​",
+      "agreement": "subset",
+      "score": 0.8
+     },
+     {
+      "ref": "wikicfp:203810",
+      "acronym": "EAI SecureComm",
+      "name": "23rd EAI International Conference on Security and Privacy in Communication Networks",
+      "agreement": "subset",
+      "score": 0.8
      }
     ]
    },
@@ -36880,8 +36900,8 @@
   "notification_after_start": {
    "severity": "warning",
    "description": "Notification after the event started",
-   "count": 7,
-   "open": 7,
+   "count": 8,
+   "open": 8,
    "items": [
     {
      "id": "csita-2027",
@@ -36903,6 +36923,13 @@
      "track": "main",
      "type": "notification",
      "at": "2027-06-30T23:59:00-12:00"
+    },
+    {
+     "id": "iccece-2027",
+     "start": "2027-01-15",
+     "track": "main",
+     "type": "notification",
+     "at": "2027-01-31T23:59:00-12:00"
     },
     {
      "id": "icmlc-2027",
@@ -37393,8 +37420,8 @@
   "country_unresolved": {
    "severity": "warning",
    "description": "Location given but country not resolved",
-   "count": 8,
-   "open": 8,
+   "count": 9,
+   "open": 9,
    "items": [
     {
      "id": "afrilangai-2026",
@@ -37419,6 +37446,11 @@
     {
      "id": "oracle-2027",
      "location": "Athens",
+     "status": "ambiguous"
+    },
+    {
+     "id": "seacah-2027",
+     "location": "Japan & University College London, United Kingdom",
      "status": "ambiguous"
     },
     {
@@ -39904,7 +39936,7 @@
     },
     {
      "id": "icmlc",
-     "name": "2027 19th International Conference on Machine Learning and Computing",
+     "name": "International Conference on Machine Learning and Computing",
      "title": "International Conference on Machine Learning and Cybernetics",
      "tables": [
       "CORE2013",
@@ -39922,7 +39954,7 @@
     },
     {
      "id": "icmlc",
-     "name": "2027 19th International Conference on Machine Learning and Computing",
+     "name": "International Conference on Machine Learning and Computing",
      "title": "Machine Learning and Cybernetics",
      "tables": [
       "MSAR2014",

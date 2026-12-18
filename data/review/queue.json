@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T11:56:24Z",
+  "generated_at": "2026-12-18T12:42:52Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -33,6 +33,22 @@
         "US"
       ],
       "summary": "oracle-2027: country ambiguous for \"Athens\" (Athens exists in several countries)"
+    },
+    {
+      "edition_id": "seacah-2027",
+      "id": "3ab49af1e18a",
+      "kind": "country_ambiguous",
+      "location": "Japan & University College London, United Kingdom",
+      "new": true,
+      "override_yaml": "- edition: seacah-2027\n  country:   # GB, JP\n  city: University College London",
+      "refs": [
+        "official:seacah-2027"
+      ],
+      "suggestions": [
+        "GB",
+        "JP"
+      ],
+      "summary": "seacah-2027: country ambiguous for \"Japan & University College London, United Kingdom\" (the location names more than one country)"
     },
     {
       "edition_id": "wcncai4securenets-2027",
@@ -162,7 +178,7 @@
         "The Fifth International Conference on Advances in Computing Research",
         "Association for Consumer Research Conference"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [easychair:ACR27, official:acr-1422-2027]\n# or, when they are different events:\n- different: [easychair:ACR27, official:acr-1422-2027]",
       "refs": [
         "easychair:ACR27",
@@ -178,7 +194,7 @@
         "International Conference on Cloud Computing",
         "IEEE International Conference on Cluster Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [conferencepartner:234-2027, official:cluster-2027]\n# or, when they are different events:\n- different: [conferencepartner:234-2027, official:cluster-2027]",
       "refs": [
         "conferencepartner:234-2027",
@@ -6027,7 +6043,8 @@
       "new": false,
       "override_yaml": "- edition: ebs-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:EBS2027"
+        "easychair:EBS2027",
+        "official:ebs-2027"
       ],
       "summary": "ebs-2027: no topic for \"Earth Builder Summit 2027\"",
       "unmapped": []
@@ -6435,7 +6452,8 @@
       "new": false,
       "override_yaml": "- edition: meccsa-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
-        "easychair:MeCCSA-27"
+        "easychair:MeCCSA-27",
+        "official:meccsa-2027"
       ],
       "summary": "meccsa-2027: no topic for \"MeCCSA Annual Conference 2027\"",
       "unmapped": []
