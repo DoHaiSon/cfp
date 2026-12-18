@@ -2312,7 +2312,8 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
         if edition.get("homepage_searched") and not names_edition(result.get("text"), edition):
             visit["not_edition"] = True
             lines[0] += "; searched site does not name the edition, not kept"
-        elif result["milestones"] or result["when"] or result["location"] or result.get("venues"):
+        elif (result["milestones"] or result["when"] or result["location"] or result.get("venues")
+              or (edition.get("homepage_searched") and result["status"] == 200)):
             record = edition_record(edition, result, fetched_at)
         return record, visit, lines
 
