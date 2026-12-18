@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-18T02:31:59Z",
+ "data_generated_at": "2026-12-18T11:56:24Z",
  "year": 2026,
- "editions": 4508,
+ "editions": 4532,
  "errors": 0,
  "errors_hidden_or_flagged": 19,
- "warnings": 495,
+ "warnings": 496,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
@@ -35898,8 +35898,8 @@
   ]
  },
  "merges": {
-  "editions": 42,
-  "records": 63,
+  "editions": 43,
+  "records": 64,
   "items": [
    {
     "edition": "1stdl2internationalworkshop-2026",
@@ -36118,6 +36118,20 @@
     "records": [
      {
       "ref": "ieeecalendar:eucnc-2026",
+      "acronym": "EuCNC",
+      "name": "European Conference on Networks and Communications",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "edition": "eucnc-6gsummit-2027",
+    "acronym": "EuCNC & 6G Summit",
+    "name": "European Conference on Networks and Communications | 6G Summit",
+    "records": [
+     {
+      "ref": "ieeecalendar:eucnc-2027",
       "acronym": "EuCNC",
       "name": "European Conference on Networks and Communications",
       "agreement": "same",
@@ -36866,8 +36880,8 @@
   "notification_after_start": {
    "severity": "warning",
    "description": "Notification after the event started",
-   "count": 6,
-   "open": 6,
+   "count": 7,
+   "open": 7,
    "items": [
     {
      "id": "csita-2027",
@@ -36875,6 +36889,13 @@
      "track": "main",
      "type": "notification",
      "at": "2027-04-17T23:59:00-12:00"
+    },
+    {
+     "id": "hscc-2027",
+     "start": "2027-01-11",
+     "track": "main",
+     "type": "notification",
+     "at": "2027-01-28T23:59:00-12:00"
     },
     {
      "id": "iccbe-2027",

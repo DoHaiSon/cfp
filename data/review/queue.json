@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T02:31:59Z",
+  "generated_at": "2026-12-18T11:56:24Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -156,20 +156,36 @@
       "summary": "AAME (conferencepartner:4385-2027) and AAME (wikicfp:201225) share only the acronym_year signal"
     },
     {
-      "id": "9d2a0ccdbdb1",
+      "id": "792a15c303ea",
       "kind": "possible_duplicate",
       "names": [
         "The Fifth International Conference on Advances in Computing Research",
         "Association for Consumer Research Conference"
       ],
       "new": true,
-      "override_yaml": "- same: [easychair:ACR27, official:acr-2027]\n# or, when they are different events:\n- different: [easychair:ACR27, official:acr-2027]",
+      "override_yaml": "- same: [easychair:ACR27, official:acr-1422-2027]\n# or, when they are different events:\n- different: [easychair:ACR27, official:acr-1422-2027]",
       "refs": [
         "easychair:ACR27",
-        "official:acr-2027"
+        "official:acr-1422-2027"
       ],
       "signal": "acronym_year",
-      "summary": "ACR (easychair:ACR27) and ACR (official:acr-2027) share only the acronym_year signal"
+      "summary": "ACR (easychair:ACR27) and ACR (official:acr-1422-2027) share only the acronym_year signal"
+    },
+    {
+      "id": "ac70179d0f8f",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Cloud Computing",
+        "IEEE International Conference on Cluster Computing"
+      ],
+      "new": true,
+      "override_yaml": "- same: [conferencepartner:234-2027, official:cluster-2027]\n# or, when they are different events:\n- different: [conferencepartner:234-2027, official:cluster-2027]",
+      "refs": [
+        "conferencepartner:234-2027",
+        "official:cluster-2027"
+      ],
+      "signal": "name",
+      "summary": "CLOUD (conferencepartner:234-2027) and CLUSTER (official:cluster-2027) share only the name signal"
     },
     {
       "id": "eed6c17a6188",
@@ -178,7 +194,7 @@
         "The 34th International Conference on Computers in Education 2026",
         "IEEE International Conference on Communications and Electronics"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [easychair:ICCE2026, official:icce-vietnam-2026]\n# or, when they are different events:\n- different: [easychair:ICCE2026, official:icce-vietnam-2026]",
       "refs": [
         "easychair:ICCE2026",
@@ -210,7 +226,7 @@
         "Swiss Aesthetics Symposium 2027",
         "2027 IEEE Sensors Applications Symposium (SAS)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [easychair:SAS2027, edas:35706]\n# or, when they are different events:\n- different: [easychair:SAS2027, edas:35706]",
       "refs": [
         "easychair:SAS2027",
@@ -226,7 +242,7 @@
         "Swiss Aesthetics Symposium 2027",
         "2027 IEEE Sensors Applications Symposium (SAS)"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [easychair:SAS2027, official:sas-ce8c-2027]\n# or, when they are different events:\n- different: [easychair:SAS2027, official:sas-ce8c-2027]",
       "refs": [
         "easychair:SAS2027",
@@ -242,7 +258,7 @@
       "id": "6c4708af561d",
       "kind": "source_topic_unmapped",
       "label": "3d hydrological connectivity of wadis.",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"3d hydrological connectivity of wadis.\": []",
       "summary": "Source topic \"3d hydrological connectivity of wadis.\" has no mapping (1 editions)"
     },
@@ -254,7 +270,7 @@
       "id": "5af3d3ecb3b0",
       "kind": "source_topic_unmapped",
       "label": "accelerators",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"accelerators\": []",
       "summary": "Source topic \"accelerators\" has no mapping (2 editions)"
     },
@@ -265,7 +281,7 @@
       "id": "2a19a4196201",
       "kind": "source_topic_unmapped",
       "label": "accountability",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"accountability\": []",
       "summary": "Source topic \"accountability\" has no mapping (1 editions)"
     },
@@ -276,7 +292,7 @@
       "id": "e6f5a94cbef3",
       "kind": "source_topic_unmapped",
       "label": "active perception",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"active perception\": []",
       "summary": "Source topic \"active perception\" has no mapping (1 editions)"
     },
@@ -287,7 +303,7 @@
       "id": "714b38ab7e0a",
       "kind": "source_topic_unmapped",
       "label": "advanced packaging",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"advanced packaging\": []",
       "summary": "Source topic \"advanced packaging\" has no mapping (1 editions)"
     },
@@ -298,7 +314,7 @@
       "id": "280f444fffc7",
       "kind": "source_topic_unmapped",
       "label": "advanced physics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"advanced physics\": []",
       "summary": "Source topic \"advanced physics\" has no mapping (1 editions)"
     },
@@ -309,7 +325,7 @@
       "id": "863aaf594202",
       "kind": "source_topic_unmapped",
       "label": "advanced soft matter systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"advanced soft matter systems\": []",
       "summary": "Source topic \"advanced soft matter systems\" has no mapping (1 editions)"
     },
@@ -320,7 +336,7 @@
       "id": "e8b8b1ff3d1e",
       "kind": "source_topic_unmapped",
       "label": "adversarial robustness",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"adversarial robustness\": []",
       "summary": "Source topic \"adversarial robustness\" has no mapping (1 editions)"
     },
@@ -331,7 +347,7 @@
       "id": "00f987112014",
       "kind": "source_topic_unmapped",
       "label": "aerodynamics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"aerodynamics\": []",
       "summary": "Source topic \"aerodynamics\" has no mapping (1 editions)"
     },
@@ -342,7 +358,7 @@
       "id": "77c306d05aed",
       "kind": "source_topic_unmapped",
       "label": "agi",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"agi\": []",
       "summary": "Source topic \"agi\" has no mapping (1 editions)"
     },
@@ -353,7 +369,7 @@
       "id": "5e99d237f495",
       "kind": "source_topic_unmapped",
       "label": "ai4se and se4ai",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ai4se and se4ai\": []",
       "summary": "Source topic \"ai4se and se4ai\" has no mapping (1 editions)"
     },
@@ -364,7 +380,7 @@
       "id": "61b9e827b09b",
       "kind": "source_topic_unmapped",
       "label": "aivc evaluation and benchmarking",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"aivc evaluation and benchmarking\": []",
       "summary": "Source topic \"aivc evaluation and benchmarking\" has no mapping (1 editions)"
     },
@@ -375,7 +391,7 @@
       "id": "371633ddb96b",
       "kind": "source_topic_unmapped",
       "label": "aivc modeling and analysis",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"aivc modeling and analysis\": []",
       "summary": "Source topic \"aivc modeling and analysis\" has no mapping (1 editions)"
     },
@@ -386,7 +402,7 @@
       "id": "68b983068276",
       "kind": "source_topic_unmapped",
       "label": "aivc platforms and systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"aivc platforms and systems\": []",
       "summary": "Source topic \"aivc platforms and systems\" has no mapping (1 editions)"
     },
@@ -397,7 +413,7 @@
       "id": "d1d076443645",
       "kind": "source_topic_unmapped",
       "label": "algebra and its applications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"algebra and its applications\": []",
       "summary": "Source topic \"algebra and its applications\" has no mapping (1 editions)"
     },
@@ -408,7 +424,7 @@
       "id": "6c0f2ea1067d",
       "kind": "source_topic_unmapped",
       "label": "algorithmic analysis and transformations",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"algorithmic analysis and transformations\": []",
       "summary": "Source topic \"algorithmic analysis and transformations\" has no mapping (1 editions)"
     },
@@ -419,7 +435,7 @@
       "id": "a0efd8e2134f",
       "kind": "source_topic_unmapped",
       "label": "alliance",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"alliance\": []",
       "summary": "Source topic \"alliance\" has no mapping (1 editions)"
     },
@@ -430,7 +446,7 @@
       "id": "946f567e27e1",
       "kind": "source_topic_unmapped",
       "label": "alternative game controllers",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"alternative game controllers\": []",
       "summary": "Source topic \"alternative game controllers\" has no mapping (1 editions)"
     },
@@ -441,7 +457,7 @@
       "id": "5d3f5e16583e",
       "kind": "source_topic_unmapped",
       "label": "am post processing and qualification",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"am post processing and qualification\": []",
       "summary": "Source topic \"am post processing and qualification\" has no mapping (1 editions)"
     },
@@ -452,7 +468,7 @@
       "id": "fc91a865f2d6",
       "kind": "source_topic_unmapped",
       "label": "analytical and modelling applications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"analytical and modelling applications\": []",
       "summary": "Source topic \"analytical and modelling applications\" has no mapping (1 editions)"
     },
@@ -464,7 +480,7 @@
       "id": "5dab5f0c481b",
       "kind": "source_topic_unmapped",
       "label": "application domains",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"application domains\": []",
       "summary": "Source topic \"application domains\" has no mapping (2 editions)"
     },
@@ -475,7 +491,7 @@
       "id": "ad6b0a04e9b2",
       "kind": "source_topic_unmapped",
       "label": "application programming interfaces in soa",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"application programming interfaces in soa\": []",
       "summary": "Source topic \"application programming interfaces in soa\" has no mapping (1 editions)"
     },
@@ -486,7 +502,7 @@
       "id": "1580b29a4fcb",
       "kind": "source_topic_unmapped",
       "label": "applications and case studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"applications and case studies\": []",
       "summary": "Source topic \"applications and case studies\" has no mapping (1 editions)"
     },
@@ -497,7 +513,7 @@
       "id": "a11e8d6f3215",
       "kind": "source_topic_unmapped",
       "label": "applied design research",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"applied design research\": []",
       "summary": "Source topic \"applied design research\" has no mapping (1 editions)"
     },
@@ -508,7 +524,7 @@
       "id": "4806eee7c6b0",
       "kind": "source_topic_unmapped",
       "label": "applied physics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"applied physics\": []",
       "summary": "Source topic \"applied physics\" has no mapping (1 editions)"
     },
@@ -519,7 +535,7 @@
       "id": "1a5a564865f4",
       "kind": "source_topic_unmapped",
       "label": "aprendizaje personalizado y sistemas adaptativos",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"aprendizaje personalizado y sistemas adaptativos\": []",
       "summary": "Source topic \"aprendizaje personalizado y sistemas adaptativos\" has no mapping (1 editions)"
     },
@@ -530,7 +546,7 @@
       "id": "5cdb4d4742d0",
       "kind": "source_topic_unmapped",
       "label": "aquatic ecosystems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"aquatic ecosystems\": []",
       "summary": "Source topic \"aquatic ecosystems\" has no mapping (1 editions)"
     },
@@ -541,7 +557,7 @@
       "id": "9503ccce9236",
       "kind": "source_topic_unmapped",
       "label": "archaeogeophysics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"archaeogeophysics\": []",
       "summary": "Source topic \"archaeogeophysics\" has no mapping (1 editions)"
     },
@@ -552,7 +568,7 @@
       "id": "23028bdb3ce5",
       "kind": "source_topic_unmapped",
       "label": "archaeological prospection",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"archaeological prospection\": []",
       "summary": "Source topic \"archaeological prospection\" has no mapping (1 editions)"
     },
@@ -563,7 +579,7 @@
       "id": "50ee59fa17b6",
       "kind": "source_topic_unmapped",
       "label": "architectural and structural design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"architectural and structural design\": []",
       "summary": "Source topic \"architectural and structural design\" has no mapping (1 editions)"
     },
@@ -574,7 +590,7 @@
       "id": "a3294168c996",
       "kind": "source_topic_unmapped",
       "label": "arithmetic foundations",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"arithmetic foundations\": []",
       "summary": "Source topic \"arithmetic foundations\" has no mapping (1 editions)"
     },
@@ -585,7 +601,7 @@
       "id": "de2878650385",
       "kind": "source_topic_unmapped",
       "label": "artefacts",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"artefacts\": []",
       "summary": "Source topic \"artefacts\" has no mapping (1 editions)"
     },
@@ -596,7 +612,7 @@
       "id": "53edc9ebf46d",
       "kind": "source_topic_unmapped",
       "label": "artistic research",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"artistic research\": []",
       "summary": "Source topic \"artistic research\" has no mapping (1 editions)"
     },
@@ -607,7 +623,7 @@
       "id": "305aa51edd3b",
       "kind": "source_topic_unmapped",
       "label": "asset pricing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"asset pricing\": []",
       "summary": "Source topic \"asset pricing\" has no mapping (1 editions)"
     },
@@ -618,7 +634,7 @@
       "id": "351f5052ebcf",
       "kind": "source_topic_unmapped",
       "label": "assurance",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"assurance\": []",
       "summary": "Source topic \"assurance\" has no mapping (1 editions)"
     },
@@ -629,7 +645,7 @@
       "id": "6e16220d9d40",
       "kind": "source_topic_unmapped",
       "label": "autonomous",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"autonomous\": []",
       "summary": "Source topic \"autonomous\" has no mapping (1 editions)"
     },
@@ -640,7 +656,7 @@
       "id": "d7aa6a1996a7",
       "kind": "source_topic_unmapped",
       "label": "bamboo",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"bamboo\": []",
       "summary": "Source topic \"bamboo\" has no mapping (1 editions)"
     },
@@ -651,7 +667,7 @@
       "id": "66589f334520",
       "kind": "source_topic_unmapped",
       "label": "behavior change",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"behavior change\": []",
       "summary": "Source topic \"behavior change\" has no mapping (1 editions)"
     },
@@ -662,7 +678,7 @@
       "id": "3fb9a81aa9d6",
       "kind": "source_topic_unmapped",
       "label": "bioengineering",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"bioengineering\": []",
       "summary": "Source topic \"bioengineering\" has no mapping (1 editions)"
     },
@@ -674,7 +690,7 @@
       "id": "2ca94e956d5d",
       "kind": "source_topic_unmapped",
       "label": "biomaterials",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"biomaterials\": []",
       "summary": "Source topic \"biomaterials\" has no mapping (2 editions)"
     },
@@ -685,7 +701,7 @@
       "id": "5ca5dd27ebcf",
       "kind": "source_topic_unmapped",
       "label": "bioreactors and biodigestors",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"bioreactors and biodigestors\": []",
       "summary": "Source topic \"bioreactors and biodigestors\" has no mapping (1 editions)"
     },
@@ -696,7 +712,7 @@
       "id": "ad8a8b41b41e",
       "kind": "source_topic_unmapped",
       "label": "blended learning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"blended learning\": []",
       "summary": "Source topic \"blended learning\" has no mapping (1 editions)"
     },
@@ -707,7 +723,7 @@
       "id": "14df90664a32",
       "kind": "source_topic_unmapped",
       "label": "bridges",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"bridges\": []",
       "summary": "Source topic \"bridges\" has no mapping (1 editions)"
     },
@@ -718,7 +734,7 @@
       "id": "6afdab19709e",
       "kind": "source_topic_unmapped",
       "label": "buddhism",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"buddhism\": []",
       "summary": "Source topic \"buddhism\" has no mapping (1 editions)"
     },
@@ -729,7 +745,7 @@
       "id": "8a3d85b989a4",
       "kind": "source_topic_unmapped",
       "label": "bug detection",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"bug detection\": []",
       "summary": "Source topic \"bug detection\" has no mapping (1 editions)"
     },
@@ -740,7 +756,7 @@
       "id": "af32a2723666",
       "kind": "source_topic_unmapped",
       "label": "building industrialization",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"building industrialization\": []",
       "summary": "Source topic \"building industrialization\" has no mapping (1 editions)"
     },
@@ -751,7 +767,7 @@
       "id": "bbd4e38d4613",
       "kind": "source_topic_unmapped",
       "label": "cae/mks/fem/mbd/cfd",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cae/mks/fem/mbd/cfd\": []",
       "summary": "Source topic \"cae/mks/fem/mbd/cfd\" has no mapping (1 editions)"
     },
@@ -762,7 +778,7 @@
       "id": "ae75b2c54c65",
       "kind": "source_topic_unmapped",
       "label": "calibration and validation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"calibration and validation\": []",
       "summary": "Source topic \"calibration and validation\" has no mapping (1 editions)"
     },
@@ -773,7 +789,7 @@
       "id": "5e0fa369590c",
       "kind": "source_topic_unmapped",
       "label": "capital projects and public value",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"capital projects and public value\": []",
       "summary": "Source topic \"capital projects and public value\" has no mapping (1 editions)"
     },
@@ -784,7 +800,7 @@
       "id": "98dc0a76c69b",
       "kind": "source_topic_unmapped",
       "label": "carbon footprint research",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"carbon footprint research\": []",
       "summary": "Source topic \"carbon footprint research\" has no mapping (1 editions)"
     },
@@ -795,7 +811,7 @@
       "id": "ba035f51e646",
       "kind": "source_topic_unmapped",
       "label": "case studies demonstrating real‑world impact",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"case studies demonstrating real\\u2011world impact\": []",
       "summary": "Source topic \"case studies demonstrating real‑world impact\" has no mapping (1 editions)"
     },
@@ -807,7 +823,7 @@
       "id": "0fbff13c9b5b",
       "kind": "source_topic_unmapped",
       "label": "causal discovery",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"causal discovery\": []",
       "summary": "Source topic \"causal discovery\" has no mapping (2 editions)"
     },
@@ -818,7 +834,7 @@
       "id": "da903d70363c",
       "kind": "source_topic_unmapped",
       "label": "challenges and future directions",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"challenges and future directions\": []",
       "summary": "Source topic \"challenges and future directions\" has no mapping (1 editions)"
     },
@@ -829,7 +845,7 @@
       "id": "d363533df773",
       "kind": "source_topic_unmapped",
       "label": "character formation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"character formation\": []",
       "summary": "Source topic \"character formation\" has no mapping (1 editions)"
     },
@@ -840,7 +856,7 @@
       "id": "cac133938f3d",
       "kind": "source_topic_unmapped",
       "label": "chat as learning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"chat as learning\": []",
       "summary": "Source topic \"chat as learning\" has no mapping (1 editions)"
     },
@@ -851,7 +867,7 @@
       "id": "8de658ae12c0",
       "kind": "source_topic_unmapped",
       "label": "chatbots",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"chatbots\": []",
       "summary": "Source topic \"chatbots\" has no mapping (1 editions)"
     },
@@ -862,7 +878,7 @@
       "id": "7e5fe70ef4d0",
       "kind": "source_topic_unmapped",
       "label": "china’s belt and road",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"china\\u2019s belt and road\": []",
       "summary": "Source topic \"china’s belt and road\" has no mapping (1 editions)"
     },
@@ -873,7 +889,7 @@
       "id": "bc6ba1475020",
       "kind": "source_topic_unmapped",
       "label": "chinese",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"chinese\": []",
       "summary": "Source topic \"chinese\" has no mapping (1 editions)"
     },
@@ -884,7 +900,7 @@
       "id": "a04041862add",
       "kind": "source_topic_unmapped",
       "label": "clustering analysis",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"clustering analysis\": []",
       "summary": "Source topic \"clustering analysis\" has no mapping (1 editions)"
     },
@@ -895,7 +911,7 @@
       "id": "5ffd65d34076",
       "kind": "source_topic_unmapped",
       "label": "clustering",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"clustering\": []",
       "summary": "Source topic \"clustering\" has no mapping (1 editions)"
     },
@@ -906,7 +922,7 @@
       "id": "6855e88aa61b",
       "kind": "source_topic_unmapped",
       "label": "co creation with geogames",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"co creation with geogames\": []",
       "summary": "Source topic \"co creation with geogames\" has no mapping (1 editions)"
     },
@@ -917,7 +933,7 @@
       "id": "30852033d36d",
       "kind": "source_topic_unmapped",
       "label": "co design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"co design\": []",
       "summary": "Source topic \"co design\" has no mapping (1 editions)"
     },
@@ -928,7 +944,7 @@
       "id": "9276115e9932",
       "kind": "source_topic_unmapped",
       "label": "co2 storage",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"co2 storage\": []",
       "summary": "Source topic \"co2 storage\" has no mapping (1 editions)"
     },
@@ -939,7 +955,7 @@
       "id": "f6dbaa687b07",
       "kind": "source_topic_unmapped",
       "label": "cold chain and post harvest",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cold chain and post harvest\": []",
       "summary": "Source topic \"cold chain and post harvest\" has no mapping (1 editions)"
     },
@@ -950,7 +966,7 @@
       "id": "3c259546be8e",
       "kind": "source_topic_unmapped",
       "label": "collaboration cooperation competition coalitions",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"collaboration cooperation competition coalitions\": []",
       "summary": "Source topic \"collaboration cooperation competition coalitions\" has no mapping (1 editions)"
     },
@@ -961,7 +977,7 @@
       "id": "7cc3a5c27fbf",
       "kind": "source_topic_unmapped",
       "label": "collaboration",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"collaboration\": []",
       "summary": "Source topic \"collaboration\" has no mapping (1 editions)"
     },
@@ -972,7 +988,7 @@
       "id": "95202caac6df",
       "kind": "source_topic_unmapped",
       "label": "collaborative care dermatology and aesthetic",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"collaborative care dermatology and aesthetic\": []",
       "summary": "Source topic \"collaborative care dermatology and aesthetic\" has no mapping (1 editions)"
     },
@@ -983,7 +999,7 @@
       "id": "abf6b2c99be2",
       "kind": "source_topic_unmapped",
       "label": "collaborative systems and living labs",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"collaborative systems and living labs\": []",
       "summary": "Source topic \"collaborative systems and living labs\" has no mapping (1 editions)"
     },
@@ -994,7 +1010,7 @@
       "id": "1ec8eb6a8144",
       "kind": "source_topic_unmapped",
       "label": "color",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"color\": []",
       "summary": "Source topic \"color\" has no mapping (1 editions)"
     },
@@ -1005,7 +1021,7 @@
       "id": "0dcdbaa29d76",
       "kind": "source_topic_unmapped",
       "label": "combinatorial topology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"combinatorial topology\": []",
       "summary": "Source topic \"combinatorial topology\" has no mapping (1 editions)"
     },
@@ -1016,7 +1032,7 @@
       "id": "6af6ba44641b",
       "kind": "source_topic_unmapped",
       "label": "combustion science",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"combustion science\": []",
       "summary": "Source topic \"combustion science\" has no mapping (1 editions)"
     },
@@ -1027,7 +1043,7 @@
       "id": "7029943479db",
       "kind": "source_topic_unmapped",
       "label": "combustion",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"combustion\": []",
       "summary": "Source topic \"combustion\" has no mapping (1 editions)"
     },
@@ -1038,7 +1054,7 @@
       "id": "4c593367560f",
       "kind": "source_topic_unmapped",
       "label": "commerce & managmnet",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"commerce & managmnet\": []",
       "summary": "Source topic \"commerce & managmnet\" has no mapping (1 editions)"
     },
@@ -1049,7 +1065,7 @@
       "id": "bca9df414399",
       "kind": "source_topic_unmapped",
       "label": "communities",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"communities\": []",
       "summary": "Source topic \"communities\" has no mapping (1 editions)"
     },
@@ -1060,7 +1076,7 @@
       "id": "38ec8d5b3184",
       "kind": "source_topic_unmapped",
       "label": "community development",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"community development\": []",
       "summary": "Source topic \"community development\" has no mapping (1 editions)"
     },
@@ -1071,7 +1087,7 @@
       "id": "e646f05c6e9f",
       "kind": "source_topic_unmapped",
       "label": "community support",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"community support\": []",
       "summary": "Source topic \"community support\" has no mapping (1 editions)"
     },
@@ -1084,7 +1100,7 @@
       "id": "4aa2dc505f77",
       "kind": "source_topic_unmapped",
       "label": "complex systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"complex systems\": []",
       "summary": "Source topic \"complex systems\" has no mapping (3 editions)"
     },
@@ -1095,7 +1111,7 @@
       "id": "c4ec8ac9ee50",
       "kind": "source_topic_unmapped",
       "label": "complexity theory",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"complexity theory\": []",
       "summary": "Source topic \"complexity theory\" has no mapping (1 editions)"
     },
@@ -1106,7 +1122,7 @@
       "id": "2c4a8b96d27e",
       "kind": "source_topic_unmapped",
       "label": "complexity",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"complexity\": []",
       "summary": "Source topic \"complexity\" has no mapping (1 editions)"
     },
@@ -1117,7 +1133,7 @@
       "id": "4d0c44daac24",
       "kind": "source_topic_unmapped",
       "label": "comprehensive world building",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"comprehensive world building\": []",
       "summary": "Source topic \"comprehensive world building\" has no mapping (1 editions)"
     },
@@ -1139,7 +1155,7 @@
       "id": "6763c40fbaf2",
       "kind": "source_topic_unmapped",
       "label": "compuational methods",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"compuational methods\": []",
       "summary": "Source topic \"compuational methods\" has no mapping (1 editions)"
     },
@@ -1150,7 +1166,7 @@
       "id": "f4b1826894b2",
       "kind": "source_topic_unmapped",
       "label": "computación",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"computaci\\u00f3n\": []",
       "summary": "Source topic \"computación\" has no mapping (1 editions)"
     },
@@ -1161,7 +1177,7 @@
       "id": "e2eaf7673efc",
       "kind": "source_topic_unmapped",
       "label": "comunidad y entornos saludables",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"comunidad y entornos saludables\": []",
       "summary": "Source topic \"comunidad y entornos saludables\" has no mapping (1 editions)"
     },
@@ -1172,7 +1188,7 @@
       "id": "f463a587d6bc",
       "kind": "source_topic_unmapped",
       "label": "conceptual modeling",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"conceptual modeling\": []",
       "summary": "Source topic \"conceptual modeling\" has no mapping (1 editions)"
     },
@@ -1184,7 +1200,7 @@
       "id": "08800f51392e",
       "kind": "source_topic_unmapped",
       "label": "condition monitoring & diagnostics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"condition monitoring & diagnostics\": []",
       "summary": "Source topic \"condition monitoring & diagnostics\" has no mapping (2 editions)"
     },
@@ -1195,7 +1211,7 @@
       "id": "7be67a56fbb1",
       "kind": "source_topic_unmapped",
       "label": "connectivity",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"connectivity\": []",
       "summary": "Source topic \"connectivity\" has no mapping (1 editions)"
     },
@@ -1206,7 +1222,7 @@
       "id": "7cefd525159f",
       "kind": "source_topic_unmapped",
       "label": "consumer world models",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"consumer world models\": []",
       "summary": "Source topic \"consumer world models\" has no mapping (1 editions)"
     },
@@ -1217,7 +1233,7 @@
       "id": "fc0fa338c135",
       "kind": "source_topic_unmapped",
       "label": "consumer",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"consumer\": []",
       "summary": "Source topic \"consumer\" has no mapping (1 editions)"
     },
@@ -1228,7 +1244,7 @@
       "id": "1201163850aa",
       "kind": "source_topic_unmapped",
       "label": "content creation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"content creation\": []",
       "summary": "Source topic \"content creation\" has no mapping (1 editions)"
     },
@@ -1239,7 +1255,7 @@
       "id": "60cc9244e579",
       "kind": "source_topic_unmapped",
       "label": "content generation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"content generation\": []",
       "summary": "Source topic \"content generation\" has no mapping (1 editions)"
     },
@@ -1250,7 +1266,7 @@
       "id": "5538df8d5075",
       "kind": "source_topic_unmapped",
       "label": "continuous integration",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"continuous integration\": []",
       "summary": "Source topic \"continuous integration\" has no mapping (1 editions)"
     },
@@ -1261,7 +1277,7 @@
       "id": "a5ab62e65985",
       "kind": "source_topic_unmapped",
       "label": "creativity and sustainable design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"creativity and sustainable design\": []",
       "summary": "Source topic \"creativity and sustainable design\" has no mapping (1 editions)"
     },
@@ -1272,7 +1288,7 @@
       "id": "a46480528a6c",
       "kind": "source_topic_unmapped",
       "label": "critical perspectives",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"critical perspectives\": []",
       "summary": "Source topic \"critical perspectives\" has no mapping (1 editions)"
     },
@@ -1283,7 +1299,7 @@
       "id": "2b4e61512412",
       "kind": "source_topic_unmapped",
       "label": "cryptoassets",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"cryptoassets\": []",
       "summary": "Source topic \"cryptoassets\" has no mapping (1 editions)"
     },
@@ -1295,7 +1311,7 @@
       "id": "93dcbf77c1d5",
       "kind": "source_topic_unmapped",
       "label": "curriculum design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"curriculum design\": []",
       "summary": "Source topic \"curriculum design\" has no mapping (2 editions)"
     },
@@ -1317,7 +1333,7 @@
       "id": "e2fc8d1bd817",
       "kind": "source_topic_unmapped",
       "label": "dariah.se",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"dariah.se\": []",
       "summary": "Source topic \"dariah.se\" has no mapping (1 editions)"
     },
@@ -1328,7 +1344,7 @@
       "id": "fad242e5d756",
       "kind": "source_topic_unmapped",
       "label": "datasets",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"datasets\": []",
       "summary": "Source topic \"datasets\" has no mapping (1 editions)"
     },
@@ -1339,7 +1355,7 @@
       "id": "fb4468ec990a",
       "kind": "source_topic_unmapped",
       "label": "dc microgrids",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"dc microgrids\": []",
       "summary": "Source topic \"dc microgrids\" has no mapping (1 editions)"
     },
@@ -1350,7 +1366,7 @@
       "id": "18881b22ea33",
       "kind": "source_topic_unmapped",
       "label": "deception",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"deception\": []",
       "summary": "Source topic \"deception\" has no mapping (1 editions)"
     },
@@ -1361,7 +1377,7 @@
       "id": "eb6a042ea4d5",
       "kind": "source_topic_unmapped",
       "label": "deepfakes",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"deepfakes\": []",
       "summary": "Source topic \"deepfakes\" has no mapping (1 editions)"
     },
@@ -1372,7 +1388,7 @@
       "id": "4fc4bbca1ca7",
       "kind": "source_topic_unmapped",
       "label": "deleuze and guattari",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"deleuze and guattari\": []",
       "summary": "Source topic \"deleuze and guattari\" has no mapping (1 editions)"
     },
@@ -1383,7 +1399,7 @@
       "id": "f63caa97ffbc",
       "kind": "source_topic_unmapped",
       "label": "delivering impact in disruption",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"delivering impact in disruption\": []",
       "summary": "Source topic \"delivering impact in disruption\" has no mapping (1 editions)"
     },
@@ -1394,7 +1410,7 @@
       "id": "61e1f33bdcae",
       "kind": "source_topic_unmapped",
       "label": "dermatology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"dermatology\": []",
       "summary": "Source topic \"dermatology\" has no mapping (1 editions)"
     },
@@ -1405,7 +1421,7 @@
       "id": "310f13bf6337",
       "kind": "source_topic_unmapped",
       "label": "description logics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"description logics\": []",
       "summary": "Source topic \"description logics\" has no mapping (1 editions)"
     },
@@ -1416,7 +1432,7 @@
       "id": "c589decb07e7",
       "kind": "source_topic_unmapped",
       "label": "design connections",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"design connections\": []",
       "summary": "Source topic \"design connections\" has no mapping (1 editions)"
     },
@@ -1427,7 +1443,7 @@
       "id": "81d60aa8b9ae",
       "kind": "source_topic_unmapped",
       "label": "design frictions",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"design frictions\": []",
       "summary": "Source topic \"design frictions\" has no mapping (1 editions)"
     },
@@ -1438,7 +1454,7 @@
       "id": "d619cec8f16d",
       "kind": "source_topic_unmapped",
       "label": "design potentials",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"design potentials\": []",
       "summary": "Source topic \"design potentials\" has no mapping (1 editions)"
     },
@@ -1449,7 +1465,7 @@
       "id": "d7b3dac8fc8e",
       "kind": "source_topic_unmapped",
       "label": "design research",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"design research\": []",
       "summary": "Source topic \"design research\" has no mapping (1 editions)"
     },
@@ -1460,7 +1476,7 @@
       "id": "b0414d5cdf64",
       "kind": "source_topic_unmapped",
       "label": "designed responsive and functional interface",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"designed responsive and functional interface\": []",
       "summary": "Source topic \"designed responsive and functional interface\" has no mapping (1 editions)"
     },
@@ -1471,7 +1487,7 @@
       "id": "b31fdcda7ab6",
       "kind": "source_topic_unmapped",
       "label": "designing effective learning spaces",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"designing effective learning spaces\": []",
       "summary": "Source topic \"designing effective learning spaces\" has no mapping (1 editions)"
     },
@@ -1482,7 +1498,7 @@
       "id": "19cbccf7e35c",
       "kind": "source_topic_unmapped",
       "label": "desing driven research",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"desing driven research\": []",
       "summary": "Source topic \"desing driven research\" has no mapping (1 editions)"
     },
@@ -1493,7 +1509,7 @@
       "id": "fb6a6eef93d4",
       "kind": "source_topic_unmapped",
       "label": "diagosis",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"diagosis\": []",
       "summary": "Source topic \"diagosis\" has no mapping (1 editions)"
     },
@@ -1504,7 +1520,7 @@
       "id": "c6017983c559",
       "kind": "source_topic_unmapped",
       "label": "dialogue",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"dialogue\": []",
       "summary": "Source topic \"dialogue\" has no mapping (1 editions)"
     },
@@ -1515,7 +1531,7 @@
       "id": "ac9ffc994f1d",
       "kind": "source_topic_unmapped",
       "label": "differential analysis",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"differential analysis\": []",
       "summary": "Source topic \"differential analysis\" has no mapping (1 editions)"
     },
@@ -1526,7 +1542,7 @@
       "id": "c454332dd306",
       "kind": "source_topic_unmapped",
       "label": "differential equation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"differential equation\": []",
       "summary": "Source topic \"differential equation\" has no mapping (1 editions)"
     },
@@ -1537,7 +1553,7 @@
       "id": "e56c9865bb1a",
       "kind": "source_topic_unmapped",
       "label": "digitalization",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"digitalization\": []",
       "summary": "Source topic \"digitalization\" has no mapping (1 editions)"
     },
@@ -1548,7 +1564,7 @@
       "id": "b8a160c0dd2f",
       "kind": "source_topic_unmapped",
       "label": "diplomacy",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"diplomacy\": []",
       "summary": "Source topic \"diplomacy\" has no mapping (1 editions)"
     },
@@ -1559,7 +1575,7 @@
       "id": "8829e1b16d7f",
       "kind": "source_topic_unmapped",
       "label": "disaster",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"disaster\": []",
       "summary": "Source topic \"disaster\" has no mapping (1 editions)"
     },
@@ -1570,7 +1586,7 @@
       "id": "a5547f5bf503",
       "kind": "source_topic_unmapped",
       "label": "discrete geometry",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"discrete geometry\": []",
       "summary": "Source topic \"discrete geometry\" has no mapping (1 editions)"
     },
@@ -1581,7 +1597,7 @@
       "id": "58de54785348",
       "kind": "source_topic_unmapped",
       "label": "discrete math",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"discrete math\": []",
       "summary": "Source topic \"discrete math\" has no mapping (1 editions)"
     },
@@ -1592,7 +1608,7 @@
       "id": "cdbd5bdba2af",
       "kind": "source_topic_unmapped",
       "label": "disinformation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"disinformation\": []",
       "summary": "Source topic \"disinformation\" has no mapping (1 editions)"
     },
@@ -1604,7 +1620,7 @@
       "id": "a415fc26e20f",
       "kind": "source_topic_unmapped",
       "label": "distribution",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"distribution\": []",
       "summary": "Source topic \"distribution\" has no mapping (2 editions)"
     },
@@ -1615,7 +1631,7 @@
       "id": "b7d3ef1aeed4",
       "kind": "source_topic_unmapped",
       "label": "dna and rna",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"dna and rna\": []",
       "summary": "Source topic \"dna and rna\" has no mapping (1 editions)"
     },
@@ -1626,7 +1642,7 @@
       "id": "c2085057b148",
       "kind": "source_topic_unmapped",
       "label": "ecolinguistics and elt",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ecolinguistics and elt\": []",
       "summary": "Source topic \"ecolinguistics and elt\" has no mapping (1 editions)"
     },
@@ -1637,7 +1653,7 @@
       "id": "c2ba5610de40",
       "kind": "source_topic_unmapped",
       "label": "eddy current testing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"eddy current testing\": []",
       "summary": "Source topic \"eddy current testing\" has no mapping (1 editions)"
     },
@@ -1648,7 +1664,7 @@
       "id": "0c3f85c503eb",
       "kind": "source_topic_unmapped",
       "label": "edtech",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"edtech\": []",
       "summary": "Source topic \"edtech\" has no mapping (1 editions)"
     },
@@ -1659,7 +1675,7 @@
       "id": "345339d5eec4",
       "kind": "source_topic_unmapped",
       "label": "educator development",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"educator development\": []",
       "summary": "Source topic \"educator development\" has no mapping (1 editions)"
     },
@@ -1670,7 +1686,7 @@
       "id": "b0596751bfad",
       "kind": "source_topic_unmapped",
       "label": "efficiency of production systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"efficiency of production systems\": []",
       "summary": "Source topic \"efficiency of production systems\" has no mapping (1 editions)"
     },
@@ -1681,7 +1697,7 @@
       "id": "48c351f21231",
       "kind": "source_topic_unmapped",
       "label": "eléctrica / electrónica",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"el\\u00e9ctrica / electr\\u00f3nica\": []",
       "summary": "Source topic \"eléctrica / electrónica\" has no mapping (1 editions)"
     },
@@ -1692,7 +1708,7 @@
       "id": "ea3e7a581b87",
       "kind": "source_topic_unmapped",
       "label": "embodied interaction in xr",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"embodied interaction in xr\": []",
       "summary": "Source topic \"embodied interaction in xr\" has no mapping (1 editions)"
     },
@@ -1703,7 +1719,7 @@
       "id": "aa46e54266da",
       "kind": "source_topic_unmapped",
       "label": "emotion and creativity",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"emotion and creativity\": []",
       "summary": "Source topic \"emotion and creativity\" has no mapping (1 editions)"
     },
@@ -1714,7 +1730,7 @@
       "id": "c1ca6c1539d8",
       "kind": "source_topic_unmapped",
       "label": "engagement in learning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"engagement in learning\": []",
       "summary": "Source topic \"engagement in learning\" has no mapping (1 editions)"
     },
@@ -1725,7 +1741,7 @@
       "id": "3870285f7396",
       "kind": "source_topic_unmapped",
       "label": "engagement in the academic community",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"engagement in the academic community\": []",
       "summary": "Source topic \"engagement in the academic community\" has no mapping (1 editions)"
     },
@@ -1736,7 +1752,7 @@
       "id": "029d999e3934",
       "kind": "source_topic_unmapped",
       "label": "epistemic game theory",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"epistemic game theory\": []",
       "summary": "Source topic \"epistemic game theory\" has no mapping (1 editions)"
     },
@@ -1747,7 +1763,7 @@
       "id": "09e13d01be39",
       "kind": "source_topic_unmapped",
       "label": "ergonomics & human factors",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ergonomics & human factors\": []",
       "summary": "Source topic \"ergonomics & human factors\" has no mapping (1 editions)"
     },
@@ -1758,7 +1774,7 @@
       "id": "f036dc72be1a",
       "kind": "source_topic_unmapped",
       "label": "ethical dimensions of representation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ethical dimensions of representation\": []",
       "summary": "Source topic \"ethical dimensions of representation\" has no mapping (1 editions)"
     },
@@ -1769,7 +1785,7 @@
       "id": "eb6d48fecd4a",
       "kind": "source_topic_unmapped",
       "label": "events",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"events\": []",
       "summary": "Source topic \"events\" has no mapping (1 editions)"
     },
@@ -1780,7 +1796,7 @@
       "id": "8b89fd5691eb",
       "kind": "source_topic_unmapped",
       "label": "executive professionals",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"executive professionals\": []",
       "summary": "Source topic \"executive professionals\" has no mapping (1 editions)"
     },
@@ -1791,7 +1807,7 @@
       "id": "99af8de7b439",
       "kind": "source_topic_unmapped",
       "label": "experimental aerodynamics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"experimental aerodynamics\": []",
       "summary": "Source topic \"experimental aerodynamics\" has no mapping (1 editions)"
     },
@@ -1802,7 +1818,7 @@
       "id": "bf52806add46",
       "kind": "source_topic_unmapped",
       "label": "explainability",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"explainability\": []",
       "summary": "Source topic \"explainability\" has no mapping (1 editions)"
     },
@@ -1813,7 +1829,7 @@
       "id": "7176551ddc8e",
       "kind": "source_topic_unmapped",
       "label": "exploitation and mitigation techniques",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"exploitation and mitigation techniques\": []",
       "summary": "Source topic \"exploitation and mitigation techniques\" has no mapping (1 editions)"
     },
@@ -1824,7 +1840,7 @@
       "id": "40333fdec5d4",
       "kind": "source_topic_unmapped",
       "label": "extended reality (xr)",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"extended reality (xr)\": []",
       "summary": "Source topic \"extended reality (xr)\" has no mapping (1 editions)"
     },
@@ -1837,7 +1853,7 @@
       "id": "ac520eb136ad",
       "kind": "source_topic_unmapped",
       "label": "extended reality",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"extended reality\": []",
       "summary": "Source topic \"extended reality\" has no mapping (3 editions)"
     },
@@ -1848,7 +1864,7 @@
       "id": "112111bcf882",
       "kind": "source_topic_unmapped",
       "label": "extreme in hydraulics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"extreme in hydraulics\": []",
       "summary": "Source topic \"extreme in hydraulics\" has no mapping (1 editions)"
     },
@@ -1859,7 +1875,7 @@
       "id": "1c8fcd20bcfa",
       "kind": "source_topic_unmapped",
       "label": "fablab",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"fablab\": []",
       "summary": "Source topic \"fablab\" has no mapping (1 editions)"
     },
@@ -1870,7 +1886,7 @@
       "id": "f5f492d8bf12",
       "kind": "source_topic_unmapped",
       "label": "fashion",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"fashion\": []",
       "summary": "Source topic \"fashion\" has no mapping (1 editions)"
     },
@@ -1881,7 +1897,7 @@
       "id": "f628971f89a4",
       "kind": "source_topic_unmapped",
       "label": "fire safety",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"fire safety\": []",
       "summary": "Source topic \"fire safety\" has no mapping (1 editions)"
     },
@@ -1892,7 +1908,7 @@
       "id": "5adb56212fae",
       "kind": "source_topic_unmapped",
       "label": "fish conservation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"fish conservation\": []",
       "summary": "Source topic \"fish conservation\" has no mapping (1 editions)"
     },
@@ -1903,7 +1919,7 @@
       "id": "84b6ee06d3dc",
       "kind": "source_topic_unmapped",
       "label": "flight dynamics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"flight dynamics\": []",
       "summary": "Source topic \"flight dynamics\" has no mapping (1 editions)"
     },
@@ -1914,7 +1930,7 @@
       "id": "155a370186cb",
       "kind": "source_topic_unmapped",
       "label": "fluid dynamics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"fluid dynamics\": []",
       "summary": "Source topic \"fluid dynamics\" has no mapping (1 editions)"
     },
@@ -1925,7 +1941,7 @@
       "id": "82da024e1715",
       "kind": "source_topic_unmapped",
       "label": "forecasting",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"forecasting\": []",
       "summary": "Source topic \"forecasting\" has no mapping (1 editions)"
     },
@@ -1936,7 +1952,7 @@
       "id": "7e837ad45f43",
       "kind": "source_topic_unmapped",
       "label": "foreign policy",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"foreign policy\": []",
       "summary": "Source topic \"foreign policy\" has no mapping (1 editions)"
     },
@@ -1947,7 +1963,7 @@
       "id": "b31d9eba024c",
       "kind": "source_topic_unmapped",
       "label": "formación y competencias en sp",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"formaci\\u00f3n y competencias en sp\": []",
       "summary": "Source topic \"formación y competencias en sp\" has no mapping (1 editions)"
     },
@@ -1958,7 +1974,7 @@
       "id": "127ecb2f876e",
       "kind": "source_topic_unmapped",
       "label": "formal systems tools and applications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"formal systems tools and applications\": []",
       "summary": "Source topic \"formal systems tools and applications\" has no mapping (1 editions)"
     },
@@ -1969,7 +1985,7 @@
       "id": "36d2ab9e1c70",
       "kind": "source_topic_unmapped",
       "label": "frp composites",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"frp composites\": []",
       "summary": "Source topic \"frp composites\" has no mapping (1 editions)"
     },
@@ -1980,7 +1996,7 @@
       "id": "fa0e08631dd4",
       "kind": "source_topic_unmapped",
       "label": "full paper",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"full paper\": []",
       "summary": "Source topic \"full paper\" has no mapping (1 editions)"
     },
@@ -1992,7 +2008,7 @@
       "id": "32ecc1d63c6d",
       "kind": "source_topic_unmapped",
       "label": "fully homomorphic encryption",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"fully homomorphic encryption\": []",
       "summary": "Source topic \"fully homomorphic encryption\" has no mapping (2 editions)"
     },
@@ -2003,7 +2019,7 @@
       "id": "8967ffbb5728",
       "kind": "source_topic_unmapped",
       "label": "fundamental theories for se",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"fundamental theories for se\": []",
       "summary": "Source topic \"fundamental theories for se\" has no mapping (1 editions)"
     },
@@ -2014,7 +2030,7 @@
       "id": "4b2ac0841ad4",
       "kind": "source_topic_unmapped",
       "label": "fundamental theories",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"fundamental theories\": []",
       "summary": "Source topic \"fundamental theories\" has no mapping (1 editions)"
     },
@@ -2025,7 +2041,7 @@
       "id": "7e029c111741",
       "kind": "source_topic_unmapped",
       "label": "future aviation systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"future aviation systems\": []",
       "summary": "Source topic \"future aviation systems\" has no mapping (1 editions)"
     },
@@ -2036,7 +2052,7 @@
       "id": "05a4024698a3",
       "kind": "source_topic_unmapped",
       "label": "future fluencies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"future fluencies\": []",
       "summary": "Source topic \"future fluencies\" has no mapping (1 editions)"
     },
@@ -2047,7 +2063,7 @@
       "id": "301df3055a5e",
       "kind": "source_topic_unmapped",
       "label": "future of collective life",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"future of collective life\": []",
       "summary": "Source topic \"future of collective life\" has no mapping (1 editions)"
     },
@@ -2058,7 +2074,7 @@
       "id": "a384646d1b3c",
       "kind": "source_topic_unmapped",
       "label": "futures",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"futures\": []",
       "summary": "Source topic \"futures\" has no mapping (1 editions)"
     },
@@ -2069,7 +2085,7 @@
       "id": "b97a122896fb",
       "kind": "source_topic_unmapped",
       "label": "game design & development",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"game design & development\": []",
       "summary": "Source topic \"game design & development\" has no mapping (1 editions)"
     },
@@ -2081,7 +2097,7 @@
       "id": "e810984d7b25",
       "kind": "source_topic_unmapped",
       "label": "game design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"game design\": []",
       "summary": "Source topic \"game design\" has no mapping (2 editions)"
     },
@@ -2092,7 +2108,7 @@
       "id": "06fc09fb93ab",
       "kind": "source_topic_unmapped",
       "label": "gamificación simulación y entornos inmersivos",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"gamificaci\\u00f3n simulaci\\u00f3n y entornos inmersivos\": []",
       "summary": "Source topic \"gamificación simulación y entornos inmersivos\" has no mapping (1 editions)"
     },
@@ -2104,7 +2120,7 @@
       "id": "4d4d6591ef1d",
       "kind": "source_topic_unmapped",
       "label": "gamification",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"gamification\": []",
       "summary": "Source topic \"gamification\" has no mapping (2 editions)"
     },
@@ -2115,7 +2131,7 @@
       "id": "b2efee39bd97",
       "kind": "source_topic_unmapped",
       "label": "gender diversity and intersectionality",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"gender diversity and intersectionality\": []",
       "summary": "Source topic \"gender diversity and intersectionality\" has no mapping (1 editions)"
     },
@@ -2127,7 +2143,7 @@
       "id": "3b90eab43d80",
       "kind": "source_topic_unmapped",
       "label": "generation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"generation\": []",
       "summary": "Source topic \"generation\" has no mapping (2 editions)"
     },
@@ -2138,7 +2154,7 @@
       "id": "2c6f4a41b59b",
       "kind": "source_topic_unmapped",
       "label": "genetic algorithm",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"genetic algorithm\": []",
       "summary": "Source topic \"genetic algorithm\" has no mapping (1 editions)"
     },
@@ -2149,7 +2165,7 @@
       "id": "8616bba870ad",
       "kind": "source_topic_unmapped",
       "label": "geogames across application areas",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"geogames across application areas\": []",
       "summary": "Source topic \"geogames across application areas\" has no mapping (1 editions)"
     },
@@ -2160,7 +2176,7 @@
       "id": "ba35167ac148",
       "kind": "source_topic_unmapped",
       "label": "geopolitical risk and corporate strategy",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"geopolitical risk and corporate strategy\": []",
       "summary": "Source topic \"geopolitical risk and corporate strategy\" has no mapping (1 editions)"
     },
@@ -2171,7 +2187,7 @@
       "id": "28f19c3b24bd",
       "kind": "source_topic_unmapped",
       "label": "global citizenship",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"global citizenship\": []",
       "summary": "Source topic \"global citizenship\" has no mapping (1 editions)"
     },
@@ -2182,7 +2198,7 @@
       "id": "8fd3e4fe3b4a",
       "kind": "source_topic_unmapped",
       "label": "global macroeconomic uncertainty",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"global macroeconomic uncertainty\": []",
       "summary": "Source topic \"global macroeconomic uncertainty\" has no mapping (1 editions)"
     },
@@ -2193,7 +2209,7 @@
       "id": "1bc759e67a15",
       "kind": "source_topic_unmapped",
       "label": "graduate skills",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"graduate skills\": []",
       "summary": "Source topic \"graduate skills\" has no mapping (1 editions)"
     },
@@ -2204,7 +2220,7 @@
       "id": "a05b6c343848",
       "kind": "source_topic_unmapped",
       "label": "graphical models",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"graphical models\": []",
       "summary": "Source topic \"graphical models\" has no mapping (1 editions)"
     },
@@ -2215,7 +2231,7 @@
       "id": "f7bbec314ecc",
       "kind": "source_topic_unmapped",
       "label": "green deposits",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"green deposits\": []",
       "summary": "Source topic \"green deposits\" has no mapping (1 editions)"
     },
@@ -2226,7 +2242,7 @@
       "id": "5f9094739306",
       "kind": "source_topic_unmapped",
       "label": "groundwater",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"groundwater\": []",
       "summary": "Source topic \"groundwater\" has no mapping (1 editions)"
     },
@@ -2237,7 +2253,7 @@
       "id": "adb4f080be34",
       "kind": "source_topic_unmapped",
       "label": "gsi",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"gsi\": []",
       "summary": "Source topic \"gsi\" has no mapping (1 editions)"
     },
@@ -2248,7 +2264,7 @@
       "id": "718c4bfdcf2a",
       "kind": "source_topic_unmapped",
       "label": "heat transfer and thermodynamics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"heat transfer and thermodynamics\": []",
       "summary": "Source topic \"heat transfer and thermodynamics\" has no mapping (1 editions)"
     },
@@ -2259,7 +2275,7 @@
       "id": "fbabe5312cf3",
       "kind": "source_topic_unmapped",
       "label": "high speed flows",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"high speed flows\": []",
       "summary": "Source topic \"high speed flows\" has no mapping (1 editions)"
     },
@@ -2270,7 +2286,7 @@
       "id": "bf028fec4a80",
       "kind": "source_topic_unmapped",
       "label": "high tech",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"high tech\": []",
       "summary": "Source topic \"high tech\" has no mapping (1 editions)"
     },
@@ -2281,7 +2297,7 @@
       "id": "af256b944e78",
       "kind": "source_topic_unmapped",
       "label": "high voltage & insulation systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"high voltage & insulation systems\": []",
       "summary": "Source topic \"high voltage & insulation systems\" has no mapping (1 editions)"
     },
@@ -2293,7 +2309,7 @@
       "id": "f0d965efe554",
       "kind": "source_topic_unmapped",
       "label": "high voltage",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"high voltage\": []",
       "summary": "Source topic \"high voltage\" has no mapping (2 editions)"
     },
@@ -2304,7 +2320,7 @@
       "id": "852f3e45217f",
       "kind": "source_topic_unmapped",
       "label": "hospitality and tourism",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"hospitality and tourism\": []",
       "summary": "Source topic \"hospitality and tourism\" has no mapping (1 editions)"
     },
@@ -2317,7 +2333,7 @@
       "id": "a5c3a3d846bf",
       "kind": "source_topic_unmapped",
       "label": "hospitality",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"hospitality\": []",
       "summary": "Source topic \"hospitality\" has no mapping (3 editions)"
     },
@@ -2328,7 +2344,7 @@
       "id": "5f2ced5b8c08",
       "kind": "source_topic_unmapped",
       "label": "hotels",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"hotels\": []",
       "summary": "Source topic \"hotels\" has no mapping (1 editions)"
     },
@@ -2339,7 +2355,7 @@
       "id": "0e63feaf25f3",
       "kind": "source_topic_unmapped",
       "label": "human & societal aspects",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"human & societal aspects\": []",
       "summary": "Source topic \"human & societal aspects\" has no mapping (1 editions)"
     },
@@ -2350,7 +2366,7 @@
       "id": "f18093e882af",
       "kind": "source_topic_unmapped",
       "label": "human centered evaluation metrics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"human centered evaluation metrics\": []",
       "summary": "Source topic \"human centered evaluation metrics\" has no mapping (1 editions)"
     },
@@ -2361,7 +2377,7 @@
       "id": "e5c54748a12b",
       "kind": "source_topic_unmapped",
       "label": "human centered solutions",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"human centered solutions\": []",
       "summary": "Source topic \"human centered solutions\" has no mapping (1 editions)"
     },
@@ -2372,7 +2388,7 @@
       "id": "16dc8000dc4c",
       "kind": "source_topic_unmapped",
       "label": "human centricity",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"human centricity\": []",
       "summary": "Source topic \"human centricity\" has no mapping (1 editions)"
     },
@@ -2383,7 +2399,7 @@
       "id": "26f5c1d446de",
       "kind": "source_topic_unmapped",
       "label": "human development and equitable transitions",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"human development and equitable transitions\": []",
       "summary": "Source topic \"human development and equitable transitions\" has no mapping (1 editions)"
     },
@@ -2394,7 +2410,7 @@
       "id": "6154393d5a41",
       "kind": "source_topic_unmapped",
       "label": "human in the loop",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"human in the loop\": []",
       "summary": "Source topic \"human in the loop\" has no mapping (1 editions)"
     },
@@ -2405,7 +2421,7 @@
       "id": "2fc35b2ab760",
       "kind": "source_topic_unmapped",
       "label": "human oversight",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"human oversight\": []",
       "summary": "Source topic \"human oversight\" has no mapping (1 editions)"
     },
@@ -2416,7 +2432,7 @@
       "id": "bf55d1d8c282",
       "kind": "source_topic_unmapped",
       "label": "human spaceflight",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"human spaceflight\": []",
       "summary": "Source topic \"human spaceflight\" has no mapping (1 editions)"
     },
@@ -2427,7 +2443,7 @@
       "id": "4f8cdf848302",
       "kind": "source_topic_unmapped",
       "label": "humans and interfaces",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"humans and interfaces\": []",
       "summary": "Source topic \"humans and interfaces\" has no mapping (1 editions)"
     },
@@ -2438,7 +2454,7 @@
       "id": "faa7062e216c",
       "kind": "source_topic_unmapped",
       "label": "huminfra",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"huminfra\": []",
       "summary": "Source topic \"huminfra\" has no mapping (1 editions)"
     },
@@ -2449,7 +2465,7 @@
       "id": "df23e4630be8",
       "kind": "source_topic_unmapped",
       "label": "hybrid modeling",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"hybrid modeling\": []",
       "summary": "Source topic \"hybrid modeling\" has no mapping (1 editions)"
     },
@@ -2460,7 +2476,7 @@
       "id": "126d0308ff60",
       "kind": "source_topic_unmapped",
       "label": "hybrid models",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"hybrid models\": []",
       "summary": "Source topic \"hybrid models\" has no mapping (1 editions)"
     },
@@ -2471,7 +2487,7 @@
       "id": "b275207b2f03",
       "kind": "source_topic_unmapped",
       "label": "hybrid systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"hybrid systems\": []",
       "summary": "Source topic \"hybrid systems\" has no mapping (1 editions)"
     },
@@ -2482,7 +2498,7 @@
       "id": "67ed16079d04",
       "kind": "source_topic_unmapped",
       "label": "hybrid/all electric aircraft",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"hybrid/all electric aircraft\": []",
       "summary": "Source topic \"hybrid/all electric aircraft\" has no mapping (1 editions)"
     },
@@ -2493,7 +2509,7 @@
       "id": "5680b30b1e66",
       "kind": "source_topic_unmapped",
       "label": "hydraulics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"hydraulics\": []",
       "summary": "Source topic \"hydraulics\" has no mapping (1 editions)"
     },
@@ -2505,7 +2521,7 @@
       "id": "ed661b44c3b2",
       "kind": "source_topic_unmapped",
       "label": "hydrogen",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"hydrogen\": []",
       "summary": "Source topic \"hydrogen\" has no mapping (2 editions)"
     },
@@ -2516,7 +2532,7 @@
       "id": "5c278195c02e",
       "kind": "source_topic_unmapped",
       "label": "i/o and storage systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"i/o and storage systems\": []",
       "summary": "Source topic \"i/o and storage systems\" has no mapping (1 editions)"
     },
@@ -2527,7 +2543,7 @@
       "id": "6a613e71e5d7",
       "kind": "source_topic_unmapped",
       "label": "ict4d",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ict4d\": []",
       "summary": "Source topic \"ict4d\" has no mapping (1 editions)"
     },
@@ -2538,7 +2554,7 @@
       "id": "2418d16b924d",
       "kind": "source_topic_unmapped",
       "label": "identity assurance usability & policy",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"identity assurance usability & policy\": []",
       "summary": "Source topic \"identity assurance usability & policy\" has no mapping (1 editions)"
     },
@@ -2549,7 +2565,7 @@
       "id": "0327228d637e",
       "kind": "source_topic_unmapped",
       "label": "immersive ar",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"immersive ar\": []",
       "summary": "Source topic \"immersive ar\" has no mapping (1 editions)"
     },
@@ -2560,7 +2576,7 @@
       "id": "8706e57d209b",
       "kind": "source_topic_unmapped",
       "label": "implementation and case studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"implementation and case studies\": []",
       "summary": "Source topic \"implementation and case studies\" has no mapping (1 editions)"
     },
@@ -2571,7 +2587,7 @@
       "id": "34cd683a3be5",
       "kind": "source_topic_unmapped",
       "label": "inclusion youth social change",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"inclusion youth social change\": []",
       "summary": "Source topic \"inclusion youth social change\" has no mapping (1 editions)"
     },
@@ -2582,7 +2598,7 @@
       "id": "82cb78350da1",
       "kind": "source_topic_unmapped",
       "label": "inclusive green growth",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"inclusive green growth\": []",
       "summary": "Source topic \"inclusive green growth\" has no mapping (1 editions)"
     },
@@ -2593,7 +2609,7 @@
       "id": "bd5a8890ab87",
       "kind": "source_topic_unmapped",
       "label": "inclusive learning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"inclusive learning\": []",
       "summary": "Source topic \"inclusive learning\" has no mapping (1 editions)"
     },
@@ -2604,7 +2620,7 @@
       "id": "8dbb81f8fffb",
       "kind": "source_topic_unmapped",
       "label": "inclusiveness",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"inclusiveness\": []",
       "summary": "Source topic \"inclusiveness\" has no mapping (1 editions)"
     },
@@ -2615,7 +2631,7 @@
       "id": "6a7d56516059",
       "kind": "source_topic_unmapped",
       "label": "inclusivity",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"inclusivity\": []",
       "summary": "Source topic \"inclusivity\" has no mapping (1 editions)"
     },
@@ -2626,7 +2642,7 @@
       "id": "2e9703b11391",
       "kind": "source_topic_unmapped",
       "label": "industrial applications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"industrial applications\": []",
       "summary": "Source topic \"industrial applications\" has no mapping (1 editions)"
     },
@@ -2637,7 +2653,7 @@
       "id": "847fded2f12a",
       "kind": "source_topic_unmapped",
       "label": "industrial mbse applications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"industrial mbse applications\": []",
       "summary": "Source topic \"industrial mbse applications\" has no mapping (1 editions)"
     },
@@ -2648,7 +2664,7 @@
       "id": "531da4981768",
       "kind": "source_topic_unmapped",
       "label": "industrial practices",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"industrial practices\": []",
       "summary": "Source topic \"industrial practices\" has no mapping (1 editions)"
     },
@@ -2659,7 +2675,7 @@
       "id": "ee63bdaa2562",
       "kind": "source_topic_unmapped",
       "label": "industrial systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"industrial systems\": []",
       "summary": "Source topic \"industrial systems\" has no mapping (1 editions)"
     },
@@ -2670,7 +2686,7 @@
       "id": "e607ab240e5c",
       "kind": "source_topic_unmapped",
       "label": "industry",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"industry\": []",
       "summary": "Source topic \"industry\" has no mapping (1 editions)"
     },
@@ -2681,7 +2697,7 @@
       "id": "4a26c29a54f3",
       "kind": "source_topic_unmapped",
       "label": "information design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information design\": []",
       "summary": "Source topic \"information design\" has no mapping (1 editions)"
     },
@@ -2693,7 +2709,7 @@
       "id": "2d3ec74dcf00",
       "kind": "source_topic_unmapped",
       "label": "information industry",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information industry\": []",
       "summary": "Source topic \"information industry\" has no mapping (2 editions)"
     },
@@ -2704,7 +2720,7 @@
       "id": "85ed5549c3a1",
       "kind": "source_topic_unmapped",
       "label": "information processing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information processing\": []",
       "summary": "Source topic \"information processing\" has no mapping (1 editions)"
     },
@@ -2715,7 +2731,7 @@
       "id": "0a62b6504a91",
       "kind": "source_topic_unmapped",
       "label": "infrastructure",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"infrastructure\": []",
       "summary": "Source topic \"infrastructure\" has no mapping (1 editions)"
     },
@@ -2726,7 +2742,7 @@
       "id": "eec273343e9f",
       "kind": "source_topic_unmapped",
       "label": "injection",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"injection\": []",
       "summary": "Source topic \"injection\" has no mapping (1 editions)"
     },
@@ -2737,7 +2753,7 @@
       "id": "088e7e756f51",
       "kind": "source_topic_unmapped",
       "label": "integrated systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"integrated systems\": []",
       "summary": "Source topic \"integrated systems\" has no mapping (1 editions)"
     },
@@ -2748,7 +2764,7 @@
       "id": "12cab31e340b",
       "kind": "source_topic_unmapped",
       "label": "inteligencia artificial y decisiones",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"inteligencia artificial y decisiones\": []",
       "summary": "Source topic \"inteligencia artificial y decisiones\" has no mapping (1 editions)"
     },
@@ -2759,7 +2775,7 @@
       "id": "511441200fb7",
       "kind": "source_topic_unmapped",
       "label": "interactions",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"interactions\": []",
       "summary": "Source topic \"interactions\" has no mapping (1 editions)"
     },
@@ -2770,7 +2786,7 @@
       "id": "cc66339c7e86",
       "kind": "source_topic_unmapped",
       "label": "interactive surfaces and spaces",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"interactive surfaces and spaces\": []",
       "summary": "Source topic \"interactive surfaces and spaces\" has no mapping (1 editions)"
     },
@@ -2781,7 +2797,7 @@
       "id": "a0945942c826",
       "kind": "source_topic_unmapped",
       "label": "intercultural communication",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"intercultural communication\": []",
       "summary": "Source topic \"intercultural communication\" has no mapping (1 editions)"
     },
@@ -2792,7 +2808,7 @@
       "id": "07870cbf55ef",
       "kind": "source_topic_unmapped",
       "label": "interface design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"interface design\": []",
       "summary": "Source topic \"interface design\" has no mapping (1 editions)"
     },
@@ -2803,7 +2819,7 @@
       "id": "1809b8133149",
       "kind": "source_topic_unmapped",
       "label": "interior design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"interior design\": []",
       "summary": "Source topic \"interior design\" has no mapping (1 editions)"
     },
@@ -2814,7 +2830,7 @@
       "id": "7660e6a7a95d",
       "kind": "source_topic_unmapped",
       "label": "interior educators",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"interior educators\": []",
       "summary": "Source topic \"interior educators\" has no mapping (1 editions)"
     },
@@ -2825,7 +2841,7 @@
       "id": "ed27bea781d1",
       "kind": "source_topic_unmapped",
       "label": "it and infrastructure",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"it and infrastructure\": []",
       "summary": "Source topic \"it and infrastructure\" has no mapping (1 editions)"
     },
@@ -2836,7 +2852,7 @@
       "id": "fb922fecaa25",
       "kind": "source_topic_unmapped",
       "label": "it applications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"it applications\": []",
       "summary": "Source topic \"it applications\" has no mapping (1 editions)"
     },
@@ -2847,7 +2863,7 @@
       "id": "04a3e065471c",
       "kind": "source_topic_unmapped",
       "label": "it in service of humanity",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"it in service of humanity\": []",
       "summary": "Source topic \"it in service of humanity\" has no mapping (1 editions)"
     },
@@ -2858,7 +2874,7 @@
       "id": "24718e85e9cd",
       "kind": "source_topic_unmapped",
       "label": "it professionalism and e competences",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"it professionalism and e competences\": []",
       "summary": "Source topic \"it professionalism and e competences\" has no mapping (1 editions)"
     },
@@ -2869,7 +2885,7 @@
       "id": "dedab5f1e766",
       "kind": "source_topic_unmapped",
       "label": "juventud preventividad y transformación social",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"juventud preventividad y transformaci\\u00f3n social\": []",
       "summary": "Source topic \"juventud preventividad y transformación social\" has no mapping (1 editions)"
     },
@@ -2880,7 +2896,7 @@
       "id": "b1769496147f",
       "kind": "source_topic_unmapped",
       "label": "kinetic typography",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"kinetic typography\": []",
       "summary": "Source topic \"kinetic typography\" has no mapping (1 editions)"
     },
@@ -2891,7 +2907,7 @@
       "id": "cd5b34c7891f",
       "kind": "source_topic_unmapped",
       "label": "kleene algebra",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"kleene algebra\": []",
       "summary": "Source topic \"kleene algebra\" has no mapping (1 editions)"
     },
@@ -2902,7 +2918,7 @@
       "id": "985e91a52925",
       "kind": "source_topic_unmapped",
       "label": "lattice theory",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"lattice theory\": []",
       "summary": "Source topic \"lattice theory\" has no mapping (1 editions)"
     },
@@ -2913,7 +2929,7 @@
       "id": "24ac92140050",
       "kind": "source_topic_unmapped",
       "label": "learner modelling",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"learner modelling\": []",
       "summary": "Source topic \"learner modelling\" has no mapping (1 editions)"
     },
@@ -2926,7 +2942,7 @@
       "id": "567b11a0b673",
       "kind": "source_topic_unmapped",
       "label": "learning sciences",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"learning sciences\": []",
       "summary": "Source topic \"learning sciences\" has no mapping (3 editions)"
     },
@@ -2937,7 +2953,7 @@
       "id": "ffbe9059ec6b",
       "kind": "source_topic_unmapped",
       "label": "leisure",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"leisure\": []",
       "summary": "Source topic \"leisure\" has no mapping (1 editions)"
     },
@@ -2948,7 +2964,7 @@
       "id": "3ac474e22672",
       "kind": "source_topic_unmapped",
       "label": "lessons learnt in other fields",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"lessons learnt in other fields\": []",
       "summary": "Source topic \"lessons learnt in other fields\" has no mapping (1 editions)"
     },
@@ -2960,7 +2976,7 @@
       "id": "920c3982a376",
       "kind": "source_topic_unmapped",
       "label": "lexicography",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"lexicography\": []",
       "summary": "Source topic \"lexicography\" has no mapping (2 editions)"
     },
@@ -2971,7 +2987,7 @@
       "id": "22863b3cb48b",
       "kind": "source_topic_unmapped",
       "label": "liderazgo y organizaciones del futuro",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"liderazgo y organizaciones del futuro\": []",
       "summary": "Source topic \"liderazgo y organizaciones del futuro\" has no mapping (1 editions)"
     },
@@ -2983,7 +2999,7 @@
       "id": "256662efc7cc",
       "kind": "source_topic_unmapped",
       "label": "life cycle assessment",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"life cycle assessment\": []",
       "summary": "Source topic \"life cycle assessment\" has no mapping (2 editions)"
     },
@@ -2994,7 +3010,7 @@
       "id": "6fb1d4f39924",
       "kind": "source_topic_unmapped",
       "label": "linear algebra and applications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"linear algebra and applications\": []",
       "summary": "Source topic \"linear algebra and applications\" has no mapping (1 editions)"
     },
@@ -3005,7 +3021,7 @@
       "id": "43c34c6ee775",
       "kind": "source_topic_unmapped",
       "label": "linear algebra",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"linear algebra\": []",
       "summary": "Source topic \"linear algebra\" has no mapping (1 editions)"
     },
@@ -3016,7 +3032,7 @@
       "id": "c420804292fb",
       "kind": "source_topic_unmapped",
       "label": "logistic regression",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"logistic regression\": []",
       "summary": "Source topic \"logistic regression\" has no mapping (1 editions)"
     },
@@ -3027,7 +3043,7 @@
       "id": "e9704f69eafa",
       "kind": "source_topic_unmapped",
       "label": "longitudinal and dynamic effects",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"longitudinal and dynamic effects\": []",
       "summary": "Source topic \"longitudinal and dynamic effects\" has no mapping (1 editions)"
     },
@@ -3038,7 +3054,7 @@
       "id": "8cf73e001920",
       "kind": "source_topic_unmapped",
       "label": "maintainability availability and safety",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"maintainability availability and safety\": []",
       "summary": "Source topic \"maintainability availability and safety\" has no mapping (1 editions)"
     },
@@ -3049,7 +3065,7 @@
       "id": "9c42f9cc1408",
       "kind": "source_topic_unmapped",
       "label": "making",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"making\": []",
       "summary": "Source topic \"making\" has no mapping (1 editions)"
     },
@@ -3060,7 +3076,7 @@
       "id": "1859f47ff1e9",
       "kind": "source_topic_unmapped",
       "label": "market mechanisms",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"market mechanisms\": []",
       "summary": "Source topic \"market mechanisms\" has no mapping (1 editions)"
     },
@@ -3071,7 +3087,7 @@
       "id": "c0a2e59f25ba",
       "kind": "source_topic_unmapped",
       "label": "memory personalization",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"memory personalization\": []",
       "summary": "Source topic \"memory personalization\" has no mapping (1 editions)"
     },
@@ -3082,7 +3098,7 @@
       "id": "80d80a58018f",
       "kind": "source_topic_unmapped",
       "label": "metals and alloys",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"metals and alloys\": []",
       "summary": "Source topic \"metals and alloys\" has no mapping (1 editions)"
     },
@@ -3093,7 +3109,7 @@
       "id": "05d656aebbb4",
       "kind": "source_topic_unmapped",
       "label": "methods and tools",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"methods and tools\": []",
       "summary": "Source topic \"methods and tools\" has no mapping (1 editions)"
     },
@@ -3105,7 +3121,7 @@
       "id": "bf7707a603e9",
       "kind": "source_topic_unmapped",
       "label": "metrology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"metrology\": []",
       "summary": "Source topic \"metrology\" has no mapping (2 editions)"
     },
@@ -3116,7 +3132,7 @@
       "id": "59da441cc204",
       "kind": "source_topic_unmapped",
       "label": "microgrid planning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"microgrid planning\": []",
       "summary": "Source topic \"microgrid planning\" has no mapping (1 editions)"
     },
@@ -3127,7 +3143,7 @@
       "id": "bc8d4e4b526e",
       "kind": "source_topic_unmapped",
       "label": "middle east",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"middle east\": []",
       "summary": "Source topic \"middle east\" has no mapping (1 editions)"
     },
@@ -3138,7 +3154,7 @@
       "id": "ac6b56f51989",
       "kind": "source_topic_unmapped",
       "label": "mission critical systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"mission critical systems\": []",
       "summary": "Source topic \"mission critical systems\" has no mapping (1 editions)"
     },
@@ -3149,7 +3165,7 @@
       "id": "d31303d74245",
       "kind": "source_topic_unmapped",
       "label": "modeling and analysis",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"modeling and analysis\": []",
       "summary": "Source topic \"modeling and analysis\" has no mapping (1 editions)"
     },
@@ -3160,7 +3176,7 @@
       "id": "9856bed94ab9",
       "kind": "source_topic_unmapped",
       "label": "modern systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"modern systems\": []",
       "summary": "Source topic \"modern systems\" has no mapping (1 editions)"
     },
@@ -3171,7 +3187,7 @@
       "id": "58cf9edcfbe5",
       "kind": "source_topic_unmapped",
       "label": "moems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"moems\": []",
       "summary": "Source topic \"moems\" has no mapping (1 editions)"
     },
@@ -3182,7 +3198,7 @@
       "id": "6fb0ef6cda95",
       "kind": "source_topic_unmapped",
       "label": "motion in ux/ui",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"motion in ux/ui\": []",
       "summary": "Source topic \"motion in ux/ui\" has no mapping (1 editions)"
     },
@@ -3193,7 +3209,7 @@
       "id": "3995825baf62",
       "kind": "source_topic_unmapped",
       "label": "motion planning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"motion planning\": []",
       "summary": "Source topic \"motion planning\" has no mapping (1 editions)"
     },
@@ -3226,7 +3242,7 @@
       "id": "fb723e2ca221",
       "kind": "source_topic_unmapped",
       "label": "multiscale analysis in physics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"multiscale analysis in physics\": []",
       "summary": "Source topic \"multiscale analysis in physics\" has no mapping (1 editions)"
     },
@@ -3237,7 +3253,7 @@
       "id": "9eb2a0e3c3e3",
       "kind": "source_topic_unmapped",
       "label": "museums and collections",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"museums and collections\": []",
       "summary": "Source topic \"museums and collections\" has no mapping (1 editions)"
     },
@@ -3248,7 +3264,7 @@
       "id": "7d9cdbcfd72c",
       "kind": "source_topic_unmapped",
       "label": "nanoelectronics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"nanoelectronics\": []",
       "summary": "Source topic \"nanoelectronics\" has no mapping (1 editions)"
     },
@@ -3259,7 +3275,7 @@
       "id": "5383c0a792b2",
       "kind": "source_topic_unmapped",
       "label": "natural gas",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"natural gas\": []",
       "summary": "Source topic \"natural gas\" has no mapping (1 editions)"
     },
@@ -3270,7 +3286,7 @@
       "id": "4109e4a6848e",
       "kind": "source_topic_unmapped",
       "label": "nature based solutions in wadi",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"nature based solutions in wadi\": []",
       "summary": "Source topic \"nature based solutions in wadi\" has no mapping (1 editions)"
     },
@@ -3281,7 +3297,7 @@
       "id": "2786ed181f3f",
       "kind": "source_topic_unmapped",
       "label": "navigation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"navigation\": []",
       "summary": "Source topic \"navigation\" has no mapping (1 editions)"
     },
@@ -3292,7 +3308,7 @@
       "id": "0dbe92916774",
       "kind": "source_topic_unmapped",
       "label": "neuro symbolic architectures",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"neuro symbolic architectures\": []",
       "summary": "Source topic \"neuro symbolic architectures\" has no mapping (1 editions)"
     },
@@ -3303,7 +3319,7 @@
       "id": "c3122780d3c5",
       "kind": "source_topic_unmapped",
       "label": "neuroevolution",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"neuroevolution\": []",
       "summary": "Source topic \"neuroevolution\" has no mapping (1 editions)"
     },
@@ -3314,7 +3330,7 @@
       "id": "a3c7f6f83b84",
       "kind": "source_topic_unmapped",
       "label": "neuroimaging",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"neuroimaging\": []",
       "summary": "Source topic \"neuroimaging\" has no mapping (1 editions)"
     },
@@ -3325,7 +3341,7 @@
       "id": "b2f07a04bf47",
       "kind": "source_topic_unmapped",
       "label": "neurolinguistics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"neurolinguistics\": []",
       "summary": "Source topic \"neurolinguistics\" has no mapping (1 editions)"
     },
@@ -3336,7 +3352,7 @@
       "id": "ccedd44a7b1e",
       "kind": "source_topic_unmapped",
       "label": "neuromarketing and neuroeconomics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"neuromarketing and neuroeconomics\": []",
       "summary": "Source topic \"neuromarketing and neuroeconomics\" has no mapping (1 editions)"
     },
@@ -3347,7 +3363,7 @@
       "id": "29f0224cca15",
       "kind": "source_topic_unmapped",
       "label": "neuroscience",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"neuroscience\": []",
       "summary": "Source topic \"neuroscience\" has no mapping (1 editions)"
     },
@@ -3358,7 +3374,7 @@
       "id": "84dc9465d778",
       "kind": "source_topic_unmapped",
       "label": "next generation airport operations",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"next generation airport operations\": []",
       "summary": "Source topic \"next generation airport operations\" has no mapping (1 editions)"
     },
@@ -3369,7 +3385,7 @@
       "id": "df7af65bf41f",
       "kind": "source_topic_unmapped",
       "label": "non classical logics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"non classical logics\": []",
       "summary": "Source topic \"non classical logics\" has no mapping (1 editions)"
     },
@@ -3380,7 +3396,7 @@
       "id": "13a5bce1c514",
       "kind": "source_topic_unmapped",
       "label": "novel service frameworks",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"novel service frameworks\": []",
       "summary": "Source topic \"novel service frameworks\" has no mapping (1 editions)"
     },
@@ -3391,7 +3407,7 @@
       "id": "05aa30456495",
       "kind": "source_topic_unmapped",
       "label": "obhrm",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"obhrm\": []",
       "summary": "Source topic \"obhrm\" has no mapping (1 editions)"
     },
@@ -3402,7 +3418,7 @@
       "id": "c5014180cd63",
       "kind": "source_topic_unmapped",
       "label": "objetivos de desarrollo sostenibles",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"objetivos de desarrollo sostenibles\": []",
       "summary": "Source topic \"objetivos de desarrollo sostenibles\" has no mapping (1 editions)"
     },
@@ -3413,7 +3429,7 @@
       "id": "091bdfc0edea",
       "kind": "source_topic_unmapped",
       "label": "occupational risk and accidents",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"occupational risk and accidents\": []",
       "summary": "Source topic \"occupational risk and accidents\" has no mapping (1 editions)"
     },
@@ -3424,7 +3440,7 @@
       "id": "fcdcb501dc4c",
       "kind": "source_topic_unmapped",
       "label": "ocean science",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ocean science\": []",
       "summary": "Source topic \"ocean science\" has no mapping (1 editions)"
     },
@@ -3435,7 +3451,7 @@
       "id": "c1838eed4756",
       "kind": "source_topic_unmapped",
       "label": "offshore wind",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"offshore wind\": []",
       "summary": "Source topic \"offshore wind\" has no mapping (1 editions)"
     },
@@ -3457,7 +3473,7 @@
       "id": "27b8063765d4",
       "kind": "source_topic_unmapped",
       "label": "opencl",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"opencl\": []",
       "summary": "Source topic \"opencl\" has no mapping (1 editions)"
     },
@@ -3468,7 +3484,7 @@
       "id": "4d2362496cc3",
       "kind": "source_topic_unmapped",
       "label": "openmbee opensysml and modeling infrastructure",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"openmbee opensysml and modeling infrastructure\": []",
       "summary": "Source topic \"openmbee opensysml and modeling infrastructure\" has no mapping (1 editions)"
     },
@@ -3479,7 +3495,7 @@
       "id": "80e885e87e8e",
       "kind": "source_topic_unmapped",
       "label": "operational perspectives in d&s",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"operational perspectives in d&s\": []",
       "summary": "Source topic \"operational perspectives in d&s\" has no mapping (1 editions)"
     },
@@ -3490,7 +3506,7 @@
       "id": "99d3de31c27c",
       "kind": "source_topic_unmapped",
       "label": "optimize insulation design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"optimize insulation design\": []",
       "summary": "Source topic \"optimize insulation design\" has no mapping (1 editions)"
     },
@@ -3501,7 +3517,7 @@
       "id": "3a490c6fa95f",
       "kind": "source_topic_unmapped",
       "label": "or applications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"or applications\": []",
       "summary": "Source topic \"or applications\" has no mapping (1 editions)"
     },
@@ -3512,7 +3528,7 @@
       "id": "b57fc964a8b0",
       "kind": "source_topic_unmapped",
       "label": "or theory",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"or theory\": []",
       "summary": "Source topic \"or theory\" has no mapping (1 editions)"
     },
@@ -3523,7 +3539,7 @@
       "id": "81225fa21a55",
       "kind": "source_topic_unmapped",
       "label": "oral surgery",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"oral surgery\": []",
       "summary": "Source topic \"oral surgery\" has no mapping (1 editions)"
     },
@@ -3534,7 +3550,7 @@
       "id": "8c6bbddcaa19",
       "kind": "source_topic_unmapped",
       "label": "organisational transformation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"organisational transformation\": []",
       "summary": "Source topic \"organisational transformation\" has no mapping (1 editions)"
     },
@@ -3545,7 +3561,7 @@
       "id": "4714866e3619",
       "kind": "source_topic_unmapped",
       "label": "organization and policy",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"organization and policy\": []",
       "summary": "Source topic \"organization and policy\" has no mapping (1 editions)"
     },
@@ -3556,7 +3572,7 @@
       "id": "410342c3e490",
       "kind": "source_topic_unmapped",
       "label": "organization theory",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"organization theory\": []",
       "summary": "Source topic \"organization theory\" has no mapping (1 editions)"
     },
@@ -3567,7 +3583,7 @@
       "id": "fd59faed3246",
       "kind": "source_topic_unmapped",
       "label": "oriental studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"oriental studies\": []",
       "summary": "Source topic \"oriental studies\" has no mapping (1 editions)"
     },
@@ -3578,7 +3594,7 @@
       "id": "8b2acf9bb729",
       "kind": "source_topic_unmapped",
       "label": "orthodontic conservative periodontic diagnosis",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"orthodontic conservative periodontic diagnosis\": []",
       "summary": "Source topic \"orthodontic conservative periodontic diagnosis\" has no mapping (1 editions)"
     },
@@ -3589,7 +3605,7 @@
       "id": "be05eb29a5a9",
       "kind": "source_topic_unmapped",
       "label": "orthopaedic surgery",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"orthopaedic surgery\": []",
       "summary": "Source topic \"orthopaedic surgery\" has no mapping (1 editions)"
     },
@@ -3600,7 +3616,7 @@
       "id": "0ade774d8618",
       "kind": "source_topic_unmapped",
       "label": "other cathegories",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"other cathegories\": []",
       "summary": "Source topic \"other cathegories\" has no mapping (1 editions)"
     },
@@ -3611,7 +3627,7 @@
       "id": "508efe457d5c",
       "kind": "source_topic_unmapped",
       "label": "other related areas",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"other related areas\": []",
       "summary": "Source topic \"other related areas\" has no mapping (1 editions)"
     },
@@ -3622,7 +3638,7 @@
       "id": "a01dff8bb1c5",
       "kind": "source_topic_unmapped",
       "label": "packaging and advanced device applications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"packaging and advanced device applications\": []",
       "summary": "Source topic \"packaging and advanced device applications\" has no mapping (1 editions)"
     },
@@ -3633,7 +3649,7 @@
       "id": "c91c7c231081",
       "kind": "source_topic_unmapped",
       "label": "packaging design & modeling",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"packaging design & modeling\": []",
       "summary": "Source topic \"packaging design & modeling\" has no mapping (1 editions)"
     },
@@ -3644,7 +3660,7 @@
       "id": "55fde4534298",
       "kind": "source_topic_unmapped",
       "label": "parallel programming",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"parallel programming\": []",
       "summary": "Source topic \"parallel programming\" has no mapping (1 editions)"
     },
@@ -3655,7 +3671,7 @@
       "id": "60392cfb0c21",
       "kind": "source_topic_unmapped",
       "label": "pavement design and modeling",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"pavement design and modeling\": []",
       "summary": "Source topic \"pavement design and modeling\" has no mapping (1 editions)"
     },
@@ -3666,7 +3682,7 @@
       "id": "524496de5859",
       "kind": "source_topic_unmapped",
       "label": "pavement",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"pavement\": []",
       "summary": "Source topic \"pavement\" has no mapping (1 editions)"
     },
@@ -3677,7 +3693,7 @@
       "id": "045fa3b2fff7",
       "kind": "source_topic_unmapped",
       "label": "peace",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"peace\": []",
       "summary": "Source topic \"peace\" has no mapping (1 editions)"
     },
@@ -3688,7 +3704,7 @@
       "id": "a48cac44da52",
       "kind": "source_topic_unmapped",
       "label": "pedodontic and prevention",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"pedodontic and prevention\": []",
       "summary": "Source topic \"pedodontic and prevention\" has no mapping (1 editions)"
     },
@@ -3699,7 +3715,7 @@
       "id": "ff696d172587",
       "kind": "source_topic_unmapped",
       "label": "performance analysis",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"performance analysis\": []",
       "summary": "Source topic \"performance analysis\" has no mapping (1 editions)"
     },
@@ -3710,7 +3726,7 @@
       "id": "08be6696ce8e",
       "kind": "source_topic_unmapped",
       "label": "personalization",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"personalization\": []",
       "summary": "Source topic \"personalization\" has no mapping (1 editions)"
     },
@@ -3721,7 +3737,7 @@
       "id": "3e66018a245d",
       "kind": "source_topic_unmapped",
       "label": "pharmacogenomics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"pharmacogenomics\": []",
       "summary": "Source topic \"pharmacogenomics\" has no mapping (1 editions)"
     },
@@ -3732,7 +3748,7 @@
       "id": "5f3db5dbdc81",
       "kind": "source_topic_unmapped",
       "label": "photovoltaics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"photovoltaics\": []",
       "summary": "Source topic \"photovoltaics\" has no mapping (1 editions)"
     },
@@ -3745,7 +3761,7 @@
       "id": "47a8ad834ba3",
       "kind": "source_topic_unmapped",
       "label": "physics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"physics\": []",
       "summary": "Source topic \"physics\" has no mapping (3 editions)"
     },
@@ -3756,7 +3772,7 @@
       "id": "32bb48324388",
       "kind": "source_topic_unmapped",
       "label": "planet conscious architecture",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"planet conscious architecture\": []",
       "summary": "Source topic \"planet conscious architecture\" has no mapping (1 editions)"
     },
@@ -3767,7 +3783,7 @@
       "id": "9bb4cb440361",
       "kind": "source_topic_unmapped",
       "label": "policy evaluation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"policy evaluation\": []",
       "summary": "Source topic \"policy evaluation\" has no mapping (1 editions)"
     },
@@ -3778,7 +3794,7 @@
       "id": "8a6650a6db1a",
       "kind": "source_topic_unmapped",
       "label": "polymer alloy blend composites",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"polymer alloy blend composites\": []",
       "summary": "Source topic \"polymer alloy blend composites\" has no mapping (1 editions)"
     },
@@ -3789,7 +3805,7 @@
       "id": "ce30695930d2",
       "kind": "source_topic_unmapped",
       "label": "polymer synthesis & modification",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"polymer synthesis & modification\": []",
       "summary": "Source topic \"polymer synthesis & modification\" has no mapping (1 editions)"
     },
@@ -3800,7 +3816,7 @@
       "id": "0b83dd4cbe02",
       "kind": "source_topic_unmapped",
       "label": "políticas y sistemas de salud",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"pol\\u00edticas y sistemas de salud\": []",
       "summary": "Source topic \"políticas y sistemas de salud\" has no mapping (1 editions)"
     },
@@ -3811,7 +3827,7 @@
       "id": "9fb0573e6f3c",
       "kind": "source_topic_unmapped",
       "label": "position paper",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"position paper\": []",
       "summary": "Source topic \"position paper\" has no mapping (1 editions)"
     },
@@ -3822,7 +3838,7 @@
       "id": "375b51013a09",
       "kind": "source_topic_unmapped",
       "label": "postcolonial and decolonial studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"postcolonial and decolonial studies\": []",
       "summary": "Source topic \"postcolonial and decolonial studies\" has no mapping (1 editions)"
     },
@@ -3833,7 +3849,7 @@
       "id": "8e076b24fa67",
       "kind": "source_topic_unmapped",
       "label": "posthumanism",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"posthumanism\": []",
       "summary": "Source topic \"posthumanism\" has no mapping (1 editions)"
     },
@@ -3844,7 +3860,7 @@
       "id": "2eb696bcd88e",
       "kind": "source_topic_unmapped",
       "label": "poststructuralism",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"poststructuralism\": []",
       "summary": "Source topic \"poststructuralism\" has no mapping (1 editions)"
     },
@@ -3855,7 +3871,7 @@
       "id": "4da43b2d52ca",
       "kind": "source_topic_unmapped",
       "label": "pragmatic strategies in online travel",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"pragmatic strategies in online travel\": []",
       "summary": "Source topic \"pragmatic strategies in online travel\" has no mapping (1 editions)"
     },
@@ -3866,7 +3882,7 @@
       "id": "1b4f779eac73",
       "kind": "source_topic_unmapped",
       "label": "private sector",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"private sector\": []",
       "summary": "Source topic \"private sector\" has no mapping (1 editions)"
     },
@@ -3877,7 +3893,7 @@
       "id": "7e778afd4341",
       "kind": "source_topic_unmapped",
       "label": "process mining",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"process mining\": []",
       "summary": "Source topic \"process mining\" has no mapping (1 editions)"
     },
@@ -3888,7 +3904,7 @@
       "id": "7c446aa7fa80",
       "kind": "source_topic_unmapped",
       "label": "product design and development",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"product design and development\": []",
       "summary": "Source topic \"product design and development\" has no mapping (1 editions)"
     },
@@ -3899,7 +3915,7 @@
       "id": "beffa2621f08",
       "kind": "source_topic_unmapped",
       "label": "production systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"production systems\": []",
       "summary": "Source topic \"production systems\" has no mapping (1 editions)"
     },
@@ -3910,7 +3926,7 @@
       "id": "3e9fa27e6580",
       "kind": "source_topic_unmapped",
       "label": "professional development",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"professional development\": []",
       "summary": "Source topic \"professional development\" has no mapping (1 editions)"
     },
@@ -3921,7 +3937,7 @@
       "id": "1f60833b940f",
       "kind": "source_topic_unmapped",
       "label": "professional talks",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"professional talks\": []",
       "summary": "Source topic \"professional talks\" has no mapping (1 editions)"
     },
@@ -3932,7 +3948,7 @@
       "id": "abd3c2836030",
       "kind": "source_topic_unmapped",
       "label": "prognostics in complex systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"prognostics in complex systems\": []",
       "summary": "Source topic \"prognostics in complex systems\" has no mapping (1 editions)"
     },
@@ -3943,7 +3959,7 @@
       "id": "47e6da0b38ae",
       "kind": "source_topic_unmapped",
       "label": "program transformations",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"program transformations\": []",
       "summary": "Source topic \"program transformations\" has no mapping (1 editions)"
     },
@@ -3954,7 +3970,7 @@
       "id": "9a4e2bf31974",
       "kind": "source_topic_unmapped",
       "label": "programmable matter",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"programmable matter\": []",
       "summary": "Source topic \"programmable matter\" has no mapping (1 editions)"
     },
@@ -3965,7 +3981,7 @@
       "id": "c1688716ecc0",
       "kind": "source_topic_unmapped",
       "label": "programming models and tools",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"programming models and tools\": []",
       "summary": "Source topic \"programming models and tools\" has no mapping (1 editions)"
     },
@@ -3976,7 +3992,7 @@
       "id": "3604fd04fd94",
       "kind": "source_topic_unmapped",
       "label": "project based learning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"project based learning\": []",
       "summary": "Source topic \"project based learning\" has no mapping (1 editions)"
     },
@@ -3987,7 +4003,7 @@
       "id": "54ce2e5783c7",
       "kind": "source_topic_unmapped",
       "label": "project delivery",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"project delivery\": []",
       "summary": "Source topic \"project delivery\" has no mapping (1 editions)"
     },
@@ -3998,7 +4014,7 @@
       "id": "a25ea4d84f73",
       "kind": "source_topic_unmapped",
       "label": "proof explanation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"proof explanation\": []",
       "summary": "Source topic \"proof explanation\" has no mapping (1 editions)"
     },
@@ -4009,7 +4025,7 @@
       "id": "08a35931798c",
       "kind": "source_topic_unmapped",
       "label": "prosthodontic",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"prosthodontic\": []",
       "summary": "Source topic \"prosthodontic\" has no mapping (1 editions)"
     },
@@ -4020,7 +4036,7 @@
       "id": "becf2aff1a0b",
       "kind": "source_topic_unmapped",
       "label": "proteins",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"proteins\": []",
       "summary": "Source topic \"proteins\" has no mapping (1 editions)"
     },
@@ -4031,7 +4047,7 @@
       "id": "9bf4f7f9f14f",
       "kind": "source_topic_unmapped",
       "label": "publishing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"publishing\": []",
       "summary": "Source topic \"publishing\" has no mapping (1 editions)"
     },
@@ -4042,7 +4058,7 @@
       "id": "8cb81602ceed",
       "kind": "source_topic_unmapped",
       "label": "qlf and tolerance design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"qlf and tolerance design\": []",
       "summary": "Source topic \"qlf and tolerance design\" has no mapping (1 editions)"
     },
@@ -4053,7 +4069,7 @@
       "id": "11f0ba9b2e6e",
       "kind": "source_topic_unmapped",
       "label": "quadcopters",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"quadcopters\": []",
       "summary": "Source topic \"quadcopters\" has no mapping (1 editions)"
     },
@@ -4064,7 +4080,7 @@
       "id": "e91dbaf97790",
       "kind": "source_topic_unmapped",
       "label": "quantitative methods",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"quantitative methods\": []",
       "summary": "Source topic \"quantitative methods\" has no mapping (1 editions)"
     },
@@ -4075,7 +4091,7 @@
       "id": "6b841d42c78a",
       "kind": "source_topic_unmapped",
       "label": "quantitative techniques",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"quantitative techniques\": []",
       "summary": "Source topic \"quantitative techniques\" has no mapping (1 editions)"
     },
@@ -4086,7 +4102,7 @@
       "id": "35a977ce712a",
       "kind": "source_topic_unmapped",
       "label": "radiographic testing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"radiographic testing\": []",
       "summary": "Source topic \"radiographic testing\" has no mapping (1 editions)"
     },
@@ -4097,7 +4113,7 @@
       "id": "0ef24db022de",
       "kind": "source_topic_unmapped",
       "label": "rams & safety",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"rams & safety\": []",
       "summary": "Source topic \"rams & safety\" has no mapping (1 editions)"
     },
@@ -4108,7 +4124,7 @@
       "id": "dd9e4963d624",
       "kind": "source_topic_unmapped",
       "label": "rdm solutions",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"rdm solutions\": []",
       "summary": "Source topic \"rdm solutions\" has no mapping (1 editions)"
     },
@@ -4119,7 +4135,7 @@
       "id": "31eb5cae73f9",
       "kind": "source_topic_unmapped",
       "label": "reconfigurable applications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"reconfigurable applications\": []",
       "summary": "Source topic \"reconfigurable applications\" has no mapping (1 editions)"
     },
@@ -4130,7 +4146,7 @@
       "id": "5a29c23e1cd3",
       "kind": "source_topic_unmapped",
       "label": "reconfigurable architectures",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"reconfigurable architectures\": []",
       "summary": "Source topic \"reconfigurable architectures\" has no mapping (1 editions)"
     },
@@ -4141,7 +4157,7 @@
       "id": "86d104c1d319",
       "kind": "source_topic_unmapped",
       "label": "reconfigurable components",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"reconfigurable components\": []",
       "summary": "Source topic \"reconfigurable components\" has no mapping (1 editions)"
     },
@@ -4152,7 +4168,7 @@
       "id": "4507406ba1b0",
       "kind": "source_topic_unmapped",
       "label": "reconfigurable design methods and tools",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"reconfigurable design methods and tools\": []",
       "summary": "Source topic \"reconfigurable design methods and tools\" has no mapping (1 editions)"
     },
@@ -4163,7 +4179,7 @@
       "id": "594d1135ca59",
       "kind": "source_topic_unmapped",
       "label": "redes y telecomunicaciones",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"redes y telecomunicaciones\": []",
       "summary": "Source topic \"redes y telecomunicaciones\" has no mapping (1 editions)"
     },
@@ -4174,7 +4190,7 @@
       "id": "2a269ca5ad39",
       "kind": "source_topic_unmapped",
       "label": "reed muller transform applications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"reed muller transform applications\": []",
       "summary": "Source topic \"reed muller transform applications\" has no mapping (1 editions)"
     },
@@ -4185,7 +4201,7 @@
       "id": "c456ec7924fc",
       "kind": "source_topic_unmapped",
       "label": "reflections on assessment integrity",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"reflections on assessment integrity\": []",
       "summary": "Source topic \"reflections on assessment integrity\" has no mapping (1 editions)"
     },
@@ -4196,7 +4212,7 @@
       "id": "63dfb35f3eae",
       "kind": "source_topic_unmapped",
       "label": "regenerative and sustainable tourism",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"regenerative and sustainable tourism\": []",
       "summary": "Source topic \"regenerative and sustainable tourism\" has no mapping (1 editions)"
     },
@@ -4207,7 +4223,7 @@
       "id": "444421099a7f",
       "kind": "source_topic_unmapped",
       "label": "regional development",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"regional development\": []",
       "summary": "Source topic \"regional development\" has no mapping (1 editions)"
     },
@@ -4218,7 +4234,7 @@
       "id": "fd153b9b79b9",
       "kind": "source_topic_unmapped",
       "label": "rehabilitation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"rehabilitation\": []",
       "summary": "Source topic \"rehabilitation\" has no mapping (1 editions)"
     },
@@ -4229,7 +4245,7 @@
       "id": "0d9502935cd8",
       "kind": "source_topic_unmapped",
       "label": "related topics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"related topics\": []",
       "summary": "Source topic \"related topics\" has no mapping (1 editions)"
     },
@@ -4240,7 +4256,7 @@
       "id": "fdf25be596c5",
       "kind": "source_topic_unmapped",
       "label": "relation algebra",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"relation algebra\": []",
       "summary": "Source topic \"relation algebra\" has no mapping (1 editions)"
     },
@@ -4251,7 +4267,7 @@
       "id": "ecac98321f92",
       "kind": "source_topic_unmapped",
       "label": "remote",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"remote\": []",
       "summary": "Source topic \"remote\" has no mapping (1 editions)"
     },
@@ -4262,7 +4278,7 @@
       "id": "ca49d5557fcc",
       "kind": "source_topic_unmapped",
       "label": "renewable energies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"renewable energies\": []",
       "summary": "Source topic \"renewable energies\" has no mapping (1 editions)"
     },
@@ -4273,7 +4289,7 @@
       "id": "976a62b36088",
       "kind": "source_topic_unmapped",
       "label": "reportage",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"reportage\": []",
       "summary": "Source topic \"reportage\" has no mapping (1 editions)"
     },
@@ -4284,7 +4300,7 @@
       "id": "b55411f5eddf",
       "kind": "source_topic_unmapped",
       "label": "representation of switching functions",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"representation of switching functions\": []",
       "summary": "Source topic \"representation of switching functions\" has no mapping (1 editions)"
     },
@@ -4295,7 +4311,7 @@
       "id": "3d4376ab0884",
       "kind": "source_topic_unmapped",
       "label": "reproducibility paper",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"reproducibility paper\": []",
       "summary": "Source topic \"reproducibility paper\" has no mapping (1 editions)"
     },
@@ -4306,7 +4322,7 @@
       "id": "5fe14cc2ec2e",
       "kind": "source_topic_unmapped",
       "label": "research methodologies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"research methodologies\": []",
       "summary": "Source topic \"research methodologies\" has no mapping (1 editions)"
     },
@@ -4317,7 +4333,7 @@
       "id": "2ac912f46433",
       "kind": "source_topic_unmapped",
       "label": "research methods",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"research methods\": []",
       "summary": "Source topic \"research methods\" has no mapping (1 editions)"
     },
@@ -4328,7 +4344,7 @@
       "id": "44a4a0bd2dc5",
       "kind": "source_topic_unmapped",
       "label": "research trough design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"research trough design\": []",
       "summary": "Source topic \"research trough design\" has no mapping (1 editions)"
     },
@@ -4339,7 +4355,7 @@
       "id": "b45dec9b01ed",
       "kind": "source_topic_unmapped",
       "label": "reservoir sedimentation: challenges and mitigation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"reservoir sedimentation: challenges and mitigation\": []",
       "summary": "Source topic \"reservoir sedimentation: challenges and mitigation\" has no mapping (1 editions)"
     },
@@ -4350,7 +4366,7 @@
       "id": "13ff6533c81e",
       "kind": "source_topic_unmapped",
       "label": "resilient and sustainable cities",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"resilient and sustainable cities\": []",
       "summary": "Source topic \"resilient and sustainable cities\" has no mapping (1 editions)"
     },
@@ -4361,7 +4377,7 @@
       "id": "bcf6e4533d21",
       "kind": "source_topic_unmapped",
       "label": "responsible intervention design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"responsible intervention design\": []",
       "summary": "Source topic \"responsible intervention design\" has no mapping (1 editions)"
     },
@@ -4372,7 +4388,7 @@
       "id": "1aeb7966a0d4",
       "kind": "source_topic_unmapped",
       "label": "rest apis",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"rest apis\": []",
       "summary": "Source topic \"rest apis\" has no mapping (1 editions)"
     },
@@ -4383,7 +4399,7 @@
       "id": "7657e5fa6b32",
       "kind": "source_topic_unmapped",
       "label": "rheology & rheometry",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"rheology & rheometry\": []",
       "summary": "Source topic \"rheology & rheometry\" has no mapping (1 editions)"
     },
@@ -4394,7 +4410,7 @@
       "id": "5d775cd0020f",
       "kind": "source_topic_unmapped",
       "label": "risk and emergency",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"risk and emergency\": []",
       "summary": "Source topic \"risk and emergency\" has no mapping (1 editions)"
     },
@@ -4405,7 +4421,7 @@
       "id": "6daa1934bd8d",
       "kind": "source_topic_unmapped",
       "label": "risk assessment",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"risk assessment\": []",
       "summary": "Source topic \"risk assessment\" has no mapping (1 editions)"
     },
@@ -4416,7 +4432,7 @@
       "id": "a9e2ebb2b98c",
       "kind": "source_topic_unmapped",
       "label": "rotor dynamics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"rotor dynamics\": []",
       "summary": "Source topic \"rotor dynamics\" has no mapping (1 editions)"
     },
@@ -4427,7 +4443,7 @@
       "id": "ec008e68e18a",
       "kind": "source_topic_unmapped",
       "label": "route choice and travel behavior",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"route choice and travel behavior\": []",
       "summary": "Source topic \"route choice and travel behavior\" has no mapping (1 editions)"
     },
@@ -4438,7 +4454,7 @@
       "id": "92bb0875f4ec",
       "kind": "source_topic_unmapped",
       "label": "sbt and t methods",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sbt and t methods\": []",
       "summary": "Source topic \"sbt and t methods\" has no mapping (1 editions)"
     },
@@ -4460,7 +4476,7 @@
       "id": "130507c2d1ee",
       "kind": "source_topic_unmapped",
       "label": "sciences and general studies",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sciences and general studies\": []",
       "summary": "Source topic \"sciences and general studies\" has no mapping (1 editions)"
     },
@@ -4471,7 +4487,7 @@
       "id": "d7f87917c53b",
       "kind": "source_topic_unmapped",
       "label": "sciences de la santé",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sciences de la sant\\u00e9\": []",
       "summary": "Source topic \"sciences de la santé\" has no mapping (1 editions)"
     },
@@ -4482,7 +4498,7 @@
       "id": "52a7b74f4f04",
       "kind": "source_topic_unmapped",
       "label": "sciences sociales politiques et juridiques",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sciences sociales politiques et juridiques\": []",
       "summary": "Source topic \"sciences sociales politiques et juridiques\" has no mapping (1 editions)"
     },
@@ -4493,7 +4509,7 @@
       "id": "98ca7cfa89aa",
       "kind": "source_topic_unmapped",
       "label": "scientific applications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"scientific applications\": []",
       "summary": "Source topic \"scientific applications\" has no mapping (1 editions)"
     },
@@ -4504,7 +4520,7 @@
       "id": "a9d3be0a97ab",
       "kind": "source_topic_unmapped",
       "label": "scientific studies of origami",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"scientific studies of origami\": []",
       "summary": "Source topic \"scientific studies of origami\" has no mapping (1 editions)"
     },
@@ -4515,7 +4531,7 @@
       "id": "4481a669615f",
       "kind": "source_topic_unmapped",
       "label": "se tblt",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"se tblt\": []",
       "summary": "Source topic \"se tblt\" has no mapping (1 editions)"
     },
@@ -4526,7 +4542,7 @@
       "id": "1b5f1bbaa697",
       "kind": "source_topic_unmapped",
       "label": "sediment bypass tunnels",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sediment bypass tunnels\": []",
       "summary": "Source topic \"sediment bypass tunnels\" has no mapping (1 editions)"
     },
@@ -4537,7 +4553,7 @@
       "id": "0957dd43e06a",
       "kind": "source_topic_unmapped",
       "label": "sediment yield and their predictions",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sediment yield and their predictions\": []",
       "summary": "Source topic \"sediment yield and their predictions\" has no mapping (1 editions)"
     },
@@ -4548,7 +4564,7 @@
       "id": "56e7130b35e8",
       "kind": "source_topic_unmapped",
       "label": "self adaptation and self organisation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"self adaptation and self organisation\": []",
       "summary": "Source topic \"self adaptation and self organisation\" has no mapping (1 editions)"
     },
@@ -4559,7 +4575,7 @@
       "id": "faf9ee26b3aa",
       "kind": "source_topic_unmapped",
       "label": "self adaptive systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"self adaptive systems\": []",
       "summary": "Source topic \"self adaptive systems\" has no mapping (1 editions)"
     },
@@ -4570,7 +4586,7 @@
       "id": "3a50c1dd3d6b",
       "kind": "source_topic_unmapped",
       "label": "self assembly",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"self assembly\": []",
       "summary": "Source topic \"self assembly\" has no mapping (1 editions)"
     },
@@ -4581,7 +4597,7 @@
       "id": "dc8a4897c875",
       "kind": "source_topic_unmapped",
       "label": "self regulated learning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"self regulated learning\": []",
       "summary": "Source topic \"self regulated learning\" has no mapping (1 editions)"
     },
@@ -4592,7 +4608,7 @@
       "id": "888194b4c43c",
       "kind": "source_topic_unmapped",
       "label": "serious games",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"serious games\": []",
       "summary": "Source topic \"serious games\" has no mapping (1 editions)"
     },
@@ -4604,7 +4620,7 @@
       "id": "651825f6e170",
       "kind": "source_topic_unmapped",
       "label": "service science",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"service science\": []",
       "summary": "Source topic \"service science\" has no mapping (2 editions)"
     },
@@ -4615,7 +4631,7 @@
       "id": "c60a1bf1c4d3",
       "kind": "source_topic_unmapped",
       "label": "service systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"service systems\": []",
       "summary": "Source topic \"service systems\" has no mapping (1 editions)"
     },
@@ -4626,7 +4642,7 @@
       "id": "4f71ee0c0ecc",
       "kind": "source_topic_unmapped",
       "label": "shell and spatial structures",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"shell and spatial structures\": []",
       "summary": "Source topic \"shell and spatial structures\" has no mapping (1 editions)"
     },
@@ -4637,7 +4653,7 @@
       "id": "7213fb5cc403",
       "kind": "source_topic_unmapped",
       "label": "shipping and port",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"shipping and port\": []",
       "summary": "Source topic \"shipping and port\" has no mapping (1 editions)"
     },
@@ -4648,7 +4664,7 @@
       "id": "154cefe10a82",
       "kind": "source_topic_unmapped",
       "label": "shock physics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"shock physics\": []",
       "summary": "Source topic \"shock physics\" has no mapping (1 editions)"
     },
@@ -4659,7 +4675,7 @@
       "id": "a82eb7197cdc",
       "kind": "source_topic_unmapped",
       "label": "shock waves",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"shock waves\": []",
       "summary": "Source topic \"shock waves\" has no mapping (1 editions)"
     },
@@ -4670,7 +4686,7 @@
       "id": "48487a2b536c",
       "kind": "source_topic_unmapped",
       "label": "short paper",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"short paper\": []",
       "summary": "Source topic \"short paper\" has no mapping (1 editions)"
     },
@@ -4681,7 +4697,7 @@
       "id": "09e8770e0536",
       "kind": "source_topic_unmapped",
       "label": "signal and information processing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"signal and information processing\": []",
       "summary": "Source topic \"signal and information processing\" has no mapping (1 editions)"
     },
@@ -4692,7 +4708,7 @@
       "id": "31fbade3e157",
       "kind": "source_topic_unmapped",
       "label": "silk road",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"silk road\": []",
       "summary": "Source topic \"silk road\" has no mapping (1 editions)"
     },
@@ -4703,7 +4719,7 @@
       "id": "14ba3056c1a8",
       "kind": "source_topic_unmapped",
       "label": "skin in dermatology and aesthetic",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"skin in dermatology and aesthetic\": []",
       "summary": "Source topic \"skin in dermatology and aesthetic\" has no mapping (1 editions)"
     },
@@ -4714,7 +4730,7 @@
       "id": "bdf98f7706ad",
       "kind": "source_topic_unmapped",
       "label": "social and institutional kinds",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"social and institutional kinds\": []",
       "summary": "Source topic \"social and institutional kinds\" has no mapping (1 editions)"
     },
@@ -4725,7 +4741,7 @@
       "id": "67fd4a954354",
       "kind": "source_topic_unmapped",
       "label": "social responsibility",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"social responsibility\": []",
       "summary": "Source topic \"social responsibility\" has no mapping (1 editions)"
     },
@@ -4736,7 +4752,7 @@
       "id": "79ce23fa2ccd",
       "kind": "source_topic_unmapped",
       "label": "societal resilience and public values",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"societal resilience and public values\": []",
       "summary": "Source topic \"societal resilience and public values\" has no mapping (1 editions)"
     },
@@ -4747,7 +4763,7 @@
       "id": "84aec332d94f",
       "kind": "source_topic_unmapped",
       "label": "solid",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"solid\": []",
       "summary": "Source topic \"solid\" has no mapping (1 editions)"
     },
@@ -4758,7 +4774,7 @@
       "id": "5383aed70ccf",
       "kind": "source_topic_unmapped",
       "label": "sostenibilidad y negocios con propósito",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sostenibilidad y negocios con prop\\u00f3sito\": []",
       "summary": "Source topic \"sostenibilidad y negocios con propósito\" has no mapping (1 editions)"
     },
@@ -4769,7 +4785,7 @@
       "id": "3ff757f820f0",
       "kind": "source_topic_unmapped",
       "label": "sovereignty & civilizational stability",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sovereignty & civilizational stability\": []",
       "summary": "Source topic \"sovereignty & civilizational stability\" has no mapping (1 editions)"
     },
@@ -4780,7 +4796,7 @@
       "id": "feae1eec5a29",
       "kind": "source_topic_unmapped",
       "label": "spatial and immersive",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"spatial and immersive\": []",
       "summary": "Source topic \"spatial and immersive\" has no mapping (1 editions)"
     },
@@ -4791,7 +4807,7 @@
       "id": "a3806624e20f",
       "kind": "source_topic_unmapped",
       "label": "spectral analysis",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"spectral analysis\": []",
       "summary": "Source topic \"spectral analysis\" has no mapping (1 editions)"
     },
@@ -4802,7 +4818,7 @@
       "id": "04bdc9619121",
       "kind": "source_topic_unmapped",
       "label": "stability analysis",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"stability analysis\": []",
       "summary": "Source topic \"stability analysis\" has no mapping (1 editions)"
     },
@@ -4813,7 +4829,7 @@
       "id": "de6c493c99b9",
       "kind": "source_topic_unmapped",
       "label": "static analysis",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"static analysis\": []",
       "summary": "Source topic \"static analysis\" has no mapping (1 editions)"
     },
@@ -4824,7 +4840,7 @@
       "id": "86cf942a6cc9",
       "kind": "source_topic_unmapped",
       "label": "stochastic processes and their applications",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"stochastic processes and their applications\": []",
       "summary": "Source topic \"stochastic processes and their applications\" has no mapping (1 editions)"
     },
@@ -4836,7 +4852,7 @@
       "id": "f5ba7f9b96e5",
       "kind": "source_topic_unmapped",
       "label": "strategy",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"strategy\": []",
       "summary": "Source topic \"strategy\" has no mapping (2 editions)"
     },
@@ -4847,7 +4863,7 @@
       "id": "69a44c21bf14",
       "kind": "source_topic_unmapped",
       "label": "stream restoration",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"stream restoration\": []",
       "summary": "Source topic \"stream restoration\" has no mapping (1 editions)"
     },
@@ -4858,7 +4874,7 @@
       "id": "6e7c6177b603",
       "kind": "source_topic_unmapped",
       "label": "stroke",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"stroke\": []",
       "summary": "Source topic \"stroke\" has no mapping (1 editions)"
     },
@@ -4869,7 +4885,7 @@
       "id": "33494f79b938",
       "kind": "source_topic_unmapped",
       "label": "structural integrity",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"structural integrity\": []",
       "summary": "Source topic \"structural integrity\" has no mapping (1 editions)"
     },
@@ -4880,7 +4896,7 @@
       "id": "a1fa3e116f19",
       "kind": "source_topic_unmapped",
       "label": "structures exposed to fire",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"structures exposed to fire\": []",
       "summary": "Source topic \"structures exposed to fire\" has no mapping (1 editions)"
     },
@@ -4891,7 +4907,7 @@
       "id": "01ff4bf3b624",
       "kind": "source_topic_unmapped",
       "label": "student posters",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"student posters\": []",
       "summary": "Source topic \"student posters\" has no mapping (1 editions)"
     },
@@ -4902,7 +4918,7 @@
       "id": "27397440b767",
       "kind": "source_topic_unmapped",
       "label": "student research",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"student research\": []",
       "summary": "Source topic \"student research\" has no mapping (1 editions)"
     },
@@ -4913,7 +4929,7 @@
       "id": "800f47af8f57",
       "kind": "source_topic_unmapped",
       "label": "student short talks",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"student short talks\": []",
       "summary": "Source topic \"student short talks\" has no mapping (1 editions)"
     },
@@ -4924,7 +4940,7 @@
       "id": "9ac3b87d35ef",
       "kind": "source_topic_unmapped",
       "label": "sustainable and inclusive growth",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sustainable and inclusive growth\": []",
       "summary": "Source topic \"sustainable and inclusive growth\" has no mapping (1 editions)"
     },
@@ -4935,7 +4951,7 @@
       "id": "2474e602a5b3",
       "kind": "source_topic_unmapped",
       "label": "sustainable communities",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sustainable communities\": []",
       "summary": "Source topic \"sustainable communities\" has no mapping (1 editions)"
     },
@@ -4946,7 +4962,7 @@
       "id": "ba5e99722803",
       "kind": "source_topic_unmapped",
       "label": "sustainable construction",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sustainable construction\": []",
       "summary": "Source topic \"sustainable construction\" has no mapping (1 editions)"
     },
@@ -4957,7 +4973,7 @@
       "id": "d1c9fea0af12",
       "kind": "source_topic_unmapped",
       "label": "sustainable fashion",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sustainable fashion\": []",
       "summary": "Source topic \"sustainable fashion\" has no mapping (1 editions)"
     },
@@ -4968,7 +4984,7 @@
       "id": "bab7c5848db4",
       "kind": "source_topic_unmapped",
       "label": "sustainable metallurgical processes",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sustainable metallurgical processes\": []",
       "summary": "Source topic \"sustainable metallurgical processes\" has no mapping (1 editions)"
     },
@@ -4979,7 +4995,7 @@
       "id": "aab3d510c744",
       "kind": "source_topic_unmapped",
       "label": "sustainable partnerships",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sustainable partnerships\": []",
       "summary": "Source topic \"sustainable partnerships\" has no mapping (1 editions)"
     },
@@ -4990,7 +5006,7 @@
       "id": "de38d4c1002c",
       "kind": "source_topic_unmapped",
       "label": "sycl",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sycl\": []",
       "summary": "Source topic \"sycl\" has no mapping (1 editions)"
     },
@@ -5001,7 +5017,7 @@
       "id": "43fbc62148a3",
       "kind": "source_topic_unmapped",
       "label": "sysml v2 and kerml",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"sysml v2 and kerml\": []",
       "summary": "Source topic \"sysml v2 and kerml\" has no mapping (1 editions)"
     },
@@ -5012,7 +5028,7 @@
       "id": "043d9a0a0daa",
       "kind": "source_topic_unmapped",
       "label": "system design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"system design\": []",
       "summary": "Source topic \"system design\" has no mapping (1 editions)"
     },
@@ -5023,7 +5039,7 @@
       "id": "f8aac7a3b518",
       "kind": "source_topic_unmapped",
       "label": "system resilience",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"system resilience\": []",
       "summary": "Source topic \"system resilience\" has no mapping (1 editions)"
     },
@@ -5034,7 +5050,7 @@
       "id": "23c5f4a8e581",
       "kind": "source_topic_unmapped",
       "label": "systems design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"systems design\": []",
       "summary": "Source topic \"systems design\" has no mapping (1 editions)"
     },
@@ -5045,7 +5061,7 @@
       "id": "b50dbed47645",
       "kind": "source_topic_unmapped",
       "label": "systems of systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"systems of systems\": []",
       "summary": "Source topic \"systems of systems\" has no mapping (1 editions)"
     },
@@ -5056,7 +5072,7 @@
       "id": "0950e78aed46",
       "kind": "source_topic_unmapped",
       "label": "systems on a chip",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"systems on a chip\": []",
       "summary": "Source topic \"systems on a chip\" has no mapping (1 editions)"
     },
@@ -5067,7 +5083,7 @@
       "id": "405f1381ea84",
       "kind": "source_topic_unmapped",
       "label": "task development/implementation/assessment",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"task development/implementation/assessment\": []",
       "summary": "Source topic \"task development/implementation/assessment\" has no mapping (1 editions)"
     },
@@ -5078,7 +5094,7 @@
       "id": "b24fd7a8e67f",
       "kind": "source_topic_unmapped",
       "label": "technical and systemic perspectives",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"technical and systemic perspectives\": []",
       "summary": "Source topic \"technical and systemic perspectives\" has no mapping (1 editions)"
     },
@@ -5100,7 +5116,7 @@
       "id": "0674612bc0e6",
       "kind": "source_topic_unmapped",
       "label": "temporal graphs",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"temporal graphs\": []",
       "summary": "Source topic \"temporal graphs\" has no mapping (1 editions)"
     },
@@ -5111,7 +5127,7 @@
       "id": "4572b5a24274",
       "kind": "source_topic_unmapped",
       "label": "terminology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"terminology\": []",
       "summary": "Source topic \"terminology\" has no mapping (1 editions)"
     },
@@ -5122,7 +5138,7 @@
       "id": "5dd4eb5c6a93",
       "kind": "source_topic_unmapped",
       "label": "test",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"test\": []",
       "summary": "Source topic \"test\" has no mapping (1 editions)"
     },
@@ -5133,7 +5149,7 @@
       "id": "dd4baca1dc6a",
       "kind": "source_topic_unmapped",
       "label": "the changing nature of work",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"the changing nature of work\": []",
       "summary": "Source topic \"the changing nature of work\" has no mapping (1 editions)"
     },
@@ -5144,7 +5160,7 @@
       "id": "fd11dc8a03b0",
       "kind": "source_topic_unmapped",
       "label": "theories of uncertainty",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"theories of uncertainty\": []",
       "summary": "Source topic \"theories of uncertainty\" has no mapping (1 editions)"
     },
@@ -5155,7 +5171,7 @@
       "id": "5cce00406ed2",
       "kind": "source_topic_unmapped",
       "label": "thermodynamics",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"thermodynamics\": []",
       "summary": "Source topic \"thermodynamics\" has no mapping (1 editions)"
     },
@@ -5166,7 +5182,7 @@
       "id": "0254d7b51592",
       "kind": "source_topic_unmapped",
       "label": "time series",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"time series\": []",
       "summary": "Source topic \"time series\" has no mapping (1 editions)"
     },
@@ -5177,7 +5193,7 @@
       "id": "72a9ebfcc80a",
       "kind": "source_topic_unmapped",
       "label": "topology",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"topology\": []",
       "summary": "Source topic \"topology\" has no mapping (1 editions)"
     },
@@ -5188,7 +5204,7 @@
       "id": "9e96eada7d00",
       "kind": "source_topic_unmapped",
       "label": "tourism and hospitality",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"tourism and hospitality\": []",
       "summary": "Source topic \"tourism and hospitality\" has no mapping (1 editions)"
     },
@@ -5202,7 +5218,7 @@
       "id": "f2468e31d1eb",
       "kind": "source_topic_unmapped",
       "label": "tourism",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"tourism\": []",
       "summary": "Source topic \"tourism\" has no mapping (4 editions)"
     },
@@ -5213,7 +5229,7 @@
       "id": "583f890b9a56",
       "kind": "source_topic_unmapped",
       "label": "transformación social salud pública",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"transformaci\\u00f3n social salud p\\u00fablica\": []",
       "summary": "Source topic \"transformación social salud pública\" has no mapping (1 editions)"
     },
@@ -5224,7 +5240,7 @@
       "id": "5a92ad9291cd",
       "kind": "source_topic_unmapped",
       "label": "transformation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"transformation\": []",
       "summary": "Source topic \"transformation\" has no mapping (1 editions)"
     },
@@ -5235,7 +5251,7 @@
       "id": "282c95452a0b",
       "kind": "source_topic_unmapped",
       "label": "transformative learning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"transformative learning\": []",
       "summary": "Source topic \"transformative learning\" has no mapping (1 editions)"
     },
@@ -5246,7 +5262,7 @@
       "id": "a09d0480b9e2",
       "kind": "source_topic_unmapped",
       "label": "transmission",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"transmission\": []",
       "summary": "Source topic \"transmission\" has no mapping (1 editions)"
     },
@@ -5257,7 +5273,7 @@
       "id": "bbdcfce6c778",
       "kind": "source_topic_unmapped",
       "label": "transparency",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"transparency\": []",
       "summary": "Source topic \"transparency\" has no mapping (1 editions)"
     },
@@ -5268,7 +5284,7 @@
       "id": "b4aef041c9da",
       "kind": "source_topic_unmapped",
       "label": "trustworthy systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"trustworthy systems\": []",
       "summary": "Source topic \"trustworthy systems\" has no mapping (1 editions)"
     },
@@ -5279,7 +5295,7 @@
       "id": "64de6c826ac9",
       "kind": "source_topic_unmapped",
       "label": "ultrasonic testing",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"ultrasonic testing\": []",
       "summary": "Source topic \"ultrasonic testing\" has no mapping (1 editions)"
     },
@@ -5290,7 +5306,7 @@
       "id": "34ced49c998a",
       "kind": "source_topic_unmapped",
       "label": "uncertainty",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"uncertainty\": []",
       "summary": "Source topic \"uncertainty\" has no mapping (1 editions)"
     },
@@ -5301,7 +5317,7 @@
       "id": "5eeccbf82d6c",
       "kind": "source_topic_unmapped",
       "label": "university industry collaboration",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"university industry collaboration\": []",
       "summary": "Source topic \"university industry collaboration\" has no mapping (1 editions)"
     },
@@ -5312,7 +5328,7 @@
       "id": "f2dcd0ca74ef",
       "kind": "source_topic_unmapped",
       "label": "unmanned systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"unmanned systems\": []",
       "summary": "Source topic \"unmanned systems\" has no mapping (1 editions)"
     },
@@ -5323,7 +5339,7 @@
       "id": "87084c49e990",
       "kind": "source_topic_unmapped",
       "label": "unsupervised learning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"unsupervised learning\": []",
       "summary": "Source topic \"unsupervised learning\" has no mapping (1 editions)"
     },
@@ -5334,7 +5350,7 @@
       "id": "dae3d4f32e15",
       "kind": "source_topic_unmapped",
       "label": "urban and regional development",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"urban and regional development\": []",
       "summary": "Source topic \"urban and regional development\" has no mapping (1 editions)"
     },
@@ -5345,7 +5361,7 @@
       "id": "d1c696605717",
       "kind": "source_topic_unmapped",
       "label": "urban decarbonization",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"urban decarbonization\": []",
       "summary": "Source topic \"urban decarbonization\" has no mapping (1 editions)"
     },
@@ -5356,7 +5372,7 @@
       "id": "3a26cf593035",
       "kind": "source_topic_unmapped",
       "label": "urban regional planning development",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"urban regional planning development\": []",
       "summary": "Source topic \"urban regional planning development\" has no mapping (1 editions)"
     },
@@ -5367,7 +5383,7 @@
       "id": "171f919436c9",
       "kind": "source_topic_unmapped",
       "label": "urban resilience in african cities",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"urban resilience in african cities\": []",
       "summary": "Source topic \"urban resilience in african cities\" has no mapping (1 editions)"
     },
@@ -5378,7 +5394,7 @@
       "id": "34685acf841b",
       "kind": "source_topic_unmapped",
       "label": "urban",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"urban\": []",
       "summary": "Source topic \"urban\" has no mapping (1 editions)"
     },
@@ -5389,7 +5405,7 @@
       "id": "16312e550368",
       "kind": "source_topic_unmapped",
       "label": "usability",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"usability\": []",
       "summary": "Source topic \"usability\" has no mapping (1 editions)"
     },
@@ -5400,7 +5416,7 @@
       "id": "a8452a5e9b79",
       "kind": "source_topic_unmapped",
       "label": "user behavior modeling",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"user behavior modeling\": []",
       "summary": "Source topic \"user behavior modeling\" has no mapping (1 editions)"
     },
@@ -5411,7 +5427,7 @@
       "id": "f42bcd0cefa2",
       "kind": "source_topic_unmapped",
       "label": "user experience design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"user experience design\": []",
       "summary": "Source topic \"user experience design\" has no mapping (1 editions)"
     },
@@ -5422,7 +5438,7 @@
       "id": "0e2e0aac51a4",
       "kind": "source_topic_unmapped",
       "label": "user experience",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"user experience\": []",
       "summary": "Source topic \"user experience\" has no mapping (1 editions)"
     },
@@ -5433,7 +5449,7 @@
       "id": "186d09a243bd",
       "kind": "source_topic_unmapped",
       "label": "user modeling",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"user modeling\": []",
       "summary": "Source topic \"user modeling\" has no mapping (1 editions)"
     },
@@ -5445,7 +5461,7 @@
       "id": "9914cd2c0c11",
       "kind": "source_topic_unmapped",
       "label": "validation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"validation\": []",
       "summary": "Source topic \"validation\" has no mapping (2 editions)"
     },
@@ -5456,7 +5472,7 @@
       "id": "6e783d2bc3b9",
       "kind": "source_topic_unmapped",
       "label": "value alignment",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"value alignment\": []",
       "summary": "Source topic \"value alignment\" has no mapping (1 editions)"
     },
@@ -5467,7 +5483,7 @@
       "id": "b177f90e819f",
       "kind": "source_topic_unmapped",
       "label": "value independence",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"value independence\": []",
       "summary": "Source topic \"value independence\" has no mapping (1 editions)"
     },
@@ -5478,7 +5494,7 @@
       "id": "9d761e2e867d",
       "kind": "source_topic_unmapped",
       "label": "virtual exchange",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"virtual exchange\": []",
       "summary": "Source topic \"virtual exchange\" has no mapping (1 editions)"
     },
@@ -5489,7 +5505,7 @@
       "id": "3e79d5d4afda",
       "kind": "source_topic_unmapped",
       "label": "virtual systems",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"virtual systems\": []",
       "summary": "Source topic \"virtual systems\" has no mapping (1 editions)"
     },
@@ -5500,7 +5516,7 @@
       "id": "a198a36b9297",
       "kind": "source_topic_unmapped",
       "label": "vr",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"vr\": []",
       "summary": "Source topic \"vr\" has no mapping (1 editions)"
     },
@@ -5511,7 +5527,7 @@
       "id": "ae56d1e57577",
       "kind": "source_topic_unmapped",
       "label": "watermarking and model provenance",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"watermarking and model provenance\": []",
       "summary": "Source topic \"watermarking and model provenance\" has no mapping (1 editions)"
     },
@@ -5522,7 +5538,7 @@
       "id": "a82fb148a0bf",
       "kind": "source_topic_unmapped",
       "label": "weird machines",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"weird machines\": []",
       "summary": "Source topic \"weird machines\" has no mapping (1 editions)"
     },
@@ -5533,7 +5549,7 @@
       "id": "b457a432bfd0",
       "kind": "source_topic_unmapped",
       "label": "wetlands",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"wetlands\": []",
       "summary": "Source topic \"wetlands\" has no mapping (1 editions)"
     },
@@ -5544,7 +5560,7 @@
       "id": "7a27e5b3a4c7",
       "kind": "source_topic_unmapped",
       "label": "women inclusion and social transformation",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"women inclusion and social transformation\": []",
       "summary": "Source topic \"women inclusion and social transformation\" has no mapping (1 editions)"
     },
@@ -5555,7 +5571,7 @@
       "id": "f5598622dfa7",
       "kind": "source_topic_unmapped",
       "label": "workplace exposures",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"workplace exposures\": []",
       "summary": "Source topic \"workplace exposures\" has no mapping (1 editions)"
     },
@@ -5566,7 +5582,7 @@
       "id": "451698b33b1b",
       "kind": "source_topic_unmapped",
       "label": "workshops",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"workshops\": []",
       "summary": "Source topic \"workshops\" has no mapping (1 editions)"
     },
@@ -5577,7 +5593,7 @@
       "id": "5cf5ca471db5",
       "kind": "source_topic_unmapped",
       "label": "zero knowledge proofs",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"zero knowledge proofs\": []",
       "summary": "Source topic \"zero knowledge proofs\" has no mapping (1 editions)"
     },
@@ -5588,7 +5604,7 @@
       "id": "61d815ab0d54",
       "kind": "source_topic_unmapped",
       "label": "économie et finances",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"\\u00e9conomie et finances\": []",
       "summary": "Source topic \"économie et finances\" has no mapping (1 editions)"
     },
@@ -5597,7 +5613,7 @@
       "id": "2b7c72f62bc1",
       "kind": "topics_unknown",
       "name": "The 26th international conference of the college of dentistry",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: 26thasdc-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:26thASDC"
@@ -5615,7 +5631,7 @@
       "id": "8c09f9008334",
       "kind": "topics_unknown",
       "name": "III Congreso en Innovación Docente de las Universidades Madrileñas",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: 3congresomadrid-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:CongresoMadrID03"
@@ -5628,7 +5644,7 @@
       "id": "c9171cd3e593",
       "kind": "topics_unknown",
       "name": "46th ISTTE Annual Conference",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: 46thistteannualconference-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:ISTTE-27"
@@ -5654,7 +5670,7 @@
       "id": "6183d7875869",
       "kind": "topics_unknown",
       "name": "ASEAN International Research Conference 2026",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: airc-4351-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:AIRC_2026"
@@ -5680,7 +5696,7 @@
       "id": "e1e62c3fc70e",
       "kind": "topics_unknown",
       "name": "25th APacCHRIE Main Conference",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: apacchriemain-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:APacCHRIE2027Main"
@@ -5693,7 +5709,7 @@
       "id": "ea9c3b2e6be5",
       "kind": "topics_unknown",
       "name": "18th APacCHRIE Youth Conference",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: apacchrieyouth-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:APacCHRIE2027Youth"
@@ -5706,7 +5722,7 @@
       "id": "c919acd1cdeb",
       "kind": "topics_unknown",
       "name": "APORS Youth Forum 2026",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: aporsyouthforum-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:aporsyouthforum2026"
@@ -5761,7 +5777,7 @@
       "id": "b08a394c298c",
       "kind": "topics_unknown",
       "name": "Česká asociace pedagogického výzkumu",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: capv-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:capv2027"
@@ -5774,7 +5790,7 @@
       "id": "5ddcc69c97d6",
       "kind": "topics_unknown",
       "name": "Complex Adaptive Systems 2026",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cas-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:cas2026"
@@ -5816,7 +5832,7 @@
       "id": "025a9d01ad91",
       "kind": "topics_unknown",
       "name": "1.ª Conferência Internacional sobre Educação, Tecnologias e Inteligência Artificial",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cietia-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:cietia27"
@@ -5829,7 +5845,7 @@
       "id": "286064b2af5c",
       "kind": "topics_unknown",
       "name": "CILC 2026 Special Issue",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cilcsi-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:CILC26SI"
@@ -5842,7 +5858,7 @@
       "id": "9d1f3d14a4a4",
       "kind": "topics_unknown",
       "name": "Congreso Internacional de la Red de Investigación Interinstitucional",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ciredii-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:ciredii2027"
@@ -5860,7 +5876,7 @@
       "id": "e2c5aa9d805c",
       "kind": "topics_unknown",
       "name": "61 Congreso Internacional CLADEA",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: cladea-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:CLADEA2026"
@@ -5873,7 +5889,7 @@
       "id": "a1a6c89b61be",
       "kind": "topics_unknown",
       "name": "VI Congreso Internacional de Ciencias de la Gestión, PUCP",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: coinges-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:coinges2027-callforpapers"
@@ -5889,6 +5905,7 @@
       "new": false,
       "override_yaml": "- edition: conga-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "official:conga-2026",
         "openreview:CoNGA/2026/Conference"
       ],
       "summary": "conga-2026: no topic for \"Seventh Conference on Next Generation Arithmetic\"",
@@ -5912,7 +5929,7 @@
       "id": "bd8a033ce271",
       "kind": "topics_unknown",
       "name": "Congreso Nacional de I+D en Defensa y Seguridad 2026",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: desei-d-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:DESEid2026"
@@ -5977,7 +5994,7 @@
       "id": "ed3b1fed1a34",
       "kind": "topics_unknown",
       "name": "DementiaLab 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: dl27-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:DL27"
@@ -6007,7 +6024,7 @@
       "id": "ed70e570d21b",
       "kind": "topics_unknown",
       "name": "Earth Builder Summit 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ebs-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:EBS2027"
@@ -6033,7 +6050,7 @@
       "id": "efc1ddba6651",
       "kind": "topics_unknown",
       "name": "8th European Congress of Modern Greek Studies",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: eenspalermo-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:EENSPalermo-27"
@@ -6046,7 +6063,7 @@
       "id": "238bf88269af",
       "kind": "topics_unknown",
       "name": "Extraction et Gestion des Connaissances 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: egc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:egc2027"
@@ -6059,7 +6076,7 @@
       "id": "800568eb2a1d",
       "kind": "topics_unknown",
       "name": "13th Joint EuroSOI Workshop and International Conference on Ultimate Integration on Silicon",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: eurosoiulis-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:eurosoi2027"
@@ -6072,7 +6089,7 @@
       "id": "0eed7c41b4d6",
       "kind": "topics_unknown",
       "name": "EVA Berlin 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: evaberlin-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:evaberlin2027"
@@ -6085,7 +6102,7 @@
       "id": "ed051f27a842",
       "kind": "topics_unknown",
       "name": "The 6th Annual FHE.org Conference on Fully Homomorphic Encryption",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: fheorg-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:fheorg2027"
@@ -6100,7 +6117,7 @@
       "id": "bd53b40359e5",
       "kind": "topics_unknown",
       "name": "The XXIV International Conference on Gas Discharges and their Applications",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: gd-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:gd2027",
@@ -6114,7 +6131,7 @@
       "id": "92e67dfa0623",
       "kind": "topics_unknown",
       "name": "GLOW in Asia XV",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: glowinasia-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:glowinasia15"
@@ -6140,7 +6157,7 @@
       "id": "4b870778a88e",
       "kind": "topics_unknown",
       "name": "GRASFI-Asia 2nd Conference",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: grasfiasia-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:GRASFIAsia2027"
@@ -6153,7 +6170,7 @@
       "id": "2e05371558cb",
       "kind": "topics_unknown",
       "name": "HEUREKA 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: heureka-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:HEUREKA2027"
@@ -6166,7 +6183,7 @@
       "id": "6d1f053803aa",
       "kind": "topics_unknown",
       "name": "Horizons in STEM 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: horizons-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:horizons2027"
@@ -6179,7 +6196,7 @@
       "id": "b97f39b8fd83",
       "kind": "topics_unknown",
       "name": "9th Biennial IASPES International Conference Human Dignity and the Future of the Person: Revisiting Edith Stein",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: iaspes27-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:iaspes27"
@@ -6192,7 +6209,7 @@
       "id": "7476d611392b",
       "kind": "topics_unknown",
       "name": "IBE 2027 Annual Conference",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ibe-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:IBE2027"
@@ -6205,7 +6222,7 @@
       "id": "959ce59e9454",
       "kind": "topics_unknown",
       "name": "International Conference on Buddhonomics 2026",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icb-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:ICB2026"
@@ -6273,7 +6290,7 @@
       "id": "9156d0fc0794",
       "kind": "topics_unknown",
       "name": "8th International Conference of Photography & Theory",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: icpt-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:ICPT2026"
@@ -6299,7 +6316,7 @@
       "id": "fff039b7e203",
       "kind": "topics_unknown",
       "name": "Vacantscapes: Unfolding Interiors",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ie26-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:IE26"
@@ -6315,7 +6332,7 @@
       "id": "756067d6acef",
       "kind": "topics_unknown",
       "name": "XIII Conferência Ibérica de Inovação na Educação com TIC - Tecnologías para mejorar el aprendizaje en el ecosistema de Ciencia Abierta. Recursos Educativos",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ietic-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:ietic2027"
@@ -6328,7 +6345,7 @@
       "id": "37b6a97b53d0",
       "kind": "topics_unknown",
       "name": "9th Indian Lean Construction Conference - 2026",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ilcc-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:ILCC-2026"
@@ -6355,7 +6372,7 @@
       "id": "f2655caf664f",
       "kind": "topics_unknown",
       "name": "36th International Symposium on Shock Waves",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: issw36-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:issw36"
@@ -6399,7 +6416,7 @@
       "id": "774fb60c3813",
       "kind": "topics_unknown",
       "name": "Mid Atlantic Alt.Ctrl Symposium 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: maacs-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:MAACS2027"
@@ -6415,7 +6432,7 @@
       "id": "0a483bc29dae",
       "kind": "topics_unknown",
       "name": "MeCCSA Annual Conference 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: meccsa-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:MeCCSA-27"
@@ -6441,7 +6458,7 @@
       "id": "788662133835",
       "kind": "topics_unknown",
       "name": "XXXVI International Scientific Symposium Metrology and Metrology Assurance 2026",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: mma-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:MMA2026"
@@ -6454,7 +6471,7 @@
       "id": "4ba808957e2d",
       "kind": "topics_unknown",
       "name": "21. møte om norsk språk",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: mons21-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:mons21"
@@ -6506,7 +6523,7 @@
       "id": "3e1ec49700ad",
       "kind": "topics_unknown",
       "name": "«Gangur» – The flow of Time, From Methods and Models to Implementation in Services",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: nmtc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:nmtc2027"
@@ -6519,7 +6536,7 @@
       "id": "88bf8684e70c",
       "kind": "topics_unknown",
       "name": "Den 12. nasjonale forskningskonferansen om norsk som andrespråk",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: noa-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:noa2027"
@@ -6532,7 +6549,7 @@
       "id": "3593bfdc56e5",
       "kind": "topics_unknown",
       "name": "Nordic DiGRA 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: nordicdigra-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:NordicDiGRA2027"
@@ -6545,7 +6562,7 @@
       "id": "addd93f666b4",
       "kind": "topics_unknown",
       "name": "36th Nordic Workshop on Programming Theory",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: nwpt-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:nwpt-2026"
@@ -6558,7 +6575,7 @@
       "id": "3202709aabd1",
       "kind": "topics_unknown",
       "name": "2027 IEEE PES Generation, Transmission and Distribution Conference and Exposition ? Latin America",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: pesgtdlatinamerica-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:gtdla2027"
@@ -6588,7 +6605,7 @@
       "id": "4fe0ade45a7d",
       "kind": "topics_unknown",
       "name": "第23屆台灣電力電子研討會暨第47屆中華民國電力工程研討會",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: power-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:power2026"
@@ -6601,7 +6618,7 @@
       "id": "15277a1811ce",
       "kind": "topics_unknown",
       "name": "The Polymer Processing Society 2026",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: pps-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:PPS2026"
@@ -6632,7 +6649,7 @@
       "id": "f54ce000d092",
       "kind": "topics_unknown",
       "name": "第13回 実践的IT教育シンポジウム rePiT 2027 in つくば",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: repit-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:rePiT2027"
@@ -6645,7 +6662,7 @@
       "id": "62926d4fed28",
       "kind": "topics_unknown",
       "name": "Research Discovery by Integrating Recommenders with Scientometrics",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: researchdiscovery-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:ResearchDiscovery2026"
@@ -6658,7 +6675,7 @@
       "id": "8c071f6bcbad",
       "kind": "topics_unknown",
       "name": "Semantic Annotation for the Ancient World 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: sa4aw-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:sa4aw2027"
@@ -6684,7 +6701,7 @@
       "id": "08014c5b68e9",
       "kind": "topics_unknown",
       "name": "SAP North America Academic Conference 2027",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: sapnaac-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:SAPNAAC2027"
@@ -6697,7 +6714,7 @@
       "id": "b10f15865c27",
       "kind": "topics_unknown",
       "name": "スマート農業ワークショップ2026",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: saw-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:SAW2026"
@@ -6710,7 +6727,7 @@
       "id": "431b6d981fdb",
       "kind": "topics_unknown",
       "name": "Swansea–Delhi Dialogue — An Advanced Research Methods Workshop",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: sdd-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:SDD26"
@@ -6884,7 +6901,7 @@
       "id": "28fd78949011",
       "kind": "topics_unknown",
       "name": "2027 智慧領航✕共創永續：教學實踐與跨域創新研討會",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: tpiic-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:2027tpiic"
@@ -6923,7 +6940,7 @@
       "id": "ff4dc0142161",
       "kind": "topics_unknown",
       "name": "2027 Seoul Test of Time Award",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: twcseoultot-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:twc2027seoultot"
@@ -6962,7 +6979,7 @@
       "id": "37e3aa4ac26e",
       "kind": "topics_unknown",
       "name": "VII Conferencia Puertorriqueña de Salud Pública (VII-CPSP)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: viicpsp-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:VIICPSP_2027"
@@ -6980,7 +6997,7 @@
       "id": "1df6c765a48f",
       "kind": "topics_unknown",
       "name": "2027 West Federation CHRIE Regional Conference",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: wfchrie-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:2027WFCHRIE"
@@ -6995,7 +7012,7 @@
       "id": "8e4a1cb4cc18",
       "kind": "topics_unknown",
       "name": "The 13th Young Researchers Seminar",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: yrs-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "easychair:yrs2027"
@@ -7006,7 +7023,7 @@
     {
       "id": "a103513b01b5",
       "kind": "unparsed_record",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: easychair:2ndplw\n  acronym: \n  year: ",
       "raw": {
         "acronym": "2nd PLW",
@@ -7025,7 +7042,7 @@
     {
       "id": "23f40b24e690",
       "kind": "unparsed_record",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: easychair:AIMERS26_MAM\n  acronym: \n  year: ",
       "raw": {
         "acronym": "AIMERS26_MAM",
@@ -7044,7 +7061,7 @@
     {
       "id": "ae0794cdb9c5",
       "kind": "unparsed_record",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: easychair:ASNJ0\n  acronym: \n  year: ",
       "raw": {
         "acronym": "ASNJ0",
@@ -7063,7 +7080,7 @@
     {
       "id": "58e50b22be44",
       "kind": "unparsed_record",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: easychair:BRIDGE_SA-DH_26\n  acronym: \n  year: ",
       "raw": {
         "acronym": "BRIDGE-SA DH 26",
@@ -7082,7 +7099,7 @@
     {
       "id": "ee90f2fb1f79",
       "kind": "unparsed_record",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: easychair:DFW-26\n  acronym: \n  year: ",
       "raw": {
         "acronym": "DFW26",
@@ -7101,7 +7118,7 @@
     {
       "id": "17ca31507da6",
       "kind": "unparsed_record",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: easychair:EAP-CCS-026\n  acronym: \n  year: ",
       "raw": {
         "acronym": "EAP-CCS-026",
@@ -7120,7 +7137,7 @@
     {
       "id": "dcdf7bcea148",
       "kind": "unparsed_record",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: easychair:HealthSec-26\n  acronym: \n  year: ",
       "raw": {
         "acronym": "HealthSec'26",
@@ -7139,7 +7156,7 @@
     {
       "id": "c4c95ccfc1ff",
       "kind": "unparsed_record",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: easychair:LRA1\n  acronym: \n  year: ",
       "raw": {
         "acronym": "LRA1",
@@ -7158,7 +7175,7 @@
     {
       "id": "2a3bc2a30336",
       "kind": "unparsed_record",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: easychair:SAJBE0126\n  acronym: \n  year: ",
       "raw": {
         "acronym": "SAJBE 01/26",
@@ -7177,7 +7194,7 @@
     {
       "id": "a99b260d21b8",
       "kind": "unparsed_record",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: easychair:SecWeb3\n  acronym: \n  year: ",
       "raw": {
         "acronym": "SecWeb3",
@@ -7196,7 +7213,7 @@
     {
       "id": "b078feecba8f",
       "kind": "unparsed_record",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: easychair:iss09_26\n  acronym: \n  year: ",
       "raw": {
         "acronym": "ISS'09_26",
@@ -7215,7 +7232,7 @@
     {
       "id": "33e93bb24be0",
       "kind": "unparsed_record",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: easychair:ohaaivol6\n  acronym: \n  year: ",
       "raw": {
         "acronym": "OHAAI-Vol.6",
