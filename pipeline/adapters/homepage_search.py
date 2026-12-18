@@ -49,10 +49,12 @@ def has_website(edition):
 
 
 def targets(editions, found, today):
-    """Editions to search, soonest first: upcoming, with no website, not searched lately."""
+    """Editions to search, soonest first: upcoming, listed only by EasyChair, not searched lately."""
     chosen = []
     for edition in editions:
         if has_website(edition) or not edition.get("acronym") or not edition.get("year"):
+            continue
+        if {source.get("source") for source in edition.get("sources") or []} != {"easychair"}:
             continue
         if any("test" in str(flag) for flag in edition.get("flags") or []):
             continue

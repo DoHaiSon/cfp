@@ -46,3 +46,23 @@ def test_official_reads_a_found_website_and_checks_it_names_the_edition():
     assert official.select_editions([ISFF], TODAY) == []
     assert official.names_edition("Welcome to ISFF, Kyoto, March 2027", ISFF)
     assert not official.names_edition("Welcome to ISFF 2025", ISFF)
+
+
+def test_only_editions_listed_by_easychair_alone_are_searched():
+    wikicfp = dict(ISFF, id="w-2027", sources=[{"source": "wikicfp"}])
+    both = dict(ISFF, id="b-2027", sources=[{"source": "easychair"}, {"source": "wikicfp"}])
+    assert [e["id"] for e in search.targets([ISFF, wikicfp, both], {}, TODAY)] == ["10thisff-2027"]
+
+
+def test_found_website_that_names_the_edition_is_kept_without_dates():
+    from pipeline.tests.test_official_pages import FakeClient
+    site = "https://isff2027.example.jp/"
+    found = {ISFF["id"]: {"url": site}}
+    pages = {site: (200, "<html><body><h1>10th ISFF 2027</h1><p>Flash floods in wadi systems.</p></body></html>")}
+    records, _ = official.run(FakeClient(pages), TODAY, [ISFF], [], "2026-12-18T00:00:00Z",
+                              log=lambda line: None, found=found)
+    assert [record["homepage"] for record in records] == [site]
+    other = {site: (200, "<html><body><h1>Some other meeting</h1></body></html>")}
+    records, _ = official.run(FakeClient(other), TODAY, [ISFF], [], "2026-12-18T00:00:00Z",
+                              log=lambda line: None, found=found)
+    assert records == []
