@@ -128,12 +128,12 @@ DATE_TEXT = (
 )
 DATE_RE = re.compile(rf"(?<![\w/.-]){DATE_TEXT}(?![\w/])", re.I)
 DASH = r"\s*[-–—~]\s*|\s+to\s+|\s+đến\s+"
-# A range of event days: "July 16-17, 2027", "13 - 15 April 2027",
+# A range of event days: "July 16-17, 2027", "13 - 15 April 2027", "15 -17, October, 2026",
 # "June 30 - July 2, 2027", "2027, April 13-15", "13-15/04/2027",
 # "ngày 7 - 8 tháng 11 năm 2026".
 WHEN_TEXT = (
     rf"(?:{MONTH}{MSP}{DAY}(?:{DASH})(?:{MONTH}{MSP})?{DAY},?\s+{YEAR}"
-    rf"|{DAY}(?:\s+{MONTH})?(?:{DASH}){DAY}\s+{MONTH},?\s+{YEAR}"
+    rf"|{DAY}(?:\s+{MONTH})?(?:{DASH}){DAY},?\s+{MONTH},?\s+{YEAR}"
     rf"|{YEAR},?\s+{MONTH}{MSP}{DAY}(?:{DASH})(?:{MONTH}{MSP})?{DAY}"
     rf"|\d{{1,2}}(?:{DASH})\d{{1,2}}[/.]\d{{1,2}}[/.]{YEAR}"
     rf"|\d{{1,2}}[/.]\d{{1,2}}(?:{DASH})\d{{1,2}}[/.]\d{{1,2}}[/.]{YEAR}"
@@ -192,6 +192,16 @@ HELD_RE = re.compile(
     r"|is\s+organi[sz]ed|được\s+tổ\s+chức|diễn\s+ra)\b[^.;]*?\b(?:in|at|tại)\s+(?P<place>[^.;!?]+)",
     re.I,
 )
+# A sentence that says when the event happens: "FAIR'2026 will be held ...
+# on October 8-9, 2026", "Hội thảo ... được tổ chức tại Hà Nội vào các ngày
+# 7 - 8 tháng 11 năm 2026".
+HELD_WHEN_RE = re.compile(
+    r"\b(?:will\s+be\s+held|is\s+held|be\s+held|will\s+take\s+place|takes\s+place|take\s+place|will\s+run"
+    r"|join\s+us|tổ\s+chức|diễn\s+ra)\b", re.I)
+EVENT_WORD_RE = re.compile(r"conference|symposium|workshop|congress|meeting|forum|summit|hội\s+(?:nghị|thảo)", re.I)
+# Clock times next to event dates: "08h00 - 17h00 (15 -17, October, 2026)".
+CLOCK_RE = re.compile(r"\b\d{1,2}(?:[:.h]\d{2})\s*(?:[ap]\.?m\.?)?(?:\s*[-–—]\s*\d{1,2}(?:[:.h]\d{2})\s*(?:[ap]\.?m\.?)?)?",
+                      re.I)
 EXTEND_RE = re.compile(r"extend|postpone|new\s+deadline|firm|moved|deferred|gia\s+hạn|→|->", re.I)
 PREVIOUS_BEFORE_RE = re.compile(r"(?:from|was|originally|old|previously|trước\s+đây)\s*[:(]?\s*$", re.I)
 CURRENT_BEFORE_RE = re.compile(r"(?:extended\s+to|postponed\s+to|moved\s+to|to|until|now|gia\s+hạn\s+(?:đến|tới))\s*[:(]?\s*$", re.I)
@@ -915,6 +925,41 @@ def _full_range(text):
     return bool(start and end)
 
 
+def _bare_when(text, when, countries):
+    """Whether ``text`` holds nothing but the range ``when``, clock times and a place."""
+    rest = CLOCK_RE.sub(" ", text.replace(when, " ")).strip(BULLETS + " .,;@")
+    return not re.search(r"[^\W\d_]", rest) or bool(is_place(rest, countries))
+
+
+def page_when(lines, year, countries):
+    """Event dates written anywhere on the page with no label.
+
+    Two kinds of line count: a line that is only a full range of the edition
+    year, with clock times or a place ("08h00 - 17h00 (15 -17, October,
+    2026)", "June 28 - July 2, 2027"), and a sentence about the event that
+    gives such a range ("The 19th FAIR Conference will be held ... on October
+    8-9, 2026"). Every such range on the page must give the same days, so a
+    page that lists several events gives none.
+
+    Returns
+    -------
+    A list with the range text, or an empty list.
+    """
+    found = []
+    for line in lines:
+        text = line["text"]
+        if len(text) > 600:
+            continue
+        when = _when_candidate(text, year)
+        if not when or not _full_range(when):
+            continue
+        bare = len(text) <= 200 and _bare_when(text, when, countries)
+        if bare or (HELD_WHEN_RE.search(text) and EVENT_WORD_RE.search(text)):
+            found.append(when)
+    days = {date_parser.parse_range(value) for value in found}
+    return found[:1] if len(days) == 1 else []
+
+
 def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
     """Read important dates, event dates and place from one page.
 
@@ -1034,10 +1079,18 @@ def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
             result["found"].append("labelled_dates")
     settle_final(by_type)
     # 3. Event dates on a labelled line.
-    for line in lines:
+    for index, line in enumerate(lines):
         if when_labelled:
             break
         if len(line["text"]) > 200:
+            continue
+        # A label alone on its line ("CONFERENCE DATE"), the dates on the next.
+        if len(line["text"]) <= 60 and CONFERENCE_LABEL_RE.match(line["text"]):
+            for following in lines[index + 1:index + 3]:
+                when = _when_candidate(following["text"], year)
+                if when:
+                    when_labelled.append(when)
+                    break
             continue
         when = _when_candidate(line["text"], year)
         found = find_dates(line)
@@ -1069,6 +1122,13 @@ def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
                 when_near.append(when)
             if place_near is None:
                 place_near = is_place(rest, countries)
+        # A banner can put "Hiroshima, Japan | August 23 - 25, 2027" above
+        # the title.
+        for before in lines[max(0, index - 2):index]:
+            when = _when_candidate(before["text"], year)
+            if when and _bare_when(before["text"], when, countries):
+                when_near.append(when)
+    when_page = [] if when_labelled or when_near else page_when(lines, year, countries)
     if when_labelled:
         result["when"] = when_labelled[0]
         result["found"].append("when_labelled")
@@ -1076,6 +1136,9 @@ def extract_page(html_text, acronym=None, year=None, name=None, countries=None):
         full = [value for value in when_near if _full_range(value)]
         result["when"] = (full or when_near)[0]
         result["found"].append("when_title")
+    elif when_page:
+        result["when"] = when_page[0]
+        result["found"].append("when_page")
     event_start, event_end = date_parser.parse_range(result["when"]) if result["when"] else (None, None)
     # Order first, so a main date that breaks the order (I2MTC's stray
     # "Accept/Reject Notification" before its paper deadline) does not keep

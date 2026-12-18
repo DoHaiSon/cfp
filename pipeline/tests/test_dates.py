@@ -42,3 +42,9 @@ def test_ranges():
     assert dates.parse_range("2027-02-01") == (date(2027, 2, 1), date(2027, 2, 1))
     assert dates.parse_range("2027-02-01 - 2027-02-03") == (date(2027, 2, 1), date(2027, 2, 3))
     assert dates.parse_range("to be announced") == (None, None)
+
+
+def test_vietnamese_dates():
+    assert dates.parse_range("ngày 7 - 8 tháng 11 năm 2026") == (date(2026, 11, 7), date(2026, 11, 8))
+    assert dates.parse_date("ngày 8 tháng 11, 2026") == date(2026, 11, 8)
+    assert dates.parse_range("15 -17, October, 2026") == (date(2026, 10, 15), date(2026, 10, 17))
