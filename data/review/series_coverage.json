@@ -61,8 +61,8 @@
    "total": 3
   },
   {
-   "between": 3,
-   "covered": 15,
+   "between": 2,
+   "covered": 16,
    "field": "security",
    "label": "Security, privacy and cryptography",
    "missing": 0,
@@ -191,8 +191,8 @@
    "total": 13
   },
   {
-   "between": 5,
-   "covered": 9,
+   "between": 4,
+   "covered": 10,
    "field": "systems",
    "label": "Systems",
    "missing": 0,
@@ -449,7 +449,8 @@
    "address": null,
    "editions": [
     "raid-2025",
-    "raid-2026"
+    "raid-2026",
+    "raid-2027"
    ],
    "field": "security",
    "kind": "conference",
@@ -457,8 +458,10 @@
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "raid-2027"
+   ]
   },
   {
    "acronym": "PETS",
@@ -4609,7 +4612,8 @@
    "address": null,
    "editions": [
     "rtss-2025",
-    "rtss-2026"
+    "rtss-2026",
+    "rtss-2027"
    ],
    "field": "systems",
    "kind": "conference",
@@ -4617,8 +4621,10 @@
    "name_mismatch": false,
    "rank": "A",
    "source": "ICORE2026",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "rtss-2027"
+   ]
   },
   {
    "acronym": "SANER",

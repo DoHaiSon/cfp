@@ -10,7 +10,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | NLP and speech | 13 | 7 | 5 | 0 | 1 | 92% |
 | Data, databases and IR | 18 | 15 | 3 | 0 | 0 | 100% |
 | Multimedia | 3 | 3 | 0 | 0 | 0 | 100% |
-| Security, privacy and cryptography | 18 | 15 | 3 | 0 | 0 | 100% |
+| Security, privacy and cryptography | 18 | 16 | 2 | 0 | 0 | 100% |
 | Networking | 12 | 11 | 1 | 0 | 0 | 100% |
 | Communications | 6 | 6 | 0 | 0 | 0 | 100% |
 | Mobile and IoT | 8 | 6 | 1 | 0 | 1 | 88% |
@@ -23,13 +23,13 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Programming languages | 9 | 8 | 1 | 0 | 0 | 100% |
 | Software engineering | 18 | 18 | 0 | 0 | 0 | 100% |
 | Architecture and EDA | 13 | 10 | 3 | 0 | 0 | 100% |
-| Systems | 14 | 9 | 5 | 0 | 0 | 100% |
+| Systems | 14 | 10 | 4 | 0 | 0 | 100% |
 | Human-computer interaction | 8 | 8 | 0 | 0 | 0 | 100% |
 | Graphics and VR | 7 | 7 | 0 | 0 | 0 | 100% |
 | Computing education | 6 | 5 | 0 | 0 | 1 | 83% |
 | Applied computing | 6 | 4 | 1 | 0 | 1 | 83% |
 | Information systems | 1 | 1 | 0 | 0 | 0 | 100% |
-| **All** | 250 | 192 | 43 | 1 | 14 | 94% |
+| **All** | 250 | 194 | 41 | 1 | 14 | 94% |
 
 ## Missing (14)
 
