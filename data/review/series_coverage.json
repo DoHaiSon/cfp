@@ -141,8 +141,8 @@
    "total": 10
   },
   {
-   "between": 2,
-   "covered": 5,
+   "between": 3,
+   "covered": 4,
    "field": "robotics",
    "label": "Robotics",
    "missing": 2,
@@ -171,8 +171,8 @@
    "total": 9
   },
   {
-   "between": 1,
-   "covered": 17,
+   "between": 0,
+   "covered": 18,
    "field": "software-engineering",
    "label": "Software engineering",
    "missing": 0,
@@ -191,8 +191,8 @@
    "total": 13
   },
   {
-   "between": 4,
-   "covered": 10,
+   "between": 5,
+   "covered": 9,
    "field": "systems",
    "label": "Systems",
    "missing": 0,
@@ -201,8 +201,8 @@
    "total": 14
   },
   {
-   "between": 1,
-   "covered": 7,
+   "between": 0,
+   "covered": 8,
    "field": "hci",
    "label": "Human-computer interaction",
    "missing": 0,
@@ -1730,10 +1730,8 @@
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "covered",
-   "upcoming": [
-    "wafr-2026"
-   ]
+   "status": "between",
+   "upcoming": []
   },
   {
    "acronym": "FUSION",
@@ -3274,10 +3272,8 @@
    "name_mismatch": true,
    "rank": null,
    "source": "reference_series",
-   "status": "covered",
-   "upcoming": [
-    "atc-2026"
-   ]
+   "status": "between",
+   "upcoming": []
   },
   {
    "acronym": "HotOS",
@@ -3945,7 +3941,8 @@
    "address": null,
    "editions": [
     "assets-2025",
-    "assets-2026"
+    "assets-2026",
+    "assets-2027"
    ],
    "field": "hci",
    "kind": "conference",
@@ -3953,8 +3950,10 @@
    "name_mismatch": false,
    "rank": "A",
    "source": "ICORE2026",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "assets-2027"
+   ]
   },
   {
    "acronym": "CADE",
@@ -4102,7 +4101,8 @@
    "address": null,
    "editions": [
     "esem-2025",
-    "esem-2026"
+    "esem-2026",
+    "esem-2027"
    ],
    "field": "software-engineering",
    "kind": "conference",
@@ -4110,8 +4110,10 @@
    "name_mismatch": false,
    "rank": "A",
    "source": "ICORE2026",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "esem-2027"
+   ]
   },
   {
    "acronym": "FC",

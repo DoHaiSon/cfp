@@ -18,13 +18,13 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Information theory | 7 | 3 | 3 | 0 | 1 | 86% |
 | Information fusion and tracking | 3 | 1 | 0 | 0 | 2 | 33% |
 | Control | 10 | 7 | 1 | 0 | 2 | 80% |
-| Robotics | 9 | 5 | 2 | 0 | 2 | 78% |
+| Robotics | 9 | 4 | 3 | 0 | 2 | 78% |
 | Theory and algorithms | 16 | 12 | 2 | 1 | 1 | 88% |
 | Programming languages | 9 | 8 | 1 | 0 | 0 | 100% |
-| Software engineering | 18 | 17 | 1 | 0 | 0 | 100% |
+| Software engineering | 18 | 18 | 0 | 0 | 0 | 100% |
 | Architecture and EDA | 13 | 10 | 3 | 0 | 0 | 100% |
-| Systems | 14 | 10 | 4 | 0 | 0 | 100% |
-| Human-computer interaction | 8 | 7 | 1 | 0 | 0 | 100% |
+| Systems | 14 | 9 | 5 | 0 | 0 | 100% |
+| Human-computer interaction | 8 | 8 | 0 | 0 | 0 | 100% |
 | Graphics and VR | 7 | 7 | 0 | 0 | 0 | 100% |
 | Computing education | 6 | 5 | 0 | 0 | 1 | 83% |
 | Applied computing | 6 | 4 | 1 | 0 | 1 | 83% |
