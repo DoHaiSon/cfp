@@ -408,6 +408,7 @@ function prime(element, direction, offset, width) {
   const ghost = element.parentElement && !reducedMotion() ? ghostOf(element) : null;
   element.style.transform = "";
   primed = {
+    target: element,
     from: offset + sign * width,
     ghost,
     ghostFrom: offset,
@@ -415,6 +416,27 @@ function prime(element, direction, offset, width) {
     // A turn that changes no page leaves no copy behind.
     timer: setTimeout(dropPrimed, 600),
   };
+}
+
+/**
+ * Distance from a page to the one beside it: its width and the gap
+ * between its columns, so the last column of one page and the first of the
+ * next stand as far apart as two columns of one page.
+ *
+ * Parameters
+ * ----------
+ * element
+ *     The page.
+ * width
+ *     Its width.
+ *
+ * Returns
+ * -------
+ * The distance in whole CSS pixels.
+ */
+function pitchOf(element, width) {
+  const gap = parseFloat(getComputedStyle(element).columnGap);
+  return Math.round(width + (Number.isFinite(gap) ? gap : 0));
 }
 
 /**
@@ -437,8 +459,11 @@ function prime(element, direction, offset, width) {
  *     element drawn like the grid with the page beside it, or null. The
  *     pages beside ride along with the finger, as the pages of the iPhone
  *     home screen, so a slow drag never shows an empty edge.
+ * options
+ *     Object with ``fitHeight``, true to give the pages beside the height
+ *     of the grid, for pages that fill a box of a set height.
  */
-export function followSwipe(surface, grid, onSwipe, side = null) {
+export function followSwipe(surface, grid, onSwipe, side = null, options = {}) {
   let drag = null;
 
   /** Put the pages beside the grid, out of sight past its edges. */
@@ -455,6 +480,7 @@ export function followSwipe(surface, grid, onSwipe, side = null) {
       page.style.left = `${element.offsetLeft}px`;
       page.style.top = `${element.offsetTop}px`;
       page.style.width = `${element.offsetWidth}px`;
+      if (options.fitHeight) page.style.height = `${element.offsetHeight}px`;
       element.after(page);
       sides.push({ page, sign: step === "next" ? 1 : -1 });
     }
@@ -463,7 +489,7 @@ export function followSwipe(surface, grid, onSwipe, side = null) {
 
   function moveSides(current) {
     for (const { page, sign } of current.sides) {
-      page.style.transform = `translateX(${current.offset + sign * current.width}px)`;
+      page.style.transform = `translateX(${current.offset + sign * current.pitch}px)`;
     }
   }
 
@@ -485,16 +511,16 @@ export function followSwipe(surface, grid, onSwipe, side = null) {
       dropSides(current);
       return;
     }
-    const options = { duration: SLIDE_MS * 0.8, easing: EASE };
+    const timing = { duration: SLIDE_MS * 0.8, easing: EASE };
     track(element.animate(
       [{ transform: `translateX(${offset}px)` }, { transform: "translateX(0)" }],
-      options,
+      timing,
     ));
     const sides = current.sides.splice(0);
     for (const { page, sign } of sides) {
       const back = page.animate(
-        [{ transform: `translateX(${offset + sign * current.width}px)` }, { transform: `translateX(${sign * current.width}px)` }],
-        { ...options, fill: "forwards" },
+        [{ transform: `translateX(${offset + sign * current.pitch}px)` }, { transform: `translateX(${sign * current.pitch}px)` }],
+        { ...timing, fill: "forwards" },
       );
       back.finished.catch(() => {}).finally(() => dropSides({ sides: [{ page }] }));
     }
@@ -512,7 +538,7 @@ export function followSwipe(surface, grid, onSwipe, side = null) {
     abandon();
     if (event.touches.length !== 1) return;
     const touch = event.touches[0];
-    drag = { x: touch.clientX, y: touch.clientY, time: Date.now(), axis: "", element: null, width: 0, offset: 0, sides: [] };
+    drag = { x: touch.clientX, y: touch.clientY, time: Date.now(), axis: "", element: null, width: 0, pitch: 0, offset: 0, sides: [] };
   }, { passive: true });
 
   surface.addEventListener("touchmove", (event) => {
@@ -529,6 +555,7 @@ export function followSwipe(surface, grid, onSwipe, side = null) {
       dropPrimed();
       drag.element = element;
       drag.width = element.getBoundingClientRect().width || surface.getBoundingClientRect().width;
+      drag.pitch = pitchOf(element, drag.width);
       element.classList.add("cfp-dragging");
       drag.sides = attachSides(element);
       drawRowsSeen(element, ...drag.sides.map(({ page }) => page));
@@ -564,7 +591,7 @@ export function followSwipe(surface, grid, onSwipe, side = null) {
     dropSides(current);
     if (element) {
       element.classList.remove("cfp-dragging");
-      prime(element, direction, current.offset, width);
+      prime(element, direction, current.offset, current.pitch || width);
     }
     onSwipe(direction);
     // After the microtask that starts the slide.

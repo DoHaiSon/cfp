@@ -12,6 +12,11 @@
   touch-action: pan-y pinch-zoom;
 }
 
+/* The month of a wider screen follows a finger sideways too. */
+#calendar {
+  touch-action: pan-y pinch-zoom;
+}
+
 /* On a touch screen the grids that slide stay on a layer of their own. A
    grid that leaves its layer when a slide ends is painted again in the
    page, and on a phone that takes the frames where it comes to rest. */

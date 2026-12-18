@@ -32,7 +32,7 @@ import { isPhone } from "./screen.js";
 import { createSearch } from "./search_ui.js";
 import { applyTheme, nextTheme, storedTheme } from "./theme.js";
 import { formatDay } from "./timefmt.js";
-import { afterMotion, followWheel, isMoving, slideOnChange, whenIdle, zoomView } from "./transitions.js";
+import { afterMotion, followSwipe, followWheel, isMoving, slideOnChange, whenIdle, zoomView } from "./transitions.js";
 import { daysUntil, searchTarget, upcomingDeadlines } from "./upcoming.js";
 import { decodeState, encodeState } from "./url_state.js";
 import { addYears, yearOf } from "./year_math.js";
@@ -545,6 +545,10 @@ async function start() {
       prepareMonthSides();
     },
   });
+  // On a touch screen wider than a phone, as an iPad, the month follows a
+  // finger sideways as the phone month does.
+  followSwipe($("calendar"), () => $("calendar"), (direction) => move(direction === "next" ? 1 : -1),
+    (step) => calendar.side(step), { fitHeight: true });
   // The calendar fills its area, so measure it again when the area changes,
   // for example when the banner or the row of filters shows.
   if ("ResizeObserver" in window) {

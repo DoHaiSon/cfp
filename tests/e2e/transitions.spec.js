@@ -245,6 +245,29 @@ test.describe("phone", () => {
     await expect(page.locator("#range-title")).toHaveText("2027");
   });
 
+  test("two years dragged side by side keep the gap of their columns", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}&view=year`);
+    await page.evaluate(() => {
+      const element = document.getElementById("year-view");
+      const touch = (x) => new Touch({ identifier: 1, target: element, clientX: x, clientY: 300 });
+      const send = (type, x) => element.dispatchEvent(new TouchEvent(type, { bubbles: true, touches: [touch(x)], changedTouches: [touch(x)] }));
+      send("touchstart", 100);
+      for (let step = 1; step <= 6; step += 1) send("touchmove", 100 + step * 25);
+    });
+    await expect(page.locator('#year-view .cfp-side:has([data-month^="2026-"])')).toHaveCount(1);
+    const gaps = await page.evaluate(() => {
+      const grid = document.querySelector("#year-view > .year-grid:not(.cfp-side):not(.cfp-ghost)");
+      const side = [...document.querySelectorAll("#year-view > .cfp-side")].find((page) => page.querySelector('[data-month^="2026-"]'));
+      const left = Math.min(...[...grid.querySelectorAll(".ym")].map((month) => month.getBoundingClientRect().left));
+      const right = Math.max(...[...side.querySelectorAll(".ym")].map((month) => month.getBoundingClientRect().right));
+      return { between: left - right, column: parseFloat(getComputedStyle(grid).columnGap) };
+    });
+    expect(gaps.column).toBeGreaterThan(0);
+    expect(Math.abs(gaps.between - gaps.column)).toBeLessThanOrEqual(1.5);
+    await page.evaluate(() => document.getElementById("year-view").dispatchEvent(new TouchEvent("touchcancel", { bubbles: true })));
+    await expect(page.locator("#year-view .cfp-side")).toHaveCount(0, { timeout: 10000 });
+  });
+
   test("the years that slide draw the months on the screen", async ({ page }) => {
     await openSite(page, `date=${SAMPLE_MONTH}&view=year`);
     await slowDown(page);
@@ -348,6 +371,35 @@ async function hover(page, selector) {
 async function scroll(page, dy, notches) {
   for (let notch = 0; notch < notches; notch += 1) await page.mouse.wheel(0, dy);
 }
+
+test.describe("touch on a tablet", () => {
+  test.use({ viewport: { width: 820, height: 1180 }, hasTouch: true });
+
+  test("a swipe turns the month and a slow drag shows the month beside", async ({ page }) => {
+    await openSite(page, `date=${SAMPLE_MONTH}`);
+    await expect(page.locator("#calendar")).toBeVisible();
+    await expect(page.locator("#range-title")).toHaveText("March 2027");
+    const drag = (moves, up) => page.evaluate(([count, lift]) => {
+      const element = document.getElementById("calendar");
+      const box = element.getBoundingClientRect();
+      const y = box.top + box.height / 2;
+      const touch = (x) => new Touch({ identifier: 1, target: element, clientX: x, clientY: y });
+      const send = (type, x) => element.dispatchEvent(new TouchEvent(type, { bubbles: true, touches: type === "touchend" ? [] : [touch(x)], changedTouches: [touch(x)] }));
+      const start = box.right - 40;
+      send("touchstart", start);
+      for (let step = 1; step <= count; step += 1) send("touchmove", start - step * 50);
+      if (lift) send("touchend", start - count * 50);
+    }, [moves, up]);
+    await drag(3, false);
+    await expect(page.locator("#pages > .cfp-side")).toHaveCount(2);
+    await page.evaluate(() => document.getElementById("calendar").dispatchEvent(new TouchEvent("touchcancel", { bubbles: true })));
+    await expect(page.locator("#pages > .cfp-side")).toHaveCount(0, { timeout: 10000 });
+    await expect(page.locator("#range-title")).toHaveText("March 2027");
+    await drag(6, true);
+    await expect(page.locator("#range-title")).toHaveText("April 2027");
+    await expect(page.locator("#pages > .cfp-ghost")).toHaveCount(0, { timeout: 10000 });
+  });
+});
 
 test.describe("wheel on a wide screen", () => {
   test("one flick of the wheel turns exactly one month, down for the next", async ({ page }) => {
