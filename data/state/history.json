@@ -1213,7 +1213,7 @@
       }
     ]
   },
-  "cgi-2027": {
+  "cgiai-2027": {
     "main/notification": [
       {
         "detected_at": "2026-12-15T22:50:25Z",
@@ -1471,6 +1471,17 @@
         "new": "2027-01-21T23:59:00-12:00",
         "old": "2027-02-15T23:59:00-12:00",
         "source": "official"
+      }
+    ]
+  },
+  "cicps-2027": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-18T02:30:28Z",
+        "kind": "extended",
+        "new": "2026-09-30T23:59:00-12:00",
+        "old": "2026-09-07T23:59:00-12:00",
+        "source": "easychair"
       }
     ]
   },
@@ -4623,6 +4634,17 @@
       }
     ]
   },
+  "greenai-2027-1298": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T22:50:25Z",
+        "kind": "source_change",
+        "new": "2027-03-24T23:59:00-12:00",
+        "old": "2027-02-19T23:59:00-12:00",
+        "source": "official"
+      }
+    ]
+  },
   "gsets-2027": {
     "main/abstract": [
       {
@@ -5381,6 +5403,17 @@
     ]
   },
   "iccece-2027": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-15T22:50:25Z",
+        "kind": "source_change",
+        "new": "2026-10-30T23:59:00-12:00",
+        "old": "2026-12-15T23:59:00-12:00",
+        "source": "official"
+      }
+    ]
+  },
+  "iccece-413b-2027": {
     "main/camera_ready": [
       {
         "detected_at": "2026-12-15T22:50:25Z",
@@ -5521,6 +5554,26 @@
         "kind": "source_change",
         "new": "2026-12-15T23:59:00-12:00",
         "old": "2026-12-15T23:59:59-12:00",
+        "source": "official"
+      }
+    ]
+  },
+  "icdip-2027": {
+    "main/notification": [
+      {
+        "detected_at": "2026-12-15T22:50:25Z",
+        "kind": "changed",
+        "new": "2027-01-30T23:59:00-12:00",
+        "old": "2026-12-30T23:59:00-12:00",
+        "source": "official"
+      }
+    ],
+    "main/registration": [
+      {
+        "detected_at": "2026-12-15T22:50:25Z",
+        "kind": "extended",
+        "new": "2027-02-15T23:59:00-12:00",
+        "old": "2027-01-30T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -9472,7 +9525,7 @@
       }
     ]
   },
-  "scsnai-2027": {
+  "scsn27ai-2027": {
     "main/abstract": [
       {
         "detected_at": "2026-12-15T22:50:25Z",
@@ -10154,26 +10207,6 @@
       }
     ]
   },
-  "spieicdip-2027": {
-    "main/notification": [
-      {
-        "detected_at": "2026-12-15T22:50:25Z",
-        "kind": "changed",
-        "new": "2027-01-30T23:59:00-12:00",
-        "old": "2026-12-30T23:59:00-12:00",
-        "source": "official"
-      }
-    ],
-    "main/registration": [
-      {
-        "detected_at": "2026-12-15T22:50:25Z",
-        "kind": "extended",
-        "new": "2027-02-15T23:59:00-12:00",
-        "old": "2027-01-30T23:59:00-12:00",
-        "source": "official"
-      }
-    ]
-  },
   "spm-2027": {
     "main/abstract": [
       {
@@ -10199,17 +10232,6 @@
         "kind": "source_change",
         "new": "2027-02-07T23:59:00-12:00",
         "old": "2027-02-07T23:59:59-12:00",
-        "source": "official"
-      }
-    ]
-  },
-  "springericiea-2027": {
-    "main/submission": [
-      {
-        "detected_at": "2026-12-15T22:01:37Z",
-        "kind": "source_change",
-        "new": "2026-12-30T23:59:00-12:00",
-        "old": "2026-12-20T23:59:00-12:00",
         "source": "official"
       }
     ]
@@ -10592,6 +10614,17 @@
       }
     ]
   },
+  "tritonnext-2027": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-18T02:30:28Z",
+        "kind": "moved_earlier",
+        "new": "2026-11-30T23:59:00-12:00",
+        "old": "2026-12-07T23:59:00-12:00",
+        "source": "easychair"
+      }
+    ]
+  },
   "trusttfmsatml-2027": {
     "main/notification": [
       {
@@ -10648,6 +10681,17 @@
         "new": "2027-02-26T23:59:00-12:00",
         "old": "2027-02-26T23:59:59-12:00",
         "source": "wikicfp"
+      }
+    ]
+  },
+  "ucc-2026": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-18T02:30:28Z",
+        "kind": "moved_earlier",
+        "new": "2026-08-19T23:59:00-12:00",
+        "old": "2026-09-11T23:59:00-12:00",
+        "source": "easychair"
       }
     ]
   },
