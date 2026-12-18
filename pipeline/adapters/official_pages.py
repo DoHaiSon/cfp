@@ -82,6 +82,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = "official"
 OUT_DIR = ROOT / "data" / "raw" / SOURCE
 EDITIONS_DIR = ROOT / "data" / "public" / "editions"
+# Websites found by a search for editions no source links (homepage_search.py).
+FOUND_FILE = ROOT / "data" / "raw" / "official" / "found_homepages.json"
 SERIES_FILE = Path(__file__).resolve().parent / "config" / "vietnam_series.yaml"
 REFERENCE_FILE = Path(__file__).resolve().parent / "config" / "reference_series.yaml"
 SOCIAL_FILE = Path(__file__).resolve().parent / "config" / "social_series.yaml"
@@ -1612,6 +1614,14 @@ def read_site(client, url, acronym, year, name, countries, budget):
     return result
 
 
+def load_json(path):
+    """Contents of a JSON file, ``{}`` when it is missing or broken."""
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def load_editions(folder=EDITIONS_DIR):
     """Published editions, one dict per ``editions/<id>.json`` file."""
     editions = []
@@ -1657,7 +1667,7 @@ def missing_parts(edition):
     return missing
 
 
-def select_editions(editions, today):
+def select_editions(editions, today, found=None):
     """Editions worth a visit to their homepage, most useful first.
 
     Parameters
@@ -1681,7 +1691,12 @@ def select_editions(editions, today):
             continue
         homepage = edition.get("homepage")
         if not homepage or not str(homepage).startswith(("http://", "https://")) or is_submission_host(homepage):
-            continue
+            # A website that a search found (homepage_search.py) is read the
+            # same way, but kept only when the page names the edition.
+            searched = ((found or {}).get(edition.get("id")) or {}).get("url")
+            if not searched:
+                continue
+            edition = dict(edition, homepage=searched, homepage_searched=True)
         missing = missing_parts(edition)
         if missing:
             chosen.append((edition, missing))
@@ -1692,6 +1707,26 @@ def select_editions(editions, today):
 def load_series(path=SERIES_FILE):
     """Vietnam series from the config file."""
     return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or []
+
+
+def core_acronym(acronym):
+    """An acronym without an ordinal or a year: "10th ISFF2027" gives "ISFF"."""
+    text = re.sub(r"^\s*\d+(?:st|nd|rd|th)\s+", "", str(acronym or ""), flags=re.I)
+    return re.sub(r"\s*['’-]?\s*(?:19|20)\d\d$", "", text).strip()
+
+
+def names_edition(text, edition):
+    """Whether a page found by a search is the edition's: it names the edition,
+    or gives its acronym and its year."""
+    text = text or ""
+    acronym = core_acronym(edition.get("acronym"))
+    year = edition.get("year")
+    if not acronym or not year:
+        return False
+    if mentions_edition(text, acronym, year, [edition.get("name")] if edition.get("name") else ()):
+        return True
+    return bool(re.search(rf"(?<![A-Za-z0-9]){re.escape(acronym)}(?![a-z])", text, re.I)
+                and re.search(rf"(?<!\d){year}(?!\d)", text))
 
 
 def mentions_edition(text, acronym, year, names=()):
@@ -2077,7 +2112,7 @@ class _Metered:
 
 def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_REQUESTS, limit=None, log=print,
         reference=(), published=None, reference_share=REFERENCE_SHARE, workers=DEFAULT_WORKERS, deadline=None,
-        stale=None, listed=None):
+        stale=None, listed=None, found=None):
     """Fetch every target and build the raw records.
 
     Sites are read by ``workers`` threads at once. The client keeps one
@@ -2159,7 +2194,7 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
             inflight[0] += 1
             return True
 
-    gaps = list(select_editions(editions, today))
+    gaps = list(select_editions(editions, today, found))
     stale = stale or {"series": set(), "editions": set()}
     chosen = {edition.get("id") for edition, _ in gaps}
     again_gaps = [(edition, ["page_rules"]) for edition in editions
@@ -2274,7 +2309,10 @@ def run(client, today, editions, series, fetched_at, max_requests=DEFAULT_MAX_RE
             visit["other_year"] = result["other_year"]
             lines[0] += f"; page of {result['other_year']}, not read"
         record = None
-        if result["milestones"] or result["when"] or result["location"] or result.get("venues"):
+        if edition.get("homepage_searched") and not names_edition(result.get("text"), edition):
+            visit["not_edition"] = True
+            lines[0] += "; searched site does not name the edition, not kept"
+        elif result["milestones"] or result["when"] or result["location"] or result.get("venues"):
             record = edition_record(edition, result, fetched_at)
         return record, visit, lines
 
@@ -2397,7 +2435,8 @@ def main(argv=None):
     records, visits = run(client, today, editions, series, fetched_at, args.max_requests, args.limit,
                           reference=reference, published=published, workers=args.workers, deadline=deadline,
                           stale=stale,
-                          listed={} if args.no_series_list else load_series_list(args.series_list))
+                          listed={} if args.no_series_list else load_series_list(args.series_list),
+                          found=load_json(FOUND_FILE))
     target = OUT_DIR / f"{today.isoformat()}.jsonl"
     written = keep_earlier_records(records, target)
     write_jsonl(written, target)
