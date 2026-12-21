@@ -1,4 +1,4 @@
-# Series coverage (2026-12-18)
+# Series coverage (2026-12-21)
 
 Covered: the database holds an edition that has not ended yet. Between editions: the last edition ended less than 330 days ago. Stale: the last edition is older. Share counts covered and between editions.
 
@@ -6,8 +6,8 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 |---|---|---|---|---|---|---|
 | Artificial intelligence | 13 | 10 | 2 | 0 | 1 | 92% |
 | Machine learning | 9 | 5 | 4 | 0 | 0 | 100% |
-| Computer vision | 8 | 5 | 3 | 0 | 0 | 100% |
-| NLP and speech | 13 | 7 | 5 | 0 | 1 | 92% |
+| Computer vision | 8 | 4 | 4 | 0 | 0 | 100% |
+| NLP and speech | 13 | 8 | 4 | 0 | 1 | 92% |
 | Data, databases and IR | 18 | 15 | 3 | 0 | 0 | 100% |
 | Multimedia | 3 | 3 | 0 | 0 | 0 | 100% |
 | Security, privacy and cryptography | 18 | 16 | 2 | 0 | 0 | 100% |
@@ -25,11 +25,11 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Architecture and EDA | 13 | 10 | 3 | 0 | 0 | 100% |
 | Systems | 14 | 10 | 4 | 0 | 0 | 100% |
 | Human-computer interaction | 8 | 8 | 0 | 0 | 0 | 100% |
-| Graphics and VR | 7 | 7 | 0 | 0 | 0 | 100% |
+| Graphics and VR | 7 | 6 | 1 | 0 | 0 | 100% |
 | Computing education | 6 | 5 | 0 | 0 | 1 | 83% |
 | Applied computing | 6 | 4 | 1 | 0 | 1 | 83% |
 | Information systems | 1 | 1 | 0 | 0 | 0 | 100% |
-| **All** | 250 | 194 | 41 | 1 | 14 | 94% |
+| **All** | 250 | 193 | 42 | 1 | 14 | 94% |
 
 ## Missing (14)
 
@@ -52,7 +52,7 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 
 - ALENEX (Theory and algorithms, A): SIAM Symposium on Algorithm Engineering and Experiments; no official page in the list
 
-## Acronym found but the name differs (10)
+## Acronym found but the name differs (9)
 
 - EUROCRYPT: International Conference on the Theory and Applications of Cryptographic Techniques; editions eurocrypt-2025, eurocrypt-2026, eurocrypt-2027
 - SIGCOMM: ACM SIGCOMM Conference; editions sigcomm-2025, sigcomm-2026, sigcomm-2027
@@ -61,6 +61,5 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 - SemEval: International Workshop on Semantic Evaluation; editions semeval-2027
 - WMT: Conference on Machine Translation; editions wmt-2026
 - ATC: ACM SIGOPS Annual Technical Conference; editions atc-2026
-- EG: Eurographics Annual Conference; editions eurographics-2025, eurographics-2026, eurographics-2027
 - GD: International Symposium on Graph Drawing and Network Visualization; editions gd-2027
 - SIGMETRICS: Measurement and Modeling of Computer Systems; editions sigmetrics-2025, sigmetrics-2026, sigmetrics-2027

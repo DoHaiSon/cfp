@@ -21,8 +21,8 @@
    "total": 9
   },
   {
-   "between": 3,
-   "covered": 5,
+   "between": 4,
+   "covered": 4,
    "field": "computer-vision",
    "label": "Computer vision",
    "missing": 0,
@@ -31,8 +31,8 @@
    "total": 8
   },
   {
-   "between": 5,
-   "covered": 7,
+   "between": 4,
+   "covered": 8,
    "field": "nlp-speech",
    "label": "NLP and speech",
    "missing": 1,
@@ -211,8 +211,8 @@
    "total": 8
   },
   {
-   "between": 0,
-   "covered": 7,
+   "between": 1,
+   "covered": 6,
    "field": "graphics",
    "label": "Graphics and VR",
    "missing": 0,
@@ -251,7 +251,7 @@
    "total": 1
   }
  ],
- "generated_on": "2026-12-18",
+ "generated_on": "2026-12-21",
  "series": [
   {
    "acronym": "NDSS",
@@ -782,7 +782,6 @@
    "source": "reference_series",
    "status": "covered",
    "upcoming": [
-    "middleware-2026",
     "middleware-2027"
    ]
   },
@@ -2160,10 +2159,8 @@
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "covered",
-   "upcoming": [
-    "accv-2026"
-   ]
+   "status": "between",
+   "upcoming": []
   },
   {
    "acronym": "ICPR",
@@ -2207,7 +2204,8 @@
    "address": "https://{year}.emnlp.org/",
    "editions": [
     "emnlp-2025",
-    "emnlp-2026"
+    "emnlp-2026",
+    "emnlp-2027"
    ],
    "field": "nlp-speech",
    "kind": "conference",
@@ -2215,8 +2213,10 @@
    "name_mismatch": false,
    "rank": "A*",
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "emnlp-2027"
+   ]
   },
   {
    "acronym": "NAACL",
@@ -2262,7 +2262,7 @@
     "aaclijcnlp-2026",
     "aaclijcnlp-b97d-2026",
     "aaclijcnlp-cdd1-2026",
-    "ijcnlp-aacl-2025"
+    "ijcnlp-2025"
    ],
    "field": "nlp-speech",
    "kind": "conference",
@@ -2408,9 +2408,9 @@
    "acronym": "KDD",
    "address": "https://kdd.org/",
    "editions": [
-    "kdd-2025",
-    "kdd-2026",
-    "kdd-2027"
+    "kdd-2027",
+    "sigkdd-2025",
+    "sigkdd-2026"
    ],
    "field": "data",
    "kind": "conference",
@@ -2557,9 +2557,11 @@
     "pods-2025",
     "pods-2026",
     "pods-2027",
+    "pods-2028",
     "sigmod-2025",
     "sigmod-2026",
-    "sigmod-2027"
+    "sigmod-2027",
+    "sigmod-2028"
    ],
    "field": "data",
    "kind": "conference",
@@ -2569,7 +2571,8 @@
    "source": "reference_series",
    "status": "covered",
    "upcoming": [
-    "sigmod-2027"
+    "sigmod-2027",
+    "sigmod-2028"
    ]
   },
   {
@@ -3461,13 +3464,11 @@
    "field": "graphics",
    "kind": "conference",
    "name": "Eurographics Annual Conference",
-   "name_mismatch": true,
+   "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "covered",
-   "upcoming": [
-    "eurographics-2027"
-   ]
+   "status": "between",
+   "upcoming": []
   },
   {
    "acronym": "IEEE VIS",
@@ -3924,6 +3925,7 @@
    "editions": [
     "iccs-1864-2027",
     "iccs-2027",
+    "iccs-6bcf-2027",
     "iccs-76bf-2027"
    ],
    "field": "applied-computing",
@@ -4311,7 +4313,8 @@
    "editions": [
     "icst-2025",
     "icst-2026",
-    "icst-2027"
+    "icst-2027",
+    "icst-cecf-2027"
    ],
    "field": "software-engineering",
    "kind": "conference",
@@ -4321,7 +4324,8 @@
    "source": "ICORE2026",
    "status": "covered",
    "upcoming": [
-    "icst-2027"
+    "icst-2027",
+    "icst-cecf-2027"
    ]
   },
   {
