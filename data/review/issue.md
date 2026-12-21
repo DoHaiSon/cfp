@@ -1,13 +1,13 @@
-Updated 2026-12-18T13:09:28Z.
+Updated 2026-12-21T05:36:40Z.
 
-**615** cases the pipeline could not decide on its own, **0** new since the last run.
+**620** cases the pipeline could not decide on its own, **6** new since the last run.
 
 They are not fixed one by one. Each kind below comes from one rule in the pipeline, and improving that rule clears every case it covers on the next weekly run. The full list is in `data/review/queue.json`.
 
 | Kind | Cases | New | What it means | Rule in |
 |---|---:|---:|---|---|
-| Source topic unmapped | 484 | 0 | A topic label from a source matches no topic of ours | `data/taxonomy/source_topic_map.yaml`, `pipeline/normalize/topics.py` |
-| Topics unknown | 104 | 0 | No topic could be read for the event | `pipeline/normalize/topics.py` |
+| Source topic unmapped | 488 | 4 | A topic label from a source matches no topic of ours | `data/taxonomy/source_topic_map.yaml`, `pipeline/normalize/topics.py` |
+| Topics unknown | 105 | 2 | No topic could be read for the event | `pipeline/normalize/topics.py` |
 | Unparsed record | 12 | 0 | A source record has no acronym or year | `pipeline/normalize/extract.py`, the source adapter |
 | Possible duplicate | 6 | 0 | Two records may be the same event, but the signals are weak | `pipeline/normalize/dedupe.py` |
 | Country unknown | 5 | 0 | No country could be read from the location | `pipeline/normalize/country.py` |
@@ -17,17 +17,17 @@ They are not fixed one by one. Each kind below comes from one rule in the pipeli
 
 **Source topic unmapped**
 
-- Source topic "3d hydrological connectivity of wadis." has no mapping (1 editions)
-- Source topic "accelerators" has no mapping (2 editions)
-- Source topic "accountability" has no mapping (1 editions)
-- …and 481 more
+- Source topic "document analysis" has no mapping (1 editions) (new)
+- Source topic "information hiding" has no mapping (1 editions) (new)
+- Source topic "services" has no mapping (1 editions) (new)
+- …and 485 more
 
 **Topics unknown**
 
+- tau-2027: no topic for "Papers in honor of Julia Horvath" (new)
+- uiuc-2027: no topic for "Coordinated Science Laboratory Student Conference 2027" (new)
 - 26thasdc-2026: no topic for "The 26th international conference of the college of dentistry"
-- 3congresomadrid-2027: no topic for "III Congreso en Innovación Docente de las Universidades Madrileñas"
-- 46thistteannualconference-2027: no topic for "46th ISTTE Annual Conference"
-- …and 101 more
+- …and 102 more
 
 **Unparsed record**
 

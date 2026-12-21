@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T13:09:28Z",
+  "generated_at": "2026-12-21T05:36:40Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -1621,6 +1621,17 @@
     },
     {
       "editions": [
+        "airodyssey-2027"
+      ],
+      "id": "b6fa20acd226",
+      "kind": "source_topic_unmapped",
+      "label": "document analysis",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"document analysis\": []",
+      "summary": "Source topic \"document analysis\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "bnc-2026"
       ],
       "id": "c2085057b148",
@@ -2684,6 +2695,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information design\": []",
       "summary": "Source topic \"information design\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "cuing-2027"
+      ],
+      "id": "0759a71b6177",
+      "kind": "source_topic_unmapped",
+      "label": "information hiding",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"information hiding\": []",
+      "summary": "Source topic \"information hiding\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -4621,6 +4643,17 @@
     },
     {
       "editions": [
+        "closer-2027"
+      ],
+      "id": "dbbf11eb655b",
+      "kind": "source_topic_unmapped",
+      "label": "services",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"services\": []",
+      "summary": "Source topic \"services\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "iassiwss-2026"
       ],
       "id": "4f71ee0c0ecc",
@@ -4816,6 +4849,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"static analysis\": []",
       "summary": "Source topic \"static analysis\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "cuing-2027"
+      ],
+      "id": "8a0a224967c9",
+      "kind": "source_topic_unmapped",
+      "label": "stegomalware",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"stegomalware\": []",
+      "summary": "Source topic \"stegomalware\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -6838,16 +6882,16 @@
       "unmapped": []
     },
     {
-      "edition_id": "tau-2026",
-      "id": "219ca6318670",
+      "edition_id": "tau-2027",
+      "id": "aa46f3ac8d36",
       "kind": "topics_unknown",
       "name": "Papers in honor of Julia Horvath",
-      "new": false,
-      "override_yaml": "- edition: tau-2026\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "new": true,
+      "override_yaml": "- edition: tau-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:tau.ac.il/TAU/2026/Horvathfest"
       ],
-      "summary": "tau-2026: no topic for \"Papers in honor of Julia Horvath\"",
+      "summary": "tau-2027: no topic for \"Papers in honor of Julia Horvath\"",
       "unmapped": []
     },
     {
@@ -6966,6 +7010,19 @@
         "openreview:ufms.br/UFMS/2026/WOP-FACOM"
       ],
       "summary": "ufms-2026: no topic for \"Workshop de Pesquisa da Pós-Graduação da FACOM 2026\"",
+      "unmapped": []
+    },
+    {
+      "edition_id": "uiuc-2027",
+      "id": "e4ab4ea3cf8d",
+      "kind": "topics_unknown",
+      "name": "Coordinated Science Laboratory Student Conference 2027",
+      "new": true,
+      "override_yaml": "- edition: uiuc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:illinois.edu/UIUC/2027/CSLSC"
+      ],
+      "summary": "uiuc-2027: no topic for \"Coordinated Science Laboratory Student Conference 2027\"",
       "unmapped": []
     },
     {

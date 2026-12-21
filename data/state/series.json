@@ -1,5 +1,5 @@
 {
- "count": 3770,
+ "count": 3815,
  "schema": "cfp.series/1",
  "series": {
   "10thisff": {
@@ -1100,7 +1100,8 @@
    "name": "2027 2nd International Conference on Advances in Artificial Intelligence and Machine Learning",
    "sources": [
     "easychair",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.aaiml.net/",
    "topics": [
@@ -1144,7 +1145,7 @@
    "first_seen": "2026-12-17",
    "homepages": {
     "2025": "https://aamas2025.org/",
-    "2026": "https://cyprusconferences.org/aamas2026/",
+    "2026": "https://cyprusconferences.org/aamas2026",
     "2027": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/",
     "2028": "https://whiterabbitai.org/conferences/aamas/"
    },
@@ -1472,13 +1473,16 @@
   "acal58gurt27": {
    "acronym": "ACAL58-GURT27",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/3e81e67d-1909-4859-8e45-8132189a89b3"
+   },
    "kind": "conference",
    "latest_edition": "acal58gurt27-2027",
    "latest_year": 2027,
    "name": "58th Annual Conference on African Linguistics at the 2027 Georgetown University Round Table",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
    "stable_homepage": null,
    "topics": [
@@ -1984,11 +1988,14 @@
    "name": "Asia Conference on Machine Learning and Computing",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.acmlc.org/",
    "topics": [
-    "machine-learning"
+    "machine-learning",
+    "software-engineering",
+    "cloud"
    ],
    "url_template": null,
    "years": [
@@ -2121,6 +2128,30 @@
     2027
    ]
   },
+  "acpr": {
+   "acronym": "ACPR",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2025": "https://acpr2025.com/"
+   },
+   "kind": "conference",
+   "latest_edition": "acpr-2025",
+   "latest_year": 2025,
+   "name": "The 8th Asian Conference on Pattern Recognition",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "machine-learning",
+    "computer-vision",
+    "image-processing"
+   ],
+   "url_template": "https://acpr{year}.com/",
+   "years": [
+    2025
+   ]
+  },
   "acr": {
    "acronym": "ACR",
    "first_seen": "2026-12-17",
@@ -2189,6 +2220,28 @@
     2027
    ]
   },
+  "acrisisofartseducation": {
+   "acronym": "A Crisis of Arts Education",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://criticalarts.cz/"
+   },
+   "kind": "conference",
+   "latest_edition": "acrisisofartseducation-2027",
+   "latest_year": 2027,
+   "name": "A Crisis of Arts Education",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://criticalarts.cz/",
+   "topics": [
+    "education"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
   "acsac": {
    "acronym": "ACSAC",
    "first_seen": "2026-12-17",
@@ -2216,15 +2269,18 @@
   "acse": {
    "acronym": "ACSE",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2026": "https://www.publishjourney.com/conference-calls/f065e7e4-4f44-41d2-9733-e01821742301"
+   },
    "kind": "conference",
    "latest_edition": "acse-2026",
    "latest_year": 2026,
    "name": "Call for Papers – Advanced Chemical Systems and Engineering Journal",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/f065e7e4-4f44-41d2-9733-e01821742301",
    "topics": [
     "materials"
    ],
@@ -2323,6 +2379,26 @@
     "computer-vision",
     "image-processing",
     "data-mining"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
+  "adco": {
+   "acronym": "ADCO",
+   "first_seen": "2026-12-21",
+   "homepages": {},
+   "kind": "conference",
+   "latest_edition": "adco-2027",
+   "latest_year": 2027,
+   "name": "International Conference on Advanced Computing",
+   "sources": [
+    "conferencepartner"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "computing-general"
    ],
    "url_template": null,
    "years": [
@@ -3362,21 +3438,21 @@
    "acronym": "AgriAI",
    "first_seen": "2026-12-17",
    "homepages": {
-    "2027": "https://agriai-workshop.github.io/aaai2027/"
+    "2027": "https://2027.fedcsis.org/thematic/agriai"
    },
-   "kind": "workshop",
-   "latest_edition": "agriai-2027",
+   "kind": "conference",
+   "latest_edition": "agriai-2027-f906",
    "latest_year": 2027,
-   "name": "Second International Workshop on AI in Agriculture",
+   "name": "Artificial Intelligence in Agriculture - IEEE FedCSIS 2027",
    "sources": [
-    "openreview"
+    "openreview",
+    "wikicfp"
    ],
    "stable_homepage": null,
    "topics": [
-    "artificial-intelligence",
-    "environment"
+    "artificial-intelligence"
    ],
-   "url_template": "https://agriai-workshop.github.io/aaai{year}/",
+   "url_template": "https://{year}.fedcsis.org/thematic/agriai",
    "years": [
     2027
    ]
@@ -4088,12 +4164,14 @@
    "name": "International Conference on Artificial Intelligence, Automation and Control Technologies",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://aiact.net/index.html",
    "topics": [
     "artificial-intelligence",
-    "robotics"
+    "robotics",
+    "control"
    ],
    "url_template": null,
    "years": [
@@ -4226,6 +4304,29 @@
    "stable_homepage": null,
    "topics": [
     "artificial-intelligence"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
+  "aias": {
+   "acronym": "AIAS",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.aischolar.com/u/AjEviq"
+   },
+   "kind": "conference",
+   "latest_edition": "aias-2027",
+   "latest_year": 2027,
+   "name": "2027 2nd International Conference on Artificial Intelligence, Autonomous Systems, and Aerospace",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.aischolar.com/u/AjEviq",
+   "topics": [
+    "artificial-intelligence",
+    "aerospace"
    ],
    "url_template": null,
    "years": [
@@ -5030,6 +5131,51 @@
     2027
    ]
   },
+  "aif-9ea8": {
+   "acronym": "AIF",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://ai-forgetting.github.io"
+   },
+   "kind": "workshop",
+   "latest_edition": "aif-9ea8-2027",
+   "latest_year": 2027,
+   "name": "AI Forgetting: The Intentional and Unintentional Sides of Knowledge Evolution",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://ai-forgetting.github.io",
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
+  "aifbd": {
+   "acronym": "AIFBD",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.aischolar.com/u/mu6Z3y"
+   },
+   "kind": "conference",
+   "latest_edition": "aifbd-2027",
+   "latest_year": 2027,
+   "name": "2027 International Conference on Artificial Intelligence and Financial Big Data",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.aischolar.com/u/mu6Z3y",
+   "topics": [
+    "artificial-intelligence",
+    "data-mining"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
   "aifesingapore": {
    "acronym": "AIFE 2026 Singapore",
    "first_seen": "2026-12-18",
@@ -5173,11 +5319,13 @@
    "name": "International Conference on Artificial Intelligence and Generation Technologies",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.aigt.net/",
    "topics": [
-    "artificial-intelligence"
+    "artificial-intelligence",
+    "machine-learning"
    ],
    "url_template": null,
    "years": [
@@ -6007,11 +6155,13 @@
    "sources": [
     "conferencepartner",
     "easychair",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.aipe.org/",
    "topics": [
     "artificial-intelligence",
+    "machine-learning",
     "power-energy"
    ],
    "url_template": null,
@@ -6241,7 +6391,8 @@
    "latest_year": 2027,
    "name": "AI & Robotics Odyssey 2027",
    "sources": [
-    "openreview"
+    "openreview",
+    "wikicfp"
    ],
    "stable_homepage": "https://icsdweb.aegean.gr/aegeanrbtcs/airodyssey/",
    "topics": [
@@ -6836,15 +6987,18 @@
   "aix": {
    "acronym": "AIX",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/745d36b7-158b-40e5-abbf-6f45fcf233f1"
+   },
    "kind": "conference",
    "latest_edition": "aix-2027",
    "latest_year": 2027,
    "name": "International Conference on Artificial Intelligence & Information Technology",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/745d36b7-158b-40e5-abbf-6f45fcf233f1",
    "topics": [
     "mathematics"
    ],
@@ -7415,6 +7569,28 @@
    "url_template": "https://amiw.kthrlab.jp/amiw{year}",
    "years": [
     2026
+   ]
+  },
+  "amlc": {
+   "acronym": "AMLC",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://appliedml.us/2027"
+   },
+   "kind": "conference",
+   "latest_edition": "amlc-2027",
+   "latest_year": 2027,
+   "name": "2027 Applied Machine Learning Conference",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "machine-learning"
+   ],
+   "url_template": "https://appliedml.us/{year}",
+   "years": [
+    2027
    ]
   },
   "amlds": {
@@ -11058,6 +11234,28 @@
     2026
    ]
   },
+  "bialign": {
+   "acronym": "BiAlign",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://bialign.org/chi2027"
+   },
+   "kind": "workshop",
+   "latest_edition": "bialign-2027",
+   "latest_year": 2027,
+   "name": "CHI 2027 Workshop: Dynamic Human-Agent Alignment: Designing, Evaluating and Evolving Co-adaptation in Human-Agent Coupled System Over Time",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": "https://bialign.org/chi{year}",
+   "years": [
+    2027
+   ]
+  },
   "bialignworkshop": {
    "acronym": "BiAlign Workshop",
    "first_seen": "2026-12-17",
@@ -11661,7 +11859,7 @@
    "first_seen": "2026-12-17",
    "homepages": {
     "2025": "https://bisconf.org/2025/",
-    "2026": "https://bisconf.org/2026",
+    "2026": "https://bisconf.org/2026/",
     "2027": "https://bisconf.org/2027/"
    },
    "kind": "conference",
@@ -12147,6 +12345,29 @@
     2027
    ]
   },
+  "bucc": {
+   "acronym": "BUCC",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://comparable.lisn.upsaclay.fr/bucc2027/"
+   },
+   "kind": "workshop",
+   "latest_edition": "bucc-2027",
+   "latest_year": 2027,
+   "name": "20th Workshop on Building and Using Comparable Corpora BUCC @ COLING 2027",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence",
+    "nlp"
+   ],
+   "url_template": "https://comparable.lisn.upsaclay.fr/bucc{year}/",
+   "years": [
+    2027
+   ]
+  },
   "budbri26": {
    "acronym": "BudBRI26",
    "first_seen": "2026-12-18",
@@ -12261,13 +12482,16 @@
   "caaw27": {
    "acronym": "CAAW27",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/2b00b1b7-1902-4ebc-98a7-095788a95b84"
+   },
    "kind": "workshop",
    "latest_edition": "caaw27-2027",
    "latest_year": 2027,
    "name": "The 6th International Cryptoasset Analytics Workshop",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
    "stable_homepage": null,
    "topics": [
@@ -14306,7 +14530,7 @@
    "first_seen": "2026-12-17",
    "homepages": {
     "2025": "https://www.cec2025.org/",
-    "2026": "https://attend.ieee.org/wcci-2026/",
+    "2026": "https://attend.ieee.org/wcci-2026/ieee-cec-2025/",
     "2027": "https://ieeecec.org/2027"
    },
    "kind": "conference",
@@ -15677,13 +15901,13 @@
    "acronym": "CIKM",
    "first_seen": "2026-12-17",
    "homepages": {
-    "2025": "https://cikm2025.org/",
+    "2025": "https://cikm2025.org",
     "2026": "https://cikm2026.diag.uniroma1.it/"
    },
    "kind": "conference",
    "latest_edition": "cikm-2026",
    "latest_year": 2026,
-   "name": "Conference on Information and Knowledge Management",
+   "name": "ACM International Conference on Information and Knowledge Management",
    "sources": [
     "aideadlines",
     "ccfddl"
@@ -15745,15 +15969,18 @@
   "cilidi4": {
    "acronym": "CILiDi4",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/bc0aa42c-bf6f-416f-8ef7-a3e24a15278f"
+   },
    "kind": "conference",
    "latest_edition": "cilidi4-2027",
    "latest_year": 2027,
    "name": "4th International Conference on Digital Linguistics",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/bc0aa42c-bf6f-416f-8ef7-a3e24a15278f",
    "topics": [
     "artificial-intelligence",
     "linguistics"
@@ -15860,15 +16087,18 @@
   "circh": {
    "acronym": "CIRCH",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/e982f048-a443-43fb-a64e-a5e1c73f6987"
+   },
    "kind": "conference",
    "latest_edition": "circh-2027",
    "latest_year": 2027,
    "name": "Concordia International Research Conference Hanoi 2027",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/e982f048-a443-43fb-a64e-a5e1c73f6987",
    "topics": [
     "data-mining",
     "sociology"
@@ -16436,6 +16666,29 @@
     2027
    ]
   },
+  "closer": {
+   "acronym": "CLOSER",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://closer.scitevents.org"
+   },
+   "kind": "conference",
+   "latest_edition": "closer-2027",
+   "latest_year": 2027,
+   "name": "17th International Conference on Cloud Computing and Services Science",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://closer.scitevents.org",
+   "topics": [
+    "networking",
+    "cloud"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
   "cloud": {
    "acronym": "CLOUD",
    "first_seen": "2026-12-17",
@@ -16696,7 +16949,7 @@
    ]
   },
   "cncit": {
-   "acronym": "CNCIT",
+   "acronym": "IEEE-CNCIT",
    "first_seen": "2026-12-17",
    "homepages": {
     "2027": "https://www.cncit.net/"
@@ -16704,7 +16957,7 @@
    "kind": "conference",
    "latest_edition": "cncit-2027",
    "latest_year": 2027,
-   "name": "International Conference on Networks, Communications and Information Technology",
+   "name": "2027 IEEE 6th International Conference on Networks, Communications and Information Technology (CNCIT 2027)",
    "sources": [
     "conferencepartner",
     "wikicfp"
@@ -16731,10 +16984,12 @@
    "name": "International Conference on Computing, Networks and Internet of Things",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.cniot-conf.net/",
    "topics": [
+    "artificial-intelligence",
     "networking",
     "iot"
    ],
@@ -16782,12 +17037,14 @@
    "name": "International Conferenceon Network Security &Applications",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": null,
    "topics": [
     "networking",
-    "security"
+    "security",
+    "blockchain"
    ],
    "url_template": "https://ccseit{year}.org/cnsa/index",
    "years": [
@@ -17325,7 +17582,7 @@
    "acronym": "COLM",
    "first_seen": "2026-12-17",
    "homepages": {
-    "2025": "https://colmweb.org/cfp.html",
+    "2025": "https://colmweb.org/2025/cfp.html",
     "2026": "https://colmweb.org/"
    },
    "kind": "conference",
@@ -17342,7 +17599,7 @@
     "artificial-intelligence",
     "nlp"
    ],
-   "url_template": null,
+   "url_template": "https://colmweb.org/{year}/cfp.html",
    "years": [
     2025,
     2026
@@ -17445,6 +17702,29 @@
    "url_template": "https://comit{year}.org/",
    "years": [
     2027
+   ]
+  },
+  "comp": {
+   "acronym": "COMP",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2026": "https://www.degruyterbrill.com/comp"
+   },
+   "kind": "conference",
+   "latest_edition": "comp-2026",
+   "latest_year": 2026,
+   "name": "OPEN COMPUTER SCIENCE",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.degruyterbrill.com/comp",
+   "topics": [
+    "artificial-intelligence",
+    "machine-learning"
+   ],
+   "url_template": null,
+   "years": [
+    2026
    ]
   },
   "comped": {
@@ -17779,8 +18059,8 @@
    "acronym": "CoNLL",
    "first_seen": "2026-12-17",
    "homepages": {
-    "2025": "https://conll.org/",
-    "2026": "https://conll.org/",
+    "2025": "https://www.conll.org/2025",
+    "2026": "https://www.conll.org/",
     "2027": "https://www.conll.org/2027"
    },
    "kind": "conference",
@@ -17792,7 +18072,7 @@
     "ccfddl",
     "official"
    ],
-   "stable_homepage": "https://conll.org/",
+   "stable_homepage": "https://www.conll.org/",
    "topics": [
     "nlp"
    ],
@@ -18003,7 +18283,7 @@
    "acronym": "CoRL",
    "first_seen": "2026-12-17",
    "homepages": {
-    "2025": "https://www.corl.org/",
+    "2025": "https://2025.corl.org/",
     "2026": "https://www.corl.org/"
    },
    "kind": "conference",
@@ -18020,7 +18300,7 @@
     "machine-learning",
     "robotics"
    ],
-   "url_template": null,
+   "url_template": "https://{year}.corl.org/",
    "years": [
     2025,
     2026
@@ -18123,8 +18403,8 @@
    "acronym": "CPAL",
    "first_seen": "2026-12-17",
    "homepages": {
-    "2025": "https://cpal.cc/",
-    "2026": "https://cpal.cc/",
+    "2025": "https://2025.cpal.cc/",
+    "2026": "https://cpal.cc/2026/",
     "2027": "https://cpal.cc/"
    },
    "kind": "conference",
@@ -18141,7 +18421,7 @@
    "topics": [
     "artificial-intelligence"
    ],
-   "url_template": null,
+   "url_template": "https://cpal.cc/{year}/",
    "years": [
     2025,
     2026,
@@ -18343,7 +18623,7 @@
    "kind": "conference",
    "latest_edition": "cpsiot-2027",
    "latest_year": 2027,
-   "name": "International Conference on Cyber-Physical Systems and Internet of Things",
+   "name": "15th International Conference on Cyber-Physical Systems",
    "sources": [
     "conferencepartner",
     "wikicfp"
@@ -18354,7 +18634,8 @@
     "machine-learning",
     "robotics",
     "networking",
-    "iot"
+    "iot",
+    "security"
    ],
    "url_template": "https://mecoconference.me/cpsiot{year}/",
    "years": [
@@ -18935,11 +19216,13 @@
    "name": "International Conference on Software Engineering and Computer Science",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.csecs.net/",
    "topics": [
-    "software-engineering"
+    "software-engineering",
+    "cloud"
    ],
    "url_template": null,
    "years": [
@@ -19145,11 +19428,12 @@
    "name": "International Conference on Computer Science, Information Technology and Applications",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": null,
    "topics": [
-    "computing-general"
+    "computer-architecture"
    ],
    "url_template": "https://csita{year}.org/",
    "years": [
@@ -19337,11 +19621,13 @@
    "name": "2027 9th International Conference on Computer Science and Technologies in Education",
    "sources": [
     "easychair",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://cste.net/",
    "topics": [
-    "artificial-intelligence"
+    "artificial-intelligence",
+    "machine-learning"
    ],
    "url_template": null,
    "years": [
@@ -19658,6 +19944,28 @@
     "hci"
    ],
    "url_template": "https://cui.acm.org/{year}/",
+   "years": [
+    2027
+   ]
+  },
+  "cuing": {
+   "acronym": "CUING",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "http://cuing.org/cuing2027"
+   },
+   "kind": "workshop",
+   "latest_edition": "cuing-2027",
+   "latest_year": 2027,
+   "name": "11th International Workshop on Cyber Use of Information Hiding",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": "http://cuing.org/cuing{year}",
    "years": [
     2027
    ]
@@ -20146,7 +20454,7 @@
    "first_seen": "2026-12-17",
    "homepages": {
     "2025": "https://cvpr.thecvf.com/Conferences/2025/CallForPapers",
-    "2026": "https://cvpr.thecvf.com/Conferences/2026/CallForPapers",
+    "2026": "https://cvpr.thecvf.com/Conferences/2026",
     "2027": "https://cvpr.thecvf.com/Conferences/2027"
    },
    "kind": "conference",
@@ -20242,7 +20550,7 @@
    "kind": "conference",
    "latest_edition": "cyberai-2027",
    "latest_year": 2027,
-   "name": "International Conference on Cybersecurity and AI‑Based Systems",
+   "name": "The 3nd 2027 International Conference on Cybersecurity and AI-Based Systems",
    "sources": [
     "conferencepartner",
     "wikicfp"
@@ -20737,7 +21045,7 @@
    "kind": "conference",
    "latest_edition": "data-2027",
    "latest_year": 2027,
-   "name": "International Conference on Data Science, Technology and Applications",
+   "name": "16th International Conference on Data Science, Technology and Applications",
    "sources": [
     "conferencepartner",
     "wikicfp"
@@ -22022,7 +22330,8 @@
    "name": "International Conference on Data Mining and Database",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": null,
    "topics": [
@@ -22864,6 +23173,28 @@
     "robotics"
    ],
    "url_template": "https://dtur-hri.github.io/workshop{year}",
+   "years": [
+    2027
+   ]
+  },
+  "dvds-ai": {
+   "acronym": "DVDS&AI",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.frontiersin.org/research-topics/89957/data-visualization-data-storytelling-and-artificial-intelligence-for-human-centered-data-communication"
+   },
+   "kind": "conference",
+   "latest_edition": "dvds-ai-2027",
+   "latest_year": 2027,
+   "name": "Data Visualization, Data Storytelling, and Artificial Intelligence for Human-Centered Data Communication",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.frontiersin.org/research-topics/89957/data-visualization-data-storytelling-and-artificial-intelligence-for-human-centered-data-communication",
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": null,
    "years": [
     2027
    ]
@@ -23882,7 +24213,7 @@
    "acronym": "ECCV",
    "first_seen": "2026-12-17",
    "homepages": {
-    "2026": "https://eccv.ecva.net/Conferences/2026"
+    "2026": "https://eccv.ecva.net/"
    },
    "kind": "conference",
    "latest_edition": "eccv-2026",
@@ -23892,7 +24223,7 @@
     "aideadlines",
     "ccfddl"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://eccv.ecva.net/",
    "topics": [
     "computer-vision"
    ],
@@ -24044,7 +24375,7 @@
     "2027": "https://www.academic-conferences.org/conferences/ecie/"
    },
    "kind": "conference",
-   "latest_edition": "ecie-2027-06a4",
+   "latest_edition": "ecie-2027-a548",
    "latest_year": 2027,
    "name": "22nd European Conference on Innovation and Entrepreneurship",
    "sources": [
@@ -24805,15 +25136,18 @@
   "educonf14": {
    "acronym": "educonf14",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/99e44df7-0416-447e-b7c0-f4b68532c70a"
+   },
    "kind": "conference",
    "latest_edition": "educonf14-2027",
    "latest_year": 2027,
    "name": "The 14th National Conference on Education 2027 - Future-Ready Education: Empowering Human Potential in the Age of AI",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/99e44df7-0416-447e-b7c0-f4b68532c70a",
    "topics": [
     "artificial-intelligence",
     "education"
@@ -24998,6 +25332,29 @@
     "communications",
     "networking",
     "vlsi-circuits"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
+  "eeciai": {
+   "acronym": "EECIAI",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.aischolar.com/u/MFfUZf"
+   },
+   "kind": "conference",
+   "latest_edition": "eeciai-2027",
+   "latest_year": 2027,
+   "name": "2027 International Conference on Electrical Engineering, Intelligent Control and Artificial Intelligence",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.aischolar.com/u/MFfUZf",
+   "topics": [
+    "artificial-intelligence",
+    "control"
    ],
    "url_template": null,
    "years": [
@@ -25891,15 +26248,18 @@
   "eign": {
    "acronym": "EIGN",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/703d4a98-37df-48e5-be1f-e8db31877637"
+   },
    "kind": "conference",
    "latest_edition": "eign-2027",
    "latest_year": 2027,
    "name": "First International Quadruple-Helix Meeting on Natural Gas",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/703d4a98-37df-48e5-be1f-e8db31877637",
    "topics": [
     "security",
     "power-energy"
@@ -26387,15 +26747,17 @@
    "first_seen": "2026-12-17",
    "homepages": {
     "2025": "https://2025.emnlp.org/",
-    "2026": "https://2026.emnlp.org/"
+    "2026": "https://2026.emnlp.org/",
+    "2027": "https://2027.emnlp.org/"
    },
    "kind": "conference",
-   "latest_edition": "emnlp-2026",
-   "latest_year": 2026,
-   "name": "The 2026 Conference on Empirical Methods in Natural Language Processing",
+   "latest_edition": "emnlp-2027",
+   "latest_year": 2027,
+   "name": "Conference on Empirical Methods in Natural Language Processing",
    "sources": [
     "aideadlines",
     "ccfddl",
+    "official",
     "openreview"
    ],
    "stable_homepage": null,
@@ -26405,7 +26767,8 @@
    "url_template": "https://{year}.emnlp.org/",
    "years": [
     2025,
-    2026
+    2026,
+    2027
    ]
   },
   "empmeth2627": {
@@ -26524,6 +26887,28 @@
     2026
    ]
   },
+  "enase": {
+   "acronym": "ENASE",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://enase.scitevents.org"
+   },
+   "kind": "conference",
+   "latest_edition": "enase-2027",
+   "latest_year": 2027,
+   "name": "22nd International Conference on Evaluation of Novel Approaches to Software Engineering",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://enase.scitevents.org",
+   "topics": [
+    "software-engineering"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
   "encode": {
    "acronym": "ENCODE",
    "first_seen": "2026-12-17",
@@ -26544,6 +26929,28 @@
    "url_template": "https://www.eur.nl/en/esphil/events/encode-closing-conference-{year}-11-11",
    "years": [
     2026
+   ]
+  },
+  "end": {
+   "acronym": "END",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://end-educationconference.org/"
+   },
+   "kind": "conference",
+   "latest_edition": "end-2027",
+   "latest_year": 2027,
+   "name": "International Conference on Education and New Developments 2027",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://end-educationconference.org/",
+   "topics": [
+    "education"
+   ],
+   "url_template": null,
+   "years": [
+    2027
    ]
   },
   "energysp": {
@@ -26781,6 +27188,7 @@
    "latest_year": 2027,
    "name": "25th International Conference e-Society 2027",
    "sources": [
+    "conferencepartner",
     "official",
     "wikicfp"
    ],
@@ -27173,6 +27581,30 @@
    "url_template": "https://{year}.eswc-conferences.org/",
    "years": [
     2026,
+    2027
+   ]
+  },
+  "etai": {
+   "acronym": "ETAI",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.aischolar.com/u/2ymMze"
+   },
+   "kind": "conference",
+   "latest_edition": "etai-2027",
+   "latest_year": 2027,
+   "name": "IEEE 2027 6th International Conference on Electronics Technology and Artificial Intelligence",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.aischolar.com/u/2ymMze",
+   "topics": [
+    "artificial-intelligence",
+    "computer-vision",
+    "vlsi-circuits"
+   ],
+   "url_template": null,
+   "years": [
     2027
    ]
   },
@@ -27749,7 +28181,7 @@
    "acronym": "Eurographics",
    "first_seen": "2026-12-17",
    "homepages": {
-    "2025": "https://eg25.cs.ucl.ac.uk/",
+    "2025": "https://eg25.cs.ucl.ac.uk/main/home.html",
     "2026": "https://eg2026.github.io/",
     "2027": "https://eg2027.isti.cnr.it/"
    },
@@ -27762,7 +28194,7 @@
     "ccfddl",
     "official"
    ],
-   "stable_homepage": "https://eg25.cs.ucl.ac.uk/",
+   "stable_homepage": "https://eg25.cs.ucl.ac.uk/main/home.html",
    "topics": [
     "graphics"
    ],
@@ -28927,10 +29359,7 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "programming-languages",
-    "theory",
-    "business-informatics",
-    "management"
+    "theory"
    ],
    "url_template": "https://fcst{year}.org/",
    "years": [
@@ -29568,10 +29997,12 @@
    "latest_year": 2027,
    "name": "International Workshop on Federated Foundation Models for the Web 2027",
    "sources": [
-    "openreview"
+    "openreview",
+    "wikicfp"
    ],
    "stable_homepage": null,
    "topics": [
+    "machine-learning",
     "information-retrieval"
    ],
    "url_template": "https://federated-learning.org/fl@fm-www-{year}/",
@@ -30927,15 +31358,18 @@
   "gcsisd": {
    "acronym": "GCSISD",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/837100a2-19fa-4c75-ab2e-22c3454146c7"
+   },
    "kind": "conference",
    "latest_edition": "gcsisd-2027",
    "latest_year": 2027,
    "name": "Global Confrence on Social Inclusion and Sustainable Development",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/837100a2-19fa-4c75-ab2e-22c3454146c7",
    "topics": [
     "environment"
    ],
@@ -32652,11 +33086,12 @@
    "acronym": "HINT",
    "first_seen": "2026-12-18",
    "homepages": {
-    "2026": "https://hint.ciatec.org/"
+    "2026": "https://hint.ciatec.org/",
+    "2027": "https://hint.ciatec.org/"
    },
    "kind": "conference",
-   "latest_edition": "hint-2026",
-   "latest_year": 2026,
+   "latest_edition": "hint-2027",
+   "latest_year": 2027,
    "name": "International Congress of Human-Centred Inclusive New Technologies",
    "sources": [
     "easychair",
@@ -32670,7 +33105,8 @@
    ],
    "url_template": null,
    "years": [
-    2026
+    2026,
+    2027
    ]
   },
   "hipeac": {
@@ -33571,6 +34007,49 @@
     2027
    ]
   },
+  "hwesm": {
+   "acronym": "HWESM",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.aischolar.com/u/f22euy"
+   },
+   "kind": "conference",
+   "latest_edition": "hwesm-2027",
+   "latest_year": 2027,
+   "name": "2027 6th International Conference on Humanities, Wisdom Education and Service Management",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.aischolar.com/u/f22euy",
+   "topics": [
+    "education",
+    "humanities"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
+  "hypertext": {
+   "acronym": "Hypertext",
+   "first_seen": "2026-12-21",
+   "homepages": {},
+   "kind": "conference",
+   "latest_edition": "hypertext-2027",
+   "latest_year": 2027,
+   "name": "ACM Conference on Hypertext and Social Media",
+   "sources": [
+    "conferencepartner"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "distributed-systems"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
   "i-cps": {
    "acronym": "I&CPS",
    "first_seen": "2026-12-17",
@@ -33904,6 +34383,7 @@
    "latest_year": 2027,
    "name": "20th IADIS International Conference Information Systems 2027",
    "sources": [
+    "conferencepartner",
     "official",
     "wikicfp"
    ],
@@ -34566,15 +35046,18 @@
   "ic4": {
    "acronym": "IEEE-IC4",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/8e3a61df-a3ef-45d2-825d-04657f1a0de5"
+   },
    "kind": "conference",
    "latest_edition": "ic4-2027",
    "latest_year": 2027,
    "name": "3rd IEEE International Conference on Computer, Communication and Control",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/8e3a61df-a3ef-45d2-825d-04657f1a0de5",
    "topics": [
     "control",
     "communications"
@@ -34601,7 +35084,8 @@
    ],
    "stable_homepage": "https://www.ic4e.net/",
    "topics": [
-    "economics"
+    "economics",
+    "management"
    ],
    "url_template": null,
    "years": [
@@ -34895,10 +35379,12 @@
    "name": "International Conference on Automation, Control and Robotics",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.icacr.org/schedule.html",
    "topics": [
+    "machine-learning",
     "robotics"
    ],
    "url_template": null,
@@ -35102,15 +35588,18 @@
   "icah27": {
    "acronym": "ICAH27",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/5c5cb99d-540f-48e7-92eb-a71d4dfd9679"
+   },
    "kind": "conference",
    "latest_edition": "icah27-2027",
    "latest_year": 2027,
    "name": "International Conference on AI for Humanity: Leveraging Indian Knowledge Systems to Accelerate Sustainable Development Goals",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/5c5cb99d-540f-48e7-92eb-a71d4dfd9679",
    "topics": [
     "artificial-intelligence",
     "environment"
@@ -35444,11 +35933,14 @@
    "sources": [
     "conferencepartner",
     "easychair",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.icaie.org/",
    "topics": [
     "artificial-intelligence",
+    "machine-learning",
+    "hci",
     "education"
    ],
    "url_template": null,
@@ -35471,6 +35963,29 @@
    "stable_homepage": null,
    "topics": [
     "education"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
+  "icaies": {
+   "acronym": "IEEE ICAIES",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.icaies.org/"
+   },
+   "kind": "conference",
+   "latest_edition": "icaies-2027",
+   "latest_year": 2027,
+   "name": "2027 International Conference on Artificial Intelligence for Engineering Systems (ICAIES 2027)",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.icaies.org/",
+   "topics": [
+    "artificial-intelligence",
+    "software-engineering"
    ],
    "url_template": null,
    "years": [
@@ -35501,6 +36016,29 @@
    "years": [
     2025,
     2026
+   ]
+  },
+  "icaif-ae90": {
+   "acronym": "IC-AIF",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.aischolar.com/u/6fyQ32"
+   },
+   "kind": "conference",
+   "latest_edition": "icaif-ae90-2027",
+   "latest_year": 2027,
+   "name": "2027 2nd International Conference on Artificial Intelligence and Fintech",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.aischolar.com/u/6fyQ32",
+   "topics": [
+    "artificial-intelligence",
+    "blockchain"
+   ],
+   "url_template": null,
+   "years": [
+    2027
    ]
   },
   "icaigc": {
@@ -36490,7 +37028,7 @@
    "first_seen": "2026-12-17",
    "homepages": {
     "2025": "https://2025.ieeeicassp.org/",
-    "2026": "https://2026.ieeeicassp.org",
+    "2026": "https://2026.ieeeicassp.org/",
     "2027": "https://2027.ieeeicassp.org/",
     "2028": "https://2028.ieeeicassp.org/"
    },
@@ -36593,15 +37131,18 @@
   "icatipsh27": {
    "acronym": "ICATIPSH27",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/f838c63e-4b97-4578-a20f-5ad9642c1e1d"
+   },
    "kind": "conference",
    "latest_edition": "icatipsh27-2027",
    "latest_year": 2027,
    "name": "International Conference on AI and Translational Innovations in Pharmaceutical Sciences and Healthcare for Viksit Bharat 2047",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/f838c63e-4b97-4578-a20f-5ad9642c1e1d",
    "topics": [
     "artificial-intelligence",
     "health"
@@ -36761,6 +37302,8 @@
    ],
    "stable_homepage": "http://www.icbcb.org",
    "topics": [
+    "artificial-intelligence",
+    "machine-learning",
     "image-processing",
     "bioinformatics"
    ],
@@ -36826,15 +37369,18 @@
   "icbdaia27": {
    "acronym": "‎‎ICBDAIA27",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/7ac404c1-f6a7-48f8-bf78-d70367205938"
+   },
    "kind": "conference",
    "latest_edition": "icbdaia27-2027",
    "latest_year": 2027,
    "name": "The 6th International Conference on Big Data and Artificial Intelligence Applications",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/7ac404c1-f6a7-48f8-bf78-d70367205938",
    "topics": [
     "artificial-intelligence",
     "data-mining"
@@ -37143,10 +37689,13 @@
    "name": "International Conference on Bioinformatics Research and Applications",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.icbra.org/",
    "topics": [
+    "signal-processing",
+    "image-processing",
     "bioinformatics"
    ],
    "url_template": null,
@@ -37433,6 +37982,29 @@
    "stable_homepage": "https://www.iccaee.net/",
    "topics": [
     "power-energy"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
+  "iccai": {
+   "acronym": "ICCAI",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "http://www.iccai.net"
+   },
+   "kind": "conference",
+   "latest_edition": "iccai-2027",
+   "latest_year": 2027,
+   "name": "2027 13th International Conference on Computing and Artificial Intelligence (ICCAI 2027)",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "http://www.iccai.net",
+   "topics": [
+    "machine-learning",
+    "cloud"
    ],
    "url_template": null,
    "years": [
@@ -38200,8 +38772,10 @@
    "topics": [
     "artificial-intelligence",
     "machine-learning",
+    "software-engineering",
     "databases",
-    "data-mining"
+    "data-mining",
+    "cloud"
    ],
    "url_template": null,
    "years": [
@@ -38664,7 +39238,7 @@
    "kind": "conference",
    "latest_edition": "iccgv-2027",
    "latest_year": 2027,
-   "name": "International Conference on Computer Graphics and Virtuality",
+   "name": "2027 the Tenth International Conference on Computer Graphics and Virtuality (ICCGV 2027)",
    "sources": [
     "conferencepartner",
     "wikicfp"
@@ -38835,10 +39409,12 @@
    "name": "International Conference on Cloud and Internet of Things",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": null,
    "topics": [
+    "machine-learning",
     "networking",
     "iot",
     "cloud"
@@ -39530,18 +40106,22 @@
    ]
   },
   "iccs-6bcf": {
-   "acronym": "IEEE ICCS",
+   "acronym": "ICCS",
    "first_seen": "2026-12-17",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://iccs.org/"
+   },
    "kind": "conference",
    "latest_edition": "iccs-6bcf-2027",
    "latest_year": 2027,
-   "name": "International Conference on Circuits and Systems",
+   "name": "2027 9th International Conference on Circuits and Systems (ICCS 2027)",
    "sources": [
-    "conferencepartner"
+    "conferencepartner",
+    "wikicfp"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://iccs.org/",
    "topics": [
+    "signal-processing",
     "vlsi-circuits"
    ],
    "url_template": null,
@@ -39579,7 +40159,7 @@
     "2027": "https://aiprivacy.hodusec.com/cfp"
    },
    "kind": "conference",
-   "latest_edition": "iccsa-2027-5fb9",
+   "latest_edition": "iccsa-2027-12a3",
    "latest_year": 2027,
    "name": "International Conference on Cyber Security and Applications",
    "sources": [
@@ -39881,11 +40461,14 @@
    "sources": [
     "conferencepartner",
     "easychair",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://iccta.net/",
    "topics": [
-    "software-engineering"
+    "machine-learning",
+    "software-engineering",
+    "cloud"
    ],
    "url_template": null,
    "years": [
@@ -40183,7 +40766,7 @@
    "acronym": "ICDAR",
    "first_seen": "2026-12-17",
    "homepages": {
-    "2025": "https://www.icdar2025.com/home",
+    "2025": "https://www.icdar2025.com/",
     "2026": "https://icdar2026.org/",
     "2027": "https://icdar2027.org/"
    },
@@ -40556,7 +41139,7 @@
    "acronym": "ICDM",
    "first_seen": "2026-12-17",
    "homepages": {
-    "2025": "https://www3.cs.stonybrook.edu/~icdm2025/index.html",
+    "2025": "https://www3.cs.stonybrook.edu/~icdm2025/cfp.html",
     "2026": "http://icdm2026.neu.edu.cn/",
     "2027": "https://icdm2027-website.onrender.com/"
    },
@@ -41215,6 +41798,29 @@
     2027
    ]
   },
+  "icedutech": {
+   "acronym": "ICEduTech",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.icedutech-conf.org/"
+   },
+   "kind": "conference",
+   "latest_edition": "icedutech-2027",
+   "latest_year": 2027,
+   "name": "12th International Conference on Educational Technologies 2027",
+   "sources": [
+    "conferencepartner",
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.icedutech-conf.org/",
+   "topics": [
+    "education"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
   "iceecs": {
    "acronym": "ICEECS",
    "first_seen": "2026-12-17",
@@ -41230,6 +41836,26 @@
     "official"
    ],
    "stable_homepage": "https://stemconferences.com/iceecs/",
+   "topics": [
+    "vlsi-circuits"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
+  "iceecst": {
+   "acronym": "ICEECST",
+   "first_seen": "2026-12-21",
+   "homepages": {},
+   "kind": "conference",
+   "latest_edition": "iceecst-2027",
+   "latest_year": 2027,
+   "name": "International Conference on Electrical, Electronics, and Computer Science Technology",
+   "sources": [
+    "conferencepartner"
+   ],
+   "stable_homepage": null,
    "topics": [
     "vlsi-circuits"
    ],
@@ -41535,6 +42161,28 @@
     2027
    ]
   },
+  "iceis": {
+   "acronym": "ICEIS",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://iceis.scitevents.org"
+   },
+   "kind": "conference",
+   "latest_edition": "iceis-2027",
+   "latest_year": 2027,
+   "name": "29th International Conference on Enterprise Information Systems",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://iceis.scitevents.org",
+   "topics": [
+    "business-informatics"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
   "iceit": {
    "acronym": "ICEIT",
    "first_seen": "2026-12-18",
@@ -41547,11 +42195,35 @@
    "name": "The 16th International Conference on Educational and Information Technology",
    "sources": [
     "easychair",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.iceit.org/chi.html",
    "topics": [
     "artificial-intelligence"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
+  "icemci": {
+   "acronym": "ICEMCI",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.aischolar.com/u/reeUNb"
+   },
+   "kind": "conference",
+   "latest_edition": "icemci-2027",
+   "latest_year": 2027,
+   "name": "2027 9th International Conference on Economic Management and Cultural Industry",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.aischolar.com/u/reeUNb",
+   "topics": [
+    "economics",
+    "management"
    ],
    "url_template": null,
    "years": [
@@ -41601,6 +42273,30 @@
    "stable_homepage": "http://www.iceme.org/",
    "topics": [
     "economics",
+    "management"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
+  "icemi": {
+   "acronym": "ICEMI",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.icemi.org/"
+   },
+   "kind": "conference",
+   "latest_edition": "icemi-2027",
+   "latest_year": 2027,
+   "name": "2027 14th International Conference on Education and Management Innovation (ICEMI 2027)",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.icemi.org/",
+   "topics": [
+    "artificial-intelligence",
+    "education",
     "management"
    ],
    "url_template": null,
@@ -42101,11 +42797,12 @@
    "sources": [
     "conferencepartner",
     "easychair",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://icetm.org/",
    "topics": [
-    "education"
+    "management"
    ],
    "url_template": null,
    "years": [
@@ -42132,6 +42829,28 @@
     "artificial-intelligence",
     "education",
     "management"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
+  "iceua": {
+   "acronym": "ICEUA",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.aischolar.com/u/QBzaYz"
+   },
+   "kind": "conference",
+   "latest_edition": "iceua-2027",
+   "latest_year": 2027,
+   "name": "2027 6th International Conference on Energy Utilization and Automation",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.aischolar.com/u/QBzaYz",
+   "topics": [
+    "artificial-intelligence"
    ],
    "url_template": null,
    "years": [
@@ -42565,15 +43284,18 @@
   "icger4thsmpm": {
    "acronym": "2027 ICGER - 4th SMPM",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/f37ac2c2-a7ea-4899-ad5d-f4bc877c66c7"
+   },
    "kind": "conference",
    "latest_edition": "icger4thsmpm-2027",
    "latest_year": 2027,
    "name": "2027 International Conference on Green Energy and Resources - 4th Sustainable Materials Processing and Manufacturing (SMPM)",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/f37ac2c2-a7ea-4899-ad5d-f4bc877c66c7",
    "topics": [
     "power-energy",
     "mechanical-engineering",
@@ -42855,6 +43577,28 @@
     2027
    ]
   },
+  "ichsea": {
+   "acronym": "ICHSEA",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.ichsea2027.com/"
+   },
+   "kind": "conference",
+   "latest_edition": "ichsea-2027",
+   "latest_year": 2027,
+   "name": "The 17th International Conference on the History of Science in East Asia (17th ICHSEA)",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "education"
+   ],
+   "url_template": "https://www.ichsea{year}.com/",
+   "years": [
+    2027
+   ]
+  },
   "ichsm": {
    "acronym": "ICHSM",
    "first_seen": "2026-12-18",
@@ -42988,11 +43732,14 @@
    "name": "International Conference on Innovation in Artificial Intelligence",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.iciai.org/",
    "topics": [
-    "artificial-intelligence"
+    "artificial-intelligence",
+    "machine-learning",
+    "software-engineering"
    ],
    "url_template": null,
    "years": [
@@ -43786,7 +44533,8 @@
    "sources": [
     "conferencepartner",
     "easychair",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.iciet.org/",
    "topics": [
@@ -43987,10 +44735,13 @@
    "name": "International Conference on Information Management and Engineering",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://icime.org/index.html",
    "topics": [
+    "iot",
+    "security",
     "business-informatics"
    ],
    "url_template": null,
@@ -45262,10 +46013,14 @@
    "sources": [
     "conferencepartner",
     "easychair",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://icmae.org/",
    "topics": [
+    "artificial-intelligence",
+    "robotics",
+    "control",
     "aerospace",
     "mechanical-engineering"
    ],
@@ -45487,6 +46242,30 @@
     2026
    ]
   },
+  "icmei": {
+   "acronym": "ICMEI",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://icmei.org/"
+   },
+   "kind": "conference",
+   "latest_edition": "icmei-2027",
+   "latest_year": 2027,
+   "name": "2027 The 14th International Conference on Management and Education Innovation (ICMEI 2027)",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://icmei.org/",
+   "topics": [
+    "artificial-intelligence",
+    "education",
+    "management"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
   "icmelt": {
    "acronym": "ICMELT",
    "first_seen": "2026-12-17",
@@ -45701,7 +46480,7 @@
    "first_seen": "2026-12-17",
    "homepages": {
     "2025": "https://icml.cc/Conferences/2025",
-    "2026": "https://icml.cc/Conferences/2026/CallForPapers",
+    "2026": "https://icml.cc/Conferences/2026",
     "2027": "https://icml.cc"
    },
    "kind": "conference",
@@ -45719,7 +46498,7 @@
    "topics": [
     "machine-learning"
    ],
-   "url_template": "https://icml.cc/Conferences/{year}/CallForPapers",
+   "url_template": "https://icml.cc/Conferences/{year}",
    "years": [
     2025,
     2026,
@@ -45793,7 +46572,8 @@
    "sources": [
     "conferencepartner",
     "easychair",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://icmlc.org/",
    "topics": [
@@ -45851,6 +46631,28 @@
    "years": [
     2025,
     2026,
+    2027
+   ]
+  },
+  "icmlm": {
+   "acronym": "ICMLM",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.aischolar.com/u/bA7ZJv"
+   },
+   "kind": "conference",
+   "latest_edition": "icmlm-2027",
+   "latest_year": 2027,
+   "name": "2027 International Conference on Machine Learning and Large Models",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.aischolar.com/u/bA7ZJv",
+   "topics": [
+    "machine-learning"
+   ],
+   "url_template": null,
+   "years": [
     2027
    ]
   },
@@ -46520,10 +47322,12 @@
    "name": "International Conference on Natural Language Processing",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://icnlp.net/",
    "topics": [
+    "machine-learning",
     "nlp"
    ],
    "url_template": null,
@@ -47393,10 +48197,12 @@
    "name": "International Conference on Software and System Engineering",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://icsse.org/",
    "topics": [
+    "artificial-intelligence",
     "software-engineering"
    ],
    "url_template": null,
@@ -47676,10 +48482,13 @@
    "name": "2027 IEEE 3rd International Conference on Power and Integrated Energy Systems",
    "sources": [
     "easychair",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://icpies.org/",
    "topics": [
+    "artificial-intelligence",
+    "control",
     "power-energy"
    ],
    "url_template": null,
@@ -47814,15 +48623,18 @@
   "icps26": {
    "acronym": "ICPS26",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2026": "https://www.publishjourney.com/conference-calls/252afb2a-5652-4183-990b-185fcca7ea18"
+   },
    "kind": "conference",
    "latest_edition": "icps26-2026",
    "latest_year": 2026,
    "name": "3RD International Conference for Pure Science",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/252afb2a-5652-4183-990b-185fcca7ea18",
    "topics": [
     "mathematics"
    ],
@@ -48179,7 +48991,7 @@
    "kind": "conference",
    "latest_edition": "icrpa-2027",
    "latest_year": 2027,
-   "name": "International Conference on Robot Perception and Automation",
+   "name": "2027 International Conference on Robot Perception and Automation (ICRPA 2027)",
    "sources": [
     "conferencepartner",
     "wikicfp"
@@ -48748,11 +49560,15 @@
    "name": "International Conference on Software Engineering and Development",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.icsed.org/",
    "topics": [
-    "software-engineering"
+    "artificial-intelligence",
+    "machine-learning",
+    "software-engineering",
+    "cloud"
    ],
    "url_template": null,
    "years": [
@@ -48997,6 +49813,8 @@
    ],
    "stable_homepage": "http://www.icsim.org",
    "topics": [
+    "artificial-intelligence",
+    "machine-learning",
     "iot",
     "security",
     "software-engineering",
@@ -49332,7 +50150,7 @@
    "kind": "conference",
    "latest_edition": "icsoft-2027",
    "latest_year": 2027,
-   "name": "International Conference on Software Technologies",
+   "name": "22nd International Conference on Software Technologies",
    "sources": [
     "conferencepartner",
     "wikicfp"
@@ -49484,6 +50302,11 @@
    "topics": [
     "machine-learning",
     "signal-processing",
+    "image-processing",
+    "communications",
+    "wireless",
+    "security",
+    "multimedia",
     "vlsi-circuits"
    ],
    "url_template": null,
@@ -51630,15 +52453,18 @@
   "igame": {
    "acronym": "iGAME",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/175dfe99-1c7d-4222-8a18-4a78c5588459"
+   },
    "kind": "conference",
    "latest_edition": "igame-2027",
    "latest_year": 2027,
    "name": "1st Innovation Global Advanced Manufacturing Engineering Conference",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/175dfe99-1c7d-4222-8a18-4a78c5588459",
    "topics": [
     "mechanical-engineering"
    ],
@@ -51858,15 +52684,18 @@
   "iikssdtt27": {
    "acronym": "IIKSSDTT27",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/543b91c9-bea7-4607-b063-8189c55b5aa1"
+   },
    "kind": "conference",
    "latest_edition": "iikssdtt27-2027",
    "latest_year": 2027,
    "name": "Integration of Indian Knowledge Systems for Sustainable Development and Technological Transformation",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/543b91c9-bea7-4607-b063-8189c55b5aa1",
    "topics": [
     "environment"
    ],
@@ -52391,6 +53220,29 @@
    "url_template": null,
    "years": [
     2026
+   ]
+  },
+  "ijcnlp": {
+   "acronym": "IJCNLP",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2025": "https://www.afnlp.org/conferences/ijcnlp2025/"
+   },
+   "kind": "conference",
+   "latest_edition": "ijcnlp-2025",
+   "latest_year": 2025,
+   "name": "International Joint Conference on Natural Language Processing",
+   "sources": [
+    "aideadlines",
+    "ccfddl"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "nlp"
+   ],
+   "url_template": "https://www.afnlp.org/conferences/ijcnlp{year}/",
+   "years": [
+    2025
    ]
   },
   "ijcnlp-aacl": {
@@ -54861,7 +55713,7 @@
    "first_seen": "2026-12-17",
    "homepages": {
     "2025": "https://www.interspeech2025.org/home",
-    "2026": "https://interspeech2026.org",
+    "2026": "https://interspeech2026.org/",
     "2027": "https://interspeech2027.org/"
    },
    "kind": "conference",
@@ -54889,15 +55741,18 @@
   "intricatesec": {
    "acronym": "INTRICATE-SEC",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://intricate-sec.org/"
+   },
    "kind": "workshop",
    "latest_edition": "intricatesec-2027",
    "latest_year": 2027,
    "name": "The 14th International Workshop on Security Intricacies in Cyber-Physical Systems and Services",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://intricate-sec.org/",
    "topics": [
     "iot",
     "security"
@@ -55965,7 +56820,7 @@
    "kind": "conference",
    "latest_edition": "isbdas-2027",
    "latest_year": 2027,
-   "name": "International Symposium on Big Data and Applied Statistics",
+   "name": "10th International Symposium on Big Data and Applied Statistics",
    "sources": [
     "conferencepartner",
     "wikicfp"
@@ -56031,6 +56886,28 @@
    "years": [
     2025,
     2026
+   ]
+  },
+  "isc-d2e8": {
+   "acronym": "ISC",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://isc-hpc.com/submissions/research-paper/"
+   },
+   "kind": "conference",
+   "latest_edition": "isc-d2e8-2027",
+   "latest_year": 2027,
+   "name": "ISC High Performance 2027",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://isc-hpc.com/submissions/research-paper/",
+   "topics": [
+    "distributed-systems"
+   ],
+   "url_template": null,
+   "years": [
+    2027
    ]
   },
   "isc12": {
@@ -56319,6 +57196,30 @@
     2027
    ]
   },
+  "isci": {
+   "acronym": "ISCI",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.ihsanyassin.com/cms/conference.php?conf_short_name=isci2027"
+   },
+   "kind": "conference",
+   "latest_edition": "isci-2027",
+   "latest_year": 2027,
+   "name": "9th IEEE Symposium on Computers & Informatics",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence",
+    "machine-learning",
+    "networking"
+   ],
+   "url_template": "https://www.ihsanyassin.com/cms/conference.php?conf_short_name=isci{year}",
+   "years": [
+    2027
+   ]
+  },
   "iscma": {
    "acronym": "ISCMA",
    "first_seen": "2026-12-17",
@@ -56354,13 +57255,16 @@
    "name": "2027 14th International Conference on Soft Computing & Machine Intelligence",
    "sources": [
     "easychair",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://iscmi.us/",
    "topics": [
     "artificial-intelligence",
     "machine-learning",
-    "data-mining"
+    "software-engineering",
+    "data-mining",
+    "cloud"
    ],
    "url_template": null,
    "years": [
@@ -56661,12 +57565,16 @@
    "name": "International Symposium on Evolutionary Algorithm and Intelligent Control",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.iseaic.com/",
    "topics": [
+    "signal-processing",
     "robotics",
-    "theory"
+    "control",
+    "theory",
+    "algorithms"
    ],
    "url_template": null,
    "years": [
@@ -58785,7 +59693,7 @@
    "first_seen": "2026-12-17",
    "homepages": {
     "2025": "https://iui.acm.org/2025/",
-    "2026": "https://iui.acm.org/2026/",
+    "2026": "https://iui.hosting.acm.org/2026/",
     "2027": "https://iui.hosting.acm.org/2027/"
    },
    "kind": "conference",
@@ -59731,6 +60639,29 @@
     2021
    ]
   },
+  "jonn": {
+   "acronym": "JoNN",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2026": "https://nichenlp.com/"
+   },
+   "kind": "conference",
+   "latest_edition": "jonn-2026",
+   "latest_year": 2026,
+   "name": "Inaugural Issue of Journal of Niche NLP",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://nichenlp.com/",
+   "topics": [
+    "machine-learning",
+    "nlp"
+   ],
+   "url_template": null,
+   "years": [
+    2026
+   ]
+  },
   "jss": {
    "acronym": "jss",
    "first_seen": "2026-12-17",
@@ -60062,11 +60993,13 @@
    "name": "International Conference on Knowledge-Based and Intelligent Information & Engineering Systems",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": null,
    "topics": [
-    "artificial-intelligence"
+    "machine-learning",
+    "computer-vision"
    ],
    "url_template": "http://kes{year}.kesinternational.org/",
    "years": [
@@ -61501,12 +62434,13 @@
    "latest_year": 2027,
    "name": "The Third Workshop on Language Models for Low-Resource Languages",
    "sources": [
-    "openreview"
+    "openreview",
+    "wikicfp"
    ],
    "stable_homepage": "https://loreslm.github.io/",
    "topics": [
-    "nlp",
-    "linguistics"
+    "machine-learning",
+    "nlp"
    ],
    "url_template": null,
    "years": [
@@ -63465,7 +64399,7 @@
    "first_seen": "2026-12-17",
    "homepages": {
     "2025": "https://conferences.miccai.org/2025/en/default.asp",
-    "2026": "https://conferences.miccai.org/2026/",
+    "2026": "https://conferences.miccai.org/2026/en/IMPORTANT-DATES.html",
     "2027": "https://conferences.miccai.org/2027/en/",
     "2028": "https://conferences.miccai.org/2028/en/"
    },
@@ -63991,6 +64925,7 @@
    "latest_year": 2027,
    "name": "23rd International Conference Mobile Learning 2027",
    "sources": [
+    "conferencepartner",
     "official",
     "wikicfp"
    ],
@@ -64198,13 +65133,15 @@
    "sources": [
     "conferencepartner",
     "easychair",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.mlcc.net/",
    "topics": [
     "machine-learning",
     "computer-vision",
-    "data-mining"
+    "data-mining",
+    "cloud"
    ],
    "url_template": null,
    "years": [
@@ -64374,6 +65311,28 @@
    "topics": [
     "machine-learning",
     "bioinformatics"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
+  "mlhmi": {
+   "acronym": "IEEE MLHMI",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.mlhmi.org"
+   },
+   "kind": "conference",
+   "latest_edition": "mlhmi-2027",
+   "latest_year": 2027,
+   "name": "2027 8th International Conference on Machine Learning and Human-Computer Interaction (MLHMI 2027)",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.mlhmi.org",
+   "topics": [
+    "machine-learning"
    ],
    "url_template": null,
    "years": [
@@ -64690,7 +65649,7 @@
    "kind": "conference",
    "latest_edition": "mm-2026",
    "latest_year": 2026,
-   "name": "ACM Multimedia",
+   "name": "ACM International Conference on Multimedia",
    "sources": [
     "aideadlines",
     "ccfddl"
@@ -64699,6 +65658,7 @@
    "topics": [
     "machine-learning",
     "computer-vision",
+    "hci",
     "multimedia"
    ],
    "url_template": "https://{year}.acmmm.org/",
@@ -66199,15 +67159,18 @@
   "myres": {
    "acronym": "MYRES",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/5cf7fb34-7708-47d7-a432-61be90d5bf55"
+   },
    "kind": "conference",
    "latest_edition": "myres-2027",
    "latest_year": 2027,
    "name": "2027 International Conference on Multidisciplinary Research",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/5cf7fb34-7708-47d7-a432-61be90d5bf55",
    "topics": [
     "education",
     "finance-accounting",
@@ -67145,7 +68108,7 @@
    "acronym": "NeurIPS",
    "first_seen": "2026-12-17",
    "homepages": {
-    "2025": "https://neurips.cc/",
+    "2025": "https://neurips.cc/Conferences/2025",
     "2026": "https://neurips.cc/"
    },
    "kind": "conference",
@@ -67161,7 +68124,7 @@
    "topics": [
     "machine-learning"
    ],
-   "url_template": null,
+   "url_template": "https://neurips.cc/Conferences/{year}",
    "years": [
     2025,
     2026
@@ -67976,7 +68939,8 @@
    "name": "International Conference on NLP & Information Retrieval",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://ourglocal.com/event/?eventid=88007",
    "topics": [
@@ -69735,6 +70699,28 @@
     2027
    ]
   },
+  "pce": {
+   "acronym": "PCE",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://pce.iafor.org/"
+   },
+   "kind": "conference",
+   "latest_edition": "pce-2027",
+   "latest_year": 2027,
+   "name": "The 6th Paris Conference on Education (PCE2027)",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://pce.iafor.org/",
+   "topics": [
+    "education"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
   "pcs": {
    "acronym": "PCS",
    "first_seen": "2026-12-17",
@@ -69873,6 +70859,28 @@
    "url_template": null,
    "years": [
     2026
+   ]
+  },
+  "peai": {
+   "acronym": "PEAI",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.aischolar.com/u/N3QfYn"
+   },
+   "kind": "conference",
+   "latest_edition": "peai-2027",
+   "latest_year": 2027,
+   "name": "2027 4th International Conference on Power Electronics and Artificial Intelligence",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.aischolar.com/u/N3QfYn",
+   "topics": [
+    "artificial-intelligence"
+   ],
+   "url_template": null,
+   "years": [
+    2027
    ]
   },
   "pece": {
@@ -70703,11 +71711,12 @@
    "homepages": {
     "2025": "https://2025.sigmod.org/",
     "2026": "https://2026.sigmod.org/",
-    "2027": "https://2027.sigmod.org/"
+    "2027": "https://2027.sigmod.org/",
+    "2028": "https://2028.sigmod.org/calls/pods-research/"
    },
    "kind": "conference",
-   "latest_edition": "pods-2027",
-   "latest_year": 2027,
+   "latest_edition": "pods-2028",
+   "latest_year": 2028,
    "name": "ACM Symposium on Principles of Database Systems",
    "sources": [
     "ccfddl",
@@ -70717,11 +71726,12 @@
    "topics": [
     "databases"
    ],
-   "url_template": "https://{year}.sigmod.org/",
+   "url_template": "https://{year}.sigmod.org/calls/pods-research/",
    "years": [
     2025,
     2026,
-    2027
+    2027,
+    2028
    ]
   },
   "poem": {
@@ -71459,6 +72469,29 @@
    "years": [
     2025,
     2026
+   ]
+  },
+  "prodoxatchi": {
+   "acronym": "ProDox at CHI",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://proactivity-paradox.github.io/"
+   },
+   "kind": "workshop",
+   "latest_edition": "prodoxatchi-2027",
+   "latest_year": 2027,
+   "name": "The Proactivity Paradox: Rethinking Initiative, Agency, and Control in Human–AI Interactions — CHI 2027 Workshop",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://proactivity-paradox.github.io/",
+   "topics": [
+    "artificial-intelligence",
+    "control"
+   ],
+   "url_template": null,
+   "years": [
+    2027
    ]
   },
   "prompteng": {
@@ -72825,12 +73858,13 @@
    "acronym": "Regional-FAKE",
    "first_seen": "2026-12-17",
    "homepages": {
-    "2026": "https://spelll.org/workshop.html#TIMELINES-FOR-WORKSHOP-PROPOSALS"
+    "2026": "https://spelll.org/workshop.html#TIMELINES-FOR-WORKSHOP-PROPOSALS",
+    "2027": "https://spelll.org/2027/workshop.html#TIMELINES-FOR-WORKSHOP-PROPOSALS"
    },
    "kind": "workshop",
-   "latest_edition": "regionalfake-2026",
-   "latest_year": 2026,
-   "name": "Fifth Workshop on Fake News Detection in Low-Resource Languages",
+   "latest_edition": "regionalfake-2027",
+   "latest_year": 2027,
+   "name": "Sixth Workshop on Fake News Detection in Low-Resource Languages",
    "sources": [
     "openreview"
    ],
@@ -72840,9 +73874,10 @@
     "linguistics",
     "media-communication"
    ],
-   "url_template": null,
+   "url_template": "https://spelll.org/{year}/workshop.html#TIMELINES-FOR-WORKSHOP-PROPOSALS",
    "years": [
-    2026
+    2026,
+    2027
    ]
   },
   "remucai": {
@@ -73354,15 +74389,18 @@
   "rmw": {
    "acronym": "RMW",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/971665c4-f774-46e9-9c52-2155e1421195"
+   },
    "kind": "workshop",
    "latest_edition": "rmw-2027",
    "latest_year": 2027,
    "name": "Reed-Muller Workshop 2027",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/971665c4-f774-46e9-9c52-2155e1421195",
    "topics": [
     "engineering-general"
    ],
@@ -73875,7 +74913,8 @@
    "name": "International Conference on Robotics Systems and Automation Engineering",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.rsae.org/",
    "topics": [
@@ -73957,8 +74996,8 @@
    "acronym": "RSS",
    "first_seen": "2026-12-17",
    "homepages": {
-    "2025": "https://roboticsconference.org",
-    "2026": "https://roboticsconference.org",
+    "2025": "https://roboticsconference.org/2025/",
+    "2026": "https://roboticsconference.org/2026/",
     "2027": "https://roboticsconference.org/"
    },
    "kind": "conference",
@@ -73974,7 +75013,7 @@
    "topics": [
     "robotics"
    ],
-   "url_template": null,
+   "url_template": "https://roboticsconference.org/{year}/",
    "years": [
     2025,
     2026,
@@ -74248,7 +75287,7 @@
    "first_seen": "2026-12-17",
    "homepages": {
     "2025": "https://2025.declarativeai.net/events/ruleml-rr/cfp",
-    "2026": "https://2026.declarativeai.net/events/ruleml-rr"
+    "2026": "https://2026.declarativeai.net/ruleml-rr"
    },
    "kind": "conference",
    "latest_edition": "ruleml-rr-2026",
@@ -74263,7 +75302,7 @@
     "artificial-intelligence",
     "machine-learning"
    ],
-   "url_template": "https://{year}.declarativeai.net/events/ruleml-rr",
+   "url_template": "https://{year}.declarativeai.net/ruleml-rr",
    "years": [
     2025,
     2026
@@ -74968,15 +76007,18 @@
   "samibc": {
    "acronym": "SAMIBC",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/b677178f-aa4a-4419-a199-db820b1e456d"
+   },
    "kind": "conference",
    "latest_edition": "samibc-2027",
    "latest_year": 2027,
    "name": "SAM International Business Conference",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/b677178f-aa4a-4419-a199-db820b1e456d",
    "topics": [
     "management"
    ],
@@ -76177,11 +77219,13 @@
    "name": "IEEE International Conference on Software Engineering and Artificial Intelligence",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://www.seai.org/",
    "topics": [
     "artificial-intelligence",
+    "machine-learning",
     "software-engineering"
    ],
    "url_template": null,
@@ -76421,7 +77465,7 @@
    "kind": "conference",
    "latest_edition": "secrypt-2027",
    "latest_year": 2027,
-   "name": "International Conference on Security and Cryptography",
+   "name": "24th International Conference on Security and Cryptography",
    "sources": [
     "conferencepartner",
     "wikicfp"
@@ -76458,6 +77502,30 @@
    "url_template": null,
    "years": [
     2026
+   ]
+  },
+  "secureagro": {
+   "acronym": "SECURE-AGRO",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://cybersciencelab.com/events/workshop-secure-agro/secure-agro-2027/"
+   },
+   "kind": "workshop",
+   "latest_edition": "secureagro-2027",
+   "latest_year": 2027,
+   "name": "2nd International Workshop on Cybersecure, Reliable, and Equitable Smart Agriculture (SECURE-AGRO 2027)",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence",
+    "iot",
+    "security"
+   ],
+   "url_template": "https://cybersciencelab.com/events/workshop-secure-agro/secure-agro-{year}/",
+   "years": [
+    2027
    ]
   },
   "securecomm": {
@@ -77193,7 +78261,7 @@
    "kind": "conference",
    "latest_edition": "sibgrapi-2026",
    "latest_year": 2026,
-   "name": "Conference on Graphics, Patterns and Images",
+   "name": "Brazilian Symposium on Computer Graphics and Image Processing",
    "sources": [
     "aideadlines",
     "wikicfp"
@@ -77423,17 +78491,17 @@
    ]
   },
   "siggraph": {
-   "acronym": "SIGGRAPH",
+   "acronym": "ACM SIGGRAPH",
    "first_seen": "2026-12-17",
    "homepages": {
     "2025": "https://s2025.siggraph.org/",
     "2026": "https://s2026.siggraph.org/",
-    "2027": "https://www.siggraph.org/"
+    "2027": "https://s2027.siggraph.org/"
    },
    "kind": "conference",
    "latest_edition": "siggraph-2027",
    "latest_year": 2027,
-   "name": "Conference on Computer Graphics and Interactive Techniques",
+   "name": "ACM SIGGRAPH Annual Conference",
    "sources": [
     "aideadlines",
     "ccfddl"
@@ -77578,6 +78646,32 @@
     2026
    ]
   },
+  "sigkdd": {
+   "acronym": "SIGKDD",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2025": "https://kdd2025.kdd.org/",
+    "2026": "https://kdd2026.kdd.org/"
+   },
+   "kind": "conference",
+   "latest_edition": "sigkdd-2026",
+   "latest_year": 2026,
+   "name": "ACM Knowledge Discovery and Data Mining",
+   "sources": [
+    "aideadlines",
+    "ccfddl"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "machine-learning",
+    "data-mining"
+   ],
+   "url_template": "https://kdd{year}.kdd.org/",
+   "years": [
+    2025,
+    2026
+   ]
+  },
   "sigmetrics": {
    "acronym": "SIGMETRICS",
    "first_seen": "2026-12-17",
@@ -77626,17 +78720,39 @@
     2027
    ]
   },
+  "sigml": {
+   "acronym": "SIGML",
+   "first_seen": "2026-12-21",
+   "homepages": {},
+   "kind": "conference",
+   "latest_edition": "sigml-2027",
+   "latest_year": 2027,
+   "name": "International Conference on Signal Processing and Machine Learning",
+   "sources": [
+    "conferencepartner"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "machine-learning",
+    "vlsi-circuits"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
   "sigmod": {
    "acronym": "SIGMOD",
    "first_seen": "2026-12-17",
    "homepages": {
     "2025": "https://2025.sigmod.org/",
     "2026": "https://2026.sigmod.org/",
-    "2027": "https://2027.sigmod.org/"
+    "2027": "https://2027.sigmod.org/",
+    "2028": "https://2028.sigmod.org/"
    },
    "kind": "conference",
-   "latest_edition": "sigmod-2027",
-   "latest_year": 2027,
+   "latest_edition": "sigmod-2028",
+   "latest_year": 2028,
    "name": "ACM Conference on Management of Data",
    "sources": [
     "ccfddl",
@@ -77651,7 +78767,8 @@
    "years": [
     2025,
     2026,
-    2027
+    2027,
+    2028
    ]
   },
   "signal": {
@@ -79207,6 +80324,29 @@
     2027
    ]
   },
+  "softpa": {
+   "acronym": "SOFTPA",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://nmco2027.org/softpa/"
+   },
+   "kind": "conference",
+   "latest_edition": "softpa-2027",
+   "latest_year": 2027,
+   "name": "14th International Conference on Emerging Practices in Software Process & Architecture",
+   "sources": [
+    "wikicfp"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence",
+    "software-engineering"
+   ],
+   "url_template": "https://nmco{year}.org/softpa/",
+   "years": [
+    2027
+   ]
+  },
   "sois": {
    "acronym": "SOIS",
    "first_seen": "2026-12-17",
@@ -79855,6 +80995,30 @@
     2026
    ]
   },
+  "spiecvippr": {
+   "acronym": "SPIE-CVIPPR",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://www.cvippr.net/"
+   },
+   "kind": "conference",
+   "latest_edition": "spiecvippr-2027",
+   "latest_year": 2027,
+   "name": "2027 5th Asia Conference on Computer Vision, Image Processing and Pattern Recognition (CVIPPR 2027)",
+   "sources": [
+    "conferencepartner",
+    "wikicfp"
+   ],
+   "stable_homepage": "https://www.cvippr.net/",
+   "topics": [
+    "computer-vision",
+    "image-processing"
+   ],
+   "url_template": null,
+   "years": [
+    2027
+   ]
+  },
   "spieeect": {
    "acronym": "SPIE-EECT",
    "first_seen": "2026-12-17",
@@ -80142,7 +81306,7 @@
    "kind": "conference",
    "latest_edition": "spiscs-2027",
    "latest_year": 2027,
-   "name": "International Conference on Signal Processing, Information System and Cyber Security",
+   "name": "2027 6th International Conference on Signal Processing, Information System and Cyber Security (SPISCS 2027)",
    "sources": [
     "conferencepartner",
     "wikicfp"
@@ -80269,7 +81433,7 @@
    "kind": "conference",
    "latest_edition": "spml-2027",
    "latest_year": 2027,
-   "name": "International Conference on Signal Processing and Machine Learning",
+   "name": "2027 10th International Conference on Signal Processing and Machine Learning (SPML 2027)",
    "sources": [
     "conferencepartner",
     "wikicfp"
@@ -80472,6 +81636,7 @@
    ],
    "stable_homepage": "https://www.icgda.org",
    "topics": [
+    "artificial-intelligence",
     "image-processing",
     "data-mining"
    ],
@@ -80629,15 +81794,18 @@
   "spssrss": {
    "acronym": "SPS-SRSS",
    "first_seen": "2026-12-18",
-   "homepages": {},
+   "homepages": {
+    "2027": "https://www.publishjourney.com/conference-calls/1047f2db-3c75-4751-a6be-8b4e3230825c"
+   },
    "kind": "conference",
    "latest_edition": "spssrss-2027",
    "latest_year": 2027,
    "name": "International Conference on Supporting the Private Sector: A Shared Responsibility for a Stable Society",
    "sources": [
-    "easychair"
+    "easychair",
+    "official"
    ],
-   "stable_homepage": null,
+   "stable_homepage": "https://www.publishjourney.com/conference-calls/1047f2db-3c75-4751-a6be-8b4e3230825c",
    "topics": [
     "economics"
    ],
@@ -82087,8 +83255,8 @@
    "first_seen": "2026-12-17",
    "homepages": {},
    "kind": "conference",
-   "latest_edition": "tau-2026",
-   "latest_year": 2026,
+   "latest_edition": "tau-2027",
+   "latest_year": 2027,
    "name": "Papers in honor of Julia Horvath",
    "sources": [
     "openreview"
@@ -82097,7 +83265,8 @@
    "topics": [],
    "url_template": null,
    "years": [
-    2026
+    2026,
+    2027
    ]
   },
   "tblt": {
@@ -83080,7 +84249,7 @@
    "kind": "conference",
    "latest_edition": "transecology-2026",
    "latest_year": 2026,
-   "name": "Transecology Handbook",
+   "name": "Chapters Integrating Transgender and Environmental Issues",
    "sources": [
     "wikicfp"
    ],
@@ -83932,6 +85101,26 @@
    "years": [
     2025,
     2026,
+    2027
+   ]
+  },
+  "uiuc": {
+   "acronym": "UIUC",
+   "first_seen": "2026-12-21",
+   "homepages": {
+    "2027": "https://studentconference.csl.illinois.edu/"
+   },
+   "kind": "conference",
+   "latest_edition": "uiuc-2027",
+   "latest_year": 2027,
+   "name": "Coordinated Science Laboratory Student Conference 2027",
+   "sources": [
+    "openreview"
+   ],
+   "stable_homepage": "https://studentconference.csl.illinois.edu/",
+   "topics": [],
+   "url_template": null,
+   "years": [
     2027
    ]
   },
@@ -85398,7 +86587,7 @@
    "first_seen": "2026-12-17",
    "homepages": {
     "2025": "https://wacv2025.thecvf.com/",
-    "2026": "https://wacv.thecvf.com/",
+    "2026": "https://wacv.thecvf.com/Conferences/2026",
     "2027": "https://wacv.thecvf.com/Conferences/2027"
    },
    "kind": "conference",
@@ -86482,7 +87671,7 @@
    ]
   },
   "whc": {
-   "acronym": "WHC",
+   "acronym": "IEEE WHC",
    "first_seen": "2026-12-17",
    "homepages": {
     "2025": "https://2025.worldhaptics.org/",
@@ -86491,7 +87680,7 @@
    "kind": "conference",
    "latest_edition": "whc-2027",
    "latest_year": 2027,
-   "name": "IEEE World Haptics Conference",
+   "name": "2027 IEEE World Haptics Conference",
    "sources": [
     "ccfddl",
     "conferencepartner",
@@ -87648,11 +88837,16 @@
    "name": "World Symposium on Artificial Intelligence",
    "sources": [
     "conferencepartner",
-    "official"
+    "official",
+    "wikicfp"
    ],
    "stable_homepage": "https://wsai.org/",
    "topics": [
-    "artificial-intelligence"
+    "artificial-intelligence",
+    "machine-learning",
+    "robotics",
+    "software-engineering",
+    "hci"
    ],
    "url_template": null,
    "years": [

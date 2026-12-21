@@ -1,17 +1,17 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-18T13:09:28Z",
+ "data_generated_at": "2026-12-21T05:36:40Z",
  "year": 2026,
- "editions": 4539,
+ "editions": 4588,
  "errors": 0,
  "errors_hidden_or_flagged": 19,
- "warnings": 487,
+ "warnings": 494,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
-  "series": 834,
-  "joins": 5424,
-  "withheld": 1227,
+  "series": 843,
+  "joins": 5469,
+  "withheld": 1242,
   "not_joined": 31,
   "items": [
    {
@@ -3439,6 +3439,28 @@
     ]
    },
    {
+    "series": "bucc",
+    "acronym": "BUCC",
+    "names": [
+     "20th Workshop on Building and Using Comparable Corpora BUCC @ COLING 2027"
+    ],
+    "joins": [
+     {
+      "title": "Workshop on Building and Using Comparable Corpora",
+      "joined": true,
+      "tables": [
+       "Qualis2012"
+      ],
+      "ranks": {
+       "Qualis2012": "B5"
+      },
+      "match": "exact_acronym",
+      "agreement": "subset",
+      "score": 0.8
+     }
+    ]
+   },
+   {
     "series": "cade",
     "acronym": "CADE",
     "names": [
@@ -4302,7 +4324,7 @@
    },
    {
     "series": "cec",
-    "acronym": "CEC",
+    "acronym": "IEEE CEC",
     "names": [
      "2027 IEEE Congress on Evolutionary Computation (CEC)",
      "IEEE Congress on Evolutionary Computation"
@@ -4586,8 +4608,8 @@
     "series": "chi",
     "acronym": "CHI",
     "names": [
-     "Human Factors in Computing Systems",
-     "The ACM Conference on Human Factors in Computing Systems"
+     "ACM Conference on Human Factors in Computing Systems",
+     "Human Factors in Computing Systems"
     ],
     "joins": [
      {
@@ -5020,7 +5042,7 @@
     "series": "cikm",
     "acronym": "CIKM",
     "names": [
-     "Conference on Information and Knowledge Management"
+     "ACM International Conference on Information and Knowledge Management"
     ],
     "joins": [
      {
@@ -5258,6 +5280,36 @@
       "match": "withheld",
       "agreement": "different",
       "score": 0.33
+     }
+    ]
+   },
+   {
+    "series": "closer",
+    "acronym": "CLOSER",
+    "names": [
+     "17th International Conference on Cloud Computing and Services Science"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on Cloud Computing and Services Science",
+      "joined": true,
+      "tables": [
+       "CORE2021",
+       "CORE2023",
+       "ICORE2026",
+       "MSAR2014",
+       "Qualis2012"
+      ],
+      "ranks": {
+       "CORE2021": "C",
+       "CORE2023": "C",
+       "ICORE2026": "C",
+       "MSAR2014": "0",
+       "Qualis2012": "B4"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
      }
     ]
    },
@@ -6097,8 +6149,7 @@
     "series": "conll",
     "acronym": "CoNLL",
     "names": [
-     "Conference on Computational Natural Language Learning",
-     "The SIGNLL Conference on Computational Natural Language Learning"
+     "Conference on Computational Natural Language Learning"
     ],
     "joins": [
      {
@@ -7362,7 +7413,7 @@
     "series": "data",
     "acronym": "DATA",
     "names": [
-     "International Conference on Data Science, Technology and Applications"
+     "16th International Conference on Data Science, Technology and Applications"
     ],
     "joins": [
      {
@@ -8941,10 +8992,10 @@
    },
    {
     "series": "ecmlpkdd",
-    "acronym": "ECML PKDD",
+    "acronym": "ECML-PKDD",
     "names": [
      "ECML PKDD Conference Track 2027",
-     "European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases"
+     "European Conference on Machine Learning and 25th Principles and Practice of Knowledge Discovery in Databases"
     ],
     "joins": [
      {
@@ -9581,8 +9632,9 @@
     "series": "emnlp",
     "acronym": "EMNLP",
     "names": [
+     "Conference on Empirical Methods in Natural Language Processing",
      "The 2026 Conference on Empirical Methods in Natural Language Processing",
-     "The annual Conference on Empirical Methods in Natural Language Processing (Industry Track)"
+     "The annual Conference on Empirical Methods in Natural Language Processing"
     ],
     "joins": [
      {
@@ -9693,6 +9745,48 @@
       "match": "withheld",
       "agreement": "different",
       "score": 0.5
+     }
+    ]
+   },
+   {
+    "series": "enase",
+    "acronym": "ENASE",
+    "names": [
+     "22nd International Conference on Evaluation of Novel Approaches to Software Engineering"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on Evaluation of Novel Approaches to Software Engineering",
+      "joined": true,
+      "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026",
+       "MSAR2014",
+       "Qualis2012"
+      ],
+      "ranks": {
+       "CORE2013": "B",
+       "CORE2014": "B",
+       "CORE2017": "B",
+       "CORE2018": "B",
+       "CORE2020": "B",
+       "CORE2021": "B",
+       "CORE2023": "B",
+       "ERA2010": "B",
+       "ICORE2026": "B",
+       "MSAR2014": "0",
+       "Qualis2012": "B4"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
      }
     ]
    },
@@ -10458,11 +10552,23 @@
     "series": "eurographics",
     "acronym": "Eurographics",
     "names": [
-     "The 46th Annual Conference of the European Association for Computer Graphics",
-     "The 47th Annual Conference of the European Association for Computer Graphics",
+     "Eurographics",
      "The 48th Annual Conference of the European Association for Computer Graphics"
     ],
     "joins": [
+     {
+      "title": "Eurographics",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "28"
+      },
+      "match": "fuzzy_title",
+      "agreement": "acronym_only",
+      "score": 0.0
+     },
      {
       "title": "Eurographics Annual Conference of the European Association for Computer Graphics",
       "joined": true,
@@ -13340,6 +13446,61 @@
     ]
    },
    {
+    "series": "hypertext",
+    "acronym": "Hypertext",
+    "names": [
+     "ACM Conference on Hypertext and Social Media"
+    ],
+    "joins": [
+     {
+      "title": "ACM Conference on Hypertext",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "63"
+      },
+      "match": "exact_acronym",
+      "agreement": "acronym_only",
+      "score": 0.0
+     },
+     {
+      "title": "ACM Conference on Hypertext and Social Media",
+      "joined": true,
+      "tables": [
+       "CORE2008",
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "ERA2010"
+      ],
+      "ranks": {
+       "CORE2008": "A",
+       "CORE2013": "A",
+       "CORE2014": "A",
+       "CORE2017": "A",
+       "CORE2018": "A",
+       "ERA2010": "A"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "title": "ACM Conference on Hypertext and Hypermedia",
+      "joined": false,
+      "tables": [
+       "Qualis2012"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.33
+     }
+    ]
+   },
+   {
     "series": "i-cps",
     "acronym": "I&CPS",
     "names": [
@@ -14041,7 +14202,6 @@
     "series": "icann",
     "acronym": "ICANN",
     "names": [
-     "35th International Conference on Artificial Neural Networks",
      "International Conference on Artificial Neural Networks"
     ],
     "joins": [
@@ -14163,8 +14323,7 @@
     "series": "icassp",
     "acronym": "ICASSP",
     "names": [
-     "IEEE International Conference on Acoustics, Speech, and Signal Processing",
-     "International Conference on Acoustics, Speech and Signal Processing"
+     "IEEE International Conference on Acoustics, Speech, and Signal Processing"
     ],
     "joins": [
      {
@@ -15357,9 +15516,9 @@
    },
    {
     "series": "iccs-6bcf",
-    "acronym": "IEEE ICCS",
+    "acronym": "ICCS",
     "names": [
-     "International Conference on Circuits and Systems"
+     "2027 9th International Conference on Circuits and Systems (ICCS 2027)"
     ],
     "joins": [
      {
@@ -15931,6 +16090,7 @@
     "series": "icdm",
     "acronym": "ICDM",
     "names": [
+     "IEEE International Conference on Data Mining",
      "International Conference on Data Mining"
     ],
     "joins": [
@@ -16279,6 +16439,42 @@
       "match": "withheld",
       "agreement": "different",
       "score": 0.33
+     }
+    ]
+   },
+   {
+    "series": "iceis",
+    "acronym": "ICEIS",
+    "names": [
+     "29th International Conference on Enterprise Information Systems"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on Enterprise Information Systems",
+      "joined": true,
+      "tables": [
+       "CORE2008",
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "ERA2010",
+       "MSAR2014",
+       "Qualis2012"
+      ],
+      "ranks": {
+       "CORE2008": "B",
+       "CORE2013": "C",
+       "CORE2014": "C",
+       "CORE2017": "C",
+       "CORE2018": "C",
+       "ERA2010": "C",
+       "MSAR2014": "18",
+       "Qualis2012": "B1"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
      }
     ]
    },
@@ -17419,8 +17615,7 @@
     "acronym": "ICLR",
     "names": [
      "International Conference on Learning Representations",
-     "The Fifteenth International Conference on Learning Representations",
-     "The Fourteenth International Conference on Learning Representations"
+     "The Fifteenth International Conference on Learning Representations"
     ],
     "joins": [
      {
@@ -18909,7 +19104,7 @@
     "series": "icsoft",
     "acronym": "ICSOFT",
     "names": [
-     "International Conference on Software Technologies"
+     "22nd International Conference on Software Technologies"
     ],
     "joins": [
      {
@@ -19081,6 +19276,53 @@
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "icst-cecf",
+    "acronym": "ICST",
+    "names": [
+     "International Conference on Software Technology"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on Software Testing Verification and Validation",
+      "joined": false,
+      "tables": [
+       "Qualis2012"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.25
+     },
+     {
+      "title": "International Conference on Software Testing, Verification and Validation",
+      "joined": false,
+      "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.25
+     },
+     {
+      "title": "International Conference on Software Testing, Verification, and Validation",
+      "joined": false,
+      "tables": [
+       "MSAR2014"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.25
      }
     ]
    },
@@ -20247,6 +20489,50 @@
     ]
    },
    {
+    "series": "ijcnlp",
+    "acronym": "IJCNLP",
+    "names": [
+     "International Joint Conference on Natural Language Processing"
+    ],
+    "joins": [
+     {
+      "title": "International Joint Conference on Natural Language Processing",
+      "joined": true,
+      "tables": [
+       "CORE2008",
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026",
+       "MSAR2014",
+       "Qualis2012"
+      ],
+      "ranks": {
+       "CORE2008": "A",
+       "CORE2013": "B",
+       "CORE2014": "B",
+       "CORE2017": "B",
+       "CORE2018": "B",
+       "CORE2020": "B",
+       "CORE2021": "B",
+       "CORE2023": "B",
+       "ERA2010": "B",
+       "ICORE2026": "B",
+       "MSAR2014": "18",
+       "Qualis2012": "B2"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
     "series": "ijcnn",
     "acronym": "IJCNN",
     "names": [
@@ -20896,8 +21182,7 @@
     "series": "interspeech",
     "acronym": "InterSpeech",
     "names": [
-     "Conference of the International Speech Communication Association",
-     "Interspeech"
+     "Conference of the International Speech Communication Association"
     ],
     "joins": [
      {
@@ -20933,19 +21218,6 @@
       "score": 1.0
      },
      {
-      "title": "International Conference on Spoken Language Processing",
-      "joined": true,
-      "tables": [
-       "Qualis2012"
-      ],
-      "ranks": {
-       "Qualis2012": "A1"
-      },
-      "match": "exact_acronym",
-      "agreement": "acronym_only",
-      "score": 0.0
-     },
-     {
       "title": "Interspeech (combined EuroSpeech and ICSLP in 2000)",
       "joined": true,
       "tables": [
@@ -20966,6 +21238,16 @@
       },
       "match": "exact_acronym",
       "agreement": "acronym_only",
+      "score": 0.0
+     },
+     {
+      "title": "International Conference on Spoken Language Processing",
+      "joined": false,
+      "tables": [
+       "Qualis2012"
+      ],
+      "match": "withheld",
+      "agreement": "different",
       "score": 0.0
      }
     ]
@@ -21167,7 +21449,6 @@
     "acronym": "IROS",
     "names": [
      "IEEE/RSJ International Conference on Intelligent Robots and Systems",
-     "IEEE\\RSJ International Conference on Intelligent Robots and Systems",
      "IROS 2026 Workshop: Challenges and Applications Prospects for Reconfigurable Modular Robots"
     ],
     "joins": [
@@ -21472,6 +21753,65 @@
       "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "isc-d2e8",
+    "acronym": "ISC",
+    "names": [
+     "ISC High Performance 2027"
+    ],
+    "joins": [
+     {
+      "title": "ISC High Performance (was International Supercomputing Conference)",
+      "joined": true,
+      "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026"
+      ],
+      "ranks": {
+       "CORE2013": "C",
+       "CORE2014": "C",
+       "CORE2017": "C",
+       "CORE2018": "C",
+       "CORE2020": "C",
+       "CORE2021": "C",
+       "CORE2023": "C",
+       "ERA2010": "C",
+       "ICORE2026": "National"
+      },
+      "match": "fuzzy_title",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "title": "IASTED International Conference on Intelligent Systems and Control",
+      "joined": false,
+      "tables": [
+       "CORE2008"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     },
+     {
+      "title": "Information Security Conference",
+      "joined": false,
+      "tables": [
+       "CORE2008",
+       "Qualis2012"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
      }
     ]
    },
@@ -23731,8 +24071,7 @@
     "series": "kdd",
     "acronym": "KDD",
     "names": [
-     "33rd SIGKDD Conference on Knowledge Discovery and Data Mining - AI for Sciences Track Cycle 1 (July)",
-     "ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
+     "33rd SIGKDD Conference on Knowledge Discovery and Data Mining - AI for Sciences Track Cycle 1 (July)"
     ],
     "joins": [
      {
@@ -23764,7 +24103,7 @@
       },
       "match": "exact_acronym",
       "agreement": "subset",
-      "score": 0.8
+      "score": 0.57
      },
      {
       "title": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
@@ -23776,8 +24115,8 @@
        "Qualis2012": "A1"
       },
       "match": "exact_acronym",
-      "agreement": "same",
-      "score": 1.0
+      "agreement": "subset",
+      "score": 0.71
      },
      {
       "title": "Knowledge Discovery and Data Mining",
@@ -23790,7 +24129,7 @@
       },
       "match": "exact_acronym",
       "agreement": "subset",
-      "score": 0.8
+      "score": 0.57
      }
     ]
    },
@@ -24704,8 +25043,7 @@
     "series": "miccai",
     "acronym": "MICCAI",
     "names": [
-     "International Conference on Medical Image Computing and Computer Assisted Intervention",
-     "International Conference on Medical Image Computing and Computer-Assisted Intervention"
+     "International Conference on Medical Image Computing and Computer Assisted Intervention"
     ],
     "joins": [
      {
@@ -25098,40 +25436,9 @@
     "series": "mm",
     "acronym": "ACM MM",
     "names": [
-     "ACM Multimedia"
+     "ACM International Conference on Multimedia"
     ],
     "joins": [
-     {
-      "title": "ACM Multimedia",
-      "joined": true,
-      "tables": [
-       "CORE2008",
-       "CORE2013",
-       "CORE2014",
-       "CORE2017",
-       "CORE2018",
-       "CORE2020",
-       "CORE2021",
-       "CORE2023",
-       "ERA2010",
-       "ICORE2026"
-      ],
-      "ranks": {
-       "CORE2008": "A*",
-       "CORE2013": "A*",
-       "CORE2014": "A*",
-       "CORE2017": "A*",
-       "CORE2018": "A*",
-       "CORE2020": "A*",
-       "CORE2021": "A*",
-       "CORE2023": "A*",
-       "ERA2010": "A",
-       "ICORE2026": "A*"
-      },
-      "match": "fuzzy_title",
-      "agreement": "same",
-      "score": 1.0
-     },
      {
       "title": "ACM Multimedia Conference",
       "joined": true,
@@ -30711,7 +31018,7 @@
     "series": "secrypt",
     "acronym": "SECRYPT",
     "names": [
-     "International Conference on Security and Cryptography"
+     "24th International Conference on Security and Cryptography"
     ],
     "joins": [
      {
@@ -31053,8 +31360,7 @@
     "series": "sgp",
     "acronym": "SGP",
     "names": [
-     "Eurographics Symposium on Geometry Processing",
-     "Symposium on Geometry Processing"
+     "Eurographics Symposium on Geometry Processing"
     ],
     "joins": [
      {
@@ -31098,8 +31404,8 @@
        "MSAR2014": "24"
       },
       "match": "exact_acronym",
-      "agreement": "same",
-      "score": 1.0
+      "agreement": "subset",
+      "score": 0.67
      }
     ]
    },
@@ -31107,28 +31413,29 @@
     "series": "sibgrapi",
     "acronym": "SIBGRAPI",
     "names": [
-     "Conference on Graphics, Patterns and Images"
+     "Brazilian Symposium on Computer Graphics and Image Processing"
     ],
     "joins": [
      {
-      "title": "Conference on Graphics Patterns and Images",
+      "title": "Brazilian Symposium on Computer Graphics and Image Processing",
       "joined": true,
       "tables": [
-       "Qualis2012"
+       "ERA2010",
+       "MSAR2014"
       ],
       "ranks": {
-       "Qualis2012": "B1"
+       "ERA2010": "C",
+       "MSAR2014": "17"
       },
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
      },
      {
-      "title": "Brazilian Symposium on Computer Graphics and Image Processing",
+      "title": "Conference on Graphics Patterns and Images",
       "joined": false,
       "tables": [
-       "ERA2010",
-       "MSAR2014"
+       "Qualis2012"
       ],
       "match": "withheld",
       "agreement": "different",
@@ -31321,9 +31628,9 @@
    },
    {
     "series": "siggraph",
-    "acronym": "SIGGRAPH",
+    "acronym": "ACM SIGGRAPH",
     "names": [
-     "Conference on Computer Graphics and Interactive Techniques"
+     "ACM SIGGRAPH Annual Conference"
     ],
     "joins": [
      {
@@ -31354,8 +31661,8 @@
        "ICORE2026": "A*"
       },
       "match": "exact_acronym",
-      "agreement": "same",
-      "score": 1.0
+      "agreement": "acronym_only",
+      "score": 0.0
      },
      {
       "title": "Annual Conference on Computer Graphics",
@@ -31367,8 +31674,8 @@
        "MSAR2014": "182"
       },
       "match": "exact_acronym",
-      "agreement": "subset",
-      "score": 0.5
+      "agreement": "acronym_only",
+      "score": 0.0
      }
     ]
    },
@@ -31376,7 +31683,6 @@
     "series": "sigir",
     "acronym": "SIGIR",
     "names": [
-     "International ACM SIGIR Conference on Research and Development in Information Retrieval",
      "International Conference on Research on Development in Information Retrieval",
      "The 50th International ACM SIGIR Conference on Research and Development in Information Retrieval"
     ],
@@ -31435,6 +31741,28 @@
        "MSAR2014": "124"
       },
       "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "sigkdd",
+    "acronym": "SIGKDD",
+    "names": [
+     "ACM Knowledge Discovery and Data Mining"
+    ],
+    "joins": [
+     {
+      "title": "Knowledge Discovery and Data Mining",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "122"
+      },
+      "match": "fuzzy_title",
       "agreement": "same",
       "score": 1.0
      }
@@ -35502,7 +35830,8 @@
     "series": "wsdm",
     "acronym": "WSDM",
     "names": [
-     "ACM International Conference on Web Search and Data Mining"
+     "ACM International Conference on Web Search and Data Mining",
+     "International Conference on Web Search and Data Mining"
     ],
     "joins": [
      {
@@ -35567,7 +35896,6 @@
     "acronym": "WWW",
     "names": [
      "International World Wide Web Conferences",
-     "The Web Conference",
      "The Web Conference 2027 - long papers"
     ],
     "joins": [
@@ -35691,8 +36019,8 @@
   ]
  },
  "merges": {
-  "editions": 45,
-  "records": 71,
+  "editions": 48,
+  "records": 75,
   "items": [
    {
     "edition": "1stdl2internationalworkshop-2026",
@@ -35821,20 +36149,6 @@
     ]
    },
    {
-    "edition": "cvippr-2027",
-    "acronym": "CVIPPR",
-    "name": "Asia Conference on Computer Vision, Image Processing and Pattern Recognition",
-    "records": [
-     {
-      "ref": "wikicfp:194393",
-      "acronym": "SPIE-CVIPPR",
-      "name": "2027 5th Asia Conference on Computer Vision, Image Processing and Pattern Recognition (CVIPPR 2027)",
-      "agreement": "same",
-      "score": 1.0
-     }
-    ]
-   },
-   {
     "edition": "cvit-2027",
     "acronym": "CVIT",
     "name": "International Conference on Computer Vision and Information Technology",
@@ -35891,6 +36205,20 @@
     ]
    },
    {
+    "edition": "es-2027",
+    "acronym": "ES",
+    "name": "25th International Conference e-Society 2027",
+    "records": [
+     {
+      "ref": "conferencepartner:2963-2027",
+      "acronym": "e-Society",
+      "name": "International Conference on e-Society",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
     "edition": "eucnc-6gsummit-2026",
     "acronym": "EuCNC & 6G Summit",
     "name": "European Conference on Networks and Communications | 6G Summit",
@@ -35941,6 +36269,34 @@
       "ref": "wikicfp:200044",
       "acronym": "ACSIT",
       "name": "15th International Conference of Advanced Computer Science & Information Technology",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "edition": "flfmwww-2027",
+    "acronym": "FL@FM-WWW",
+    "name": "International Workshop on Federated Foundation Models for the Web 2027",
+    "records": [
+     {
+      "ref": "wikicfp:204077",
+      "acronym": "FL@FM-TheWebConf",
+      "name": "International Workshop on Federated Foundation Models for the Web 2027",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "edition": "iadisis-2027",
+    "acronym": "IADIS IS",
+    "name": "20th IADIS International Conference Information Systems 2027",
+    "records": [
+     {
+      "ref": "conferencepartner:2964-2027",
+      "acronym": "IS",
+      "name": "IADIS International Conference on Information Systems",
       "agreement": "same",
       "score": 1.0
      }
@@ -36061,7 +36417,7 @@
    {
     "edition": "iccgv-2027",
     "acronym": "ICCGV",
-    "name": "International Conference on Computer Graphics and Virtuality",
+    "name": "2027 the Tenth International Conference on Computer Graphics and Virtuality (ICCGV 2027)",
     "records": [
      {
       "ref": "wikicfp:199931",
@@ -36143,44 +36499,16 @@
     ]
    },
    {
-    "edition": "ijcnlp-aacl-2025",
-    "acronym": "IJCNLP & AACL",
-    "name": "International Joint Conference on Natural Language Processing & Asia-Pacific Chapter of the Association for Computational Linguistics",
+    "edition": "ijcnlp-2025",
+    "acronym": "IJCNLP",
+    "name": "International Joint Conference on Natural Language Processing",
     "records": [
      {
-      "ref": "ccfddl:ijcnlp2025",
-      "acronym": "IJCNLP",
-      "name": "International Joint Conference on Natural Language Processing",
+      "ref": "aideadlines:ijcnlpaacl25",
+      "acronym": "IJCNLP & AACL",
+      "name": "International Joint Conference on Natural Language Processing & Asia-Pacific Chapter of the Association for Computational Linguistics",
       "agreement": "subset",
       "score": 0.33
-     }
-    ]
-   },
-   {
-    "edition": "kdd-2025",
-    "acronym": "KDD",
-    "name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
-    "records": [
-     {
-      "ref": "ccfddl:sigkdd25",
-      "acronym": "SIGKDD",
-      "name": "ACM Knowledge Discovery and Data Mining",
-      "agreement": "subset",
-      "score": 0.8
-     }
-    ]
-   },
-   {
-    "edition": "kdd-2026",
-    "acronym": "KDD",
-    "name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
-    "records": [
-     {
-      "ref": "ccfddl:sigkdd26",
-      "acronym": "SIGKDD",
-      "name": "ACM Knowledge Discovery and Data Mining",
-      "agreement": "subset",
-      "score": 0.8
      }
     ]
    },
@@ -36279,6 +36607,48 @@
       "name": "23rd EAI International Conference on Security and Privacy in Communication Networks",
       "agreement": "subset",
       "score": 0.8
+     }
+    ]
+   },
+   {
+    "edition": "sigkdd-2025",
+    "acronym": "SIGKDD",
+    "name": "ACM Knowledge Discovery and Data Mining",
+    "records": [
+     {
+      "ref": "aideadlines:kdd25",
+      "acronym": "KDD",
+      "name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "edition": "sigkdd-2026",
+    "acronym": "SIGKDD",
+    "name": "ACM Knowledge Discovery and Data Mining",
+    "records": [
+     {
+      "ref": "aideadlines:kdd26",
+      "acronym": "KDD",
+      "name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "edition": "spiecvippr-2027",
+    "acronym": "SPIE-CVIPPR",
+    "name": "2027 5th Asia Conference on Computer Vision, Image Processing and Pattern Recognition (CVIPPR 2027)",
+    "records": [
+     {
+      "ref": "conferencepartner:4499-2027",
+      "acronym": "CVIPPR",
+      "name": "Asia Conference on Computer Vision, Image Processing and Pattern Recognition",
+      "agreement": "same",
+      "score": 1.0
      }
     ]
    },
@@ -36405,6 +36775,13 @@
       "name": "International Conference on Geoinformatics and Data Analysis",
       "agreement": "same",
       "score": 1.0
+     },
+     {
+      "ref": "wikicfp:200262",
+      "acronym": "ICGDA",
+      "name": "Springer--2027 10th International Conference on Geoinformatics and Data Analysis (ICGDA 2027)",
+      "agreement": "subset",
+      "score": 0.75
      }
     ]
    },
@@ -36622,14 +36999,6 @@
      "at": "2026-08-31T23:59:00+00:00"
     },
     {
-     "id": "icassp-2025",
-     "flagged": "deadline_after_event",
-     "end": "2025-04-11",
-     "track": "main",
-     "type": "submission",
-     "at": "2025-09-18T08:59:59+02:00"
-    },
-    {
      "id": "icset-2027",
      "flagged": "deadline_after_event",
      "end": "2027-03-12",
@@ -36703,6 +37072,14 @@
      "at": "2026-11-16T14:59:00+00:00"
     },
     {
+     "id": "tau-2027",
+     "flagged": "deadline_after_event",
+     "end": "2027-01-01",
+     "track": "horvathfest",
+     "type": "submission",
+     "at": "2027-04-01T00:00:00+00:00"
+    },
+    {
      "id": "winlp-2026",
      "flagged": "deadline_after_event",
      "end": "2026-07-01",
@@ -36736,16 +37113,9 @@
   "notification_after_start": {
    "severity": "warning",
    "description": "Notification after the event started",
-   "count": 8,
-   "open": 8,
+   "count": 7,
+   "open": 7,
    "items": [
-    {
-     "id": "csita-2027",
-     "start": "2027-01-30",
-     "track": "main",
-     "type": "notification",
-     "at": "2027-04-17T23:59:00-12:00"
-    },
     {
      "id": "ecie-2027",
      "start": "2027-05-21",
@@ -36827,8 +37197,8 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 104,
-   "open": 99,
+   "count": 105,
+   "open": 100,
    "items": [
     {
      "id": "26thasdc-2026",
@@ -37193,7 +37563,7 @@
      "status": "unknown"
     },
     {
-     "id": "tau-2026",
+     "id": "tau-2027",
      "status": "unknown"
     },
     {
@@ -37233,6 +37603,10 @@
     },
     {
      "id": "ufms-2026",
+     "status": "unknown"
+    },
+    {
+     "id": "uiuc-2027",
      "status": "unknown"
     },
     {
@@ -37336,8 +37710,8 @@
   "rank_title_mismatch": {
    "severity": "warning",
    "description": "Ranking row with the series acronym left unjoined because its title names another event",
-   "count": 356,
-   "open": 354,
+   "count": 363,
+   "open": 361,
    "items": [
     {
      "id": "aaac",
@@ -38002,7 +38376,7 @@
     },
     {
      "id": "chi",
-     "name": "Human Factors in Computing Systems",
+     "name": "ACM Conference on Human Factors in Computing Systems",
      "title": "Computer Human Interaction",
      "tables": [
       "MSAR2014"
@@ -38792,6 +39166,15 @@
      "score": 0.67
     },
     {
+     "id": "hypertext",
+     "name": "ACM Conference on Hypertext and Social Media",
+     "title": "ACM Conference on Hypertext and Hypermedia",
+     "tables": [
+      "Qualis2012"
+     ],
+     "score": 0.33
+    },
+    {
      "id": "i3e",
      "name": "26th IFIP Conference on e-Business, e-Services, and e-Society",
      "title": "IFIP Conference on e-Commerce e-Business and e-Government",
@@ -39253,7 +39636,7 @@
     },
     {
      "id": "iccs-6bcf",
-     "name": "International Conference on Circuits and Systems",
+     "name": "2027 9th International Conference on Circuits and Systems (ICCS 2027)",
      "title": "International Conference on Computational Science",
      "tables": [
       "CORE2008",
@@ -39274,7 +39657,7 @@
     },
     {
      "id": "iccs-6bcf",
-     "name": "International Conference on Circuits and Systems",
+     "name": "2027 9th International Conference on Circuits and Systems (ICCS 2027)",
      "title": "International Conference on Conceptual Structures",
      "tables": [
       "CORE2008",
@@ -39894,6 +40277,41 @@
      "score": 0.0
     },
     {
+     "id": "icst-cecf",
+     "name": "International Conference on Software Technology",
+     "title": "International Conference on Software Testing Verification and Validation",
+     "tables": [
+      "Qualis2012"
+     ],
+     "score": 0.25
+    },
+    {
+     "id": "icst-cecf",
+     "name": "International Conference on Software Technology",
+     "title": "International Conference on Software Testing, Verification and Validation",
+     "tables": [
+      "CORE2013",
+      "CORE2014",
+      "CORE2017",
+      "CORE2018",
+      "CORE2020",
+      "CORE2021",
+      "CORE2023",
+      "ERA2010",
+      "ICORE2026"
+     ],
+     "score": 0.25
+    },
+    {
+     "id": "icst-cecf",
+     "name": "International Conference on Software Technology",
+     "title": "International Conference on Software Testing, Verification, and Validation",
+     "tables": [
+      "MSAR2014"
+     ],
+     "score": 0.25
+    },
+    {
      "id": "icstm",
      "name": "2027 11th International Conference on Sustainable Tourism Management (ICSTM 2027)",
      "title": "International Conference on Systems Thinking in Management",
@@ -40115,6 +40533,15 @@
      "score": 0.0
     },
     {
+     "id": "interspeech",
+     "name": "Conference of the International Speech Communication Association",
+     "title": "International Conference on Spoken Language Processing",
+     "tables": [
+      "Qualis2012"
+     ],
+     "score": 0.0
+    },
+    {
      "id": "ipec",
      "name": "Asia-Pacific Conference on Image Processing, Electronics and Computers",
      "title": "International Symposium on Parameterized and Exact Computation",
@@ -40226,6 +40653,25 @@
      "title": "Multi-Conference on Systemics, Cybernetics and Informatics",
      "tables": [
       "MSAR2014"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "isc-d2e8",
+     "name": "ISC High Performance 2027",
+     "title": "IASTED International Conference on Intelligent Systems and Control",
+     "tables": [
+      "CORE2008"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "isc-d2e8",
+     "name": "ISC High Performance 2027",
+     "title": "Information Security Conference",
+     "tables": [
+      "CORE2008",
+      "Qualis2012"
      ],
      "score": 0.0
     },
@@ -40957,11 +41403,10 @@
     },
     {
      "id": "sibgrapi",
-     "name": "Conference on Graphics, Patterns and Images",
-     "title": "Brazilian Symposium on Computer Graphics and Image Processing",
+     "name": "Brazilian Symposium on Computer Graphics and Image Processing",
+     "title": "Conference on Graphics Patterns and Images",
      "tables": [
-      "ERA2010",
-      "MSAR2014"
+      "Qualis2012"
      ],
      "score": 0.4
     },
