@@ -33,6 +33,7 @@ const SOURCE_LABELS = {
   ccfddl: "CCF Deadlines",
   conferencepartner: "Conference Partner",
   easychair: "EasyChair",
+  eai: "EAI",
   edas: "EDAS",
   ieeecalendar: "IEEE Conference Calendar",
   official: "Official website",

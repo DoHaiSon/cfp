@@ -5,6 +5,7 @@ name: Weekly sync
 #
 #   ccfddl, aideadlines, secdeadlines, ieeecalendar   community deadline lists
 #   conferencepartner                                  Conference Partner
+#   eai                                                EAI Upcoming Conferences
 #   openreview                                         OpenReview API
 #   wikicfp                                            WikiCFP
 #   official                                           official pages
@@ -72,6 +73,10 @@ jobs:
           # The GitHub snapshot plus at most 10 API requests, 2 s apart.
           - source: conferencepartner
             command: python -m pipeline.adapters.conferencepartner fetch
+            timeout: 15
+          # Listing page plus one request per upcoming conference page.
+          - source: eai
+            command: python -m pipeline.adapters.eai fetch
             timeout: 15
           # 20 requests a minute from one host: about 22 minutes.
           - source: openreview
@@ -188,7 +193,7 @@ jobs:
       - name: Summary
         id: summary
         env:
-          SOURCES: ccfddl aideadlines secdeadlines ieeecalendar conferencepartner openreview wikicfp official
+          SOURCES: ccfddl aideadlines secdeadlines ieeecalendar conferencepartner eai openreview wikicfp official
         run: |
           set -euo pipefail
           failed=""

@@ -1,0 +1,7 @@
+# EAI Upcoming Conferences (https://eai.eu/upcoming-conferences/), read by
+# pipeline/adapters/eai.py.
+label: EAI
+list_url: https://eai.eu/upcoming-conferences/
+min_delay_seconds: 2
+min_conferences: 10
+max_workers: 4
