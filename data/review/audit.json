@@ -1,17 +1,17 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-21T05:36:40Z",
+ "data_generated_at": "2026-12-23T11:34:06Z",
  "year": 2026,
- "editions": 4588,
+ "editions": 4607,
  "errors": 0,
  "errors_hidden_or_flagged": 19,
- "warnings": 494,
+ "warnings": 495,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
-  "series": 843,
-  "joins": 5469,
-  "withheld": 1242,
+  "series": 848,
+  "joins": 5492,
+  "withheld": 1243,
   "not_joined": 31,
   "items": [
    {
@@ -2462,6 +2462,44 @@
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "artsit",
+    "acronym": "ArtsIT",
+    "names": [
+     "15th EAI International Conference: ArtsIT, Interactivity & Game Creation"
+    ],
+    "joins": [
+     {
+      "title": "ArtsIT, Interactivity & Game Creation (was International Conference on Arts and Technology)",
+      "joined": true,
+      "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026"
+      ],
+      "ranks": {
+       "CORE2013": "C",
+       "CORE2014": "C",
+       "CORE2017": "C",
+       "CORE2018": "C",
+       "CORE2020": "C",
+       "CORE2021": "C",
+       "CORE2023": "C",
+       "ERA2010": "C",
+       "ICORE2026": "C"
+      },
+      "match": "exact_acronym",
+      "agreement": "subset",
+      "score": 0.8
      }
     ]
    },
@@ -25565,6 +25603,25 @@
     ]
    },
    {
+    "series": "mms",
+    "acronym": "MMS",
+    "names": [
+     "12th EAI International Conference on Management of Manufacturing Systems"
+    ],
+    "joins": [
+     {
+      "title": "Multimedia Systems",
+      "joined": false,
+      "tables": [
+       "MSAR2014"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.25
+     }
+    ]
+   },
+   {
     "series": "mmsp",
     "acronym": "IEEE MMSP",
     "names": [
@@ -25651,6 +25708,28 @@
       "match": "exact_acronym",
       "agreement": "subset",
       "score": 0.67
+     }
+    ]
+   },
+   {
+    "series": "mobicase",
+    "acronym": "MobiCase",
+    "names": [
+     "17th EAI International Conference on Mobile Computing, Applications and Services"
+    ],
+    "joins": [
+     {
+      "title": "Mobile Computing Applications and Services",
+      "joined": true,
+      "tables": [
+       "Qualis2012"
+      ],
+      "ranks": {
+       "Qualis2012": "B4"
+      },
+      "match": "exact_acronym",
+      "agreement": "subset",
+      "score": 0.8
      }
     ]
    },
@@ -25827,6 +25906,61 @@
       "match": "exact_acronym",
       "agreement": "subset",
       "score": 0.67
+     }
+    ]
+   },
+   {
+    "series": "mobiquitous",
+    "acronym": "MobiQuitous",
+    "names": [
+     "24th EAI International Conference on Mobile and Ubiquitous Systems: Computing, Networking and Services"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on Mobile and Ubiquitous Systems: Networking and Services",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "26"
+      },
+      "match": "exact_acronym",
+      "agreement": "subset",
+      "score": 0.71
+     },
+     {
+      "title": "International Conference on Mobile and Ubiquitous Systems: Networks and Services",
+      "joined": true,
+      "tables": [
+       "CORE2008",
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026",
+       "Qualis2012"
+      ],
+      "ranks": {
+       "CORE2008": "A",
+       "CORE2013": "A",
+       "CORE2014": "A",
+       "CORE2017": "A",
+       "CORE2018": "A",
+       "CORE2020": "A",
+       "CORE2021": "B",
+       "CORE2023": "C",
+       "ERA2010": "A",
+       "ICORE2026": "C",
+       "Qualis2012": "B1"
+      },
+      "match": "exact_acronym",
+      "agreement": "subset",
+      "score": 0.71
      }
     ]
    },
@@ -31084,6 +31218,7 @@
     "series": "securecomm",
     "acronym": "SecureComm",
     "names": [
+     "23rd EAI International Conference on Security and Privacy in Communication Networks",
      "International Conference on Security and Privacy in Communication Networks"
     ],
     "joins": [
@@ -34091,6 +34226,29 @@
     ]
    },
    {
+    "series": "valuetools",
+    "acronym": "VALUETOOLS",
+    "names": [
+     "19th EAI International Conference on Performance Evaluation Methodologies and Tools",
+     "20th EAI International Conference on Performance Evaluation Methodologies and Tools"
+    ],
+    "joins": [
+     {
+      "title": "Performance Evaluation Methodologies and Tools",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "14"
+      },
+      "match": "exact_acronym",
+      "agreement": "subset",
+      "score": 0.8
+     }
+    ]
+   },
+   {
     "series": "vehits",
     "acronym": "VEHITS",
     "names": [
@@ -35180,6 +35338,7 @@
     "series": "wicon",
     "acronym": "WiCON",
     "names": [
+     "19th EAI International Conference on Wireless Internet",
      "International Wireless Internet Conference"
     ],
     "joins": [
@@ -36019,8 +36178,8 @@
   ]
  },
  "merges": {
-  "editions": 48,
-  "records": 75,
+  "editions": 53,
+  "records": 86,
   "items": [
    {
     "edition": "1stdl2internationalworkshop-2026",
@@ -36080,6 +36239,27 @@
       "ref": "wikicfp:203786",
       "acronym": "ANT",
       "name": "The 18th International Conference on Ambient Systems, Networks and Technologies",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "edition": "bict-2027",
+    "acronym": "BICT",
+    "name": "16th EAI International Conference on Bio-inspired Information and Communications Technologies",
+    "records": [
+     {
+      "ref": "conferencepartner:1100-2027",
+      "acronym": "EAI BICT",
+      "name": "EAI International Conference on Bio-inspired Information and Communications Technologies",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "ref": "official:eaibict-2027",
+      "acronym": "EAI BICT",
+      "name": "EAI International Conference on Bio-inspired Information and Communications Technologies",
       "agreement": "same",
       "score": 1.0
      }
@@ -36171,20 +36351,6 @@
       "ref": "wikicfp:203051",
       "acronym": "CVPath+Vision4Neuro@WACV",
       "name": "Vision for Biomedical Discovery (CVPath + Vision4Neuro) @ WACV2027",
-      "agreement": "same",
-      "score": 1.0
-     }
-    ]
-   },
-   {
-    "edition": "eaivaluetools-2027",
-    "acronym": "EAI ValueTools",
-    "name": "EAI International Conference on Performance Evaluation Methodologies and Tools",
-    "records": [
-     {
-      "ref": "conferencepartner:1813-2027",
-      "acronym": "VALUETOOLS",
-      "name": "EAI International Conference on Performance Evaluation Methodologies and Tools",
       "agreement": "same",
       "score": 1.0
      }
@@ -36283,6 +36449,27 @@
       "ref": "wikicfp:204077",
       "acronym": "FL@FM-TheWebConf",
       "name": "International Workshop on Federated Foundation Models for the Web 2027",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "edition": "goodtechs-2027",
+    "acronym": "GOODTECHS",
+    "name": "13th EAI International Conference on Smart Objects and Technologies for Social Good",
+    "records": [
+     {
+      "ref": "easychair:eai-goodtechs-27",
+      "acronym": "EAI GOODTECHS",
+      "name": "13th EAI International Conference on Smart Objects and Technologies for Social Good",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "ref": "official:eaigoodtechs-2027",
+      "acronym": "EAI GOODTECHS",
+      "name": "13th EAI International Conference on Smart Objects and Technologies for Social Good",
       "agreement": "same",
       "score": 1.0
      }
@@ -36541,6 +36728,69 @@
     ]
    },
    {
+    "edition": "mobicase-2027",
+    "acronym": "MobiCase",
+    "name": "17th EAI International Conference on Mobile Computing, Applications and Services",
+    "records": [
+     {
+      "ref": "easychair:mobicase27",
+      "acronym": "EAI MobiCase",
+      "name": "17th EAI International Conference on Mobile Computing, Applications and Services",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "ref": "official:eaimobicase-2027",
+      "acronym": "EAI MobiCase",
+      "name": "17th EAI International Conference on Mobile Computing, Applications and Services",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "edition": "mobiquitous-2027",
+    "acronym": "MobiQuitous",
+    "name": "24th EAI International Conference on Mobile and Ubiquitous Systems: Computing, Networking and Services",
+    "records": [
+     {
+      "ref": "conferencepartner:918-2027",
+      "acronym": "EAI Mobiquitous",
+      "name": "EAI International Conference on Mobile and Ubiquitous Systems: Computing, Networking and Services",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "ref": "official:eaimobiquitous-2027",
+      "acronym": "EAI Mobiquitous",
+      "name": "EAI International Conference on Mobile and Ubiquitous Systems: Computing, Networking and Services",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "edition": "monami-2027",
+    "acronym": "MONAMI",
+    "name": "16th EAI International Conference on Mobile Networks and Management",
+    "records": [
+     {
+      "ref": "conferencepartner:1304-2027",
+      "acronym": "EAI MONAMI",
+      "name": "EAI International Conference on Mobile Networks and Management",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "ref": "official:eaimonami-2027",
+      "acronym": "EAI MONAMI",
+      "name": "EAI International Conference on Mobile Networks and Management",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
     "edition": "pariscfprcve-2027",
     "acronym": "Paris CFP-RCVE",
     "name": "2027 5th International Conference on Robotics, Control and Vision Engineering",
@@ -36578,35 +36828,35 @@
    {
     "edition": "securecomm-2027",
     "acronym": "SecureComm",
-    "name": "International Conference on Security and Privacy in Communication Networks",
+    "name": "23rd EAI International Conference on Security and Privacy in Communication Networks",
     "records": [
      {
       "ref": "conferencepartner:368-2027",
       "acronym": "EAI SecureComm",
       "name": "EAI International Conference on Security and Privacy in Communication Networks",
-      "agreement": "subset",
-      "score": 0.8
+      "agreement": "same",
+      "score": 1.0
      },
      {
       "ref": "easychair:securecomm2027",
       "acronym": "EAI SecureComm",
       "name": "23rd EAI International Conference on Security and Privacy in Communication Networks​",
-      "agreement": "subset",
-      "score": 0.8
+      "agreement": "same",
+      "score": 1.0
      },
      {
       "ref": "official:eaisecurecomm-2027",
       "acronym": "EAI SecureComm",
       "name": "23rd EAI International Conference on Security and Privacy in Communication Networks​",
-      "agreement": "subset",
-      "score": 0.8
+      "agreement": "same",
+      "score": 1.0
      },
      {
       "ref": "wikicfp:203810",
       "acronym": "EAI SecureComm",
       "name": "23rd EAI International Conference on Security and Privacy in Communication Networks",
-      "agreement": "subset",
-      "score": 0.8
+      "agreement": "same",
+      "score": 1.0
      }
     ]
    },
@@ -36836,6 +37086,27 @@
       "ref": "wikicfp:204216",
       "acronym": "TLLL13",
       "name": "The 13th International Conference on Languages, Linguistics, Translation and Literature",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "edition": "valuetools-2027",
+    "acronym": "VALUETOOLS",
+    "name": "20th EAI International Conference on Performance Evaluation Methodologies and Tools",
+    "records": [
+     {
+      "ref": "official:eaivaluetools-2027",
+      "acronym": "EAI ValueTools",
+      "name": "EAI International Conference on Performance Evaluation Methodologies and Tools",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "ref": "wikicfp:204880",
+      "acronym": "EAI ValueTools",
+      "name": "EAI International Conference on Performance Evaluation Methodologies and Tools",
       "agreement": "same",
       "score": 1.0
      }
@@ -37710,8 +37981,8 @@
   "rank_title_mismatch": {
    "severity": "warning",
    "description": "Ranking row with the series acronym left unjoined because its title names another event",
-   "count": 363,
-   "open": 361,
+   "count": 364,
+   "open": 362,
    "items": [
     {
      "id": "aaac",
@@ -41050,6 +41321,15 @@
       "MSAR2014"
      ],
      "score": 0.5
+    },
+    {
+     "id": "mms",
+     "name": "12th EAI International Conference on Management of Manufacturing Systems",
+     "title": "Multimedia Systems",
+     "tables": [
+      "MSAR2014"
+     ],
+     "score": 0.25
     },
     {
      "id": "msn",

@@ -4029,24 +4029,6 @@
       }
     ]
   },
-  "eaivaluetools-2027": {
-    "main/submission": [
-      {
-        "detected_at": "2026-12-17T08:07:28Z",
-        "kind": "source_change",
-        "new": "2027-04-02T23:59:00-12:00",
-        "old": "2027-04-09T23:59:00-12:00",
-        "source": "conferencepartner"
-      },
-      {
-        "detected_at": "2026-12-17T08:40:20Z",
-        "kind": "source_change",
-        "new": "2027-04-09T23:59:00-12:00",
-        "old": "2027-04-02T23:59:00-12:00",
-        "source": "official"
-      }
-    ]
-  },
   "ease-2027": {
     "main/abstract": [
       {
@@ -6136,6 +6118,35 @@
       }
     ]
   },
+  "goodtechs-2027": {
+    "main/camera_ready": [
+      {
+        "detected_at": "2026-12-23T11:21:13Z",
+        "kind": "source_change",
+        "new": "2027-03-15T23:59:00-12:00",
+        "old": "2027-03-01T23:59:00-12:00",
+        "source": "eai"
+      }
+    ],
+    "main/notification": [
+      {
+        "detected_at": "2026-12-23T11:21:13Z",
+        "kind": "source_change",
+        "new": "2027-02-15T23:59:00-12:00",
+        "old": "2027-02-01T23:59:00-12:00",
+        "source": "eai"
+      }
+    ],
+    "main/submission": [
+      {
+        "detected_at": "2026-12-23T11:21:13Z",
+        "kind": "source_change",
+        "new": "2026-01-15T23:59:00-12:00",
+        "old": "2027-01-15T23:59:00-12:00",
+        "source": "eai"
+      }
+    ]
+  },
   "greenai-2027": {
     "main/submission": [
       {
@@ -7476,6 +7487,13 @@
         "new": "2026-12-15T23:59:00-12:00",
         "old": "2026-12-15T23:59:59-12:00",
         "source": "official"
+      },
+      {
+        "detected_at": "2026-12-23T11:21:13Z",
+        "kind": "source_change",
+        "new": "2027-01-17T23:59:00-12:00",
+        "old": "2026-12-15T23:59:00-12:00",
+        "source": "eai"
       }
     ]
   },
@@ -13145,6 +13163,42 @@
     ]
   },
   "securecomm-2027": {
+    "cycle 1/notification": [
+      {
+        "detected_at": "2026-12-23T11:21:13Z",
+        "kind": "source_change",
+        "new": "2027-03-15T23:59:00-12:00",
+        "old": "2027-03-15T23:59:59-12:00",
+        "source": "eai"
+      }
+    ],
+    "cycle 1/submission": [
+      {
+        "detected_at": "2026-12-23T11:21:13Z",
+        "kind": "source_change",
+        "new": "2027-02-01T23:59:00-12:00",
+        "old": "2027-02-01T23:59:59-12:00",
+        "source": "eai"
+      }
+    ],
+    "cycle 2/notification": [
+      {
+        "detected_at": "2026-12-23T11:21:13Z",
+        "kind": "source_change",
+        "new": "2027-06-01T23:59:00-12:00",
+        "old": "2027-06-01T23:59:59-12:00",
+        "source": "eai"
+      }
+    ],
+    "cycle 2/submission": [
+      {
+        "detected_at": "2026-12-23T11:21:13Z",
+        "kind": "source_change",
+        "new": "2027-04-15T23:59:00-12:00",
+        "old": "2027-04-15T23:59:59-12:00",
+        "source": "eai"
+      }
+    ],
     "main/notification": [
       {
         "detected_at": "2026-12-17T08:48:19Z",
@@ -15236,6 +15290,17 @@
         "new": "2027-02-05T23:59:00-12:00",
         "old": "2027-01-29T23:59:00-12:00",
         "source": "wikicfp"
+      }
+    ]
+  },
+  "wicon-2026": {
+    "main/submission": [
+      {
+        "detected_at": "2026-12-23T11:21:13Z",
+        "kind": "source_change",
+        "new": "2026-09-27T23:59:00-12:00",
+        "old": "2026-09-30T23:59:59+00:00",
+        "source": "eai"
       }
     ]
   },

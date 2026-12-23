@@ -1,5 +1,5 @@
 {
- "count": 3815,
+ "count": 3838,
  "schema": "cfp.series/1",
  "series": {
   "10thisff": {
@@ -3097,6 +3097,28 @@
     2027
    ]
   },
+  "africatek": {
+   "acronym": "AFRICATEK",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2027": "https://africatek.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "africatek-2027",
+   "latest_year": 2027,
+   "name": "10th EAI International Conference on Emerging Technologies for Developing Countries",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "engineering-general"
+   ],
+   "url_template": "https://africatek.eai-conferences.org/{year}/",
+   "years": [
+    2027
+   ]
+  },
   "afrilangai": {
    "acronym": "AfriLang AI",
    "first_seen": "2026-12-17",
@@ -4613,6 +4635,30 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "aicon": {
+   "acronym": "AICON",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2026": "https://aicon-conf.eai-conferences.org/2026/"
+   },
+   "kind": "conference",
+   "latest_edition": "aicon-2026",
+   "latest_year": 2026,
+   "name": "6th EAI International Conference on Artificial Intelligence for Communications and Networks",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence",
+    "communications",
+    "networking"
+   ],
+   "url_template": "https://aicon-conf.eai-conferences.org/{year}/",
+   "years": [
+    2026
    ]
   },
   "aics": {
@@ -9117,6 +9163,28 @@
     2026
    ]
   },
+  "artsit": {
+   "acronym": "ArtsIT",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2026": "https://artsit.eai-conferences.org/2026/"
+   },
+   "kind": "conference",
+   "latest_edition": "artsit-2026",
+   "latest_year": 2026,
+   "name": "15th EAI International Conference: ArtsIT, Interactivity & Game Creation",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "graphics"
+   ],
+   "url_template": "https://artsit.eai-conferences.org/{year}/",
+   "years": [
+    2026
+   ]
+  },
   "as6gss": {
    "acronym": "AS6GSS",
    "first_seen": "2026-12-17",
@@ -10683,6 +10751,28 @@
     2026
    ]
   },
+  "bdcc": {
+   "acronym": "BDCC",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2026": "https://bdcc-conf.eai-conferences.org/2026/"
+   },
+   "kind": "conference",
+   "latest_edition": "bdcc-2026",
+   "latest_year": 2026,
+   "name": "9th EAI International Conference on Big Data Innovation for Sustainable Cognitive Computing",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "data-mining"
+   ],
+   "url_template": "https://bdcc-conf.eai-conferences.org/{year}/",
+   "years": [
+    2026
+   ]
+  },
   "bdci": {
    "acronym": "BDCI",
    "first_seen": "2026-12-17",
@@ -11411,6 +11501,31 @@
     2027
    ]
   },
+  "bict": {
+   "acronym": "BICT",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2027": "https://bionetics.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "bict-2027",
+   "latest_year": 2027,
+   "name": "16th EAI International Conference on Bio-inspired Information and Communications Technologies",
+   "sources": [
+    "conferencepartner",
+    "eai",
+    "official"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "communications",
+    "networking"
+   ],
+   "url_template": "https://bionetics.eai-conferences.org/{year}/",
+   "years": [
+    2027
+   ]
+  },
   "bidextool": {
    "acronym": "BiDexTool",
    "first_seen": "2026-12-17",
@@ -11980,6 +12095,28 @@
     2027
    ]
   },
+  "blocktea": {
+   "acronym": "BlockTEA",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2027": "https://blocktea.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "blocktea-2027",
+   "latest_year": 2027,
+   "name": "6th EAI International Conference on Blockchain Technology and Emerging Applications",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "blockchain"
+   ],
+   "url_template": "https://blocktea.eai-conferences.org/{year}/",
+   "years": [
+    2027
+   ]
+  },
   "blp": {
    "acronym": "BLP",
    "first_seen": "2026-12-17",
@@ -12138,6 +12275,28 @@
    "url_template": null,
    "years": [
     2027
+   ]
+  },
+  "bodynets": {
+   "acronym": "BODYNETS",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2026": "https://bodynets.eai-conferences.org/2026/"
+   },
+   "kind": "conference",
+   "latest_edition": "bodynets-2026",
+   "latest_year": 2026,
+   "name": "21st EAI International Conference on Body Area Networks",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "networking"
+   ],
+   "url_template": "https://bodynets.eai-conferences.org/{year}/",
+   "years": [
+    2026
    ]
   },
   "bow": {
@@ -15302,6 +15461,29 @@
     "data-mining"
    ],
    "url_template": null,
+   "years": [
+    2026
+   ]
+  },
+  "chinacom": {
+   "acronym": "CHINACOM",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2026": "https://chinacom.eai-conferences.org/2026/"
+   },
+   "kind": "conference",
+   "latest_edition": "chinacom-2026",
+   "latest_year": 2026,
+   "name": "21st EAI International Conference on Communications and Networking in China",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "communications",
+    "networking"
+   ],
+   "url_template": "https://chinacom.eai-conferences.org/{year}/",
    "years": [
     2026
    ]
@@ -22268,6 +22450,28 @@
     2026
    ]
   },
+  "dli": {
+   "acronym": "DLI",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2028": "https://designlearninginnovation.eai-conferences.org/2028/"
+   },
+   "kind": "conference",
+   "latest_edition": "dli-2028",
+   "latest_year": 2028,
+   "name": "11th EAI International Conference on Design, Learning & Innovation",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "engineering-general"
+   ],
+   "url_template": "https://designlearninginnovation.eai-conferences.org/{year}/",
+   "years": [
+    2028
+   ]
+  },
   "dmap": {
    "acronym": "DMAP",
    "first_seen": "2026-12-17",
@@ -23607,7 +23811,7 @@
    "kind": "conference",
    "latest_edition": "eaimonami-2027",
    "latest_year": 2027,
-   "name": "EAI International Conference on Mobile Networks and Management",
+   "name": "11th EAI International Conference on Mobile Networks and Management",
    "sources": [
     "conferencepartner",
     "official",
@@ -23615,8 +23819,7 @@
    ],
    "stable_homepage": null,
    "topics": [
-    "wireless",
-    "networking"
+    "wireless"
    ],
    "url_template": "https://mon-ami.eai-conferences.org/{year}/",
    "years": [
@@ -28949,6 +29152,29 @@
     2027
    ]
   },
+  "fabulous": {
+   "acronym": "FABULOUS",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2027": "https://fabulous-conf.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "fabulous-2027",
+   "latest_year": 2027,
+   "name": "11th EAI International Conference on Future Access Enablers of Ubiquitous and Intelligent Infrastructures",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence",
+    "hci"
+   ],
+   "url_template": "https://fabulous-conf.eai-conferences.org/{year}/",
+   "years": [
+    2027
+   ]
+  },
   "facct": {
    "acronym": "ACM FAccT",
    "first_seen": "2026-12-17",
@@ -31177,6 +31403,28 @@
     2026
    ]
   },
+  "gamenets": {
+   "acronym": "GameNets",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2027": "https://gamenets.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "gamenets-2027",
+   "latest_year": 2027,
+   "name": "15th EAI International Conference on Game Theory for Networks",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "networking"
+   ],
+   "url_template": "https://gamenets.eai-conferences.org/{year}/",
+   "years": [
+    2027
+   ]
+  },
   "gapbio": {
    "acronym": "GAPBIO",
    "first_seen": "2026-12-17",
@@ -31543,6 +31791,29 @@
    "url_template": null,
    "years": [
     2026
+   ]
+  },
+  "genaicom": {
+   "acronym": "GENAICOM",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2027": "https://genaicom.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "genaicom-2027",
+   "latest_year": 2027,
+   "name": "1st EAI International Conference on Generative AI for Next Generation Communication Systems",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence",
+    "communications"
+   ],
+   "url_template": "https://genaicom.eai-conferences.org/{year}/",
+   "years": [
+    2027
    ]
   },
   "genxnet": {
@@ -32027,6 +32298,31 @@
    "url_template": "https://going-romance.wp.hum.uu.nl/{year}-going-romance-40-in-utrecht/",
    "years": [
     2026
+   ]
+  },
+  "goodtechs": {
+   "acronym": "GOODTECHS",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2027": "https://goodtechs.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "goodtechs-2027",
+   "latest_year": 2027,
+   "name": "13th EAI International Conference on Smart Objects and Technologies for Social Good",
+   "sources": [
+    "eai",
+    "easychair",
+    "official"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "security",
+    "data-mining"
+   ],
+   "url_template": "https://goodtechs.eai-conferences.org/{year}/",
+   "years": [
+    2027
    ]
   },
   "gox": {
@@ -40951,9 +41247,10 @@
    "kind": "conference",
    "latest_edition": "icdf2c-2027",
    "latest_year": 2027,
-   "name": "International Conference on Digital Forensics & Cyber Crime",
+   "name": "18th EAI International Conference on Digital Forensics & Cyber Crime",
    "sources": [
     "ccfddl",
+    "eai",
     "official"
    ],
    "stable_homepage": null,
@@ -55285,6 +55582,29 @@
     2027
    ]
   },
+  "iniscom": {
+   "acronym": "INISCOM",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2027": "https://iniscom.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "iniscom-2027",
+   "latest_year": 2027,
+   "name": "13th EAI International Conference on Industrial Networks and Intelligent Systems",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence",
+    "networking"
+   ],
+   "url_template": "https://iniscom.eai-conferences.org/{year}/",
+   "years": [
+    2027
+   ]
+  },
   "inista": {
    "acronym": "INISTA",
    "first_seen": "2026-12-17",
@@ -65918,6 +66238,28 @@
     2027
    ]
   },
+  "mms": {
+   "acronym": "MMS",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2027": "https://manusystems.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "mms-2027",
+   "latest_year": 2027,
+   "name": "12th EAI International Conference on Management of Manufacturing Systems",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "mechanical-engineering"
+   ],
+   "url_template": "https://manusystems.eai-conferences.org/{year}/",
+   "years": [
+    2027
+   ]
+  },
   "mmsc": {
    "acronym": "MMSC",
    "first_seen": "2026-12-18",
@@ -66032,6 +66374,30 @@
    "years": [
     2025,
     2026,
+    2027
+   ]
+  },
+  "mobicase": {
+   "acronym": "MobiCase",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2027": "https://mobicase.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "mobicase-2027",
+   "latest_year": 2027,
+   "name": "17th EAI International Conference on Mobile Computing, Applications and Services",
+   "sources": [
+    "eai",
+    "easychair",
+    "official"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "wireless"
+   ],
+   "url_template": "https://mobicase.eai-conferences.org/{year}/",
+   "years": [
     2027
    ]
   },
@@ -66159,6 +66525,53 @@
    "years": [
     2025,
     2026,
+    2027
+   ]
+  },
+  "mobilityiot": {
+   "acronym": "Mobility IoT",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2027": "https://mobilityiot.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "mobilityiot-2027",
+   "latest_year": 2027,
+   "name": "14th EAI International Conference on Mobility, IoT and Smart Life & Smart Business & Smart Education",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "iot",
+    "education"
+   ],
+   "url_template": "https://mobilityiot.eai-conferences.org/{year}/",
+   "years": [
+    2027
+   ]
+  },
+  "mobiquitous": {
+   "acronym": "MobiQuitous",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2027": "https://mobiquitous.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "mobiquitous-2027",
+   "latest_year": 2027,
+   "name": "24th EAI International Conference on Mobile and Ubiquitous Systems: Computing, Networking and Services",
+   "sources": [
+    "conferencepartner",
+    "eai",
+    "official"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "networking"
+   ],
+   "url_template": "https://mobiquitous.eai-conferences.org/{year}/",
+   "years": [
     2027
    ]
   },
@@ -66415,6 +66828,31 @@
    "url_template": null,
    "years": [
     2026
+   ]
+  },
+  "monami": {
+   "acronym": "MONAMI",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2027": "https://mon-ami.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "monami-2027",
+   "latest_year": 2027,
+   "name": "16th EAI International Conference on Mobile Networks and Management",
+   "sources": [
+    "conferencepartner",
+    "eai",
+    "official"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "wireless",
+    "networking"
+   ],
+   "url_template": "https://mon-ami.eai-conferences.org/{year}/",
+   "years": [
+    2027
    ]
   },
   "mons21": {
@@ -71125,6 +71563,29 @@
     2027
    ]
   },
+  "pervasivehealth": {
+   "acronym": "PervasiveHealth",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2027": "https://pervasivehealth.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "pervasivehealth-2027",
+   "latest_year": 2027,
+   "name": "21st EAI International Conference on Pervasive Computing Technologies for Healthcare",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "hci",
+    "health"
+   ],
+   "url_template": "https://pervasivehealth.eai-conferences.org/{year}/",
+   "years": [
+    2027
+   ]
+  },
   "pesa": {
    "acronym": "PESA",
    "first_seen": "2026-12-17",
@@ -73308,6 +73769,29 @@
    "years": [
     2025,
     2026,
+    2027
+   ]
+  },
+  "raids": {
+   "acronym": "RAIDS",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2027": "https://raids.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "raids-2027",
+   "latest_year": 2027,
+   "name": "3rd EAI International Conference on Responsible Artificial Intelligence and Data Science",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "artificial-intelligence",
+    "data-mining"
+   ],
+   "url_template": "https://raids.eai-conferences.org/{year}/",
+   "years": [
     2027
    ]
   },
@@ -75728,6 +76212,30 @@
     2027
    ]
   },
+  "safertea": {
+   "acronym": "SaferTEA",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2026": "https://safertea.eai-conferences.org/2026/",
+    "2027": "https://safertea.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "safertea-2027",
+   "latest_year": 2027,
+   "name": "5th EAI International Conference on Safe, Secure, Ethical, Responsible Technologies and Emerging Applications",
+   "sources": [
+    "eai"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "security"
+   ],
+   "url_template": "https://safertea.eai-conferences.org/{year}/",
+   "years": [
+    2026,
+    2027
+   ]
+  },
   "safesearch": {
    "acronym": "SAFE-SEARCH",
    "first_seen": "2026-12-17",
@@ -77539,10 +78047,11 @@
    "kind": "conference",
    "latest_edition": "securecomm-2027",
    "latest_year": 2027,
-   "name": "International Conference on Security and Privacy in Communication Networks",
+   "name": "23rd EAI International Conference on Security and Privacy in Communication Networks",
    "sources": [
     "ccfddl",
     "conferencepartner",
+    "eai",
     "easychair",
     "official",
     "wikicfp"
@@ -85692,6 +86201,35 @@
     2026
    ]
   },
+  "valuetools": {
+   "acronym": "VALUETOOLS",
+   "first_seen": "2026-12-23",
+   "homepages": {
+    "2026": "https://valuetools.eai-conferences.org/2026/",
+    "2027": "https://valuetools.eai-conferences.org/2027/"
+   },
+   "kind": "conference",
+   "latest_edition": "valuetools-2027",
+   "latest_year": 2027,
+   "name": "20th EAI International Conference on Performance Evaluation Methodologies and Tools",
+   "sources": [
+    "conferencepartner",
+    "eai",
+    "official",
+    "wikicfp"
+   ],
+   "stable_homepage": null,
+   "topics": [
+    "networking",
+    "distributed-systems",
+    "computer-architecture"
+   ],
+   "url_template": "https://valuetools.eai-conferences.org/{year}/",
+   "years": [
+    2026,
+    2027
+   ]
+  },
   "variability": {
    "acronym": "VARIABILITY",
    "first_seen": "2026-12-17",
@@ -87773,9 +88311,10 @@
    "kind": "conference",
    "latest_edition": "wicon-2026",
    "latest_year": 2026,
-   "name": "International Wireless Internet Conference",
+   "name": "19th EAI International Conference on Wireless Internet",
    "sources": [
-    "ccfddl"
+    "ccfddl",
+    "eai"
    ],
    "stable_homepage": null,
    "topics": [
