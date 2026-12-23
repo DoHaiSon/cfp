@@ -34,3 +34,6 @@ conferencepartner:
 ieeecalendar:
   label: IEEE Conference Calendar (klb2)
   official: false
+eai:
+  label: EAI
+  official: true
