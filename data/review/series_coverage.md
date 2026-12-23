@@ -1,4 +1,4 @@
-# Series coverage (2026-12-21)
+# Series coverage (2026-12-23)
 
 Covered: the database holds an edition that has not ended yet. Between editions: the last edition ended less than 330 days ago. Stale: the last edition is older. Share counts covered and between editions.
 
