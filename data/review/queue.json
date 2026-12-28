@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T11:34:06Z",
+  "generated_at": "2026-12-28T06:37:28Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -140,6 +140,56 @@
       "summary": "xgimpactonitandsystems-2022: country unknown for \"IT Professional Magazine\" (no country or known city in the location)"
     },
     {
+      "dropped": [
+        {
+          "at": "2922-11-15T23:59:00-12:00",
+          "reason": "placeholder",
+          "refs": [
+            "wikicfp:169901"
+          ],
+          "sources": [
+            "wikicfp"
+          ],
+          "track": "main",
+          "type": "submission"
+        }
+      ],
+      "edition_id": "depling-2023",
+      "id": "85a371b73cb7",
+      "kind": "milestone_dropped",
+      "new": true,
+      "override_yaml": "# nothing to override: the source shows a far-future placeholder date;\n# the milestone comes back once the source gives a real date",
+      "refs": [
+        "wikicfp:169901"
+      ],
+      "summary": "depling-2023: placeholder milestone dates dropped (main submission 2922-11-15T23:59:00-12:00 (wikicfp:169901))"
+    },
+    {
+      "dropped": [
+        {
+          "at": "2033-02-15T23:59:00-12:00",
+          "reason": "placeholder",
+          "refs": [
+            "wikicfp:185139"
+          ],
+          "sources": [
+            "wikicfp"
+          ],
+          "track": "main",
+          "type": "submission"
+        }
+      ],
+      "edition_id": "dsa-2025",
+      "id": "af0f1c49739c",
+      "kind": "milestone_dropped",
+      "new": true,
+      "override_yaml": "# nothing to override: the source shows a far-future placeholder date;\n# the milestone comes back once the source gives a real date",
+      "refs": [
+        "wikicfp:185139"
+      ],
+      "summary": "dsa-2025: placeholder milestone dates dropped (main submission 2033-02-15T23:59:00-12:00 (wikicfp:185139))"
+    },
+    {
       "id": "792a15c303ea",
       "kind": "possible_duplicate",
       "names": [
@@ -170,6 +220,22 @@
       ],
       "signal": "name",
       "summary": "CLOUD (conferencepartner:234-2027) and CLUSTER (official:cluster-2027) share only the name signal"
+    },
+    {
+      "id": "96b20b0f144c",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Education and New Learning Technologies",
+        "EDULEARN27 (19th annual International Conference on Education and New Learning Technologies)"
+      ],
+      "new": true,
+      "override_yaml": "- same: [official:edulearn-2027, wikicfp:204524]\n# or, when they are different events:\n- different: [official:edulearn-2027, wikicfp:204524]",
+      "refs": [
+        "official:edulearn-2027",
+        "wikicfp:204524"
+      ],
+      "signal": "acronym_year",
+      "summary": "EDULEARN (official:edulearn-2027) and EDULEARN (wikicfp:204524) share only the acronym_year signal"
     },
     {
       "id": "eed6c17a6188",
@@ -876,6 +942,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"chinese\": []",
       "summary": "Source topic \"chinese\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "aisc-2027"
+      ],
+      "id": "2b5cf6d3ac7a",
+      "kind": "source_topic_unmapped",
+      "label": "chip design",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"chip design\": []",
+      "summary": "Source topic \"chip design\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -1629,6 +1706,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"document analysis\": []",
       "summary": "Source topic \"document analysis\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "genesiswork-2027"
+      ],
+      "id": "fe43494c4026",
+      "kind": "source_topic_unmapped",
+      "label": "drafts",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"drafts\": []",
+      "summary": "Source topic \"drafts\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -2954,6 +3042,17 @@
     },
     {
       "editions": [
+        "ewrlc-2027"
+      ],
+      "id": "84e819855977",
+      "kind": "source_topic_unmapped",
+      "label": "learning theory",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"learning theory\": []",
+      "summary": "Source topic \"learning theory\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "chme-2027"
       ],
       "id": "ffbe9059ec6b",
@@ -3074,6 +3173,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"making\": []",
       "summary": "Source topic \"making\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "genesiswork-2027"
+      ],
+      "id": "addb51b7ec71",
+      "kind": "source_topic_unmapped",
+      "label": "manuscripts",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"manuscripts\": []",
+      "summary": "Source topic \"manuscripts\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -4761,6 +4871,17 @@
       "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"social responsibility\": []",
       "summary": "Source topic \"social responsibility\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
+        "aemss-2027"
+      ],
+      "id": "5c25ecf17a68",
+      "kind": "source_topic_unmapped",
+      "label": "social",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"social\": []",
+      "summary": "Source topic \"social\" has no mapping (1 editions)"
     },
     {
       "editions": [
@@ -7020,6 +7141,7 @@
       "new": false,
       "override_yaml": "- edition: uiuc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
+        "official:uiuc-2027",
         "openreview:illinois.edu/UIUC/2027/CSLSC"
       ],
       "summary": "uiuc-2027: no topic for \"Coordinated Science Laboratory Student Conference 2027\"",
@@ -7055,6 +7177,19 @@
         "políticas y sistemas de salud",
         "transformación social salud pública"
       ]
+    },
+    {
+      "edition_id": "vlsisoc-2027",
+      "id": "c913f1509724",
+      "kind": "topics_unknown",
+      "name": "IFIP/IEEE International Conference on Very Large Scale Integration SoC",
+      "new": true,
+      "override_yaml": "- edition: vlsisoc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "conferencepartner:863-2027"
+      ],
+      "summary": "vlsisoc-2027: no topic for \"IFIP/IEEE International Conference on Very Large Scale Integration SoC\"",
+      "unmapped": []
     },
     {
       "edition_id": "wfchrie-2027",

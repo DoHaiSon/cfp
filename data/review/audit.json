@@ -1,17 +1,17 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-23T11:34:06Z",
+ "data_generated_at": "2026-12-28T06:37:28Z",
  "year": 2026,
- "editions": 4607,
+ "editions": 4705,
  "errors": 0,
  "errors_hidden_or_flagged": 19,
- "warnings": 495,
+ "warnings": 509,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
-  "series": 848,
-  "joins": 5492,
-  "withheld": 1243,
+  "series": 870,
+  "joins": 5595,
+  "withheld": 1281,
   "not_joined": 31,
   "items": [
    {
@@ -530,6 +530,70 @@
        "CORE2023": "C",
        "ERA2010": "C",
        "ICORE2026": "C"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "acii",
+    "acronym": "ACII",
+    "names": [
+     "International Conference on Affective Computing and Intelligent Interaction"
+    ],
+    "joins": [
+     {
+      "title": "Affective Computing and Intelligent Interaction",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "18"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "title": "International Conference on Affective Computing and Intelligent",
+      "joined": true,
+      "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026"
+      ],
+      "ranks": {
+       "CORE2013": "C",
+       "CORE2014": "C",
+       "CORE2017": "C",
+       "CORE2018": "C",
+       "CORE2020": "C",
+       "CORE2021": "C",
+       "CORE2023": "C",
+       "ERA2010": "C",
+       "ICORE2026": "B"
+      },
+      "match": "exact_acronym",
+      "agreement": "subset",
+      "score": 0.75
+     },
+     {
+      "title": "International Conference on Affective Computing and Intelligent Interaction",
+      "joined": true,
+      "tables": [
+       "Qualis2012"
+      ],
+      "ranks": {
+       "Qualis2012": "B1"
       },
       "match": "exact_acronym",
       "agreement": "same",
@@ -1695,6 +1759,54 @@
      },
      {
       "title": "SIGED International Conference on Informatics Education and Research",
+      "joined": false,
+      "tables": [
+       "Qualis2012"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     }
+    ]
+   },
+   {
+    "series": "aisc",
+    "acronym": "AISC",
+    "names": [
+     "AI in The New Era Semiconductors 2027"
+    ],
+    "joins": [
+     {
+      "title": "Artificial Intelligence and Symbolic Computation",
+      "joined": false,
+      "tables": [
+       "MSAR2014",
+       "MSAR2014"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     },
+     {
+      "title": "Australasian Information Security Conference",
+      "joined": false,
+      "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     },
+     {
+      "title": "International Conference on Artificial Intelligence and Symbolic Computing",
       "joined": false,
       "tables": [
        "Qualis2012"
@@ -3776,6 +3888,127 @@
     ]
    },
    {
+    "series": "cases",
+    "acronym": "CASES",
+    "names": [
+     "International Conference on Compilers, Architectures, and Synthesis for Embedded Systems"
+    ],
+    "joins": [
+     {
+      "title": "Compilers, Architecture, and Synthesis for Embedded Systems",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "34"
+      },
+      "match": "fuzzy_title",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "title": "International Conference on Compilers Architecture and Synthesis for Embedded Systems",
+      "joined": true,
+      "tables": [
+       "Qualis2012"
+      ],
+      "ranks": {
+       "Qualis2012": "A2"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "title": "International Conference on Compilers, Architecture, and Synthesis for Embedded Systems",
+      "joined": true,
+      "tables": [
+       "CORE2008",
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026"
+      ],
+      "ranks": {
+       "CORE2008": "A",
+       "CORE2013": "A",
+       "CORE2014": "A",
+       "CORE2017": "A",
+       "CORE2018": "A",
+       "CORE2020": "A",
+       "CORE2021": "B",
+       "CORE2023": "Journal Published",
+       "ERA2010": "A",
+       "ICORE2026": "Journal Published"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "cata",
+    "acronym": "CATA",
+    "names": [
+     "ISCA 42nd International Conference on Computers and Their Applications"
+    ],
+    "joins": [
+     {
+      "title": "Computers and Their Applications",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "8"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "title": "International Conference on Computers and their Applications",
+      "joined": true,
+      "tables": [
+       "CORE2008",
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026",
+       "Qualis2012"
+      ],
+      "ranks": {
+       "CORE2008": "C",
+       "CORE2013": "C",
+       "CORE2014": "C",
+       "CORE2017": "C",
+       "CORE2018": "C",
+       "CORE2020": "National",
+       "CORE2021": "National",
+       "CORE2023": "National",
+       "ERA2010": "C",
+       "ICORE2026": "National",
+       "Qualis2012": "B3"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
     "series": "cav",
     "acronym": "CAV",
     "names": [
@@ -5169,6 +5402,46 @@
     ]
    },
    {
+    "series": "cisec",
+    "acronym": "CISec",
+    "names": [
+     "International Conference on Computational Intelligence and Security"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on Computational Intelligence and Security",
+      "joined": true,
+      "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026",
+       "Qualis2012"
+      ],
+      "ranks": {
+       "CORE2013": "C",
+       "CORE2014": "C",
+       "CORE2017": "C",
+       "CORE2018": "C",
+       "CORE2020": "National",
+       "CORE2021": "National",
+       "CORE2023": "National",
+       "ERA2010": "C",
+       "ICORE2026": "National",
+       "Qualis2012": "B3"
+      },
+      "match": "fuzzy_title",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
     "series": "cisis",
     "acronym": "CISIS",
     "names": [
@@ -5325,7 +5598,7 @@
     "series": "closer",
     "acronym": "CLOSER",
     "names": [
-     "17th International Conference on Cloud Computing and Services Science"
+     "International Conference on Cloud Computing and Services Science"
     ],
     "joins": [
      {
@@ -5356,7 +5629,8 @@
     "acronym": "Cloud",
     "names": [
      "IEEE International Conference on Cloud Computing",
-     "International Conference on Cloud Computing"
+     "International Conference on Cloud Computing",
+     "International Conference on Cloud Computing: Services and Architecture"
     ],
     "joins": [
      {
@@ -5588,6 +5862,25 @@
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "codes",
+    "acronym": "CODES",
+    "names": [
+     "IEEE/ACM International Conference on Codesign of Embedded Systems"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on Hardware Software Codesign",
+      "joined": false,
+      "tables": [
+       "MSAR2014"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.33
      }
     ]
    },
@@ -6790,7 +7083,7 @@
     "series": "csedu",
     "acronym": "CSEDU",
     "names": [
-     "19th International Conference on Computer Supported Education"
+     "International Conference on Computer Supported Education"
     ],
     "joins": [
      {
@@ -9790,7 +10083,7 @@
     "series": "enase",
     "acronym": "ENASE",
     "names": [
-     "22nd International Conference on Evaluation of Novel Approaches to Software Engineering"
+     "International Conference on Evaluation of Novel Approaches to Software Engineering"
     ],
     "joins": [
      {
@@ -10244,6 +10537,45 @@
       ],
       "ranks": {
        "MSAR2014": "4"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "etfa",
+    "acronym": "ETFA",
+    "names": [
+     "IEEE International Conference onEmerging Technologies And Factory Automation"
+    ],
+    "joins": [
+     {
+      "title": "Emerging Technologies and Factory Automation",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "20"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "title": "IEEE International Conference on Emerging Technologies and Factory Automation",
+      "joined": true,
+      "tables": [
+       "CORE2023",
+       "ICORE2026",
+       "Qualis2012"
+      ],
+      "ranks": {
+       "CORE2023": "TBR",
+       "ICORE2026": "C",
+       "Qualis2012": "B1"
       },
       "match": "exact_acronym",
       "agreement": "same",
@@ -16484,7 +16816,7 @@
     "series": "iceis",
     "acronym": "ICEIS",
     "names": [
-     "29th International Conference on Enterprise Information Systems"
+     "International Conference on Enterprise Information Systems"
     ],
     "joins": [
      {
@@ -17769,6 +18101,25 @@
     ]
    },
    {
+    "series": "icmens",
+    "acronym": "ICMENS",
+    "names": [
+     "International Conference on Materials Engineering and Nano Sciences"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on MEMS, NANO, and Smart Systems",
+      "joined": false,
+      "tables": [
+       "MSAR2014"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.25
+     }
+    ]
+   },
+   {
     "series": "icmi",
     "acronym": "ICMI",
     "names": [
@@ -18065,6 +18416,44 @@
       "match": "withheld",
       "agreement": "different",
       "score": 0.0
+     }
+    ]
+   },
+   {
+    "series": "icmv",
+    "acronym": "ICMV",
+    "names": [
+     "International Conference on Machine Vision"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on Machine Vision",
+      "joined": true,
+      "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026"
+      ],
+      "ranks": {
+       "CORE2013": "C",
+       "CORE2014": "C",
+       "CORE2017": "C",
+       "CORE2018": "C",
+       "CORE2020": "C",
+       "CORE2021": "C",
+       "CORE2023": "C",
+       "ERA2010": "C",
+       "ICORE2026": "C"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
      }
     ]
    },
@@ -18997,6 +19386,50 @@
     ]
    },
    {
+    "series": "icsea",
+    "acronym": "ICSEA",
+    "names": [
+     "International Conference on Software Engineering Advances"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on Software Engineering Advances",
+      "joined": true,
+      "tables": [
+       "CORE2008",
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026",
+       "MSAR2014",
+       "Qualis2012"
+      ],
+      "ranks": {
+       "CORE2008": "B",
+       "CORE2013": "C",
+       "CORE2014": "C",
+       "CORE2017": "C",
+       "CORE2018": "C",
+       "CORE2020": "C",
+       "CORE2021": "C",
+       "CORE2023": "C",
+       "ERA2010": "C",
+       "ICORE2026": "C",
+       "MSAR2014": "7",
+       "Qualis2012": "B3"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
     "series": "icsechase",
     "acronym": "ICSE-CHASE",
     "names": [
@@ -19413,6 +19846,32 @@
       "ranks": {
        "MSAR2014": "22",
        "Qualis2012": "B2"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "ict4awe",
+    "acronym": "ICT4AWE",
+    "names": [
+     "International Conference on Information and Communication Technologies for Ageing Well and e-Health"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on Information and Communication Technologies for Ageing Well and e-Health",
+      "joined": true,
+      "tables": [
+       "CORE2021",
+       "CORE2023",
+       "ICORE2026"
+      ],
+      "ranks": {
+       "CORE2021": "C",
+       "CORE2023": "C",
+       "ICORE2026": "C"
       },
       "match": "exact_acronym",
       "agreement": "same",
@@ -22027,6 +22486,25 @@
     ]
    },
    {
+    "series": "iscram",
+    "acronym": "ISCRAM",
+    "names": [
+     "International Conference on Information Systems for Crisis Response and Management"
+    ],
+    "joins": [
+     {
+      "title": "Intelligent Human Computer Systems for Crisis Response and Management",
+      "joined": false,
+      "tables": [
+       "Qualis2012"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.57
+     }
+    ]
+   },
+   {
     "series": "isd",
     "acronym": "ISD",
     "names": [
@@ -23181,7 +23659,7 @@
     "series": "itcc",
     "acronym": "ITCC",
     "names": [
-     "International Conference on Information Technology and Cloud Computing"
+     "2027 8th International Conference on Information Technology and Cloud Computing (ITCC 2027)"
     ],
     "joins": [
      {
@@ -26347,6 +26825,42 @@
     ]
    },
    {
+    "series": "muc",
+    "acronym": "MuC",
+    "names": [
+     "Mensch und Computer conference"
+    ],
+    "joins": [
+     {
+      "title": "Mensch & Computer",
+      "joined": true,
+      "tables": [
+       "CORE2021",
+       "CORE2023",
+       "ICORE2026"
+      ],
+      "ranks": {
+       "CORE2021": "National",
+       "CORE2023": "National",
+       "ICORE2026": "National"
+      },
+      "match": "exact_acronym",
+      "agreement": "subset",
+      "score": 0.67
+     },
+     {
+      "title": "Message Understanding Conference",
+      "joined": false,
+      "tables": [
+       "MSAR2014"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
+     }
+    ]
+   },
+   {
     "series": "mum",
     "acronym": "MUM",
     "names": [
@@ -28105,6 +28619,46 @@
     ]
    },
    {
+    "series": "petrinets",
+    "acronym": "Petri Nets",
+    "names": [
+     "International Conference on Application and Theory of Petri Nets and Concurrency"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on the Application and Theory of Petri Nets and Concurrency",
+      "joined": true,
+      "tables": [
+       "CORE2008",
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026"
+      ],
+      "ranks": {
+       "CORE2008": "B",
+       "CORE2013": "B",
+       "CORE2014": "B",
+       "CORE2017": "B",
+       "CORE2018": "B",
+       "CORE2020": "B",
+       "CORE2021": "B",
+       "CORE2023": "B",
+       "ERA2010": "B",
+       "ICORE2026": "B"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
     "series": "pets",
     "acronym": "PETS",
     "names": [
@@ -28944,6 +29498,30 @@
       ],
       "ranks": {
        "MSAR2014": "11"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "qce",
+    "acronym": "QCE",
+    "names": [
+     "IEEE International Conference on Quantum Computing and Engineering"
+    ],
+    "joins": [
+     {
+      "title": "IEEE International Conference on Quantum Computing and Engineering",
+      "joined": true,
+      "tables": [
+       "CORE2023",
+       "ICORE2026"
+      ],
+      "ranks": {
+       "CORE2023": "TBR",
+       "ICORE2026": "National"
       },
       "match": "exact_acronym",
       "agreement": "same",
@@ -30811,6 +31389,54 @@
     ]
    },
    {
+    "series": "se",
+    "acronym": "SE",
+    "names": [
+     "15th International Conference on Software Engineering & Trends"
+    ],
+    "joins": [
+     {
+      "title": "Software Engineering",
+      "joined": true,
+      "tables": [
+       "MSAR2014"
+      ],
+      "ranks": {
+       "MSAR2014": "11"
+      },
+      "match": "exact_acronym",
+      "agreement": "subset",
+      "score": 0.67
+     },
+     {
+      "title": "IASTED International Conference on Software Engineering",
+      "joined": false,
+      "tables": [
+       "CORE2008",
+       "CORE2013",
+       "CORE2014"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.67
+     },
+     {
+      "title": "International IEEE Workshop on Software Evolvability",
+      "joined": false,
+      "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "ERA2010"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.33
+     }
+    ]
+   },
+   {
     "series": "sea",
     "acronym": "SEA",
     "names": [
@@ -30947,6 +31573,57 @@
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "seas",
+    "acronym": "SEAS",
+    "names": [
+     "16th International Conference on Software Engineering and Applications"
+    ],
+    "joins": [
+     {
+      "title": "Workshop on Software Engineering for Agent-Oriented Systems",
+      "joined": false,
+      "tables": [
+       "Qualis2012"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.4
+     }
+    ]
+   },
+   {
+    "series": "sebd",
+    "acronym": "SEBD",
+    "names": [
+     "35th Symposium on Advanced Database Systems"
+    ],
+    "joins": [
+     {
+      "title": "Italian Symposium on Advanced Database Systems",
+      "joined": true,
+      "tables": [
+       "ERA2010"
+      ],
+      "ranks": {
+       "ERA2010": "C"
+      },
+      "match": "exact_acronym",
+      "agreement": "subset",
+      "score": 0.75
+     },
+     {
+      "title": "Sistemi Evoluti per Basi di Dati",
+      "joined": false,
+      "tables": [
+       "MSAR2014"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
      }
     ]
    },
@@ -31548,29 +32225,28 @@
     "series": "sibgrapi",
     "acronym": "SIBGRAPI",
     "names": [
-     "Brazilian Symposium on Computer Graphics and Image Processing"
+     "Conference on Graphics, Patterns and Images"
     ],
     "joins": [
      {
-      "title": "Brazilian Symposium on Computer Graphics and Image Processing",
+      "title": "Conference on Graphics Patterns and Images",
       "joined": true,
       "tables": [
-       "ERA2010",
-       "MSAR2014"
+       "Qualis2012"
       ],
       "ranks": {
-       "ERA2010": "C",
-       "MSAR2014": "17"
+       "Qualis2012": "B1"
       },
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
      },
      {
-      "title": "Conference on Graphics Patterns and Images",
+      "title": "Brazilian Symposium on Computer Graphics and Image Processing",
       "joined": false,
       "tables": [
-       "Qualis2012"
+       "ERA2010",
+       "MSAR2014"
       ],
       "match": "withheld",
       "agreement": "different",
@@ -31765,7 +32441,8 @@
     "series": "siggraph",
     "acronym": "ACM SIGGRAPH",
     "names": [
-     "ACM SIGGRAPH Annual Conference"
+     "ACM SIGGRAPH Annual Conference",
+     "The Premier Conference & Exhibition on Computer Graphics & Interactive Techniques"
     ],
     "joins": [
      {
@@ -31796,8 +32473,8 @@
        "ICORE2026": "A*"
       },
       "match": "exact_acronym",
-      "agreement": "acronym_only",
-      "score": 0.0
+      "agreement": "subset",
+      "score": 0.8
      },
      {
       "title": "Annual Conference on Computer Graphics",
@@ -31809,8 +32486,8 @@
        "MSAR2014": "182"
       },
       "match": "exact_acronym",
-      "agreement": "acronym_only",
-      "score": 0.0
+      "agreement": "subset",
+      "score": 0.4
      }
     ]
    },
@@ -32244,6 +32921,32 @@
       "match": "withheld",
       "agreement": "different",
       "score": 0.0
+     }
+    ]
+   },
+   {
+    "series": "sipro",
+    "acronym": "SIPRO",
+    "names": [
+     "International Conference on Signal and Image Processing"
+    ],
+    "joins": [
+     {
+      "title": "IASTED International Conference on Signal and Image Processing",
+      "joined": true,
+      "tables": [
+       "CORE2008",
+       "CORE2013",
+       "CORE2014"
+      ],
+      "ranks": {
+       "CORE2008": "C",
+       "CORE2013": "C",
+       "CORE2014": "C"
+      },
+      "match": "fuzzy_title",
+      "agreement": "subset",
+      "score": 0.75
      }
     ]
    },
@@ -32768,6 +33471,34 @@
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "sp",
+    "acronym": "SP",
+    "names": [
+     "13th International Conference on Signal Processing"
+    ],
+    "joins": [
+     {
+      "title": "IEEE Symposium on Security and Privacy",
+      "joined": false,
+      "tables": [
+       "CORE2008",
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.0
      }
     ]
    },
@@ -33964,6 +34695,57 @@
     ]
    },
    {
+    "series": "ubicomm",
+    "acronym": "UBICOMM",
+    "names": [
+     "International Conference on Mobile Ubiquitous Computing, Systems, Services and Technologies"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on Mobile Ubiquitous Computing Systems Services and Technologies",
+      "joined": true,
+      "tables": [
+       "Qualis2012"
+      ],
+      "ranks": {
+       "Qualis2012": "B3"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "title": "International Conference on Mobile Ubiquitous Computing, Systems, Services and Technologies",
+      "joined": true,
+      "tables": [
+       "CORE2013",
+       "CORE2014",
+       "CORE2017",
+       "CORE2018",
+       "CORE2020",
+       "CORE2021",
+       "CORE2023",
+       "ERA2010",
+       "ICORE2026"
+      ],
+      "ranks": {
+       "CORE2013": "C",
+       "CORE2014": "C",
+       "CORE2017": "C",
+       "CORE2018": "C",
+       "CORE2020": "C",
+       "CORE2021": "C",
+       "CORE2023": "C",
+       "ERA2010": "C",
+       "ICORE2026": "C"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
     "series": "ucc",
     "acronym": "UCC",
     "names": [
@@ -34475,6 +35257,38 @@
       "match": "exact_acronym",
       "agreement": "same",
       "score": 1.0
+     }
+    ]
+   },
+   {
+    "series": "vlsisoc",
+    "acronym": "VLSI-SoC",
+    "names": [
+     "IFIP/IEEE International Conference on Very Large Scale Integration SoC"
+    ],
+    "joins": [
+     {
+      "title": "IFIP International Conference on Very Large Scale Integration",
+      "joined": true,
+      "tables": [
+       "Qualis2012"
+      ],
+      "ranks": {
+       "Qualis2012": "B3"
+      },
+      "match": "exact_acronym",
+      "agreement": "subset",
+      "score": 0.8
+     },
+     {
+      "title": "IEEE/IFIP International Conference on Very Large Scale Integration of System-on-Chip",
+      "joined": false,
+      "tables": [
+       "ICORE2026"
+      ],
+      "match": "withheld",
+      "agreement": "different",
+      "score": 0.67
      }
     ]
    },
@@ -36178,8 +36992,8 @@
   ]
  },
  "merges": {
-  "editions": 53,
-  "records": 86,
+  "editions": 57,
+  "records": 91,
   "items": [
    {
     "edition": "1stdl2internationalworkshop-2026",
@@ -36283,6 +37097,20 @@
       "name": "Computer Graphics International",
       "agreement": "subset",
       "score": 0.5
+     }
+    ]
+   },
+   {
+    "edition": "chinacom-2027",
+    "acronym": "CHINACOM",
+    "name": "21st EAI International Conference on Communications and Networking in China",
+    "records": [
+     {
+      "ref": "conferencepartner:106-2027",
+      "acronym": "EAI ChinaCom",
+      "name": "EAI International Conference on Communications and Networking in China",
+      "agreement": "same",
+      "score": 1.0
      }
     ]
    },
@@ -36490,6 +37318,20 @@
     ]
    },
    {
+    "edition": "icaeb-2027",
+    "acronym": "ICAEB",
+    "name": "2027 11th International Conference on Applied Economics and Business (ICAEB 2027)",
+    "records": [
+     {
+      "ref": "wikicfp:204162",
+      "acronym": "Springer ICAEB",
+      "name": "Springer--2027 11th International Conference on Applied Economics and Business (ICAEB 2027)",
+      "agreement": "subset",
+      "score": 0.75
+     }
+    ]
+   },
+   {
     "edition": "icaia-2027",
     "acronym": "ICAIA",
     "name": "International Conference on Artificial Intelligence and Application",
@@ -36651,6 +37493,20 @@
     ]
    },
    {
+    "edition": "icict-cde3-2027",
+    "acronym": "ICICT",
+    "name": "The 10th International Conference on Information and Computer Technologies",
+    "records": [
+     {
+      "ref": "wikicfp:194960",
+      "acronym": "Springer ICICT",
+      "name": "Springer--2027 The 10th International Conference on Information and Computer Technologies (ICICT 2027)",
+      "agreement": "subset",
+      "score": 0.75
+     }
+    ]
+   },
+   {
     "edition": "iciea-2027",
     "acronym": "ICIEA",
     "name": "2027 14th International Conference on Industrial Engineering and Applications",
@@ -36805,6 +37661,20 @@
     ]
    },
    {
+    "edition": "pervasivehealth-2027",
+    "acronym": "PervasiveHealth",
+    "name": "21st EAI International Conference on Pervasive Computing Technologies for Healthcare",
+    "records": [
+     {
+      "ref": "conferencepartner:1582-2027",
+      "acronym": "EAI PervasiveHealth",
+      "name": "EAI International Conference on Pervasive Computing Technologies for Healthcare",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
     "edition": "scsn27ai-2027",
     "acronym": "SCSN27-AI",
     "name": "15th International Workshop on Semantic Computing and AI for Social Networks and Organizational Knowledge - From User Information to Collective Intelligence in the Age of AI Agents",
@@ -36925,6 +37795,13 @@
       "ref": "conferencepartner:3335-2027",
       "acronym": "ICMIP",
       "name": "International Conference on Multimedia and Image Processing",
+      "agreement": "same",
+      "score": 1.0
+     },
+     {
+      "ref": "wikicfp:199956",
+      "acronym": "ICMIP",
+      "name": "SPIE--2027 12th International Conference on Multimedia and Image Processing (ICMIP 2027)",
       "agreement": "same",
       "score": 1.0
      }
@@ -37468,8 +38345,8 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 105,
-   "open": 100,
+   "count": 106,
+   "open": 101,
    "items": [
     {
      "id": "26thasdc-2026",
@@ -37889,6 +38766,10 @@
      "status": "unknown"
     },
     {
+     "id": "vlsisoc-2027",
+     "status": "unknown"
+    },
+    {
      "id": "wfchrie-2027",
      "status": "unknown"
     },
@@ -37981,8 +38862,8 @@
   "rank_title_mismatch": {
    "severity": "warning",
    "description": "Ranking row with the series acronym left unjoined because its title names another event",
-   "count": 364,
-   "open": 362,
+   "count": 377,
+   "open": 375,
    "items": [
     {
      "id": "aaac",
@@ -38384,6 +39265,42 @@
      "score": 0.0
     },
     {
+     "id": "aisc",
+     "name": "AI in The New Era Semiconductors 2027",
+     "title": "Artificial Intelligence and Symbolic Computation",
+     "tables": [
+      "MSAR2014",
+      "MSAR2014"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "aisc",
+     "name": "AI in The New Era Semiconductors 2027",
+     "title": "Australasian Information Security Conference",
+     "tables": [
+      "CORE2013",
+      "CORE2014",
+      "CORE2017",
+      "CORE2018",
+      "CORE2020",
+      "CORE2021",
+      "CORE2023",
+      "ERA2010",
+      "ICORE2026"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "aisc",
+     "name": "AI in The New Era Semiconductors 2027",
+     "title": "International Conference on Artificial Intelligence and Symbolic Computing",
+     "tables": [
+      "Qualis2012"
+     ],
+     "score": 0.0
+    },
+    {
      "id": "aitc",
      "name": "2026 3rd International Conference on Artificial Intelligence of Things and Computing",
      "title": "Advances in the Theory of Computing",
@@ -38770,6 +39687,15 @@
      "id": "clef",
      "name": "Conference and Labs of the Evaluation Forum",
      "title": "Cross-Language Evaluation Forum",
+     "tables": [
+      "MSAR2014"
+     ],
+     "score": 0.33
+    },
+    {
+     "id": "codes",
+     "name": "IEEE/ACM International Conference on Codesign of Embedded Systems",
+     "title": "International Conference on Hardware Software Codesign",
      "tables": [
       "MSAR2014"
      ],
@@ -40342,6 +41268,15 @@
      "score": 0.67
     },
     {
+     "id": "icmens",
+     "name": "International Conference on Materials Engineering and Nano Sciences",
+     "title": "International Conference on MEMS, NANO, and Smart Systems",
+     "tables": [
+      "MSAR2014"
+     ],
+     "score": 0.25
+    },
+    {
      "id": "icmi",
      "name": "ACM International Conference on Multimodal Interaction",
      "title": "International Conference on Multimodal Interfaces",
@@ -40947,6 +41882,15 @@
      "score": 0.0
     },
     {
+     "id": "iscram",
+     "name": "International Conference on Information Systems for Crisis Response and Management",
+     "title": "Intelligent Human Computer Systems for Crisis Response and Management",
+     "tables": [
+      "Qualis2012"
+     ],
+     "score": 0.57
+    },
+    {
      "id": "isd",
      "name": "35th International Conference on Information Systems Development",
      "title": "Integrated Spatial Databases",
@@ -41350,6 +42294,15 @@
      "score": 0.67
     },
     {
+     "id": "muc",
+     "name": "Mensch und Computer conference",
+     "title": "Message Understanding Conference",
+     "tables": [
+      "MSAR2014"
+     ],
+     "score": 0.0
+    },
+    {
      "id": "nca",
      "name": "National Communication Association Annual Convention",
      "title": "IEEE International Symposium on Network Computing and Applications",
@@ -41596,6 +42549,30 @@
      "score": 0.0
     },
     {
+     "id": "se",
+     "name": "15th International Conference on Software Engineering & Trends",
+     "title": "IASTED International Conference on Software Engineering",
+     "tables": [
+      "CORE2008",
+      "CORE2013",
+      "CORE2014"
+     ],
+     "score": 0.67
+    },
+    {
+     "id": "se",
+     "name": "15th International Conference on Software Engineering & Trends",
+     "title": "International IEEE Workshop on Software Evolvability",
+     "tables": [
+      "CORE2013",
+      "CORE2014",
+      "CORE2017",
+      "CORE2018",
+      "ERA2010"
+     ],
+     "score": 0.33
+    },
+    {
      "id": "seaa",
      "name": "2026 5th International Conference on Science Education and Art Appreciation",
      "title": "Euromicro Conference on Software Engineering and Advanced Applications",
@@ -41628,6 +42605,24 @@
      "title": "Software Engineering and Applications",
      "tables": [
       "Qualis2012"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "seas",
+     "name": "16th International Conference on Software Engineering and Applications",
+     "title": "Workshop on Software Engineering for Agent-Oriented Systems",
+     "tables": [
+      "Qualis2012"
+     ],
+     "score": 0.4
+    },
+    {
+     "id": "sebd",
+     "name": "35th Symposium on Advanced Database Systems",
+     "title": "Sistemi Evoluti per Basi di Dati",
+     "tables": [
+      "MSAR2014"
      ],
      "score": 0.0
     },
@@ -41683,10 +42678,11 @@
     },
     {
      "id": "sibgrapi",
-     "name": "Brazilian Symposium on Computer Graphics and Image Processing",
-     "title": "Conference on Graphics Patterns and Images",
+     "name": "Conference on Graphics, Patterns and Images",
+     "title": "Brazilian Symposium on Computer Graphics and Image Processing",
      "tables": [
-      "Qualis2012"
+      "ERA2010",
+      "MSAR2014"
      ],
      "score": 0.4
     },
@@ -41762,6 +42758,24 @@
      "title": "IEEE International System-on-Chip (SoC) Conference",
      "tables": [
       "MSAR2014"
+     ],
+     "score": 0.0
+    },
+    {
+     "id": "sp",
+     "name": "13th International Conference on Signal Processing",
+     "title": "IEEE Symposium on Security and Privacy",
+     "tables": [
+      "CORE2008",
+      "CORE2013",
+      "CORE2014",
+      "CORE2017",
+      "CORE2018",
+      "CORE2020",
+      "CORE2021",
+      "CORE2023",
+      "ERA2010",
+      "ICORE2026"
      ],
      "score": 0.0
     },
@@ -41978,6 +42992,15 @@
       "MSAR2014"
      ],
      "score": 0.0
+    },
+    {
+     "id": "vlsisoc",
+     "name": "IFIP/IEEE International Conference on Very Large Scale Integration SoC",
+     "title": "IEEE/IFIP International Conference on Very Large Scale Integration of System-on-Chip",
+     "tables": [
+      "ICORE2026"
+     ],
+     "score": 0.67
     },
     {
      "id": "wasp",
