@@ -14,12 +14,18 @@ test("the page is titled Calls For Papers Tracker and carries the share card tag
   expect(data.name).toBe("Calls For Papers Tracker");
 });
 
-test("the share picture, robots.txt and sitemap.xml are served", async ({ request }) => {
+test("the share picture, robots.txt, sitemap.xml and llms.txt are served", async ({ request }) => {
   const image = await request.get("og/cfp.png");
   expect(image.ok()).toBe(true);
   expect(image.headers()["content-type"]).toContain("image/png");
   expect((await (await request.get("robots.txt")).text())).toContain("Sitemap: https://dohaison.github.io/cfp/sitemap.xml");
   expect((await (await request.get("sitemap.xml")).text())).toContain("<loc>https://dohaison.github.io/cfp/</loc>");
+  const llms = await request.get("llms.txt");
+  expect(llms.ok()).toBe(true);
+  const llmsText = await llms.text();
+  expect(llmsText).toContain("# Calls For Papers Tracker");
+  expect(llmsText).toContain("https://dohaison.github.io/cfp/data/index.json");
+  expect(llmsText).toContain("https://dohaison.github.io/cfp/sitemap.xml");
 });
 
 test("no Google tag loads outside the live site, and a blocked tag changes nothing", async ({ page }) => {
