@@ -1,16 +1,16 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-28T06:37:28Z",
+ "data_generated_at": "2026-12-28T18:42:09Z",
  "year": 2026,
- "editions": 4705,
+ "editions": 4777,
  "errors": 0,
  "errors_hidden_or_flagged": 19,
- "warnings": 509,
+ "warnings": 512,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
-  "series": 870,
-  "joins": 5595,
+  "series": 871,
+  "joins": 5598,
   "withheld": 1281,
   "not_joined": 31,
   "items": [
@@ -7744,7 +7744,7 @@
     "series": "data",
     "acronym": "DATA",
     "names": [
-     "16th International Conference on Data Science, Technology and Applications"
+     "International Conference on Data Science, Technology and Applications"
     ],
     "joins": [
      {
@@ -15744,7 +15744,7 @@
     "series": "iccp",
     "acronym": "ICCP",
     "names": [
-     "IEEE International Conference on Computational Photography"
+     "International Conference on Computational Photography"
     ],
     "joins": [
      {
@@ -15886,9 +15886,9 @@
    },
    {
     "series": "iccs-6bcf",
-    "acronym": "ICCS",
+    "acronym": "IEEE ICCS",
     "names": [
-     "2027 9th International Conference on Circuits and Systems (ICCS 2027)"
+     "International Conference on Circuits and Systems"
     ],
     "joins": [
      {
@@ -19575,7 +19575,7 @@
     "series": "icsoft",
     "acronym": "ICSOFT",
     "names": [
-     "22nd International Conference on Software Technologies"
+     "International Conference on Software Technologies"
     ],
     "joins": [
      {
@@ -21753,7 +21753,7 @@
     "series": "iotbds",
     "acronym": "IoTBDS",
     "names": [
-     "12th International Conference on Internet of Things, Big Data and Security"
+     "International Conference on Internet of Things, Big Data and Security"
     ],
     "joins": [
      {
@@ -21863,6 +21863,32 @@
       "match": "withheld",
       "agreement": "different",
       "score": 0.17
+     }
+    ]
+   },
+   {
+    "series": "ipin",
+    "acronym": "IPIN",
+    "names": [
+     "17th IEEE International Conference on Indoor Positioning and Indoor Navigation"
+    ],
+    "joins": [
+     {
+      "title": "International Conference on Indoor Positioning and Indoor Navigation",
+      "joined": true,
+      "tables": [
+       "CORE2021",
+       "CORE2023",
+       "ICORE2026"
+      ],
+      "ranks": {
+       "CORE2021": "C",
+       "CORE2023": "C",
+       "ICORE2026": "C"
+      },
+      "match": "exact_acronym",
+      "agreement": "same",
+      "score": 1.0
      }
     ]
    },
@@ -23659,7 +23685,7 @@
     "series": "itcc",
     "acronym": "ITCC",
     "names": [
-     "2027 8th International Conference on Information Technology and Cloud Computing (ITCC 2027)"
+     "International Conference on Information Technology and Cloud Computing"
     ],
     "joins": [
      {
@@ -26761,8 +26787,7 @@
     "series": "mswim",
     "acronym": "MSWiM",
     "names": [
-     "International Conference on Modeling, Analysis and Simulation of Wireless and Mobile Systems",
-     "The 27th International Conference on Modeling, Analysis and Simulation of Wireless and Mobile Systems"
+     "International Conference on Modeling, Analysis and Simulation of Wireless and Mobile Systems"
     ],
     "joins": [
      {
@@ -31829,7 +31854,7 @@
     "series": "secrypt",
     "acronym": "SECRYPT",
     "names": [
-     "24th International Conference on Security and Cryptography"
+     "International Conference on Security and Cryptography"
     ],
     "joins": [
      {
@@ -35034,7 +35059,7 @@
     "series": "vehits",
     "acronym": "VEHITS",
     "names": [
-     "13th International Conference on Vehicle Technology and Intelligent Transport Systems"
+     "International Conference on Vehicle Technology and Intelligent Transport Systems"
     ],
     "joins": [
      {
@@ -36671,9 +36696,7 @@
     "series": "wowmom",
     "acronym": "WoWMoM",
     "names": [
-     "27th IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks",
-     "IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks",
-     "World of Wireless, Mobile and Multimedia Networks"
+     "IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks"
     ],
     "joins": [
      {
@@ -37157,6 +37180,20 @@
     ]
    },
    {
+    "edition": "cvippr-2027",
+    "acronym": "CVIPPR",
+    "name": "Asia Conference on Computer Vision, Image Processing and Pattern Recognition",
+    "records": [
+     {
+      "ref": "wikicfp:194393",
+      "acronym": "SPIE-CVIPPR",
+      "name": "2027 5th Asia Conference on Computer Vision, Image Processing and Pattern Recognition (CVIPPR 2027)",
+      "agreement": "same",
+      "score": 1.0
+     }
+    ]
+   },
+   {
     "edition": "cvit-2027",
     "acronym": "CVIT",
     "name": "International Conference on Computer Vision and Information Technology",
@@ -37213,14 +37250,14 @@
     ]
    },
    {
-    "edition": "eucnc-6gsummit-2026",
-    "acronym": "EuCNC & 6G Summit",
-    "name": "European Conference on Networks and Communications | 6G Summit",
+    "edition": "eucnc-2026",
+    "acronym": "EuCNC",
+    "name": "European Conference on Networks and Communications",
     "records": [
      {
-      "ref": "ieeecalendar:eucnc-2026",
-      "acronym": "EuCNC",
-      "name": "European Conference on Networks and Communications",
+      "ref": "wikicfp:192335",
+      "acronym": "EuCNC & 6G Summit",
+      "name": "European Conference on Networks and Communications | 6G Summit",
       "agreement": "same",
       "score": 1.0
      }
@@ -37446,7 +37483,7 @@
    {
     "edition": "iccgv-2027",
     "acronym": "ICCGV",
-    "name": "2027 the Tenth International Conference on Computer Graphics and Virtuality (ICCGV 2027)",
+    "name": "International Conference on Computer Graphics and Virtuality",
     "records": [
      {
       "ref": "wikicfp:199931",
@@ -37753,20 +37790,6 @@
       "ref": "aideadlines:kdd26",
       "acronym": "KDD",
       "name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
-      "agreement": "same",
-      "score": 1.0
-     }
-    ]
-   },
-   {
-    "edition": "spiecvippr-2027",
-    "acronym": "SPIE-CVIPPR",
-    "name": "2027 5th Asia Conference on Computer Vision, Image Processing and Pattern Recognition (CVIPPR 2027)",
-    "records": [
-     {
-      "ref": "conferencepartner:4499-2027",
-      "acronym": "CVIPPR",
-      "name": "Asia Conference on Computer Vision, Image Processing and Pattern Recognition",
       "agreement": "same",
       "score": 1.0
      }
@@ -38345,8 +38368,8 @@
   "topics_empty": {
    "severity": "warning",
    "description": "No topics",
-   "count": 106,
-   "open": 101,
+   "count": 109,
+   "open": 104,
    "items": [
     {
      "id": "26thasdc-2026",
@@ -38586,6 +38609,10 @@
      "status": "unknown"
     },
     {
+     "id": "lingcologne-2027",
+     "status": "unknown"
+    },
+    {
      "id": "maacs-2027",
      "status": "unknown"
     },
@@ -38635,6 +38662,10 @@
     },
     {
      "id": "pesgtdlatinamerica-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "plateau-2027",
      "status": "unknown"
     },
     {
@@ -38755,6 +38786,10 @@
     },
     {
      "id": "uiuc-2027",
+     "status": "unknown"
+    },
+    {
+     "id": "ulaval-1302-2027",
      "status": "unknown"
     },
     {
@@ -40778,7 +40813,7 @@
     },
     {
      "id": "iccp",
-     "name": "IEEE International Conference on Computational Photography",
+     "name": "International Conference on Computational Photography",
      "title": "IEEE International Conference on Intelligent Computer Communication and Processing",
      "tables": [
       "CORE2013",
@@ -40833,7 +40868,7 @@
     },
     {
      "id": "iccs-6bcf",
-     "name": "2027 9th International Conference on Circuits and Systems (ICCS 2027)",
+     "name": "International Conference on Circuits and Systems",
      "title": "International Conference on Computational Science",
      "tables": [
       "CORE2008",
@@ -40854,7 +40889,7 @@
     },
     {
      "id": "iccs-6bcf",
-     "name": "2027 9th International Conference on Circuits and Systems (ICCS 2027)",
+     "name": "International Conference on Circuits and Systems",
      "title": "International Conference on Conceptual Structures",
      "tables": [
       "CORE2008",

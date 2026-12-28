@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T06:37:28Z",
+  "generated_at": "2026-12-28T18:42:09Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -140,56 +140,6 @@
       "summary": "xgimpactonitandsystems-2022: country unknown for \"IT Professional Magazine\" (no country or known city in the location)"
     },
     {
-      "dropped": [
-        {
-          "at": "2922-11-15T23:59:00-12:00",
-          "reason": "placeholder",
-          "refs": [
-            "wikicfp:169901"
-          ],
-          "sources": [
-            "wikicfp"
-          ],
-          "track": "main",
-          "type": "submission"
-        }
-      ],
-      "edition_id": "depling-2023",
-      "id": "85a371b73cb7",
-      "kind": "milestone_dropped",
-      "new": true,
-      "override_yaml": "# nothing to override: the source shows a far-future placeholder date;\n# the milestone comes back once the source gives a real date",
-      "refs": [
-        "wikicfp:169901"
-      ],
-      "summary": "depling-2023: placeholder milestone dates dropped (main submission 2922-11-15T23:59:00-12:00 (wikicfp:169901))"
-    },
-    {
-      "dropped": [
-        {
-          "at": "2033-02-15T23:59:00-12:00",
-          "reason": "placeholder",
-          "refs": [
-            "wikicfp:185139"
-          ],
-          "sources": [
-            "wikicfp"
-          ],
-          "track": "main",
-          "type": "submission"
-        }
-      ],
-      "edition_id": "dsa-2025",
-      "id": "af0f1c49739c",
-      "kind": "milestone_dropped",
-      "new": true,
-      "override_yaml": "# nothing to override: the source shows a far-future placeholder date;\n# the milestone comes back once the source gives a real date",
-      "refs": [
-        "wikicfp:185139"
-      ],
-      "summary": "dsa-2025: placeholder milestone dates dropped (main submission 2033-02-15T23:59:00-12:00 (wikicfp:185139))"
-    },
-    {
       "id": "792a15c303ea",
       "kind": "possible_duplicate",
       "names": [
@@ -206,38 +156,6 @@
       "summary": "ACR (easychair:ACR27) and ACR (official:acr-1422-2027) share only the acronym_year signal"
     },
     {
-      "id": "ac70179d0f8f",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Cloud Computing",
-        "IEEE International Conference on Cluster Computing"
-      ],
-      "new": false,
-      "override_yaml": "- same: [conferencepartner:234-2027, official:cluster-2027]\n# or, when they are different events:\n- different: [conferencepartner:234-2027, official:cluster-2027]",
-      "refs": [
-        "conferencepartner:234-2027",
-        "official:cluster-2027"
-      ],
-      "signal": "name",
-      "summary": "CLOUD (conferencepartner:234-2027) and CLUSTER (official:cluster-2027) share only the name signal"
-    },
-    {
-      "id": "96b20b0f144c",
-      "kind": "possible_duplicate",
-      "names": [
-        "International Conference on Education and New Learning Technologies",
-        "EDULEARN27 (19th annual International Conference on Education and New Learning Technologies)"
-      ],
-      "new": true,
-      "override_yaml": "- same: [official:edulearn-2027, wikicfp:204524]\n# or, when they are different events:\n- different: [official:edulearn-2027, wikicfp:204524]",
-      "refs": [
-        "official:edulearn-2027",
-        "wikicfp:204524"
-      ],
-      "signal": "acronym_year",
-      "summary": "EDULEARN (official:edulearn-2027) and EDULEARN (wikicfp:204524) share only the acronym_year signal"
-    },
-    {
       "id": "eed6c17a6188",
       "kind": "possible_duplicate",
       "names": [
@@ -252,6 +170,22 @@
       ],
       "signal": "acronym_year",
       "summary": "ICCE (easychair:ICCE2026) and ICCE (official:icce-vietnam-2026) share only the acronym_year signal"
+    },
+    {
+      "id": "bfec022908e0",
+      "kind": "possible_duplicate",
+      "names": [
+        "International Conference on Image, Vision and Computing",
+        "2026 2nd International Conference on Computer Vision and Image Computing"
+      ],
+      "new": true,
+      "override_yaml": "- same: [conferencepartner:2156-2027, official:cvic-2027]\n# or, when they are different events:\n- different: [conferencepartner:2156-2027, official:cvic-2027]",
+      "refs": [
+        "conferencepartner:2156-2027",
+        "official:cvic-2027"
+      ],
+      "signal": "name",
+      "summary": "ICIVC (conferencepartner:2156-2027) and CVIC (official:cvic-2027) share only the name signal"
     },
     {
       "id": "294b5ade4dea",
@@ -768,7 +702,7 @@
     },
     {
       "editions": [
-        "beam-2027"
+        "beam-fc26-2027"
       ],
       "id": "14df90664a32",
       "kind": "source_topic_unmapped",
@@ -950,7 +884,7 @@
       "id": "2b5cf6d3ac7a",
       "kind": "source_topic_unmapped",
       "label": "chip design",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"chip design\": []",
       "summary": "Source topic \"chip design\" has no mapping (1 editions)"
     },
@@ -1675,6 +1609,17 @@
     },
     {
       "editions": [
+        "it-2027"
+      ],
+      "id": "78479fefa617",
+      "kind": "source_topic_unmapped",
+      "label": "distributed learning",
+      "new": true,
+      "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"distributed learning\": []",
+      "summary": "Source topic \"distributed learning\" has no mapping (1 editions)"
+    },
+    {
+      "editions": [
         "aeees-2027",
         "pesgtdlatinamerica-2027"
       ],
@@ -1714,7 +1659,7 @@
       "id": "fe43494c4026",
       "kind": "source_topic_unmapped",
       "label": "drafts",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"drafts\": []",
       "summary": "Source topic \"drafts\" has no mapping (1 editions)"
     },
@@ -3047,7 +2992,7 @@
       "id": "84e819855977",
       "kind": "source_topic_unmapped",
       "label": "learning theory",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"learning theory\": []",
       "summary": "Source topic \"learning theory\" has no mapping (1 editions)"
     },
@@ -3181,7 +3126,7 @@
       "id": "addb51b7ec71",
       "kind": "source_topic_unmapped",
       "label": "manuscripts",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"manuscripts\": []",
       "summary": "Source topic \"manuscripts\" has no mapping (1 editions)"
     },
@@ -4532,7 +4477,7 @@
     },
     {
       "editions": [
-        "beam-2027"
+        "beam-fc26-2027"
       ],
       "id": "6daa1934bd8d",
       "kind": "source_topic_unmapped",
@@ -4879,7 +4824,7 @@
       "id": "5c25ecf17a68",
       "kind": "source_topic_unmapped",
       "label": "social",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"social\": []",
       "summary": "Source topic \"social\" has no mapping (1 editions)"
     },
@@ -6577,6 +6522,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "lingcologne-2027",
+      "id": "8f3295ed3a29",
+      "kind": "topics_unknown",
+      "name": "LingCologne 2027 – Coordination in Interaction",
+      "new": true,
+      "override_yaml": "- edition: lingcologne-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:LingCologne/2027/Conference"
+      ],
+      "summary": "lingcologne-2027: no topic for \"LingCologne 2027 – Coordination in Interaction\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "maacs-2027",
       "id": "774fb60c3813",
       "kind": "topics_unknown",
@@ -6756,6 +6714,19 @@
         "generation",
         "transmission"
       ]
+    },
+    {
+      "edition_id": "plateau-2027",
+      "id": "d8cedd4be01c",
+      "kind": "topics_unknown",
+      "name": "17th Annual PLATEAU Workshop on the Intersection of HCI and PL",
+      "new": true,
+      "override_yaml": "- edition: plateau-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:PLATEAU/2027/Workshop"
+      ],
+      "summary": "plateau-2027: no topic for \"17th Annual PLATEAU Workshop on the Intersection of HCI and PL\"",
+      "unmapped": []
     },
     {
       "edition_id": "poleval-2027",
@@ -7148,6 +7119,19 @@
       "unmapped": []
     },
     {
+      "edition_id": "ulaval-1302-2027",
+      "id": "0ec8a9eede38",
+      "kind": "topics_unknown",
+      "name": "Les algorithmes du cerveau — Première édition (2027)",
+      "new": true,
+      "override_yaml": "- edition: ulaval-1302-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
+      "refs": [
+        "openreview:ULaval.ca/2027/AlgoCerveau"
+      ],
+      "summary": "ulaval-1302-2027: no topic for \"Les algorithmes du cerveau — Première édition (2027)\"",
+      "unmapped": []
+    },
+    {
       "edition_id": "unicornsummit-2026",
       "id": "e3aa2ffdb6e8",
       "kind": "topics_unknown",
@@ -7183,7 +7167,7 @@
       "id": "c913f1509724",
       "kind": "topics_unknown",
       "name": "IFIP/IEEE International Conference on Very Large Scale Integration SoC",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: vlsisoc-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "conferencepartner:863-2027"
