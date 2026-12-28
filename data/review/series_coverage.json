@@ -21,8 +21,8 @@
    "total": 9
   },
   {
-   "between": 4,
-   "covered": 4,
+   "between": 3,
+   "covered": 5,
    "field": "computer-vision",
    "label": "Computer vision",
    "missing": 0,
@@ -41,8 +41,8 @@
    "total": 13
   },
   {
-   "between": 3,
-   "covered": 15,
+   "between": 1,
+   "covered": 17,
    "field": "data",
    "label": "Data, databases and IR",
    "missing": 0,
@@ -181,8 +181,8 @@
    "total": 18
   },
   {
-   "between": 3,
-   "covered": 10,
+   "between": 2,
+   "covered": 11,
    "field": "architecture-eda",
    "label": "Architecture and EDA",
    "missing": 0,
@@ -251,7 +251,7 @@
    "total": 1
   }
  ],
- "generated_on": "2026-12-23",
+ "generated_on": "2026-12-28",
  "series": [
   {
    "acronym": "NDSS",
@@ -298,7 +298,8 @@
    "editions": [
     "s-p-2025",
     "s-p-2026",
-    "s-p-2027"
+    "s-p-2027",
+    "sp-2027"
    ],
    "field": "security",
    "kind": "conference",
@@ -2117,7 +2118,8 @@
    "address": "https://bmvc{year}.bmva.org/",
    "editions": [
     "bmvc-2025",
-    "bmvc-2026"
+    "bmvc-2026",
+    "bmvc-2027"
    ],
    "field": "computer-vision",
    "kind": "conference",
@@ -2125,8 +2127,10 @@
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "bmvc-2027"
+   ]
   },
   {
    "acronym": "WACV",
@@ -2167,7 +2171,8 @@
    "address": "https://icpr{year}.org/",
    "editions": [
     "icpr-2026",
-    "icpr-2027"
+    "icpr-2027",
+    "icpr-2028"
    ],
    "field": "computer-vision",
    "kind": "conference",
@@ -2177,7 +2182,8 @@
    "source": "reference_series",
    "status": "covered",
    "upcoming": [
-    "icpr-2027"
+    "icpr-2027",
+    "icpr-2028"
    ]
   },
   {
@@ -2485,7 +2491,8 @@
    "address": null,
    "editions": [
     "cikm-2025",
-    "cikm-2026"
+    "cikm-2026",
+    "cikm-2027"
    ],
    "field": "data",
    "kind": "conference",
@@ -2493,8 +2500,10 @@
    "name_mismatch": false,
    "rank": "A",
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "cikm-2027"
+   ]
   },
   {
    "acronym": "ICDM",
@@ -2537,7 +2546,8 @@
    "editions": [
     "vldb-2025",
     "vldb-2026",
-    "vldb-2027"
+    "vldb-2027",
+    "vldb-2028"
    ],
    "field": "data",
    "kind": "conference",
@@ -2547,7 +2557,8 @@
    "source": "reference_series",
    "status": "covered",
    "upcoming": [
-    "vldb-2027"
+    "vldb-2027",
+    "vldb-2028"
    ]
   },
   {
@@ -3200,7 +3211,8 @@
    "address": "https://www.hotchips.org/",
    "editions": [
     "hotchips-2025",
-    "hotchips-2026"
+    "hotchips-2026",
+    "hotchips-2027"
    ],
    "field": "architecture-eda",
    "kind": "workshop",
@@ -3208,8 +3220,10 @@
    "name_mismatch": false,
    "rank": null,
    "source": "reference_series",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "hotchips-2027"
+   ]
   },
   {
    "acronym": "SOSP",
@@ -4073,7 +4087,8 @@
    "acronym": "ER",
    "address": null,
    "editions": [
-    "er-2026"
+    "er-2026",
+    "er-2027"
    ],
    "field": "data",
    "kind": "conference",
@@ -4081,8 +4096,10 @@
    "name_mismatch": false,
    "rank": "A",
    "source": "ICORE2026",
-   "status": "between",
-   "upcoming": []
+   "status": "covered",
+   "upcoming": [
+    "er-2027"
+   ]
   },
   {
    "acronym": "ESA",

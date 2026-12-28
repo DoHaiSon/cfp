@@ -1,4 +1,4 @@
-# Series coverage (2026-12-23)
+# Series coverage (2026-12-28)
 
 Covered: the database holds an edition that has not ended yet. Between editions: the last edition ended less than 330 days ago. Stale: the last edition is older. Share counts covered and between editions.
 
@@ -6,9 +6,9 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 |---|---|---|---|---|---|---|
 | Artificial intelligence | 13 | 10 | 2 | 0 | 1 | 92% |
 | Machine learning | 9 | 5 | 4 | 0 | 0 | 100% |
-| Computer vision | 8 | 4 | 4 | 0 | 0 | 100% |
+| Computer vision | 8 | 5 | 3 | 0 | 0 | 100% |
 | NLP and speech | 13 | 8 | 4 | 0 | 1 | 92% |
-| Data, databases and IR | 18 | 15 | 3 | 0 | 0 | 100% |
+| Data, databases and IR | 18 | 17 | 1 | 0 | 0 | 100% |
 | Multimedia | 3 | 3 | 0 | 0 | 0 | 100% |
 | Security, privacy and cryptography | 18 | 16 | 2 | 0 | 0 | 100% |
 | Networking | 12 | 11 | 1 | 0 | 0 | 100% |
@@ -22,14 +22,14 @@ Covered: the database holds an edition that has not ended yet. Between editions:
 | Theory and algorithms | 16 | 12 | 2 | 1 | 1 | 88% |
 | Programming languages | 9 | 8 | 1 | 0 | 0 | 100% |
 | Software engineering | 18 | 18 | 0 | 0 | 0 | 100% |
-| Architecture and EDA | 13 | 10 | 3 | 0 | 0 | 100% |
+| Architecture and EDA | 13 | 11 | 2 | 0 | 0 | 100% |
 | Systems | 14 | 10 | 4 | 0 | 0 | 100% |
 | Human-computer interaction | 8 | 8 | 0 | 0 | 0 | 100% |
 | Graphics and VR | 7 | 6 | 1 | 0 | 0 | 100% |
 | Computing education | 6 | 5 | 0 | 0 | 1 | 83% |
 | Applied computing | 6 | 4 | 1 | 0 | 1 | 83% |
 | Information systems | 1 | 1 | 0 | 0 | 0 | 100% |
-| **All** | 250 | 193 | 42 | 1 | 14 | 94% |
+| **All** | 250 | 197 | 38 | 1 | 14 | 94% |
 
 ## Missing (14)
 
