@@ -34,7 +34,15 @@ from pathlib import Path
 
 import yaml
 
-from pipeline.adapters.http import PoliteClient, milestone, now_iso, raw_record, snapshot_check, write_jsonl
+from pipeline.adapters.http import (
+    PoliteClient,
+    load_previous_records,
+    milestone,
+    now_iso,
+    raw_record,
+    snapshot_check,
+    write_jsonl,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = "eai"
@@ -632,12 +640,23 @@ def fetch(settings, client=None, out_root=OUT_ROOT, limit=None, fetch_pages=True
         log.append(f"conference pages: {ok_pages} ok, {failed_pages} failed")
 
     fetched_at = now_iso()
-    records = [build_record(card, page_info_by_id.get(card["source_id"]), fetched_at) for card in cards]
+    path = Path(out_root) / SOURCE / f"{fetched_at[:10]}.jsonl"
+    previous = load_previous_records(path)
+    records = []
+    kept_previous = 0
+    for card in cards:
+        sid = card["source_id"]
+        if fetch_pages and sid not in page_info_by_id and sid in previous:
+            records.append(previous[sid])
+            kept_previous += 1
+        else:
+            records.append(build_record(card, page_info_by_id.get(sid), fetched_at))
+    if kept_previous:
+        log.append(f"kept {kept_previous} previous records for failed pages")
     if not records:
         result["error"] = "no records built"
         return result
 
-    path = Path(out_root) / SOURCE / f"{fetched_at[:10]}.jsonl"
     problem = None if limit else snapshot_check(records, path)
     if problem:
         result["error"] = f"not written, {problem}"

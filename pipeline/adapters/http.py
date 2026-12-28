@@ -430,6 +430,81 @@ def snapshot_check(records, path, min_share=0.5):
     return None
 
 
+def load_previous_records(path):
+    """Load records from the newest earlier snapshot file, keyed by ``source_id``.
+
+    Uses the same reference-file selection as :func:`snapshot_check`. Malformed
+    lines and records without a ``source_id`` are skipped.
+
+    Parameters
+    ----------
+    path
+        Target ``data/raw/<source>/<YYYY-MM-DD>.jsonl``.
+
+    Returns
+    -------
+    Dict mapping ``str(source_id)`` to the raw record dict, or ``{}`` when no
+    earlier file exists.
+    """
+    path = Path(path)
+    if not path.parent.exists():
+        return {}
+    earlier = sorted(item for item in path.parent.glob("*.jsonl") if item.name <= path.name)
+    if not earlier:
+        return {}
+    reference = path if path in earlier else earlier[-1]
+    previous = {}
+    with open(reference, encoding="utf-8") as handle:
+        for line in handle:
+            if not line.strip():
+                continue
+            try:
+                record = json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(record, dict) or not record.get("source_id"):
+                continue
+            previous[str(record["source_id"])] = record
+    return previous
+
+
+def merge_with_previous(records, path, keep_ids=None):
+    """Merge fresh records with untouched records from the previous snapshot.
+
+    Fresh records always replace earlier ones with the same ``source_id``.
+    Earlier records absent from ``records`` are carried forward with their
+    original ``fetched_at`` when ``keep_ids`` is ``None`` or contains their
+    ``source_id``.
+
+    Parameters
+    ----------
+    records
+        Records freshly fetched in this run.
+    path
+        Target ``data/raw/<source>/<YYYY-MM-DD>.jsonl``.
+    keep_ids
+        Optional collection of ``source_id`` values eligible to be carried
+        forward. When ``None``, every missing earlier record is kept.
+
+    Returns
+    -------
+    A tuple ``(merged_records, carried_count)``, sorted by ``source_id``.
+    """
+    previous = load_previous_records(path)
+    by_id = {str(record["source_id"]): record for record in records}
+    allowed = {str(item) for item in keep_ids} if keep_ids is not None else None
+    carried = 0
+    for source_id, prev_record in previous.items():
+        if source_id in by_id:
+            continue
+        if allowed is not None and source_id not in allowed:
+            continue
+        by_id[source_id] = prev_record
+        carried += 1
+    merged = sorted(by_id.values(), key=lambda record: str(record.get("source_id")))
+    return merged, carried
+
+
 # Raw fields left out of a record that has no value for them.
 OPTIONAL_FIELDS = ("venues",)
 

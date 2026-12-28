@@ -199,3 +199,31 @@ def test_snapshot_check_refuses_a_short_run(tmp_path):
     assert snapshot_check(enough, folder / "2026-12-17.jsonl") is None
     assert snapshot_check([], folder / "2026-12-17.jsonl") == "no records"
     assert snapshot_check(few, tmp_path / "new" / "2026-12-17.jsonl") is None
+
+
+def test_load_previous_and_merge_with_previous(tmp_path):
+    from pipeline.adapters.http import load_previous_records, merge_with_previous, write_jsonl
+
+    folder = tmp_path / "src"
+    target = folder / "2026-12-28.jsonl"
+    assert load_previous_records(target) == {}
+
+    prev_path = folder / "2026-12-21.jsonl"
+    old_a = raw_record("src", "a", "2026-12-21T00:00:00Z", name="Old A")
+    old_b = raw_record("src", "b", "2026-12-21T00:00:00Z", name="Old B")
+    old_c = raw_record("src", "c", "2026-12-21T00:00:00Z", name="Old C")
+    write_jsonl([old_a, old_b, old_c], prev_path)
+
+    loaded = load_previous_records(target)
+    assert set(loaded) == {"a", "b", "c"}
+
+    fresh_a = raw_record("src", "a", "2026-12-28T00:00:00Z", name="Fresh A")
+    merged, carried = merge_with_previous([fresh_a], target, keep_ids={"a", "b"})
+    assert carried == 1
+    by_id = {record["source_id"]: record for record in merged}
+    assert set(by_id) == {"a", "b"}
+    assert by_id["a"]["name"] == "Fresh A"
+    assert by_id["a"]["fetched_at"] == "2026-12-28T00:00:00Z"
+    assert by_id["b"]["name"] == "Old B"
+    assert by_id["b"]["fetched_at"] == "2026-12-21T00:00:00Z"
+
