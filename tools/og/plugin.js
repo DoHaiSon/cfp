@@ -5,8 +5,10 @@
 // this file (SIL Open Font License, see fonts/LICENSE-Inter.txt). Built like
 // the one in File Drop (https://github.com/DoHaiSon/filedrop).
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 
 export const SITE = "https://dohaison.github.io/cfp/";
+const PREVIEW_PNG = readFileSync(new URL("./cfp.png", import.meta.url));
 
 export const PAGE = {
   title: "Calls For Papers Tracker",
@@ -148,7 +150,7 @@ async function renderPng(svg, width) {
  */
 export function headTags(base = SITE) {
   const label = base.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const image = `${base}og/cfp.png?v=${hashOf(previewSvg(label))}`;
+  const image = `${base}og/cfp.png?v=${hashOf(PREVIEW_PNG)}`;
   const data = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -271,7 +273,7 @@ export function seo({ site = SITE } = {}) {
       return out.replace("</head>", `  ${headTags(base).join("\n    ")}\n  </head>`);
     },
     async generateBundle() {
-      this.emitFile({ type: "asset", fileName: "og/cfp.png", source: await renderPng(previewSvg(label), 1200) });
+      this.emitFile({ type: "asset", fileName: "og/cfp.png", source: PREVIEW_PNG });
       this.emitFile({ type: "asset", fileName: "og/cfp-pin.png", source: await renderPng(pinSvg(label), 1000) });
       const today = new Date().toISOString().slice(0, 10);
       this.emitFile({ type: "asset", fileName: "robots.txt", source: `User-agent: *\nAllow: /\n\nSitemap: ${base}sitemap.xml\n` });

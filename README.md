@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="https://dohaison.github.io/cfp/og/cfp.png" alt="Calls For Papers Tracker: calls for papers on one calendar" width="600">
+  <img src="tools/og/cfp.png" alt="Calls For Papers Tracker: every conference deadline on one calendar" width="760">
 </p>
 
 ## Features
