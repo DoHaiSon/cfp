@@ -402,3 +402,52 @@ def test_main_track_venue_is_not_folded():
     assert openreview.track_parent("NeurIPS.cc/2026/Workshop/PhysWorldAI_Poster",
                                    ["NeurIPS.cc/2026/Workshop/PhysWorldAI"]) == (
         "NeurIPS.cc/2026/Workshop/PhysWorldAI", "poster")
+
+
+def test_cache_ttl_outlasts_weekly_sync():
+    assert openreview.GROUP_MAX_AGE >= timedelta(days=14)
+    assert openreview.CLOSED_MAX_AGE >= timedelta(days=14)
+
+
+def test_fetch_carries_forward_failed_or_unreached_active_venues(tmp_path):
+    from pipeline.adapters.http import raw_record, write_jsonl
+
+    out_path = tmp_path / "openreview" / "2026-12-28.jsonl"
+    prev_path = tmp_path / "openreview" / "2026-12-21.jsonl"
+    prev_icml = raw_record("openreview", "ICML.cc/2027/Conference", "2026-12-21T00:00:00Z", name="Prev ICML")
+    prev_retired = raw_record("openreview", "OLD.cc/2025/Conference", "2026-12-21T00:00:00Z", name="Retired")
+    write_jsonl([prev_icml, prev_retired], prev_path)
+
+    pages = api_pages()
+    pages[group_url("ICML.cc/2027/Conference")] = (500, "")
+    seen = []
+    client = PoliteClient(cache_dir=None, min_delay=0, retries=0, sleep=lambda _: None,
+                          opener=make_opener(pages, seen))
+    records, log = openreview.fetch(client, today=TODAY, cap=20, use_open=False, ranked={}, out_path=out_path)
+    by_id = {record["source_id"]: record for record in records}
+    assert "ICLR.cc/2027/Conference" in by_id
+    assert "ICML.cc/2027/Conference" in by_id
+    assert by_id["ICML.cc/2027/Conference"]["name"] == "Prev ICML"
+    assert by_id["ICML.cc/2027/Conference"]["fetched_at"] == "2026-12-21T00:00:00Z"
+    assert "OLD.cc/2025/Conference" not in by_id
+    assert log["carried_forward"] == 1
+
+
+def test_fetch_does_not_carry_forward_when_zero_fresh_records(tmp_path):
+    from pipeline.adapters.http import raw_record, write_jsonl
+
+    out_path = tmp_path / "openreview" / "2026-12-28.jsonl"
+    prev_path = tmp_path / "openreview" / "2026-12-21.jsonl"
+    write_jsonl([raw_record("openreview", "ICML.cc/2027/Conference", "2026-12-21T00:00:00Z")], prev_path)
+
+    pages = {
+        f"{openreview.API}/robots.txt": (200, "User-agent: *\nAllow: /\n"),
+        openreview.ACTIVE_URL: (503, ""),
+        openreview.OPEN_URL: (503, ""),
+    }
+    client = PoliteClient(cache_dir=None, min_delay=0, retries=0, sleep=lambda _: None,
+                          opener=make_opener(pages, []))
+    records, log = openreview.fetch(client, today=TODAY, cap=10, use_open=True, ranked={}, out_path=out_path)
+    assert records == []
+    assert not log["reachable"]
+

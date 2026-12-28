@@ -17,8 +17,8 @@ after 400 requests (`--cap`) or at the first HTTP 429.
 |---|---|
 | `GET /groups?id=active_venues` | once; `groups[0].members` lists about 1000 venue ids |
 | `GET /invitations?invitee=~&pastdue=false&type=notes` | once, optional; skipped when the API refuses it (`--no-open`) |
-| `GET /groups?id=<venue>` | per kept venue; cached 6 days |
-| `GET /invitations?id=<submission_id>&expired=true` | per venue; cached 20 h, or 6 days once closed for two weeks |
+| `GET /groups?id=<venue>` | per kept venue, cached 14 days |
+| `GET /invitations?id=<submission_id>&expired=true` | per venue, cached 20 h, or 14 days once closed for two weeks |
 | `GET /invitations?id=<full_submission_invitation_id>&expired=true` | only when the group names one and the submission invitation exists |
 
 Without `expired=true` a closed invitation answers 400 `InvitationExpiredError`;

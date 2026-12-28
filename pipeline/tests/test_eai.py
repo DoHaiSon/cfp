@@ -306,3 +306,62 @@ def test_fetch_refuses_when_snapshot_shrinks_below_half(tmp_path):
     result = eai.fetch(SMALL, client=client, out_root=tmp_path)
     assert result["path"] is None
     assert "below 50%" in result["error"]
+
+
+def test_fetch_preserves_previous_record_when_page_fails(tmp_path):
+    prev_path = tmp_path / "eai" / "2026-12-01.jsonl"
+    prev_records = [
+        {
+            "schema": "cfp.raw/1",
+            "source": "eai",
+            "source_id": "genaicom-2027",
+            "fetched_at": "2026-12-01T00:00:00Z",
+            "source_url": "https://genaicom.eai-conferences.org/2027/",
+            "homepage": "https://genaicom.eai-conferences.org/2027/",
+            "acronym": "GENAICOM",
+            "year": 2027,
+            "milestones": [
+                {
+                    "type": "submission",
+                    "label": "Full Paper Submission deadline",
+                    "track": "main",
+                    "at": "1st March 2027",
+                    "timezone": "AoE",
+                    "status": None,
+                    "previous": [],
+                }
+            ],
+            "publisher": "EAI",
+        },
+        {
+            "schema": "cfp.raw/1",
+            "source": "eai",
+            "source_id": "iniscom-2027",
+            "fetched_at": "2026-12-01T00:00:00Z",
+            "milestones": [],
+        },
+        {
+            "schema": "cfp.raw/1",
+            "source": "eai",
+            "source_id": "wicon-2026",
+            "fetched_at": "2026-12-01T00:00:00Z",
+            "milestones": [],
+        },
+    ]
+    write_jsonl(prev_records, prev_path)
+
+    pages = {
+        "https://eai.eu/upcoming-conferences/": LISTING_HTML,
+        "https://iniscom.eai-conferences.org/2027/": ABSTRACT_AOE_PAGE,
+        "https://genaicom.eai-conferences.org/2027/": 500,
+        "https://wicon.eai-conferences.org/2026/": SINGLE_CYCLE_PAGE,
+    }
+    client = PoliteClient(cache_dir=None, min_delay=0, retries=0, sleep=lambda _: None, opener=make_opener(pages))
+    result = eai.fetch(SMALL, client=client, out_root=tmp_path)
+    assert result["error"] is None
+    by_id = {r["source_id"]: r for r in (json.loads(line) for line in open(result["path"], encoding="utf-8"))}
+    assert by_id["genaicom-2027"]["fetched_at"] == "2026-12-01T00:00:00Z"
+    assert by_id["genaicom-2027"]["milestones"][0]["at"] == "1st March 2027"
+    assert len(by_id["wicon-2026"]["milestones"]) == 3
+    assert by_id["wicon-2026"]["fetched_at"] != "2026-12-01T00:00:00Z"
+

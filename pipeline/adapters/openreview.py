@@ -22,9 +22,10 @@ One run
 
 The API allows 20 requests a minute (``ratelimit-policy: 20;w=60``), so the
 client waits at least 3.2 s between requests and a run stops after a request
-cap (400 by default). Group answers are cached for 6 days and invitations of
-venues closed for more than two weeks too, so a warm cache covers far more
-venues per run. Venues are rotated day by day inside each priority tier.
+cap (400 by default). Group answers are cached for 14 days and invitations of
+venues closed for more than two weeks too, so a warm cache survives the
+weekly sync schedule and covers far more venues per run. Venues are rotated
+day by day inside each priority tier.
 
 Deadlines come from the invitation's ``duedate`` (epoch milliseconds) and are
 written as ISO 8601 UTC. ``expdate`` is the hard close of the form and only
@@ -45,7 +46,15 @@ import urllib.parse
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from pipeline.adapters.http import PoliteClient, milestone, now_iso, raw_record, snapshot_check, write_jsonl
+from pipeline.adapters.http import (
+    PoliteClient,
+    merge_with_previous,
+    milestone,
+    now_iso,
+    raw_record,
+    snapshot_check,
+    write_jsonl,
+)
 from pipeline.normalize.extract import classify_milestone
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -58,8 +67,8 @@ OPEN_URL = f"{API}/invitations?invitee=~&pastdue=false&type=notes"
 MIN_DELAY = 3.2
 REQUEST_CAP = 400
 TIME_BUDGET_MINUTES = 30  # the workflow step stops at 35
-GROUP_MAX_AGE = timedelta(days=6)
-CLOSED_MAX_AGE = timedelta(days=6)
+GROUP_MAX_AGE = timedelta(days=14)
+CLOSED_MAX_AGE = timedelta(days=14)
 CLOSED_AFTER = timedelta(days=14)
 
 YEAR_RE = re.compile(r"(?<!\d)((?:19|20)\d\d)(?!\d)")
@@ -1042,7 +1051,7 @@ def fold_tracks(records, venues):
 
 
 def fetch(client, today=None, cap=REQUEST_CAP, limit=None, use_open=True, fetched_at=None, ranked=None,
-          minutes=None):
+          minutes=None, out_path=None):
     """Download venues and build raw records.
 
     Parameters
@@ -1060,11 +1069,15 @@ def fetch(client, today=None, cap=REQUEST_CAP, limit=None, use_open=True, fetche
     fetched_at
         ISO time written into the records.
     ranked
-        Dict from :func:`load_ranked`; read from ``data/raw/rankings`` when
+        Dict from :func:`load_ranked`, read from ``data/raw/rankings`` when
         ``None``.
     minutes
         Time budget: no new request starts after this many minutes, and the
         venues read so far are kept. ``None`` for no limit.
+    out_path
+        Optional target JSONL path. When provided and at least one fresh record
+        was read, active venues that failed or were not reached keep their
+        previous record from the last snapshot.
 
     Returns
     -------
@@ -1125,6 +1138,9 @@ def fetch(client, today=None, cap=REQUEST_CAP, limit=None, use_open=True, fetche
         records.append(build_record(venue, group, invitation, full_invitation, fetched_at,
                                     open_now=submission_id in open_invitations))
     records = fold_tracks(records, listed)
+    if out_path is not None and records:
+        records, carried = merge_with_previous(records, out_path, keep_ids=set(kept))
+        log["carried_forward"] = carried
     log["records"] = len(records)
     log["stopped"] = budget.stopped
     log["requests"] = len(client.log)
@@ -1153,18 +1169,25 @@ def main(argv=None):
     fetch_parser.add_argument("--min-delay", type=float, default=MIN_DELAY, help="seconds between requests")
     fetch_parser.add_argument("--no-open", action="store_true", help="skip the open-invitations listing")
     fetch_parser.add_argument("--time-budget", type=float, default=TIME_BUDGET_MINUTES,
-                              help="minutes after which no new request starts; venues read are kept")
+                              help="minutes after which no new request starts, venues read are kept")
     args = parser.parse_args(argv)
     client = PoliteClient(min_delay=args.min_delay)
     today = datetime.now(timezone.utc).date()
-    records, log = fetch(client, today=today, cap=args.cap, limit=args.limit, use_open=not args.no_open,
-                         minutes=args.time_budget)
+    path = OUT_DIR / f"{today.isoformat()}.jsonl"
+    records, log = fetch(
+        client,
+        today=today,
+        cap=args.cap,
+        limit=args.limit,
+        use_open=not args.no_open,
+        minutes=args.time_budget,
+        out_path=path if args.limit is None else None,
+    )
     print(json.dumps(log, sort_keys=True, default=str))
     if not log["reachable"]:
         print(f"OpenReview gave no venue list (active_venues HTTP {log['active_status']}, "
               f"open invitations HTTP {log['open_status']})", file=sys.stderr)
         return 1
-    path = OUT_DIR / f"{today.isoformat()}.jsonl"
     problem = snapshot_check(records, path) if args.limit is None else None
     if problem:
         # A run cut short by errors keeps the earlier files as they are.
