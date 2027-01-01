@@ -1,15 +1,15 @@
-Updated 2026-12-28T18:42:09Z.
+Updated 2027-01-01T10:11:45Z.
 
-**630** cases the pipeline could not decide on its own, **5** new since the last run.
+**630** cases the pipeline could not decide on its own, **0** new since the last run.
 
 They are not fixed one by one. Each kind below comes from one rule in the pipeline, and improving that rule clears every case it covers on the next weekly run. The full list is in `data/review/queue.json`.
 
 | Kind | Cases | New | What it means | Rule in |
 |---|---:|---:|---|---|
-| Source topic unmapped | 494 | 1 | A topic label from a source matches no topic of ours | `data/taxonomy/source_topic_map.yaml`, `pipeline/normalize/topics.py` |
-| Topics unknown | 109 | 3 | No topic could be read for the event | `pipeline/normalize/topics.py` |
+| Source topic unmapped | 494 | 0 | A topic label from a source matches no topic of ours | `data/taxonomy/source_topic_map.yaml`, `pipeline/normalize/topics.py` |
+| Topics unknown | 109 | 0 | No topic could be read for the event | `pipeline/normalize/topics.py` |
 | Unparsed record | 12 | 0 | A source record has no acronym or year | `pipeline/normalize/extract.py`, the source adapter |
-| Possible duplicate | 6 | 1 | Two records may be the same event, but the signals are weak | `pipeline/normalize/dedupe.py` |
+| Possible duplicate | 6 | 0 | Two records may be the same event, but the signals are weak | `pipeline/normalize/dedupe.py` |
 | Country unknown | 5 | 0 | No country could be read from the location | `pipeline/normalize/country.py` |
 | Country ambiguous | 4 | 0 | The location fits more than one country | `pipeline/normalize/country.py` |
 
@@ -17,16 +17,16 @@ They are not fixed one by one. Each kind below comes from one rule in the pipeli
 
 **Source topic unmapped**
 
-- Source topic "distributed learning" has no mapping (1 editions) (new)
 - Source topic "3d hydrological connectivity of wadis." has no mapping (1 editions)
 - Source topic "accelerators" has no mapping (2 editions)
+- Source topic "accountability" has no mapping (1 editions)
 - …and 491 more
 
 **Topics unknown**
 
-- lingcologne-2027: no topic for "LingCologne 2027 – Coordination in Interaction" (new)
-- plateau-2027: no topic for "17th Annual PLATEAU Workshop on the Intersection of HCI and PL" (new)
-- ulaval-1302-2027: no topic for "Les algorithmes du cerveau — Première édition (2027)" (new)
+- 26thasdc-2026: no topic for "The 26th international conference of the college of dentistry"
+- 3congresomadrid-2027: no topic for "III Congreso en Innovación Docente de las Universidades Madrileñas"
+- 46thistteannualconference-2027: no topic for "46th ISTTE Annual Conference"
 - …and 106 more
 
 **Unparsed record**
@@ -38,9 +38,9 @@ They are not fixed one by one. Each kind below comes from one rule in the pipeli
 
 **Possible duplicate**
 
-- ICIVC (conferencepartner:2156-2027) and CVIC (official:cvic-2027) share only the name signal (new)
 - ACR (easychair:ACR27) and ACR (official:acr-1422-2027) share only the acronym_year signal
 - ICCE (easychair:ICCE2026) and ICCE (official:icce-vietnam-2026) share only the acronym_year signal
+- ICIVC (conferencepartner:2156-2027) and CVIC (official:cvic-2027) share only the name signal
 - …and 3 more
 
 **Country unknown**

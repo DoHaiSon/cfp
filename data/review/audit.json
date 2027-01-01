@@ -1,11 +1,11 @@
 {
  "schema": "cfp.audit/1",
- "data_generated_at": "2026-12-28T18:42:09Z",
- "year": 2026,
+ "data_generated_at": "2027-01-01T10:11:45Z",
+ "year": 2027,
  "editions": 4777,
  "errors": 0,
  "errors_hidden_or_flagged": 19,
- "warnings": 512,
+ "warnings": 517,
  "max_errors": 0,
  "failed": false,
  "rank_joins": {
@@ -38890,9 +38890,35 @@
   "astar_missing_recent": {
    "severity": "warning",
    "description": "A* series without an edition this year or next",
-   "count": 0,
-   "open": 0,
-   "items": []
+   "count": 5,
+   "open": 5,
+   "items": [
+    {
+     "id": "eccv",
+     "table": "ICORE2026",
+     "latest_year": 2026
+    },
+    {
+     "id": "focs",
+     "table": "ICORE2026",
+     "latest_year": 2026
+    },
+    {
+     "id": "micro",
+     "table": "ICORE2026",
+     "latest_year": 2026
+    },
+    {
+     "id": "neurips",
+     "table": "ICORE2026",
+     "latest_year": 2026
+    },
+    {
+     "id": "sosp",
+     "table": "ICORE2026",
+     "latest_year": 2026
+    }
+   ]
   },
   "rank_title_mismatch": {
    "severity": "warning",

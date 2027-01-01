@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T18:42:09Z",
+  "generated_at": "2027-01-01T10:11:45Z",
   "items": [
     {
       "edition_id": "aiih-2027",
@@ -178,7 +178,7 @@
         "International Conference on Image, Vision and Computing",
         "2026 2nd International Conference on Computer Vision and Image Computing"
       ],
-      "new": true,
+      "new": false,
       "override_yaml": "- same: [conferencepartner:2156-2027, official:cvic-2027]\n# or, when they are different events:\n- different: [conferencepartner:2156-2027, official:cvic-2027]",
       "refs": [
         "conferencepartner:2156-2027",
@@ -1614,7 +1614,7 @@
       "id": "78479fefa617",
       "kind": "source_topic_unmapped",
       "label": "distributed learning",
-      "new": true,
+      "new": false,
       "override_yaml": "# data/taxonomy/source_topic_map.yaml\n\"distributed learning\": []",
       "summary": "Source topic \"distributed learning\" has no mapping (1 editions)"
     },
@@ -6526,7 +6526,7 @@
       "id": "8f3295ed3a29",
       "kind": "topics_unknown",
       "name": "LingCologne 2027 – Coordination in Interaction",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: lingcologne-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:LingCologne/2027/Conference"
@@ -6720,7 +6720,7 @@
       "id": "d8cedd4be01c",
       "kind": "topics_unknown",
       "name": "17th Annual PLATEAU Workshop on the Intersection of HCI and PL",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: plateau-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:PLATEAU/2027/Workshop"
@@ -7123,7 +7123,7 @@
       "id": "0ec8a9eede38",
       "kind": "topics_unknown",
       "name": "Les algorithmes du cerveau — Première édition (2027)",
-      "new": true,
+      "new": false,
       "override_yaml": "- edition: ulaval-1302-2027\n  topics: []   # ids from data/taxonomy/topics.yaml",
       "refs": [
         "openreview:ULaval.ca/2027/AlgoCerveau"
